@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>밸루스 리서치 브리핑 아카이브 | 부동산 정책 · GTX 철도 · 대출 · 절세</title>
+  <meta name="description" content="오늘 발표된 부동산 정책, GTX·광역철도 개발, 스트레스 DSR 대출, 연말정산·ISA 절세 변화를 실수요 지갑 숫자로 번역하는 밸루스 랩 리서치 아카이브입니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="VALUS BRIEF 리서치 아카이브" />
+  <meta property="og:description" content="부동산 정책·철도/GTX·대출·절세 실무 브리핑 22편과 무료 시뮬레이터 연동 허브" />
+  <meta property="og:url" content="https://suw0ne.github.io/valus-lab/briefings/" />
+  <meta property="og:image" content="https://suw0ne.github.io/valus-lab/og-cover.png" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://suw0ne.github.io/valus-lab/briefings/" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --bg-paper: #ffffff;
+      --bg-stone: #f4f6fa;
+      --bg-navy: #0b1324;
+      --ink-primary: #0f172a;
+      --ink-body: #334155;
+      --ink-muted: #475569;
+      --border-light: #e2e8f0;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --font-sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      --text-heading: clamp(1.375rem, 2.4vw, 1.875rem);
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-paper);
+      color: var(--ink-body);
+      font-size: var(--text-body);
+      line-height: 1.72;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-light);
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.125rem;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--bg-navy);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+    }
+    .nav-links a { color: var(--ink-body); }
+    .nav-links a:hover { color: var(--accent); text-decoration: none; }
+    .page-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+    .archive-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+    .breadcrumb {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+    }
+    .breadcrumb a { color: var(--ink-muted); }
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.625rem, 3.2vw, 2.25rem);
+      line-height: 1.3;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+      font-weight: 800;
+    }
+    h2 {
+      margin: 36px 0 14px;
+      font-size: var(--text-heading);
+      line-height: 1.35;
+      letter-spacing: -0.025em;
+      color: var(--ink-primary);
+      font-weight: 700;
+    }
+    h3 {
+      margin: 0 0 8px;
+      font-size: 1.0625rem;
+      color: var(--ink-primary);
+      font-weight: 700;
+    }
+    .meta-line {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 28px;
+    }
+    .summary-box {
+      background: var(--bg-stone);
+      border-left: 4px solid var(--accent);
+      padding: 20px 22px;
+      border-radius: 0 12px 12px 0;
+      margin-bottom: 28px;
+    }
+    .summary-box p { margin: 0 0 10px; max-width: 65ch; }
+    .summary-box p:last-child { margin-bottom: 0; }
+    .checkpoint-panel {
+      background: var(--bg-navy);
+      color: #f8fafc;
+      padding: 24px 26px;
+      border-radius: 14px;
+      margin: 28px 0;
+    }
+    .checkpoint-panel h2 {
+      color: #ffffff;
+      margin-top: 0;
+      font-size: 1.125rem;
+    }
+    .checkpoint-panel p {
+      color: #e2e8f0;
+      margin: 0 0 18px;
+      max-width: 65ch;
+    }
+    .cta-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: var(--text-body);
+      transition: background 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cta-primary:hover {
+      background: var(--accent-hover);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+    .framework-list {
+      display: grid;
+      gap: 16px;
+      margin: 18px 0 28px;
+    }
+    .framework-item {
+      padding: 18px 20px;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      background: var(--bg-paper);
+    }
+    .framework-item p { margin: 0; max-width: 65ch; }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .related-card {
+      display: block;
+      padding: 18px;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      background: var(--bg-stone);
+      color: var(--ink-primary);
+      transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .related-card:hover {
+      border-color: var(--accent);
+      text-decoration: none;
+      transform: translateY(-2px);
+    }
+    .related-meta {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+    .ad-zone {
+      margin: 28px 0;
+      min-height: 100px;
+      border-radius: 12px;
+      background: var(--bg-stone);
+    }
+    .disclaimer {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-light);
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+    .archive-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      background: var(--bg-paper);
+      transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .archive-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .archive-card h2 {
+      margin: 8px 0 10px;
+      font-size: 1.0625rem;
+      line-height: 1.45;
+    }
+    .archive-card p {
+      margin: 0 0 16px;
+      font-size: var(--text-sm);
+      color: var(--ink-body);
+    }
+    .archive-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+      font-size: var(--text-sm);
+      font-weight: 700;
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0 8px;
+    }
+    .filter-tab {
+      border: 1px solid var(--border-light);
+      background: var(--bg-stone);
+      color: var(--ink-body);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-tab.active {
+      background: var(--bg-navy);
+      color: #ffffff;
+      border-color: var(--bg-navy);
+    }
+    @media (max-width: 640px) {
+      .nav-links { gap: 12px; }
+      .page-wrap, .archive-wrap { padding: 28px 16px 64px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">V</span>VALUS LAB</a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="../index.html#slide-simulator">4대 무료 계산기</a>
+        <a href="../index.html#slide-toolkits">엑셀 툴킷</a>
+        <a href="https://www.threads.net/@valus.insight" target="_blank" rel="noopener noreferrer">스레드</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="archive-wrap">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="../index.html">밸루스 랩</a> &rsaquo; 리서치 브리핑 아카이브
+    </nav>
+    <h1>밸루스 리서치 브리핑 아카이브</h1>
+    <div class="meta-line">
+      누적 22편 · 최종 업데이트 2026-12-05 19:20 KST · 정치 0% · 매수추천 0% · 출처 명기
+    </div>
+
+    <div class="filter-bar" role="tablist" aria-label="분야 필터">
+      <button type="button" class="filter-tab active" data-lane="all">전체 (22)</button>
+      <button type="button" class="filter-tab" data-lane="transit_rail">철도·교통망</button>
+      <button type="button" class="filter-tab" data-lane="real_estate_policy">부동산 정책</button>
+      <button type="button" class="filter-tab" data-lane="housing_supply">수도권 수급</button>
+      <button type="button" class="filter-tab" data-lane="macro_tax_asset">금리·세제·거시</button>
+    </div>
+
+    <section class="archive-grid" id="archive-grid" aria-label="브리핑 목록">
+      <article class="archive-card" data-lane="transit_rail">
+        <div>
+          <div class="related-meta">철도·교통망 · 제민일보 · 2026.12.05</div>
+          <h2><a href="./pt15.html">GTX-A 평택·B 춘천·C 동두천·아산 연장…국토부 &#x27;지자체 부담 추진&#x27;</a></h2>
+          <p>GTX-A·B·C 4곳 연장 발표, 개통 3~5년 밀릴 수 있는 이유. 국토부 조건은 &#x27;지자체 부담&#x27; 금리 4%대 대출로 버틸 기간이 예상보다 훨씬 길어질 수 있어요.</p>
+        </div>
+        <div class="archive-foot">
+          <a href="./pt15.html">심층 리포트 읽기 &rarr;</a>
+          <a href="../index.html?tool=tradeup">취득세·갈아타기 계산</a>
+        </div>
+      </article>
+      <article class="archive-card" data-lane="real_estate_policy">
+        <div>
+          <div class="related-meta">부동산 정책 · 인천뉴스 · 2026.11.30</div>
+          <h2><a href="./pt16.html">인천 부평·주안 국가산업단지, 토지거래허가구역 지정</a></h2>
+          <p>토허제 구역 계약금 3천만 원, 가장 허무하게 묶이는 실수. 인천 부평·주안 산단 지정 후 허가 심사 15영업일과 실거주 2년 요건을 빼먹는 경우예요.</p>
+        </div>
+        <div class="archive-foot">
+          <a href="./pt16.html">심층 리포트 읽기 &rarr;</a>
+          <a href="../index.html?tool=tradeup">취득세·갈아타기 계산</a>
+        </div>
+      </article>
+      <article class="archive-card" data-lane="real_estate_policy">
+        <div>
+          <div class="related-meta">부동산 정책 · 금융권 공시·보도 · 2026.12.05</div>
+          <h2><a href="./pt17.html">지방 주담대 스트레스 DSR 3단계 유예, 12월 31일 종료 임박</a></h2>
+          <p>지방 주담대 스트레스 DSR 유예, 12월 31일 종료까지 26일. 금리가 1.5%로 오르면 연봉 8,000만 기준 한도가 3~4천만 원 줄어듭니다.</p>
+        </div>
+        <div class="archive-foot">
+          <a href="./pt17.html">심층 리포트 읽기 &rarr;</a>
+          <a href="../index.html?tool=dsr">DSR 한도 계산</a>
+        </div>
+      </article>
+      <article class="archive-card" data-lane="housing_supply">
+        <div>
+          <div class="related-meta">수도권 수급 · 한국경제 · 2026.10.19</div>
+          <h2><a href="./pt18.html">11월 전국 1.2만가구 집들이…수도권 입주물량 49% 급감</a></h2>
+          <p>수도권 새 아파트 입주가 한 달 새 49% 급감했습니다. 입주장 급매 전세가 사라지면 기존 단지 재계약 호가가 바로 올라가기 쉬워요.</p>
+        </div>
+        <div class="archive-foot">
+          <a href="./pt18.html">심층 리포트 읽기 &rarr;</a>
+          <a href="../index.html?tool=rent">전세 vs 월세 비교</a>
+        </div>
+      </article>
+      <article class="archive-card" data-lane="housing_supply">
+        <div>
+          <div class="related-meta">수도권 수급 · 스마트투데이 · 2026.11.17</div>
+          <h2><a href="./pt19.html">올 3분기 서울 아파트 거래량 &#x27;뚝&#x27;…전국 부동산 거래량 22% 감소</a></h2>
+          <p>전국 부동산 거래량 22% 급감. 이때 갈아타기 최악의 순서. 살 집부터 덜컥 계약하면 잔금 압박에 내 집 호가를 3~5천만 원씩 깎게 됩니다.</p>
+        </div>
+        <div class="archive-foot">
+          <a href="./pt19.html">심층 리포트 읽기 &rarr;</a>
+          <a href="../index.html?tool=tradeup">취득세·갈아타기 계산</a>
+        </div>
+      </article>
+      <article class="archive-card" data-lane="macro_tax_asset">
+        <div>
+          <div class="related-meta">금리·세제·거시 · 국세청·금융권 안내 · 2026.12.05</div>
+          <h2><a href="./pt20.html">연금저축 600만·IRP 900만·ISA 만기전환 300만, 12월 31일 마감</a></h2>
+          <p>12월 31일 딱 하루 지나면 최대 198만 원 환급이 증발합니다. 연금저축 600만 + IRP 300만, ISA 만기 전환 300만 합산. 총급여 5,500만 기준 16.5%죠.</p>
+        </div>
+        <div class="archive-foot">
+          <a href="./pt20.html">심층 리포트 읽기 &rarr;</a>
+          <a href="../index.html?tool=tax">연말정산·절세 시뮬레이터</a>
+        </div>
+      </article>
+      <article class="archive-card" data-lane="transit_rail">
+        <div>
+          <div class="related-meta">철도·교통망 · KBS 뉴스 · 2026.12.04</div>
+          <h2><a href="./pt11.html">GTX-D·E·F에 21조 투입…103조 규모 국가철도망 계획안 공개</a></h2>
+          <p>GTX-D·E·F 10년 철도망 공개 21조 대규모 예산이 발표됐지만 민자 조달·예타 통과가 1차 관문 호재 선반영 1억 뛴 곳 추격보다 착공 확정 구간 체크가 먼저야</p>
+        </div>
+        <div class="archive-foot">
+          <a href="./pt11.html">심층 리포트 읽기 &rarr;</a>
+          <a href="../index.html?tool=dsr">DSR 한도 계산</a>
+        </div>
+      </article>
+      <article class="archive-card" data-lane="real_estate_policy">
+        <div>
+          <div class="related-meta">부동산 정책 · 데일리하우징 · 2026.11.30</div>
+          <h2><a href="./pt12.html">토지거래허가구역, 국토부가 구·동 단위로 직접 묶는다…땅값 &#x27;전국 평균 1.3배&#x27; 기준</a></h2>
+          <p>토허제 땅값 1.3배 동 단위 지정 이제 국토부가 구·동 단위로 직접 허가구역을 묶을 수 있네 과열 동네는 2년 실거주 허들로 갭매수 막히고 거래 30% 급감</p>
+        </div>
+        <div class="archive-foot">
+          <a href="./pt12.html">심층 리포트 읽기 &rarr;</a>
+          <a href="../index.html?tool=tradeup">취득세·갈아타기 계산</a>
+        </div>
+      </article>
+      <article class="archive-card" data-lane="housing_supply">
+        <div>
+          <div class="related-meta">수도권 수급 · 이코노미퀸 · 2026.11.10</div>
+          <h2><a href="./pt13.html">동북권은 &#x27;사자&#x27; 동남권은 &#x27;팔자&#x27; … 매매수급지수 격차 13년 8개월 만에 &#x27;최대&#x27;</a></h2>
+          <p>서울 동북 vs 동남 13년 최대차 강남권은 매물 쌓이며 관망인데 9억 이하 실수요 권역은 매수세 서울 평균만 보고 1억 놓치기보다 내 예산 구간 수급을 따로 봐야 해</p>
+        </div>
+        <div class="archive-foot">
+          <a href="./pt13.html">심층 리포트 읽기 &rarr;</a>
+          <a href="../index.html?tool=tradeup">취득세·갈아타기 계산</a>
+        </div>
+      </article>
+      <article class="archive-card" data-lane="macro_tax_asset">
+        <div>
+          <div class="related-meta">금리·세제·거시 · 연합뉴스 · 2026.12.02</div>
+          <h2><a href="./pt14.html">달러 강세에도 원/달러 환율 보합권…원/엔 또 최저치</a></h2>
+          <p>원·엔 환율 900원대 최저 구간 원화 대비 엔화가 바닥권이라 환전·일본 ETF 관심이 2배 늘었네 다만 일본 금리 0.5% 변수로 반등 예측 어려워 3회 분할이 안전</p>
+        </div>
+        <div class="archive-foot">
+          <a href="./pt14.html">심층 리포트 읽기 &rarr;</a>
+          <a href="../index.html?tool=tax">연말정산·절세 시뮬레이터</a>
+        </div>
+      </article>
+      <article class="archive-card" data-lane="transit_rail">
+        <div>
+          <div class="related-meta">철도·교통망 · 전자신문 · 2026.12.05</div>
+          <h2><a href="./pt01.html">여주시 잇는 GTX-D 철도망 계획안 반영…수도권 접근성 개선 추진</a></h2>
+          <p>여주 GTX-D 반영, 착공까지 7년+ 철도는 계획·예타·착공 3단계야 발표 직후 호가만 보고 쫓으면 자금이 10년 가까이 묶이기 쉬워</p>
+        </div>
+        <div class="archive-foot">
+          <a href="./pt01.html">심층 리포트 읽기 &rarr;</a>
+          <a href="../index.html?tool=rent">전세 vs 월세 비교</a>
+        </div>
+      </article>
+      <article class="archive-card" data-lane="transit_rail">
+        <div>
+          <div class="related-meta">철도·교통망 · 에너지경제신문 · 2026.12.04</div>
+          <h2><a href="./pt02.html">경기남부 420만 시민 숙원 풀리나…경기남부광역철도 국가철도망 계획안 반영</a></h2>
+          <p>경기남부광역철도 420만 계획 반영 배후 수요는 탄탄한데 개통까지 최소 8~10년 걸리는 장기 변수야 이미 호가에 선반영됐는지부터 봐</p>
+        </div>
+        <div class="archive-foot">
+          <a href="./pt02.html">심층 리포트 읽기 &rarr;</a>
+          <a href="../index.html?tool=dsr">DSR 한도 계산</a>
+        </div>
+      </article>
+      <article class="archive-card" data-lane="transit_rail">
+        <div>
+          <div class="related-meta">철도·교통망 · 네이버 프리미엄콘텐츠 · 2026.12.05</div>
+          <h2><a href="./pt03.html">5차 국가철도망에 GTX-D·E는 올랐는데 남동 제2경인선은 ‘이월’</a></h2>
+          <p>GTX-D·E 반영 vs 제2경인선 이월 남동 지수 -0.58% (12.05) 같은 5년 계획도 반영·이월로 단지 온도 차가 2배 갈렸네 이월 구간은 실망 매물부터 체크</p>
+        </div>
+        <div class="archive-foot">
+          <a href="./pt03.html">심층 리포트 읽기 &rarr;</a>
+          <a href="../index.html?tool=rent">전세 vs 월세 비교</a>
+        </div>
+      </article>
+      <article class="archive-card" data-lane="real_estate_policy">
+        <div>
+          <div class="related-meta">부동산 정책 · 연합뉴스TV · 2026.11.29</div>
+          <h2><a href="./pt04.html">분당 재건축 선도지구 &quot;재초환 폐지해야&quot; 성명</a></h2>
+          <p>분당 선도지구 재초환·분담금 3억 재건축은 용적률보다 결국 공사비·분담금·10년 거주 시계야 현금 3억 여력 없으면 버티기 빡세</p>
+        </div>
+        <div class="archive-foot">
+          <a href="./pt04.html">심층 리포트 읽기 &rarr;</a>
+          <a href="../index.html?tool=tradeup">취득세·갈아타기 계산</a>
+        </div>
+      </article>
+      <article class="archive-card" data-lane="real_estate_policy">
+        <div>
+          <div class="related-meta">부동산 정책 · 매일일보 · 2026.11.30</div>
+          <h2><a href="./pt05.html">인천 부평구, 청천동·십정동 217필지 토지거래허가구역 지정</a></h2>
+          <p>부평 217필지 토허제 2년 실거주 허가구역 묶이면 2년 실거주로 갭투자 빠지고 거래 50% 급감 실수요자에겐 협상 여지 생겨</p>
+        </div>
+        <div class="archive-foot">
+          <a href="./pt05.html">심층 리포트 읽기 &rarr;</a>
+          <a href="../index.html?tool=dsr">DSR 한도 계산</a>
+        </div>
+      </article>
+      <article class="archive-card" data-lane="real_estate_policy">
+        <div>
+          <div class="related-meta">부동산 정책 · 뉴스토마토 · 2026.12.03</div>
+          <h2><a href="./pt06.html">국토연구원 &quot;부동산 정책 분석에 통합DB 필요&quot;…주택소유자 통계 이달 말 공개</a></h2>
+          <p>주택소유자 통계 12월 말 공개 외지인 10% vs 30% (12.03) 통합DB로 외지인·다주택 비중이 숫자로 쫙 드러나는 구간이야 실거주 70% 넘는 곳이 하방 강해</p>
+        </div>
+        <div class="archive-foot">
+          <a href="./pt06.html">심층 리포트 읽기 &rarr;</a>
+          <a href="../index.html?tool=tradeup">취득세·부대비용 계산</a>
+        </div>
+      </article>
+      <article class="archive-card" data-lane="housing_supply">
+        <div>
+          <div class="related-meta">수도권 수급 · KBS 뉴스 · 2026.12.03</div>
+          <h2><a href="./pt07.html">지난달 서울 아파트 거래량 176%↑…10·15 대책 전후 ‘막차 타기’</a></h2>
+          <p>서울 아파트 거래량 176% 급증 대책 전후 막차 (KBS · 12.03) 규제 직전 쏠린 거래 뒤에는 보통 2~3개월 숨 고르기가 와 이제 매물 10% 쌓이는지 봐야 해</p>
+        </div>
+        <div class="archive-foot">
+          <a href="./pt07.html">심층 리포트 읽기 &rarr;</a>
+          <a href="../index.html?tool=tradeup">취득세·갈아타기 계산</a>
+        </div>
+      </article>
+      <article class="archive-card" data-lane="housing_supply">
+        <div>
+          <div class="related-meta">수도권 수급 · 뉴스투데이 · 2026.11.20</div>
+          <h2><a href="./pt08.html">서울 전셋값 오름폭, 매매의 4배…수도권 입주물량 &#x27;반토막&#x27;</a></h2>
+          <p>서울 전세 오름폭, 매매의 4배 수도권 입주 50% 급감 (뉴스투데이) 입주 물량 반토막에 전세 뛰면 전세가율 60%선이 하방을 받쳐 2년 재계약 세입자 체감이 커</p>
+        </div>
+        <div class="archive-foot">
+          <a href="./pt08.html">심층 리포트 읽기 &rarr;</a>
+          <a href="../index.html?tool=rent">전세 vs 월세 비교</a>
+        </div>
+      </article>
+      <article class="archive-card" data-lane="macro_tax_asset">
+        <div>
+          <div class="related-meta">금리·세제·거시 · 여성신문 · 2026.12.05</div>
+          <h2><a href="./pt09.html">원·달러 환율, 장중 1314원대까지 하락… 2년2개월 만에 최저</a></h2>
+          <p>원·달러 환율 1,314원대 하락 2년 2개월 최저 (12.05 보도) 국내 수입 물가엔 숨통이 트인데 미국주식 직투 계좌는 환율 타격 원화 vs 달러 분할 전략이 갈려</p>
+        </div>
+        <div class="archive-foot">
+          <a href="./pt09.html">심층 리포트 읽기 &rarr;</a>
+          <a href="../index.html?tool=tax">연말정산·절세 시뮬레이터</a>
+        </div>
+      </article>
+      <article class="archive-card" data-lane="macro_tax_asset">
+        <div>
+          <div class="related-meta">금리·세제·거시 · Chosunbiz · 2026.11.26</div>
+          <h2><a href="./pt10.html">한국은행, 기준금리 연 3% → 3.25% 인상… &quot;물가 높고 성장세 강해&quot;</a></h2>
+          <p>한은 기준금리 3.0% -&gt; 3.25% 인상 0.25%p 올라도 4억 대출 기준 1년 이자가 100만 원 가까이 뛰어 DSR 한도까지 같이 쪼그라들어</p>
+        </div>
+        <div class="archive-foot">
+          <a href="./pt10.html">심층 리포트 읽기 &rarr;</a>
+          <a href="../index.html?tool=dsr">DSR 한도 계산</a>
+        </div>
+      </article>
+      <article class="archive-card" data-lane="real_estate_policy">
+        <div>
+          <div class="related-meta">부동산 정책 · incheonin.com · 2026.11.30</div>
+          <h2><a href="./rss_21.html">부평·주안 국가산업단지, 토지거래허가구역 지정</a></h2>
+          <p>최신 발표 헤드라인 기준으로 일정·적용 대상·자금 조건 변화를 확인하세요.</p>
+        </div>
+        <div class="archive-foot">
+          <a href="./rss_21.html">심층 리포트 읽기 &rarr;</a>
+          <a href="../index.html?tool=tradeup">취득세·갈아타기 계산</a>
+        </div>
+      </article>
+      <article class="archive-card" data-lane="transit_rail">
+        <div>
+          <div class="related-meta">철도·교통망 · 기호일보 · 2026.12.05</div>
+          <h2><a href="./rss_22.html">여주 GTX-D 시대 열린다… 수도권 동남부 새로운 성장 거점 도약</a></h2>
+          <p>최신 발표 헤드라인 기준으로 일정·적용 대상·자금 조건 변화를 확인하세요.</p>
+        </div>
+        <div class="archive-foot">
+          <a href="./rss_22.html">심층 리포트 읽기 &rarr;</a>
+          <a href="../index.html?tool=dsr">DSR 한도 계산</a>
+        </div>
+      </article>
+    </section>
+
+    <footer class="disclaimer">
+      밸루스 랩 리서치 아카이브는 공개 보도와 공식 제도·세율을 바탕으로 객관적 조건별 참고 기준을 제공합니다.
+      특정 매물·종목의 매수 추천이 아니며, 모든 시뮬레이터 계산은 100% 브라우저 로컬에서 실행됩니다.
+      · <a href="../index.html">메인으로 돌아가기</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../terms.html">이용약관</a>
+    </footer>
+  </main>
+
+  <script>
+    document.querySelectorAll('.filter-tab').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var lane = btn.getAttribute('data-lane');
+        document.querySelectorAll('.filter-tab').forEach(function (b) {
+          b.classList.toggle('active', b === btn);
+        });
+        document.querySelectorAll('.archive-card').forEach(function (card) {
+          card.style.display = (lane === 'all' || card.getAttribute('data-lane') === lane) ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
