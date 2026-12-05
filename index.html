@@ -21,6 +21,9 @@
   <meta name="twitter:image" content="https://suw0ne.github.io/valus-lab/og-cover.png" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <link rel="canonical" href="https://suw0ne.github.io/valus-lab/" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 
@@ -535,6 +538,211 @@
     }
     .slide-navy .slide-head h2 { color: var(--ink-on-dark); }
     .slide-navy .slide-head p { color: var(--ink-on-dark-muted); }
+
+    /* 슬라이드 2: VALUS BRIEF 호갱노노형 실시간 부동산·철도·경제 브리핑 피드 */
+    .brief-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .brief-filter-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .brief-filter-btn {
+      background: transparent;
+      border: 0;
+      border-radius: 7px;
+      padding: 9px 14px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--ink-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+    }
+    .brief-filter-btn.active {
+      background: var(--ink-primary);
+      color: #ffffff;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .brief-filter-btn:hover:not(.active) {
+        background: var(--bg-stone);
+        color: var(--ink-primary);
+      }
+    }
+    .brief-search-wrap {
+      flex: 1 1 240px;
+      max-width: 320px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .brief-search-input {
+      width: 100%;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-primary);
+      transition: border-color var(--dur-fast) var(--ease-out);
+    }
+    .brief-search-input:focus-visible { border-color: var(--accent); }
+    .brief-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 820px) {
+      .brief-grid { grid-template-columns: 1fr; }
+    }
+    .brief-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      min-width: 0;
+      transition: border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .brief-card:hover {
+        border-color: var(--border-strong);
+        border-left-color: var(--accent);
+        transform: translateY(-2px);
+      }
+    }
+    .brief-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 8px;
+    }
+    .brief-cat {
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .brief-card h3 {
+      font-size: var(--text-body);
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+    .brief-summary {
+      font-size: var(--text-sm);
+      color: var(--ink-body);
+      line-height: 1.6;
+    }
+    .brief-checkpoint {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-light);
+    }
+    .brief-checkpoint summary {
+      cursor: pointer;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--ink-primary);
+      list-style: none;
+    }
+    .brief-checkpoint summary::-webkit-details-marker { display: none; }
+    .brief-checkpoint p {
+      margin-top: 6px;
+      font-size: var(--text-sm);
+      color: var(--ink-body);
+      line-height: 1.6;
+    }
+    .brief-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+    }
+    .brief-tool-btn {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      font-size: var(--text-sm);
+      font-weight: 800;
+      color: var(--accent);
+      cursor: pointer;
+      transition: color var(--dur-fast) var(--ease-out);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .brief-tool-btn:hover { color: var(--accent-hover); text-decoration: underline; }
+    }
+    .brief-more-wrap {
+      margin-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brief-count-note {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .brief-more-btn {
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 10px 18px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .brief-more-btn:hover { background: var(--bg-paper); border-color: var(--ink-primary); }
+    }
+    .ad-zone[hidden] { display: none; }
+    .ad-zone { margin: 28px 0 0; min-height: 90px; }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: var(--ink-primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .footer-links a:hover { color: var(--accent); text-decoration: underline; }
+    }
 
     /* 슬라이드 2: 인터랙티브 의사결정 시뮬레이터 (세그먼트 탭 + 슬라이딩 인디케이터) */
     .seg-tabs-wrap {
@@ -1512,6 +1720,7 @@
       <nav aria-label="주요 섹션 이동">
         <ul class="nav-links">
           <li><a href="#slide-cover" data-slide-link="slide-cover">소개</a></li>
+          <li><a href="#slide-brief" data-slide-link="slide-brief">브리핑</a></li>
           <li><a href="#slide-simulator" data-slide-link="slide-simulator">시뮬레이터</a></li>
           <li><a href="#slide-methodology" data-slide-link="slide-methodology">분석 기준</a></li>
           <li><a href="#slide-toolkits" data-slide-link="slide-toolkits">엑셀 툴킷</a></li>
@@ -1572,7 +1781,63 @@
       </div>
     </section>
 
-    <!-- 슬라이드 2: 4대 인터랙티브 금융 시뮬레이터 -->
+    <!-- 슬라이드 2: VALUS BRIEF 실시간 부동산 정책·철도·경제 브리핑 (호갱노노형 리서치 피드) -->
+    <section id="slide-brief" class="slide slide-stone" data-slide-title="브리핑">
+      <div class="slide-inner">
+        <div class="slide-head reveal">
+          <h2>오늘의 부동산 정책·철도·수급 핵심 브리핑</h2>
+          <p>정치 논평 없이 발표된 철도 노선, 대출·세제, 입주물량, 거시 지표를 실수요자 관점으로 정리해 시뮬레이터와 바로 연결합니다.</p>
+        </div>
+
+        <div class="brief-controls reveal">
+          <div class="brief-filter-group" role="tablist" aria-label="브리핑 분야 필터">
+            <button type="button" class="brief-filter-btn active" role="tab" aria-selected="true" data-lane="all" onclick="setBriefLane('all', this)">전체</button>
+            <button type="button" class="brief-filter-btn" role="tab" aria-selected="false" data-lane="transit_rail" onclick="setBriefLane('transit_rail', this)">철도·교통망</button>
+            <button type="button" class="brief-filter-btn" role="tab" aria-selected="false" data-lane="real_estate_policy" onclick="setBriefLane('real_estate_policy', this)">부동산 정책</button>
+            <button type="button" class="brief-filter-btn" role="tab" aria-selected="false" data-lane="housing_supply" onclick="setBriefLane('housing_supply', this)">수도권 수급</button>
+            <button type="button" class="brief-filter-btn" role="tab" aria-selected="false" data-lane="macro_tax_asset" onclick="setBriefLane('macro_tax_asset', this)">금리·세제·거시</button>
+          </div>
+          <div class="brief-search-wrap">
+            <label class="sr-only" for="brief-search">브리핑 키워드 검색</label>
+            <input type="search" id="brief-search" name="brief_search" class="brief-search-input" placeholder="GTX, 토지거래허가, 전세, 금리 검색…" autocomplete="off" oninput="renderBriefings()" />
+          </div>
+        </div>
+
+        <div class="brief-grid reveal" id="brief-grid" aria-live="polite">
+          <!-- 초기 정적 렌더링(SEO/GEO 크롤러 및 오프라인 즉시 표시) -->
+          <article class="brief-card">
+            <div>
+              <div class="brief-meta"><span class="brief-cat">철도·교통망</span><span>전자신문 · 2026.12.05</span></div>
+              <h3>여주시 잇는 GTX-D 철도망 계획안 반영…수도권 접근성 개선 추진</h3>
+              <p class="brief-summary">철도는 계획·예타·착공 3단계입니다. 발표 직후 호가만 쫓기보다 예타 통과와 착공 고시 일정, 전세가율 버팀목을 함께 확인해야 합니다.</p>
+            </div>
+            <div class="brief-foot">
+              <button type="button" class="brief-tool-btn" onclick="jumpToSimulator('dsr')">DSR 한도 바로 계산 →</button>
+            </div>
+          </article>
+          <article class="brief-card">
+            <div>
+              <div class="brief-meta"><span class="brief-cat">수도권 수급</span><span>KBS 뉴스 · 2026.12.03</span></div>
+              <h3>지난달 서울 아파트 거래량 176%↑…10·15 대책 전후 ‘막차 타기’</h3>
+              <p class="brief-summary">규제 시행 직전 막차 거래는 거래량 착시를 만들기 쉽습니다. 호가 추격 전 스트레스 DSR 기준 대출 한도와 갈아타기 매몰비용부터 점검하세요.</p>
+            </div>
+            <div class="brief-foot">
+              <button type="button" class="brief-tool-btn" onclick="jumpToSimulator('tradeup')">취득세·부대비용 계산 →</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="brief-more-wrap reveal">
+          <span class="brief-count-note" id="brief-count-note">정치 0% · 매수추천 0% · 출처 명기 자동 업데이트</span>
+          <button type="button" class="brief-more-btn" id="brief-more-btn" hidden onclick="toggleBriefExpand()">전체 브리핑 펼치기</button>
+        </div>
+
+        <!-- 향후 Google AdSense / Kakao AdFit 심사 승인 후 활성화 전용 슬롯 (승인 전 비노출) -->
+        <aside class="ad-zone" data-ad-slot="valus-brief-mid" hidden aria-label="스폰서 영역"></aside>
+      </div>
+    </section>
+
+    <!-- 슬라이드 3: 4대 인터랙티브 금융 시뮬레이터 -->
     <section id="slide-simulator" class="slide slide-paper" data-slide-title="시뮬레이터">
       <div class="slide-inner">
         <div class="slide-head reveal">
@@ -2140,9 +2405,13 @@
 
       <div class="footer-meta">
         <div class="footer-disclaimer">
-          본 시뮬레이터는 객관적 조건별 자금 계획 참고 도구이며 특정 매물·금융상품 추천이나 투자 권유가 아닙니다. 최종 대출 한도와 세액은 금융기관 및 전문가 확인이 필요합니다. 모든 입력값은 사용자 브라우저 내에서만 100% 로컬 처리됩니다.
+          본 시뮬레이터와 브리핑은 객관적 조건별 자금 계획 참고 도구이며 특정 매물·금융상품 추천이나 투자 권유가 아닙니다. 최종 대출 한도와 세액은 금융기관 및 전문가 확인이 필요합니다. 모든 입력값은 사용자 브라우저 내에서만 100% 로컬 처리됩니다.
         </div>
-        <div translate="no">© 2026 VALUS LAB</div>
+        <div class="footer-links">
+          <a href="./privacy.html">개인정보처리방침</a>
+          <a href="./terms.html">이용약관·면책</a>
+          <span translate="no">© 2026 VALUS LAB</span>
+        </div>
       </div>
     </div>
   </footer>
@@ -2154,7 +2423,7 @@
         <path d="M4 10L8 6L12 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
       </svg>
     </button>
-    <span class="deck-nav-label" id="deck-status" title="1 / 6 · 소개">1/6</span>
+    <span class="deck-nav-label" id="deck-status" title="1 / 7 · 소개">1/7</span>
     <button type="button" class="deck-nav-btn" id="deck-next" aria-label="다음 슬라이드로 이동" onclick="stepSlide(1)">
       <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
         <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
@@ -3047,6 +3316,115 @@
         stepSlide(-1);
       }
     });
+
+    // VALUS BRIEF 실시간 브리핑 피드 로더 및 필터 (briefings.json 연동)
+    let briefItems = [];
+    let briefActiveLane = 'all';
+    let briefExpanded = false;
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function setBriefLane(lane, btn) {
+      briefActiveLane = lane;
+      briefExpanded = false;
+      document.querySelectorAll('.brief-filter-btn').forEach(function (b) {
+        const isAct = b === btn;
+        b.classList.toggle('active', isAct);
+        b.setAttribute('aria-selected', isAct ? 'true' : 'false');
+      });
+      renderBriefings();
+    }
+
+    function toggleBriefExpand() {
+      briefExpanded = !briefExpanded;
+      renderBriefings();
+    }
+
+    function renderBriefings() {
+      const grid = document.getElementById('brief-grid');
+      const countNote = document.getElementById('brief-count-note');
+      const moreBtn = document.getElementById('brief-more-btn');
+      if (!grid || !briefItems.length) return;
+
+      const qInput = document.getElementById('brief-search');
+      const kw = qInput ? qInput.value.trim().toLowerCase() : '';
+      const filtered = briefItems.filter(function (it) {
+        if (briefActiveLane !== 'all' && it.lane !== briefActiveLane) return false;
+        if (kw) {
+          const hay = (it.headline + ' ' + it.summary + ' ' + it.category + ' ' + it.source).toLowerCase();
+          if (hay.indexOf(kw) === -1) return false;
+        }
+        return true;
+      });
+
+      const limit = briefExpanded ? filtered.length : 6;
+      const visible = filtered.slice(0, limit);
+
+      if (!visible.length) {
+        grid.innerHTML = '<article class="brief-card"><div><h3>검색 조건에 맞는 브리핑이 없습니다</h3><p class="brief-summary">다른 키워드나 전체 탭을 선택해 최신 정책·철도·수급 브리핑을 확인해 보세요.</p></div></article>';
+      } else {
+        grid.innerHTML = visible.map(function (it) {
+          const toolId = resolveTabId(it.tool) || 'dsr';
+          return '<article class="brief-card">' +
+            '<div>' +
+              '<div class="brief-meta">' +
+                '<span class="brief-cat">' + escapeHtml(it.category) + '</span>' +
+                '<span>' + escapeHtml(it.source) + ' · ' + escapeHtml(it.date) + '</span>' +
+              '</div>' +
+              '<h3>' + escapeHtml(it.headline) + '</h3>' +
+              '<p class="brief-summary">' + escapeHtml(it.summary) + '</p>' +
+              '<details class="brief-checkpoint">' +
+                '<summary>실무 체크포인트 보기</summary>' +
+                '<p>' + escapeHtml(it.checkpoint) + '</p>' +
+              '</details>' +
+            '</div>' +
+            '<div class="brief-foot">' +
+              '<button type="button" class="brief-tool-btn" onclick="jumpToSimulator(\'' + toolId + '\')">' + escapeHtml(it.tool_label || '시뮬레이터로 계산') + ' →</button>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+      }
+
+      if (countNote) {
+        countNote.textContent = '총 ' + filtered.length + '건 브리핑 표시 · 정치 0% · 매수추천 0% · 출처 명기';
+      }
+      if (moreBtn) {
+        if (filtered.length > 6) {
+          moreBtn.hidden = false;
+          moreBtn.textContent = briefExpanded ? '주요 6건만 보기' : '전체 ' + filtered.length + '건 펼치기';
+        } else {
+          moreBtn.hidden = true;
+        }
+      }
+    }
+
+    (function loadBriefingsFeed() {
+      if (typeof fetch !== 'function') return;
+      fetch('./briefings.json', { cache: 'no-cache' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (data && Array.isArray(data.items) && data.items.length) {
+            briefItems = data.items;
+            renderBriefings();
+          }
+        })
+        .catch(function () {});
+    })();
+
+    // PWA 서비스 워커 등록 (HTTPS 및 로컬 개발 환경)
+    (function registerPwaSw() {
+      try {
+        if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost')) {
+          navigator.serviceWorker.register('./sw.js').catch(function () {});
+        }
+      } catch (e) {}
+    })();
 
     calcDSR();
     calcTradeup();
