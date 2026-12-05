@@ -3,23 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>밸루스 랩 | 2026 내집마련 DSR · 갈아타기 · 전월세 · 연말정산·ISA 절세 무료 계산기</title>
-  <meta name="description" content="2026 스트레스 DSR 3단계 주담대 한도, 갈아타기 취득세·중개수수료, 전세 vs 월세 기회비용, 직장인 연말정산·연금저축·IRP·ISA 절세 환급액을 10초 만에 계산하는 무료 금융 시뮬레이터입니다." />
-  <meta property="og:title" content="밸루스 랩 | 2026 수도권 내집마련·갈아타기·절세 무료 계산기" />
-  <meta property="og:description" content="연봉과 보유 현금만 넣으면 스트레스 DSR 3단계 매수 상한가, 취득세·복비, 전월세 기회비용, 연말정산·연금저축·IRP·ISA 절세 환급액을 100% 브라우저 로컬에서 즉시 계산합니다." />
+  <meta name="theme-color" content="#ffffff" />
+  <title>VALUS 밸루스 랩 | 2026 내집마련 DSR · 갈아타기 · 전월세 · 연말정산 절세 시뮬레이터</title>
+  <meta name="description" content="2026 스트레스 DSR 3단계 주담대 한도, 갈아타기 취득세·중개수수료, 전세 vs 월세 기회비용, 직장인 연말정산·연금저축·IRP·ISA 절세 환급액을 브라우저에서 10초 만에 계산하는 무료 금융 시뮬레이터입니다." />
+  <meta property="og:title" content="VALUS 밸루스 랩 | 2026 내집마련·갈아타기·절세 시뮬레이터" />
+  <meta property="og:description" content="연봉과 보유 현금만 입력하면 스트레스 DSR 3단계 매수 상한가, 취득세·복비, 전월세 기회비용, 연말정산·ISA 절세 환급액을 브라우저 로컬에서 즉시 계산합니다." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://suw0ne.github.io/valus-lab/" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:image" content="https://suw0ne.github.io/valus-lab/og-cover.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="밸루스 랩 2026 내집마련 DSR · 갈아타기 · 전월세 · 연말정산 절세 무료 계산기" />
+  <meta property="og:image:alt" content="VALUS 밸루스 랩 2026 내집마련 DSR · 갈아타기 · 전월세 · 연말정산 절세 시뮬레이터" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="밸루스 랩 | 2026 수도권 내집마련·갈아타기·절세 무료 계산기" />
-  <meta name="twitter:description" content="스트레스 DSR 3단계 · 취득세 · 전월세 · 연말정산/ISA 100% 브라우저 로컬 무료 계산기" />
+  <meta name="twitter:title" content="VALUS 밸루스 랩 | 2026 내집마련·갈아타기·절세 시뮬레이터" />
+  <meta name="twitter:description" content="스트레스 DSR 3단계 · 취득세 · 전월세 · 연말정산/ISA 100% 브라우저 로컬 무료 시뮬레이터" />
   <meta name="twitter:image" content="https://suw0ne.github.io/valus-lab/og-cover.png" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <link rel="canonical" href="https://suw0ne.github.io/valus-lab/" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
   <!-- Google AI Overviews / Gemini GEO 구조화 데이터 (화면 가시적 콘텐츠와 100% 일치) -->
   <script type="application/ld+json">
   {
@@ -28,17 +32,16 @@
       {
         "@type": "Organization",
         "@id": "https://suw0ne.github.io/valus-lab/#org",
-        "name": "밸루스 랩 (Valus Lab)",
+        "name": "밸루스 랩 (VALUS LAB)",
         "url": "https://suw0ne.github.io/valus-lab/",
         "sameAs": [
-          "https://www.threads.net/@valus.insight",
-          "https://www.youtube.com/@ZeroWon_KR"
+          "https://www.threads.net/@valus.insight"
         ]
       },
       {
         "@type": "WebSite",
         "@id": "https://suw0ne.github.io/valus-lab/#website",
-        "name": "밸루스 랩 (Valus Lab)",
+        "name": "밸루스 랩 (VALUS LAB)",
         "url": "https://suw0ne.github.io/valus-lab/",
         "inLanguage": "ko-KR",
         "publisher": { "@id": "https://suw0ne.github.io/valus-lab/#org" }
@@ -46,12 +49,12 @@
       {
         "@type": "SoftwareApplication",
         "@id": "https://suw0ne.github.io/valus-lab/#app",
-        "name": "밸루스 랩 2026 내집마련 DSR · 갈아타기 · 전월세 · 연말정산 절세 무료 계산기",
+        "name": "밸루스 랩 2026 내집마련 DSR · 갈아타기 · 전월세 · 연말정산 절세 시뮬레이터",
         "applicationCategory": "FinanceApplication",
         "operatingSystem": "Web Browser",
         "inLanguage": "ko-KR",
         "isAccessibleForFree": true,
-        "dateModified": "2026-11-27",
+        "dateModified": "2026-12-05",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
         "publisher": { "@id": "https://suw0ne.github.io/valus-lab/#org" },
         "featureList": [
@@ -110,848 +113,2056 @@
     ]
   }
   </script>
+
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #111a2e;
-      --surface-2: #17233d;
-      --border: #253453;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --primary: #3b82f6;
-      --primary-hover: #2563eb;
-      --accent: #facc15;
-      --good: #22c55e;
-      --warn: #f97316;
-      --danger: #ef4444;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Pretendard', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 48%);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
-    }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; }
-    header {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 12px; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 24px;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .logo-badge {
-      background: linear-gradient(135deg, #2563eb, #60a5fa); color: #fff;
-      font-weight: 800; font-size: 14px; padding: 6px 12px; border-radius: 999px;
-      letter-spacing: 0.04em;
-    }
-    .brand h1 { font-size: 20px; font-weight: 800; }
-    .header-sub { font-size: 13px; color: var(--muted); }
-    .privacy-pill {
-      font-size: 12px; font-weight: 700; color: #93c5fd;
-      background: rgba(37, 99, 235, 0.14); border: 1px solid rgba(59, 130, 246, 0.35);
-      padding: 6px 12px; border-radius: 999px; white-space: nowrap;
+      /* 밸루스 코퍼레이트 디자인 토큰 (라이트 아키텍처 + 이그제큐티브 네이비) */
+      --bg-paper: #ffffff;
+      --bg-stone: #f4f6fa;
+      --bg-navy: #0b1324;
+      --bg-navy-elevated: #13203b;
+      --ink-primary: #0f172a;
+      --ink-body: #334155;
+      --ink-muted: #475569;
+      --ink-on-dark: #f8fafc;
+      --ink-on-dark-muted: #cbd5e1;
+      --border-light: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --border-dark: rgba(255, 255, 255, 0.14);
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --accent-sky: #60a5fa;
+      --status-good-bg: rgba(16, 185, 129, 0.14);
+      --status-good-ink: #6ee7b7;
+      --status-good-border: rgba(16, 185, 129, 0.35);
+      --status-warn-bg: rgba(239, 68, 68, 0.16);
+      --status-warn-ink: #fca5a5;
+      --status-warn-border: rgba(239, 68, 68, 0.38);
+
+      /* 타이포그래피 3단계 본문 규율 (Hero H1 및 브랜드 워드마크 예외) */
+      --font-sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      --text-heading: clamp(1.75rem, 2.8vw, 2.375rem);
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+
+      /* 모션 토큰 (Emil Kowalski 커브) */
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+      --dur-fast: 140ms;
+      --dur-ui: 210ms;
+      --dur-reveal: 520ms;
+
+      --container: 1120px;
+      --header-h: 68px;
     }
 
-    .tabs {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 20px;
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      color-scheme: light;
+      scroll-behavior: smooth;
+      font-family: var(--font-sans);
+      color: var(--ink-primary);
+      background-color: var(--bg-paper);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    @media (pointer: fine) {
+      html { overscroll-behavior: none; }
+    }
+
+    body {
+      font-size: var(--text-body);
+      line-height: 1.65;
+      color: var(--ink-body);
+      background-color: var(--bg-paper);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: rgba(29, 78, 216, 0.12);
+    }
+
+    /* 접근성 스킵 링크 및 포커스 링 */
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 2000;
+      background: var(--ink-primary);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform var(--dur-fast) var(--ease-out);
+    }
+    .skip-link:focus-visible {
+      top: 12px;
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    button, a, input, select {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 상단 PPT 진행률 바 (GPU transform 전용) */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 1100;
+      background: transparent;
+      pointer-events: none;
+    }
+    .scroll-progress-fill {
+      width: 100%;
+      height: 100%;
+      background: var(--accent);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+
+    /* 고정 코퍼레이트 헤더 (y=0 투명 블리드 -> 스크롤 시 표면 분리) */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-h);
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0);
+      border-bottom: 1px solid transparent;
+      transition: background-color var(--dur-ui) var(--ease-out), border-color var(--dur-ui) var(--ease-out), backdrop-filter var(--dur-ui) var(--ease-out);
+    }
+    .site-header.scrolled {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom-color: var(--border-light);
+    }
+    .header-inner {
+      max-width: var(--container);
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink-primary);
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--ink-primary);
+      color: #ffffff;
+      border-radius: 7px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      white-space: nowrap;
+      transition: color var(--dur-fast) var(--ease-out);
+    }
+    .nav-links a.active,
+    .nav-links a:focus-visible {
+      color: var(--ink-primary);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .nav-links a:hover { color: var(--ink-primary); }
+    }
+    .header-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--ink-primary);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+    }
+    .header-action:active { transform: scale(0.98); }
+    @media (hover: hover) and (pointer: fine) {
+      .header-action:hover {
+        border-color: var(--ink-primary);
+        background: var(--bg-stone);
+      }
+    }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .header-inner { padding: 0 18px; }
+    }
+
+    /* PPT 슬라이드 공통 레이아웃 */
+    .slide {
+      position: relative;
+      width: 100%;
+      scroll-margin-top: calc(var(--header-h) + 16px);
+      padding: clamp(4.75rem, 9vh, 7.5rem) 0;
+    }
+    .slide-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    @media (max-width: 640px) {
+      .slide-inner { padding: 0 18px; }
+    }
+    .slide-paper { background: var(--bg-paper); }
+    .slide-stone {
+      background: var(--bg-stone);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+    .slide-navy {
+      background: var(--bg-navy);
+      color: var(--ink-on-dark);
+    }
+
+    /* 스크롤 연동 PPT 리빌 모션 (히어로 제외 하단 슬라이드 적용) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 55ms; }
+    .reveal-delay-2 { transition-delay: 110ms; }
+    .reveal-delay-3 { transition-delay: 165ms; }
+
+    /* 슬라이드 1: 코퍼레이트 키노트 커버 (Full-bleed, 비분할 모뉴멘털 구도) */
+    .slide-cover {
+      min-height: 92dvh;
+      display: flex;
+      align-items: center;
+      padding-top: calc(var(--header-h) + clamp(2.5rem, 6vh, 4.5rem));
+      padding-bottom: clamp(3rem, 6vh, 5rem);
+      background-color: var(--bg-paper);
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+        radial-gradient(ellipse 75% 55% at 50% 0%, rgba(29, 78, 216, 0.07) 0%, rgba(255, 255, 255, 0) 70%);
+      background-size: 64px 64px, 64px 64px, 100% 100%;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .cover-stage {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .cover-title {
+      font-size: clamp(2.35rem, 5.2vw, 4.25rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+      color: var(--ink-primary);
+      max-width: 19ch;
+      text-wrap: balance;
+      margin-bottom: 22px;
+      animation: heroEnter 540ms var(--ease-out) both;
+    }
+    .cover-sub {
+      font-size: var(--text-body);
+      color: var(--ink-body);
+      max-width: 54ch;
+      margin-bottom: 32px;
+      text-wrap: pretty;
+      animation: heroEnter 540ms var(--ease-out) 60ms both;
+    }
+    .cover-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: var(--text-body);
+      font-weight: 700;
+      padding: 15px 28px;
+      border-radius: 10px;
+      border: 0;
+      cursor: pointer;
+      transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+      animation: heroEnter 540ms var(--ease-out) 110ms both;
+    }
+    .cover-cta:active { transform: scale(0.98); }
+    @media (hover: hover) and (pointer: fine) {
+      .cover-cta:hover {
+        background: var(--accent-hover);
+        transform: translateY(-1px);
+      }
+    }
+
+    @keyframes heroEnter {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 커버 하단 와이드 키노트 4대 시뮬레이터 덱 스테이지 */
+    .cover-deck {
+      width: 100%;
+      margin-top: clamp(3rem, 6vh, 4.5rem);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-light);
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(8px);
+      text-align: left;
+      animation: heroEnter 600ms var(--ease-out) 160ms both;
+    }
+    .deck-tile {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      border-right: 1px solid var(--border-light);
+      padding: 24px 22px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: var(--ink-primary);
+      transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+    }
+    .deck-tile:last-child { border-right: 0; }
+    .deck-tile:active { transform: scale(0.99); }
+    @media (hover: hover) and (pointer: fine) {
+      .deck-tile:hover { background: var(--accent-soft); }
+      .deck-tile:hover .deck-tile-arrow { transform: translateX(4px); color: var(--accent); }
+    }
+    .deck-tile-title {
+      font-size: var(--text-body);
+      font-weight: 800;
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .deck-tile-arrow {
+      color: var(--ink-muted);
+      transition: transform var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+    }
+    .deck-tile-desc {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    @media (max-width: 900px) {
+      .cover-deck { grid-template-columns: repeat(2, 1fr); }
+      .deck-tile:nth-child(2) { border-right: 0; }
+      .deck-tile:nth-child(1), .deck-tile:nth-child(2) { border-bottom: 1px solid var(--border-light); }
+    }
+    @media (max-width: 540px) {
+      .cover-deck { grid-template-columns: 1fr; }
+      .deck-tile { border-right: 0; border-bottom: 1px solid var(--border-light); }
+      .deck-tile:last-child { border-bottom: 0; }
+    }
+
+    /* 섹션 헤딩 공통 (3단계 본문 타이포그래피 규율) */
+    .slide-head {
+      margin-bottom: 36px;
+      max-width: 64ch;
+    }
+    .slide-head h2 {
+      font-size: var(--text-heading);
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+      text-wrap: balance;
+      margin-bottom: 12px;
+    }
+    .slide-head p {
+      font-size: var(--text-body);
+      color: var(--ink-body);
+    }
+    .slide-navy .slide-head h2 { color: var(--ink-on-dark); }
+    .slide-navy .slide-head p { color: var(--ink-on-dark-muted); }
+
+    /* 슬라이드 2: 인터랙티브 의사결정 시뮬레이터 (세그먼트 탭 + 슬라이딩 인디케이터) */
+    .seg-tabs-wrap {
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      width: 100%;
+      background: var(--bg-stone);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 5px;
+      margin-bottom: 28px;
+    }
+    .seg-indicator {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      width: calc((100% - 10px) / 4);
+      height: calc(100% - 10px);
+      background: var(--bg-paper);
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(15, 23, 42, 0.05);
+      transition: transform 220ms var(--ease-out);
+      pointer-events: none;
     }
     .tab-btn {
-      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
-      padding: 12px 8px; border-radius: 12px; font-size: 13px; font-weight: 700;
-      cursor: pointer; transition: all 0.18s ease; word-break: keep-all;
+      position: relative;
+      z-index: 1;
+      background: transparent;
+      border: 0;
+      padding: 13px 10px;
+      border-radius: 8px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--ink-muted);
+      cursor: pointer;
+      word-break: keep-all;
+      transition: color var(--dur-fast) var(--ease-out);
     }
-    .tab-btn:hover { border-color: var(--primary); color: var(--text); }
-    .tab-btn.active {
-      background: var(--primary); color: #fff; border-color: var(--primary);
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+    .tab-btn.active { color: var(--ink-primary); }
+    @media (hover: hover) and (pointer: fine) {
+      .tab-btn:hover { color: var(--ink-primary); }
+    }
+    @media (max-width: 680px) {
+      .seg-tabs-wrap {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+      }
+      .seg-indicator { display: none; }
+      .tab-btn.active {
+        background: var(--bg-paper);
+        box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+      }
     }
 
     .panel { display: none; }
-    .panel.active { display: block; }
-    .grid-2 { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; }
-    @media (max-width: 768px) {
-      .grid-2 { grid-template-columns: 1fr; }
-      .tabs { grid-template-columns: repeat(2, 1fr); }
+    .panel.active {
+      display: block;
+      animation: panelSlide 220ms var(--ease-out) both;
+    }
+    @keyframes panelSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      padding: 22px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    .sim-stage {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--bg-paper);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.05);
     }
-    .card h2 { font-size: 17px; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
-    .field { margin-bottom: 14px; }
-    .field label { display: flex; justify-content: space-between; font-size: 13px; color: #cbd5e1; margin-bottom: 6px; font-weight: 600; }
-    .field label span { color: var(--accent); font-weight: 700; }
-    .field input[type="number"], .field select {
-      width: 100%; background: var(--surface-2); border: 1px solid var(--border);
-      color: var(--text); padding: 11px 12px; border-radius: 10px; font-size: 15px; font-weight: 600;
-      outline: none;
+    @media (max-width: 880px) {
+      .sim-stage { grid-template-columns: 1fr; }
     }
-    .field input:focus, .field select:focus { border-color: var(--primary); }
-    .field input[type="range"] { width: 100%; accent-color: var(--primary); margin-top: 6px; }
-    .inline-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-    .kpi-hero {
-      background: linear-gradient(135deg, rgba(37,99,235,0.22), rgba(15,23,42,0.9));
-      border: 1px solid rgba(59,130,246,0.5); border-radius: 14px; padding: 18px; margin-bottom: 14px;
+    .sim-inputs {
+      padding: 32px;
+      background: var(--bg-paper);
+      min-width: 0;
     }
-    .kpi-label { font-size: 12px; color: #93c5fd; font-weight: 700; }
-    .kpi-value { font-size: 30px; font-weight: 900; color: #fff; margin: 4px 0; letter-spacing: -0.02em; }
-    .kpi-sub { font-size: 13px; color: #cbd5e1; }
+    .sim-results {
+      padding: 32px;
+      background: var(--bg-navy);
+      color: var(--ink-on-dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+    @media (max-width: 640px) {
+      .sim-inputs, .sim-results { padding: 22px 18px; }
+    }
 
-    .stat-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+    .pane-title {
+      font-size: var(--text-body);
+      font-weight: 800;
+      color: var(--ink-primary);
+      margin-bottom: 22px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .sim-results .pane-title {
+      color: var(--ink-on-dark);
+      border-bottom-color: var(--border-dark);
+    }
+
+    .field { margin-bottom: 18px; }
+    .field:last-child { margin-bottom: 0; }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-body);
+      margin-bottom: 8px;
+    }
+    .field label .val-echo {
+      color: var(--accent);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .field input[type="number"],
+    .field select {
+      width: 100%;
+      background: var(--bg-stone);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-primary);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: var(--text-body);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+    }
+    .field input[type="number"]:focus-visible,
+    .field select:focus-visible {
+      background: #ffffff;
+      border-color: var(--accent);
+    }
+    .field input[type="range"] {
+      width: 100%;
+      margin-top: 8px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .inline-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .inline-2:last-child { margin-bottom: 0; }
+    .inline-2 .field { margin-bottom: 0; }
+    @media (max-width: 520px) {
+      .inline-2 { grid-template-columns: 1fr; gap: 18px; }
+    }
+
+    /* 이그제큐티브 KPI 리드 아웃 */
+    .kpi-stage {
+      padding-bottom: 22px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .kpi-label {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-on-dark-muted);
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+    .kpi-sub {
+      font-size: var(--text-sm);
+      color: var(--accent-sky);
+      font-weight: 600;
+    }
+
+    .stat-list {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 20px;
+    }
     .stat-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 10px 12px; background: var(--surface-2); border-radius: 10px; font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border-dark);
+      font-size: var(--text-sm);
     }
-    .stat-row .k { color: var(--muted); }
-    .stat-row .v { font-weight: 800; color: var(--text); }
+    .stat-row:last-child { border-bottom: 0; }
+    .stat-row .k { color: var(--ink-on-dark-muted); }
+    .stat-row .v {
+      font-weight: 800;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
 
-    .badge-ok { background: rgba(34,197,94,0.16); color: #86efac; border: 1px solid rgba(34,197,94,0.4); padding: 12px; border-radius: 12px; font-size: 13px; font-weight: 600; }
-    .badge-warn { background: rgba(239,68,68,0.16); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); padding: 12px; border-radius: 12px; font-size: 13px; font-weight: 600; }
+    .status-note {
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+    .status-note.ok {
+      background: var(--status-good-bg);
+      color: var(--status-good-ink);
+      border: 1px solid var(--status-good-border);
+    }
+    .status-note.warn {
+      background: var(--status-warn-bg);
+      color: var(--status-warn-ink);
+      border: 1px solid var(--status-warn-border);
+    }
 
-    .bar-wrap { margin-top: 12px; }
-    .bar-track { height: 12px; background: #0f172a; border-radius: 999px; overflow: hidden; display: flex; }
-    .bar-fill-a { background: #3b82f6; height: 100%; transition: width 0.25s ease; }
-    .bar-fill-b { background: #facc15; height: 100%; transition: width 0.25s ease; }
-    .bar-fill-c { background: #22c55e; height: 100%; transition: width 0.25s ease; }
-    .bar-legend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font-size: 12px; color: var(--muted); margin-top: 6px; }
-    .mini-chart { margin-top: 12px; padding: 12px 14px; background: rgba(15, 23, 42, 0.55); border: 1px solid var(--border); border-radius: 12px; display: flex; flex-direction: column; gap: 8px; }
-    .mini-chart-title { font-size: 11px; font-weight: 800; color: #93c5fd; letter-spacing: 0.03em; }
-    .mc-row { display: flex; flex-direction: column; gap: 4px; }
-    .mc-head { display: flex; justify-content: space-between; font-size: 12px; color: #cbd5e1; font-weight: 600; }
-    .mc-track { height: 10px; background: #0f172a; border-radius: 999px; overflow: hidden; }
-    .mc-fill { height: 100%; border-radius: 999px; transition: width 0.28s ease; }
-    .mc-fill.blue { background: linear-gradient(90deg, #2563eb, #38bdf8); }
-    .mc-fill.gold { background: linear-gradient(90deg, #eab308, #facc15); }
-    .mc-fill.teal { background: linear-gradient(90deg, #0d9488, #2dd4bf); }
+    /* GPU 스케일 차트 바 (width 애니메이션 금지 -> transform: scaleX 사용) */
+    .chart-block {
+      margin-bottom: 20px;
+    }
+    .chart-title {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--ink-on-dark-muted);
+      margin-bottom: 10px;
+    }
+    .bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+    }
+    .bar-seg {
+      height: 100%;
+      transition: flex-grow 260ms var(--ease-out);
+    }
+    .bar-seg.blue { background: #3b82f6; }
+    .bar-seg.sky { background: #38bdf8; }
+    .bar-seg.emerald { background: #10b981; }
+    .bar-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: var(--text-sm);
+      color: var(--ink-on-dark-muted);
+      font-variant-numeric: tabular-nums;
+    }
 
-    /* 결과 1클릭 공유 요약 복사 영역 */
+    .compare-row { margin-bottom: 12px; }
+    .compare-row:last-child { margin-bottom: 0; }
+    .compare-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--text-sm);
+      color: var(--ink-on-dark-muted);
+      margin-bottom: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .compare-head strong { color: #ffffff; font-weight: 800; }
+    .compare-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+    .compare-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      transform-origin: left center;
+      transform: scaleX(0.5);
+      transition: transform 280ms var(--ease-out);
+    }
+    .compare-fill.blue { background: #3b82f6; }
+    .compare-fill.emerald { background: #10b981; }
+    .compare-fill.sky { background: #38bdf8; }
+
     .share-bar {
-      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px;
-      padding-top: 14px; border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-dark);
     }
-    .share-btn {
-      flex: 1 1 200px; background: rgba(59, 130, 246, 0.16); color: #dbeafe;
-      border: 1px solid rgba(59, 130, 246, 0.55); border-radius: 10px;
-      padding: 10px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
-      transition: all 0.18s ease;
+    .btn-result-primary {
+      flex: 1 1 200px;
+      background: #ffffff;
+      color: var(--ink-primary);
+      border: 0;
+      border-radius: 9px;
+      padding: 12px 16px;
+      font-size: var(--text-sm);
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
     }
-    .share-btn:hover { background: rgba(59, 130, 246, 0.28); color: #fff; }
-    .share-btn.copied {
-      background: rgba(34, 197, 94, 0.2); border-color: rgba(34, 197, 94, 0.65); color: #bbf7d0;
+    .btn-result-primary:active { transform: scale(0.98); }
+    .btn-result-primary.copied {
+      background: #10b981;
+      color: #ffffff;
     }
-    .share-sub-btn {
-      background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
-      border-radius: 10px; padding: 10px 12px; font-size: 12px; font-weight: 700;
-      cursor: pointer; transition: all 0.18s ease; white-space: nowrap;
+    @media (hover: hover) and (pointer: fine) {
+      .btn-result-primary:hover { background: #e2e8f0; }
+      .btn-result-primary.copied:hover { background: #059669; }
     }
-    .share-sub-btn:hover { border-color: var(--primary); color: var(--text); }
-    .share-sub-btn.copied { border-color: var(--good); color: #86efac; }
+    .btn-result-ghost {
+      background: transparent;
+      color: var(--ink-on-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: 9px;
+      padding: 12px 16px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+    }
+    .btn-result-ghost:active { transform: scale(0.98); }
+    .btn-result-ghost.copied {
+      border-color: #10b981;
+      color: #6ee7b7;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .btn-result-ghost:hover {
+        border-color: rgba(255, 255, 255, 0.45);
+        background: rgba(255, 255, 255, 0.06);
+      }
+    }
 
-    /* 크로스채널 플라이휠 섹션 */
-    .flywheel-section { margin-top: 26px; }
-    .flywheel-head {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
-      gap: 8px; margin-bottom: 14px;
+    .inline-link-note {
+      margin-top: 14px;
+      font-size: var(--text-sm);
+      color: var(--ink-on-dark-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
-    .flywheel-head h2 { font-size: 17px; font-weight: 800; color: #f8fafc; }
-    .flywheel-head p { font-size: 13px; color: var(--muted); }
-    .flywheel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    @media (max-width: 768px) {
-      .flywheel-grid { grid-template-columns: 1fr; }
+    .inline-link-note a {
+      color: var(--accent-sky);
+      font-weight: 700;
+      text-decoration: none;
     }
-    .flywheel-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-      padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
-      gap: 14px; transition: border-color 0.18s ease, transform 0.18s ease;
+    @media (hover: hover) and (pointer: fine) {
+      .inline-link-note a:hover { text-decoration: underline; }
     }
-    .flywheel-card:hover { border-color: var(--primary); transform: translateY(-2px); }
-    .flywheel-badge {
-      display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.05em;
-      padding: 4px 9px; border-radius: 999px; margin-bottom: 10px;
-      background: rgba(59, 130, 246, 0.15); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.35);
-    }
-    .flywheel-badge.yt {
-      background: rgba(239, 68, 68, 0.14); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35);
-    }
-    .flywheel-badge.tk {
-      background: rgba(250, 204, 21, 0.14); color: #fde047; border-color: rgba(250, 204, 21, 0.35);
-    }
-    .flywheel-card h3 { font-size: 16px; font-weight: 800; color: #f8fafc; margin-bottom: 6px; }
-    .flywheel-card p { font-size: 13px; color: #cbd5e1; line-height: 1.55; }
-    .flywheel-link {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 100%; padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: 800;
-      text-decoration: none; background: var(--surface-2); color: #e2e8f0;
-      border: 1px solid var(--border); transition: all 0.18s ease;
-    }
-    .flywheel-link:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
-    .flywheel-link.accent {
-      background: rgba(250, 204, 21, 0.14); color: #fde047; border-color: rgba(250, 204, 21, 0.45);
-    }
-    .flywheel-link.accent:hover { background: #facc15; color: #0f172a; border-color: #facc15; }
 
-    /* 툴킷 6개 시트 안내 리스트 */
-    .toolkit-spec {
-      margin-top: 20px; padding: 18px; border-radius: 14px;
-      background: var(--surface-2); border: 1px solid var(--border);
-      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    /* 슬라이드 3: 2026 제도 기준 및 공식 브리핑 (아키텍처 그리드 + 요약 테이블) */
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 40px;
     }
-    .toolkit-spec.highlight {
-      border-color: var(--accent); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.25);
+    .method-cell {
+      padding: 28px 28px 28px 0;
+      border-bottom: 1px solid var(--border-light);
     }
-    .toolkit-spec h3 { margin-top: 0 !important; color: #facc15 !important; }
-    .toolkit-card-head {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 10px; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+    .method-cell:nth-child(even) {
+      padding-left: 28px;
+      padding-right: 0;
+      border-left: 1px solid var(--border-light);
     }
-    .toolkit-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-    .tk-price-pill {
-      background: rgba(250, 204, 21, 0.18); border: 1px solid rgba(250, 204, 21, 0.6);
-      color: #fde047; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 900;
+    .method-cell:nth-last-child(-n+2) { border-bottom: 0; }
+    .method-cell h3 {
+      font-size: var(--text-body);
+      font-weight: 800;
+      color: var(--ink-primary);
+      margin-bottom: 10px;
     }
-    .tk-meta-pill {
-      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.4);
-      color: #bae6fd; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800;
+    .method-cell p {
+      font-size: var(--text-body);
+      color: var(--ink-body);
+      max-width: 58ch;
     }
-    .tk-action-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .tk-preview-btn {
-      display: inline-flex; align-items: center; gap: 5px; padding: 8px 13px; border-radius: 10px;
-      background: rgba(56, 189, 248, 0.16); color: #e0f2fe; border: 1px solid rgba(56, 189, 248, 0.55);
-      font-size: 12px; font-weight: 800; cursor: pointer; transition: all 0.18s ease; white-space: nowrap;
+    .method-cell code {
+      font-size: var(--text-sm);
+      background: #e2e8f0;
+      color: var(--ink-primary);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-weight: 700;
     }
-    .tk-preview-btn:hover { background: rgba(56, 189, 248, 0.32); color: #ffffff; border-color: #38bdf8; }
+    @media (max-width: 760px) {
+      .method-grid { grid-template-columns: 1fr; }
+      .method-cell, .method-cell:nth-child(even) {
+        padding: 22px 0;
+        border-left: 0;
+        border-bottom: 1px solid var(--border-light);
+      }
+      .method-cell:last-child { border-bottom: 0; }
+    }
+
+    .summary-table-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .summary-table-head h3 {
+      font-size: var(--text-body);
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+    .summary-table-head span {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .table-scroll {
+      overflow-x: auto;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: var(--text-sm);
+      font-variant-numeric: tabular-nums;
+    }
+    .data-table th {
+      padding: 14px 18px;
+      background: var(--bg-stone);
+      color: var(--ink-primary);
+      font-weight: 700;
+      border-bottom: 1px solid var(--border-light);
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: 14px 18px;
+      color: var(--ink-body);
+      border-bottom: 1px solid var(--border-light);
+    }
+    .data-table tbody tr:last-child td { border-bottom: 0; }
+    .data-table a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .data-table a:hover { text-decoration: underline; }
+    }
+
+    /* 슬라이드 4: 이그제큐티브 엑셀 툴킷 쇼케이스 (다크 네이비 프레젠테이션 슬라이드) */
+    .toolkit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    @media (max-width: 920px) {
+      .toolkit-grid { grid-template-columns: 1fr; }
+    }
+    .toolkit-item {
+      background: var(--bg-navy-elevated);
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      transition: border-color var(--dur-ui) var(--ease-out), transform var(--dur-ui) var(--ease-out);
+    }
+    .toolkit-item.highlight {
+      border-color: var(--accent-sky);
+      box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.35);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .toolkit-item:hover {
+        border-color: rgba(96, 165, 250, 0.55);
+        transform: translateY(-2px);
+      }
+    }
+    .toolkit-price {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--accent-sky);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 8px;
+    }
+    .toolkit-item h3 {
+      font-size: var(--text-body);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+    .toolkit-desc {
+      font-size: var(--text-sm);
+      color: var(--ink-on-dark-muted);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .toolkit-sheets {
+      list-style: none;
+      border-top: 1px solid var(--border-dark);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .toolkit-sheets li {
+      font-size: var(--text-sm);
+      color: var(--ink-on-dark-muted);
+      line-height: 1.5;
+    }
+    .toolkit-sheets strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .toolkit-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn-preview {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 9px;
+      border: 0;
+      background: #ffffff;
+      color: var(--ink-primary);
+      font-size: var(--text-sm);
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+    }
+    .btn-preview:active { transform: scale(0.98); }
+    @media (hover: hover) and (pointer: fine) {
+      .btn-preview:hover { background: #e2e8f0; }
+    }
+    .tk-store-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 11px 16px;
+      border-radius: 9px;
+      border: 1px solid var(--border-dark);
+      color: var(--ink-on-dark-muted);
+      text-decoration: none;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+    }
+    .tk-store-btn.ready {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .tk-store-btn:hover { border-color: rgba(255, 255, 255, 0.45); color: #ffffff; }
+      .tk-store-btn.ready:hover { background: var(--accent-hover); }
+    }
+
+    /* 슬라이드 5: 자주 묻는 질문 (화이트 에디토리얼 아코디언) */
+    .faq-list {
+      border-top: 1px solid var(--border-strong);
+      max-width: 780px;
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--border-light);
+    }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 22px 0;
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink-primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-plus {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-muted);
+      transition: transform var(--dur-ui) var(--ease-out), color var(--dur-fast) var(--ease-out);
+    }
+    .faq-item[open] .faq-plus {
+      transform: rotate(45deg);
+      color: var(--accent);
+    }
+    .faq-answer {
+      padding: 0 0 22px;
+      font-size: var(--text-body);
+      color: var(--ink-body);
+      max-width: 65ch;
+      line-height: 1.7;
+    }
+
+    /* 슬라이드 6: 밸루스 리서치 채널 및 푸터 */
+    .channel-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      padding-bottom: 44px;
+      border-bottom: 1px solid var(--border-strong);
+      margin-bottom: 32px;
+    }
+    @media (max-width: 780px) {
+      .channel-grid { grid-template-columns: 1fr; }
+    }
+    .channel-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .channel-card h3 {
+      font-size: var(--text-body);
+      font-weight: 800;
+      color: var(--ink-primary);
+      margin-bottom: 8px;
+    }
+    .channel-card p {
+      font-size: var(--text-body);
+      color: var(--ink-body);
+    }
+    .channel-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      background: var(--ink-primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      padding: 12px 20px;
+      border-radius: 9px;
+      transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+    }
+    .channel-cta:active { transform: scale(0.98); }
+    @media (hover: hover) and (pointer: fine) {
+      .channel-cta:hover { background: var(--accent); }
+    }
+    .hub-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+    }
+    .hub-list li {
+      border-bottom: 1px solid var(--border-light);
+    }
+    .hub-list li:last-child { border-bottom: 0; }
+    .hub-list a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      text-decoration: none;
+      color: var(--ink-primary);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      transition: color var(--dur-fast) var(--ease-out);
+    }
+    .hub-list a span {
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .hub-list a:hover { color: var(--accent); }
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+    .footer-disclaimer {
+      max-width: 72ch;
+    }
+
+    /* 우측 중앙 세로 PPT 슬라이드 덱 레일 (외곽 여백 전용 · 본문 무충돌) */
+    .deck-nav {
+      position: fixed;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 950;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      width: 44px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 6px 4px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+    }
+    .deck-nav-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: var(--ink-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+    }
+    .deck-nav-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+    .deck-nav-btn:active:not(:disabled) { transform: scale(0.94); }
+    @media (hover: hover) and (pointer: fine) {
+      .deck-nav-btn:hover:not(:disabled) { background: var(--bg-stone); }
+    }
+    .deck-nav-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+      padding: 2px 0;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+    @media (max-width: 1260px) {
+      .deck-nav { display: none; }
+    }
+
+    /* 엑셀 툴킷 시트 미리보기 모달 (overscroll-behavior: contain + scale(0.96) 진입) */
     .xlsx-modal-backdrop {
-      position: fixed; inset: 0; z-index: 9999; background: rgba(2, 6, 23, 0.78);
-      backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 14px;
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      background: rgba(11, 19, 36, 0.68);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--dur-ui) var(--ease-out), visibility var(--dur-ui) var(--ease-out);
     }
-    .xlsx-modal-backdrop.open { display: flex; }
+    .xlsx-modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
     .xlsx-modal {
-      width: min(820px, 96vw); max-height: 90vh; overflow-y: auto;
-      background: #0f172a; border: 1.5px solid rgba(56, 189, 248, 0.55); border-radius: 18px;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65); padding: 20px; color: #f8fafc;
+      width: min(840px, 100%);
+      max-height: 88dvh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      box-shadow: 0 24px 64px rgba(11, 19, 36, 0.35);
+      padding: 26px;
+      transform: scale(0.96);
+      opacity: 0;
+      transition: transform var(--dur-ui) var(--ease-out), opacity var(--dur-ui) var(--ease-out);
+    }
+    .xlsx-modal-backdrop.open .xlsx-modal {
+      transform: scale(1);
+      opacity: 1;
     }
     .xlsx-modal-head {
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
-      padding-bottom: 12px; border-bottom: 1px solid #1e293b;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
     }
-    .xlsx-modal-head h3 { font-size: 17px; font-weight: 900; color: #fde047; margin: 0 0 4px; }
-    .xlsx-modal-sub { font-size: 12px; color: #94a3b8; }
+    .xlsx-modal-head h3 {
+      font-size: var(--text-body);
+      font-weight: 800;
+      color: var(--ink-primary);
+      margin-bottom: 4px;
+    }
+    .xlsx-modal-sub {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
     .xlsx-close-btn {
-      background: #1e293b; color: #e2e8f0; border: 1px solid #334155; border-radius: 8px;
-      padding: 6px 11px; font-size: 13px; font-weight: 800; cursor: pointer;
+      background: var(--bg-stone);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color var(--dur-fast) var(--ease-out);
     }
-    .xlsx-close-btn:hover { background: #334155; color: #fff; }
-    .xlsx-sheet-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 12px; }
+    @media (hover: hover) and (pointer: fine) {
+      .xlsx-close-btn:hover { background: var(--border-light); }
+    }
+    .xlsx-sheet-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 16px 0 14px;
+    }
     .xlsx-sheet-tab {
-      background: #1e293b; color: #cbd5e1; border: 1px solid #334155; border-radius: 8px;
-      padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.15s ease;
+      background: var(--bg-stone);
+      color: var(--ink-body);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
     }
-    .xlsx-sheet-tab.active { background: #1d4ed8; color: #fff; border-color: #60a5fa; }
+    .xlsx-sheet-tab.active {
+      background: var(--ink-primary);
+      color: #ffffff;
+      border-color: var(--ink-primary);
+    }
     .xlsx-fx-bar {
-      display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 10px;
-      background: #020617; border: 1px solid #1e293b; margin-bottom: 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: #86efac;
-      overflow-x: auto; white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: var(--bg-navy);
+      color: #93c5fd;
+      margin-bottom: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: var(--text-sm);
+      overflow-x: auto;
+      white-space: nowrap;
     }
-    .xlsx-fx-badge {
-      background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.45);
-      border-radius: 6px; padding: 2px 7px; font-weight: 900; font-style: italic;
+    .xlsx-fx-label {
+      color: #6ee7b7;
+      font-weight: 800;
+      font-style: italic;
     }
-    .xlsx-sheet-desc { font-size: 13px; color: #cbd5e1; margin-bottom: 10px; line-height: 1.5; }
-    .xlsx-table-wrap { overflow-x: auto; border: 1px solid #1e293b; border-radius: 10px; }
-    .xlsx-table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    .xlsx-sheet-desc {
+      font-size: var(--text-sm);
+      color: var(--ink-body);
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+    .xlsx-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+    }
+    .xlsx-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--text-sm);
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+    }
     .xlsx-table th {
-      background: #1e293b; color: #93c5fd; padding: 8px 10px; font-weight: 800; border-bottom: 1px solid #334155;
+      background: var(--bg-stone);
+      color: var(--ink-primary);
+      padding: 10px 12px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border-light);
     }
-    .xlsx-table td { padding: 8px 10px; border-bottom: 1px solid #1e293b; color: #e2e8f0; }
-    .xlsx-table td.cell-in { background: rgba(250, 204, 21, 0.14); color: #fef08a; font-weight: 800; }
-    .xlsx-table td.cell-out { background: rgba(56, 189, 248, 0.12); color: #7dd3fc; font-weight: 800; }
+    .xlsx-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-light);
+      color: var(--ink-body);
+    }
+    .xlsx-table tbody tr:last-child td { border-bottom: 0; }
+    .xlsx-table td.cell-in {
+      background: #fef9c3;
+      color: #854d0e;
+      font-weight: 800;
+    }
+    .xlsx-table td.cell-out {
+      background: #eff6ff;
+      color: #1e40af;
+      font-weight: 800;
+    }
     .xlsx-modal-foot {
-      margin-top: 14px; padding-top: 12px; border-top: 1px solid #1e293b;
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
     }
-    .xlsx-legend { font-size: 11.5px; color: #94a3b8; }
-    .tk-store-btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: linear-gradient(135deg, #facc15, #f59e0b); color: #0f172a;
-      padding: 7px 14px; border-radius: 10px; font-size: 12px; font-weight: 900; text-decoration: none;
-    }
-    .tk-store-btn.pending { background: rgba(59, 130, 246, 0.18); color: #bfdbfe; border: 1px solid rgba(59, 130, 246, 0.5); }
-    .inline-upsell {
-      margin-top: 12px; padding: 11px 14px; border-radius: 12px;
-      background: rgba(37, 99, 235, 0.16); border: 1px solid rgba(59, 130, 246, 0.45);
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-    }
-    .inline-upsell span { font-size: 12px; color: #dbeafe; font-weight: 700; }
-    .inline-upsell a { font-size: 12px; font-weight: 900; color: #facc15; text-decoration: none; white-space: nowrap; }
-    .toolkit-spec ul { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 16px; margin-top: 10px; }
-    @media (max-width: 768px) { .toolkit-spec ul { grid-template-columns: 1fr; } }
-    .toolkit-spec li { font-size: 13px; color: #cbd5e1; padding-left: 14px; position: relative; }
-    .toolkit-spec li::before { content: "•"; color: var(--accent); position: absolute; left: 0; font-weight: 800; }
-
-    .upsell-banner {
-      margin-top: 26px; padding: 24px; border-radius: 18px;
-      background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
-      border: 1px solid #3b82f6; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
-    }
-    .upsell-banner h3 { font-size: 18px; font-weight: 800; color: #facc15; margin-bottom: 6px; }
-    .upsell-banner p { font-size: 14px; color: #e2e8f0; max-width: 600px; }
-    .cta-btn {
-      display: inline-block; background: #facc15; color: #0f172a; font-weight: 900;
-      padding: 13px 22px; border-radius: 12px; text-decoration: none; font-size: 14px;
-      transition: transform 0.15s ease;
-    }
-    .cta-btn:hover { transform: translateY(-2px); background: #fde047; }
-
-    .ad-slot {
-      margin: 22px 0; padding: 14px; border: 1px dashed #334155; border-radius: 12px;
-      text-align: center; font-size: 12px; color: #64748b; background: rgba(15,23,42,0.45);
+    .xlsx-legend {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
     }
 
-    .guide-section {
-      margin-top: 28px; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 18px; padding: 24px;
+    /* 모션 축소 선호 환경 완전 대응 */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .cover-title, .cover-sub, .cover-cta, .cover-deck, .panel.active {
+        animation: none;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .seg-indicator, .compare-fill, .bar-seg, .xlsx-modal, .deck-tile-arrow, .faq-plus {
+        transition: opacity var(--dur-fast) linear;
+      }
+      .xlsx-modal { transform: none; }
     }
-    .guide-section h2 { font-size: 18px; font-weight: 800; margin-bottom: 12px; color: #93c5fd; }
-    .guide-section h3 { font-size: 15px; font-weight: 700; margin: 16px 0 6px; color: #f8fafc; }
-    .guide-section p { font-size: 14px; color: #cbd5e1; margin-bottom: 8px; }
-    footer { text-align: center; margin-top: 32px; font-size: 12px; color: #64748b; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand">
-        <span class="logo-badge">VALUS LAB</span>
-        <div>
-          <h1>2026 내집마련 · 갈아타기 · 절세 실전 계산기</h1>
-          <p class="header-sub">스트레스 DSR 3단계 · 취득세 · 전월세 기회비용 · 연말정산·ISA·연금저축 통합 시뮬레이터</p>
-        </div>
-      </div>
-      <span class="privacy-pill">🔒 100% 브라우저 로컬 계산 · 서버 미전송</span>
-    </header>
+  <a class="skip-link" href="#slide-simulator">본문 시뮬레이터로 바로가기</a>
 
-    <div class="tabs" role="tablist" aria-label="계산기 유형 선택">
-      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="dsr" onclick="switchTab('dsr', this)">① 내집마련 자금·DSR</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tradeup" onclick="switchTab('tradeup', this)">② 갈아타기 취득세·복비</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="rent" onclick="switchTab('rent', this)">③ 전세 vs 월세 비교</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tax" onclick="switchTab('tax', this)">④ 연말정산·ISA·연금 절세</button>
-    </div>
-
-    <!-- TAB 1: DSR & 내집마련 -->
-    <section id="tab-dsr" class="panel active">
-      <div class="grid-2">
-        <div class="card">
-          <h2>내 자산 · 소득 조건 입력</h2>
-          <div class="field">
-            <label>보유 순현금 (만원) <span id="lbl-cash">25,000만원</span></label>
-            <input type="number" id="dsr-cash" value="25000" step="500" oninput="calcDSR()" />
-          </div>
-          <div class="field">
-            <label>부부 합산 세전 연소득 (만원) <span id="lbl-income">11,000만원</span></label>
-            <input type="number" id="dsr-income" value="11000" step="500" oninput="calcDSR()" />
-          </div>
-          <div class="field">
-            <label>기존 대출 연간 원리금 상환액 (만원) <span id="lbl-debt">600만원</span></label>
-            <input type="number" id="dsr-debt" value="600" step="100" oninput="calcDSR()" />
-          </div>
-          <div class="inline-2">
-            <div class="field">
-              <label>적용 주담대 금리 (%)</label>
-              <input type="number" id="dsr-rate" value="4.2" step="0.1" oninput="calcDSR()" />
-            </div>
-            <div class="field">
-              <label>스트레스 가산금리 (%p)</label>
-              <input type="number" id="dsr-stress" value="1.5" step="0.1" oninput="calcDSR()" />
-            </div>
-          </div>
-          <div class="inline-2">
-            <div class="field">
-              <label>대출 만기 (년)</label>
-              <select id="dsr-years" onchange="calcDSR()">
-                <option value="30" selected>30년 (원리금균등)</option>
-                <option value="40">40년 (원리금균등)</option>
-                <option value="20">20년 (원리금균등)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label>목표 매수 예정가 (만원)</label>
-              <input type="number" id="dsr-target" value="90000" step="1000" oninput="calcDSR()" />
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <h2>실시간 자금 분석 결과</h2>
-          <div class="kpi-hero">
-            <div class="kpi-label">스트레스 DSR 적용 매수 가능 안전 상한가</div>
-            <div class="kpi-value" id="out-max-price">-</div>
-            <div class="kpi-sub" id="out-max-loan-sub">-</div>
-          </div>
-          <div class="stat-list">
-            <div class="stat-row"><span class="k">DSR 40% 기준 최대 주담대</span><span class="v" id="out-dsr-loan">-</span></div>
-            <div class="stat-row"><span class="k">목표가 진입 시 필요 대출액 (부대비 4.5%)</span><span class="v" id="out-need-loan">-</span></div>
-            <div class="stat-row"><span class="k">예상 월 원리금 상환액 (적용금리)</span><span class="v" id="out-monthly">-</span></div>
-            <div class="stat-row"><span class="k">월 세전소득 대비 원리금 비중</span><span class="v" id="out-ratio">-</span></div>
-          </div>
-          <div id="out-dsr-badge" class="badge-ok">계산 중...</div>
-          <div class="bar-wrap">
-            <div class="bar-track">
-              <div class="bar-fill-a" id="bar-own" style="width:30%"></div>
-              <div class="bar-fill-b" id="bar-loan" style="width:70%"></div>
-            </div>
-            <div class="bar-legend"><span id="leg-own">자기자본</span><span id="leg-loan">대출 비중</span></div>
-          </div>
-          <div class="share-bar">
-            <button type="button" class="share-btn" onclick="copyShareSummary('dsr', this)">📋 스레드·카톡 공유 요약 복사</button>
-            <button type="button" class="share-sub-btn" onclick="copyToolLink('dsr', this)">🔗 링크 복사</button>
-          </div>
-          <div class="inline-upsell">
-            <span>📊 후보 10개 단지 자동 랭킹 · 금리 ±1.5%p 스트레스 · 임장 20대 체크리스트</span>
-            <a href="#toolkit-sheet-list" data-store-key="prod01" onclick="handleStoreCta('prod01', 'toolkit-sheet-list', event)">1호 내집마련 엑셀 툴킷 (₩19,900) →</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 2: 갈아타기 부대비용 -->
-    <section id="tab-tradeup" class="panel">
-      <div class="grid-2">
-        <div class="card">
-          <h2>갈아타기 매도 · 매수 금액 입력</h2>
-          <div class="field">
-            <label>기존 주택 매도 예정가 (만원, 무주택은 0)</label>
-            <input type="number" id="tu-sell" value="75000" step="1000" oninput="calcTradeup()" />
-          </div>
-          <div class="field">
-            <label>신규 주택 매수 예정가 (만원)</label>
-            <input type="number" id="tu-buy" value="115000" step="1000" oninput="calcTradeup()" />
-          </div>
-          <div class="inline-2">
-            <div class="field">
-              <label>전용면적 구분</label>
-              <select id="tu-over85" onchange="calcTradeup()">
-                <option value="0" selected>85㎡ 이하 (농특세 면제)</option>
-                <option value="1">85㎡ 초과 (농특세 +0.2%)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label>수리·인테리어·이사비 (만원)</label>
-              <input type="number" id="tu-extra" value="3450" step="100" oninput="calcTradeup()" />
-            </div>
-          </div>
-        </div>
-        <div class="card">
-          <h2>사라지는 거래 비용 (매몰비용)</h2>
-          <div class="kpi-hero">
-            <div class="kpi-label">갈아타기 총 부대비용 합계</div>
-            <div class="kpi-value" id="tu-total">-</div>
-            <div class="kpi-sub" id="tu-pct">-</div>
-          </div>
-          <div class="stat-list">
-            <div class="stat-row"><span class="k">매수 취득세 (지방교육세·농특세 포함)</span><span class="v" id="tu-tax">-</span></div>
-            <div class="stat-row"><span class="k">매수 법정 중개수수료 상한 (부가세 포함)</span><span class="v" id="tu-buy-fee">-</span></div>
-            <div class="stat-row"><span class="k">매도 법정 중개수수료 상한 (부가세 포함)</span><span class="v" id="tu-sell-fee">-</span></div>
-            <div class="stat-row"><span class="k">인테리어 · 등기 · 이사 예비비</span><span class="v" id="tu-extra-out">-</span></div>
-          </div>
-          <div class="bar-wrap" aria-label="갈아타기 매몰비용 항목 비중">
-            <div class="bar-track">
-              <div class="bar-fill-a" id="tu-bar-tax" style="width:45%"></div>
-              <div class="bar-fill-b" id="tu-bar-fee" style="width:20%"></div>
-              <div class="bar-fill-c" id="tu-bar-extra" style="width:35%"></div>
-            </div>
-            <div class="bar-legend">
-              <span id="tu-leg-tax">취득세</span>
-              <span id="tu-leg-fee">매도·매수 복비</span>
-              <span id="tu-leg-extra">인테리어·이사</span>
-            </div>
-          </div>
-          <div class="share-bar">
-            <button type="button" class="share-btn" onclick="copyShareSummary('tradeup', this)">📋 스레드·카톡 공유 요약 복사</button>
-            <button type="button" class="share-sub-btn" onclick="copyToolLink('tradeup', this)">🔗 링크 복사</button>
-          </div>
-          <div class="inline-upsell">
-            <span>🏡 갈아타기 매도·매수 부대비용 + 10개 후보 단지 비교 차트를 파일 하나로</span>
-            <a href="#toolkit-sheet-list" data-store-key="prod01" onclick="handleStoreCta('prod01', 'toolkit-sheet-list', event)">1호 갈아타기 엑셀 툴킷 보기 →</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: 전세 vs 월세 -->
-    <section id="tab-rent" class="panel">
-      <div class="grid-2">
-        <div class="card">
-          <h2>전세 vs 월세 조건 비교</h2>
-          <div class="field">
-            <label>전세 보증금 (만원)</label>
-            <input type="number" id="rt-jeonse" value="60000" step="1000" oninput="calcRent()" />
-          </div>
-          <div class="inline-2">
-            <div class="field">
-              <label>월세 보증금 (만원)</label>
-              <input type="number" id="rt-deposit" value="10000" step="500" oninput="calcRent()" />
-            </div>
-            <div class="field">
-              <label>월세 금액 (만원/월)</label>
-              <input type="number" id="rt-monthly" value="180" step="5" oninput="calcRent()" />
-            </div>
-          </div>
-          <div class="field">
-            <label>전세대출 금리 / 내 여유자금 운용 수익률 (연 %)</label>
-            <input type="number" id="rt-rate" value="4.0" step="0.1" oninput="calcRent()" />
-          </div>
-        </div>
-        <div class="card">
-          <h2>연간 주거 비용 손익 비교</h2>
-          <div class="kpi-hero">
-            <div class="kpi-label">더 유리한 주거 방식</div>
-            <div class="kpi-value" id="rt-winner">-</div>
-            <div class="kpi-sub" id="rt-diff">-</div>
-          </div>
-          <div class="stat-list">
-            <div class="stat-row"><span class="k">전세 선택 시 월 환산 기회비용</span><span class="v" id="rt-j-cost">-</span></div>
-            <div class="stat-row"><span class="k">월세 선택 시 월 실질 주거비 (보증금 기회비용 포함)</span><span class="v" id="rt-m-cost">-</span></div>
-            <div class="stat-row"><span class="k">적용 전월세 전환율 (환산)</span><span class="v" id="rt-conv">-</span></div>
-          </div>
-          <div class="mini-chart" aria-label="전세 대 월세 5년 누적 주거비 비교 차트">
-            <div class="mini-chart-title">5년 누적 실질 주거비 비교 (기회비용 포함)</div>
-            <div class="mc-row">
-              <div class="mc-head"><span>전세 5년 누적 기회비용</span><strong id="rt-lbl-j5">-</strong></div>
-              <div class="mc-track"><div class="mc-fill blue" id="rt-bar-j" style="width:70%"></div></div>
-            </div>
-            <div class="mc-row">
-              <div class="mc-head"><span>월세 5년 누적 실질 주거비</span><strong id="rt-lbl-m5">-</strong></div>
-              <div class="mc-track"><div class="mc-fill gold" id="rt-bar-m" style="width:85%"></div></div>
-            </div>
-          </div>
-          <div class="share-bar">
-            <button type="button" class="share-btn" onclick="copyShareSummary('rent', this)">📋 스레드·카톡 공유 요약 복사</button>
-            <button type="button" class="share-sub-btn" onclick="copyToolLink('rent', this)">🔗 링크 복사</button>
-          </div>
-          <div style="margin-top:12px; padding:12px 14px; border-radius:12px; background:rgba(55,48,163,0.18); border:1px solid rgba(129,140,248,0.42); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
-            <span style="font-size:12px; color:#e0e7ff; font-weight:700;">🏢 다호실 월세 수납·만기 90일 경보·공실×금리 스트레스까지 한 파일로</span>
-            <a href="#toolkit-rental-list" data-product="prod03" onclick="scrollToToolkitById('toolkit-rental-list', event)" style="font-size:12px; font-weight:800; color:#facc15; text-decoration:none; white-space:nowrap;">3호 임대·현금흐름 엑셀 대시보드 보기 →</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 4: 2026 직장인 연말정산·ISA·연금저축 절세 시뮬레이터 -->
-    <section id="tab-tax" class="panel">
-      <div class="grid-2">
-        <div class="card">
-          <h2>직장인 절세 계좌 조건 입력 (만원)</h2>
-          <div class="field">
-            <label>본인 총급여 (세전 연봉, 만원) <span id="lbl-tax-salary">5,200만원</span></label>
-            <input type="number" id="tx-salary" value="5200" step="200" oninput="calcTax()" />
-          </div>
-          <div class="inline-2">
-            <div class="field">
-              <label>연금저축 연간 납입액 (한도 600)</label>
-              <input type="number" id="tx-pension" value="600" step="50" min="0" max="1800" oninput="calcTax()" />
-            </div>
-            <div class="field">
-              <label>IRP 연간 추가 납입액 (합산 900)</label>
-              <input type="number" id="tx-irp" value="300" step="50" min="0" max="1800" oninput="calcTax()" />
-            </div>
-          </div>
-          <div class="inline-2">
-            <div class="field">
-              <label>ISA 만기→연금 전환액 (만원)</label>
-              <input type="number" id="tx-isa-transfer" value="0" step="500" min="0" oninput="calcTax()" />
-            </div>
-            <div class="field">
-              <label>ISA 예상 누적 순이익 (만원)</label>
-              <input type="number" id="tx-isa-profit" value="500" step="50" min="0" oninput="calcTax()" />
-            </div>
-          </div>
-          <div class="field">
-            <label>ISA 계좌 유형 (총급여 5,000만원 이하 서민형 자동 안내)</label>
-            <select id="tx-isa-type" onchange="calcTax()">
-              <option value="auto" selected>총급여 기준 자동 판별</option>
-              <option value="seomin">서민형 (순이익 400만원 비과세)</option>
-              <option value="general">일반형 (순이익 200만원 비과세)</option>
-            </select>
-          </div>
-        </div>
-        <div class="card">
-          <h2>2026 연말정산 환급 · ISA 절세 분석</h2>
-          <div class="kpi-hero">
-            <div class="kpi-label">연말정산 환급 + ISA 절세 총 합계 (추정)</div>
-            <div class="kpi-value" id="tx-total-benefit">-</div>
-            <div class="kpi-sub" id="tx-rate-sub">-</div>
-          </div>
-          <div class="stat-list">
-            <div class="stat-row"><span class="k">연금저축 + IRP 세액공제 환급액</span><span class="v" id="tx-pension-refund">-</span></div>
-            <div class="stat-row"><span class="k">ISA 만기 연금전환 추가 환급 (10%, 최대 300한도)</span><span class="v" id="tx-transfer-refund">-</span></div>
-            <div class="stat-row"><span class="k">ISA 비과세·9.9% 분리과세 절세액 (일반 15.4% 대비)</span><span class="v" id="tx-isa-save">-</span></div>
-            <div class="stat-row"><span class="k">공제 잔여 한도 (연금+IRP 900만원 기준)</span><span class="v" id="tx-remain-limit">-</span></div>
-          </div>
-          <div id="tx-tip-badge" class="badge-ok">계산 중...</div>
-          <div class="mini-chart" aria-label="세액공제 및 ISA 절세 항목 비교 차트">
-            <div class="mini-chart-title">절세 효과 구성 비교 (연간 추정)</div>
-            <div class="mc-row">
-              <div class="mc-head"><span>연금저축 + IRP 세액공제 환급</span><strong id="tx-lbl-pen">-</strong></div>
-              <div class="mc-track"><div class="mc-fill blue" id="tx-bar-pen" style="width:70%"></div></div>
-            </div>
-            <div class="mc-row">
-              <div class="mc-head"><span>ISA 비과세·분리과세 + 만기전환 절세</span><strong id="tx-lbl-isa">-</strong></div>
-              <div class="mc-track"><div class="mc-fill teal" id="tx-bar-isa" style="width:30%"></div></div>
-            </div>
-          </div>
-          <div class="share-bar">
-            <button type="button" class="share-btn" onclick="copyShareSummary('tax', this)">📋 스레드·카톡 공유 요약 복사</button>
-            <button type="button" class="share-sub-btn" onclick="copyToolLink('tax', this)">🔗 링크 복사</button>
-          </div>
-          <div style="margin-top:12px; padding:12px 14px; border-radius:12px; background:rgba(15,118,110,0.16); border:1px solid rgba(45,212,191,0.4); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
-            <span style="font-size:12px; color:#ccfbf1; font-weight:700;">📊 1~12월 월별 납입 트래커·ISA 비교 차트·15대 체크리스트까지 한 번에</span>
-            <a href="#toolkit-tax-list" data-product="prod02" onclick="scrollToToolkitById('toolkit-tax-list', event)" style="font-size:12px; font-weight:800; color:#facc15; text-decoration:none; white-space:nowrap;">2호 절세 엑셀 툴킷 구성 보기 →</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 향후 구글 애드센스 / 카카오 애드핏 슬롯 (심사 승인 후 스크립트 활성화) -->
-    <div class="ad-slot">
-      [광고 파트너 영역 · Google AdSense / Kakao AdFit 연동 슬롯]
-    </div>
-
-    <!-- 유료 디지털 상품(1호 엑셀 툴킷) 자연 전환 배너 -->
-    <div class="upsell-banner">
-      <div>
-        <h3>후보 아파트 10곳을 한 번에 비교하고 싶다면?</h3>
-        <p>
-          무료 웹 계산기는 1개 단지 빠른 점검용입니다. <strong>[밸루스 랩 2026 올인원 엑셀 툴킷]</strong>에서는
-          후보 10개 단지 자동 랭킹·비교 차트, 금리 ±1.5%p 스트레스 테스트, 현장 임장 20대 체크리스트까지 한 번에 관리할 수 있습니다.
-        </p>
-      </div>
-      <!-- 판매 페이지(크몽/스마트스토어/리틀리) 개설 후 href URL만 교체 -->
-      <a href="#toolkit-sheet-list" class="cta-btn" data-product="prod01" onclick="scrollToToolkit(event)">
-        올인원 엑셀 툴킷 구성 보기 →
-      </a>
-    </div>
-
-    <!-- 하단 크로스채널 플라이휠 카드 (스레드 · 유튜브 · 엑셀 툴킷 연결) -->
-    <section class="flywheel-section" aria-label="밸루스 크로스채널 생태계">
-      <div class="flywheel-head">
-        <h2>숫자에서 전략까지, 밸루스 채널 생태계</h2>
-        <p>매일 업데이트되는 실무 체크포인트와 자본생존 아카이브를 한 번에 확인하세요.</p>
-      </div>
-      <div class="flywheel-grid">
-        <div class="flywheel-card">
-          <div>
-            <span class="flywheel-badge">THREADS · DAILY BRIEF</span>
-            <h3>스레드 @valus.insight</h3>
-            <p>수도권 주거·대출 제도 변화와 조건별 실무 체크포인트를 매일 짧고 담백하게 정리합니다. 댓글에서 궁금한 시뮬레이션 조건을 함께 점검해 보세요.</p>
-          </div>
-          <a href="https://www.threads.net/@valus.insight" target="_blank" rel="noopener noreferrer" class="flywheel-link">
-            스레드 실시간 분석 보기 →
-          </a>
-        </div>
-
-        <div class="flywheel-card">
-          <div>
-            <span class="flywheel-badge yt">YOUTUBE · CAPITAL SURVIVAL</span>
-            <h3>유튜브 제로원 [ZeroWon]</h3>
-            <p>위기 국면의 자본 이동과 현금흐름 방어 원리를 시네마틱 다큐 스토리로 풀어냅니다. 숫자가 현실의 선택을 어떻게 바꾸는지 영상으로 확인하세요.</p>
-          </div>
-          <a href="https://www.youtube.com/@ZeroWon_KR" target="_blank" rel="noopener noreferrer" class="flywheel-link">
-            제로원 유튜브 채널 보기 →
-          </a>
-        </div>
-
-        <div class="flywheel-card">
-          <div>
-            <span class="flywheel-badge tk">TOOLKIT · 100% LOCAL XLSX</span>
-            <h3>올인원 엑셀 툴킷 (6시트)</h3>
-            <p>후보 아파트 10개 단지 자동 랭킹·비교 차트, 금리 ±1.5%p 스트레스 테스트, 현장 임장 20대 체크리스트를 오프라인 엑셀 파일 하나로 관리합니다.</p>
-          </div>
-          <a href="#toolkit-sheet-list" class="flywheel-link accent" data-product="prod01" onclick="scrollToToolkit(event)">
-            6개 시트 상세 구성 보기 →
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- SEO & 애드센스 승인 품질 확보용 실전 금융 가이드 콘텐츠 -->
-    <article class="guide-section" id="toolkit-info">
-      <h2>2026 수도권 내집마련·갈아타기 자금 계산 핵심 가이드</h2>
-      <h3>1. 스트레스 DSR 3단계가 대출 한도에 미치는 영향</h3>
-      <p>
-        스트레스 DSR은 실제 적용되는 대출 금리에 향후 금리 상승 가능성을 반영한 가산금리(수도권 기준 1.50%p)를 더해
-        총부채원리금상환비율(DSR 40%)을 심사하는 제도입니다. 실제 매달 내는 이자는 적용 금리 기준으로 나가지만,
-        대출 가능 총액 자체가 줄어들기 때문에 집을 보러 가기 전 반드시 스트레스 금리 기준으로 한도를 먼저 확인해야 합니다.
-      </p>
-      <h3>2. 6억~9억 구간 취득세 누진 공식과 85㎡ 초과 농어촌특별세</h3>
-      <p>
-        1주택(무주택·일시적 2주택) 기준 주택 매매가가 6억 원 이하면 취득세 본세 1%, 9억 원 초과면 3%가 적용됩니다.
-        6억 원 초과 9억 원 이하 구간은 <code>(매매가(억) × 2 ÷ 3 - 3)%</code> 선형 누진 공식이 적용되며,
-        여기에 본세의 10%가 지방교육세로 추가됩니다. 전용면적 85㎡를 초과하는 아파트는 농어촌특별세 0.2%가 별도로 가산됩니다.
-      </p>
-      <h3>3. 갈아타기 시 간과하기 쉬운 매몰비용 4가지</h3>
-      <p>
-        단순히 '매수가 - 매도가' 차액만 준비하면 잔금일 직전에 자금이 막히는 일이 잦습니다.
-        기존 집 매도 복비, 새 집 매수 복비, 취득세 및 등기비용, 그리고 입주 전 인테리어·이사 비용까지 합하면
-        보통 신규 매수가의 4.5%~6% 이상이 순수 거래 비용으로 지출되므로 여유 있게 예비비를 잡아두는 것이 안전합니다.
-      </p>
-      <h3>4. 직장인 연말정산 연금저축·IRP·ISA 절세 핵심 구조</h3>
-      <p>
-        연금저축(연 600만 원)과 IRP를 합쳐 연 최대 900만 원까지 세액공제 대상이 되며, 총급여 5,500만 원 이하는 16.5%(지방소득세 포함), 초과는 13.2%의 공제율이 적용됩니다.
-        또한 ISA 계좌는 일반형 200만 원·서민형 400만 원까지 순이익이 비과세되고 초과분도 9.9%로 분리과세되어 일반 계좌(15.4%) 대비 세 부담을 크게 낮출 수 있으며, 만기 자금을 연금계좌로 전환하면 전환액의 10%(최대 300만 원)가 추가 공제 대상이 됩니다.
-        (※ 본 계산은 세법상 일반 제도 기준의 참고 시뮬레이션이며, 실제 환급액은 결정세액 및 개인별 공제 요건에 따라 달라질 수 있습니다.)
-      </p>
-      <div class="toolkit-spec" id="toolkit-sheet-list">
-        <div class="toolkit-card-head">
-          <div>
-            <h3>1호 · 밸루스 랩 2026 수도권 내집마련·갈아타기 올인원 엑셀 툴킷</h3>
-            <div class="toolkit-badges">
-              <span class="tk-price-pill">₩19,900 (영구소장)</span>
-              <span class="tk-meta-pill">6시트 · 94개 자동수식 · 비교차트 · 100% 오프라인 .xlsx</span>
-            </div>
-          </div>
-          <div class="tk-action-group">
-            <button type="button" class="tk-preview-btn" onclick="openToolkitPreview('prod01')">👁️ 시트 구성·샘플 미리보기</button>
-            <a href="#toolkit-sheet-list" class="tk-store-btn" data-store-key="prod01" onclick="handleStoreCta('prod01', 'toolkit-sheet-list', event)">툴킷 구성 확인 · 스토어 준비중</a>
-          </div>
-        </div>
-        <p>웹 계산기로 1차 예산을 점검한 뒤, 실제 후보 단지를 비교할 때 활용하는 로컬 Excel(.xlsx) 패키지입니다. 노란색 입력 셀만 채우면 모든 지표와 차트가 자동 계산됩니다.</p>
-        <ul>
-          <li><strong>00_사용가이드</strong> — 30초 입력 안내 및 색상 범례</li>
-          <li><strong>01_자금_DSR_계산기</strong> — 스트레스 DSR 3단계·LTV·안전 상한가 자동 진단</li>
-          <li><strong>02_갈아타기_부대비용</strong> — 6~9억 누진 취득세·농특세·법정 복비 자동 합산</li>
-          <li><strong>03_10개단지_비교대시보드</strong> — 후보 10개 단지 100점 환산·자동 랭킹·차트</li>
-          <li><strong>04_금리민감도_시뮬레이터</strong> — 기준금리 -1.0%p ~ +1.5%p 월 상환액 변동표</li>
-          <li><strong>05_현장임장_체크리스트</strong> — 교통·학군·단지·등기·특약 20개 필수 점검표</li>
-        </ul>
-      </div>
-
-      <div class="toolkit-spec" id="toolkit-tax-list" style="margin-top: 16px;">
-        <div class="toolkit-card-head">
-          <div>
-            <h3>2호 · 밸루스 랩 2026 연말정산·ISA·연금저축 절세 올인원 엑셀 툴킷</h3>
-            <div class="toolkit-badges">
-              <span class="tk-price-pill">₩16,900 (영구소장)</span>
-              <span class="tk-meta-pill">6시트 · 97개 자동수식 · 세후비교차트 · 100% 오프라인 .xlsx</span>
-            </div>
-          </div>
-          <div class="tk-action-group">
-            <button type="button" class="tk-preview-btn" onclick="openToolkitPreview('prod02')">👁️ 시트 구성·샘플 미리보기</button>
-            <a href="#toolkit-tax-list" class="tk-store-btn" data-store-key="prod02" onclick="handleStoreCta('prod02', 'toolkit-tax-list', event)">툴킷 구성 확인 · 스토어 준비중</a>
-          </div>
-        </div>
-        <p>무료 절세 시뮬레이터로 1차 환급액을 확인한 뒤, 1년치 월별 납입 진도와 ISA 세후 비교·연말정산 누락 항목까지 오프라인 Excel(.xlsx) 하나로 관리하는 패키지입니다. (※ 일반 세법 기준 참고 도구이며 특정 금융상품·종목 투자 권유가 아닙니다.)</p>
-        <ul>
-          <li><strong>00_사용가이드</strong> — 30초 입력 안내 · 색상 범례 · 세법 참고 안내</li>
-          <li><strong>01_연말정산_세액공제</strong> — 총급여 5,500만 경계 16.5%/13.2% 자동 분기 · 연금 600+IRP 900+ISA 전환 300 환급 진단</li>
-          <li><strong>02_ISA_일반계좌_비교</strong> — 서민형(400만)/일반형(200만) 비과세 · 9.9% 분리과세 vs 15.4% 세후 비교 차트</li>
-          <li><strong>03_월별_납입트래커</strong> — 1~12월 연금·IRP·ISA 납입 기록 · 한도 달성률(%) 및 연말 막차 잔여액 연동</li>
-          <li><strong>04_연봉구간별_절세표</strong> — 총급여 3,500만~1.2억 구간별 최대 환급액 · ISA 유형 참조표</li>
-          <li><strong>05_연말정산_체크리스트</strong> — 카드 황금비율·월세·청약·안경비·고향사랑기부 등 15대 누락 방지 점검표</li>
-        </ul>
-      </div>
-
-      <div class="toolkit-spec" id="toolkit-rental-list" style="margin-top: 16px;">
-        <div class="toolkit-card-head">
-          <div>
-            <h3>3호 · 밸루스 랩 2026 임대인·1인 사업자 월세 수납 & 현금흐름 대시보드</h3>
-            <div class="toolkit-badges">
-              <span class="tk-price-pill">₩24,900 (영구소장)</span>
-              <span class="tk-meta-pill">6시트 · 213개 자동수식 · 수납률차트 · 100% 오프라인 .xlsx</span>
-            </div>
-          </div>
-          <div class="tk-action-group">
-            <button type="button" class="tk-preview-btn" onclick="openToolkitPreview('prod03')">👁️ 시트 구성·샘플 미리보기</button>
-            <a href="#toolkit-rental-list" class="tk-store-btn" data-store-key="prod03" onclick="handleStoreCta('prod03', 'toolkit-rental-list', event)">툴킷 구성 확인 · 스토어 준비중</a>
-          </div>
-        </div>
-        <p>원룸·오피스텔·상가·1인 사업장 등 최대 12개 호실(또는 거래처)의 계약 만기 경보, 1~12월 수납·연체 차트, 순현금흐름(NOI), 공실×금리 스트레스 테스트를 외부 서버 전송 없이 내 PC Excel(.xlsx) 하나로 관리하는 패키지입니다. (※ 객관적 장부·현금흐름 관리 도구이며 특정 매물 추천이나 투자 권유가 아닙니다.)</p>
-        <ul>
-          <li><strong>00_사용가이드</strong> — 30초 입력 안내 · 색상 범례 · 운영 참고 안내</li>
-          <li><strong>01_호실_임대계약현황</strong> — 최대 12호실 보증금·월세·관리비 합계 · 계약 만기 D-Day 및 90일 임박 자동 경보</li>
-          <li><strong>02_월별_수납_연체관리</strong> — 1~12월 실제 수납액 기록 · 월별 수납률(%)·미납 차액 자동 산출 + 수납 추이 막대 차트</li>
-          <li><strong>03_연간_현금흐름_손익</strong> — 수납액 자동 연동 + 대출이자·수선비·세금·운영경비 차감 → 세전 순현금흐름 & 누적 잔액</li>
-          <li><strong>04_공실_금리_스트레스</strong> — 공실률(0%~25%) × 대출금리 변동(-0.5%p~+1.5%p) 2차원 흑자 방어선 매트릭스</li>
-          <li><strong>05_운영_세무체크리스트</strong> — 임대차신고·갱신통지·종소세·부가세·시설점검 등 연간 15대 필수 운영 체크 완료율(%)</li>
-        </ul>
-      </div>
-
-      <!-- Gemini / Google AI Overviews Query Fan-Out 가시적 요약표 & FAQ (JSON-LD와 100% 일치) -->
-      <section class="toolkit-spec" id="geo-faq" aria-label="2026 핵심 기준 요약 및 자주 묻는 질문" style="margin-top: 22px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-          <h3 style="margin:0;">2026 핵심 계산 기준 한눈에 보기 & 자주 묻는 질문 (FAQ)</h3>
-          <span style="font-size:12px; color:#93c5fd;">최종 업데이트: <time id="geo-lastmod" datetime="2026-11-27">2026-11-27</time></span>
-        </div>
-        <div style="overflow-x:auto; margin-bottom:14px;">
-          <table style="width:100%; border-collapse:collapse; font-size:13px; text-align:left;">
-            <thead>
-              <tr style="border-bottom:1px solid #253453; color:#93c5fd;">
-                <th style="padding:8px 6px;">계산 영역</th>
-                <th style="padding:8px 6px;">2026 핵심 적용 기준</th>
-                <th style="padding:8px 6px;">바로 계산</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr style="border-bottom:1px solid #1e293b;">
-                <td style="padding:8px 6px;"><strong>스트레스 DSR 3단계</strong></td>
-                <td style="padding:8px 6px;">수도권 가산금리 +1.50%p 반영, DSR 40% 심사 한도</td>
-                <td style="padding:8px 6px;"><a href="?tool=dsr" style="color:#60a5fa;">DSR 계산기 →</a></td>
-              </tr>
-              <tr style="border-bottom:1px solid #1e293b;">
-                <td style="padding:8px 6px;"><strong>갈아타기 취득세</strong></td>
-                <td style="padding:8px 6px;">6억 이하 1% · 6~9억 누진 · 9억 초과 3% (+교육세 10%·85㎡초과 농특세 0.2%)</td>
-                <td style="padding:8px 6px;"><a href="?tool=tradeup" style="color:#60a5fa;">취득세 계산기 →</a></td>
-              </tr>
-              <tr style="border-bottom:1px solid #1e293b;">
-                <td style="padding:8px 6px;"><strong>전세 vs 월세 비교</strong></td>
-                <td style="padding:8px 6px;">전세대출 이자 + 자기 보증금 세후 기회비용 vs 월세 5년 누적</td>
-                <td style="padding:8px 6px;"><a href="?tool=rent" style="color:#60a5fa;">전월세 비교기 →</a></td>
-              </tr>
-              <tr>
-                <td style="padding:8px 6px;"><strong>연말정산·연금·ISA 절세</strong></td>
-                <td style="padding:8px 6px;">연금저축 600 + IRP 합산 900만(16.5%/13.2%) · ISA 비과세 200/400만 · 만기 전환 +300만</td>
-                <td style="padding:8px 6px;"><a href="?tool=tax" style="color:#60a5fa;">절세 시뮬레이터 →</a></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <details open style="margin-bottom:8px;">
-          <summary style="cursor:pointer; font-weight:700; color:#e2e8f0;">Q1. 2026 스트레스 DSR 3단계 가산금리는 주담대 한도를 얼마나 줄이나요?</summary>
-          <p style="margin-top:6px;">수도권 기준 스트레스 가산금리 1.50%p가 심사 금리에 더해져 DSR 40% 한도가 계산되므로, 실제 적용 금리 기준보다 대출 가능 총액이 줄어듭니다. 밸루스 랩 DSR 탭(?tool=dsr)에서 연봉과 기존 원리금을 입력하면 즉시 한도 차이를 확인할 수 있습니다.</p>
-        </details>
-        <details style="margin-bottom:8px;">
-          <summary style="cursor:pointer; font-weight:700; color:#e2e8f0;">Q2. 주택 매매가 6억~9억 구간 취득세는 어떻게 계산하나요?</summary>
-          <p style="margin-top:6px;">1주택 기준 6억 원 이하는 본세 1%, 9억 원 초과는 3%이며, 6억 원 초과 9억 원 이하는 (매매가(억) × 2 ÷ 3 - 3)% 선형 누진 공식이 적용됩니다. 여기에 본세의 10% 지방교육세와 전용 85㎡ 초과 시 농어촌특별세 0.2%가 가산됩니다.</p>
-        </details>
-        <details style="margin-bottom:8px;">
-          <summary style="cursor:pointer; font-weight:700; color:#e2e8f0;">Q3. 2026년 연금저축과 IRP 세액공제 한도와 공제율은 얼마인가요?</summary>
-          <p style="margin-top:6px;">연금저축 연 600만 원, IRP 합산 연 최대 900만 원까지 세액공제 대상입니다. 총급여 5,500만 원 이하는 16.5%(최대 148만 5천 원), 초과는 13.2%(최대 118만 8천 원)가 적용되며 ISA 만기 연금전환 시 전환액의 10%(최대 300만 원)가 추가 공제됩니다.</p>
-        </details>
-        <details style="margin-bottom:8px;">
-          <summary style="cursor:pointer; font-weight:700; color:#e2e8f0;">Q4. 전세와 월세 중 어느 쪽이 유리한지 어떻게 비교하나요?</summary>
-          <p style="margin-top:6px;">단순 월 지출이 아니라 전세대출 이자 + 자기 보증금의 세후 기회비용(예·적금 수익률)과 월세 누적 총액을 같은 기간(예: 5년)으로 환산해 비교해야 합니다. 밸루스 랩 전월세 탭(?tool=rent)에서 조건별 손익 분기점을 바로 계산할 수 있습니다.</p>
-        </details>
-        <details>
-          <summary style="cursor:pointer; font-weight:700; color:#e2e8f0;">Q5. 밸루스 랩에 입력한 연봉·자산 정보는 서버에 저장되나요?</summary>
-          <p style="margin-top:6px;">아니요. 모든 계산은 사용자 브라우저 내부 자바스크립트에서 100% 로컬 처리되며, 외부 API 호출이나 서버 전송·저장이 전혀 이루어지지 않습니다.</p>
-        </details>
-      </section>
-    </article>
-
-    <footer>
-      <nav id="valus-hub-bar" aria-label="밸루스 무료 웹앱 허브" style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:14px;">
-        <a href="https://suw0ne.github.io/valus-lab/" style="padding:6px 12px; border-radius:999px; background:rgba(59,130,246,0.18); border:1px solid rgba(59,130,246,0.5); color:#bfdbfe; text-decoration:none; font-weight:700;">🧮 밸루스 랩 (금융·절세)</a>
-        <a href="https://suw0ne.github.io/valus-arcade/" target="_blank" rel="noopener noreferrer" style="padding:6px 12px; border-radius:999px; background:#18233c; border:1px solid #253453; color:#fde047; text-decoration:none; font-weight:700;">🎮 밸루스 아케이드 (무료 게임 8종 →)</a>
-        <a href="https://suw0ne.github.io/valus-solo-calc/" target="_blank" rel="noopener noreferrer" style="padding:6px 12px; border-radius:999px; background:#18233c; border:1px solid #253453; color:#67e8f9; text-decoration:none; font-weight:700;">🌐 VALUS SOLO CALC (영문 계산기 →)</a>
-      </nav>
-      © 2026 VALUS LAB (밸루스 랩) · 본 계산기는 객관적 조건별 자금 계획 참고용 시뮬레이터이며, 특정 매물·종목 추천이나 투자 권유가 아닙니다. 최종 대출·세액은 금융기관 및 전문가 확인이 필요합니다.<br />
-      모든 입력값은 사용자 브라우저 내에서만 100% 로컬 계산되며 외부 서버로 전송·저장되지 않습니다.
-    </footer>
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-fill" id="scroll-progress-fill"></div>
   </div>
 
-  <!-- 엑셀 툴킷 시트 구성·수식·샘플 인터랙티브 미리보기 모달 (100% 로컬 · 0원) -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#slide-cover" class="brand-link" translate="no">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M2.5 3.2L8 13.2L13.5 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span>VALUS</span>
+      </a>
+      <nav aria-label="주요 섹션 이동">
+        <ul class="nav-links">
+          <li><a href="#slide-cover" data-slide-link="slide-cover">소개</a></li>
+          <li><a href="#slide-simulator" data-slide-link="slide-simulator">시뮬레이터</a></li>
+          <li><a href="#slide-methodology" data-slide-link="slide-methodology">분석 기준</a></li>
+          <li><a href="#slide-toolkits" data-slide-link="slide-toolkits">엑셀 툴킷</a></li>
+          <li><a href="#slide-faq" data-slide-link="slide-faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <a href="https://www.threads.net/@valus.insight" target="_blank" rel="noopener noreferrer" class="header-action" translate="no">
+        @valus.insight
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 슬라이드 1: 코퍼레이트 키노트 커버 -->
+    <section id="slide-cover" class="slide slide-cover" data-slide-title="소개">
+      <div class="slide-inner cover-stage">
+        <h1 class="cover-title">숫자로 결정하는 내집마련과 자산 전략</h1>
+        <p class="cover-sub">
+          2026 스트레스 DSR 3단계, 갈아타기 취득세, 전월세 기회비용, 연말정산 절세를 브라우저 로컬에서 10초 만에 검증합니다.
+        </p>
+        <a href="#slide-simulator" class="cover-cta" onclick="jumpToSimulator('dsr', event)">
+          무료 시뮬레이터 시작하기
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+
+        <div class="cover-deck" role="region" aria-label="4대 시뮬레이터 빠른 진입">
+          <button type="button" class="deck-tile" onclick="jumpToSimulator('dsr')">
+            <span class="deck-tile-title">
+              <span>내집마련 DSR 한도</span>
+              <span class="deck-tile-arrow" aria-hidden="true">→</span>
+            </span>
+            <span class="deck-tile-desc">스트레스 가산금리 반영 최대 주담대와 안전 매수 상한가 진단</span>
+          </button>
+          <button type="button" class="deck-tile" onclick="jumpToSimulator('tradeup')">
+            <span class="deck-tile-title">
+              <span>갈아타기 취득세·복비</span>
+              <span class="deck-tile-arrow" aria-hidden="true">→</span>
+            </span>
+            <span class="deck-tile-desc">6억~9억 누진 취득세, 농특세, 매도·매수 중개수수료 총합 계산</span>
+          </button>
+          <button type="button" class="deck-tile" onclick="jumpToSimulator('rent')">
+            <span class="deck-tile-title">
+              <span>전세 vs 월세 손익</span>
+              <span class="deck-tile-arrow" aria-hidden="true">→</span>
+            </span>
+            <span class="deck-tile-desc">보증금 기회비용을 포함한 5년 누적 실질 주거비 정밀 비교</span>
+          </button>
+          <button type="button" class="deck-tile" onclick="jumpToSimulator('tax')">
+            <span class="deck-tile-title">
+              <span>연말정산·ISA 절세</span>
+              <span class="deck-tile-arrow" aria-hidden="true">→</span>
+            </span>
+            <span class="deck-tile-desc">연금저축·IRP 900만 한도와 ISA 비과세·만기전환 환급액 산출</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 슬라이드 2: 4대 인터랙티브 금융 시뮬레이터 -->
+    <section id="slide-simulator" class="slide slide-paper" data-slide-title="시뮬레이터">
+      <div class="slide-inner">
+        <div class="slide-head reveal">
+          <h2>내 조건에 맞는 자금과 세금을 바로 시뮬레이션하세요</h2>
+          <p>모든 입력값은 사용자 브라우저 내부에서만 계산되며 외부 서버로 전송하거나 저장하지 않습니다.</p>
+        </div>
+
+        <div class="seg-tabs-wrap reveal" role="tablist" aria-label="계산기 유형 선택">
+          <div class="seg-indicator" id="seg-indicator" aria-hidden="true"></div>
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="dsr" data-idx="0" onclick="switchTab('dsr', this)">내집마련 DSR</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tradeup" data-idx="1" onclick="switchTab('tradeup', this)">갈아타기 취득세</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="rent" data-idx="2" onclick="switchTab('rent', this)">전세 vs 월세</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tax" data-idx="3" onclick="switchTab('tax', this)">연말정산·ISA 절세</button>
+        </div>
+
+        <!-- TAB 1: DSR & 내집마련 -->
+        <div id="tab-dsr" class="panel active" role="tabpanel">
+          <div class="sim-stage">
+            <div class="sim-inputs">
+              <h3 class="pane-title">보유 자산 및 소득 조건 입력</h3>
+              <div class="field">
+                <label for="dsr-cash">보유 순현금 (만원) <span class="val-echo" id="lbl-cash">25,000만원</span></label>
+                <input type="number" id="dsr-cash" name="dsr_cash" value="25000" step="500" min="0" inputmode="numeric" autocomplete="off" oninput="syncRange('dsr-cash','dsr-cash-range'); calcDSR()" />
+                <input type="range" id="dsr-cash-range" aria-label="보유 순현금 슬라이더" min="0" max="100000" step="1000" value="25000" oninput="syncNumber('dsr-cash-range','dsr-cash'); calcDSR()" />
+              </div>
+              <div class="field">
+                <label for="dsr-income">부부 합산 세전 연소득 (만원) <span class="val-echo" id="lbl-income">11,000만원</span></label>
+                <input type="number" id="dsr-income" name="dsr_income" value="11000" step="500" min="0" inputmode="numeric" autocomplete="off" oninput="syncRange('dsr-income','dsr-income-range'); calcDSR()" />
+                <input type="range" id="dsr-income-range" aria-label="부부 합산 세전 연소득 슬라이더" min="2000" max="30000" step="500" value="11000" oninput="syncNumber('dsr-income-range','dsr-income'); calcDSR()" />
+              </div>
+              <div class="field">
+                <label for="dsr-debt">기존 대출 연간 원리금 상환액 (만원) <span class="val-echo" id="lbl-debt">600만원</span></label>
+                <input type="number" id="dsr-debt" name="dsr_debt" value="600" step="100" min="0" inputmode="numeric" autocomplete="off" oninput="calcDSR()" />
+              </div>
+              <div class="inline-2">
+                <div class="field">
+                  <label for="dsr-rate">적용 주담대 금리 (%)</label>
+                  <input type="number" id="dsr-rate" name="dsr_rate" value="4.2" step="0.1" min="0" inputmode="decimal" autocomplete="off" oninput="calcDSR()" />
+                </div>
+                <div class="field">
+                  <label for="dsr-stress">스트레스 가산금리 (%p)</label>
+                  <input type="number" id="dsr-stress" name="dsr_stress" value="1.5" step="0.1" min="0" inputmode="decimal" autocomplete="off" oninput="calcDSR()" />
+                </div>
+              </div>
+              <div class="inline-2">
+                <div class="field">
+                  <label for="dsr-years">대출 만기 (년)</label>
+                  <select id="dsr-years" name="dsr_years" onchange="calcDSR()">
+                    <option value="30" selected>30년 (원리금균등)</option>
+                    <option value="40">40년 (원리금균등)</option>
+                    <option value="20">20년 (원리금균등)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="dsr-target">목표 매수 예정가 (만원)</label>
+                  <input type="number" id="dsr-target" name="dsr_target" value="90000" step="1000" min="0" inputmode="numeric" autocomplete="off" oninput="calcDSR()" />
+                </div>
+              </div>
+            </div>
+
+            <div class="sim-results" aria-live="polite">
+              <div>
+                <h3 class="pane-title">실시간 자금 분석 브리핑</h3>
+                <div class="kpi-stage">
+                  <div class="kpi-label">스트레스 DSR 적용 매수 가능 안전 상한가</div>
+                  <div class="kpi-value" id="out-max-price">-</div>
+                  <div class="kpi-sub" id="out-max-loan-sub">-</div>
+                </div>
+                <div class="stat-list">
+                  <div class="stat-row"><span class="k">DSR 40% 기준 최대 주담대</span><span class="v" id="out-dsr-loan">-</span></div>
+                  <div class="stat-row"><span class="k">목표가 진입 시 필요 대출액 (부대비 4.5%)</span><span class="v" id="out-need-loan">-</span></div>
+                  <div class="stat-row"><span class="k">예상 월 원리금 상환액 (적용금리)</span><span class="v" id="out-monthly">-</span></div>
+                  <div class="stat-row"><span class="k">월 세전소득 대비 원리금 비중</span><span class="v" id="out-ratio">-</span></div>
+                </div>
+                <div id="out-dsr-badge" class="status-note ok">계산 중…</div>
+                <div class="chart-block">
+                  <div class="chart-title">목표 매수가 자금 조달 구조</div>
+                  <div class="bar-track" aria-label="자기자본 대 대출 비중">
+                    <div class="bar-seg blue" id="bar-own" style="flex-grow:30"></div>
+                    <div class="bar-seg sky" id="bar-loan" style="flex-grow:70"></div>
+                  </div>
+                  <div class="bar-legend"><span id="leg-own">자기자본</span><span id="leg-loan">대출 비중</span></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="share-bar">
+                  <button type="button" class="btn-result-primary" onclick="copyShareSummary('dsr', this)">스레드·카톡 공유 요약 복사</button>
+                  <button type="button" class="btn-result-ghost" onclick="copyToolLink('dsr', this)">링크 복사</button>
+                </div>
+                <div class="inline-link-note">
+                  <span>후보 10개 단지 랭킹과 금리 ±1.5%p 스트레스 표</span>
+                  <a href="#toolkit-sheet-list" data-store-key="prod01" onclick="handleStoreCta('prod01', 'toolkit-sheet-list', event)">1호 내집마련 엑셀 툴킷 →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: 갈아타기 부대비용 -->
+        <div id="tab-tradeup" class="panel" role="tabpanel">
+          <div class="sim-stage">
+            <div class="sim-inputs">
+              <h3 class="pane-title">갈아타기 매도 및 매수 금액 입력</h3>
+              <div class="field">
+                <label for="tu-sell">기존 주택 매도 예정가 (만원, 무주택은 0) <span class="val-echo" id="lbl-tu-sell">75,000만원</span></label>
+                <input type="number" id="tu-sell" name="tu_sell" value="75000" step="1000" min="0" inputmode="numeric" autocomplete="off" oninput="syncRange('tu-sell','tu-sell-range'); calcTradeup()" />
+                <input type="range" id="tu-sell-range" aria-label="기존 주택 매도 예정가 슬라이더" min="0" max="200000" step="1000" value="75000" oninput="syncNumber('tu-sell-range','tu-sell'); calcTradeup()" />
+              </div>
+              <div class="field">
+                <label for="tu-buy">신규 주택 매수 예정가 (만원) <span class="val-echo" id="lbl-tu-buy">115,000만원</span></label>
+                <input type="number" id="tu-buy" name="tu_buy" value="115000" step="1000" min="0" inputmode="numeric" autocomplete="off" oninput="syncRange('tu-buy','tu-buy-range'); calcTradeup()" />
+                <input type="range" id="tu-buy-range" aria-label="신규 주택 매수 예정가 슬라이더" min="20000" max="250000" step="1000" value="115000" oninput="syncNumber('tu-buy-range','tu-buy'); calcTradeup()" />
+              </div>
+              <div class="inline-2">
+                <div class="field">
+                  <label for="tu-over85">전용면적 구분</label>
+                  <select id="tu-over85" name="tu_over85" onchange="calcTradeup()">
+                    <option value="0" selected>85㎡ 이하 (농특세 면제)</option>
+                    <option value="1">85㎡ 초과 (농특세 +0.2%)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="tu-extra">수리·인테리어·이사비 (만원)</label>
+                  <input type="number" id="tu-extra" name="tu_extra" value="3450" step="100" min="0" inputmode="numeric" autocomplete="off" oninput="calcTradeup()" />
+                </div>
+              </div>
+            </div>
+
+            <div class="sim-results" aria-live="polite">
+              <div>
+                <h3 class="pane-title">갈아타기 매몰비용 분석</h3>
+                <div class="kpi-stage">
+                  <div class="kpi-label">갈아타기 총 부대비용 합계</div>
+                  <div class="kpi-value" id="tu-total">-</div>
+                  <div class="kpi-sub" id="tu-pct">-</div>
+                </div>
+                <div class="stat-list">
+                  <div class="stat-row"><span class="k">매수 취득세 (지방교육세·농특세 포함)</span><span class="v" id="tu-tax">-</span></div>
+                  <div class="stat-row"><span class="k">매수 법정 중개수수료 상한 (부가세 포함)</span><span class="v" id="tu-buy-fee">-</span></div>
+                  <div class="stat-row"><span class="k">매도 법정 중개수수료 상한 (부가세 포함)</span><span class="v" id="tu-sell-fee">-</span></div>
+                  <div class="stat-row"><span class="k">인테리어·등기·이사 예비비</span><span class="v" id="tu-extra-out">-</span></div>
+                </div>
+                <div class="chart-block">
+                  <div class="chart-title">거래 매몰비용 항목 비중</div>
+                  <div class="bar-track" aria-label="갈아타기 매몰비용 항목 비중">
+                    <div class="bar-seg blue" id="tu-bar-tax" style="flex-grow:45"></div>
+                    <div class="bar-seg sky" id="tu-bar-fee" style="flex-grow:20"></div>
+                    <div class="bar-seg emerald" id="tu-bar-extra" style="flex-grow:35"></div>
+                  </div>
+                  <div class="bar-legend">
+                    <span id="tu-leg-tax">취득세</span>
+                    <span id="tu-leg-fee">매도·매수 복비</span>
+                    <span id="tu-leg-extra">기타 비용</span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="share-bar">
+                  <button type="button" class="btn-result-primary" onclick="copyShareSummary('tradeup', this)">스레드·카톡 공유 요약 복사</button>
+                  <button type="button" class="btn-result-ghost" onclick="copyToolLink('tradeup', this)">링크 복사</button>
+                </div>
+                <div class="inline-link-note">
+                  <span>10개 후보 단지 부대비용과 임장 체크리스트 통합</span>
+                  <a href="#toolkit-sheet-list" data-store-key="prod01" onclick="handleStoreCta('prod01', 'toolkit-sheet-list', event)">1호 갈아타기 엑셀 툴킷 →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: 전세 vs 월세 -->
+        <div id="tab-rent" class="panel" role="tabpanel">
+          <div class="sim-stage">
+            <div class="sim-inputs">
+              <h3 class="pane-title">전세 및 월세 조건 입력</h3>
+              <div class="field">
+                <label for="rt-jeonse">전세 보증금 (만원) <span class="val-echo" id="lbl-rt-jeonse">60,000만원</span></label>
+                <input type="number" id="rt-jeonse" name="rt_jeonse" value="60000" step="1000" min="0" inputmode="numeric" autocomplete="off" oninput="syncRange('rt-jeonse','rt-jeonse-range'); calcRent()" />
+                <input type="range" id="rt-jeonse-range" aria-label="전세 보증금 슬라이더" min="10000" max="150000" step="1000" value="60000" oninput="syncNumber('rt-jeonse-range','rt-jeonse'); calcRent()" />
+              </div>
+              <div class="inline-2">
+                <div class="field">
+                  <label for="rt-deposit">월세 보증금 (만원)</label>
+                  <input type="number" id="rt-deposit" name="rt_deposit" value="10000" step="500" min="0" inputmode="numeric" autocomplete="off" oninput="calcRent()" />
+                </div>
+                <div class="field">
+                  <label for="rt-monthly">월세 금액 (만원/월)</label>
+                  <input type="number" id="rt-monthly" name="rt_monthly" value="180" step="5" min="0" inputmode="numeric" autocomplete="off" oninput="calcRent()" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="rt-rate">전세대출 금리 / 여유자금 운용 수익률 (연 %)</label>
+                <input type="number" id="rt-rate" name="rt_rate" value="4.0" step="0.1" min="0" inputmode="decimal" autocomplete="off" oninput="calcRent()" />
+              </div>
+            </div>
+
+            <div class="sim-results" aria-live="polite">
+              <div>
+                <h3 class="pane-title">연간 및 5년 주거비 손익 비교</h3>
+                <div class="kpi-stage">
+                  <div class="kpi-label">기회비용 반영 유리한 주거 방식</div>
+                  <div class="kpi-value" id="rt-winner">-</div>
+                  <div class="kpi-sub" id="rt-diff">-</div>
+                </div>
+                <div class="stat-list">
+                  <div class="stat-row"><span class="k">전세 선택 시 월 환산 기회비용</span><span class="v" id="rt-j-cost">-</span></div>
+                  <div class="stat-row"><span class="k">월세 선택 시 월 실질 주거비 (보증금 포함)</span><span class="v" id="rt-m-cost">-</span></div>
+                  <div class="stat-row"><span class="k">적용 전월세 전환율 (환산)</span><span class="v" id="rt-conv">-</span></div>
+                </div>
+                <div class="chart-block" aria-label="전세 대 월세 5년 누적 주거비 비교 차트">
+                  <div class="chart-title">5년 누적 실질 주거비 비교 (기회비용 포함)</div>
+                  <div class="compare-row">
+                    <div class="compare-head"><span>전세 5년 누적 기회비용</span><strong id="rt-lbl-j5">-</strong></div>
+                    <div class="compare-track"><div class="compare-fill blue" id="rt-bar-j"></div></div>
+                  </div>
+                  <div class="compare-row">
+                    <div class="compare-head"><span>월세 5년 누적 실질 주거비</span><strong id="rt-lbl-m5">-</strong></div>
+                    <div class="compare-track"><div class="compare-fill sky" id="rt-bar-m"></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="share-bar">
+                  <button type="button" class="btn-result-primary" onclick="copyShareSummary('rent', this)">스레드·카톡 공유 요약 복사</button>
+                  <button type="button" class="btn-result-ghost" onclick="copyToolLink('rent', this)">링크 복사</button>
+                </div>
+                <div class="inline-link-note">
+                  <span>다호실 월세 수납과 만기 90일 자동 경보 관리</span>
+                  <a href="#toolkit-rental-list" data-product="prod03" onclick="scrollToToolkitById('toolkit-rental-list', event)">3호 임대·현금흐름 엑셀 대시보드 →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: 연말정산·ISA·연금저축 절세 -->
+        <div id="tab-tax" class="panel" role="tabpanel">
+          <div class="sim-stage">
+            <div class="sim-inputs">
+              <h3 class="pane-title">직장인 절세 계좌 조건 입력 (만원)</h3>
+              <div class="field">
+                <label for="tx-salary">본인 총급여 (세전 연봉, 만원) <span class="val-echo" id="lbl-tax-salary">5,200만원</span></label>
+                <input type="number" id="tx-salary" name="tx_salary" value="5200" step="200" min="0" inputmode="numeric" autocomplete="off" oninput="syncRange('tx-salary','tx-salary-range'); calcTax()" />
+                <input type="range" id="tx-salary-range" aria-label="본인 총급여 슬라이더" min="2000" max="15000" step="200" value="5200" oninput="syncNumber('tx-salary-range','tx-salary'); calcTax()" />
+              </div>
+              <div class="inline-2">
+                <div class="field">
+                  <label for="tx-pension">연금저축 연간 납입액 (한도 600)</label>
+                  <input type="number" id="tx-pension" name="tx_pension" value="600" step="50" min="0" max="1800" inputmode="numeric" autocomplete="off" oninput="calcTax()" />
+                </div>
+                <div class="field">
+                  <label for="tx-irp">IRP 연간 추가 납입액 (합산 900)</label>
+                  <input type="number" id="tx-irp" name="tx_irp" value="300" step="50" min="0" max="1800" inputmode="numeric" autocomplete="off" oninput="calcTax()" />
+                </div>
+              </div>
+              <div class="inline-2">
+                <div class="field">
+                  <label for="tx-isa-transfer">ISA 만기 연금 전환액 (만원)</label>
+                  <input type="number" id="tx-isa-transfer" name="tx_isa_transfer" value="0" step="500" min="0" inputmode="numeric" autocomplete="off" oninput="calcTax()" />
+                </div>
+                <div class="field">
+                  <label for="tx-isa-profit">ISA 예상 누적 순이익 (만원)</label>
+                  <input type="number" id="tx-isa-profit" name="tx_isa_profit" value="500" step="50" min="0" inputmode="numeric" autocomplete="off" oninput="calcTax()" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="tx-isa-type">ISA 계좌 유형 (총급여 5,000만원 이하 서민형 자동 안내)</label>
+                <select id="tx-isa-type" name="tx_isa_type" onchange="calcTax()">
+                  <option value="auto" selected>총급여 기준 자동 판별</option>
+                  <option value="seomin">서민형 (순이익 400만원 비과세)</option>
+                  <option value="general">일반형 (순이익 200만원 비과세)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="sim-results" aria-live="polite">
+              <div>
+                <h3 class="pane-title">2026 연말정산 환급 및 ISA 절세 분석</h3>
+                <div class="kpi-stage">
+                  <div class="kpi-label">연말정산 환급 + ISA 절세 총 합계 (추정)</div>
+                  <div class="kpi-value" id="tx-total-benefit">-</div>
+                  <div class="kpi-sub" id="tx-rate-sub">-</div>
+                </div>
+                <div class="stat-list">
+                  <div class="stat-row"><span class="k">연금저축 + IRP 세액공제 환급액</span><span class="v" id="tx-pension-refund">-</span></div>
+                  <div class="stat-row"><span class="k">ISA 만기 연금전환 추가 환급 (10%, 300한도)</span><span class="v" id="tx-transfer-refund">-</span></div>
+                  <div class="stat-row"><span class="k">ISA 비과세·9.9% 분리과세 절세액</span><span class="v" id="tx-isa-save">-</span></div>
+                  <div class="stat-row"><span class="k">공제 잔여 한도 (연금+IRP 900만원 기준)</span><span class="v" id="tx-remain-limit">-</span></div>
+                </div>
+                <div id="tx-tip-badge" class="status-note ok">계산 중…</div>
+                <div class="chart-block" aria-label="세액공제 및 ISA 절세 항목 비교 차트">
+                  <div class="chart-title">연간 절세 효과 구성 비교</div>
+                  <div class="compare-row">
+                    <div class="compare-head"><span>연금저축 + IRP 세액공제 환급</span><strong id="tx-lbl-pen">-</strong></div>
+                    <div class="compare-track"><div class="compare-fill blue" id="tx-bar-pen"></div></div>
+                  </div>
+                  <div class="compare-row">
+                    <div class="compare-head"><span>ISA 비과세·분리과세 + 만기전환 절세</span><strong id="tx-lbl-isa">-</strong></div>
+                    <div class="compare-track"><div class="compare-fill emerald" id="tx-bar-isa"></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="share-bar">
+                  <button type="button" class="btn-result-primary" onclick="copyShareSummary('tax', this)">스레드·카톡 공유 요약 복사</button>
+                  <button type="button" class="btn-result-ghost" onclick="copyToolLink('tax', this)">링크 복사</button>
+                </div>
+                <div class="inline-link-note">
+                  <span>1~12월 월별 납입 트래커와 15대 누락 점검표</span>
+                  <a href="#toolkit-tax-list" data-product="prod02" onclick="scrollToToolkitById('toolkit-tax-list', event)">2호 절세 엑셀 툴킷 →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 슬라이드 3: 2026 제도 기준 및 계산 공식 -->
+    <section id="slide-methodology" class="slide slide-stone" data-slide-title="분석 기준">
+      <div class="slide-inner">
+        <div class="slide-head reveal">
+          <h2>2026년 제도 기준과 계산 공식을 투명하게 공개합니다</h2>
+          <p>임장 전 예산 검토와 연말정산 점검에 바로 적용할 수 있도록 수도권 대출·세법 기준을 그대로 반영했습니다.</p>
+        </div>
+
+        <div class="method-grid reveal">
+          <article class="method-cell">
+            <h3>스트레스 DSR 3단계 한도 산정</h3>
+            <p>
+              실제 적용 금리에 향후 금리 상승 위험을 반영한 수도권 가산금리(+1.50%p)를 더해 DSR 40% 한도를 심사합니다. 매달 납부하는 이자는 적용 금리 기준이지만 대출 가능 총액이 줄어들므로 계약 전 스트레스 금리 기준 한도 확인이 필수입니다.
+            </p>
+          </article>
+          <article class="method-cell">
+            <h3>6억~9억 선형 누진 취득세 및 농특세</h3>
+            <p>
+              1주택 기준 6억 원 이하는 본세 1%, 9억 원 초과는 3%이며 6억 초과 9억 이하 구간은 <code>(매매가(억) × 2 ÷ 3 - 3)%</code> 선형 누진 공식이 적용됩니다. 여기에 본세의 10% 지방교육세와 전용 85㎡ 초과 시 농어촌특별세 0.2%가 가산됩니다.
+            </p>
+          </article>
+          <article class="method-cell">
+            <h3>갈아타기 매몰비용 4대 구조</h3>
+            <p>
+              매수가와 매도가 차액만 준비하면 잔금일 직전에 현금이 막히기 쉽습니다. 기존 주택 매도 복비, 신규 매수 복비, 취득세·등기비, 인테리어·이사 예비비까지 합하면 보통 신규 매수가의 4.5%에서 6% 이상이 거래 매몰비용으로 소요됩니다.
+            </p>
+          </article>
+          <article class="method-cell">
+            <h3>연금저축·IRP·ISA 절세 구조</h3>
+            <p>
+              연금저축(연 600만 원)과 IRP 합산 연 최대 900만 원까지 총급여 5,500만 원 이하 16.5%, 초과 13.2%가 공제됩니다. ISA는 일반형 200만 원, 서민형 400만 원 비과세 후 9.9% 분리과세가 적용되며 만기 연금전환 시 전환액의 10%(최대 300만 원)가 추가 공제됩니다.
+            </p>
+          </article>
+        </div>
+
+        <div class="reveal" id="geo-faq-summary">
+          <div class="summary-table-head">
+            <h3>2026 핵심 계산 기준 한눈에 보기</h3>
+            <span>최종 업데이트: <time id="geo-lastmod" datetime="2026-12-05">2026-12-05</time></span>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>계산 영역</th>
+                  <th>2026 핵심 적용 기준</th>
+                  <th>바로 계산</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>스트레스 DSR 3단계</strong></td>
+                  <td>수도권 가산금리 +1.50%p 반영, DSR 40% 심사 한도</td>
+                  <td><a href="?tool=dsr" onclick="jumpToSimulator('dsr', event)">DSR 계산기 →</a></td>
+                </tr>
+                <tr>
+                  <td><strong>갈아타기 취득세</strong></td>
+                  <td>6억 이하 1% · 6~9억 누진 · 9억 초과 3% (+교육세 10% · 85㎡ 초과 농특세 0.2%)</td>
+                  <td><a href="?tool=tradeup" onclick="jumpToSimulator('tradeup', event)">취득세 계산기 →</a></td>
+                </tr>
+                <tr>
+                  <td><strong>전세 vs 월세 비교</strong></td>
+                  <td>전세대출 이자 + 자기 보증금 세후 기회비용 vs 월세 5년 누적</td>
+                  <td><a href="?tool=rent" onclick="jumpToSimulator('rent', event)">전월세 비교기 →</a></td>
+                </tr>
+                <tr>
+                  <td><strong>연말정산·연금·ISA 절세</strong></td>
+                  <td>연금저축 600 + IRP 합산 900만(16.5%/13.2%) · ISA 비과세 200/400만 · 만기 전환 +300만</td>
+                  <td><a href="?tool=tax" onclick="jumpToSimulator('tax', event)">절세 시뮬레이터 →</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 슬라이드 4: 이그제큐티브 엑셀 툴킷 쇼케이스 (다크 네이비 슬라이드) -->
+    <section id="slide-toolkits" class="slide slide-navy" data-slide-title="엑셀 툴킷">
+      <div class="slide-inner">
+        <div class="slide-head reveal">
+          <h2>단일 계산을 넘어 10개 후보 비교와 연간 현금흐름까지</h2>
+          <p>웹 시뮬레이터로 1차 기준을 잡은 뒤, 실제 매수·절세·임대 의사결정을 오프라인 Excel(.xlsx) 파일 하나로 완결할 수 있습니다.</p>
+        </div>
+
+        <div class="toolkit-grid">
+          <article class="toolkit-item reveal" id="toolkit-sheet-list">
+            <div>
+              <div class="toolkit-price">₩19,900 · 6시트 · 94개 자동수식 (.xlsx)</div>
+              <h3>내집마련·갈아타기 올인원 엑셀 툴킷</h3>
+              <p class="toolkit-desc">노란색 입력 셀만 채우면 후보 10개 단지 자동 랭킹, 금리 민감도, 현장 임장 점검표가 즉시 연동됩니다.</p>
+              <ul class="toolkit-sheets">
+                <li><strong>01 자금·DSR 계산기</strong>: 스트레스 DSR 3단계와 안전 상한가 진단</li>
+                <li><strong>02 갈아타기 부대비용</strong>: 6~9억 누진 취득세와 매도·매수 복비 합산</li>
+                <li><strong>03 10개 단지 비교</strong>: 100점 환산 자동 순위 및 비교 차트</li>
+                <li><strong>04 금리 민감도</strong>: 금리 -1.0%p ~ +1.5%p 월 상환액 매트릭스</li>
+                <li><strong>05 현장 임장 체크리스트</strong>: 교통·등기·특약 20개 필수 점검표</li>
+              </ul>
+            </div>
+            <div class="toolkit-actions">
+              <button type="button" class="btn-preview" onclick="openToolkitPreview('prod01')">시트 구성 및 수식 미리보기</button>
+              <a href="#toolkit-sheet-list" class="tk-store-btn" data-store-key="prod01" onclick="handleStoreCta('prod01', 'toolkit-sheet-list', event)">스토어 오픈 준비중</a>
+            </div>
+          </article>
+
+          <article class="toolkit-item reveal reveal-delay-1" id="toolkit-tax-list">
+            <div>
+              <div class="toolkit-price">₩16,900 · 6시트 · 97개 자동수식 (.xlsx)</div>
+              <h3>연말정산·ISA·연금저축 절세 툴킷</h3>
+              <p class="toolkit-desc">1~12월 월별 납입 진도부터 ISA 세후 수익 비교, 연말정산 누락 방지 15대 항목까지 한 번에 관리합니다.</p>
+              <ul class="toolkit-sheets">
+                <li><strong>01 연말정산 세액공제</strong>: 총급여 5,500만 경계 16.5%/13.2% 자동 분기</li>
+                <li><strong>02 ISA vs 일반계좌</strong>: 비과세 400/200만과 9.9% 분리과세 비교 차트</li>
+                <li><strong>03 월별 납입 트래커</strong>: 1~12월 한도 달성률 및 잔여 여력 연동</li>
+                <li><strong>04 연봉 구간별 절세표</strong>: 3,500만~1.2억 구간별 최대 환급 참조표</li>
+                <li><strong>05 연말정산 체크리스트</strong>: 카드 비율·월세·기부 등 15대 점검표</li>
+              </ul>
+            </div>
+            <div class="toolkit-actions">
+              <button type="button" class="btn-preview" onclick="openToolkitPreview('prod02')">시트 구성 및 수식 미리보기</button>
+              <a href="#toolkit-tax-list" class="tk-store-btn" data-store-key="prod02" onclick="handleStoreCta('prod02', 'toolkit-tax-list', event)">스토어 오픈 준비중</a>
+            </div>
+          </article>
+
+          <article class="toolkit-item reveal reveal-delay-2" id="toolkit-rental-list">
+            <div>
+              <div class="toolkit-price">₩24,900 · 6시트 · 213개 자동수식 (.xlsx)</div>
+              <h3>임대인·1인 사업자 월세·현금흐름 대시보드</h3>
+              <p class="toolkit-desc">최대 12개 호실의 계약 만기 90일 경보, 월별 수납률, 순현금흐름(NOI), 공실·금리 스트레스 매트릭스를 제공합니다.</p>
+              <ul class="toolkit-sheets">
+                <li><strong>01 호실 임대계약현황</strong>: 보증금·월세 합계 및 만기 D-90 자동 경보</li>
+                <li><strong>02 월별 수납·연체관리</strong>: 1~12월 수납률(%) 및 미납 차액 추적</li>
+                <li><strong>03 연간 현금흐름 손익</strong>: 대출이자·운영비 차감 세전 NOI 자동 산출</li>
+                <li><strong>04 공실·금리 스트레스</strong>: 공실 0~25% × 금리 변동 2차원 방어선</li>
+                <li><strong>05 운영·세무 체크리스트</strong>: 임대차신고·종소세·부가세 15대 점검</li>
+              </ul>
+            </div>
+            <div class="toolkit-actions">
+              <button type="button" class="btn-preview" onclick="openToolkitPreview('prod03')">시트 구성 및 수식 미리보기</button>
+              <a href="#toolkit-rental-list" class="tk-store-btn" data-store-key="prod03" onclick="handleStoreCta('prod03', 'toolkit-rental-list', event)">스토어 오픈 준비중</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 슬라이드 5: 자주 묻는 질문 (JSON-LD FAQPage 100% 일치) -->
+    <section id="slide-faq" class="slide slide-paper" data-slide-title="FAQ">
+      <div class="slide-inner">
+        <div class="slide-head reveal">
+          <h2>자주 묻는 질문</h2>
+          <p>시뮬레이터 계산 기준과 개인정보 처리 원칙에 대해 가장 많이 확인하는 질문을 정리했습니다.</p>
+        </div>
+
+        <div class="faq-list reveal" id="geo-faq">
+          <details class="faq-item" open>
+            <summary>
+              <span>2026 스트레스 DSR 3단계 가산금리는 주담대 한도를 얼마나 줄이나요?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">수도권 기준 스트레스 가산금리 1.50%p가 심사 금리에 더해져 DSR 40% 한도가 계산되므로, 실제 적용 금리 기준보다 대출 가능 총액이 줄어듭니다. 밸루스 랩 DSR 탭(?tool=dsr)에서 연봉과 기존 원리금을 입력하면 즉시 한도 차이를 확인할 수 있습니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>주택 매매가 6억~9억 구간 취득세는 어떻게 계산하나요?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">1주택 기준 6억 원 이하는 본세 1%, 9억 원 초과는 3%이며, 6억 원 초과 9억 원 이하는 (매매가(억) × 2 ÷ 3 - 3)% 선형 누진 공식이 적용됩니다. 여기에 본세의 10% 지방교육세와 전용 85㎡ 초과 시 농어촌특별세 0.2%가 가산됩니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>2026년 연금저축과 IRP 세액공제 한도와 공제율은 얼마인가요?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">연금저축 연 600만 원, IRP 합산 연 최대 900만 원까지 세액공제 대상입니다. 총급여 5,500만 원 이하는 16.5%(최대 148만 5천 원), 초과는 13.2%(최대 118만 8천 원)가 적용되며 ISA 만기 연금전환 시 전환액의 10%(최대 300만 원)가 추가 공제됩니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>전세와 월세 중 어느 쪽이 유리한지 어떻게 비교하나요?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">단순 월 지출이 아니라 전세대출 이자 + 자기 보증금의 세후 기회비용(예·적금 수익률)과 월세 누적 총액을 같은 기간(예: 5년)으로 환산해 비교해야 합니다. 밸루스 랩 전월세 탭(?tool=rent)에서 조건별 손익 분기점을 바로 계산할 수 있습니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>밸루스 랩에 입력한 연봉·자산 정보는 서버에 저장되나요?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">아니요. 모든 계산은 사용자 브라우저 내부 자바스크립트에서 100% 로컬 처리되며, 외부 API 호출이나 서버 전송·저장이 전혀 이루어지지 않습니다.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 슬라이드 6: 밸루스 리서치 채널 및 코퍼레이트 푸터 -->
+  <footer id="slide-ecosystem" class="slide slide-stone" data-slide-title="채널">
+    <div class="slide-inner">
+      <div class="slide-head reveal">
+        <h2>밸루스 리서치 채널과 무료 웹 도구</h2>
+        <p>매일 업데이트되는 수도권 부동산·경제 흐름 분석과 무료 의사결정 도구를 한곳에서 연결합니다.</p>
+      </div>
+
+      <div class="channel-grid reveal">
+        <div class="channel-card">
+          <div>
+            <h3 translate="no">Threads @valus.insight</h3>
+            <p>수도권 내집마련 제도 변화, 대출·금리 흐름, 조건별 실무 체크포인트를 매일 짧고 담백하게 정리합니다. 댓글에서 궁금한 시뮬레이션 조건을 함께 점검해 보세요.</p>
+          </div>
+          <a href="https://www.threads.net/@valus.insight" target="_blank" rel="noopener noreferrer" class="channel-cta">
+            스레드 실시간 브리핑 보기 →
+          </a>
+        </div>
+
+        <div class="channel-card">
+          <div>
+            <h3>밸루스 무료 웹앱 허브</h3>
+            <nav id="valus-hub-bar" aria-label="밸루스 무료 웹앱 허브">
+              <ul class="hub-list">
+                <li>
+                  <a href="#slide-simulator" data-hub-path="/valus-lab/">
+                    <strong>밸루스 랩</strong>
+                    <span>DSR · 갈아타기 · 절세 시뮬레이터</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://suw0ne.github.io/valus-solo-calc/" data-hub-path="/valus-solo-calc/" target="_blank" rel="noopener noreferrer">
+                    <strong translate="no">VALUS SOLO CALC</strong>
+                    <span>영문 프리랜서 수익 계산기 →</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://suw0ne.github.io/valus-arcade/" data-hub-path="/valus-arcade/" target="_blank" rel="noopener noreferrer">
+                    <strong>밸루스 아케이드</strong>
+                    <span>무료 브라우저 미니게임 8종 →</span>
+                  </a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        <div class="footer-disclaimer">
+          본 시뮬레이터는 객관적 조건별 자금 계획 참고 도구이며 특정 매물·금융상품 추천이나 투자 권유가 아닙니다. 최종 대출 한도와 세액은 금융기관 및 전문가 확인이 필요합니다. 모든 입력값은 사용자 브라우저 내에서만 100% 로컬 처리됩니다.
+        </div>
+        <div translate="no">© 2026 VALUS LAB</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PPT 슬라이드 덱 내비게이터 -->
+  <div class="deck-nav" role="navigation" aria-label="슬라이드 이동 컨트롤">
+    <button type="button" class="deck-nav-btn" id="deck-prev" aria-label="이전 슬라이드로 이동" onclick="stepSlide(-1)">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M4 10L8 6L12 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+    <span class="deck-nav-label" id="deck-status" title="1 / 6 · 소개">1/6</span>
+    <button type="button" class="deck-nav-btn" id="deck-next" aria-label="다음 슬라이드로 이동" onclick="stepSlide(1)">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- 엑셀 툴킷 시트 구성·수식·샘플 인터랙티브 미리보기 모달 -->
   <div id="xlsx-preview-backdrop" class="xlsx-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="xlsx-modal-title" onclick="if(event.target===this) closeToolkitPreview()">
     <div class="xlsx-modal">
       <div class="xlsx-modal-head">
@@ -959,11 +2170,11 @@
           <h3 id="xlsx-modal-title">엑셀 툴킷 미리보기</h3>
           <div id="xlsx-modal-sub" class="xlsx-modal-sub">6시트 · 자동수식 · 100% 오프라인 .xlsx</div>
         </div>
-        <button type="button" class="xlsx-close-btn" onclick="closeToolkitPreview()">✕ 닫기</button>
+        <button type="button" class="xlsx-close-btn" id="xlsx-close-btn" onclick="closeToolkitPreview()">닫기</button>
       </div>
-      <div id="xlsx-sheet-tabs" class="xlsx-sheet-tabs" role="tablist"></div>
+      <div id="xlsx-sheet-tabs" class="xlsx-sheet-tabs" role="tablist" aria-label="엑셀 시트 선택"></div>
       <div class="xlsx-fx-bar">
-        <span class="xlsx-fx-badge">fx</span>
+        <span class="xlsx-fx-label">fx</span>
         <span id="xlsx-fx-code">=PMT(4.2%/12, 360, -52000)</span>
       </div>
       <p id="xlsx-sheet-desc" class="xlsx-sheet-desc"></p>
@@ -974,20 +2185,66 @@
         </table>
       </div>
       <div class="xlsx-modal-foot">
-        <span class="xlsx-legend">🟨 노란 셀: 사용자 입력값 · 🟦 파란 셀: 자동 연동 수식 결과 (서버 전송 0% 로컬 Excel)</span>
-        <a id="xlsx-modal-cta" href="#toolkit-sheet-list" class="tk-store-btn">툴킷 구성 확인</a>
+        <span class="xlsx-legend">노란 셀: 사용자 입력값 · 파란 셀: 자동 연동 수식 결과 (로컬 Excel)</span>
+        <a id="xlsx-modal-cta" href="#toolkit-sheet-list" class="tk-store-btn" style="width:auto; padding:9px 16px;">구성 확인</a>
       </div>
     </div>
   </div>
 
   <script>
-    // 밸루스 랩 기본 URL · 스토어 링크 설정 슬롯 · 딥링크 별칭 테이블 (100% 로컬 실행)
-    const SITE_BASE_URL = 'https://suw0ne.github.io/valus-lab/';
+    // 호스트 자동 적응 기본 URL (GitHub 사용자명 변경 시에도 즉시 대응)
+    const SITE_BASE_URL = (function () {
+      try {
+        if (window.location && /^https?:/.test(window.location.protocol) && /\.github\.io$/i.test(window.location.hostname)) {
+          return window.location.origin + window.location.pathname.replace(/index\.html$/i, '');
+        }
+      } catch (e) {}
+      return 'https://suw0ne.github.io/valus-lab/';
+    })();
+
+    // 같은 GitHub Pages 호스트 내 형제 웹앱 링크 자동 동기화
+    (function syncHubLinksByHost() {
+      try {
+        if (window.location && /\.github\.io$/i.test(window.location.hostname)) {
+          const origin = window.location.origin;
+          document.querySelectorAll('#valus-hub-bar a[data-hub-path]').forEach(function (a) {
+            const p = a.getAttribute('data-hub-path');
+            if (p && p !== '/valus-lab/') {
+              a.href = origin + p;
+            }
+          });
+        }
+      } catch (e) {}
+    })();
+
     const STORE_URLS = {
-      prod01: '', // 크몽·스마트스토어·리틀리 개설 후 URL 입력
+      prod01: '',
       prod02: '',
       prod03: ''
     };
+
+    const numFmt = new Intl.NumberFormat('ko-KR');
+    const fmt = function (n) { return numFmt.format(Math.round(n)); };
+
+    function syncRange(numId, rangeId) {
+      const numEl = document.getElementById(numId);
+      const rangeEl = document.getElementById(rangeId);
+      if (!numEl || !rangeEl) return;
+      const v = Number(numEl.value);
+      if (!Number.isNaN(v)) {
+        const min = Number(rangeEl.min);
+        const max = Number(rangeEl.max);
+        rangeEl.value = Math.min(max, Math.max(min, v));
+      }
+    }
+
+    function syncNumber(rangeId, numId) {
+      const rangeEl = document.getElementById(rangeId);
+      const numEl = document.getElementById(numId);
+      if (!numEl || !rangeEl) return;
+      numEl.value = rangeEl.value;
+    }
+
     function handleStoreCta(key, fallbackElId, event) {
       const url = STORE_URLS[key];
       if (url && /^https?:\/\//.test(url)) {
@@ -997,6 +2254,7 @@
       }
       scrollToToolkitById(fallbackElId, event);
     }
+
     function syncStoreButtons() {
       document.querySelectorAll('.tk-store-btn[data-store-key]').forEach(function (el) {
         const key = el.getAttribute('data-store-key');
@@ -1005,60 +2263,41 @@
           el.href = url;
           el.target = '_blank';
           el.rel = 'noopener noreferrer';
-          el.classList.remove('pending');
+          el.classList.add('ready');
           el.textContent = '엑셀 툴킷 바로 받기 →';
-        } else {
-          el.classList.add('pending');
         }
       });
     }
+
     const TAB_ALIAS_MAP = {
-      dsr: 'dsr',
-      loan: 'dsr',
-      home: 'dsr',
-      '1': 'dsr',
-      tradeup: 'tradeup',
-      acq: 'tradeup',
-      cost: 'tradeup',
-      switch: 'tradeup',
-      '2': 'tradeup',
-      rent: 'rent',
-      jeonse: 'rent',
-      monthly: 'rent',
-      '3': 'rent',
-      tax: 'tax',
-      isa: 'tax',
-      pension: 'tax',
-      irp: 'tax',
-      yearend: 'tax',
-      '4': 'tax'
+      dsr: 'dsr', loan: 'dsr', home: 'dsr', '1': 'dsr',
+      tradeup: 'tradeup', acq: 'tradeup', cost: 'tradeup', switch: 'tradeup', '2': 'tradeup',
+      rent: 'rent', jeonse: 'rent', monthly: 'rent', '3': 'rent',
+      tax: 'tax', isa: 'tax', pension: 'tax', irp: 'tax', yearend: 'tax', '4': 'tax'
     };
 
     const TAB_META = {
       dsr: {
-        title: '2026 스트레스 DSR 3단계 대출 한도·매수 상한가 계산기 | 밸루스 랩',
+        title: '2026 스트레스 DSR 3단계 대출 한도·매수 상한가 계산기 | VALUS LAB',
         desc: '순현금과 연소득, 스트레스 DSR 3단계 가산금리를 반영해 수도권 내집마련 안전 상한가와 월 원리금을 1초 만에 시뮬레이션합니다.'
       },
       tradeup: {
-        title: '2026 아파트 갈아타기 취득세·중개수수료 부대비용 계산기 | 밸루스 랩',
+        title: '2026 아파트 갈아타기 취득세·중개수수료 계산기 | VALUS LAB',
         desc: '매도가·매수가·전용 85㎡ 기준 취득세와 매도·매수 중개수수료, 이사·인테리어 등 갈아타기 총 매몰비용을 즉시 계산합니다.'
       },
       rent: {
-        title: '2026 전세 vs 월세 기회비용·전월세 전환율 비교 계산기 | 밸루스 랩',
+        title: '2026 전세 vs 월세 기회비용·전월세 전환율 비교 계산기 | VALUS LAB',
         desc: '전세보증금 기회비용과 월세 실질 주거비, 환산 전월세 전환율을 비교해 연간 더 유리한 주거 방식을 진단합니다.'
       },
       tax: {
-        title: '2026 연말정산·연금저축·IRP·ISA 절세 환급 시뮬레이터 | 밸루스 랩',
+        title: '2026 연말정산·연금저축·IRP·ISA 절세 환급 시뮬레이터 | VALUS LAB',
         desc: '총급여별 16.5%/13.2% 세액공제율 자동 분기와 연금저축·IRP·ISA 비과세 및 만기전환 절세 효과를 한 번에 계산합니다.'
       }
     };
 
-    const fmt = (n) => Math.round(n).toLocaleString('ko-KR');
-
     function resolveTabId(raw) {
       if (!raw) return null;
-      const key = String(raw).trim().toLowerCase();
-      return TAB_ALIAS_MAP[key] || null;
+      return TAB_ALIAS_MAP[String(raw).trim().toLowerCase()] || null;
     }
 
     function switchTab(id, btn, syncUrl) {
@@ -1066,8 +2305,8 @@
       const panel = document.getElementById('tab-' + targetId);
       if (!panel) return;
 
-      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => {
+      document.querySelectorAll('.panel').forEach(function (p) { p.classList.remove('active'); });
+      document.querySelectorAll('.tab-btn').forEach(function (b) {
         b.classList.remove('active');
         b.setAttribute('aria-selected', 'false');
       });
@@ -1077,9 +2316,13 @@
       if (targetBtn) {
         targetBtn.classList.add('active');
         targetBtn.setAttribute('aria-selected', 'true');
+        const idx = Number(targetBtn.getAttribute('data-idx')) || 0;
+        const indicator = document.getElementById('seg-indicator');
+        if (indicator) {
+          indicator.style.transform = 'translateX(' + (idx * 100) + '%)';
+        }
       }
 
-      // 탭 주제에 맞춰 브라우저 <title> 및 <meta name="description"> 동적 동기화 (GEO/SEO 보강)
       const metaInfo = TAB_META[targetId];
       if (metaInfo) {
         document.title = metaInfo.title;
@@ -1087,7 +2330,6 @@
         if (descEl) descEl.setAttribute('content', metaInfo.desc);
       }
 
-      // 탭 전환 시 주소창 쿼리를 ?tool=<id>로 깔끔하게 동기화 (로컬 file:// 환경 예외 안전 처리)
       if (syncUrl !== false) {
         try {
           if (window.history && typeof window.history.replaceState === 'function') {
@@ -1096,13 +2338,17 @@
             url.searchParams.delete('tab');
             window.history.replaceState(null, '', url.toString());
           }
-        } catch (e) {
-          // 로컬 파일 열람 등 replaceState 제한 환경에서는 조용히 무시
-        }
+        } catch (e) {}
       }
     }
 
-    // URL 쿼리(?tool=... 또는 ?tab=...) 기반 딥링크 자동 전환
+    function jumpToSimulator(tabId, event) {
+      if (event) event.preventDefault();
+      switchTab(tabId, null, true);
+      const sec = document.getElementById('slide-simulator');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
     function applyDeepLinkFromUrl() {
       try {
         const params = new URLSearchParams(window.location.search);
@@ -1110,13 +2356,16 @@
         const resolved = resolveTabId(requested);
         if (resolved) {
           switchTab(resolved, null, false);
+          const sec = document.getElementById('slide-simulator');
+          if (sec) {
+            setTimeout(function () {
+              sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 120);
+          }
         }
-      } catch (e) {
-        // 구형 환경 폴백: 기본 DSR 탭 유지
-      }
+      } catch (e) {}
     }
 
-    // 스레드·카톡 공유용 3줄 요약 텍스트 생성 (객관적 조건 시뮬레이션 요약)
     function buildShareSummary(tabId) {
       const targetId = resolveTabId(tabId) || 'dsr';
       const deepLink = SITE_BASE_URL + '?tool=' + targetId;
@@ -1132,10 +2381,9 @@
           '[밸루스 랩 2026 DSR 시뮬레이션 요약]',
           '• 조건: 순현금 ' + fmt(cash) + '만원 / 연소득 ' + fmt(income) + '만원 / 심사금리 ' + (rate + stress).toFixed(2) + '%',
           '• 결과: 안전 상한가 ' + maxPrice + ' · 예상 월 상환 ' + monthly,
-          '• 무료 계산기: ' + deepLink
+          '• 무료 시뮬레이터: ' + deepLink
         ].join('\n');
       }
-
       if (targetId === 'tradeup') {
         const sell = Number(document.getElementById('tu-sell').value) || 0;
         const buy = Number(document.getElementById('tu-buy').value) || 0;
@@ -1146,10 +2394,9 @@
           '[밸루스 랩 갈아타기 부대비용 요약]',
           '• 조건: 매도 ' + fmt(sell) + '만원 → 매수 ' + fmt(buy) + '만원 (' + areaLabel + ')',
           '• 결과: 총 매몰비용 ' + total + ' · 취득세 ' + tax,
-          '• 무료 계산기: ' + deepLink
+          '• 무료 시뮬레이터: ' + deepLink
         ].join('\n');
       }
-
       if (targetId === 'tax') {
         const salary = Number(document.getElementById('tx-salary').value) || 0;
         const pension = Number(document.getElementById('tx-pension').value) || 0;
@@ -1161,10 +2408,9 @@
           '[밸루스 랩 2026 연말정산·ISA 절세 요약]',
           '• 조건: 총급여 ' + fmt(salary) + '만원 / 연금저축 ' + fmt(pension) + '만원 + IRP ' + fmt(irp) + '만원',
           '• 결과: 추정 총 절세효과 ' + totalBen + ' (세액공제 ' + refund + ' · ISA ' + isaSave + ')',
-          '• 무료 계산기: ' + deepLink
+          '• 무료 시뮬레이터: ' + deepLink
         ].join('\n');
       }
-
       const jeonse = Number(document.getElementById('rt-jeonse').value) || 0;
       const deposit = Number(document.getElementById('rt-deposit').value) || 0;
       const monthly = Number(document.getElementById('rt-monthly').value) || 0;
@@ -1176,16 +2422,13 @@
         '[밸루스 랩 전세 vs 월세 기회비용 요약]',
         '• 조건: 전세 ' + fmt(jeonse) + '만원 vs 월세 ' + fmt(deposit) + '만원/월 ' + fmt(monthly) + '만원 (기준 ' + rate.toFixed(1) + '%)',
         '• 결과: ' + winner + ' (' + diff + ' · 환산 전환율 ' + conv + ')',
-        '• 무료 계산기: ' + deepLink
+        '• 무료 시뮬레이터: ' + deepLink
       ].join('\n');
     }
 
-    // 클립보드 복사 유틸 (HTTPS Clipboard API + 구형/로컬 폴백)
     function copyTextSafe(text) {
       if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-        return navigator.clipboard.writeText(text).catch(function () {
-          return fallbackCopyText(text);
-        });
+        return navigator.clipboard.writeText(text).catch(function () { return fallbackCopyText(text); });
       }
       return fallbackCopyText(text);
     }
@@ -1212,22 +2455,20 @@
 
     function flashButtonState(btn, successText) {
       if (!btn) return;
-      if (!btn.dataset.origText) {
-        btn.dataset.origText = btn.innerText;
-      }
+      if (!btn.dataset.origText) btn.dataset.origText = btn.innerText;
       btn.classList.add('copied');
       btn.innerText = successText;
       if (btn._copyTimer) clearTimeout(btn._copyTimer);
       btn._copyTimer = setTimeout(function () {
         btn.classList.remove('copied');
         btn.innerText = btn.dataset.origText;
-      }, 2400);
+      }, 2200);
     }
 
     function copyShareSummary(tabId, btn) {
       const summary = buildShareSummary(tabId);
       copyTextSafe(summary).then(function () {
-        flashButtonState(btn, '✓ 요약 복사 완료! 스레드·카톡에 붙여넣기');
+        flashButtonState(btn, '요약 복사 완료');
       }).catch(function () {
         window.prompt('아래 요약 텍스트를 복사해 주세요:', summary);
       });
@@ -1237,26 +2478,19 @@
       const targetId = resolveTabId(tabId) || 'dsr';
       const link = SITE_BASE_URL + '?tool=' + targetId;
       copyTextSafe(link).then(function () {
-        flashButtonState(btn, '✓ 링크 복사됨');
+        flashButtonState(btn, '복사됨');
       }).catch(function () {
         window.prompt('아래 링크를 복사해 주세요:', link);
       });
     }
 
-    // 올인원 엑셀 툴킷 구성 안내 영역으로 부드럽게 이동 및 강조
     function scrollToToolkitById(elId, event) {
       const el = document.getElementById(elId);
       if (!el) return;
       if (event) event.preventDefault();
       el.scrollIntoView({ behavior: 'smooth', block: 'center' });
       el.classList.add('highlight');
-      setTimeout(function () {
-        el.classList.remove('highlight');
-      }, 2200);
-    }
-
-    function scrollToToolkit(event) {
-      scrollToToolkitById('toolkit-sheet-list', event);
+      setTimeout(function () { el.classList.remove('highlight'); }, 2200);
     }
 
     function pmt(rateMonthly, nper, pv) {
@@ -1305,18 +2539,18 @@
 
       const badge = document.getElementById('out-dsr-badge');
       if (diff >= 0) {
-        badge.className = 'badge-ok';
-        badge.innerText = '✅ 목표 매수가 진입 가능! (여유 한도 약 ' + fmt(diff) + '만원)';
+        badge.className = 'status-note ok';
+        badge.innerText = '목표 매수가 진입 가능 구간입니다. 여유 한도 약 ' + fmt(diff) + '만원이 확보됩니다.';
       } else {
-        badge.className = 'badge-warn';
-        badge.innerText = '⚠️ 목표가 대비 약 ' + fmt(Math.abs(diff)) + '만원 부족합니다. 안전 상한가 이하 단지를 검토해 보세요.';
+        badge.className = 'status-note warn';
+        badge.innerText = '목표가 대비 약 ' + fmt(Math.abs(diff)) + '만원이 부족합니다. 안전 상한가 이하 단지를 우선 검토해 보세요.';
       }
 
       const totalCap = Math.max(1, cash + needLoan);
-      const ownPct = Math.min(100, Math.round((cash / totalCap) * 100));
-      const loanPct = 100 - ownPct;
-      document.getElementById('bar-own').style.width = ownPct + '%';
-      document.getElementById('bar-loan').style.width = loanPct + '%';
+      const ownPct = Math.min(100, Math.max(2, Math.round((cash / totalCap) * 100)));
+      const loanPct = Math.max(0, 100 - ownPct);
+      document.getElementById('bar-own').style.flexGrow = String(ownPct);
+      document.getElementById('bar-loan').style.flexGrow = String(loanPct);
       document.getElementById('leg-own').innerText = '자기자본 ' + ownPct + '%';
       document.getElementById('leg-loan').innerText = '대출 비중 ' + loanPct + '%';
     }
@@ -1327,7 +2561,7 @@
       if (price >= 150000) rate = 0.007;
       else if (price >= 120000) rate = 0.006;
       else if (price >= 90000) rate = 0.005;
-      return price * rate * 1.1; // 부가세 10% 포함
+      return price * rate * 1.1;
     }
 
     function calcTradeup() {
@@ -1335,6 +2569,9 @@
       const buy = Number(document.getElementById('tu-buy').value) || 0;
       const over85 = Number(document.getElementById('tu-over85').value) === 1;
       const extra = Number(document.getElementById('tu-extra').value) || 0;
+
+      document.getElementById('lbl-tu-sell').innerText = fmt(sell) + '만원';
+      document.getElementById('lbl-tu-buy').innerText = fmt(buy) + '만원';
 
       let baseTaxRate = 0.01;
       if (buy > 90000) baseTaxRate = 0.03;
@@ -1358,9 +2595,9 @@
       const pTax = Math.round((acqTax / tuSafeTotal) * 100);
       const pFee = Math.round((feeSum / tuSafeTotal) * 100);
       const pExtra = Math.max(0, 100 - pTax - pFee);
-      document.getElementById('tu-bar-tax').style.width = pTax + '%';
-      document.getElementById('tu-bar-fee').style.width = pFee + '%';
-      document.getElementById('tu-bar-extra').style.width = pExtra + '%';
+      document.getElementById('tu-bar-tax').style.flexGrow = String(Math.max(1, pTax));
+      document.getElementById('tu-bar-fee').style.flexGrow = String(Math.max(1, pFee));
+      document.getElementById('tu-bar-extra').style.flexGrow = String(Math.max(1, pExtra));
       document.getElementById('tu-leg-tax').innerText = '취득세 ' + pTax + '%';
       document.getElementById('tu-leg-fee').innerText = '복비 ' + pFee + '%';
       document.getElementById('tu-leg-extra').innerText = '기타 ' + pExtra + '%';
@@ -1371,6 +2608,8 @@
       const deposit = Number(document.getElementById('rt-deposit').value) || 0;
       const monthly = Number(document.getElementById('rt-monthly').value) || 0;
       const rate = (Number(document.getElementById('rt-rate').value) || 0) / 100;
+
+      document.getElementById('lbl-rt-jeonse').innerText = fmt(jeonse) + '만원';
 
       const jMonthlyCost = (jeonse * rate) / 12;
       const mMonthlyCost = monthly + (deposit * rate) / 12;
@@ -1395,8 +2634,8 @@
       const max5 = Math.max(1, j5yr, m5yr);
       document.getElementById('rt-lbl-j5').innerText = fmt(j5yr) + '만원';
       document.getElementById('rt-lbl-m5').innerText = fmt(m5yr) + '만원';
-      document.getElementById('rt-bar-j').style.width = Math.max(6, Math.round((j5yr / max5) * 100)) + '%';
-      document.getElementById('rt-bar-m').style.width = Math.max(6, Math.round((m5yr / max5) * 100)) + '%';
+      document.getElementById('rt-bar-j').style.transform = 'scaleX(' + Math.max(0.06, j5yr / max5).toFixed(3) + ')';
+      document.getElementById('rt-bar-m').style.transform = 'scaleX(' + Math.max(0.06, m5yr / max5).toFixed(3) + ')';
     }
 
     function calcTax() {
@@ -1409,17 +2648,14 @@
 
       document.getElementById('lbl-tax-salary').innerText = fmt(salary) + '만원';
 
-      // 세액공제율 (지방소득세 포함): 총급여 5,500만원 이하 16.5%, 초과 13.2%
       const creditRate = salary <= 5500 ? 0.165 : 0.132;
       const eligiblePension = Math.min(600, pensionRaw);
       const eligibleTotal = Math.min(900, eligiblePension + irpRaw);
       const pensionRefund = eligibleTotal * creditRate;
 
-      // ISA 만기 연금전환 추가 공제: 전환액의 10% (최대 300만원 한도)
       const eligibleTransfer = Math.min(300, isaTransfer * 0.10);
       const transferRefund = eligibleTransfer * creditRate;
 
-      // ISA 비과세 한도: 서민형(총급여 5,000만원 이하) 400만원 / 일반형 200만원
       const isSeomin = isaTypeMode === 'seomin' || (isaTypeMode === 'auto' && salary <= 5000);
       const taxFreeLimit = isSeomin ? 400 : 200;
       const normalTax = isaProfit * 0.154;
@@ -1434,30 +2670,30 @@
         '적용 세액공제율 ' + (creditRate * 100).toFixed(1) + '% · ISA ' + (isSeomin ? '서민형(400만 비과세)' : '일반형(200만 비과세)');
       document.getElementById('tx-pension-refund').innerText = pensionRefund.toFixed(1) + '만원 (인정 ' + fmt(eligibleTotal) + '만원)';
       document.getElementById('tx-transfer-refund').innerText = transferRefund.toFixed(1) + '만원 (인정 ' + fmt(eligibleTransfer) + '만원)';
-      document.getElementById('tx-isa-save').innerText = isaSave.toFixed(1) + '만원 (일반세금 ' + normalTax.toFixed(1) + '만 → ' + isaTax.toFixed(1) + '만)';
+      document.getElementById('tx-isa-save').innerText = isaSave.toFixed(1) + '만원 (일반 ' + normalTax.toFixed(1) + '만 → ' + isaTax.toFixed(1) + '만)';
       document.getElementById('tx-remain-limit').innerText = remainLimit > 0 ? fmt(remainLimit) + '만원 추가 납입 가능' : '900만원 한도 100% 채움';
 
       const badge = document.getElementById('tx-tip-badge');
+      badge.className = 'status-note ok';
       if (remainLimit > 0) {
         const extraRefund = remainLimit * creditRate;
-        badge.className = 'badge-ok';
-        badge.innerText = '💡 연말까지 ' + fmt(remainLimit) + '만원을 추가 납입하면 약 ' + extraRefund.toFixed(1) + '만원의 세액공제 환급 여력이 남아 있습니다. (결정세액 한도 내)';
+        badge.innerText = '연말까지 ' + fmt(remainLimit) + '만원 추가 납입 시 약 ' + extraRefund.toFixed(1) + '만원의 세액공제 환급 여력이 남아 있습니다. (결정세액 한도 내)';
       } else {
-        badge.className = 'badge-ok';
-        badge.innerText = '✅ 연금저축·IRP 기본 세액공제 한도(900만원)를 모두 채우셨습니다. ISA 비과세·만기전환 전략을 함께 점검해 보세요.';
+        badge.innerText = '연금저축·IRP 기본 세액공제 한도(900만원)를 모두 채우셨습니다. ISA 비과세와 만기전환 전략을 함께 점검해 보세요.';
       }
+
       const isaCombined = isaSave + transferRefund;
       const txMax = Math.max(1, pensionRefund, isaCombined);
       document.getElementById('tx-lbl-pen').innerText = pensionRefund.toFixed(1) + '만원';
       document.getElementById('tx-lbl-isa').innerText = isaCombined.toFixed(1) + '만원';
-      document.getElementById('tx-bar-pen').style.width = Math.max(4, Math.round((pensionRefund / txMax) * 100)) + '%';
-      document.getElementById('tx-bar-isa').style.width = Math.max(4, Math.round((isaCombined / txMax) * 100)) + '%';
+      document.getElementById('tx-bar-pen').style.transform = 'scaleX(' + Math.max(0.05, pensionRefund / txMax).toFixed(3) + ')';
+      document.getElementById('tx-bar-isa').style.transform = 'scaleX(' + Math.max(0.05, isaCombined / txMax).toFixed(3) + ')';
     }
 
     const TOOLKIT_PREVIEWS = {
       prod01: {
         title: '1호 · 2026 수도권 내집마련·갈아타기 올인원 엑셀 툴킷',
-        sub: '₩19,900 · 6시트 · 94개 자동연동 수식 · 10개 단지 자동 랭킹 차트 · 100% 오프라인 .xlsx',
+        sub: '₩19,900 · 6시트 · 94개 자동연동 수식 · 10개 단지 자동 랭킹 차트 · 오프라인 .xlsx',
         fallbackId: 'toolkit-sheet-list',
         sheets: [
           {
@@ -1470,7 +2706,7 @@
               ['부부 합산 연소득', '11,000 만원', 'in', '노란 입력 셀'],
               ['스트레스 DSR 심사금리', '5.70% (4.20% + 1.50%p)', 'out', '자동 합산'],
               ['DSR 40% 최대 대출한도', '58,420 만원', 'out', 'PV 자동 수식'],
-              ['안전 매수 상한가 (부대비용 4.5%)', '7.98억 (79,828 만원)', 'out', '자동 진단']
+              ['안전 매수 상한가 (부대비 4.5%)', '7.98억 (79,828 만원)', 'out', '자동 진단']
             ]
           },
           {
@@ -1524,7 +2760,7 @@
       },
       prod02: {
         title: '2호 · 2026 연말정산·ISA·연금저축 절세 올인원 엑셀 툴킷',
-        sub: '₩16,900 · 6시트 · 97개 자동연동 수식 · 세후 비교 차트 · 100% 오프라인 .xlsx',
+        sub: '₩16,900 · 6시트 · 97개 자동연동 수식 · 세후 비교 차트 · 오프라인 .xlsx',
         fallbackId: 'toolkit-tax-list',
         sheets: [
           {
@@ -1581,11 +2817,11 @@
         sheets: [
           {
             name: '01_호실_임대계약현황',
-            fx: '=IF(F6-TODAY()<=90, "⚠️ 만기임박 D-"&(F6-TODAY()), "정상")',
+            fx: '=IF(F6-TODAY()<=90, "만기임박 D-"&(F6-TODAY()), "정상")',
             desc: '최대 12개 호실(또는 거래처)의 보증금·월세·관리비 합계와 계약 만기 D-Day 90일 경보를 자동 판정합니다.',
             headers: ['호실(예시)', '보증금 / 월세', '만기일', '자동 상태 경보'],
             rows: [
-              ['101호 (원룸)', '1,000만 / 62만', '2027-02-15', '⚠️ 만기임박 D-80'],
+              ['101호 (원룸)', '1,000만 / 62만', '2027-02-15', '만기임박 D-80'],
               ['201호 (오피스텔)', '2,000만 / 78만', '2027-08-31', '정상 유지'],
               ['301호 (1인 오피스)', '1,500만 / 95만', '2027-11-30', '정상 유지']
             ]
@@ -1617,7 +2853,7 @@
             name: '04_공실_금리_스트레스',
             fx: '=(C$4*(1-$B7)) - (C$5*(C$6+D$6)/12) - C$7',
             desc: '공실률(0%~25%) × 대출금리 변동(-0.5%p~+1.5%p) 2차원 표로 흑자 방어선과 비상예비비 규모를 점검합니다.',
-            headers: ['공실률 \\ 금리변동', '기준금리 (+0.0%p)', '금리 +1.0%p', '금리 +1.5%p'],
+            headers: ['공실률 / 금리변동', '기준금리 (+0.0%p)', '금리 +1.0%p', '금리 +1.5%p'],
             rows: [
               ['공실 0% (만실)', '+270 만/월', '+242 만/월', '+228 만/월'],
               ['공실 15%', '+198 만/월', '+170 만/월', '+156 만/월'],
@@ -1628,13 +2864,15 @@
       }
     };
 
-    let activePreviewKey = null;
+    let lastFocusedBeforeModal = null;
     function renderPreviewSheet(key, sheetIdx) {
       const data = TOOLKIT_PREVIEWS[key];
       if (!data) return;
       const sheet = data.sheets[sheetIdx] || data.sheets[0];
       document.querySelectorAll('#xlsx-sheet-tabs .xlsx-sheet-tab').forEach(function (el, idx) {
-        el.classList.toggle('active', idx === sheetIdx);
+        const isAct = idx === sheetIdx;
+        el.classList.toggle('active', isAct);
+        el.setAttribute('aria-selected', isAct ? 'true' : 'false');
       });
       document.getElementById('xlsx-fx-code').textContent = sheet.fx;
       document.getElementById('xlsx-sheet-desc').textContent = sheet.desc;
@@ -1642,10 +2880,11 @@
         '<tr>' + sheet.headers.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr>';
       document.getElementById('xlsx-table-body').innerHTML = sheet.rows.map(function (r) {
         const cls = r[2] === 'in' ? 'cell-in' : (r[2] === 'out' ? 'cell-out' : '');
+        const tag = r[2] === 'in' ? '입력' : (r[2] === 'out' ? '자동수식' : r[2]);
         return '<tr>' +
           '<td><strong>' + r[0] + '</strong></td>' +
           '<td class="' + cls + '">' + r[1] + '</td>' +
-          '<td>' + (r[2] === 'in' ? '🟨 입력' : (r[2] === 'out' ? '🟦 자동수식' : r[2])) + '</td>' +
+          '<td>' + tag + '</td>' +
           '<td>' + r[3] + '</td>' +
         '</tr>';
       }).join('');
@@ -1654,12 +2893,12 @@
     function openToolkitPreview(key) {
       const data = TOOLKIT_PREVIEWS[key];
       if (!data) return;
-      activePreviewKey = key;
+      lastFocusedBeforeModal = document.activeElement;
       document.getElementById('xlsx-modal-title').textContent = data.title;
       document.getElementById('xlsx-modal-sub').textContent = data.sub;
       const tabsWrap = document.getElementById('xlsx-sheet-tabs');
       tabsWrap.innerHTML = data.sheets.map(function (s, idx) {
-        return '<button type="button" class="xlsx-sheet-tab' + (idx === 0 ? ' active' : '') + '" onclick="renderPreviewSheet(\'' + key + '\',' + idx + ')">' + s.name + '</button>';
+        return '<button type="button" role="tab" aria-selected="' + (idx === 0 ? 'true' : 'false') + '" class="xlsx-sheet-tab' + (idx === 0 ? ' active' : '') + '" onclick="renderPreviewSheet(\'' + key + '\',' + idx + ')">' + s.name + '</button>';
       }).join('');
       const cta = document.getElementById('xlsx-modal-cta');
       const url = STORE_URLS[key];
@@ -1667,26 +2906,146 @@
         cta.href = url;
         cta.target = '_blank';
         cta.rel = 'noopener noreferrer';
-        cta.classList.remove('pending');
+        cta.classList.add('ready');
         cta.textContent = '엑셀 툴킷 바로 받기 →';
         cta.onclick = null;
       } else {
         cta.href = '#' + data.fallbackId;
         cta.removeAttribute('target');
-        cta.classList.add('pending');
-        cta.textContent = '스토어 오픈 준비중 · 구성 보기';
+        cta.classList.remove('ready');
+        cta.textContent = '스토어 오픈 준비중';
         cta.onclick = function (e) { closeToolkitPreview(); scrollToToolkitById(data.fallbackId, e); };
       }
       renderPreviewSheet(key, 0);
       document.getElementById('xlsx-preview-backdrop').classList.add('open');
+      document.getElementById('xlsx-close-btn').focus();
     }
 
     function closeToolkitPreview() {
-      document.getElementById('xlsx-preview-backdrop').classList.remove('open');
+      const backdrop = document.getElementById('xlsx-preview-backdrop');
+      if (!backdrop.classList.contains('open')) return;
+      backdrop.classList.remove('open');
+      if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') {
+        lastFocusedBeforeModal.focus();
+      }
     }
 
+    // PPT 슬라이드 진행률, 헤더 표면 전환, 슬라이드 덱 내비게이터 및 리빌 오케스트레이션
+    const SLIDES = Array.prototype.slice.call(document.querySelectorAll('.slide[data-slide-title]'));
+    let activeSlideIdx = 0;
+
+    function updateDeckUI(idx) {
+      activeSlideIdx = idx;
+      const current = SLIDES[idx];
+      if (!current) return;
+      const title = current.getAttribute('data-slide-title') || '';
+      const statusEl = document.getElementById('deck-status');
+      if (statusEl) {
+        statusEl.textContent = (idx + 1) + '/' + SLIDES.length;
+        statusEl.setAttribute('title', (idx + 1) + ' / ' + SLIDES.length + ' · ' + title);
+      }
+      const prevBtn = document.getElementById('deck-prev');
+      const nextBtn = document.getElementById('deck-next');
+      if (prevBtn) prevBtn.disabled = idx <= 0;
+      if (nextBtn) nextBtn.disabled = idx >= SLIDES.length - 1;
+
+      document.querySelectorAll('.nav-links a').forEach(function (a) {
+        a.classList.toggle('active', a.getAttribute('data-slide-link') === current.id);
+      });
+    }
+
+    function revealSlideImmediately(slideEl) {
+      if (!slideEl) return;
+      slideEl.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-visible'); });
+    }
+
+    function stepSlide(delta) {
+      const nextIdx = Math.min(SLIDES.length - 1, Math.max(0, activeSlideIdx + delta));
+      const target = SLIDES[nextIdx];
+      if (target) {
+        revealSlideImmediately(target);
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        updateDeckUI(nextIdx);
+      }
+    }
+
+    (function initPresentationMotion() {
+      const header = document.getElementById('site-header');
+      const progressFill = document.getElementById('scroll-progress-fill');
+      let ticking = false;
+
+      function onScrollFrame() {
+        ticking = false;
+        const y = window.scrollY || window.pageYOffset || 0;
+        if (header) header.classList.toggle('scrolled', y > 24);
+        const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const ratio = Math.min(1, Math.max(0, y / docH));
+        if (progressFill) progressFill.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+      }
+
+      window.addEventListener('scroll', function () {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(onScrollFrame);
+        }
+      }, { passive: true });
+      onScrollFrame();
+
+      document.querySelectorAll('a[href^="#slide-"]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          const targetId = link.getAttribute('href').slice(1);
+          revealSlideImmediately(document.getElementById(targetId));
+        });
+      });
+
+      if ('IntersectionObserver' in window) {
+        const revealObs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.02, rootMargin: '0px 0px 80px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(function (el) {
+          revealObs.observe(el);
+        });
+
+        const slideObs = new IntersectionObserver(function (entries) {
+          let best = null;
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              if (!best || entry.intersectionRatio > best.intersectionRatio) best = entry;
+            }
+          });
+          if (best) {
+            const idx = SLIDES.indexOf(best.target);
+            if (idx >= 0) updateDeckUI(idx);
+          }
+        }, { threshold: [0.15, 0.4, 0.7] });
+
+        SLIDES.forEach(function (s) { slideObs.observe(s); });
+      } else {
+        document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-visible'); });
+      }
+    })();
+
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeToolkitPreview();
+      if (e.key === 'Escape') {
+        closeToolkitPreview();
+        return;
+      }
+      const tag = document.activeElement ? document.activeElement.tagName : '';
+      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+      if (document.getElementById('xlsx-preview-backdrop').classList.contains('open')) return;
+      if (e.key === 'PageDown') {
+        e.preventDefault();
+        stepSlide(1);
+      } else if (e.key === 'PageUp') {
+        e.preventDefault();
+        stepSlide(-1);
+      }
     });
 
     calcDSR();
@@ -1695,6 +3054,7 @@
     calcTax();
     syncStoreButtons();
     applyDeepLinkFromUrl();
+    updateDeckUI(0);
   </script>
 </body>
 </html>
