@@ -7764,8 +7764,8 @@
             <span class="toss-re-row-left">
               <span class="toss-re-ico" style="background:#f3e8ff;">🚇</span>
               <span>
-                <span class="toss-re-row-title">지하철 17노선 · 개통예정 · 철도망</span>
-                <span class="toss-re-row-sub">운행 실선 · 개통예정 점선 · GTX 노선</span>
+                <span class="toss-re-row-title">전국 34노선 · 개통예정 29노선 · 철도망</span>
+                <span class="toss-re-row-sub">수도권·5대 광역시 운행·예정선 · GTX·BuTX·CTX · 22대 호재</span>
               </span>
             </span>
             <span class="toss-re-chev" aria-hidden="true">›</span>
@@ -13571,7 +13571,7 @@
         renderSubwayLegendBar();
         return;
       }
-      fetch('./subway_lines.json?v=141', { cache: 'no-store' })
+      fetch('./subway_lines.json?v=295', { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (data) {
           if (!data || !data.lines_geojson) return;
@@ -13595,7 +13595,15 @@
         if (name === '인천1호선') return '인천1';
         if (name === '서해선') return '서해';
         if (name === '신림선') return '신림';
-        return name;
+        if (name === '우이신설선') return '우이신설';
+        if (name === '인천2호선') return '인천2';
+        if (name === '경춘선') return '경춘';
+        if (name === '경강선') return '경강';
+        if (name === '의정부경전철') return '의정부';
+        if (name === '용인에버라인') return '에버라인';
+        if (name === '동해선(부산~울산)') return '동해선';
+        if (name === '대경선(구미~경산)') return '대경선';
+        return name.replace('호선', '');
       };
       var html = '<span class="map-subway-bar-label">🚇 운행 지하철 (' + valusSubwayData.line_count + '개 노선)</span>';
       html += '<button type="button" class="subway-badge-btn' + (valusSubwayFilter === 'ALL' ? ' active' : '') + '" data-subline="ALL" onclick="filterSubwayLine(\'ALL\')">전체</button>';
@@ -15081,6 +15089,40 @@
         stops: [
           ['잠실', 37.513, 127.100], ['판교', 37.394, 127.111], ['용인수지', 37.319, 127.076],
           ['수원광교', 37.288, 127.051], ['화성봉담', 37.224, 126.955]
+        ]
+      },
+      {
+        id: 'busan-butx', name: '부산형 급행철도 BuTX(가덕~북항~부전~센텀~오시리아)', color: '#0891b2',
+        stops: [
+          ['가덕신공항', 35.025, 128.828], ['명지', 35.094, 128.921], ['하단', 35.106, 128.967],
+          ['부산역', 35.115, 129.041], ['부전', 35.165, 129.060], ['센텀', 35.169, 129.132], ['오시리아', 35.197, 129.208]
+        ]
+      },
+      {
+        id: 'daegu-exco', name: '대구 4호선 엑스코선(수성구민~범어~동대구~엑스코~이시아)', color: '#e11d48',
+        stops: [
+          ['수성구민', 35.847, 128.630], ['범어', 35.859, 128.626], ['동대구', 35.880, 128.629],
+          ['경북대', 35.893, 128.610], ['엑스코', 35.907, 128.612], ['이시아', 35.923, 128.637]
+        ]
+      },
+      {
+        id: 'chungcheong-ctx', name: '충청권 광역철도 CTX(대전청사~세종청사~오송~청주공항)', color: '#7c3aed',
+        stops: [
+          ['대전청사', 36.358, 127.381], ['세종청사', 36.504, 127.265], ['오송', 36.620, 127.328], ['청주공항', 36.722, 127.496]
+        ]
+      },
+      {
+        id: 'gwangju-L2', name: '광주 2호선 순환선(시청~상무~백운~남광주~전남대~첨단~수완)', color: '#059669',
+        stops: [
+          ['시청', 35.160, 126.852], ['상무', 35.149, 126.849], ['백운', 35.134, 126.902],
+          ['남광주', 35.139, 126.922], ['전남대', 35.177, 126.910], ['첨단', 35.218, 126.847],
+          ['수완', 35.191, 126.824], ['시청', 35.160, 126.852]
+        ]
+      },
+      {
+        id: 'ulsan-tram1', name: '울산 1호선 트램(태화강~삼산~공업탑~신복)', color: '#0d9488',
+        stops: [
+          ['태화강역', 35.540, 129.354], ['삼산', 35.539, 129.335], ['공업탑', 35.532, 129.308], ['신복', 35.547, 129.260]
         ]
       }
     ];

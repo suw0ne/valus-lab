@@ -1,6 +1,6 @@
 {
   "schema": "valus-pro-catalog-v3",
-  "updated_at": "2026-12-07 01:01 KST",
+  "updated_at": "2026-12-07 01:12 KST",
   "cycle": "2026-12",
   "stats": {
     "total_reports": 7,
@@ -12,8 +12,8 @@
     "briefings_tracked": 53,
     "toolkits_retail_value_krw": 81600,
     "playbooks_count": 3,
-    "dev_zones_count": 8,
-    "tier_regions_count": 13
+    "dev_zones_count": 22,
+    "tier_regions_count": 19
   },
   "comparison_rows": [
     {
@@ -866,6 +866,407 @@
       "data_basis": "공식 고시·인근 공고 기준 참고 범위",
       "threads_pulse": "스레드(@valus.insight) 최근 30일 조회 28만회·반응 2,187건 실수요 질문 반영",
       "global_macro_note": "실시간 글로벌 지표(미 10Y 국채 5.08% · 연준 금리 3.88% · 미 M2 +5.9% YoY · 원/달러 1,318.9원) 기준: 장기 국채금리 부담이 커 무리한 영끌보다 스트레스 DSR 방어와 실수요 안전마진 검증이 우선되는 국면입니다."
+    },
+    {
+      "id": "dev_apgujeong",
+      "is_free_sample": false,
+      "name": "압구정 2~5구역 초고층 한강변 재건축",
+      "short_name": "압구정 재건축",
+      "category": "한강변 초고층 재건축",
+      "region": "서울 강남구 압구정동 일대",
+      "lat": 37.5284,
+      "lng": 127.0315,
+      "radius_km": 1.2,
+      "stage": "신속통합기획 확정 · 정비계획 고시 및 시공사 선정 단계",
+      "stage_pct": 64,
+      "source_ref": "서울시 신속통합기획 · 강남구 정비사업 공시",
+      "evidence_milestones": [
+        "압구정 2~5구역 약 1만 세대 규모 한강변 최고 50~70층 스카이라인 재편 추진",
+        "수변 덮개공원·보행교 연계 및 강남권 최고가 신고가 지표 권역"
+      ],
+      "related_briefings": [
+        {
+          "id": "pt49",
+          "title": "12/4 제5차 국가철도망 공청회: 부천 대장 GTX-D·E·F·대장홍대 4중 환승 허브와 7~10년 시차 점검",
+          "source": "국토부·교통연구원 5차 철도망 공청회",
+          "date": "2026.12.06",
+          "url": "./briefings/pt49.html"
+        },
+        {
+          "id": "pt48",
+          "title": "디에이치 반포124(12/17 공고 예정), 평당 9,768만·84㎡ 33억 vs 현금 장벽 분석",
+          "source": "조선일보·뉴시스 분양 보도",
+          "date": "2026.12.06",
+          "url": "./briefings/pt48.html"
+        }
+      ],
+      "data_basis": "공식 고시·인근 공고 기준 참고 범위",
+      "threads_pulse": "스레드(@valus.insight) 최근 30일 조회 28만회·반응 2,187건 실수요 질문 반영",
+      "global_macro_note": "실시간 글로벌 지표(미 10Y 국채 5.08% · 연준 금리 3.88% · 미 M2 +5.9% YoY · 원/달러 1,318.9원) 기준: 장기 국채금리 부담이 커 무리한 영끌보다 스트레스 DSR 방어와 실수요 안전마진 검증이 우선되는 국면입니다."
+    },
+    {
+      "id": "dev_jamsil_mice",
+      "is_free_sample": false,
+      "name": "잠실 스포츠·MICE & 삼성동 영동대로 GBC",
+      "short_name": "잠실 MICE·GBC",
+      "category": "국제교류복합 · 복합환승",
+      "region": "서울 송파구 잠실동 · 강남구 삼성동",
+      "lat": 37.5125,
+      "lng": 127.0725,
+      "radius_km": 1.6,
+      "stage": "영동대로 복합환승센터 공사 중 · 잠실 MICE 실시협약 추진",
+      "stage_pct": 62,
+      "source_ref": "서울시 국제교류복합지구 · 국토부 영동대로 공시",
+      "evidence_milestones": [
+        "영동대로 지하공간 복합개발(GTX-A·C·D·위례신사선·2·9호선 6중 환승 허브) 공정 진행",
+        "잠실종합운동장 일대 돔구장·전시컨벤션·업무·호텔 민간투자 복합단지 추진"
+      ],
+      "related_briefings": [
+        {
+          "id": "pt49",
+          "title": "12/4 제5차 국가철도망 공청회: 부천 대장 GTX-D·E·F·대장홍대 4중 환승 허브와 7~10년 시차 점검",
+          "source": "국토부·교통연구원 5차 철도망 공청회",
+          "date": "2026.12.06",
+          "url": "./briefings/pt49.html"
+        },
+        {
+          "id": "pt50",
+          "title": "경기남부광역철도(잠실~판교~수지~광교~봉담) 5차 철도망 반영, 역 도보거리별 체감 차이 3가지",
+          "source": "국토부 제5차 국가철도망 공청회",
+          "date": "2026.12.06",
+          "url": "./briefings/pt50.html"
+        }
+      ],
+      "data_basis": "공식 고시·인근 공고 기준 참고 범위",
+      "threads_pulse": "스레드(@valus.insight) 최근 30일 조회 28만회·반응 2,187건 실수요 질문 반영",
+      "global_macro_note": "실시간 글로벌 지표(미 10Y 국채 5.08% · 연준 금리 3.88% · 미 M2 +5.9% YoY · 원/달러 1,318.9원) 기준: 장기 국채금리 부담이 커 무리한 영끌보다 스트레스 DSR 방어와 실수요 안전마진 검증이 우선되는 국면입니다."
+    },
+    {
+      "id": "dev_kwangwoon",
+      "is_free_sample": false,
+      "name": "광운대 역세권 복합개발 (서울원 · GTX-C/E)",
+      "short_name": "광운대 서울원",
+      "category": "역세권 복합개발 · 광역철도",
+      "region": "서울 노원구 월계동 광운대역 일대",
+      "lat": 37.6236,
+      "lng": 127.0618,
+      "radius_km": 1.3,
+      "stage": "본공사 착공 진행 · 상업·업무·주거 4.5조 복합개발",
+      "stage_pct": 72,
+      "source_ref": "서울시·노원구 광운대역 물류부지 개발 공시",
+      "evidence_milestones": [
+        "약 15만㎡ 옛 물류부지에 3,000여 세대 주거·업무·호텔·대형 상업시설 착공 진행",
+        "GTX-C·E·1호선·동북선(인접 월계역) 결합으로 동북권 신흥 업무·상업 거점 부상"
+      ],
+      "related_briefings": [],
+      "data_basis": "공식 고시·인근 공고 기준 참고 범위",
+      "threads_pulse": "스레드(@valus.insight) 최근 30일 조회 28만회·반응 2,187건 실수요 질문 반영",
+      "global_macro_note": "실시간 글로벌 지표(미 10Y 국채 5.08% · 연준 금리 3.88% · 미 M2 +5.9% YoY · 원/달러 1,318.9원) 기준: 장기 국채금리 부담이 커 무리한 영끌보다 스트레스 DSR 방어와 실수요 안전마진 검증이 우선되는 국면입니다."
+    },
+    {
+      "id": "dev_hannam_noryangjin",
+      "is_free_sample": false,
+      "name": "한남·노량진 한강변 메가 뉴타운 벨트",
+      "short_name": "한남·노량진 뉴타운",
+      "category": "한강변 대규모 재개발",
+      "region": "서울 용산구 한남동 · 동작구 노량진동",
+      "lat": 37.5135,
+      "lng": 126.9425,
+      "radius_km": 1.6,
+      "stage": "한남3·노량진2·4·6구역 착공/철거 · 후속 구역 관리처분",
+      "stage_pct": 70,
+      "source_ref": "서울시 정비사업 정보몽땅 · 동작구·용산구 고시",
+      "evidence_milestones": [
+        "노량진 뉴타운 1~8구역 총 9,000세대 규모 순차 철거·착공(여의도·용산 직주근접)",
+        "한남 2·3·4·5구역 강북 최대 고급 주거벨트 정비 및 신분당선 동빙고 연장 기대"
+      ],
+      "related_briefings": [],
+      "data_basis": "공식 고시·인근 공고 기준 참고 범위",
+      "threads_pulse": "스레드(@valus.insight) 최근 30일 조회 28만회·반응 2,187건 실수요 질문 반영",
+      "global_macro_note": "실시간 글로벌 지표(미 10Y 국채 5.08% · 연준 금리 3.88% · 미 M2 +5.9% YoY · 원/달러 1,318.9원) 기준: 장기 국채금리 부담이 커 무리한 영끌보다 스트레스 DSR 방어와 실수요 안전마진 검증이 우선되는 국면입니다."
+    },
+    {
+      "id": "dev_1st_newtown",
+      "is_free_sample": false,
+      "name": "1기 신도시 선도지구 통합 재건축 (평촌·일산·중동·산본)",
+      "short_name": "1기 신도시 선도지구",
+      "category": "노후계획도시 정비",
+      "region": "경기 안양 평촌 · 고양 일산 · 부천 중동 · 군포 산본",
+      "lat": 37.3905,
+      "lng": 126.956,
+      "radius_km": 2.2,
+      "stage": "선도지구 지정 완료 · 특별정비계획 수립 착수",
+      "stage_pct": 50,
+      "source_ref": "국토부·지자체 노후계획도시 정비기본계획 고시",
+      "evidence_milestones": [
+        "분당 외 평촌·일산·중동·산본 선도지구 지정 및 2027 착공·2030 입주 로드맵 추진",
+        "GTX-A(일산 킨텍스)·GTX-B(부천종합운동장)·GTX-C(금정·인덕원)·인동선 교통망 결합"
+      ],
+      "related_briefings": [
+        {
+          "id": "pt29",
+          "title": "1기 신도시 재건축 추정 분담금 3~4억 시대, 평형 유지해도 현금 부담 커졌다",
+          "source": "정비사업 공시·보도 종합",
+          "date": "2026.12.06",
+          "url": "./briefings/pt29.html"
+        },
+        {
+          "id": "pt30",
+          "title": "재건축 선도지구 이주 본격화 시, 인근 단지 전셋값·이주비 이자 2중 변수",
+          "source": "수도권 정비사업 브리핑",
+          "date": "2026.12.06",
+          "url": "./briefings/pt30.html"
+        }
+      ],
+      "data_basis": "공식 고시·인근 공고 기준 참고 범위",
+      "threads_pulse": "스레드(@valus.insight) 최근 30일 조회 28만회·반응 2,187건 실수요 질문 반영",
+      "global_macro_note": "실시간 글로벌 지표(미 10Y 국채 5.08% · 연준 금리 3.88% · 미 M2 +5.9% YoY · 원/달러 1,318.9원) 기준: 장기 국채금리 부담이 커 무리한 영끌보다 스트레스 DSR 방어와 실수요 안전마진 검증이 우선되는 국면입니다."
+    },
+    {
+      "id": "dev_songdo_cheongna",
+      "is_free_sample": false,
+      "name": "인천 송도 바이오 특화단지 · 청라 스타필드·하나금융",
+      "short_name": "송도바이오·청라",
+      "category": "첨단산업 · 광역철도",
+      "region": "인천 연수구 송도 · 서구 청라국제도시",
+      "lat": 37.3925,
+      "lng": 126.642,
+      "radius_km": 2.4,
+      "stage": "바이오 국가특화단지 지정 · GTX-B·7호선 청라·스타필드 공사 중",
+      "stage_pct": 66,
+      "source_ref": "산업부 바이오 특화단지 · 인천경제자유구역청 공시",
+      "evidence_milestones": [
+        "송도 11공구 바이오 국가첨단전략산업 특화단지 확장 + GTX-B 인천대입구역·인천발 KTX 추진",
+        "청라 스타필드 멀티스타디움(2027 목표)·하나금융타운 본사 이전·서울아산청라병원·7호선 연장"
+      ],
+      "related_briefings": [
+        {
+          "id": "pt22",
+          "title": "GTX-B 춘천 연장 원인자 부담 방식 추진…본선 동시 개통 목표",
+          "source": "신아일보",
+          "date": "2026.12.05",
+          "url": "./briefings/pt22.html"
+        },
+        {
+          "id": "pt16",
+          "title": "인천 부평·주안 국가산업단지, 토지거래허가구역 지정",
+          "source": "인천뉴스",
+          "date": "2026.11.30",
+          "url": "./briefings/pt16.html"
+        }
+      ],
+      "data_basis": "공식 고시·인근 공고 기준 참고 범위",
+      "threads_pulse": "스레드(@valus.insight) 최근 30일 조회 28만회·반응 2,187건 실수요 질문 반영",
+      "global_macro_note": "실시간 글로벌 지표(미 10Y 국채 5.08% · 연준 금리 3.88% · 미 M2 +5.9% YoY · 원/달러 1,318.9원) 기준: 장기 국채금리 부담이 커 무리한 영끌보다 스트레스 DSR 방어와 실수요 안전마진 검증이 우선되는 국면입니다."
+    },
+    {
+      "id": "dev_busan_bukhang",
+      "is_free_sample": true,
+      "name": "부산 북항 재개발(1·2단계) · 가덕도 신공항 · 에코델타시티",
+      "short_name": "부산 북항·가덕신공항",
+      "category": "메가 해양·공항 복합개발",
+      "region": "부산 동구 북항 · 강서구 에코델타·가덕도",
+      "lat": 35.1145,
+      "lng": 129.048,
+      "radius_km": 2.4,
+      "stage": "북항 1단계 개방·2단계 추진 · 가덕도신공항 부지조성·BuTX 계획",
+      "stage_pct": 60,
+      "source_ref": "해수부 북항재개발 · 국토부 가덕도신공항 기본계획 공시",
+      "evidence_milestones": [
+        "부산 북항 1단계 친수공원·오페라하우스 건립 + 2단계 자성대부두·부산역 철도지하화 연계",
+        "가덕도신공항(2029~2030 목표) + 부산형 급행철도 BuTX(가덕~북항~센텀~오시리아) 추진"
+      ],
+      "related_briefings": [],
+      "data_basis": "공식 고시·인근 공고 기준 참고 범위",
+      "threads_pulse": "스레드(@valus.insight) 최근 30일 조회 28만회·반응 2,187건 실수요 질문 반영",
+      "global_macro_note": "실시간 글로벌 지표(미 10Y 국채 5.08% · 연준 금리 3.88% · 미 M2 +5.9% YoY · 원/달러 1,318.9원) 기준: 장기 국채금리 부담이 커 무리한 영끌보다 스트레스 DSR 방어와 실수요 안전마진 검증이 우선되는 국면입니다.",
+      "free_preview_pro": {
+        "tier_label": "지방 1~2급지 핵심 성장축 (부산)",
+        "tier_rank": 3,
+        "price_84_band": "5.5억 ~ 9.5억 (원도심·에코델타) / 11억+ (해운대·수영)",
+        "peak_recovery_pct": 82.4,
+        "jeonse_ratio_pct": 64.0,
+        "supply_2y": "입주 물량 감소 전환",
+        "reversal_signal": "부산 입주 물량 축소 + 해양·공항 대형 인프라 중장기 모멘텀",
+        "gap_vs_nearby": "해운대·수영(10~13억) 대비 북항·에코델타 가격 부담 낮음",
+        "valus_thesis": "부산은 2026~2028년 입주 물량이 적정선 이하로 급감하는 구간에 진입했습니다. 북항 재개발과 가덕신공항·BuTX는 10년 호흡의 거대 축이므로, 실제 수요가 탄탄한 해수동·에코델타 핵심지 중심으로 체크하세요.",
+        "synthesis_tags": [
+          "북항 1·2단계 재개발",
+          "가덕도 신공항·BuTX",
+          "부산 입주물량 감소 전환"
+        ],
+        "catalysts": [
+          "북항 랜드마크·해양신산업·철도지하화 결합으로 원도심 대개조",
+          "가덕도신공항·부전~마산선·사상~하단선·BuTX로 서부산~동부산 초광역 연결"
+        ],
+        "risks": [
+          "초대형 국책사업 특성상 공정·예산 변동 및 완공까지 장기 시차 존재",
+          "부산 내 외곽 미분양 단지와 핵심 입지 간 양극화가 심하므로 선별 필수"
+        ],
+        "action_note": "지방 광역시 무료 샘플입니다. 부산 해운대 센텀파크·남천·에코델타 실거래와 DSR을 함께 점검하세요."
+      }
+    },
+    {
+      "id": "dev_busan_centum2",
+      "is_free_sample": false,
+      "name": "부산 센텀2지구 도시첨단산업단지 (부산판 판교)",
+      "short_name": "부산 센텀2지구",
+      "category": "첨단산업 · 일자리 거점",
+      "region": "부산 해운대구 반여·반송·석대동 일대",
+      "lat": 35.2145,
+      "lng": 129.136,
+      "radius_km": 1.8,
+      "stage": "도심융합특구 지정 · 1단계 착공·보상 진행",
+      "stage_pct": 54,
+      "source_ref": "국토부 도심융합특구 · 부산도시공사 센텀2 공시",
+      "evidence_milestones": [
+        "약 191만㎡ 부지에 ICT·로봇·영상콘텐츠·지식산업 기업 집적 '부산판 판교' 조성",
+        "도심융합특구 지정 + 동해선·4호선·만덕~센텀 지하고속도로(2026 개통) 교통 개선"
+      ],
+      "related_briefings": [],
+      "data_basis": "공식 고시·인근 공고 기준 참고 범위",
+      "threads_pulse": "스레드(@valus.insight) 최근 30일 조회 28만회·반응 2,187건 실수요 질문 반영",
+      "global_macro_note": "실시간 글로벌 지표(미 10Y 국채 5.08% · 연준 금리 3.88% · 미 M2 +5.9% YoY · 원/달러 1,318.9원) 기준: 장기 국채금리 부담이 커 무리한 영끌보다 스트레스 DSR 방어와 실수요 안전마진 검증이 우선되는 국면입니다."
+    },
+    {
+      "id": "dev_daegu_airport",
+      "is_free_sample": false,
+      "name": "대구·경북 통합신공항 & K-2 후적지 개발",
+      "short_name": "대구 신공항·K-2",
+      "category": "공항 이전 · 후적지 개발",
+      "region": "대구 동구 K-2 후적지 · 군위군 일대",
+      "lat": 35.894,
+      "lng": 128.6585,
+      "radius_km": 2.2,
+      "stage": "특별법 시행 · K-2 후적지 마스터플랜 · 신공항 철도 추진",
+      "stage_pct": 46,
+      "source_ref": "국토부·대구시 통합신공항 특별법 및 후적지 계획 공시",
+      "evidence_milestones": [
+        "대구 동구 K-2 공군기지 이전 후 약 698만㎡ 후적지에 글로벌 수변·관광·첨단복합도시 조성",
+        "동대구~신공항 광역철도(GTX급) 및 대구 4호선(엑스코선) 연계 추진"
+      ],
+      "related_briefings": [],
+      "data_basis": "공식 고시·인근 공고 기준 참고 범위",
+      "threads_pulse": "스레드(@valus.insight) 최근 30일 조회 28만회·반응 2,187건 실수요 질문 반영",
+      "global_macro_note": "실시간 글로벌 지표(미 10Y 국채 5.08% · 연준 금리 3.88% · 미 M2 +5.9% YoY · 원/달러 1,318.9원) 기준: 장기 국채금리 부담이 커 무리한 영끌보다 스트레스 DSR 방어와 실수요 안전마진 검증이 우선되는 국면입니다."
+    },
+    {
+      "id": "dev_daegu_alpha",
+      "is_free_sample": false,
+      "name": "대구 수성알파시티 기회발전특구 · 4호선(엑스코선)",
+      "short_name": "수성알파시티",
+      "category": "디지털 혁신특구 · 학군",
+      "region": "대구 수성구 대흥·고산동 일대",
+      "lat": 35.8398,
+      "lng": 128.6955,
+      "radius_km": 1.6,
+      "stage": "기회발전특구 지정 · SW·AI 기업 240여 개사 집적 확장",
+      "stage_pct": 74,
+      "source_ref": "과기정통부·대구시 기회발전특구 공시",
+      "evidence_milestones": [
+        "비수도권 최대 디지털 혁신거점(SW·AI·데이터센터 집적) + 롯데 타임빌라스 수성(2026~2027) 착공",
+        "대구 2호선 수성알파시티역·4호선(엑스코선) 수성구민운동장~범어~동대구 연결 수혜"
+      ],
+      "related_briefings": [],
+      "data_basis": "공식 고시·인근 공고 기준 참고 범위",
+      "threads_pulse": "스레드(@valus.insight) 최근 30일 조회 28만회·반응 2,187건 실수요 질문 반영",
+      "global_macro_note": "실시간 글로벌 지표(미 10Y 국채 5.08% · 연준 금리 3.88% · 미 M2 +5.9% YoY · 원/달러 1,318.9원) 기준: 장기 국채금리 부담이 커 무리한 영끌보다 스트레스 DSR 방어와 실수요 안전마진 검증이 우선되는 국면입니다."
+    },
+    {
+      "id": "dev_daejeon_nano",
+      "is_free_sample": false,
+      "name": "대전 나노·반도체 국가산단(교촌) · 2호선 트램 · CTX",
+      "short_name": "대전 반도체산단·트램",
+      "category": "국가산단 · 광역철도",
+      "region": "대전 유성구 교촌·도안 · 서구 둔산 일대",
+      "lat": 36.322,
+      "lng": 127.326,
+      "radius_km": 2.2,
+      "stage": "국가산단 예타·조성 추진 · 대전 2호선 트램 착공(2028 목표)",
+      "stage_pct": 58,
+      "source_ref": "국토부 나노·반도체 국가산단 · 대전시 2호선 트램 공시",
+      "evidence_milestones": [
+        "유성 교촌동 약 530만㎡ 나노·반도체 국가산단 + 대덕특구 K-켄달스퀘어 연구개발 연계",
+        "대전 도시철도 2호선 순환 트램(38.8km · 2028 개통 목표) 및 충청권 광역철도 CTX 추진"
+      ],
+      "related_briefings": [],
+      "data_basis": "공식 고시·인근 공고 기준 참고 범위",
+      "threads_pulse": "스레드(@valus.insight) 최근 30일 조회 28만회·반응 2,187건 실수요 질문 반영",
+      "global_macro_note": "실시간 글로벌 지표(미 10Y 국채 5.08% · 연준 금리 3.88% · 미 M2 +5.9% YoY · 원/달러 1,318.9원) 기준: 장기 국채금리 부담이 커 무리한 영끌보다 스트레스 DSR 방어와 실수요 안전마진 검증이 우선되는 국면입니다."
+    },
+    {
+      "id": "dev_sejong_capitol",
+      "is_free_sample": false,
+      "name": "세종 국가상징구역 · 세종의사당 · CTX",
+      "short_name": "세종 상징구역·CTX",
+      "category": "행정중심 복합 · 광역철도",
+      "region": "세종특별자치시 어진·나성·S-1생활권 일대",
+      "lat": 36.5015,
+      "lng": 127.2725,
+      "radius_km": 2.0,
+      "stage": "세종의사당 건립 추진 · 국가상징구역 마스터플랜 · CTX",
+      "stage_pct": 52,
+      "source_ref": "행복청 국가상징구역 및 CTX 공시",
+      "evidence_milestones": [
+        "세종 S-1생활권 세종의사당 및 국가상징구역 단계 건립 추진",
+        "충청권 광역철도 CTX(정부대전청사~세종청사~오송~청주공항)로 철도 공백 해소 기대"
+      ],
+      "related_briefings": [
+        {
+          "id": "pt45",
+          "title": "세종스마트시티 엘 수자인 L8(12/8 1순위), 84A 6.63억·전매 1년·전국 청약 분석",
+          "source": "청약홈 모집공고·뉴시스",
+          "date": "2026.12.06",
+          "url": "./briefings/pt45.html"
+        }
+      ],
+      "data_basis": "공식 고시·인근 공고 기준 참고 범위",
+      "threads_pulse": "스레드(@valus.insight) 최근 30일 조회 28만회·반응 2,187건 실수요 질문 반영",
+      "global_macro_note": "실시간 글로벌 지표(미 10Y 국채 5.08% · 연준 금리 3.88% · 미 M2 +5.9% YoY · 원/달러 1,318.9원) 기준: 장기 국채금리 부담이 커 무리한 영끌보다 스트레스 DSR 방어와 실수요 안전마진 검증이 우선되는 국면입니다."
+    },
+    {
+      "id": "dev_gwangju_ai",
+      "is_free_sample": false,
+      "name": "광주 첨단3지구 AI 집적단지 · 복합쇼핑몰 · 2호선",
+      "short_name": "광주 AI·복합쇼핑몰",
+      "category": "AI 첨단산단 · 대형 상업",
+      "region": "광주 북구·광산구 첨단3 · 북구 임동·어등산",
+      "lat": 35.2215,
+      "lng": 126.854,
+      "radius_km": 2.2,
+      "stage": "국가 AI 데이터센터 가동 · 더현대 광주 착공 추진 · 2호선 공사 중",
+      "stage_pct": 68,
+      "source_ref": "광주시 AI 집적단지 · 도시철도 2호선 공시",
+      "evidence_milestones": [
+        "첨단3지구 국가 AI 데이터센터 가동 및 2단계 AI 모빌리티·반도체 기업 유치",
+        "더현대 광주(전방·일신방직 부지)·어등산 스타필드 + 광주 2호선 순환선(2026~2029 순차 개통)"
+      ],
+      "related_briefings": [],
+      "data_basis": "공식 고시·인근 공고 기준 참고 범위",
+      "threads_pulse": "스레드(@valus.insight) 최근 30일 조회 28만회·반응 2,187건 실수요 질문 반영",
+      "global_macro_note": "실시간 글로벌 지표(미 10Y 국채 5.08% · 연준 금리 3.88% · 미 M2 +5.9% YoY · 원/달러 1,318.9원) 기준: 장기 국채금리 부담이 커 무리한 영끌보다 스트레스 DSR 방어와 실수요 안전마진 검증이 우선되는 국면입니다."
+    },
+    {
+      "id": "dev_ulsan_battery",
+      "is_free_sample": false,
+      "name": "울산 이차전지 특화단지 · 태화강역 광역복합환승 · 1호선 트램",
+      "short_name": "울산 이차전지·트램",
+      "category": "첨단 제조특구 · 광역교통",
+      "region": "울산 남구 삼산·옥동 · 울주군 하이테크밸리",
+      "lat": 35.539,
+      "lng": 129.342,
+      "radius_km": 2.0,
+      "stage": "이차전지 국가특화단지 · 울산 1호선 트램(2029 목표) · 동해선",
+      "stage_pct": 62,
+      "source_ref": "산업부 이차전지 특화단지 · 울산시 도시철도 1호선 공시",
+      "evidence_milestones": [
+        "울산 이차전지 국가첨단전략산업 특화단지 + 현대차 전기차 전용공장 대규모 설비투자",
+        "울산 1호선 수소전기트램(태화강역~삼산~공업탑~신복 · 2029 목표) + 부울경 광역철도 추진"
+      ],
+      "related_briefings": [],
+      "data_basis": "공식 고시·인근 공고 기준 참고 범위",
+      "threads_pulse": "스레드(@valus.insight) 최근 30일 조회 28만회·반응 2,187건 실수요 질문 반영",
+      "global_macro_note": "실시간 글로벌 지표(미 10Y 국채 5.08% · 연준 금리 3.88% · 미 M2 +5.9% YoY · 원/달러 1,318.9원) 기준: 장기 국채금리 부담이 커 무리한 영끌보다 스트레스 DSR 방어와 실수요 안전마진 검증이 우선되는 국면입니다."
     }
   ],
   "tier_heatmap_public": [
@@ -1163,6 +1564,82 @@
           "url": "./briefings/pt43.html"
         }
       ],
+      "data_basis": "공식 고시·인근 공고 기준 참고 범위"
+    },
+    {
+      "id": "th_busan_haeundae",
+      "is_free_sample": true,
+      "name": "부산 해운대·수영",
+      "tier": 3,
+      "lat": 35.166,
+      "lng": 129.132,
+      "related_briefings": [],
+      "data_basis": "공식 고시·인근 공고 기준 참고 범위",
+      "free_preview_pro": {
+        "price_84_uk": 10.8,
+        "peak_pct": 86.5,
+        "jeonse_pct": 61.5,
+        "supply": "부족",
+        "signal": "지방 1급지 · 입주 감소",
+        "memo": "센텀·마린·남천 핵심지. 부산 입주 물량 급감 + 센텀2·만덕~센텀 지하고속도로·BuTX 모멘텀 점검."
+      }
+    },
+    {
+      "id": "th_daegu_suseong",
+      "is_free_sample": false,
+      "name": "대구 수성구",
+      "tier": 3,
+      "lat": 35.858,
+      "lng": 128.631,
+      "related_briefings": [],
+      "data_basis": "공식 고시·인근 공고 기준 참고 범위"
+    },
+    {
+      "id": "th_daejeon_yuseong",
+      "is_free_sample": false,
+      "name": "대전 유성·서구",
+      "tier": 3,
+      "lat": 36.351,
+      "lng": 127.362,
+      "related_briefings": [],
+      "data_basis": "공식 고시·인근 공고 기준 참고 범위"
+    },
+    {
+      "id": "th_sejong",
+      "is_free_sample": false,
+      "name": "세종 신도심",
+      "tier": 3,
+      "lat": 36.498,
+      "lng": 127.262,
+      "related_briefings": [
+        {
+          "id": "pt45",
+          "title": "세종스마트시티 엘 수자인 L8(12/8 1순위), 84A 6.63억·전매 1년·전국 청약 분석",
+          "source": "청약홈 모집공고·뉴시스",
+          "date": "2026.12.06",
+          "url": "./briefings/pt45.html"
+        }
+      ],
+      "data_basis": "공식 고시·인근 공고 기준 참고 범위"
+    },
+    {
+      "id": "th_gwangju_nam",
+      "is_free_sample": false,
+      "name": "광주 봉선·수완",
+      "tier": 4,
+      "lat": 35.148,
+      "lng": 126.875,
+      "related_briefings": [],
+      "data_basis": "공식 고시·인근 공고 기준 참고 범위"
+    },
+    {
+      "id": "th_ulsan_nam",
+      "is_free_sample": false,
+      "name": "울산 남구(옥동·삼산)",
+      "tier": 4,
+      "lat": 35.535,
+      "lng": 129.315,
+      "related_briefings": [],
       "data_basis": "공식 고시·인근 공고 기준 참고 범위"
     }
   ],
@@ -1486,6 +1963,236 @@
           "url": "./briefings/pt46.html"
         }
       ],
+      "data_basis": "2026.12.04 제5차 철도망 공청회 정부안 · 공식 고시·인근 공고 기준 참고 범위"
+    },
+    {
+      "id": "r5_samsung_gbc",
+      "is_free_sample": false,
+      "name": "삼성역 (영동대로 6중 복합환승 허브)",
+      "short_name": "삼성(A·C·D·위례)",
+      "lines": [
+        "GTX-A",
+        "GTX-C",
+        "GTX-D",
+        "위례신사선",
+        "2호선"
+      ],
+      "region": "서울 강남구 삼성동 영동대로 일대",
+      "lat": 37.5088,
+      "lng": 127.0631,
+      "stage": "영동대로 복합환승센터 공사 중 · GTX-A·C·D 집결",
+      "stage_pct": 65,
+      "commute_cut_pct": 62,
+      "commute_detail": "수도권 전역(운정·수원·김포·하남) 20~30분대 직결 허브",
+      "top_benefit_pct": 95,
+      "source_ref": "서울시 영동대로 복합환승센터 · 국토부 GTX 공시",
+      "related_briefings": [
+        {
+          "id": "pt49",
+          "title": "12/4 제5차 국가철도망 공청회: 부천 대장 GTX-D·E·F·대장홍대 4중 환승 허브와 7~10년 시차 점검",
+          "source": "국토부·교통연구원 5차 철도망 공청회",
+          "date": "2026.12.06",
+          "url": "./briefings/pt49.html"
+        },
+        {
+          "id": "pt15",
+          "title": "GTX-A 평택·B 춘천·C 동두천·아산 연장…국토부 '지자체 부담 추진'",
+          "source": "제민일보",
+          "date": "2026.12.05",
+          "url": "./briefings/pt15.html"
+        }
+      ],
+      "data_basis": "2026.12.04 제5차 철도망 공청회 정부안 · 공식 고시·인근 공고 기준 참고 범위"
+    },
+    {
+      "id": "r5_yeouido_hub",
+      "is_free_sample": false,
+      "name": "여의도 · 노량진 환승권 (GTX-B · 신안산선 · 서부선)",
+      "short_name": "여의도(B·신안산·서부)",
+      "lines": [
+        "GTX-B",
+        "신안산선",
+        "서부선",
+        "5·9호선"
+      ],
+      "region": "서울 영등포구 여의도 · 동작구 노량진 일대",
+      "lat": 37.5216,
+      "lng": 126.9242,
+      "stage": "신안산선 공사 중 · GTX-B·서부선 추진",
+      "stage_pct": 68,
+      "commute_cut_pct": 54,
+      "commute_detail": "송도·안산·광명·은평 → 여의도 20~30분대 직결 (-54%)",
+      "top_benefit_pct": 91,
+      "source_ref": "국토부 신안산선·GTX-B · 서울시 서부선 공시",
+      "related_briefings": [
+        {
+          "id": "pt22",
+          "title": "GTX-B 춘천 연장 원인자 부담 방식 추진…본선 동시 개통 목표",
+          "source": "신아일보",
+          "date": "2026.12.05",
+          "url": "./briefings/pt22.html"
+        }
+      ],
+      "data_basis": "2026.12.04 제5차 철도망 공청회 정부안 · 공식 고시·인근 공고 기준 참고 범위"
+    },
+    {
+      "id": "r5_busan_bujeon",
+      "is_free_sample": true,
+      "name": "부산 부전 · 센텀역 (BuTX · 부전마산선 · 동해선)",
+      "short_name": "부산 부전·센텀(BuTX)",
+      "lines": [
+        "부산형 급행 BuTX",
+        "부전~마산선",
+        "동해선",
+        "부산1·2호선"
+      ],
+      "region": "부산 부산진구 부전동 · 해운대구 센텀시티",
+      "lat": 35.1646,
+      "lng": 129.0602,
+      "stage": "동해선 운행 · 부전~마산선 공사 · BuTX 추진 (지방 무료 샘플)",
+      "stage_pct": 60,
+      "commute_cut_pct": 58,
+      "commute_detail": "가덕도신공항 → 부전·센텀 약 80분 → 25~33분대 추정 (-58%)",
+      "top_benefit_pct": 90,
+      "source_ref": "국토부·부산시 BuTX · 부전~마산 복선전철 공시",
+      "related_briefings": [],
+      "data_basis": "2026.12.04 제5차 철도망 공청회 정부안 · 공식 고시·인근 공고 기준 참고 범위",
+      "free_preview_pro": {
+        "valus_thesis": "부전역은 동해선(울산 직결)·부전~마산선(창원·김해공항 직결)·부산1호선에 이어 향후 BuTX까지 교차하는 부울경 메가시티 철도 1번지입니다. 센텀시티·오시리아까지 10~15분대 직결 축으로 주목받습니다.",
+        "apartments": [
+          {
+            "zone": "부산시민공원·부전역세권 재정비 대단지",
+            "walk": "도보 5~10분",
+            "commute_cut": "-58%",
+            "benefit_pct": 90,
+            "note": "부울경 최다 철도 환승 거점 + 시민공원 쾌적성"
+          },
+          {
+            "zone": "해운대 센텀시티·벡스코 환승권",
+            "walk": "도보 6분",
+            "commute_cut": "-52%",
+            "benefit_pct": 87,
+            "note": "2호선+동해선+BuTX+만덕~센텀 지하고속도로 집결"
+          }
+        ],
+        "risk_note": "지방 광역철도 무료 샘플입니다. BuTX는 중장기 사업이므로 현재 운행 중인 동해선·부전마산선 수혜부터 우선 체크하세요."
+      }
+    },
+    {
+      "id": "r5_daegu_dongdaegu",
+      "is_free_sample": false,
+      "name": "대구 동대구 · 엑스코역 (대경선 · 4호선 엑스코선)",
+      "short_name": "동대구·엑스코(4호선)",
+      "lines": [
+        "대구 4호선(엑스코선)",
+        "대경선",
+        "대구1호선",
+        "KTX/SRT"
+      ],
+      "region": "대구 동구 신천동 · 북구 산격동 엑스코 일대",
+      "lat": 35.8796,
+      "lng": 128.6285,
+      "stage": "대경선 개통 완료 · 4호선(엑스코선) 기본계획·설계 추진",
+      "stage_pct": 64,
+      "source_ref": "국토부·대구시 대경선 · 도시철도 4호선 공시",
+      "commute_cut_pct": 48,
+      "commute_detail": "수성구 범어~동대구~엑스코~이시아폴리스 20분대 직결 (-48%)",
+      "top_benefit_pct": 86,
+      "related_briefings": [],
+      "data_basis": "2026.12.04 제5차 철도망 공청회 정부안 · 공식 고시·인근 공고 기준 참고 범위"
+    },
+    {
+      "id": "r5_daejeon_yuseong",
+      "is_free_sample": false,
+      "name": "대전 유성온천 · 정부대전청사역 (2호선 트램 · CTX)",
+      "short_name": "대전 유성·둔산(트램·CTX)",
+      "lines": [
+        "대전 2호선 트램",
+        "충청권 CTX",
+        "대전1호선"
+      ],
+      "region": "대전 유성구 봉명동 · 서구 둔산동 일대",
+      "lat": 36.3538,
+      "lng": 127.3414,
+      "stage": "대전 2호선 순환 트램 착공(2028 목표) · CTX 추진",
+      "stage_pct": 66,
+      "commute_cut_pct": 46,
+      "commute_detail": "도안~유성~카이스트~둔산~대전역 순환 연결 (-46%)",
+      "top_benefit_pct": 85,
+      "source_ref": "대전시 도시철도 2호선 트램 · 국토부 CTX 공시",
+      "related_briefings": [],
+      "data_basis": "2026.12.04 제5차 철도망 공청회 정부안 · 공식 고시·인근 공고 기준 참고 범위"
+    },
+    {
+      "id": "r5_sejong_gov",
+      "is_free_sample": false,
+      "name": "세종 정부청사역 (충청권 광역철도 CTX)",
+      "short_name": "세종청사(CTX)",
+      "lines": [
+        "충청권 광역철도 CTX",
+        "BRT 간선급행"
+      ],
+      "region": "세종특별자치시 어진·나성동 일대",
+      "lat": 36.5042,
+      "lng": 127.265,
+      "stage": "민자적격성 조사 · 충청권 GTX급 광역철도 추진",
+      "stage_pct": 40,
+      "commute_cut_pct": 60,
+      "commute_detail": "세종청사 → 대전청사 15분대 · 오송 KTX 12분대 추정 (-60%)",
+      "top_benefit_pct": 84,
+      "source_ref": "국토부 지방권 광역철도 선도사업 CTX 공시",
+      "related_briefings": [
+        {
+          "id": "pt45",
+          "title": "세종스마트시티 엘 수자인 L8(12/8 1순위), 84A 6.63억·전매 1년·전국 청약 분석",
+          "source": "청약홈 모집공고·뉴시스",
+          "date": "2026.12.06",
+          "url": "./briefings/pt45.html"
+        }
+      ],
+      "data_basis": "2026.12.04 제5차 철도망 공청회 정부안 · 공식 고시·인근 공고 기준 참고 범위"
+    },
+    {
+      "id": "r5_gwangju_sangmu",
+      "is_free_sample": false,
+      "name": "광주 상무 · 첨단역 (도시철도 2호선 순환망)",
+      "short_name": "광주 상무·첨단(2호선)",
+      "lines": [
+        "광주 2호선(순환)",
+        "광주1호선"
+      ],
+      "region": "광주 서구 상무지구 · 광산구 첨단·수완 일대",
+      "lat": 35.1485,
+      "lng": 126.8492,
+      "stage": "2호선 1단계 공사 중(2026~2029 순차 개통 목표)",
+      "stage_pct": 70,
+      "commute_cut_pct": 45,
+      "commute_detail": "상무~백운~남광주~전남대~첨단~수완 순환 직결 (-45%)",
+      "top_benefit_pct": 83,
+      "source_ref": "광주시 도시철도건설본부 2호선 공시",
+      "related_briefings": [],
+      "data_basis": "2026.12.04 제5차 철도망 공청회 정부안 · 공식 고시·인근 공고 기준 참고 범위"
+    },
+    {
+      "id": "r5_ulsan_taehwagang",
+      "is_free_sample": false,
+      "name": "울산 태화강역 (1호선 트램 · 동해선 · 부울경 광역철도)",
+      "short_name": "울산 태화강(트램·동해)",
+      "lines": [
+        "울산 1호선 트램",
+        "동해선(부산 직결)",
+        "부울경 광역철도"
+      ],
+      "region": "울산 남구 삼산동 태화강역 일대",
+      "lat": 35.5398,
+      "lng": 129.354,
+      "stage": "동해선·KTX-이음 운행 · 1호선 트램 기본계획·설계(2029 목표)",
+      "stage_pct": 62,
+      "commute_cut_pct": 50,
+      "commute_detail": "태화강역~삼산~공업탑~신복교차로 트램 직결 + 부산 센텀 50분대 (-50%)",
+      "top_benefit_pct": 84,
+      "source_ref": "울산시 도시철도 1호선 트램 · 국토부 동해선 공시",
+      "related_briefings": [],
       "data_basis": "2026.12.04 제5차 철도망 공청회 정부안 · 공식 고시·인근 공고 기준 참고 범위"
     }
   ],
@@ -2071,11 +2778,11 @@
     ]
   },
   "synthesis_meta": {
-    "updated_at": "2026-12-07 01:01 KST",
+    "updated_at": "2026-12-07 01:12 KST",
     "molit_mode": "awaiting_key",
     "data_basis": "공식 고시·인근 공고 기준 참고 범위",
     "briefings_indexed": 53,
-    "rail5_stations_count": 8,
+    "rail5_stations_count": 16,
     "landmark_apts_count": 21,
     "threads_pulse": "스레드(@valus.insight) 최근 30일 조회 28만회·반응 2,187건 실수요 질문 반영",
     "global_macro_basis": {
