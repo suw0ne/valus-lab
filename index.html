@@ -4148,8 +4148,8 @@
                 </div>
                 <div class="stat-list">
                   <div class="stat-row"><span class="k">매수 취득세 (부대세 포함)</span><span class="v" id="tu-tax">-</span></div>
-                  <div class="stat-row"><span class="k">매수 중개보수 상한</span><span class="v" id="tu-buy-fee">-</span></div>
-                  <div class="stat-row"><span class="k">매도 중개보수 상한</span><span class="v" id="tu-sell-fee">-</span></div>
+                  <div class="stat-row"><span class="k">매수 중개수수료 상한</span><span class="v" id="tu-buy-fee">-</span></div>
+                  <div class="stat-row"><span class="k">매도 중개수수료 상한</span><span class="v" id="tu-sell-fee">-</span></div>
                   <div class="stat-row"><span class="k">인테리어·등기·이사비</span><span class="v" id="tu-extra-out">-</span></div>
                 </div>
                 <div class="chart-block">
@@ -4718,7 +4718,7 @@
             </div>
             <div class="toolkit-actions">
               <button type="button" class="btn-preview" onclick="openToolkitPreview('prod01')">시트 구성 및 수식 미리보기</button>
-              <a href="#toolkit-sheet-list" class="tk-store-btn" data-store-key="prod01" onclick="handleStoreCta('prod01', 'toolkit-sheet-list', event)">스토어 오픈 준비중</a>
+              <a href="./pro/#pricing" class="tk-store-btn" data-store-key="prod01" onclick="handleStoreCta('prod01', 'toolkit-sheet-list', event)">네프콘 구독으로 받기 →</a>
             </div>
           </article>
 
@@ -4737,7 +4737,7 @@
             </div>
             <div class="toolkit-actions">
               <button type="button" class="btn-preview" onclick="openToolkitPreview('prod02')">시트 구성 및 수식 미리보기</button>
-              <a href="#toolkit-tax-list" class="tk-store-btn" data-store-key="prod02" onclick="handleStoreCta('prod02', 'toolkit-tax-list', event)">스토어 오픈 준비중</a>
+              <a href="./pro/#pricing" class="tk-store-btn" data-store-key="prod02" onclick="handleStoreCta('prod02', 'toolkit-tax-list', event)">네프콘 구독으로 받기 →</a>
             </div>
           </article>
 
@@ -4756,7 +4756,7 @@
             </div>
             <div class="toolkit-actions">
               <button type="button" class="btn-preview" onclick="openToolkitPreview('prod03')">시트 구성 및 수식 미리보기</button>
-              <a href="#toolkit-rental-list" class="tk-store-btn" data-store-key="prod03" onclick="handleStoreCta('prod03', 'toolkit-rental-list', event)">스토어 오픈 준비중</a>
+              <a href="./pro/#pricing" class="tk-store-btn" data-store-key="prod03" onclick="handleStoreCta('prod03', 'toolkit-rental-list', event)">네프콘 구독으로 받기 →</a>
             </div>
           </article>
         </div>
@@ -4949,6 +4949,7 @@
     })();
 
     const STORE_URLS = {
+      nepeucon: '',
       prod01: '',
       prod02: '',
       prod03: ''
@@ -4977,33 +4978,33 @@
     }
 
     function handleStoreCta(key, fallbackElId, event) {
-      const url = STORE_URLS[key];
+      // 웹사이트 유료 결제는 100% 네이버 프리미엄콘텐츠(네프콘) 단일 창구로 일원화
+      const url = STORE_URLS.nepeucon || STORE_URLS[key];
       if (url && /^https?:\/\//.test(url)) {
         if (event) event.preventDefault();
         window.open(url, '_blank', 'noopener,noreferrer');
         return;
       }
       if (event) event.preventDefault();
-      // 외부 마켓 URL 연동 전 데드엔드 이탈 방지: 시트·수식 미리보기 모달(또는 PRO 볼트)로 자연 전환
       if (typeof openToolkitPreview === 'function' && TOOLKIT_PREVIEWS && TOOLKIT_PREVIEWS[key]) {
         openToolkitPreview(key);
         return;
       }
-      scrollToToolkitById(fallbackElId, event);
+      window.location.href = './pro/#pricing';
     }
 
     function syncStoreButtons() {
       document.querySelectorAll('.tk-store-btn[data-store-key]').forEach(function (el) {
         const key = el.getAttribute('data-store-key');
-        const url = STORE_URLS[key];
+        const url = STORE_URLS.nepeucon || STORE_URLS[key];
         if (url && /^https?:\/\//.test(url)) {
           el.href = url;
           el.target = '_blank';
           el.rel = 'noopener noreferrer';
           el.classList.add('ready');
-          el.textContent = '엑셀 툴킷 바로 받기 →';
+          el.textContent = '네프콘 구독으로 엑셀 받기 →';
         } else {
-          el.textContent = '미리보기 · PRO 포함 확인 →';
+          el.textContent = '미리보기 · 네프콘 포함 확인 →';
         }
       });
     }
@@ -5874,20 +5875,20 @@
         return '<button type="button" role="tab" aria-selected="' + (idx === 0 ? 'true' : 'false') + '" class="xlsx-sheet-tab' + (idx === 0 ? ' active' : '') + '" onclick="renderPreviewSheet(\'' + key + '\',' + idx + ')">' + s.name + '</button>';
       }).join('');
       const cta = document.getElementById('xlsx-modal-cta');
-      const url = STORE_URLS[key];
+      const url = STORE_URLS.nepeucon || STORE_URLS[key];
       if (url && /^https?:\/\//.test(url)) {
         cta.href = url;
         cta.target = '_blank';
         cta.rel = 'noopener noreferrer';
         cta.classList.add('ready');
-        cta.textContent = '엑셀 툴킷 바로 받기 →';
+        cta.textContent = '네이버 프리미엄콘텐츠(네프콘)에서 받기 →';
         cta.onclick = null;
       } else {
-        cta.href = '#' + data.fallbackId;
+        cta.href = './pro/#pricing';
         cta.removeAttribute('target');
-        cta.classList.remove('ready');
-        cta.textContent = '스토어 오픈 준비중';
-        cta.onclick = function (e) { closeToolkitPreview(); scrollToToolkitById(data.fallbackId, e); };
+        cta.classList.add('ready');
+        cta.textContent = '네프콘(VALUS PRO) 구독 혜택 보기 →';
+        cta.onclick = function () { closeToolkitPreview(); };
       }
       renderPreviewSheet(key, 0);
       document.getElementById('xlsx-preview-backdrop').classList.add('open');
