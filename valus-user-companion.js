@@ -9,6 +9,9 @@
   var PROFILE_KEY = 'valus_user_finance_profile_v1';
   var COMPARE_KEY = 'valus_compare_items_v1';
   var MAX_COMPARE = 3;
+  function getMaxCompare() {
+    return window.valusIsProUnlocked ? 3 : 2;
+  }
 
   var DEFAULT_PROFILE = {
     annualIncomeMan: 9000,   // 연봉(만 원)
@@ -285,10 +288,11 @@
       ? '연봉 ' + fmtUk(prof.annualIncomeMan) + ' · 현금 ' + fmtUk(prof.cashMan) + ' · 기존대출 ' + fmtUk(prof.existingDebtMan) + ' · 금리 ' + Number(prof.ratePct).toFixed(1) + '%'
       : '연봉·현금을 1번만 저장하면 지도 모든 단지의 DSR 통과 여부를 바로 계산해요 (브라우저 로컬 저장).';
 
+    var curMax = getMaxCompare();
     var compareBtnHtml = snap
       ? '<div class="vc-compare-row">' +
           '<button type="button" class="vc-compare-btn' + (isAdded ? ' is-added' : '') + '" id="vc-toggle-compare-btn">' +
-            (isAdded ? '✓ 비교함 담김 (' + state.compare.length + '/' + MAX_COMPARE + ')' : '+ 관심 단지 비교 담기 (' + state.compare.length + '/' + MAX_COMPARE + ')') +
+            (isAdded ? '✓ 비교함 담김 (' + state.compare.length + '/' + curMax + ')' : '+ 관심 단지 비교 담기 (' + state.compare.length + '/' + curMax + (curMax < 3 ? ' · PRO 3곳' : '') + ')') +
           '</button>' +
         '</div>'
       : '';
@@ -365,9 +369,17 @@
           }
           return;
         }
-        if (state.compare.length >= MAX_COMPARE) {
+        var limit = getMaxCompare();
+        if (state.compare.length >= limit) {
+          if (limit < 3 && typeof window.openValusPaywallModal === 'function') {
+            if (typeof window.showValusToast === 'function') {
+              window.showValusToast('무료는 2곳까지 비교할 수 있어요. PRO 해제 시 최대 3곳 동시 비교가 열립니다.');
+            }
+            window.openValusPaywallModal('관심 단지 3곳 동시 비교 · PRO 전체 해제');
+            return;
+          }
           if (typeof window.showValusToast === 'function') {
-            window.showValusToast('최대 3곳까지 비교할 수 있습니다. 기존 항목을 1개 빼주세요.');
+            window.showValusToast('최대 ' + limit + '곳까지 비교할 수 있습니다. 기존 항목을 1개 빼주세요.');
           }
           state.modalOpen = true;
           renderModal();
@@ -377,7 +389,7 @@
         saveCompare(state.compare);
         renderAll();
         if (typeof window.showValusToast === 'function') {
-          window.showValusToast(snap.name + '을(를) 비교함에 담았습니다 (' + state.compare.length + '/3)');
+          window.showValusToast(snap.name + '을(를) 비교함에 담았습니다 (' + state.compare.length + '/' + limit + ')');
         }
       };
     }
@@ -395,9 +407,10 @@
       return '<span class="vc-tray-chip" title="' + escapeHtml(it.name) + '">' + escapeHtml(it.name.replace(/\s*\([^)]*\)/g, '')) + '</span>';
     }).join('');
 
+    var limit = getMaxCompare();
     tray.innerHTML =
       '<div class="vc-tray-chips">' + chips + '</div>' +
-      '<button type="button" class="vc-tray-open" id="vc-tray-open-btn">나란히 비교 (' + state.compare.length + '/' + MAX_COMPARE + ')</button>' +
+      '<button type="button" class="vc-tray-open" id="vc-tray-open-btn">나란히 비교 (' + state.compare.length + '/' + limit + ')</button>' +
       '<button type="button" class="vc-tray-clear" id="vc-tray-clear-btn" aria-label="비교함 비우기">비우기</button>';
 
     document.getElementById('vc-tray-open-btn').onclick = function () {
@@ -520,6 +533,10 @@
   };
   window.ValusCompanion = api;
   window.ValusUserCompanion = api;
+
+  window.addEventListener('valus:pro-changed', function () {
+    renderAll();
+  });
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);

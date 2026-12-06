@@ -6398,6 +6398,98 @@
       white-space: nowrap;
       min-height: 44px;
     }
+    /* v17.0 무료 제한 체험 → 네프콘 PRO 전체 해제 페이월 시각 컴포넌트 */
+    .vic-pro-locked {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .vic-pro-locked > .vic-card {
+      filter: blur(4px);
+      opacity: 0.55;
+      pointer-events: none;
+      user-select: none;
+      max-height: 170px;
+      overflow: hidden;
+    }
+    .vic-pro-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.92) 60%, rgba(255,255,255,0.98) 100%);
+    }
+    .vic-pro-overlay-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #191f28;
+    }
+    .vic-pro-overlay-btn {
+      appearance: none;
+      border: 0;
+      border-radius: 10px;
+      padding: 8px 14px;
+      background: #191f28;
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(25, 31, 40, 0.18);
+    }
+    .map-list-margin.pro-lock {
+      background: #f2f4f6 !important;
+      color: #4e5968 !important;
+    }
+    .asset-pro-gate {
+      grid-column: span 2;
+      background: linear-gradient(135deg, #f8fafc 0%, #eef4ff 100%) !important;
+      border: 1.5px dashed rgba(49, 130, 246, 0.38) !important;
+      border-radius: 20px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+    .asset-pro-gate h4 { margin: 0; font-size: 1rem; font-weight: 800; color: #191f28; }
+    .asset-pro-gate p { margin: 0; font-size: 0.84rem; color: #4e5968; line-height: 1.55; }
+    .asset-pro-gate-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .asset-pro-btn-main {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: #03c75a;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    .asset-pro-btn-code {
+      appearance: none;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      background: #ffffff;
+      color: #191f28;
+      padding: 10px 14px;
+      border-radius: 11px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    @media (max-width: 900px) {
+      .asset-pro-gate { grid-column: 1 / -1; }
+    }
     @media (max-width: 900px) {
       .home-asset-feed { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .asset-tool-grid { grid-template-columns: 1fr; }
@@ -9792,7 +9884,10 @@
         return '<span class="macro-watch-chip">핵심 지표 · ' + escapeHtml(m) + '</span>';
       }).join('');
 
-      const scenHtml = (sec.scenarios || []).map(function (sc, idx) {
+      const isProUnlocked = Boolean(window.valusIsProUnlocked || (typeof valusMainProVault !== 'undefined' && valusMainProVault && valusMainProVault.map_pro_intel));
+      const allScens = sec.scenarios || [];
+      const visibleScens = isProUnlocked ? allScens : allScens.slice(0, 1);
+      const scenCards = visibleScens.map(function (sc, idx) {
         const cls = sc.type === 'bull' ? 'bull' : (sc.type === 'bear' ? 'bear' : 'base');
         const tagCls = sc.type === 'bull' ? 'macro-badge-bull' : (sc.type === 'bear' ? 'macro-badge-bear' : 'macro-badge-base');
         const arrow = sc.type === 'bull' ? '▲ ' : (sc.type === 'bear' ? '▼ ' : '◆ ');
@@ -9802,6 +9897,17 @@
           '<p class="macro-scen-outlook">' + escapeHtml(sc.outlook) + '</p>' +
         '</article>';
       }).join('');
+      const scenGateHtml = (!isProUnlocked && allScens.length > 1)
+        ? '<article class="asset-pro-gate">' +
+            '<h4>🔒 중립 · 하방 리스크 방어선 시나리오는 네프콘 PRO 전용입니다</h4>' +
+            '<p>무료 버전에서는 상방 시나리오와 실시간 계산기를 제공하고, 네프콘 PRO 패스키 1회 입력 시 <strong>하방 리스크 분기점 + 부동산 15개 대장아파트·12대 학군지·5차 철도망·개발예정지·급지 전체</strong>가 동시에 열립니다.</p>' +
+            '<div class="asset-pro-gate-actions">' +
+              '<a href="./pro/#pricing" class="asset-pro-btn-main">N 네프콘 구독하고 전체 해제 →</a>' +
+              '<button type="button" class="asset-pro-btn-code" onclick="openValusPaywallModal(\'' + escapeHtml(sec.name) + ' 중립·하방 심층 시나리오 해제\')">이미 구독 중 · 코드 입력</button>' +
+            '</div>' +
+          '</article>'
+        : '';
+      const scenHtml = scenCards + scenGateHtml;
 
       const newsArr = sec.news || [];
       const newsHtml = newsArr.length
@@ -11956,13 +12062,42 @@
       });
     }
 
+    function setIntelChartProLocked(isLocked, itemLabel) {
+      var mount = document.getElementById('valus-intel-mount');
+      if (!mount) return;
+      mount.classList.toggle('vic-pro-locked', !!isLocked);
+      var existing = mount.querySelector('.vic-pro-overlay');
+      if (isLocked) {
+        if (!existing) {
+          var ov = document.createElement('div');
+          ov.className = 'vic-pro-overlay';
+          ov.innerHTML =
+            '<div class="vic-pro-overlay-title">🔒 3년 입주물량 · 4대 업무지구 통근 · 12개월 지수 차트 (PRO)</div>' +
+            '<button type="button" class="vic-pro-overlay-btn" onclick="openValusPaywallModal(\'' + escapeHtml(itemLabel || '권역 수급·통근·12개월 지수 차트') + ' PRO 해제\')">네프콘 패스키로 전체 차트 열기 →</button>';
+          mount.appendChild(ov);
+        }
+      } else if (existing) {
+        existing.remove();
+      }
+    }
+
+    function getSchoolDistrictProData(s) {
+      if (!s) return null;
+      if (valusMainProVault && valusMainProVault.map_pro_intel && valusMainProVault.map_pro_intel.school_districts && valusMainProVault.map_pro_intel.school_districts[s.id]) {
+        return Object.assign({}, s, valusMainProVault.map_pro_intel.school_districts[s.id]);
+      }
+      if (s.is_free_sample && s.schools) return s;
+      return null;
+    }
+
     function selectSchoolDistrict(schId, shouldFly) {
       var s = valusSchoolDistricts.find(function (x) { return x.id === schId; });
       if (!s) return;
       valusSelectedSchoolId = schId;
       if (valusSelectedAptId) { valusSelectedAptId = ''; renderLandmarkAptMarkers(); }
+      var full = getSchoolDistrictProData(s);
 
-      document.getElementById('md-platform').textContent = '수도권 핵심 학군지 · ' + s.grade + '등급 (' + s.grade_label + ')';
+      document.getElementById('md-platform').textContent = '수도권 핵심 학군지 · ' + s.grade + '등급' + (s.is_free_sample ? ' · 무료 샘플' : (full ? ' · PRO 해제됨' : ' · PRO 전용'));
       document.getElementById('md-name').textContent = '🎓 ' + s.name;
       document.getElementById('md-region').textContent = s.region + ' · 교육부 학교알리미 공시 및 통학권 기준';
       document.getElementById('md-k1').textContent = '학군 등급';
@@ -11971,38 +12106,61 @@
       document.getElementById('md-k4').textContent = '지하철 접근성';
 
       document.getElementById('md-sale').textContent = s.grade + '급 (' + s.grade_label + ')';
-      document.getElementById('md-cost').textContent = s.academy_hub;
-      document.getElementById('md-comp').textContent = Number(s.benchmark_uk).toFixed(1) + '억 (' + s.benchmark_apt + ')';
-      document.getElementById('md-margin').textContent = s.subway_access;
-
       var mBox = document.getElementById('md-margin-box');
       if (mBox) { mBox.classList.remove('warn'); mBox.classList.add('highlight'); }
-      document.getElementById('md-note').textContent = s.valus_note;
 
       var extraEl = document.getElementById('md-extra-slot');
-      if (extraEl) {
-        var schChips = (s.schools || []).map(function (sc) {
-          return '<span class="valus-school-chip">🏫 ' + escapeHtml(sc) + '</span>';
-        }).join('');
-        extraEl.innerHTML =
-          '<div class="valus-evidence-box">' +
-            '<h4><span>대표 배정·인기 중학교</span><span class="valus-basis-chip">학교알리미 공시 확인</span></h4>' +
-            '<div class="valus-school-chips">' + schChips + '</div>' +
-            '<div style="margin-top:10px; font-size:0.76rem; color:#4e5968; line-height:1.5;">※ 학군지 배정은 단지별 통학구역·교육지원청 기준에 따라 달라지므로 계약 전 <a href="https://www.schoolinfo.go.kr/" target="_blank" rel="noopener noreferrer" style="color:#d97706; font-weight:800; text-decoration:underline;">교육부 학교알리미 ↗</a>에서 최종 확인하세요.</div>' +
-          '</div>';
-      }
-
       var priBtn = document.getElementById('md-primary-btn');
-      if (priBtn) {
-        priBtn.textContent = '내 연봉으로 ' + s.short_name + ' 기준 시세 DSR 계산 →';
-        priBtn.onclick = function () {
-          var targetMan = s.benchmark_man || Math.round(Number(s.benchmark_uk || 15) * 10000);
-          var targetEl = document.getElementById('dsr-target');
-          if (targetEl) targetEl.value = String(targetMan);
-          jumpToSimulator('dsr');
-          if (typeof calcDSR === 'function') calcDSR();
-          if (typeof showValusToast === 'function') showValusToast(s.name + ' 기준 시세(' + s.benchmark_uk + '억)를 DSR 계산기에 대입했습니다.');
-        };
+
+      if (full) {
+        document.getElementById('md-cost').textContent = full.academy_hub;
+        document.getElementById('md-comp').textContent = Number(full.benchmark_uk).toFixed(1) + '억 (' + full.benchmark_apt + ')';
+        document.getElementById('md-margin').textContent = full.subway_access;
+        document.getElementById('md-note').textContent = full.valus_note;
+        if (extraEl) {
+          var schChips = (full.schools || []).map(function (sc) {
+            return '<span class="valus-school-chip">🏫 ' + escapeHtml(sc) + '</span>';
+          }).join('');
+          extraEl.innerHTML =
+            '<div class="valus-evidence-box">' +
+              '<h4><span>대표 배정·인기 중학교</span><span class="valus-basis-chip">학교알리미 공시 확인</span></h4>' +
+              '<div class="valus-school-chips">' + schChips + '</div>' +
+              '<div style="margin-top:10px; font-size:0.76rem; color:#4e5968; line-height:1.5;">※ 학군지 배정은 단지별 통학구역·교육지원청 기준에 따라 달라지므로 계약 전 <a href="https://www.schoolinfo.go.kr/" target="_blank" rel="noopener noreferrer" style="color:#d97706; font-weight:800; text-decoration:underline;">교육부 학교알리미 ↗</a>에서 최종 확인하세요.</div>' +
+            '</div>';
+        }
+        if (priBtn) {
+          priBtn.textContent = '내 연봉으로 ' + s.short_name + ' 기준 시세 DSR 계산 →';
+          priBtn.onclick = function () {
+            var targetMan = full.benchmark_man || Math.round(Number(full.benchmark_uk || 15) * 10000);
+            var targetEl = document.getElementById('dsr-target');
+            if (targetEl) targetEl.value = String(targetMan);
+            jumpToSimulator('dsr');
+            if (typeof calcDSR === 'function') calcDSR();
+            if (typeof showValusToast === 'function') showValusToast(s.name + ' 기준 시세(' + full.benchmark_uk + '억)를 DSR 계산기에 대입했습니다.');
+          };
+        }
+        setTimeout(function () { setIntelChartProLocked(false); }, 60);
+      } else {
+        document.getElementById('md-cost').textContent = '🔒 PRO 전용 공개';
+        document.getElementById('md-comp').textContent = '🔒 기준 시세 잠금';
+        document.getElementById('md-margin').textContent = '🔒 학군·교통 분석';
+        document.getElementById('md-note').textContent = s.name + '의 핵심 학원가 밀집·대표 배정 중학교·기준 시세·권역 3년 입주물량 차트는 네프콘 PRO 구독자 전용입니다.';
+        if (extraEl) {
+          extraEl.innerHTML =
+            '<div class="map-pro-gate">' +
+              '<span class="map-pro-gate-kicker">SCHOOL DISTRICT · PRO LOCKED</span>' +
+              '<h4>' + escapeHtml(s.name) + ' 배정 중학교·학원가·기준 시세 전체 해제</h4>' +
+              '<p>무료 샘플(대치·목동)처럼 수도권 12대 학군지 전체의 배정 중학교, 학원가 밀집, 기준 시세 DSR 연동, 18권역 수급 차트를 패스키 1회 입력으로 모두 여세요.</p>' +
+              '<a href="./pro/#pricing" class="btn-naver-solid" data-store-key="nepeucon">N 네이버 프리미엄콘텐츠 구독하고 전체 해제 →</a>' +
+              '<button type="button" class="btn-passkey-ghost" onclick="openValusPaywallModal(\'' + escapeHtml(s.name) + ' 학군지 심층 분석 해제\')">이미 네프콘 구독자입니다 · 패스키 입력</button>' +
+              '<button type="button" class="btn-passkey-ghost" style="margin-top:6px; border-style:dashed;" onclick="selectSchoolDistrict(\'sch_daechi\', true)">무료 샘플(대치·도곡 강남8학군) 먼저 보기</button>' +
+            '</div>';
+        }
+        if (priBtn) {
+          priBtn.textContent = 'N 네프콘 패스키로 12대 학군지 전체 열기 →';
+          priBtn.onclick = function () { openValusPaywallModal(s.name + ' 학군지 심층 분석 해제'); };
+        }
+        setTimeout(function () { setIntelChartProLocked(true, s.name); }, 60);
       }
       var kakaoL = document.getElementById('md-kakao-link');
       var naverL = document.getElementById('md-naver-link');
@@ -12064,54 +12222,87 @@
       });
     }
 
+    function getLandmarkAptProData(ap) {
+      if (!ap) return null;
+      if (valusMainProVault && valusMainProVault.map_pro_intel && valusMainProVault.map_pro_intel.landmark_apts && valusMainProVault.map_pro_intel.landmark_apts[ap.id]) {
+        return Object.assign({}, ap, valusMainProVault.map_pro_intel.landmark_apts[ap.id]);
+      }
+      if (ap.is_free_sample && ap.units) return ap;
+      return null;
+    }
+
     function selectLandmarkApt(aptId, shouldFly) {
       var ap = valusLandmarkApts.find(function (x) { return x.id === aptId; });
       if (!ap) return;
       valusSelectedAptId = aptId;
       if (valusSelectedSchoolId) { valusSelectedSchoolId = ''; renderSchoolDistrictMarkers(); }
+      var full = getLandmarkAptProData(ap);
 
-      document.getElementById('md-platform').textContent = '주요 대장 아파트 전용 · ' + ap.tier + '급지 · ' + fmt(ap.units) + '세대';
+      document.getElementById('md-platform').textContent = '주요 대장 아파트 · ' + ap.tier + '급지' + (ap.is_free_sample ? ' · 무료 샘플' : (full ? ' · PRO 해제됨' : ' · PRO 전용'));
       document.getElementById('md-name').textContent = ap.name + ' (전용 ' + ap.area_sqm + '㎡)';
-      document.getElementById('md-region').textContent = ap.region + ' · ' + ap.built_year + '년 입주 · ' + ap.source;
+      document.getElementById('md-region').textContent = ap.region + (full ? (' · ' + full.built_year + '년 입주 · ' + full.source) : ' · 국토부 실거래가 신고 기준');
       document.getElementById('md-k1').textContent = '대표 실거래가';
       document.getElementById('md-k2').textContent = '최근 거래 구간';
       document.getElementById('md-k3').textContent = '기준일 · 면적';
       document.getElementById('md-k4').textContent = '단지 규모 · 급지';
 
       document.getElementById('md-sale').textContent = Number(ap.price_uk).toFixed(1) + '억 원';
-      document.getElementById('md-cost').textContent = ap.price_band;
-      document.getElementById('md-comp').textContent = ap.deal_date + ' · ' + ap.pyeong + '평(' + ap.area_sqm + '㎡)';
-      document.getElementById('md-margin').textContent = fmt(ap.units) + '세대 · ' + ap.tier + '급지';
-
       var mBox = document.getElementById('md-margin-box');
       if (mBox) { mBox.classList.remove('warn'); mBox.classList.add('highlight'); }
-      document.getElementById('md-note').textContent = ap.transit_note + ' (빌라·오피스텔을 제외하고 대표 대단지 아파트만 선별 표시합니다.)';
 
       var extraEl = document.getElementById('md-extra-slot');
-      if (extraEl) {
-        extraEl.innerHTML =
-          '<div class="valus-evidence-box">' +
-            '<h4><span>대장 아파트 실거래 비교 포인트</span><span class="valus-basis-chip">아파트 대단지 전용</span></h4>' +
-            '<ul>' +
-              '<li>주변 청약·분양가와 비교할 때 기준점이 되는 해당 권역 대표 랜드마크(' + fmt(ap.units) + '세대)입니다.</li>' +
-              '<li>동·호수·층수·확장 여부에 따라 편차가 있으므로 계약 전 아래 국토부 실거래가 공개시스템에서 개별 층별 등기 내역을 확인하세요.</li>' +
-            '</ul>' +
-          '</div>';
-      }
-
       var primaryBtn = document.getElementById('md-primary-btn');
-      if (primaryBtn) {
-        primaryBtn.textContent = '내 연봉으로 ' + ap.short_name + ' DSR 대출 한도 계산 →';
-        primaryBtn.onclick = function () {
-          var targetMan = Math.round(Number(ap.price_uk || 10) * 10000);
-          var tInp = document.getElementById('dsr-target');
-          var tRng = document.getElementById('dsr-target-range');
-          if (tInp) tInp.value = targetMan;
-          if (tRng) tRng.value = Math.min(Number(tRng.max || 300000), targetMan);
-          jumpToSimulator('dsr');
-          if (typeof calcDSR === 'function') calcDSR();
-          if (typeof showValusToast === 'function') showValusToast(ap.name + '(' + ap.price_uk + '억)을 DSR 한도 계산기에 대입했습니다.');
-        };
+
+      if (full) {
+        document.getElementById('md-cost').textContent = full.price_band;
+        document.getElementById('md-comp').textContent = full.deal_date + ' · ' + ap.pyeong + '평(' + ap.area_sqm + '㎡)';
+        document.getElementById('md-margin').textContent = fmt(full.units) + '세대 · ' + ap.tier + '급지';
+        document.getElementById('md-note').textContent = full.transit_note + ' (빌라·오피스텔을 제외하고 대표 대단지 아파트만 선별 표시합니다.)';
+        if (extraEl) {
+          extraEl.innerHTML =
+            '<div class="valus-evidence-box">' +
+              '<h4><span>대장 아파트 실거래 비교 포인트</span><span class="valus-basis-chip">아파트 대단지 전용</span></h4>' +
+              '<ul>' +
+                '<li>주변 청약·분양가와 비교할 때 기준점이 되는 해당 권역 대표 랜드마크(' + fmt(full.units) + '세대)입니다.</li>' +
+                '<li>동·호수·층수·확장 여부에 따라 편차가 있으므로 계약 전 아래 국토부 실거래가 공개시스템에서 개별 층별 등기 내역을 확인하세요.</li>' +
+              '</ul>' +
+            '</div>';
+        }
+        if (primaryBtn) {
+          primaryBtn.textContent = '내 연봉으로 ' + ap.short_name + ' DSR 대출 한도 계산 →';
+          primaryBtn.onclick = function () {
+            var targetMan = Math.round(Number(ap.price_uk || 10) * 10000);
+            var tInp = document.getElementById('dsr-target');
+            var tRng = document.getElementById('dsr-target-range');
+            if (tInp) tInp.value = targetMan;
+            if (tRng) tRng.value = Math.min(Number(tRng.max || 300000), targetMan);
+            jumpToSimulator('dsr');
+            if (typeof calcDSR === 'function') calcDSR();
+            if (typeof showValusToast === 'function') showValusToast(ap.name + '(' + ap.price_uk + '억)을 DSR 한도 계산기에 대입했습니다.');
+          };
+        }
+        setTimeout(function () { setIntelChartProLocked(false); }, 60);
+      } else {
+        document.getElementById('md-cost').textContent = '🔒 PRO 전용 공개';
+        document.getElementById('md-comp').textContent = ap.pyeong + '평(' + ap.area_sqm + '㎡)';
+        document.getElementById('md-margin').textContent = '🔒 세대수·상세 잠금';
+        document.getElementById('md-note').textContent = ap.name + '의 최근 실거래 구간, 교통·학군 입지 포인트 및 해당 권역 3년 입주물량·12개월 지수 차트는 네프콘 PRO 구독자 전용입니다.';
+        if (extraEl) {
+          extraEl.innerHTML =
+            '<div class="map-pro-gate">' +
+              '<span class="map-pro-gate-kicker">LANDMARK APT · PRO LOCKED</span>' +
+              '<h4>' + escapeHtml(ap.name) + ' 실거래 구간·입지·권역 차트 전체 해제</h4>' +
+              '<p>무료 샘플 3곳(원베일리·잠실엘스·마래푸)처럼 수도권 15대 대장 아파트 전체와 18권역 입주물량·통근·12개월 지수 차트를 1초 만에 해제하세요.</p>' +
+              '<a href="./pro/#pricing" class="btn-naver-solid" data-store-key="nepeucon">N 네이버 프리미엄콘텐츠 구독하고 전체 해제 →</a>' +
+              '<button type="button" class="btn-passkey-ghost" onclick="openValusPaywallModal(\'' + escapeHtml(ap.name) + ' 실거래·입지 심층 분석 해제\')">이미 네프콘 구독자입니다 · 패스키 입력</button>' +
+              '<button type="button" class="btn-passkey-ghost" style="margin-top:6px; border-style:dashed;" onclick="selectLandmarkApt(\'apt_onebailey\', true)">무료 샘플(래미안 원베일리) 먼저 보기</button>' +
+            '</div>';
+        }
+        if (primaryBtn) {
+          primaryBtn.textContent = 'N 네프콘 패스키로 대장 아파트 15곳 전체 열기 →';
+          primaryBtn.onclick = function () { openValusPaywallModal(ap.name + ' 실거래·입지 심층 분석 해제'); };
+        }
+        setTimeout(function () { setIntelChartProLocked(true, ap.name); }, 60);
       }
 
       var kLink = document.getElementById('md-kakao-link');
@@ -12123,6 +12314,7 @@
         valusMapInst.flyTo({ center: [ap.lng, ap.lat], zoom: 12.2, speed: 1.4 });
       }
       renderLandmarkAptMarkers();
+      if (valusMapLayer === 'apt') renderAptQuickList();
     }
 
     // =========================================================================
@@ -12342,6 +12534,7 @@
       var extraEl = document.getElementById('md-extra-slot');
       if (extraEl) {
         if (proD) {
+          setTimeout(function () { setIntelChartProLocked(false); }, 60);
           var aptHtml = '<div class="rail5-apt-list">' + (proD.apartments || []).map(function (ap) {
             return '<div class="rail5-apt-row">' +
               '<div class="rail5-apt-top"><span class="rail5-apt-name">' + escapeHtml(ap.zone) + '</span><span class="rail5-apt-pct">수혜도 ' + escapeHtml(ap.benefit_pct) + '%</span></div>' +
@@ -12357,6 +12550,7 @@
               '<p style="margin:8px 0 0; font-size:0.75rem; color:#b45309; font-weight:700;">주의: ' + escapeHtml(proD.risk_note) + '</p>' +
             '</div>' + relBriefsHtml;
         } else {
+          setTimeout(function () { setIntelChartProLocked(true, st.name); }, 60);
           extraEl.innerHTML = linesHtml + distCalcHtml + relBriefsHtml +
             '<div class="map-pro-gate">' +
               '<span class="map-pro-gate-kicker">5TH RAIL PLAN · PRO LOCKED</span>' +
@@ -12440,14 +12634,15 @@
 
     function updateMainProAuthUI() {
       var isPro = Boolean(valusMainProVault && valusMainProVault.map_pro_intel);
+      window.valusIsProUnlocked = isPro;
       var authBtn = document.getElementById('map-pro-auth-btn');
       var lockBtn = document.getElementById('map-pro-lock-btn');
       if (authBtn) {
         if (isPro) {
-          authBtn.textContent = '✓ 네프콘 PRO 인증 완료 (' + (valusMainProVault.cycle || '활성') + ')';
+          authBtn.textContent = '✓ PRO 전체 해제 (' + (valusMainProVault.cycle || '활성') + ')';
           authBtn.classList.add('unlocked');
         } else {
-          authBtn.textContent = 'N 네프콘 구독자 코드 입력';
+          authBtn.textContent = 'N 네프콘 코드';
           authBtn.classList.remove('unlocked');
         }
       }
@@ -12456,9 +12651,16 @@
         el.textContent = isPro ? '해제됨' : 'PRO';
         el.classList.toggle('unlocked', isPro);
       });
+      if (isPro) setIntelChartProLocked(false);
       if (valusMapCatalogLoaded) {
         renderActiveMapLayer(false);
       }
+      if (typeof renderMacroStage === 'function' && macroData) {
+        renderMacroStage();
+      }
+      try {
+        window.dispatchEvent(new CustomEvent('valus:pro-changed', { detail: { unlocked: isPro } }));
+      } catch (e) {}
     }
 
     function lockMainProVault() {
@@ -12620,11 +12822,17 @@
     function renderAptQuickList() {
       var listEl = document.getElementById('map-quick-list');
       if (!listEl) return;
+      var isPro = Boolean(valusMainProVault && valusMainProVault.map_pro_intel);
       listEl.innerHTML = (valusLandmarkApts || []).map(function (ap) {
         var act = ap.id === valusSelectedAptId ? ' active' : '';
+        var full = getLandmarkAptProData(ap);
+        var badge = ap.is_free_sample
+          ? '<span class="map-list-margin pos">무료 · ' + escapeHtml(Number(ap.price_uk).toFixed(1)) + '억</span>'
+          : (isPro ? '<span class="map-list-margin pos">' + escapeHtml(Number(ap.price_uk).toFixed(1)) + '억</span>' : '<span class="map-list-margin pro-lock">🔒 PRO · ' + escapeHtml(Number(ap.price_uk).toFixed(1)) + '억</span>');
+        var subText = full ? (escapeHtml(ap.region) + ' · ' + escapeHtml(ap.pyeong) + '평 · ' + fmt(full.units) + '세대') : (escapeHtml(ap.region) + ' · ' + escapeHtml(ap.pyeong) + '평 · PRO 상세');
         return '<button type="button" class="map-list-item' + act + '" onclick="selectLandmarkApt(\'' + escapeHtml(ap.id) + '\', true)">' +
-          '<div class="map-list-top"><span class="map-list-name">' + escapeHtml(ap.name) + '</span><span class="map-list-margin pos">' + escapeHtml(Number(ap.price_uk).toFixed(1)) + '억</span></div>' +
-          '<div class="map-list-sub">' + escapeHtml(ap.region) + ' · ' + escapeHtml(ap.pyeong) + '평 · ' + fmt(ap.units) + '세대</div>' +
+          '<div class="map-list-top"><span class="map-list-name">' + escapeHtml(ap.name) + '</span>' + badge + '</div>' +
+          '<div class="map-list-sub">' + subText + '</div>' +
         '</button>';
       }).join('');
     }
@@ -12632,11 +12840,17 @@
     function renderSchoolQuickList() {
       var listEl = document.getElementById('map-quick-list');
       if (!listEl) return;
+      var isPro = Boolean(valusMainProVault && valusMainProVault.map_pro_intel);
       listEl.innerHTML = (valusSchoolDistricts || []).map(function (s) {
         var act = s.id === valusSelectedSchoolId ? ' active' : '';
+        var full = getSchoolDistrictProData(s);
+        var badge = s.is_free_sample
+          ? '<span class="map-list-margin pos">무료 · ' + escapeHtml(s.grade) + '급</span>'
+          : (isPro ? '<span class="map-list-margin pos">' + escapeHtml(s.grade) + '급</span>' : '<span class="map-list-margin pro-lock">🔒 PRO · ' + escapeHtml(s.grade) + '급</span>');
+        var subText = full ? (escapeHtml(s.region) + ' · 기준 ' + escapeHtml(Number(full.benchmark_uk).toFixed(1)) + '억') : (escapeHtml(s.region) + ' · 배정중·학원가 PRO');
         return '<button type="button" class="map-list-item' + act + '" onclick="selectSchoolDistrict(\'' + escapeHtml(s.id) + '\', true)">' +
-          '<div class="map-list-top"><span class="map-list-name">🎓 ' + escapeHtml(s.name) + '</span><span class="map-list-margin pos">' + escapeHtml(s.grade) + '급</span></div>' +
-          '<div class="map-list-sub">' + escapeHtml(s.region) + ' · 기준 ' + escapeHtml(Number(s.benchmark_uk).toFixed(1)) + '억</div>' +
+          '<div class="map-list-top"><span class="map-list-name">🎓 ' + escapeHtml(s.name) + '</span>' + badge + '</div>' +
+          '<div class="map-list-sub">' + subText + '</div>' +
         '</button>';
       }).join('');
     }
@@ -13317,6 +13531,7 @@
     function selectValusMapComplex(slug, shouldFly) {
       var item = valusMapItems.find(function (x) { return x.slug === slug; });
       if (!item) return;
+      setIntelChartProLocked(false);
       valusMapSelectedSlug = slug;
 
       var m = Number(item.margin_man || 0);
@@ -13581,9 +13796,9 @@
         네이버 프리미엄콘텐츠(네프콘) 구독자에게만 제공되는 <strong>암호화 PRO 지도 레이어</strong>입니다. 네이버페이로 안전하게 구독하고 고정 공지의 코드만 입력하면 1초 만에 모든 잠금이 해제됩니다.
       </p>
       <ul class="valus-pw-benefits">
-        <li><strong>① 수도권 8대 개발예정지 종합 분석</strong> — 용산·성수·여의도·목동·창동·판교·용인·3기 신도시 급지·실거래·리스크 전체 해제</li>
-        <li><strong>② 수도권 13대 권역 급지·실거래 히트맵</strong> — 1~5급지 84㎡ 실거래·2021 전고점 회복률·전세가율·급지역전 경보 오버레이</li>
-        <li><strong>③ 청약 심층 볼트 + 4종 실무 엑셀 DB</strong> — 전 단지 현금흐름표·하락장 방어선·특약 12선·주간 위클리 브리핑 포함</li>
+        <li><strong>① 수도권 15대 대장 아파트 · 12대 학군지 전체 해제</strong> — 실거래 구간·배정 중학교·핵심 학원가·18개 권역 3년 입주물량·12개월 지수 차트 무제한 열람</li>
+        <li><strong>② 5차 철도망 8대 거점역 · 8대 개발예정지 · 13대 권역 급지</strong> — 역별 수혜도(%)·공식 고시 타임라인·전고점 회복률·전세가율 히트맵 전체 개방</li>
+        <li><strong>③ 관심 단지 3곳 동시 비교 · 주식/비트코인 심층 시나리오 · 엑셀 4종</strong> — 하방 리스크 방어선 + 주간 위클리 리포트 + 4종 실무 엑셀 DB 포함</li>
       </ul>
       <a href="./pro/#pricing" class="btn-naver-solid" data-store-key="nepeucon" style="padding:13px 16px; font-size:0.9rem;">
         N 네이버 프리미엄콘텐츠 구독하기 (월 ₩5,900 · 단건 ₩2,900~) →

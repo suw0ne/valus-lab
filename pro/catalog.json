@@ -1,6 +1,6 @@
 {
   "schema": "valus-pro-catalog-v3",
-  "updated_at": "2026-12-06 22:55 KST",
+  "updated_at": "2026-12-06 23:05 KST",
   "cycle": "2026-12",
   "stats": {
     "total_reports": 7,
@@ -1506,7 +1506,8 @@
       "lat": 37.5063,
       "lng": 126.9985,
       "transit_note": "9호선 신반포역 초역세권 · 한강변 대표 대장주",
-      "source": "국토부 실거래가 신고 기준"
+      "source": "국토부 실거래가 신고 기준",
+      "is_free_sample": true
     },
     {
       "id": "apt_els",
@@ -1524,7 +1525,8 @@
       "lat": 37.5138,
       "lng": 127.0865,
       "transit_note": "2호선 잠실새내역 초역세권 · 5,678세대 랜드마크",
-      "source": "국토부 실거래가 신고 기준"
+      "source": "국토부 실거래가 신고 기준",
+      "is_free_sample": true
     },
     {
       "id": "apt_helio",
@@ -1532,17 +1534,12 @@
       "short_name": "헬리오",
       "region": "서울 송파구 송파역권",
       "tier": 1,
-      "units": 9510,
-      "built_year": 2018,
       "area_sqm": 84,
       "pyeong": 33,
       "price_uk": 30.0,
-      "price_band": "28억 ~ 30억",
-      "deal_date": "2026.11",
       "lat": 37.4976,
       "lng": 127.1074,
-      "transit_note": "8호선 송파역 · 9,510세대 매머드급 거래 지표 단지",
-      "source": "국토부 실거래가 신고 기준"
+      "is_free_sample": false
     },
     {
       "id": "apt_foreon",
@@ -1550,17 +1547,12 @@
       "short_name": "올파포",
       "region": "서울 강동구 둔촌동",
       "tier": 2,
-      "units": 12032,
-      "built_year": 2024,
       "area_sqm": 84,
       "pyeong": 34,
       "price_uk": 29.5,
-      "price_band": "28억 ~ 31억",
-      "deal_date": "2026 하반기",
       "lat": 37.5236,
       "lng": 127.1415,
-      "transit_note": "5·9호선 둔촌오륜·둔촌동역 · 12,032세대 국내 최대 신축",
-      "source": "국토부 실거래가 신고 기준"
+      "is_free_sample": false
     },
     {
       "id": "apt_hangaram",
@@ -1568,17 +1560,12 @@
       "short_name": "한가람",
       "region": "서울 용산구 이촌동",
       "tier": 1,
-      "units": 2036,
-      "built_year": 1998,
       "area_sqm": 59,
       "pyeong": 25,
       "price_uk": 24.4,
-      "price_band": "23.8억 ~ 25억 (59㎡)",
-      "deal_date": "2026.11",
       "lat": 37.521,
       "lng": 126.9718,
-      "transit_note": "4호선·경의중앙 이촌역 · 용산 국제업무지구 인접 리모델링",
-      "source": "국토부 실거래가 신고 기준"
+      "is_free_sample": false
     },
     {
       "id": "apt_oksu",
@@ -1586,17 +1573,12 @@
       "short_name": "옥수파크",
       "region": "서울 성동구 옥수동",
       "tier": 2,
-      "units": 1976,
-      "built_year": 2016,
       "area_sqm": 84,
       "pyeong": 33,
       "price_uk": 26.5,
-      "price_band": "25억 ~ 28억",
-      "deal_date": "2026 하반기",
       "lat": 37.5462,
       "lng": 127.0155,
-      "transit_note": "3호선 금호·옥수역 · 강북 한강벨트 대표 대단지",
-      "source": "국토부 실거래가 신고 기준"
+      "is_free_sample": false
     },
     {
       "id": "apt_marapu",
@@ -1614,7 +1596,8 @@
       "lat": 37.5546,
       "lng": 126.9535,
       "transit_note": "2·5호선 아현·애오개역 · 마포 대표 대장주",
-      "source": "국토부 실거래가 신고 기준"
+      "source": "국토부 실거래가 신고 기준",
+      "is_free_sample": true
     },
     {
       "id": "apt_mokdong7",
@@ -1622,17 +1605,12 @@
       "short_name": "목동7단지",
       "region": "서울 양천구 목동",
       "tier": 2,
-      "units": 2550,
-      "built_year": 1988,
       "area_sqm": 74,
       "pyeong": 27,
       "price_uk": 28.7,
-      "price_band": "28.7억 (74㎡ 주력)",
-      "deal_date": "2026.11",
       "lat": 37.5262,
       "lng": 126.8722,
-      "transit_note": "5호선 목동·오목교역 · 목동 핵심 학군·재건축 대장",
-      "source": "국토부 실거래가 신고 기준"
+      "is_free_sample": false
     },
     {
       "id": "apt_forena_nowon",
@@ -1640,17 +1618,12 @@
       "short_name": "포레나노원",
       "region": "서울 노원구 상계동",
       "tier": 4,
-      "units": 1062,
-      "built_year": 2020,
       "area_sqm": 84,
       "pyeong": 34,
       "price_uk": 13.9,
-      "price_band": "13.5억 ~ 14.0억",
-      "deal_date": "2026.11",
       "lat": 37.6612,
       "lng": 127.0588,
-      "transit_note": "4·7호선 노원·마들역 · 상계 재건축 신축 대표 대장주",
-      "source": "국토부 실거래가 신고 기준"
+      "is_free_sample": false
     },
     {
       "id": "apt_gwacheon",
@@ -1658,17 +1631,12 @@
       "short_name": "과천써밋",
       "region": "경기 과천시 중앙동",
       "tier": 2,
-      "units": 1571,
-      "built_year": 2020,
       "area_sqm": 84,
       "pyeong": 33,
       "price_uk": 27.3,
-      "price_band": "27억 중후반",
-      "deal_date": "2026.09",
       "lat": 37.4316,
       "lng": 126.9935,
-      "transit_note": "4호선 과천·정부과천청사역 · GTX-C 예정 준강남 대장",
-      "source": "국토부 실거래가 신고 기준"
+      "is_free_sample": false
     },
     {
       "id": "apt_pangyo",
@@ -1676,17 +1644,12 @@
       "short_name": "판교그랑블",
       "region": "경기 성남시 분당구 백현동",
       "tier": 2,
-      "units": 948,
-      "built_year": 2011,
       "area_sqm": 98,
       "pyeong": 37,
       "price_uk": 32.5,
-      "price_band": "32.5억 (98㎡ 주력)",
-      "deal_date": "2026.11",
       "lat": 37.3924,
       "lng": 127.1135,
-      "transit_note": "신분당선·경강선 판교역 초역세권 · 경기권 최고가 대장주",
-      "source": "국토부 실거래가 신고 기준"
+      "is_free_sample": false
     },
     {
       "id": "apt_suji",
@@ -1694,17 +1657,12 @@
       "short_name": "성복롯데",
       "region": "경기 용인시 수지구 성복동",
       "tier": 3,
-      "units": 2356,
-      "built_year": 2019,
       "area_sqm": 84,
       "pyeong": 34,
       "price_uk": 18.8,
-      "price_band": "18.6억 ~ 18.9억",
-      "deal_date": "2026.11",
       "lat": 37.3136,
       "lng": 127.0802,
-      "transit_note": "신분당선 성복역 직결 · 경기남부광역철도 수혜 기대 대장주",
-      "source": "국토부 실거래가 신고 기준"
+      "is_free_sample": false
     },
     {
       "id": "apt_cheolsan",
@@ -1712,17 +1670,12 @@
       "short_name": "철산롯데",
       "region": "경기 광명시 철산동",
       "tier": 3,
-      "units": 1313,
-      "built_year": 2022,
       "area_sqm": 84,
       "pyeong": 34,
       "price_uk": 17.4,
-      "price_band": "17.3억 ~ 17.6억",
-      "deal_date": "2026.11",
       "lat": 37.4772,
       "lng": 126.8672,
-      "transit_note": "7호선 철산역 초역세권 · 광명 대표 신축 대장주",
-      "source": "국토부 실거래가 신고 기준"
+      "is_free_sample": false
     },
     {
       "id": "apt_songdo",
@@ -1730,17 +1683,12 @@
       "short_name": "송도퍼팍",
       "region": "인천 연수구 송도동",
       "tier": 4,
-      "units": 2597,
-      "built_year": 2017,
       "area_sqm": 84,
       "pyeong": 34,
       "price_uk": 11.6,
-      "price_band": "11.5억 ~ 11.7억",
-      "deal_date": "2026 하반기",
       "lat": 37.3866,
       "lng": 126.6435,
-      "transit_note": "인천1호선 인천대입구역(GTX-B 기점) 인접 송도 핵심 대장",
-      "source": "국토부 실거래가 신고 기준"
+      "is_free_sample": false
     },
     {
       "id": "apt_gimpo",
@@ -1748,17 +1696,12 @@
       "short_name": "김포한센자",
       "region": "경기 김포시 장기동",
       "tier": 5,
-      "units": 3481,
-      "built_year": 2017,
       "area_sqm": 84,
       "pyeong": 34,
       "price_uk": 4.8,
-      "price_band": "4.6억 ~ 4.9억",
-      "deal_date": "2026.11",
       "lat": 37.6382,
       "lng": 126.6785,
-      "transit_note": "김포 장기역 GTX-D 기점·3,481세대 김포 대표 대단지",
-      "source": "국토부 실거래가 신고 기준"
+      "is_free_sample": false
     }
   ],
   "school_districts_public": [
@@ -1783,7 +1726,8 @@
       "lat": 37.4986,
       "lng": 127.0602,
       "radius_km": 1.35,
-      "valus_note": "전국 최대 입시 학원가와 특목·자사고 진학률이 결합돼 매매·전세 모두 실수요 하방 경직성이 가장 강한 핵심 학군 벨트입니다."
+      "valus_note": "전국 최대 입시 학원가와 특목·자사고 진학률이 결합돼 매매·전세 모두 실수요 하방 경직성이 가장 강한 핵심 학군 벨트입니다.",
+      "is_free_sample": true
     },
     {
       "id": "sch_banpo",
@@ -1792,21 +1736,10 @@
       "region": "서울 서초구 반포·잠원동",
       "grade": "S+",
       "grade_label": "최상위 신축·학군 결합권",
-      "academy_hub": "반포 학원가 + 대치 셔틀 직결",
-      "schools": [
-        "신반포중",
-        "세화여중",
-        "서운중",
-        "원촌중"
-      ],
-      "benchmark_apt": "래미안 원베일리 · 아크로리버파크",
-      "benchmark_uk": 60.0,
-      "benchmark_man": 600000,
-      "subway_access": "9호선 신반포·구반포 · 3·7·9호선 고속터미널",
       "lat": 37.5048,
       "lng": 127.0012,
       "radius_km": 1.25,
-      "valus_note": "한강변 하이엔드 신축 대단지와 최상위 중학군이 결합된 권역으로, 초·중·고 원스톱 통학 수요가 전세가를 탄탄히 지지합니다."
+      "is_free_sample": false
     },
     {
       "id": "sch_mokdong",
@@ -1829,7 +1762,8 @@
       "lat": 37.5276,
       "lng": 126.8748,
       "radius_km": 1.45,
-      "valus_note": "서울 서남권 최대 유해시설 없는 계획 학군 단지로, 1~14단지 재건축 정비계획과 학령기 실거주 수요가 동시에 작동합니다."
+      "valus_note": "서울 서남권 최대 유해시설 없는 계획 학군 단지로, 1~14단지 재건축 정비계획과 학령기 실거주 수요가 동시에 작동합니다.",
+      "is_free_sample": true
     },
     {
       "id": "sch_junggye",
@@ -1838,21 +1772,10 @@
       "region": "서울 노원구 중계·상계동",
       "grade": "A+",
       "grade_label": "서울 동북권 최대 학원가",
-      "academy_hub": "중계 은행사거리 학원가 밀집",
-      "schools": [
-        "을지중",
-        "불암중",
-        "상명중",
-        "중계중"
-      ],
-      "benchmark_apt": "중계 청구3차 · 건영3차 · 포레나 노원",
-      "benchmark_uk": 12.2,
-      "benchmark_man": 122000,
-      "subway_access": "7호선 중계·하계 · 4호선 노원 (동북선 예정)",
       "lat": 37.6512,
       "lng": 127.0762,
       "radius_km": 1.2,
-      "valus_note": "강북·동북권에서 가장 높은 학원 밀도와 면학 분위기를 보유해 실속형 학군지 진입 수요가 꾸준히 유입되는 권역입니다."
+      "is_free_sample": false
     },
     {
       "id": "sch_jamsil",
@@ -1861,21 +1784,10 @@
       "region": "서울 송파구 잠실·방이동",
       "grade": "A+",
       "grade_label": "강남권 대표 대단지 학군",
-      "academy_hub": "방이동 학원가 · 잠실새내 상권",
-      "schools": [
-        "잠신중",
-        "잠실중",
-        "정신여중",
-        "방이중"
-      ],
-      "benchmark_apt": "잠실 엘스 · 리센츠 · 트리지움",
-      "benchmark_uk": 31.5,
-      "benchmark_man": 315000,
-      "subway_access": "2·8호선 잠실 · 2호선 잠실새내 · 9호선 석촌",
       "lat": 37.5122,
       "lng": 127.0985,
       "radius_km": 1.45,
-      "valus_note": "초·중·고교가 단지 내부·인접 배치된 1만 5천 세대급 대단지 클러스터로 학부모 선호도와 환금성이 매우 높습니다."
+      "is_free_sample": false
     },
     {
       "id": "sch_bundang",
@@ -1884,21 +1796,10 @@
       "region": "경기 성남시 분당구 수내·정자·서현",
       "grade": "S",
       "grade_label": "경기도 최상위 대표 학군",
-      "academy_hub": "정자역·수내역·미금역 학원가",
-      "schools": [
-        "내정중",
-        "수내중",
-        "서현중",
-        "늘푸른중"
-      ],
-      "benchmark_apt": "수내 양지마을 · 정자 파크뷰 · 시범단지",
-      "benchmark_uk": 20.5,
-      "benchmark_man": 205000,
-      "subway_access": "신분당선·수인분당선 정자·미금 · 수인분당선 수내·서현",
       "lat": 37.3728,
       "lng": 127.1154,
       "radius_km": 1.65,
-      "valus_note": "판교 테크노밸리 고소득 직주근접과 경기 최고 수준 중학군·1기 신도시 선도지구 재정비 모멘텀이 맞물린 핵심 권역입니다."
+      "is_free_sample": false
     },
     {
       "id": "sch_pyeongchon",
@@ -1907,21 +1808,10 @@
       "region": "경기 안양시 동안구 귀인·평촌동",
       "grade": "A+",
       "grade_label": "경기 서남부 최대 학원가",
-      "academy_hub": "평촌 귀인동 학원가 (경기 3대)",
-      "schools": [
-        "귀인중",
-        "평촌중",
-        "범계중",
-        "대안중"
-      ],
-      "benchmark_apt": "평촌 꿈마을 · 목련마을 · 향촌마을",
-      "benchmark_uk": 12.6,
-      "benchmark_man": 126000,
-      "subway_access": "4호선 평촌·범계 (인덕원 광역철도 예정)",
       "lat": 37.3848,
       "lng": 126.9598,
       "radius_km": 1.35,
-      "valus_note": "안양·과천·의왕·군포권 학생이 집중되는 경기 서남부 최대 학원가로, 1기 신도시 정비와 맞물려 전세·매매 기반이 탄탄합니다."
+      "is_free_sample": false
     },
     {
       "id": "sch_suji",
@@ -1930,21 +1820,10 @@
       "region": "경기 용인시 수지구 풍덕천·성복동",
       "grade": "A",
       "grade_label": "신분당선 직결 우수 학군",
-      "academy_hub": "수지구청역·상현·성복 학원가",
-      "schools": [
-        "수지중",
-        "이현중",
-        "성복중",
-        "정평중"
-      ],
-      "benchmark_apt": "성복역 롯데캐슬 · 래미안 수지이스트파크",
-      "benchmark_uk": 15.8,
-      "benchmark_man": 158000,
-      "subway_access": "신분당선 수지구청·성복·동천",
       "lat": 37.3222,
       "lng": 127.0924,
       "radius_km": 1.5,
-      "valus_note": "분당·판교 대체 실거주 수요가 두텁고 신분당선으로 강남·판교 접근성이 뛰어나 학령기 가구 선호도가 꾸준히 유지됩니다."
+      "is_free_sample": false
     },
     {
       "id": "sch_gwanggyo",
@@ -1953,21 +1832,10 @@
       "region": "경기 수원시 영통구 이의·영통동",
       "grade": "A",
       "grade_label": "수원 최고 학군·신축 호수권",
-      "academy_hub": "영통역 학원가 · 광교 상현/중앙 학원가",
-      "schools": [
-        "이의중",
-        "다산중",
-        "영덕중",
-        "청명중"
-      ],
-      "benchmark_apt": "자연앤힐스테이트 · 광교 중흥S클래스",
-      "benchmark_uk": 15.2,
-      "benchmark_man": 152000,
-      "subway_access": "신분당선 광교중앙·상현 · 수인분당선 영통",
       "lat": 37.2742,
       "lng": 127.0642,
       "radius_km": 1.75,
-      "valus_note": "영통 전통 학원가와 광교 신축 주거·호수공원 인프라가 결합돼 수원·용인권 최상위 주거 선호도를 형성하고 있습니다."
+      "is_free_sample": false
     },
     {
       "id": "sch_songdo",
@@ -1976,20 +1844,10 @@
       "region": "인천 연수구 송도동 1·3공구",
       "grade": "A",
       "grade_label": "인천 최상위 학군·국제학교권",
-      "academy_hub": "송도 1공구 학원가 · 채드윅 국제학교",
-      "schools": [
-        "신정중",
-        "해송중",
-        "박문중"
-      ],
-      "benchmark_apt": "송도 더샵 퍼스트파크 · 센트럴파크",
-      "benchmark_uk": 11.6,
-      "benchmark_man": 116000,
-      "subway_access": "인천1호선 인천대입구·센트럴파크 (GTX-B 예정)",
       "lat": 37.3924,
       "lng": 126.6462,
       "radius_km": 1.45,
-      "valus_note": "인천 내 최상위 학업성취도와 국제학교·글로벌캠퍼스 인프라가 모여 있으며, 1공구 학원가 중심 실수요 집중도가 높습니다."
+      "is_free_sample": false
     },
     {
       "id": "sch_ilsan",
@@ -1998,21 +1856,10 @@
       "region": "경기 고양시 일산서구 주엽·대화권",
       "grade": "A",
       "grade_label": "경기 서북부 최대 학원가",
-      "academy_hub": "후곡마을·백마마을 학원가",
-      "schools": [
-        "백신중",
-        "발산중",
-        "오마중",
-        "저동중"
-      ],
-      "benchmark_apt": "후곡마을 · 백마마을 · 강선마을",
-      "benchmark_uk": 7.8,
-      "benchmark_man": 78000,
-      "subway_access": "3호선 주엽·마두 · 경의중앙선 일산·백마 (GTX-A 킨텍스)",
       "lat": 37.6695,
       "lng": 126.7765,
       "radius_km": 1.65,
-      "valus_note": "경기 서북부 최대 규모 학원가를 갖춘 1기 신도시 계획 주거지로, GTX-A 개통과 통합 재건축 추진이 핵심 변수입니다."
+      "is_free_sample": false
     },
     {
       "id": "sch_gwacheon",
@@ -2021,24 +1868,14 @@
       "region": "경기 과천시 중앙·별양·원문동",
       "grade": "S",
       "grade_label": "준강남 계획도시 우수 학군",
-      "academy_hub": "정부과천청사역·별양동 학원가 + 대치 인접",
-      "schools": [
-        "과천중",
-        "과천문원중",
-        "과천외고"
-      ],
-      "benchmark_apt": "과천 푸르지오써밋 · 과천 위버필드",
-      "benchmark_uk": 27.3,
-      "benchmark_man": 273000,
-      "subway_access": "4호선 과천·정부과천청사 (GTX-C 예정)",
       "lat": 37.4292,
       "lng": 126.9895,
       "radius_km": 1.35,
-      "valus_note": "서울 서초·강남과 맞닿은 쾌적한 계획도시 학군으로, 신축 재건축 완료 단지와 유해시설 없는 교육 환경이 실수요를 강하게 이끕니다."
+      "is_free_sample": false
     }
   ],
   "synthesis_meta": {
-    "updated_at": "2026-12-06 22:55 KST",
+    "updated_at": "2026-12-06 23:05 KST",
     "molit_mode": "awaiting_key",
     "data_basis": "공식 고시·인근 공고 기준 참고 범위",
     "briefings_indexed": 53,
