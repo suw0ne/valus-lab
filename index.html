@@ -4156,6 +4156,165 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
+    /* v9.0 VALUS ONLY 킬러 컨셉: 급지 역전 · 상급지 갈아타기 레이더 */
+    .tier-home-featured {
+      width: 100%;
+      margin-top: 18px;
+      padding: 20px 22px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border: 1.5px solid rgba(49, 130, 246, 0.45);
+      color: #ffffff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 20px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+      transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1), border-color 150ms ease;
+    }
+    .tier-home-featured:hover { border-color: #60a5fa; }
+    .tier-only-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #93c5fd;
+      background: rgba(49, 130, 246, 0.18);
+      border: 1px solid rgba(147, 197, 253, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .tier-ladder-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .tier-card {
+      background: #ffffff;
+      border: 1px solid #e5e8eb;
+      border-radius: 16px;
+      padding: 14px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .tier-badge-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .tier-rank { font-size: 0.75rem; font-weight: 900; color: #1b64da; background: #e8f3ff; padding: 3px 8px; border-radius: 6px; }
+    .tier-supply { font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+    .tier-supply.tight { background: #ecfdf5; color: #047857; }
+    .tier-supply.mid { background: #fefce8; color: #a16207; }
+    .tier-supply.heavy { background: #fef2f2; color: #b91c1c; }
+    .tier-areas { font-size: 0.84rem; font-weight: 800; color: #191f28; line-height: 1.35; }
+    .tier-metrics { font-size: 0.75rem; color: #4e5968; line-height: 1.5; font-variant-numeric: tabular-nums; }
+    .tier-chart-card {
+      background: #ffffff;
+      border: 1px solid #e5e8eb;
+      border-radius: 20px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+    }
+    .tier-chart-wrap { position: relative; height: 220px; margin-top: 10px; }
+    .tier-preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tier-preset-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #191f28;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .tier-preset-btn.active {
+      background: #191f28;
+      color: #ffffff;
+      border-color: #191f28;
+    }
+    .tier-compare-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .tier-inputs-dual {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .tier-col-card {
+      background: #ffffff;
+      border: 1px solid #e5e8eb;
+      border-radius: 18px;
+      padding: 18px 16px;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+    }
+    .tier-col-card h4 { margin: 0 0 12px; font-size: 0.96rem; color: #191f28; }
+    .tier-field { margin-bottom: 11px; }
+    .tier-field label { display: block; font-size: 0.76rem; font-weight: 700; color: #4e5968; margin-bottom: 5px; }
+    .tier-field input, .tier-field select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid #d1d6db;
+      background: #f9fafb;
+      color: #191f28;
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .tier-verdict-panel {
+      background: #191f28;
+      color: #f8fafc;
+      border-radius: 20px;
+      padding: 22px 20px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+    }
+    .tier-verdict-badge {
+      display: inline-block;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .tier-verdict-badge.alert { background: rgba(240, 68, 82, 0.2); color: #fda4af; border: 1px solid rgba(240, 68, 82, 0.45); }
+    .tier-verdict-badge.ok { background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.4); }
+    .tier-verdict-badge.info { background: rgba(49, 130, 246, 0.22); color: #93c5fd; border: 1px solid rgba(49, 130, 246, 0.45); }
+    .tier-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .tier-kpi-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+    .tier-kpi-box .k { font-size: 0.72rem; color: #94a3b8; font-weight: 600; margin-bottom: 4px; }
+    .tier-kpi-box .v { font-size: 1.02rem; font-weight: 800; color: #ffffff; font-variant-numeric: tabular-nums; }
+    @media (max-width: 1020px) {
+      .tier-ladder-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tier-compare-shell { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .tier-ladder-grid, .tier-inputs-dual { grid-template-columns: 1fr; }
+    }
     @media print {
       .toss-bottom-nav { display: none !important; }
     }
@@ -4181,6 +4340,7 @@
       <nav aria-label="핵심 워크스페이스 이동">
         <ul class="nav-links">
           <li><a href="?cat=home" class="active" data-cat="home" onclick="jumpToCategory('home', event)">홈</a></li>
+          <li><a href="?cat=radar" data-cat="radar" onclick="jumpToCategory('radar', event)">급지역전</a></li>
           <li><a href="?cat=map" data-cat="map" onclick="jumpToCategory('map', event)">지도</a></li>
           <li><a href="?cat=realestate" data-cat="realestate" onclick="jumpToCategory('realestate', event)">부동산·청약</a></li>
           <li><a href="?cat=kr" data-cat="kr" onclick="jumpToCategory('kr', event)">한국경제</a></li>
@@ -4207,6 +4367,8 @@
 
   <nav class="mobile-cat-bar" aria-label="모바일 워크스페이스 전환">
     <button type="button" class="mobile-cat-pill active" data-cat="home" onclick="jumpToCategory('home')">홈</button>
+    <button type="button" class="mobile-cat-pill" data-cat="radar" onclick="jumpToCategory('radar')">급지역전</button>
+    <button type="button" class="mobile-cat-pill" data-cat="map" onclick="jumpToCategory('map')">지도</button>
     <button type="button" class="mobile-cat-pill" data-cat="realestate" onclick="jumpToCategory('realestate')">부동산·청약</button>
     <button type="button" class="mobile-cat-pill" data-cat="kr" onclick="jumpToCategory('kr')">한국경제</button>
     <button type="button" class="mobile-cat-pill" data-cat="us" onclick="jumpToCategory('us')">미국경제</button>
@@ -4239,6 +4401,17 @@
             <span class="trust-org-pill">국세청 2026 세법</span>
           </div>
         </div>
+
+        <button type="button" class="tier-home-featured" onclick="jumpToCategory('radar')">
+          <div style="flex:1 1 320px;">
+            <span class="tier-only-pill">VALUS ONLY · 급지 역전 &amp; 상급지 갈아타기 레이더</span>
+            <h2 style="margin:0 0 6px; font-size:1.18rem; color:#ffffff; letter-spacing:-0.02em;">지금 어느 급지가 비정상적으로 싼가? (급지 역전 · 키맞추기 · 전고점 괴리)</h2>
+            <p style="margin:0; font-size:0.86rem; color:#cbd5e1; line-height:1.55;">
+              단순 시세 조회를 넘어 수도권 5대 급지의 전고점 회복률·전세가율·입주물량과 두 단지 간 상급지 갈아타기 실제 추가 현금을 즉시 검증합니다.
+            </p>
+          </div>
+          <span style="background:#3182f6; color:#ffffff; font-size:0.88rem; font-weight:800; padding:11px 18px; border-radius:12px; white-space:nowrap;">급지 역전 레이더 열기 ›</span>
+        </button>
 
         <div class="portal-hub" role="navigation" aria-label="4대 핵심 워크스페이스 선택">
           <button type="button" class="portal-card" onclick="jumpToCategory('map')">
@@ -4456,6 +4629,170 @@
           </div>
           <a href="./pro/#pricing" class="pro-bridge-cta" style="background:#03c75a; color:#ffffff; font-weight:800; border-radius:10px; padding:11px 16px;">N 네프콘 바로 구독 ›</a>
         </div>
+      </div>
+    </section>
+
+    <!-- 뷰 1.2: VALUS ONLY — 급지 역전 · 상급지 갈아타기 · 전고점 키맞추기 레이더 -->
+    <section id="slide-radar" class="slide slide-stone" data-view="radar" data-slide-title="급지역전">
+      <div class="slide-inner">
+        <div class="view-bar">
+          <button type="button" class="view-back-btn" onclick="jumpToCategory('home')">← 홈으로</button>
+          <button type="button" class="view-back-btn" style="background:#e8f3ff; color:#1b64da;" onclick="jumpToCategory('map')">벡터 지도 보기 →</button>
+          <span class="view-bar-hint">VALUS ONLY · 수도권 5대 급지 순환매 · 전고점 회복률 · 전세가율 · 갈아타기 추가 현금</span>
+        </div>
+        <div class="slide-head reveal">
+          <div class="chapter-kicker">VALUS TIER RADAR · RELATIVE VALUATION</div>
+          <h2>급지 역전 · 상급지 갈아타기 정량 레이더</h2>
+          <p>절대 가격이 아니라 상급지와의 가격 비율, 2021 전고점 대비 회복률 괴리, 전세가율 하방 방어력, 향후 입주물량을 교차 분석해 상대적 저평가·과열 구간을 객관적으로 진단합니다.</p>
+        </div>
+
+        <div class="tier-ladder-grid" aria-label="수도권 5대 급지 순환매 지표 요약">
+          <article class="tier-card">
+            <div class="tier-badge-row"><span class="tier-rank">1급지</span><span class="tier-supply tight">입주 절벽</span></div>
+            <div class="tier-areas">서초 · 강남 · 송파 · 용산</div>
+            <div class="tier-metrics">전고점 회복률: <strong>108%</strong><br/>평균 전세가율: <strong>44%</strong><br/>국면: 신고가 선도 구간</div>
+          </article>
+          <article class="tier-card">
+            <div class="tier-badge-row"><span class="tier-rank">2급지</span><span class="tier-supply tight">공급 부족</span></div>
+            <div class="tier-areas">마포 · 성동 · 과천 · 분당 · 목동</div>
+            <div class="tier-metrics">전고점 회복률: <strong>98%</strong><br/>평균 전세가율: <strong>52%</strong><br/>국면: 1급지 추격·키맞추기</div>
+          </article>
+          <article class="tier-card">
+            <div class="tier-badge-row"><span class="tier-rank">3급지</span><span class="tier-supply mid">수급 균형</span></div>
+            <div class="tier-areas">강동 · 동작 · 광진 · 광명 · 영통</div>
+            <div class="tier-metrics">전고점 회복률: <strong>89%</strong><br/>평균 전세가율: <strong>58%</strong><br/>국면: 전세가 상승→매매 자극</div>
+          </article>
+          <article class="tier-card">
+            <div class="tier-badge-row"><span class="tier-rank">4급지</span><span class="tier-supply mid">선별 회복</span></div>
+            <div class="tier-areas">노원 · 부천 · 안양 · 용인 수지 · 구리</div>
+            <div class="tier-metrics">전고점 회복률: <strong>79%</strong><br/>평균 전세가율: <strong>63%</strong><br/>국면: 신축·역세권 급지압축 주의</div>
+          </article>
+          <article class="tier-card">
+            <div class="tier-badge-row"><span class="tier-rank">5급지</span><span class="tier-supply heavy">입주 점검</span></div>
+            <div class="tier-areas">인천 외곽 · 파주 · 의정부 · 화성 남부</div>
+            <div class="tier-metrics">전고점 회복률: <strong>72%</strong><br/>평균 전세가율: <strong>66%</strong><br/>국면: 입주물량 소화 후 바닥 확인</div>
+          </article>
+        </div>
+
+        <div class="tier-chart-card">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+            <div>
+              <h3 style="margin:0; font-size:1rem; color:#191f28;">수도권 5대 급지 순환매 구조 — 전고점 회복률(%) vs 전세가율(%)</h3>
+              <p style="margin:4px 0 0; font-size:0.8rem; color:#6b7684;">상급지(1~2급지)는 전고점을 선도 회복하고, 중하급지(3~5급지)는 전세가율이 60% 이상 차오르며 후행 키맞추기가 형성되는 구조를 비교합니다.</p>
+            </div>
+          </div>
+          <div class="tier-chart-wrap"><canvas id="chart-tier-ladder"></canvas></div>
+        </div>
+
+        <div style="margin-bottom:10px;">
+          <h3 style="margin:0 0 6px; font-size:1.12rem; color:#191f28;">급지 역전 · 상급지 갈아타기 1:1 정밀 스캐너</h3>
+          <p style="margin:0 0 12px; font-size:0.84rem; color:#4e5968;">대표 시나리오를 고르거나 보유(후보) 단지와 목표 상급지 가격·전고점·전세가를 직접 입력해 급지 역전 여부와 갈아타기 실제 필요 현금을 계산하세요.</p>
+          <div class="tier-preset-row" role="group" aria-label="대표 급지역전 시나리오 프리셋">
+            <button type="button" class="tier-preset-btn active" data-tpreset="reverse" onclick="applyTierPreset('reverse', this)">① 하급지 신축 vs 상급지 구축 역전</button>
+            <button type="button" class="tier-preset-btn" data-tpreset="catchup" onclick="applyTierPreset('catchup', this)">② 2급지 vs 1급지 키맞추기 격차</button>
+            <button type="button" class="tier-preset-btn" data-tpreset="presale" onclick="applyTierPreset('presale', this)">③ 3기 신도시 분양가 vs 인접 3급지</button>
+            <button type="button" class="tier-preset-btn" data-tpreset="bottom" onclick="applyTierPreset('bottom', this)">④ 전세가율 66% 입주절벽 바닥권</button>
+          </div>
+        </div>
+
+        <div class="tier-compare-shell">
+          <div class="tier-inputs-dual">
+            <div class="tier-col-card">
+              <h4>A. 현재 보유 / 하급지·신축 후보</h4>
+              <div class="tier-field">
+                <label for="tr-a-tier">급지 구간</label>
+                <select id="tr-a-tier" onchange="calcTierReversal()">
+                  <option value="1">1급지 (강남3구·용산)</option>
+                  <option value="2">2급지 (마용성·과천·분당·목동)</option>
+                  <option value="3">3급지 (강동·동작·광명·영통)</option>
+                  <option value="4" selected>4급지 (노원·부천·안양·수지)</option>
+                  <option value="5">5급지 (인천·파주·의정부·화성)</option>
+                </select>
+              </div>
+              <div class="tier-field">
+                <label for="tr-a-price">현재 시세 / 분양 총원가 (만원)</label>
+                <input type="number" id="tr-a-price" value="115000" step="1000" min="10000" oninput="calcTierReversal()" />
+              </div>
+              <div class="tier-field">
+                <label for="tr-a-peak">2021~22 전고점 (만원)</label>
+                <input type="number" id="tr-a-peak" value="120000" step="1000" min="10000" oninput="calcTierReversal()" />
+              </div>
+              <div class="tier-field">
+                <label for="tr-a-jeonse">현재 전세가 (만원)</label>
+                <input type="number" id="tr-a-jeonse" value="62000" step="1000" min="5000" oninput="calcTierReversal()" />
+              </div>
+              <div class="tier-field" style="margin-bottom:0;">
+                <label for="tr-a-supply">향후 2년 입주물량</label>
+                <select id="tr-a-supply" onchange="calcTierReversal()">
+                  <option value="tight">입주 절벽 (공급 부족)</option>
+                  <option value="mid" selected>적정 수준</option>
+                  <option value="heavy">입주 과다 (전세 하방 압박)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="tier-col-card">
+              <h4>B. 목표 상급지 / 비교 대상</h4>
+              <div class="tier-field">
+                <label for="tr-b-tier">급지 구간</label>
+                <select id="tr-b-tier" onchange="calcTierReversal()">
+                  <option value="1">1급지 (강남3구·용산)</option>
+                  <option value="2" selected>2급지 (마용성·과천·분당·목동)</option>
+                  <option value="3">3급지 (강동·동작·광명·영통)</option>
+                  <option value="4">4급지 (노원·부천·안양·수지)</option>
+                  <option value="5">5급지 (인천·파주·의정부·화성)</option>
+                </select>
+              </div>
+              <div class="tier-field">
+                <label for="tr-b-price">현재 시세 (만원)</label>
+                <input type="number" id="tr-b-price" value="128000" step="1000" min="10000" oninput="calcTierReversal()" />
+              </div>
+              <div class="tier-field">
+                <label for="tr-b-peak">2021~22 전고점 (만원)</label>
+                <input type="number" id="tr-b-peak" value="145000" step="1000" min="10000" oninput="calcTierReversal()" />
+              </div>
+              <div class="tier-field">
+                <label for="tr-b-jeonse">현재 전세가 (만원)</label>
+                <input type="number" id="tr-b-jeonse" value="68000" step="1000" min="5000" oninput="calcTierReversal()" />
+              </div>
+              <div class="tier-field" style="margin-bottom:0;">
+                <label for="tr-b-supply">향후 2년 입주물량</label>
+                <select id="tr-b-supply" onchange="calcTierReversal()">
+                  <option value="tight" selected>입주 절벽 (공급 부족)</option>
+                  <option value="mid">적정 수준</option>
+                  <option value="heavy">입주 과다 (전세 하방 압박)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <aside class="tier-verdict-panel" aria-live="polite">
+            <span class="tier-verdict-badge alert" id="tr-badge">급지 압축 · 상급지 갈아타기 유리 구간</span>
+            <h3 id="tr-headline" style="margin:0 0 8px; font-size:1.14rem; color:#ffffff; line-height:1.4;">진단 결과 산출 중…</h3>
+            <p id="tr-explain" style="margin:0; font-size:0.84rem; color:#cbd5e1; line-height:1.6;"></p>
+
+            <div class="tier-kpi-grid">
+              <div class="tier-kpi-box"><div class="k">가격 비율 (A ÷ B)</div><div class="v" id="tr-ratio">-</div></div>
+              <div class="tier-kpi-box"><div class="k">전고점 회복률 괴리</div><div class="v" id="tr-peak-gap">-</div></div>
+              <div class="tier-kpi-box"><div class="k">전세가율 (A / B)</div><div class="v" id="tr-jrate">-</div></div>
+              <div class="tier-kpi-box"><div class="k">갈아타기 필요 추가 현금</div><div class="v" id="tr-jump-cash" style="color:#93c5fd;">-</div></div>
+            </div>
+
+            <div class="sim-chart-canvas-wrap" style="height:175px; margin-top:10px;">
+              <canvas id="chart-tier-compare"></canvas>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:8px; margin-top:14px;">
+              <button type="button" class="btn-result-primary" style="flex:none; width:100%; height:auto; padding:12px 16px;" onclick="bridgeTierToTradeup()">이 가격으로 갈아타기 취득세·복비 정밀 계산 →</button>
+              <a href="./pro/#pricing" style="width:100%; text-align:center; background:#03c75a; color:#ffffff; text-decoration:none; display:block; padding:11px 14px; border-radius:12px; font-weight:800; font-size:0.86rem;">N 네프콘에서 급지별 심층 리포트·엑셀 보기 →</a>
+            </div>
+          </aside>
+        </div>
+
+        <p style="margin:14px 0 0; font-size:0.78rem; color:#6b7684; line-height:1.5;">
+          ※ 본 급지 역전 레이더는 입지 서열·전고점 대비 회복률·전세가율·입주물량 간 상대적 가격 괴리를 객관적으로 비교하는 정량 시뮬레이션 도구이며, 특정 단지나 지역의 매수·매도를 권유하지 않습니다.
+        </p>
+        <aside class="ad-zone" data-ad-slot="valus-radar-bottom" hidden aria-label="광고 영역"></aside>
       </div>
     </section>
 
@@ -7052,6 +7389,7 @@
     function markActiveCategory(cat) {
       const navMap = {
         home: 'home',
+        radar: 'radar', tier: 'radar',
         map: 'map', gtx: 'map',
         realestate: 'realestate', property: 'realestate', cheongyak: 'realestate', lh: 'realestate',
         kr: 'kr', macro: 'kr',
@@ -7089,6 +7427,9 @@
 
       if (key === 'home' || key === 'intro') {
         switchView('home', 'home');
+      } else if (key === 'radar' || key === 'tier') {
+        switchView('radar', 'radar');
+        if (typeof initTierRadar === 'function') initTierRadar();
       } else if (key === 'map' || key === 'gtx') {
         switchView('map', 'map');
         if (typeof initValusMap === 'function') initValusMap();
@@ -8032,10 +8373,203 @@
     window.addEventListener('load', function () {
       scheduleVisibleChartsRedraw();
       if (activeViewName === 'map' && typeof initValusMap === 'function') initValusMap();
+      if (activeViewName === 'radar' && typeof initTierRadar === 'function') initTierRadar();
       if (window.lucide && typeof window.lucide.createIcons === 'function') {
         try { window.lucide.createIcons(); } catch (e) {}
       }
     });
+
+    // =========================================================================
+    // v9.0 VALUS ONLY: 급지 역전 · 상급지 갈아타기 · 전고점 키맞추기 레이더 엔진
+    // =========================================================================
+    var tierLadderChartInst = null;
+    var tierCompareChartInst = null;
+    var TIER_PRESETS = {
+      reverse: {
+        aTier: 4, aPrice: 115000, aPeak: 120000, aJeonse: 62000, aSupply: 'mid',
+        bTier: 2, bPrice: 128000, bPeak: 145000, bJeonse: 68000, bSupply: 'tight'
+      },
+      catchup: {
+        aTier: 2, aPrice: 165000, aPeak: 172000, aJeonse: 86000, aSupply: 'tight',
+        bTier: 1, bPrice: 275000, bPeak: 248000, bJeonse: 118000, bSupply: 'tight'
+      },
+      presale: {
+        aTier: 4, aPrice: 90100, aPeak: 90100, aJeonse: 49000, aSupply: 'heavy',
+        bTier: 3, bPrice: 96000, bPeak: 115000, bJeonse: 58000, bSupply: 'mid'
+      },
+      bottom: {
+        aTier: 4, aPrice: 78000, aPeak: 102000, aJeonse: 52000, aSupply: 'tight',
+        bTier: 3, bPrice: 105000, bPeak: 122000, bJeonse: 60000, bSupply: 'mid'
+      }
+    };
+
+    function initTierRadar() {
+      calcTierReversal();
+      setTimeout(function () {
+        renderTierLadderChart();
+        calcTierReversal();
+      }, 80);
+    }
+
+    function applyTierPreset(key, btn) {
+      var p = TIER_PRESETS[key];
+      if (!p) return;
+      document.querySelectorAll('.tier-preset-btn').forEach(function (b) { b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+      var setV = function (id, v) { var el = document.getElementById(id); if (el) el.value = v; };
+      setV('tr-a-tier', p.aTier);
+      setV('tr-a-price', p.aPrice);
+      setV('tr-a-peak', p.aPeak);
+      setV('tr-a-jeonse', p.aJeonse);
+      setV('tr-a-supply', p.aSupply);
+      setV('tr-b-tier', p.bTier);
+      setV('tr-b-price', p.bPrice);
+      setV('tr-b-peak', p.bPeak);
+      setV('tr-b-jeonse', p.bJeonse);
+      setV('tr-b-supply', p.bSupply);
+      calcTierReversal();
+    }
+
+    function renderTierLadderChart() {
+      var canvas = document.getElementById('chart-tier-ladder');
+      if (!canvas || typeof Chart === 'undefined' || canvas.offsetParent === null) return;
+      if (tierLadderChartInst) {
+        tierLadderChartInst.resize();
+        return;
+      }
+      tierLadderChartInst = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: ['1급지 (강남3·용산)', '2급지 (마용성·분당)', '3급지 (강동·동작·광명)', '4급지 (노원·부천·수지)', '5급지 (외곽 신도시)'],
+          datasets: [
+            {
+              label: '2021 전고점 대비 회복률 (%)',
+              data: [108, 98, 89, 79, 72],
+              backgroundColor: '#3182f6',
+              borderRadius: 6
+            },
+            {
+              label: '평균 전세가율 (%)',
+              data: [44, 52, 58, 63, 66],
+              backgroundColor: '#0f766e',
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { ticks: { color: '#334155', font: { size: 11, weight: '700' } }, grid: { display: false } },
+            y: {
+              min: 0,
+              max: 120,
+              ticks: { color: '#64748b', font: { size: 10 }, callback: function (v) { return v + '%'; } },
+              grid: { color: '#eef1f4' }
+            }
+          },
+          plugins: {
+            legend: { position: 'bottom', labels: { color: '#334155', font: { size: 11, weight: '600' }, boxWidth: 11 } }
+          }
+        }
+      });
+    }
+
+    function calcTierReversal() {
+      var aTier = Number((document.getElementById('tr-a-tier') || {}).value) || 4;
+      var bTier = Number((document.getElementById('tr-b-tier') || {}).value) || 2;
+      var aPrice = Math.max(1000, Number((document.getElementById('tr-a-price') || {}).value) || 115000);
+      var bPrice = Math.max(1000, Number((document.getElementById('tr-b-price') || {}).value) || 128000);
+      var aPeak = Math.max(1000, Number((document.getElementById('tr-a-peak') || {}).value) || 120000);
+      var bPeak = Math.max(1000, Number((document.getElementById('tr-b-peak') || {}).value) || 145000);
+      var aJeonse = Math.max(0, Number((document.getElementById('tr-a-jeonse') || {}).value) || 62000);
+      var bJeonse = Math.max(0, Number((document.getElementById('tr-b-jeonse') || {}).value) || 68000);
+      var aSupply = (document.getElementById('tr-a-supply') || {}).value || 'mid';
+      var bSupply = (document.getElementById('tr-b-supply') || {}).value || 'tight';
+
+      var priceRatio = (aPrice / bPrice) * 100;
+      var aRec = (aPrice / aPeak) * 100;
+      var bRec = (bPrice / bPeak) * 100;
+      var peakGap = aRec - bRec;
+      var aJRate = (aJeonse / aPrice) * 100;
+      var bJRate = (bJeonse / bPrice) * 100;
+      var estFriction = Math.round(bPrice * 0.045);
+      var jumpCash = Math.max(0, (bPrice - aPrice) + estFriction);
+
+      var badgeEl = document.getElementById('tr-badge');
+      var headEl = document.getElementById('tr-headline');
+      var expEl = document.getElementById('tr-explain');
+
+      if (aTier > bTier && priceRatio >= 88) {
+        if (badgeEl) { badgeEl.className = 'tier-verdict-badge alert'; badgeEl.textContent = '급지 역전·압축 경보 (가격비율 ' + priceRatio.toFixed(1) + '%)'; }
+        if (headEl) headEl.textContent = aTier + '급지(A)가 ' + bTier + '급지(B) 가격의 ' + priceRatio.toFixed(1) + '%까지 추격한 급지 압축 구간입니다';
+        if (expEl) expEl.textContent = '부대비용 약 ' + fmt(estFriction) + '만원을 포함해 총 ' + (jumpCash / 10000).toFixed(2) + '억 원 추가 자금으로 ' + (aTier - bTier) + '단계 상급지 이동이 가능한 구조입니다. A가 신축 프리미엄으로 과열됐거나 B(전고점 대비 ' + bRec.toFixed(1) + '%)가 일시 눌려 있을 가능성을 우선 교차 점검하세요.';
+      } else if (aJRate >= 64 && aSupply === 'tight' && aRec <= 82) {
+        if (badgeEl) { badgeEl.className = 'tier-verdict-badge ok'; badgeEl.textContent = '전세가율 ' + aJRate.toFixed(1) + '% · 입주절벽 하방 탄탄 구간'; }
+        if (headEl) headEl.textContent = 'A 단지는 전고점 대비 -' + (100 - aRec).toFixed(1) + '% 조정 + 전세가율 ' + aJRate.toFixed(1) + '%로 키맞추기 여력이 확인됩니다';
+        if (expEl) expEl.textContent = '향후 2년 입주물량이 부족한 가운데 실거주 전세가율이 높아 매매가 하방 경직성이 확보되는 전형적 바닥권 지표입니다. B 상급지와의 격차(' + ((bPrice - aPrice) / 10000).toFixed(2) + '억)와 본인 DSR 한도를 함께 비교하세요.';
+      } else if (aTier > bTier && peakGap <= -10) {
+        if (badgeEl) { badgeEl.className = 'tier-verdict-badge info'; badgeEl.textContent = '상급지 선도 · 후행 키맞추기 대기 (' + peakGap.toFixed(1) + '%p 괴리)'; }
+        if (headEl) headEl.textContent = bTier + '급지(B)가 전고점 회복률에서 ' + Math.abs(peakGap).toFixed(1) + '%p 앞서며 격차가 벌어진 상태입니다';
+        if (expEl) expEl.textContent = '상급지가 먼저 신고가·전고점에 근접한 뒤 차상급지로 온기가 확산되는 순환매 초입 패턴입니다. B로 점프 시 부대비 포함 약 ' + (jumpCash / 10000).toFixed(2) + '억 원이 필요하므로 A의 전세가율(' + aJRate.toFixed(1) + '%) 추이를 병행 점검하세요.';
+      } else {
+        if (badgeEl) { badgeEl.className = 'tier-verdict-badge info'; badgeEl.textContent = '급지 서열 정상 범위 (가격비율 ' + priceRatio.toFixed(1) + '%)'; }
+        if (headEl) headEl.textContent = '두 급지 간 가격 격차는 ' + ((bPrice - aPrice) / 10000).toFixed(2) + '억 원(부대비 포함 ' + (jumpCash / 10000).toFixed(2) + '억)입니다';
+        if (expEl) expEl.textContent = 'A 전고점 회복률 ' + aRec.toFixed(1) + '% vs B ' + bRec.toFixed(1) + '%이며, 입주물량(A:' + (aSupply === 'heavy' ? '과다 주의' : '양호') + ' / B:' + (bSupply === 'heavy' ? '과다 주의' : '양호') + ')과 DSR 월 원리금을 기준으로 갈아타기 시점을 점검하세요.';
+      }
+
+      var setT = function (id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; };
+      setT('tr-ratio', priceRatio.toFixed(1) + '%');
+      setT('tr-peak-gap', (peakGap >= 0 ? '+' : '') + peakGap.toFixed(1) + '%p');
+      setT('tr-jrate', aJRate.toFixed(1) + '% / ' + bJRate.toFixed(1) + '%');
+      setT('tr-jump-cash', (jumpCash / 10000).toFixed(2) + '억 (' + fmt(jumpCash) + '만)');
+
+      var canvas = document.getElementById('chart-tier-compare');
+      if (canvas && typeof Chart !== 'undefined' && canvas.offsetParent !== null) {
+        var dA = [Number(aRec.toFixed(1)), Number(aJRate.toFixed(1))];
+        var dB = [Number(bRec.toFixed(1)), Number(bJRate.toFixed(1))];
+        if (tierCompareChartInst) {
+          tierCompareChartInst.data.datasets[0].data = dA;
+          tierCompareChartInst.data.datasets[1].data = dB;
+          tierCompareChartInst.update('none');
+        } else {
+          tierCompareChartInst = new Chart(canvas.getContext('2d'), {
+            type: 'bar',
+            data: {
+              labels: ['전고점 회복률 (%)', '전세가율 (%)'],
+              datasets: [
+                { label: 'A (보유·후보)', data: dA, backgroundColor: '#f59e0b', borderRadius: 6 },
+                { label: 'B (목표 상급지)', data: dB, backgroundColor: '#3182f6', borderRadius: 6 }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              scales: {
+                x: { ticks: { color: '#e2e8f0', font: { size: 11, weight: '700' } }, grid: { display: false } },
+                y: { min: 0, max: 120, ticks: { color: '#94a3b8', font: { size: 10 }, callback: function (v) { return v + '%'; } }, grid: { color: 'rgba(255,255,255,0.07)' } }
+              },
+              plugins: { legend: { position: 'bottom', labels: { color: '#cbd5e1', font: { size: 10 }, boxWidth: 10 } } }
+            }
+          });
+        }
+      }
+    }
+
+    function bridgeTierToTradeup() {
+      var aPrice = Number((document.getElementById('tr-a-price') || {}).value) || 115000;
+      var bPrice = Number((document.getElementById('tr-b-price') || {}).value) || 128000;
+      var setV = function (id, v) { var el = document.getElementById(id); if (el) el.value = v; };
+      setV('tu-sell', aPrice);
+      setV('tu-sell-range', aPrice);
+      setV('tu-buy', bPrice);
+      setV('tu-buy-range', bPrice);
+      jumpToSimulator('tradeup');
+      if (typeof calcTradeup === 'function') calcTradeup();
+      if (typeof showValusToast === 'function') {
+        showValusToast('A 매도(' + (aPrice / 10000).toFixed(1) + '억) → B 상급지(' + (bPrice / 10000).toFixed(1) + '억) 취득세·복비 계산기에 대입했습니다.');
+      }
+    }
 
     // =========================================================================
     // v7.0 MapLibre GL JS 벡터 지도 (OpenFreeMap Positron + 곡선 GTX 노선도 + 호갱노노 핀)
