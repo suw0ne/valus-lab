@@ -793,13 +793,13 @@
             </p>
             <div class="masthead-cta">
               <button type="button" class="btn-primary" id="btn-open-sample" onclick="openFreeSample()">무료 체험 샘플 1편 전체 보기</button>
-              <a href="#pricing" class="btn-gold">월 ₩5,900 구독 혜택 보기</a>
+              <a href="#pricing" class="btn-gold">네이버 프리미엄콘텐츠 월 ₩5,900 구독 →</a>
             </div>
           </div>
 
           <div class="passkey-panel" aria-label="PRO 패스키 인증">
             <div class="passkey-panel-head">
-              <span>PRO 구독자 패스키 잠금 해제</span>
+              <span>네프콘 구독자 전용 볼트 패스키 해제</span>
               <span class="status-badge" id="unlock-status-badge">무료 모드</span>
             </div>
             <form class="passkey-form" id="passkey-form" onsubmit="handleUnlockSubmit(event)">
@@ -818,7 +818,7 @@
             </form>
             <div class="passkey-msg" id="passkey-msg" aria-live="polite"></div>
             <p class="passkey-help">
-              패스키는 브라우저 내 AES-256-GCM 복호화에만 사용되며 서버로 전송되지 않습니다.
+              네이버 프리미엄콘텐츠 구독자 전용 공지의 이달 패스키를 입력하세요(브라우저 로컬 AES-256-GCM 복호화 전용).
               <button type="button" id="btn-lock-reset" onclick="lockVault()" style="display:none; margin-left:6px; background:none; border:none; color:#93c5fd; text-decoration:underline; padding:0; font-size:inherit;">잠금 전환</button>
             </p>
           </div>
@@ -1270,8 +1270,8 @@
             '<h3>PRO 멤버십 전용 심층 분석 구간이 잠겨 있습니다</h3>' +
             '<p>이 단지의 ① 계약·중도·잔금 단계별 필요 현금표, ② 금리 +1.5%p 스트레스 월 원리금 및 DSR 40% 필요 연봉, ③ 전매·거주의무 리스크 체크리스트는 AES-256-GCM 암호화 볼트에 보관되어 있습니다.</p>' +
             '<div style="display:flex; flex-wrap:wrap; gap:8px;">' +
-              '<button type="button" class="btn-primary" onclick="focusPasskeyInput()">PRO 패스키 입력해 즉시 열기</button>' +
-              '<a href="#pricing" class="btn-secondary" onclick="closeModal()">월 ₩5,900 구독 안내</a>' +
+              '<button type="button" class="btn-primary" onclick="focusPasskeyInput()">네프콘 구독자 패스키 입력</button>' +
+              '<a href="#pricing" class="btn-secondary" onclick="closeModal()">네이버 프리미엄콘텐츠 구독 (월 ₩5,900)</a>' +
             '</div>' +
           '</div>' +
           '<div class="blurred-preview" aria-hidden="true" style="margin-top:16px;">' +
@@ -1372,16 +1372,26 @@
       container.innerHTML = html;
     }
 
+    function resolvePlanUrl(storeKey) {
+      const direct = STORE_URLS[storeKey];
+      if (direct && /^https?:\/\//.test(direct)) return direct;
+      if (storeKey === 'proMonthly' || storeKey === 'proAnnual' || storeKey === 'nepeucon') {
+        const fallback = STORE_URLS.nepeucon || STORE_URLS.proMonthly;
+        if (fallback && /^https?:\/\//.test(fallback)) return fallback;
+      }
+      return '';
+    }
+
     function openStoreOrGuide(storeKey, label) {
-      const url = STORE_URLS[storeKey];
-      if (url && /^https?:\/\//.test(url)) {
+      const url = resolvePlanUrl(storeKey);
+      if (url) {
         window.open(url, '_blank', 'noopener,noreferrer');
         return;
       }
       if (storeKey === 'proMonthly' || storeKey === 'proAnnual' || storeKey === 'nepeucon') {
-        alert(label + ' 결제 페이지가 곧 오픈됩니다.\n지금은 상단 "무료 체험 샘플 1편 전체 보기"와 무료 6종 계산기를 바로 이용해 보실 수 있으며, 오픈 소식은 스레드 @valus.insight에서 가장 먼저 안내됩니다.');
+        alert(label + '은(는) 네이버 프리미엄콘텐츠 공식 채널 오픈 심사 완료 즉시 연결됩니다.\n지금은 상단 "무료 체험 샘플 1편 전체 보기"와 무료 6종 계산기를 바로 이용해 보실 수 있으며, 채널 오픈 소식은 스레드 @valus.insight에서 가장 먼저 안내됩니다.');
       } else {
-        alert(label + ' 스토어 링크를 연결 중입니다.\nVALUS PRO 멤버십 오픈 시 4종 엑셀 툴킷이 함께 제공됩니다.');
+        alert(label + ' 스토어 링크를 연결 중입니다.\n네이버 프리미엄콘텐츠(VALUS PRO) 구독 시 4종 엑셀 툴킷이 함께 제공됩니다.');
       }
     }
 
@@ -1415,7 +1425,7 @@
       const grid = document.getElementById('pricing-grid');
       if (!catalogData) return;
       grid.innerHTML = (catalogData.plans || []).map(function (p) {
-        const hasUrl = Boolean(p.store_key && STORE_URLS[p.store_key] && /^https?:\/\//.test(STORE_URLS[p.store_key]));
+        const hasUrl = Boolean(p.store_key && resolvePlanUrl(p.store_key));
         const actionHtml = !p.store_key
           ? '<a href="../" class="btn-secondary" style="width:100%;">' + esc(p.cta_label) + '</a>'
           : '<button type="button" class="' + (p.highlight ? 'btn-primary' : 'btn-secondary') + '" style="width:100%;" onclick="openStoreOrGuide(\'' + esc(p.store_key) + '\', \'' + esc(p.name) + '\')">' +
