@@ -5510,6 +5510,72 @@
       font-variant-numeric: tabular-nums;
     }
     .rail5-apt-sub { font-size: 0.74rem; color: #475569; line-height: 1.45; }
+    /* v13.5 호갱노노형 주요 대장 아파트 실거래가 2단 가격 말풍선 (빌라·오피스텔 0% 배제) */
+    .valus-apt-pin {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: stretch;
+      overflow: visible;
+      border-radius: 10px;
+      border: 1.5px solid #3182f6;
+      background: #ffffff;
+      padding: 0;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
+      transition: transform 140ms ease, box-shadow 140ms ease;
+    }
+    .valus-apt-pin.tier-top { border-color: #1e3a8a; }
+    .valus-apt-pin.tier-mid { border-color: #0f766e; }
+    .valus-apt-pin.apt-selected {
+      transform: scale(1.12);
+      box-shadow: 0 0 0 4px rgba(49, 130, 246, 0.34), 0 8px 22px rgba(15, 23, 42, 0.28);
+    }
+    .valus-apt-top {
+      display: block;
+      padding: 2px 7px;
+      font-size: 0.62rem;
+      font-weight: 800;
+      color: #334155;
+      background: #ffffff;
+      border-radius: 8px 8px 0 0;
+      line-height: 1.25;
+      text-align: center;
+    }
+    .valus-apt-price {
+      display: block;
+      padding: 3px 8px 3.5px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: #ffffff;
+      background: #3182f6;
+      border-radius: 0 0 8px 8px;
+      line-height: 1.2;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .valus-apt-pin.tier-top .valus-apt-price { background: #1e3a8a; }
+    .valus-apt-pin.tier-mid .valus-apt-price { background: #0f766e; }
+    .valus-apt-pin::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -5px;
+      transform: translateX(-50%);
+      border-width: 5px 5px 0 5px;
+      border-style: solid;
+      border-color: #3182f6 transparent transparent transparent;
+    }
+    .valus-apt-pin.tier-top::after { border-top-color: #1e3a8a; }
+    .valus-apt-pin.tier-mid::after { border-top-color: #0f766e; }
+    .map-hud-pill.accent-apt.active {
+      background: #3182f6;
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(49, 130, 246, 0.32);
+    }
     @media print {
       .toss-bottom-nav, .valus-pw-backdrop { display: none !important; }
     }
@@ -6092,6 +6158,7 @@
               <button type="button" class="map-hud-pill" data-region="local" onclick="flyValusMapRegion('local', this)">세종·지방</button>
             </div>
             <div class="map-hud-bottom-right" role="group" aria-label="지도 시각화 옵션">
+              <button type="button" class="map-hud-pill accent-apt active" id="btn-toggle-apt" onclick="toggleLandmarkAptOverlay(this)">대장 아파트 ON</button>
               <button type="button" class="map-hud-pill accent-gtx active" id="btn-toggle-gtx" onclick="toggleGtxOverlay(this)">GTX 노선 ON</button>
               <button type="button" class="map-hud-pill accent-3d" id="btn-toggle-3d" onclick="toggleMap3D(this)">3D 입체</button>
             </div>
@@ -10150,9 +10217,11 @@
             valusDevZones = (data && Array.isArray(data.dev_zones_public)) ? data.dev_zones_public : [];
             valusTierRegions = (data && Array.isArray(data.tier_heatmap_public)) ? data.tier_heatmap_public : [];
             valusRail5Stations = (data && Array.isArray(data.rail5_stations_public)) ? data.rail5_stations_public : [];
+            valusLandmarkApts = (data && Array.isArray(data.landmark_apts_public)) ? data.landmark_apts_public : [];
             mountRail5VectorLayers(valusMapInst);
             mountDevZonePolygons();
             renderActiveMapLayer(false);
+            renderLandmarkAptMarkers();
           })
           .catch(function () {});
         loadMolitRealTrades();
@@ -10160,7 +10229,118 @@
         mountRail5VectorLayers(valusMapInst);
         mountDevZonePolygons();
         renderActiveMapLayer(false);
+        renderLandmarkAptMarkers();
       }
+    }
+
+    // =========================================================================
+    // v13.5 호갱노노형 수도권 주요 대장 아파트 실거래가 오버레이 (아파트 대단지 전용 · 빌라 0%)
+    // =========================================================================
+    var valusLandmarkApts = [];
+    var valusAptMarkers = [];
+    var valusAptVisible = true;
+    var valusSelectedAptId = '';
+
+    function toggleLandmarkAptOverlay(btn) {
+      valusAptVisible = !valusAptVisible;
+      if (btn) {
+        btn.classList.toggle('active', valusAptVisible);
+        btn.textContent = valusAptVisible ? '대장 아파트 ON' : '대장 아파트 OFF';
+      }
+      renderLandmarkAptMarkers();
+    }
+
+    function renderLandmarkAptMarkers() {
+      valusAptMarkers.forEach(function (mk) { mk.remove(); });
+      valusAptMarkers = [];
+      if (!valusAptVisible || !valusMapInst || typeof maplibregl === 'undefined') return;
+
+      valusLandmarkApts.forEach(function (ap) {
+        var tierCls = ap.price_uk >= 30 ? 'tier-top' : (ap.price_uk < 15 ? 'tier-mid' : '');
+        if (ap.id === valusSelectedAptId) tierCls += ' apt-selected';
+
+        var root = document.createElement('div');
+        root.className = 'valus-marker-root';
+        root.style.zIndex = ap.id === valusSelectedAptId ? '25' : '8';
+
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'valus-apt-pin ' + tierCls;
+        btn.setAttribute('aria-label', ap.name + ' 실거래가 ' + ap.price_uk + '억');
+        btn.innerHTML =
+          '<span class="valus-apt-top">' + escapeHtml(ap.pyeong) + '평 · ' + escapeHtml(ap.short_name) + '</span>' +
+          '<span class="valus-apt-price">' + escapeHtml(Number(ap.price_uk).toFixed(1)) + '억</span>';
+        btn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          selectLandmarkApt(ap.id, true);
+        });
+        root.appendChild(btn);
+
+        var mk = new maplibregl.Marker({ element: root, anchor: 'bottom' })
+          .setLngLat([ap.lng, ap.lat])
+          .addTo(valusMapInst);
+        valusAptMarkers.push(mk);
+      });
+    }
+
+    function selectLandmarkApt(aptId, shouldFly) {
+      var ap = valusLandmarkApts.find(function (x) { return x.id === aptId; });
+      if (!ap) return;
+      valusSelectedAptId = aptId;
+
+      document.getElementById('md-platform').textContent = '주요 대장 아파트 전용 · ' + ap.tier + '급지 · ' + fmt(ap.units) + '세대';
+      document.getElementById('md-name').textContent = ap.name + ' (전용 ' + ap.area_sqm + '㎡)';
+      document.getElementById('md-region').textContent = ap.region + ' · ' + ap.built_year + '년 입주 · ' + ap.source;
+      document.getElementById('md-k1').textContent = '대표 실거래가';
+      document.getElementById('md-k2').textContent = '최근 거래 구간';
+      document.getElementById('md-k3').textContent = '기준일 · 면적';
+      document.getElementById('md-k4').textContent = '단지 규모 · 급지';
+
+      document.getElementById('md-sale').textContent = Number(ap.price_uk).toFixed(1) + '억 원';
+      document.getElementById('md-cost').textContent = ap.price_band;
+      document.getElementById('md-comp').textContent = ap.deal_date + ' · ' + ap.pyeong + '평(' + ap.area_sqm + '㎡)';
+      document.getElementById('md-margin').textContent = fmt(ap.units) + '세대 · ' + ap.tier + '급지';
+
+      var mBox = document.getElementById('md-margin-box');
+      if (mBox) { mBox.classList.remove('warn'); mBox.classList.add('highlight'); }
+      document.getElementById('md-note').textContent = ap.transit_note + ' (빌라·오피스텔을 제외하고 대표 대단지 아파트만 선별 표시합니다.)';
+
+      var extraEl = document.getElementById('md-extra-slot');
+      if (extraEl) {
+        extraEl.innerHTML =
+          '<div class="valus-evidence-box">' +
+            '<h4><span>대장 아파트 실거래 비교 포인트</span><span class="valus-basis-chip">아파트 대단지 전용</span></h4>' +
+            '<ul>' +
+              '<li>주변 청약·분양가와 비교할 때 기준점이 되는 해당 권역 대표 랜드마크(' + fmt(ap.units) + '세대)입니다.</li>' +
+              '<li>동·호수·층수·확장 여부에 따라 편차가 있으므로 계약 전 아래 국토부 실거래가 공개시스템에서 개별 층별 등기 내역을 확인하세요.</li>' +
+            '</ul>' +
+          '</div>';
+      }
+
+      var primaryBtn = document.getElementById('md-primary-btn');
+      if (primaryBtn) {
+        primaryBtn.textContent = '내 연봉으로 ' + ap.short_name + ' DSR 대출 한도 계산 →';
+        primaryBtn.onclick = function () {
+          var targetMan = Math.round(Number(ap.price_uk || 10) * 10000);
+          var tInp = document.getElementById('dsr-target');
+          var tRng = document.getElementById('dsr-target-range');
+          if (tInp) tInp.value = targetMan;
+          if (tRng) tRng.value = Math.min(Number(tRng.max || 300000), targetMan);
+          jumpToSimulator('dsr');
+          if (typeof calcDSR === 'function') calcDSR();
+          if (typeof showValusToast === 'function') showValusToast(ap.name + '(' + ap.price_uk + '억)을 DSR 한도 계산기에 대입했습니다.');
+        };
+      }
+
+      var kLink = document.getElementById('md-kakao-link');
+      var nLink = document.getElementById('md-naver-link');
+      if (kLink) kLink.href = 'https://map.kakao.com/link/map/' + encodeURIComponent(ap.name) + ',' + ap.lat + ',' + ap.lng;
+      if (nLink) nLink.href = 'https://map.naver.com/v5/search/' + encodeURIComponent(ap.name);
+
+      if (shouldFly && valusMapInst) {
+        valusMapInst.flyTo({ center: [ap.lng, ap.lat], zoom: 12.2, speed: 1.4 });
+      }
+      renderLandmarkAptMarkers();
     }
 
     // =========================================================================
@@ -11379,6 +11559,11 @@
         return false;
       };
       var hits = [];
+      (valusLandmarkApts || []).forEach(function (ap) {
+        if (matchText(ap.name + ' ' + ap.short_name + ' ' + ap.region)) {
+          hits.push({ type: 'apt', id: ap.id, label: ap.name + ' (' + ap.price_uk + '억)', tag: '대장 아파트' });
+        }
+      });
       (valusRail5Stations || []).forEach(function (st) {
         if (matchText(st.name + ' ' + st.short_name + ' ' + st.region + ' ' + (st.lines || []).join(' '))) {
           hits.push({ type: 'rail5', id: st.id, label: st.name, tag: st.is_free_sample ? '5차 철도망 · 무료' : '5차 철도망' });
@@ -11416,6 +11601,11 @@
     function pickMapSearchResult(type, id) {
       var box = document.getElementById('map-search-results');
       if (box) box.hidden = true;
+      if (type === 'apt') {
+        if (!valusAptVisible) toggleLandmarkAptOverlay(document.getElementById('btn-toggle-apt'));
+        selectLandmarkApt(id, true);
+        return;
+      }
       setValusMapLayer(type);
       setTimeout(function () {
         if (type === 'rail5') selectRail5Station(id, true);
