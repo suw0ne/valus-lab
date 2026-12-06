@@ -29,12 +29,71 @@
       --accent: #1d4ed8;
       --accent-hover: #1e40af;
       --accent-soft: #eff6ff;
+      --gold: #a17a34;
       --font-sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
       --text-heading: clamp(1.375rem, 2.4vw, 1.875rem);
       --text-body: 1rem;
       --text-sm: 0.875rem;
     }
     * { box-sizing: border-box; }
+    html.font-lg { font-size: 112.5%; }
+    .read-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 40;
+      background: transparent;
+      pointer-events: none;
+    }
+    .read-progress-fill {
+      width: 100%;
+      height: 100%;
+      background: var(--accent);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+    .font-toggle-btn {
+      appearance: none;
+      background: var(--bg-paper);
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .font-toggle-btn[aria-pressed="true"] {
+      background: var(--ink-primary);
+      border-color: var(--ink-primary);
+      color: #ffffff;
+    }
+    .ad-zone {
+      margin: 26px 0;
+      padding: 12px 14px 14px;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      background: var(--bg-stone);
+      text-align: center;
+      overflow: hidden;
+    }
+    .ad-zone[hidden] { display: none !important; }
+    .ad-zone-label {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    @media print {
+      .site-header, .read-progress, .ad-zone, .related-grid, .font-toggle-btn { display: none !important; }
+      .page-wrap { padding: 12px 0 !important; max-width: 100% !important; }
+    }
     body {
       margin: 0;
       font-family: var(--font-sans);
@@ -95,9 +154,17 @@
       gap: 20px;
       font-size: var(--text-sm);
       font-weight: 600;
+      white-space: nowrap;
     }
-    .nav-links a { color: var(--ink-body); }
+    .nav-links a { color: var(--ink-body); white-space: nowrap; }
     .nav-links a:hover { color: var(--accent); text-decoration: none; }
+    @media (max-width: 520px) {
+      .header-inner { padding: 0 14px; gap: 8px; }
+      .brand { font-size: 0.98rem; gap: 7px; white-space: nowrap; }
+      .brand-mark { width: 24px; height: 24px; font-size: 0.8rem; }
+      .nav-links { gap: 10px; font-size: 0.8rem; }
+      .font-toggle-btn { padding: 4px 9px; font-size: 0.75rem; }
+    }
     .page-wrap {
       max-width: 820px;
       margin: 0 auto;
@@ -330,13 +397,14 @@
   </style>
 </head>
 <body>
+  <div class="read-progress" aria-hidden="true"><div class="read-progress-fill" id="read-progress-fill"></div></div>
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="../index.html"><span class="brand-mark">V</span>VALUS LAB</a>
       <nav class="nav-links" aria-label="주요 메뉴">
         <a href="./index.html">리서치 아카이브</a>
         <a href="../index.html?tool=cheongyak">무료 계산기</a>
-        <a href="https://www.threads.net/@valus.insight" target="_blank" rel="noopener noreferrer">스레드</a>
+        <button type="button" class="font-toggle-btn" id="font-toggle-btn" aria-pressed="false" onclick="toggleArticleFont()">가+ 크게</button>
       </nav>
     </div>
   </header>
@@ -349,7 +417,7 @@
     <article>
       <h1>청약 당첨 후 계약 포기 속출 이유…계약금 20%·잔금 DSR 한도 착시</h1>
       <div class="meta-line">
-        분야: 부동산 정책 · 출처: 금융·주택청약 안내 · 기준일: <time datetime="2026-12-06">2026.12.06</time> · 정리: 밸루스 랩 리서치팀
+        분야: 부동산 정책 · 출처: 금융·주택청약 안내 · 기준일: <time datetime="2026-12-06">2026.12.06</time> · 약 2분 읽기 · 정리: 밸루스 랩 리서치팀
       </div>
 
       <section class="summary-box" aria-label="핵심 요약">
@@ -417,5 +485,33 @@
       </footer>
     </article>
   </main>
+  <script>
+    (function () {
+      var fill = document.getElementById('read-progress-fill');
+      var ticking = false;
+      function updateBar() {
+        ticking = false;
+        var h = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        var r = Math.min(1, Math.max(0, (window.scrollY || 0) / h));
+        if (fill) fill.style.transform = 'scaleX(' + r.toFixed(4) + ')';
+      }
+      window.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; window.requestAnimationFrame(updateBar); }
+      }, { passive: true });
+      updateBar();
+      function applyF(lg) {
+        document.documentElement.classList.toggle('font-lg', !!lg);
+        var b = document.getElementById('font-toggle-btn');
+        if (b) { b.setAttribute('aria-pressed', lg ? 'true' : 'false'); b.textContent = lg ? '가- 표준' : '가+ 크게'; }
+      }
+      window.toggleArticleFont = function () {
+        var next = !document.documentElement.classList.contains('font-lg');
+        applyF(next);
+        try { window.localStorage.setItem('valus_font_lg', next ? '1' : '0'); } catch (e) {}
+      };
+      try { if (window.localStorage.getItem('valus_font_lg') === '1') applyF(true); } catch (e) {}
+    })();
+  </script>
+  <script src="../ads-config.js" defer></script>
 </body>
 </html>

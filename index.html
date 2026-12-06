@@ -136,6 +136,11 @@
       --accent-hover: #1e40af;
       --accent-soft: #eff6ff;
       --accent-sky: #60a5fa;
+      --gold: #a17a34;
+      --gold-soft: #faf6ee;
+      --gold-border: #e7dcc4;
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.04);
+      --shadow-elevated: 0 10px 30px rgba(11, 19, 36, 0.08);
       --status-good-bg: rgba(16, 185, 129, 0.14);
       --status-good-ink: #6ee7b7;
       --status-good-border: rgba(16, 185, 129, 0.35);
@@ -174,6 +179,200 @@
       background-color: var(--bg-paper);
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
+    }
+    html.font-lg {
+      font-size: 112.5%;
+    }
+
+    /* 헤더 가독성 글자크기 토글 · 커버 신뢰 지표 · 섹션 챕터 라벨 · 비교함 · 프리미엄 광고 프레임 · 인쇄 모드 */
+    .header-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .font-toggle-btn {
+      appearance: none;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+    }
+    .font-toggle-btn[aria-pressed="true"] {
+      background: var(--ink-primary);
+      border-color: var(--ink-primary);
+      color: #ffffff;
+    }
+    .cover-trust-strip {
+      margin-top: 24px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 20px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-card);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      animation: heroEnter 600ms var(--ease-out) 120ms both;
+    }
+    .cover-trust-strip strong {
+      color: var(--ink-primary);
+      font-weight: 800;
+    }
+    .cover-trust-sep {
+      color: var(--border-strong);
+    }
+    .chapter-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .chapter-kicker::before {
+      content: '';
+      width: 22px;
+      height: 1.5px;
+      background: var(--gold);
+      display: inline-block;
+    }
+    .slide-navy .chapter-kicker { color: #e7c888; }
+    .slide-navy .chapter-kicker::before { background: #e7c888; }
+
+    /* 청약·매수 후보 단지 비교함 (LocalStorage 영속) */
+    .compare-tray {
+      margin-top: 26px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-light);
+      border-top: 2px solid var(--ink-primary);
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-card);
+    }
+    .compare-tray-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .compare-tray-head h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+    .compare-tray-sub {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+    .compare-table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--text-sm);
+      font-variant-numeric: tabular-nums;
+      min-width: 620px;
+    }
+    .compare-table th {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-strong);
+      color: var(--ink-muted);
+      font-weight: 700;
+      background: var(--bg-stone);
+      white-space: nowrap;
+    }
+    .compare-table td {
+      padding: 12px 12px;
+      border-bottom: 1px solid var(--border-light);
+      color: var(--ink-primary);
+      vertical-align: middle;
+    }
+    .compare-table tr:last-child td { border-bottom: 0; }
+    .compare-pill-best {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+    .compare-pill-low {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #bfdbfe;
+    }
+    .compare-mini-btn {
+      appearance: none;
+      background: var(--bg-stone);
+      border: 1px solid var(--border-light);
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      cursor: pointer;
+    }
+    .compare-mini-btn:hover { background: var(--accent-soft); color: var(--accent); }
+
+    /* 절제된 프리미엄 광고 슬롯 프레임 (승인 전 hidden -> 0px) */
+    .ad-zone {
+      margin: 28px auto 0;
+      padding: 12px 16px 16px;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      background: var(--bg-stone);
+      text-align: center;
+      overflow: hidden;
+    }
+    .ad-zone[hidden] { display: none !important; }
+    .ad-zone-label {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    @media print {
+      .site-header, .scroll-progress, .deck-rail, .cover-cta, .cover-deck,
+      .seg-tabs-wrap, .share-bar, .ad-zone, #slide-brief, #slide-toolkits, #slide-faq, #slide-footer,
+      .compare-mini-btn, .font-toggle-btn {
+        display: none !important;
+      }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .slide { padding: 12px 0 !important; min-height: auto !important; }
+      .sim-stage { display: block !important; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+      .sim-results { break-inside: avoid; }
     }
 
     @media (pointer: fine) {
@@ -1748,9 +1947,12 @@
           <li><a href="#slide-faq" data-slide-link="slide-faq">FAQ</a></li>
         </ul>
       </nav>
-      <a href="https://www.threads.net/@valus.insight" target="_blank" rel="noopener noreferrer" class="header-action" translate="no">
-        @valus.insight
-      </a>
+      <div class="header-tools">
+        <button type="button" class="font-toggle-btn" id="font-toggle-btn" aria-pressed="false" title="본문 글자 크기 크게 보기 전환" onclick="toggleFontSize()">가+ 크게</button>
+        <a href="https://www.threads.net/@valus.insight" target="_blank" rel="noopener noreferrer" class="header-action" translate="no">
+          @valus.insight
+        </a>
+      </div>
     </div>
   </header>
 
@@ -1758,6 +1960,7 @@
     <!-- 슬라이드 1: 코퍼레이트 키노트 커버 -->
     <section id="slide-cover" class="slide slide-cover" data-slide-title="소개">
       <div class="slide-inner cover-stage">
+        <div class="chapter-kicker">VALUS PRIVATE RESEARCH LAB · 2026</div>
         <h1 class="cover-title">숫자로 결정하는 내집마련과 자산 전략</h1>
         <p class="cover-sub">
           2026 스트레스 DSR 3단계, 갈아타기 취득세, 전월세 손익, 연말정산 절세, 청약 가점 84점, 청약홈·LH 안전마진 분석을 브라우저 로컬에서 10초 만에 검증합니다.
@@ -1768,6 +1971,16 @@
             <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </a>
+
+        <div class="cover-trust-strip" aria-label="밸루스 랩 플랫폼 지표">
+          <span><strong>6대</strong> 무료 금융·청약 시뮬레이터</span>
+          <span class="cover-trust-sep" aria-hidden="true">·</span>
+          <span><strong id="trust-brief-count">45편+</strong> 공공데이터 리서치</span>
+          <span class="cover-trust-sep" aria-hidden="true">·</span>
+          <span><strong>100%</strong> 브라우저 로컬 연산</span>
+          <span class="cover-trust-sep" aria-hidden="true">·</span>
+          <span>정치·매수권유 <strong>0%</strong></span>
+        </div>
 
         <div class="cover-deck" role="region" aria-label="6대 시뮬레이터 빠른 진입">
           <button type="button" class="deck-tile" onclick="jumpToSimulator('dsr')">
@@ -1820,8 +2033,9 @@
     <section id="slide-brief" class="slide slide-stone" data-slide-title="브리핑">
       <div class="slide-inner">
         <div class="slide-head reveal">
-          <h2>오늘의 부동산 정책·철도·수급 핵심 브리핑</h2>
-          <p>정치 논평 없이 발표된 철도 노선, 대출·세제, 입주물량, 거시 지표를 실수요자 관점으로 정리해 시뮬레이터와 바로 연결합니다.</p>
+          <div class="chapter-kicker">01 / VALUS BRIEF</div>
+          <h2>오늘의 부동산 정책·철도·청약 핵심 브리핑</h2>
+          <p>정치 논평 없이 발표된 청약·LH 분양, 철도 노선, 대출·세제, 입주물량 지표를 실수요자 관점으로 정리해 시뮬레이터와 바로 연결합니다.</p>
         </div>
 
         <div class="brief-controls reveal">
@@ -1878,10 +2092,11 @@
       </div>
     </section>
 
-    <!-- 슬라이드 3: 4대 인터랙티브 금융 시뮬레이터 -->
+    <!-- 슬라이드 3: 6대 인터랙티브 금융·청약 시뮬레이터 -->
     <section id="slide-simulator" class="slide slide-paper" data-slide-title="시뮬레이터">
       <div class="slide-inner">
         <div class="slide-head reveal">
+          <div class="chapter-kicker">02 / FINANCIAL SIMULATOR</div>
           <h2>내 조건에 맞는 자금과 세금을 바로 시뮬레이션하세요</h2>
           <p>모든 입력값은 사용자 브라우저 내부에서만 계산되며 외부 서버로 전송하거나 저장하지 않습니다.</p>
         </div>
@@ -2405,8 +2620,9 @@
 
               <div>
                 <div class="share-bar">
-                  <button type="button" class="btn-result-primary" onclick="copyShareSummary('margin', this)">안전마진 요약 복사</button>
-                  <button type="button" class="btn-result-ghost" onclick="copyMarginPresetLink(this)">이 단지 입력값 링크 복사</button>
+                  <button type="button" class="btn-result-primary" onclick="addMarginToCompare(this)">+ 후보 비교함에 담기</button>
+                  <button type="button" class="btn-result-ghost" onclick="copyMarginPresetLink(this)">단지 링크 복사</button>
+                  <button type="button" class="btn-result-ghost" onclick="printValusReport()">PDF 리포트 인쇄</button>
                 </div>
                 <div class="inline-link-note">
                   <span>잔금 주담대가 내 연봉 DSR 한도 안에 들어오는지 바로 확인</span>
@@ -2418,14 +2634,45 @@
               </div>
             </div>
           </div>
+
+          <!-- 청약·매수 후보 단지 나란히 비교함 (최대 4개 · 브라우저 로컬 자동 저장) -->
+          <div class="compare-tray" id="margin-compare-tray" hidden aria-live="polite">
+            <div class="compare-tray-head">
+              <div>
+                <h3>내 청약·분양 후보 단지 비교함 <span class="compare-tray-sub" id="compare-tray-count">(0 / 4)</span></h3>
+                <p class="compare-tray-sub">브라우저 로컬에 자동 저장됩니다. 최고 안전마진과 최소 초기 현금 단지를 자동으로 표시합니다.</p>
+              </div>
+              <button type="button" class="compare-mini-btn" onclick="clearCompareItems()">비교함 비우기</button>
+            </div>
+            <div class="compare-table-wrap">
+              <table class="compare-table">
+                <thead>
+                  <tr>
+                    <th>단지·타입</th>
+                    <th>분양가</th>
+                    <th>총 취득원가</th>
+                    <th>추정 안전마진</th>
+                    <th>초기 필요 현금</th>
+                    <th>입주 잔금 주담대</th>
+                    <th>관리</th>
+                  </tr>
+                </thead>
+                <tbody id="margin-compare-tbody"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
+
+        <!-- 향후 Google AdSense / Kakao AdFit 심사 승인 후 활성화 전용 골든존 슬롯 (승인 전 0px 비노출) -->
+        <aside class="ad-zone" data-ad-slot="valus-sim-bottom" hidden aria-label="스폰서 영역"></aside>
       </div>
     </section>
 
-    <!-- 슬라이드 3: 2026 제도 기준 및 계산 공식 -->
+    <!-- 슬라이드 4: 2026 제도 기준 및 계산 공식 -->
     <section id="slide-methodology" class="slide slide-stone" data-slide-title="분석 기준">
       <div class="slide-inner">
         <div class="slide-head reveal">
+          <div class="chapter-kicker">03 / METHODOLOGY</div>
           <h2>2026년 제도 기준과 계산 공식을 투명하게 공개합니다</h2>
           <p>임장 전 예산 검토와 연말정산 점검에 바로 적용할 수 있도록 수도권 대출·세법 기준을 그대로 반영했습니다.</p>
         </div>
@@ -3905,11 +4152,168 @@
         .then(function (data) {
           if (data && Array.isArray(data.items) && data.items.length) {
             briefItems = data.items;
+            const trustEl = document.getElementById('trust-brief-count');
+            if (trustEl) trustEl.textContent = data.items.length + '편';
             renderBriefings();
           }
         })
         .catch(function () {});
     })();
+
+    // 가독성 글자 크기 토글 (표준 / 크게, 브라우저 로컬 저장 및 아티클 페이지 동기화)
+    function applyFontSizePref(isLarge) {
+      document.documentElement.classList.toggle('font-lg', !!isLarge);
+      const btn = document.getElementById('font-toggle-btn');
+      if (btn) {
+        btn.setAttribute('aria-pressed', isLarge ? 'true' : 'false');
+        btn.textContent = isLarge ? '가- 표준' : '가+ 크게';
+      }
+    }
+    function toggleFontSize() {
+      const next = !document.documentElement.classList.contains('font-lg');
+      applyFontSizePref(next);
+      try { window.localStorage.setItem('valus_font_lg', next ? '1' : '0'); } catch (e) {}
+    }
+    (function initFontSizePref() {
+      try {
+        if (window.localStorage.getItem('valus_font_lg') === '1') {
+          applyFontSizePref(true);
+        }
+      } catch (e) {}
+    })();
+
+    // 청약·분양 후보 단지 비교함 (최대 4개 · LocalStorage 영속)
+    const COMPARE_STORAGE_KEY = 'valus_margin_compare_v1';
+    let marginCompareList = [];
+
+    function loadCompareStore() {
+      try {
+        const raw = window.localStorage.getItem(COMPARE_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        if (Array.isArray(parsed)) marginCompareList = parsed.slice(0, 4);
+      } catch (e) { marginCompareList = []; }
+      renderMarginCompare();
+    }
+    function saveCompareStore() {
+      try { window.localStorage.setItem(COMPARE_STORAGE_KEY, JSON.stringify(marginCompareList)); } catch (e) {}
+    }
+    function addMarginToCompare(btn) {
+      const name = (document.getElementById('mg-name').value || '대상 청약 단지').trim();
+      const price = Math.max(0, Number(document.getElementById('mg-price').value) || 0);
+      const comp = Math.max(0, Number(document.getElementById('mg-comp').value) || 0);
+      const opt = Math.max(0, Number(document.getElementById('mg-opt').value) || 0);
+      const cash = Math.max(0, Number(document.getElementById('mg-cash').value) || 0);
+      const over85 = Number(document.getElementById('mg-over85').value) === 1 ? 1 : 0;
+      const plan = document.getElementById('mg-plan').value || '10-60-30';
+      const midloan = Number(document.getElementById('mg-midloan').value) || 0;
+
+      const taxInfo = calcAcqTaxOneHome(price + opt, over85 === 1);
+      const totalCost = Math.round(price + opt + taxInfo.total);
+      const margin = Math.round(comp - totalCost);
+      const marginPct = totalCost > 0 ? Number(((margin / totalCost) * 100).toFixed(1)) : 0;
+      const parts = plan.split('-').map(Number);
+      const cPct = parts[0] || 10;
+      const mPct = parts[1] || 60;
+      const midSelfPct = Math.max(0, mPct - Math.min(mPct, midloan));
+      const upfront = Math.round(price * (cPct / 100) + opt * 0.1 + price * (midSelfPct / 100));
+      const balanceLoan = Math.max(0, totalCost - cash);
+
+      const entry = {
+        id: String(Date.now()),
+        name: name,
+        price: price,
+        comp: comp,
+        opt: opt,
+        cash: cash,
+        over85: over85,
+        plan: plan,
+        midloan: midloan,
+        totalCost: totalCost,
+        margin: margin,
+        marginPct: marginPct,
+        upfront: upfront,
+        balanceLoan: balanceLoan
+      };
+
+      const existingIdx = marginCompareList.findIndex(function (x) { return x.name === name; });
+      if (existingIdx >= 0) {
+        marginCompareList[existingIdx] = entry;
+      } else {
+        if (marginCompareList.length >= 4) marginCompareList.shift();
+        marginCompareList.push(entry);
+      }
+      saveCompareStore();
+      renderMarginCompare();
+      if (btn) flashButtonState(btn, '비교함에 담김 (' + marginCompareList.length + '/4)');
+    }
+    function loadCompareItem(idx) {
+      const it = marginCompareList[idx];
+      if (!it) return;
+      document.getElementById('mg-name').value = it.name;
+      document.getElementById('mg-price').value = it.price;
+      syncRange('mg-price', 'mg-price-range');
+      document.getElementById('mg-comp').value = it.comp;
+      syncRange('mg-comp', 'mg-comp-range');
+      document.getElementById('mg-opt').value = it.opt;
+      document.getElementById('mg-cash').value = it.cash;
+      document.getElementById('mg-over85').value = String(it.over85);
+      document.getElementById('mg-plan').value = it.plan;
+      document.getElementById('mg-midloan').value = String(it.midloan);
+      calcMargin();
+    }
+    function removeCompareItem(idx) {
+      marginCompareList.splice(idx, 1);
+      saveCompareStore();
+      renderMarginCompare();
+    }
+    function clearCompareItems() {
+      marginCompareList = [];
+      saveCompareStore();
+      renderMarginCompare();
+    }
+    function renderMarginCompare() {
+      const tray = document.getElementById('margin-compare-tray');
+      const tbody = document.getElementById('margin-compare-tbody');
+      const countEl = document.getElementById('compare-tray-count');
+      if (!tray || !tbody) return;
+      if (!marginCompareList.length) {
+        tray.hidden = true;
+        tbody.innerHTML = '';
+        return;
+      }
+      tray.hidden = false;
+      if (countEl) countEl.textContent = '(' + marginCompareList.length + ' / 4)';
+
+      let bestMargin = -Infinity;
+      let minUpfront = Infinity;
+      marginCompareList.forEach(function (x) {
+        if (x.margin > bestMargin) bestMargin = x.margin;
+        if (x.upfront < minUpfront) minUpfront = x.upfront;
+      });
+
+      tbody.innerHTML = marginCompareList.map(function (x, i) {
+        const mSign = x.margin >= 0 ? '+' : '-';
+        const bestTag = (marginCompareList.length > 1 && x.margin === bestMargin && x.margin > 0)
+          ? '<span class="compare-pill-best">최고 마진</span>' : '';
+        const lowTag = (marginCompareList.length > 1 && x.upfront === minUpfront)
+          ? '<span class="compare-pill-low">최소 현금</span>' : '';
+        return '<tr>' +
+          '<td><strong>' + escapeHtml(x.name) + '</strong></td>' +
+          '<td>' + (x.price / 10000).toFixed(2) + '억</td>' +
+          '<td>' + (x.totalCost / 10000).toFixed(2) + '억</td>' +
+          '<td><strong>' + mSign + fmt(Math.abs(x.margin)) + '만 (' + (x.margin >= 0 ? '+' : '') + x.marginPct + '%)</strong>' + bestTag + '</td>' +
+          '<td>' + fmt(x.upfront) + '만' + lowTag + '</td>' +
+          '<td>' + fmt(x.balanceLoan) + '만</td>' +
+          '<td style="white-space:nowrap;">' +
+            '<button type="button" class="compare-mini-btn" onclick="loadCompareItem(' + i + ')">불러오기</button> ' +
+            '<button type="button" class="compare-mini-btn" onclick="removeCompareItem(' + i + ')">삭제</button>' +
+          '</td>' +
+        '</tr>';
+      }).join('');
+    }
+    function printValusReport() {
+      if (typeof window.print === 'function') window.print();
+    }
 
     // PWA 서비스 워커 등록 및 홈 화면 설치 프롬프트 연동 (HTTPS 및 로컬 개발 환경)
     let deferredPwaPrompt = null;
@@ -3942,9 +4346,11 @@
     calcTax();
     calcCheongyak();
     calcMargin();
+    loadCompareStore();
     syncStoreButtons();
     applyDeepLinkFromUrl();
     updateDeckUI(0);
   </script>
+  <script src="./ads-config.js" defer></script>
 </body>
 </html>
