@@ -4,7 +4,7 @@
 
 - 최종 업데이트: 2026-12-06
 - 공식 URL: https://suw0ne.github.io/valus-lab/
-- 리서치 브리핑 아카이브(42편): https://suw0ne.github.io/valus-lab/briefings/
+- 리서치 브리핑 아카이브(45편): https://suw0ne.github.io/valus-lab/briefings/
 - 데이터 처리 원칙: 외부 API 호출 0%, 사용자 입력값 서버 전송/저장 0%
 - 법무 면책: 객관적 조건별 계산 참고 도구이며 특정 종목·매물 매수 추천이나 투자 권유가 아닙니다.
 
@@ -16,6 +16,9 @@
 - [2026 아파트 청약 가점 계산기](https://suw0ne.github.io/valus-lab/?tool=cheongyak): 무주택 기간(32점)·부양가족(35점)·본인 및 배우자 통장 합산(최대 3점, 상한 17점) 84점 만점 즉시 계산
 
 ## 최신 정책·철도·대출 리서치 브리핑
+- [LH 화성 병점복합타운 주복1(12/7 접수), 84A 6.92억 실질원가·안전마진 분석](https://suw0ne.github.io/valus-lab/briefings/pt43.html) (청약·LH 안전마진 · 2026.12.06)
+- [LH 의정부법조타운 S1블록(12/15 접수), 84A 6.15억·거주의무 없음 원가 분석](https://suw0ne.github.io/valus-lab/briefings/pt44.html) (청약·LH 안전마진 · 2026.12.06)
+- [세종스마트시티 엘 수자인 L8(12/8 1순위), 84A 6.63억·전매 1년·전국 청약 분석](https://suw0ne.github.io/valus-lab/briefings/pt45.html) (청약·LH 안전마진 · 2026.12.06)
 - [계양 카이브 유보라 366가구 무순위(12/9), 84㎡ 8.26억 실질원가·안전마진 계산](https://suw0ne.github.io/valus-lab/briefings/pt39.html) (청약·LH 안전마진 · 2026.12.05)
 - [용인반도체클러스터 동일하이빌 2단지(12/9 1순위), 84㎡ 5.68억 실질원가 분석](https://suw0ne.github.io/valus-lab/briefings/pt40.html) (청약·LH 안전마진 · 2026.12.03)
 - [평당 9,768만 '디에이치 반포124'(12/17 공고), 84㎡ 33억 추정·필요현금 계산](https://suw0ne.github.io/valus-lab/briefings/pt41.html) (청약·LH 안전마진 · 2026.12.04)
@@ -25,9 +28,6 @@
 - [전입신고 대항력은 '다음 날 0시' 발생…당일 근저당 막는 필수 특약 1줄](https://suw0ne.github.io/valus-lab/briefings/pt36.html) (수도권 수급 · 2026.12.06)
 - [월세 세액공제 연 1,000만 한도 15~17% 환급…총급여 8,000만 이하 무주택 확인](https://suw0ne.github.io/valus-lab/briefings/pt37.html) (금리·세제·거시 · 2026.12.06)
 - [갈아타기 '일시적 2주택' 양도세 12억 비과세, 종전주택 3년 내 처분·1년 보유 룰](https://suw0ne.github.io/valus-lab/briefings/pt38.html) (부동산 정책 · 2026.12.06)
-- [1기 신도시 재건축 추정 분담금 3~4억 시대, 평형 유지해도 현금 부담 커졌다](https://suw0ne.github.io/valus-lab/briefings/pt29.html) (부동산 정책 · 2026.12.06)
-- [재건축 선도지구 이주 본격화 시, 인근 단지 전셋값·이주비 이자 2중 변수](https://suw0ne.github.io/valus-lab/briefings/pt30.html) (수도권 수급 · 2026.12.06)
-- [신생아 특례대출 연 1~3%대, 주택가액 9억·최대 5억 한도 실전 체크포인트](https://suw0ne.github.io/valus-lab/briefings/pt31.html) (부동산 정책 · 2026.12.06)
 
 ## 연결 채널
 - 스레드(@valus.insight): https://www.threads.net/@valus.insight
