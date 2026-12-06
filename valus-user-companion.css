@@ -1,0 +1,449 @@
+/* ==========================================================================
+ * VALUS LAB — 내 자금 프로필(실시간 DSR 판정) & 관심 단지 3곳 비교 트레이
+ * 100% 브라우저 로컬 연산 · Toss-Clean Light UI · WCAG AA 4.5:1 · 0px 오버플로우
+ * ========================================================================== */
+
+.vc-root {
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  box-sizing: border-box;
+}
+.vc-root *, .vc-root *::before, .vc-root *::after {
+  box-sizing: border-box;
+}
+
+/* 1. 상세 카드 상단: 내 자금 프로필 컴팩트 바 */
+.vc-profile-box {
+  margin: 12px 0 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #191f28;
+}
+.vc-profile-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.vc-profile-title {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  color: #191f28;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.vc-profile-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+.vc-btn-ghost {
+  appearance: none;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #191f28;
+  border-radius: 9px;
+  padding: 6px 11px;
+  min-height: 34px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.vc-btn-ghost:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+}
+.vc-btn-ghost:focus-visible,
+.vc-btn-primary:focus-visible,
+.vc-compare-btn:focus-visible,
+.vc-tray-open:focus-visible,
+.vc-modal-close:focus-visible {
+  outline: 2px solid #3182f6;
+  outline-offset: 2px;
+}
+
+.vc-profile-sub {
+  margin: 6px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #4e5968;
+  word-break: keep-all;
+}
+
+/* 2. 실시간 DSR 적합도 판정 배지 카드 */
+.vc-verdict {
+  margin-top: 10px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+.vc-verdict.is-pass {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+}
+.vc-verdict.is-tight {
+  background: #fffbeb;
+  border-color: #fcd34d;
+}
+.vc-verdict.is-short {
+  background: #fef2f2;
+  border-color: #fca5a5;
+}
+.vc-verdict-main {
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: #191f28;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+.vc-verdict.is-pass .vc-verdict-main { color: #065f46; }
+.vc-verdict.is-tight .vc-verdict-main { color: #92400e; }
+.vc-verdict.is-short .vc-verdict-main { color: #991b1b; }
+
+.vc-verdict-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+.vc-metric-cell {
+  background: rgba(255, 255, 255, 0.82);
+  border-radius: 9px;
+  padding: 6px 8px;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+.vc-metric-k {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #4e5968;
+}
+.vc-metric-v {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  color: #191f28;
+}
+.vc-verdict-note {
+  margin: 6px 0 0;
+  font-size: 0.7rem;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+/* 3. 자금 프로필 설정 폼 */
+.vc-form {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #cbd5e1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.vc-form[hidden] { display: none !important; }
+.vc-field label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 4px;
+}
+.vc-field input {
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #191f28;
+  background: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+.vc-field input:focus {
+  outline: 2px solid #3182f6;
+  border-color: #3182f6;
+}
+.vc-form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 8px;
+  margin-top: 2px;
+}
+.vc-btn-primary {
+  flex: 1;
+  appearance: none;
+  border: 0;
+  background: #3182f6;
+  color: #ffffff;
+  border-radius: 10px;
+  min-height: 38px;
+  padding: 8px 14px;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.vc-btn-primary:hover { background: #1b64da; }
+
+/* 4. 상세 카드 내 '+ 비교 담기' 버튼 */
+.vc-compare-row {
+  margin: 8px 0 10px;
+  display: flex;
+  gap: 8px;
+}
+.vc-compare-btn {
+  flex: 1;
+  appearance: none;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #191f28;
+  border-radius: 11px;
+  min-height: 40px;
+  padding: 8px 12px;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.vc-compare-btn:hover {
+  background: #f8fafc;
+  border-color: #3182f6;
+  color: #1d4ed8;
+}
+.vc-compare-btn.is-added {
+  background: #eff6ff;
+  border-color: #3182f6;
+  color: #1d4ed8;
+}
+
+/* 5. 좌하단 플로팅 비교 트레이 (우하단 기존 플로팅 독과 충돌 0%) */
+.vc-compare-tray {
+  position: fixed;
+  left: 18px;
+  bottom: 20px;
+  z-index: 48;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #191f28;
+  color: #ffffff;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.24);
+  max-width: calc(100vw - 36px);
+}
+.vc-compare-tray[hidden] { display: none !important; }
+.vc-tray-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+}
+.vc-tray-chip {
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.14);
+  color: #f8fafc;
+  padding: 4px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vc-tray-open {
+  appearance: none;
+  border: 0;
+  background: #3182f6;
+  color: #ffffff;
+  border-radius: 999px;
+  min-height: 34px;
+  padding: 6px 13px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.vc-tray-open:hover { background: #1b64da; }
+.vc-tray-clear {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px 6px;
+  min-height: 32px;
+}
+.vc-tray-clear:hover { color: #ffffff; }
+
+/* 6. 3단지 나란히 비교 모달 */
+.vc-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.vc-modal-backdrop[hidden] { display: none !important; }
+.vc-modal-sheet {
+  width: 100%;
+  max-width: 820px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 20px 22px 22px;
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.28);
+  color: #191f28;
+}
+.vc-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.vc-modal-head h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: #191f28;
+}
+.vc-modal-close {
+  appearance: none;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  border-radius: 10px;
+  min-width: 38px;
+  min-height: 38px;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.vc-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+.vc-compare-col {
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 14px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.vc-compare-col-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.vc-compare-col-name {
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: #191f28;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+.vc-compare-col-sub {
+  font-size: 0.75rem;
+  color: #4e5968;
+  line-height: 1.4;
+}
+.vc-compare-rm {
+  appearance: none;
+  border: 0;
+  background: #e2e8f0;
+  color: #334155;
+  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.vc-compare-dl {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+.vc-compare-dl div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.8125rem;
+}
+.vc-compare-dl dt {
+  color: #4e5968;
+  font-weight: 600;
+}
+.vc-compare-dl dd {
+  margin: 0;
+  font-weight: 800;
+  color: #191f28;
+  text-align: right;
+}
+.vc-modal-foot {
+  margin-top: 14px;
+  font-size: 0.75rem;
+  color: #64748b;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+/* 모바일(<=768px): 하단 5탭 바 위 안전 배치 · 가로 오버플로우 0px */
+@media (max-width: 768px) {
+  .vc-compare-tray {
+    left: 12px;
+    right: 12px;
+    bottom: 72px;
+    justify-content: space-between;
+    padding: 8px 10px;
+  }
+  .vc-tray-chips {
+    max-width: 55%;
+  }
+  .vc-verdict-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .vc-modal-sheet {
+    padding: 16px;
+    border-radius: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vc-root *, .vc-compare-tray, .vc-modal-backdrop {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,365 @@
+/* ==========================================================================
+ * Valus Lab v15.0 — 권역 인텔리전스 순수 SVG 미니 차트 스타일 (토스 클린 UI)
+ * - 전역 CSS 충돌 방지용 .vic-* 네임스페이스 전용
+ * - 모바일 390px 이하 가로 넘침 0px 보장 (box-sizing + minmax(0, 1fr))
+ * ========================================================================== */
+
+.vic-root,
+.vic-root * {
+  box-sizing: border-box;
+}
+
+.vic-root {
+  width: 100%;
+  max-width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 16px;
+  background: #f9fafb;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  color: #191f28;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  animation: vicFadeUp 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes vicFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.vic-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.vic-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.vic-badge-region {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(49, 130, 246, 0.1);
+  color: #1b64da;
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.vic-title {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #191f28;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vic-meta {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #8b95a1;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.vic-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.vic-card {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border-radius: 13px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+}
+
+.vic-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  min-width: 0;
+}
+
+.vic-card-title {
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #333d4b;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vic-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.vic-pill-shortage {
+  background: rgba(49, 130, 246, 0.11);
+  color: #1b64da;
+}
+
+.vic-pill-balanced {
+  background: rgba(16, 185, 129, 0.12);
+  color: #047857;
+}
+
+.vic-pill-oversupply {
+  background: rgba(225, 29, 72, 0.11);
+  color: #be123c;
+}
+
+.vic-pill-neutral {
+  background: #f2f4f6;
+  color: #4e5968;
+}
+
+/* 1) 4대 핵심 업무지구 통근시간 칩 그리드 */
+.vic-commute-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  width: 100%;
+}
+
+@media (min-width: 520px) {
+  .vic-commute-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.vic-commute-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 9px;
+  border-radius: 10px;
+  background: #f9fafb;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  min-width: 0;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.vic-commute-chip:hover {
+  border-color: rgba(49, 130, 246, 0.28);
+  background: #f4f8ff;
+}
+
+.vic-commute-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.vic-commute-hub {
+  font-size: 0.71rem;
+  font-weight: 700;
+  color: #4e5968;
+  white-space: nowrap;
+}
+
+.vic-commute-min {
+  font-size: 0.88rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.vic-tier-fast {
+  color: #1b64da;
+}
+
+.vic-tier-mid {
+  color: #191f28;
+}
+
+.vic-tier-far {
+  color: #b45309;
+}
+
+.vic-commute-route {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #8b95a1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 2) 2026~2028 입주물량 미니 SVG 바 차트 */
+.vic-svg-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.vic-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.vic-bar-rect {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: vicBarRise 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes vicBarRise {
+  from {
+    transform: scaleY(0.08);
+    opacity: 0.4;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.vic-subnote {
+  margin: 6px 0 0;
+  font-size: 0.71rem;
+  line-height: 1.45;
+  color: #4e5968;
+  word-break: keep-all;
+}
+
+/* 3) 12개월 매매·전세 지수 SVG 듀얼 스파크라인 */
+.vic-legend-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.vic-legend-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.vic-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #333d4b;
+  white-space: nowrap;
+}
+
+.vic-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.vic-dot-sale {
+  background: #3182f6;
+}
+
+.vic-dot-jeonse {
+  background: #10b981;
+}
+
+.vic-readout {
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: #4e5968;
+  background: #f2f4f6;
+  padding: 2px 7px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.vic-spark-svg {
+  cursor: crosshair;
+  touch-action: pan-y;
+  outline: none;
+}
+
+.vic-spark-svg:focus-visible {
+  box-shadow: 0 0 0 2px rgba(49, 130, 246, 0.45);
+  border-radius: 8px;
+}
+
+.vic-footer {
+  margin-top: 8px;
+  font-size: 0.66rem;
+  line-height: 1.45;
+  color: #8b95a1;
+  word-break: keep-all;
+}
+
+/* 스켈레톤 로딩 상태 */
+.vic-skeleton {
+  height: 120px;
+  border-radius: 13px;
+  background: linear-gradient(90deg, #f2f4f6 25%, #e5e8eb 50%, #f2f4f6 75%);
+  background-size: 200% 100%;
+  animation: vicShimmer 1.2s ease-in-out infinite;
+}
+
+@keyframes vicShimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+/* 모션 축소 환경 존중 */
+@media (prefers-reduced-motion: reduce) {
+  .vic-root,
+  .vic-bar-rect,
+  .vic-skeleton {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  .vic-root {
+    break-inside: avoid;
+    border: 1px solid #d1d5db;
+    background: #ffffff;
+  }
+}

@@ -45,6 +45,8 @@
   </script>
 
   <!-- Google AI Overviews / Gemini GEO 구조화 데이터 (화면 가시적 콘텐츠와 100% 일치) -->
+  <link rel="stylesheet" href="./valus-user-companion.css?v=150" />
+  <link rel="stylesheet" href="./valus-intel-charts.css?v=150" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -6576,11 +6578,13 @@
         </div>
 
         <div class="map-layer-head" aria-label="지도 종합 데이터 레이어 전환 · 빠른 검색 · 네프콘 구독자 인증">
-          <div class="map-layer-tabs" role="tablist" aria-label="지도 레이어 선택">
+          <div class="map-layer-tabs" role="tablist" aria-label="지도 목적별 모드 탭">
             <button type="button" class="map-layer-tab active" role="tab" aria-selected="true" data-mlayer="cheongyak" onclick="setValusMapLayer('cheongyak', this)">청약·분양가</button>
-            <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="rail5" onclick="setValusMapLayer('rail5', this)">5차 철도망 <span class="pro-mini-tag" data-pro-tag>PRO</span></button>
+            <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="apt" onclick="setValusMapLayer('apt', this)">실거래·대장</button>
+            <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="school" onclick="setValusMapLayer('school', this)">학군·학원가</button>
+            <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="rail5" onclick="setValusMapLayer('rail5', this)">철도·개통예정</button>
             <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="dev" onclick="setValusMapLayer('dev', this)">개발예정지 <span class="pro-mini-tag" data-pro-tag>PRO</span></button>
-            <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="tier" onclick="setValusMapLayer('tier', this)">동네별 급지·시세 <span class="pro-mini-tag" data-pro-tag>PRO</span></button>
+            <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="tier" onclick="setValusMapLayer('tier', this)">급지·시세 <span class="pro-mini-tag" data-pro-tag>PRO</span></button>
           </div>
           <div class="map-search-wrap">
             <svg class="map-search-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M11 11L14.2 14.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -6617,11 +6621,8 @@
               <button type="button" class="map-hud-pill" data-region="gyeonggi" onclick="flyValusMapRegion('gyeonggi', this)">경기·인천</button>
               <button type="button" class="map-hud-pill" data-region="local" onclick="flyValusMapRegion('local', this)">세종·지방</button>
             </div>
-            <div class="map-hud-bottom-right" role="group" aria-label="지도 시각화 옵션">
-              <button type="button" class="map-hud-pill hud-clean active" id="btn-toggle-subway" onclick="toggleSubwayOverlay()"><i class="hud-dot dot-subway"></i>지하철</button>
-              <button type="button" class="map-hud-pill hud-clean" id="btn-toggle-school" onclick="toggleSchoolOverlay()"><i class="hud-dot dot-school"></i>학군지</button>
-              <button type="button" class="map-hud-pill hud-clean active hide-xs" id="btn-toggle-apt" onclick="toggleLandmarkAptOverlay()"><i class="hud-dot dot-apt"></i>대장 아파트</button>
-              <button type="button" class="map-hud-pill hud-layers-btn" id="btn-map-layers" aria-expanded="false" onclick="toggleMapLayerPopover(event)">레이어 <span class="hud-count-badge" id="hud-active-count">3</span> ▾</button>
+            <div class="map-hud-bottom-right" role="group" aria-label="지도 겹쳐보기 설정">
+              <button type="button" class="map-hud-pill hud-layers-btn" id="btn-map-layers" aria-expanded="false" onclick="toggleMapLayerPopover(event)">겹쳐보기 <span class="hud-count-badge" id="hud-active-count">2</span> ▾</button>
             </div>
             <div class="map-layer-popover" id="map-layer-popover" role="dialog" aria-label="지도 레이어 설정" hidden>
               <div class="ml-head">
@@ -6682,6 +6683,7 @@
               </div>
               <p id="md-note" style="margin:12px 0 0; font-size:0.8rem; color:#4e5968; line-height:1.55;"></p>
               <div id="md-extra-slot"></div>
+              <div id="valus-intel-mount" style="margin-top:12px;"></div>
             </div>
             <div id="md-actions-slot" style="display:flex; flex-direction:column; gap:8px;">
               <button type="button" class="btn-result-primary" id="md-primary-btn" style="flex:none; width:100%; height:auto; padding:13px 16px;" onclick="openMapComplexInCalculator()">내 현금·연봉 대입 계산하기 →</button>
@@ -10951,23 +10953,10 @@
     }
 
     function resetCleanMapLayers() {
-      valusSubwayVisible = true;
-      valusPlannedVisible = true;
-      valusAptVisible = true;
-      valusSchoolVisible = false;
-      valusGtxVisible = false;
-      valusSubwayBarExpanded = false;
       valusSubwayFilter = 'ALL';
       if (valusMap3DEnabled) toggleMap3D();
-      setSubwayLayerVisibility(true);
-      setPlannedRailVisibility(true);
+      setValusMapLayer(valusMapLayer || 'cheongyak');
       applySubwayStyleFilter();
-      setSchoolLayerVisibility(false);
-      setGtxLayerVisibility(false);
-      renderLandmarkAptMarkers();
-      renderSchoolDistrictMarkers();
-      renderSubwayLegendBar();
-      syncMapHudUi();
       closeMapLayerPopover();
     }
 
@@ -11402,6 +11391,7 @@
       if (naverL) naverL.href = 'https://map.naver.com/p/search/' + qEnc;
 
       renderSchoolDistrictMarkers();
+      if (valusMapLayer === 'school') renderSchoolQuickList();
       if (shouldFly && valusMapInst) {
         valusMapInst.flyTo({ center: [s.lng, s.lat], zoom: 12.6, speed: 1.35 });
       }
@@ -11412,7 +11402,7 @@
     // =========================================================================
     var valusLandmarkApts = [];
     var valusAptMarkers = [];
-    var valusAptVisible = true;
+    var valusAptVisible = false;
     var valusSelectedAptId = '';
 
     function toggleLandmarkAptOverlay() {
@@ -12002,8 +11992,38 @@
       });
     }
 
+    function clearPrimaryMapMarkers() {
+      valusMapMarkers.forEach(function (mk) { mk.remove(); });
+      valusMapMarkers = [];
+    }
+
+    function renderAptQuickList() {
+      var listEl = document.getElementById('map-quick-list');
+      if (!listEl) return;
+      listEl.innerHTML = (valusLandmarkApts || []).map(function (ap) {
+        var act = ap.id === valusSelectedAptId ? ' active' : '';
+        return '<button type="button" class="map-qcard' + act + '" onclick="selectLandmarkApt(\'' + escapeHtml(ap.id) + '\', true)">' +
+          '<div class="map-qcard-top"><span class="map-qcard-name">' + escapeHtml(ap.name) + '</span><span class="map-qcard-val">' + escapeHtml(Number(ap.price_uk).toFixed(1)) + '억</span></div>' +
+          '<div class="map-qcard-sub">' + escapeHtml(ap.region) + ' · ' + escapeHtml(ap.pyeong) + '평 · ' + fmt(ap.units) + '세대</div>' +
+        '</button>';
+      }).join('');
+    }
+
+    function renderSchoolQuickList() {
+      var listEl = document.getElementById('map-quick-list');
+      if (!listEl) return;
+      listEl.innerHTML = (valusSchoolDistricts || []).map(function (s) {
+        var act = s.id === valusSelectedSchoolId ? ' active' : '';
+        return '<button type="button" class="map-qcard' + act + '" onclick="selectSchoolDistrict(\'' + escapeHtml(s.id) + '\', true)">' +
+          '<div class="map-qcard-top"><span class="map-qcard-name">🎓 ' + escapeHtml(s.name) + '</span><span class="map-qcard-val">' + escapeHtml(s.grade) + '급</span></div>' +
+          '<div class="map-qcard-sub">' + escapeHtml(s.region) + ' · 기준 ' + escapeHtml(Number(s.benchmark_uk).toFixed(1)) + '억</div>' +
+        '</button>';
+      }).join('');
+    }
+
     function setValusMapLayer(layerName, btn) {
-      valusMapLayer = (layerName === 'dev' || layerName === 'tier' || layerName === 'rail5') ? layerName : 'cheongyak';
+      var allowed = ['cheongyak', 'apt', 'school', 'rail5', 'dev', 'tier'];
+      valusMapLayer = allowed.indexOf(layerName) !== -1 ? layerName : 'cheongyak';
       document.querySelectorAll('.map-layer-tab[data-mlayer]').forEach(function (b) {
         var act = b.getAttribute('data-mlayer') === valusMapLayer;
         b.classList.toggle('active', act);
@@ -12013,6 +12033,60 @@
       var mapTb = document.getElementById('map-toolbar');
       if (cyCtrl) cyCtrl.style.display = valusMapLayer === 'cheongyak' ? 'flex' : 'none';
       if (mapTb) mapTb.style.display = valusMapLayer === 'cheongyak' ? 'flex' : 'none';
+
+      // v15.0 목적별 탭 스마트 프리셋 — 탭 선택만으로 딱 필요한 레이어만 깔끔하게 자동 구성
+      if (valusMapLayer === 'apt') {
+        valusAptVisible = true;
+        valusSchoolVisible = false;
+        valusSubwayVisible = true;
+        valusPlannedVisible = true;
+        valusGtxVisible = false;
+        valusSubwayBarExpanded = false;
+      } else if (valusMapLayer === 'school') {
+        valusSchoolVisible = true;
+        valusAptVisible = false;
+        valusSubwayVisible = true;
+        valusPlannedVisible = true;
+        valusGtxVisible = false;
+        valusSubwayBarExpanded = false;
+      } else if (valusMapLayer === 'rail5') {
+        valusSubwayVisible = true;
+        valusPlannedVisible = true;
+        valusGtxVisible = true;
+        valusAptVisible = false;
+        valusSchoolVisible = false;
+        valusSubwayBarExpanded = true;
+      } else if (valusMapLayer === 'dev') {
+        valusSubwayVisible = true;
+        valusPlannedVisible = true;
+        valusGtxVisible = true;
+        valusAptVisible = false;
+        valusSchoolVisible = false;
+        valusSubwayBarExpanded = false;
+      } else if (valusMapLayer === 'tier') {
+        valusSubwayVisible = true;
+        valusPlannedVisible = false;
+        valusGtxVisible = false;
+        valusAptVisible = false;
+        valusSchoolVisible = false;
+        valusSubwayBarExpanded = false;
+      } else {
+        valusSubwayVisible = true;
+        valusPlannedVisible = true;
+        valusAptVisible = false;
+        valusSchoolVisible = false;
+        valusGtxVisible = false;
+        valusSubwayBarExpanded = false;
+      }
+
+      setSubwayLayerVisibility(valusSubwayVisible);
+      setPlannedRailVisibility(valusPlannedVisible);
+      setSchoolLayerVisibility(valusSchoolVisible);
+      setGtxLayerVisibility(valusGtxVisible);
+      renderLandmarkAptMarkers();
+      renderSchoolDistrictMarkers();
+      renderSubwayLegendBar();
+
       var leg = document.getElementById('map-gtx-legend');
       if (leg) {
         leg.innerHTML = valusMapLayer === 'rail5'
@@ -12031,7 +12105,28 @@
     }
 
     function renderActiveMapLayer(shouldSelectDefault) {
-      if (valusMapLayer === 'rail5') {
+      if (valusMapLayer === 'apt') {
+        clearPrimaryMapMarkers();
+        renderLandmarkAptMarkers();
+        renderAptQuickList();
+        if (shouldSelectDefault || !valusSelectedAptId) {
+          var firstApt = valusLandmarkApts[0];
+          if (firstApt) selectLandmarkApt(firstApt.id, false);
+        } else {
+          selectLandmarkApt(valusSelectedAptId, false);
+        }
+      } else if (valusMapLayer === 'school') {
+        clearPrimaryMapMarkers();
+        mountSchoolDistrictPolygons(valusMapInst);
+        renderSchoolDistrictMarkers();
+        renderSchoolQuickList();
+        if (shouldSelectDefault || !valusSelectedSchoolId) {
+          var firstSch = valusSchoolDistricts[0];
+          if (firstSch) selectSchoolDistrict(firstSch.id, false);
+        } else {
+          selectSchoolDistrict(valusSelectedSchoolId, false);
+        }
+      } else if (valusMapLayer === 'rail5') {
         renderRail5Markers();
         if (shouldSelectDefault || !valusSelectedRail5Id) {
           var firstR5 = valusRail5Stations[0];
@@ -12771,19 +12866,11 @@
     function pickMapSearchResult(type, id) {
       var box = document.getElementById('map-search-results');
       if (box) box.hidden = true;
-      if (type === 'school') {
-        if (!valusSchoolVisible) toggleSchoolOverlay(document.getElementById('btn-toggle-school'));
-        selectSchoolDistrict(id, true);
-        return;
-      }
-      if (type === 'apt') {
-        if (!valusAptVisible) toggleLandmarkAptOverlay(document.getElementById('btn-toggle-apt'));
-        selectLandmarkApt(id, true);
-        return;
-      }
       setValusMapLayer(type);
       setTimeout(function () {
-        if (type === 'rail5') selectRail5Station(id, true);
+        if (type === 'school') selectSchoolDistrict(id, true);
+        else if (type === 'apt') selectLandmarkApt(id, true);
+        else if (type === 'rail5') selectRail5Station(id, true);
         else if (type === 'dev') selectDevZone(id, true);
         else if (type === 'tier') selectTierRegion(id, true);
         else selectValusMapComplex(id, true);
@@ -12926,5 +13013,14 @@
   </nav>
 
   <script src="./ads-config.js" defer></script>
+  <script src="./valus-user-companion.js?v=150" defer></script>
+  <script src="./valus-intel-charts.js?v=150" defer></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      if (window.ValusIntelCharts && typeof window.ValusIntelCharts.attachAutoObserver === 'function') {
+        window.ValusIntelCharts.attachAutoObserver({ regionSelector: '#md-region', nameSelector: '#md-name', containerSelector: '#valus-intel-mount' });
+      }
+    });
+  </script>
 </body>
 </html>
