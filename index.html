@@ -6576,6 +6576,93 @@
       border-radius: 999px;
       background: linear-gradient(90deg, #f59e0b, #3182f6);
     }
+    /* v28.0 글로벌 경제 상황 기반 환율 전략 가이드 & 분할환전 시뮬레이터 */
+    .fx-range-wrap {
+      margin: 0 0 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f9fafb;
+      border: 1px solid #eef1f4;
+    }
+    .fx-range-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #4e5968;
+      margin-bottom: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .fx-range-track {
+      position: relative;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #03c75a 0%, #3182f6 50%, #f04452 100%);
+      opacity: 0.85;
+    }
+    .fx-range-pin {
+      position: absolute;
+      top: 50%;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 3px solid #191f28;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+    }
+    .fx-guide-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0 0 14px;
+    }
+    .fx-guide-card {
+      min-width: 0;
+      padding: 16px;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .fx-guide-tag {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #eef4ff;
+      color: #1b64da;
+      font-size: 0.7rem;
+      font-weight: 800;
+      margin-bottom: 7px;
+    }
+    .fx-guide-card h4 {
+      margin: 0 0 6px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #191f28;
+      letter-spacing: -0.02em;
+    }
+    .fx-guide-card p {
+      margin: 0;
+      font-size: 0.78rem;
+      color: #4e5968;
+      line-height: 1.5;
+    }
+    .fx-jump-inline {
+      border: 0;
+      background: transparent;
+      color: #3182f6;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 4px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .fx-jump-inline:hover { text-decoration: underline; }
+    @media (max-width: 860px) {
+      .fx-guide-grid { grid-template-columns: minmax(0, 1fr); }
+    }
     @media (max-width: 860px) {
       .kr-viz-grid { grid-template-columns: minmax(0, 1fr); }
       .kr-chart-box { height: 196px; }
@@ -10410,8 +10497,8 @@
                 '</div>' +
                 '<div class="kr-chart-box"><canvas id="chart-kr-fx" aria-label="원달러 환율 12개월 추이 차트"></canvas></div>' +
                 '<div class="kr-viz-foot">' +
-                  '<span>출처: 미 세인트루이스 연준(FRED · DEXKOUS)</span>' +
-                  '<span>기준일 ' + escapeHtml(fxUpdated) + ' · 점선 1,350원</span>' +
+                  '<span>출처: 미 세인트루이스 연준(FRED · DEXKOUS) · 기준 ' + escapeHtml(fxUpdated) + '</span>' +
+                  '<button type="button" class="fx-jump-inline" onclick="jumpToCategory(\'fx\')">환율 전략 · 분할환전 →</button>' +
                 '</div>' +
               '</article>' +
               '<article class="kr-viz-card">' +
@@ -10520,7 +10607,7 @@
             '<div class="asset-tool-card">' +
               '<div class="asset-tool-head">' +
                 '<h3 class="asset-tool-title">해외주식 양도소득세(22%) · 환율 민감도 계산기</h3>' +
-                '<span class="asset-tool-pill">250만원 기본공제 자동 반영</span>' +
+                '<button type="button" class="fx-jump-inline" onclick="jumpToCategory(\'fx\')">💵 환율 전략 · 분할환전 →</button>' +
               '</div>' +
               '<div class="asset-tool-grid">' +
                 '<div class="asset-tool-inputs">' +
@@ -10648,9 +10735,107 @@
           calcBtcKimchiDca();
           renderBtcVisualCharts();
         }
+      } else if (sectorId === 'fx') {
+        if (kickEl) kickEl.textContent = 'GLOBAL FX · USD/KRW · JPY/KRW STRATEGY';
+        if (titleEl) titleEl.textContent = '💵 글로벌 환율 전략 · 분할환전 · 환헤지 가이드';
+        if (subEl) subEl.textContent = '미 연준(FRED) 금리·물가와 12개월 환율 레인지를 바탕으로 달러·엔화 분할 환전과 환헤지(H vs UH) 기준을 점검합니다.';
+        if (hintEl) hintEl.textContent = '글로벌 환율 전략 뷰 · FRED 실측 레인지 · 분할환전 (매매 권유 0%)';
+        if (toolEl) {
+          var fv = (macroData && macroData.fx_visual) ? macroData.fx_visual : null;
+          var fxMin = (fv && fv.fx_min_12m) ? Number(fv.fx_min_12m) : 1318.9;
+          var fxMax = (fv && fv.fx_max_12m) ? Number(fv.fx_max_12m) : 1548.8;
+          var rPct = (fv && fv.range_pct != null) ? Number(fv.range_pct) : 10;
+          var zLabel = (fv && fv.zone_label) ? fv.zone_label : '12개월 레인지 하단 구간 (달러 분할 적립 검토)';
+          var zTone = (fv && fv.zone_tone) ? fv.zone_tone : 'good';
+          var mCtx = (fv && fv.macro_context) ? fv.macro_context : '글로벌 장기금리가 높은 수준을 유지하는 구간에서는 단기 예측보다 분할 환전과 변동성(±5%) 관리가 핵심입니다.';
+          var jpyNow = Number(snap.jpy100_krw || 820.5).toFixed(1);
+          var guides = (fv && Array.isArray(fv.guides) && fv.guides.length) ? fv.guides : [
+            { tag: 'USD 분할 환전', title: '원/달러 구간별 분할 대응', body: '일시 전액 환전보다 3~5회 분할 환전으로 평균 환전 단가를 관리하는 전략이 유리합니다.' },
+            { tag: 'H vs UH 기준', title: '해외투자 환헤지 선택 가이드', body: '장기 미국 지수 자산은 환노출(UH) 중심, 단기·채권형은 환헤지(H) 병행을 점검하세요.' },
+            { tag: 'JPY 엔화 분산', title: '100엔당 원화 실수요·분산 점검', body: '일본은행 금리 속도와 미·일 금리차에 민감하므로 목표 구간을 나눠 분할 환전하세요.' }
+          ];
+          var guideHtml = guides.map(function (g) {
+            return '<article class="fx-guide-card">' +
+              '<span class="fx-guide-tag">' + escapeHtml(g.tag) + '</span>' +
+              '<h4>' + escapeHtml(g.title) + '</h4>' +
+              '<p>' + escapeHtml(g.body) + '</p>' +
+            '</article>';
+          }).join('');
+
+          toolEl.innerHTML =
+            '<div class="kr-viz-grid" aria-label="글로벌 환율 실측 차트 보드">' +
+              '<article class="kr-viz-card">' +
+                '<div class="kr-viz-head">' +
+                  '<div>' +
+                    '<h3 class="kr-viz-title">원/달러 12개월 레인지 &amp; 실측 추이</h3>' +
+                    '<p class="kr-viz-sub">현재 ' + usdKrwNow.toFixed(1) + '원 · 12개월 하위 ' + Math.round(rPct) + '% 구간</p>' +
+                  '</div>' +
+                  '<span class="kr-regime-pill ' + escapeHtml(zTone) + '">' + escapeHtml(zLabel) + '</span>' +
+                '</div>' +
+                '<div class="fx-range-wrap">' +
+                  '<div class="fx-range-top"><span>12M 최저 ' + fxMin.toFixed(1) + '원</span><span>현재 ' + usdKrwNow.toFixed(1) + '원</span><span>12M 최고 ' + fxMax.toFixed(1) + '원</span></div>' +
+                  '<div class="fx-range-track"><span class="fx-range-pin" style="left:' + Math.max(4, Math.min(96, rPct)) + '%;"></span></div>' +
+                '</div>' +
+                '<div class="kr-chart-box"><canvas id="chart-fx-usd" aria-label="원달러 12개월 실측 추이 차트"></canvas></div>' +
+                '<div class="btc-mind-box">' + escapeHtml(mCtx) + '</div>' +
+                '<div class="kr-viz-foot"><span>출처: 미 연준(FRED · DEXKOUS) · Open ER-API</span><span>전략 참고 · 매매 권유 0%</span></div>' +
+              '</article>' +
+              '<article class="kr-viz-card">' +
+                '<div class="kr-viz-head">' +
+                  '<div>' +
+                    '<h3 class="kr-viz-title" id="fx-jpy-title">원/엔(100엔) 12개월 실측 추이</h3>' +
+                    '<p class="kr-viz-sub" id="fx-jpy-sub">현재 100엔당 ' + jpyNow + '원 · 엔화 분산·실수요 참고</p>' +
+                  '</div>' +
+                  '<div class="kr-viz-seg" role="tablist" aria-label="환율 보조 차트 전환">' +
+                    '<button type="button" class="kr-viz-seg-btn active" data-fxsub="jpy" onclick="switchFxSubChart(\'jpy\', this)">원/엔 12M</button>' +
+                    '<button type="button" class="kr-viz-seg-btn" data-fxsub="rates" onclick="switchFxSubChart(\'rates\', this)">미 10Y·연준</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="kr-chart-box"><canvas id="chart-fx-jpy" aria-label="원엔 100엔 및 미국 금리 12개월 차트"></canvas></div>' +
+                '<div class="kr-viz-foot"><span id="fx-jpy-src">출처: 미 세인트루이스 연준(FRED · DEXKOUS / DEXJPUS)</span><span>공식 환율 통계</span></div>' +
+              '</article>' +
+            '</div>' +
+            '<div class="fx-guide-grid" aria-label="글로벌 경제 상황별 환율 전략 가이드">' + guideHtml + '</div>' +
+            '<div class="asset-tool-card">' +
+              '<div class="asset-tool-head">' +
+                '<h3 class="asset-tool-title">달러 분할 환전 · 환율 변동(±5%) 시뮬레이터</h3>' +
+                '<span class="asset-tool-pill">현재 ' + usdKrwNow.toFixed(1) + '원 기준 · 100% 로컬 계산</span>' +
+              '</div>' +
+              '<div class="asset-tool-grid">' +
+                '<div class="asset-tool-inputs">' +
+                  '<div class="asset-field">' +
+                    '<label for="fx-budget-input"><span>총 달러 환전 예정 예산 (만원)</span></label>' +
+                    '<input type="number" id="fx-budget-input" value="1000" min="100" step="100" inputmode="numeric" oninput="calcFxSplitPlan()" />' +
+                    '<div class="asset-presets">' +
+                      '<button type="button" class="asset-preset-btn" onclick="setValAndRun(\'fx-budget-input\', 500, calcFxSplitPlan)">500만원</button>' +
+                      '<button type="button" class="asset-preset-btn" onclick="setValAndRun(\'fx-budget-input\', 1000, calcFxSplitPlan)">1,000만원</button>' +
+                      '<button type="button" class="asset-preset-btn" onclick="setValAndRun(\'fx-budget-input\', 3000, calcFxSplitPlan)">3,000만원</button>' +
+                      '<button type="button" class="asset-preset-btn" onclick="setValAndRun(\'fx-budget-input\', 5000, calcFxSplitPlan)">5,000만원</button>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="asset-field">' +
+                    '<label for="fx-splits-select"><span>분할 환전 전략</span></label>' +
+                    '<select id="fx-splits-select" onchange="calcFxSplitPlan()">' +
+                      '<option value="3" selected>3회 분할 (현재가 · -1.5% · -3.0%)</option>' +
+                      '<option value="5">5회 분할 (현재가 ~ -4.0% 계단식)</option>' +
+                    '</select>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="asset-tool-output">' +
+                  '<div class="asset-out-cell primary"><div class="asset-out-k">분할 매입 예상 수령 달러</div><div class="asset-out-v" id="fx-out-usd">-</div></div>' +
+                  '<div class="asset-out-cell"><div class="asset-out-k">예상 평균 환전 단가</div><div class="asset-out-v" id="fx-out-avg">-</div></div>' +
+                  '<div class="asset-out-cell"><div class="asset-out-k">환율 ±5% 변동 시 원화 손익</div><div class="asset-out-v" id="fx-out-swing">-</div></div>' +
+                  '<div class="kr-isa-chart-wrap"><canvas id="chart-fx-split" aria-label="분할 환전 환율 변동 시나리오 차트"></canvas></div>' +
+                  '<p class="asset-out-note" id="fx-out-note"></p>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+          calcFxSplitPlan();
+          renderFxVisualCharts();
+        }
       } else {
         if (kickEl) kickEl.textContent = 'GLOBAL MACRO · FX · COMMODITIES';
-        if (titleEl) titleEl.textContent = sectorId === 'fx' ? '💵 달러 · 환율 · 금 거시 리서치' : '글로벌 4대 거시 방향성 종합 브리핑';
+        if (titleEl) titleEl.textContent = '글로벌 4대 거시 방향성 종합 브리핑';
         if (subEl) subEl.textContent = '원/달러 환율, 미 연준(FRED) 금리·유동성, 글로벌 핵심 시나리오를 한눈에 비교합니다.';
         if (hintEl) hintEl.textContent = '글로벌 거시 집중 뷰 · 한국·미국·환율·비트코인';
         if (toolEl) toolEl.innerHTML = '';
@@ -11370,6 +11555,204 @@
           scales: {
             x: { grid: { display: false }, ticks: { font: { size: 10 }, color: '#8b95a1' } },
             y: { grid: { color: '#f2f4f6' }, ticks: { font: { size: 10 }, color: '#6b7684', callback: function (v) { return '$' + Math.round(v / 1000) + 'k'; } } }
+          }
+        }
+      });
+    }
+
+    var fxUsdChartInst = null;
+    var fxJpyChartInst = null;
+    var fxSplitChartInst = null;
+    var fxSubMode = 'jpy';
+
+    function calcFxSplitPlan() {
+      var snap = (macroData && macroData.snapshots) ? macroData.snapshots : {};
+      var spot = Math.max(900, Number(snap.usd_krw || 1318.9));
+      var budgetMan = Math.max(100, Number((document.getElementById('fx-budget-input') || {}).value) || 1000);
+      var splits = Number((document.getElementById('fx-splits-select') || {}).value) || 3;
+      var steps = splits === 5 ? [0, -0.01, -0.02, -0.03, -0.04] : [0, -0.015, -0.03];
+      var perSliceWon = (budgetMan * 10000) / steps.length;
+      var totalUsd = 0;
+      var targetRates = [];
+      steps.forEach(function (delta) {
+        var r = Math.round(spot * (1 + delta) * 10) / 10;
+        targetRates.push(r.toFixed(0) + '원');
+        totalUsd += perSliceWon / r;
+      });
+      var avgRate = (budgetMan * 10000) / Math.max(1, totalUsd);
+      var swingMan = Math.round(budgetMan * 0.05);
+      var uEl = document.getElementById('fx-out-usd');
+      var aEl = document.getElementById('fx-out-avg');
+      var sEl = document.getElementById('fx-out-swing');
+      var nEl = document.getElementById('fx-out-note');
+      if (uEl) uEl.textContent = '$' + Math.round(totalUsd).toLocaleString('en-US');
+      if (aEl) aEl.textContent = avgRate.toFixed(1) + '원/달러';
+      if (sEl) sEl.textContent = '±' + fmt(swingMan) + '만원';
+      if (nEl) {
+        nEl.textContent = splits + '회 분할 목표 구간(' + targetRates.join(' · ') + ') 적용 시 1회 일괄 환전 대비 평균 매입 단가를 약 ' + (spot - avgRate).toFixed(1) + '원 낮추는 효과(참고 시뮬레이션).';
+      }
+      updateFxSplitChart(budgetMan, Math.round(budgetMan * 0.95), Math.round(budgetMan * 1.05));
+    }
+
+    function updateFxSplitChart(baseMan, down5Man, up5Man) {
+      var canvas = document.getElementById('chart-fx-split');
+      if (!canvas || typeof Chart === 'undefined') return;
+      if (fxSplitChartInst) { try { fxSplitChartInst.destroy(); } catch (e) {} }
+      fxSplitChartInst = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: ['원화 투입 원금', '환율 -5% 하락 시', '환율 +5% 상승 시'],
+          datasets: [{
+            data: [baseMan, down5Man, up5Man],
+            backgroundColor: ['#3182f6', '#f04452', '#03c75a'],
+            borderRadius: 6,
+            barThickness: 16
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: function (c) { return ' ' + Number(c.parsed.x).toLocaleString('ko-KR') + '만원'; } } }
+          },
+          scales: {
+            x: { beginAtZero: true, grid: { color: '#f2f4f6' }, ticks: { font: { size: 10 }, color: '#8b95a1', callback: function (v) { return v + '만'; } } },
+            y: { grid: { display: false }, ticks: { font: { size: 10, weight: '700' }, color: '#333d4b' } }
+          }
+        }
+      });
+    }
+
+    function renderFxVisualCharts(retryCount) {
+      if (typeof Chart === 'undefined') {
+        if ((retryCount || 0) < 6) {
+          setTimeout(function () { renderFxVisualCharts((retryCount || 0) + 1); }, 200);
+        }
+        return;
+      }
+      var fv = (macroData && macroData.fx_visual) ? macroData.fx_visual : null;
+      var usdCanvas = document.getElementById('chart-fx-usd');
+      if (usdCanvas) {
+        var fxArr = (fv && Array.isArray(fv.fx_12m) && fv.fx_12m.length) ? fv.fx_12m : [
+          { ym: '2026-01', val: 1445.0 }, { ym: '2026-06', val: 1548.8 }, { ym: '2026-11', val: 1343.1 }
+        ];
+        if (fxUsdChartInst) { try { fxUsdChartInst.destroy(); } catch (e) {} }
+        var ctx = usdCanvas.getContext('2d');
+        var grad = ctx.createLinearGradient(0, 0, 0, 200);
+        grad.addColorStop(0, 'rgba(49, 130, 246, 0.20)');
+        grad.addColorStop(1, 'rgba(49, 130, 246, 0.01)');
+        fxUsdChartInst = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: fxArr.map(function (x) { return String(x.ym || '').slice(2); }),
+            datasets: [
+              { label: '원/달러(FRED)', data: fxArr.map(function (x) { return Number(x.val); }), borderColor: '#3182f6', backgroundColor: grad, borderWidth: 2.4, fill: true, tension: 0.3, pointRadius: 2.8, pointBackgroundColor: '#ffffff', pointBorderColor: '#3182f6', pointBorderWidth: 2 },
+              { label: '중립 기준(1,350원)', data: fxArr.map(function () { return 1350; }), borderColor: '#f04452', borderDash: [5, 4], borderWidth: 1.4, pointRadius: 0, fill: false }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: { legend: { display: false }, tooltip: { callbacks: { label: function (c) { return ' ' + c.dataset.label + ': ' + Number(c.parsed.y).toLocaleString('ko-KR') + '원'; } } } },
+            scales: {
+              x: { grid: { display: false }, ticks: { font: { size: 10 }, color: '#8b95a1' } },
+              y: { grid: { color: '#f2f4f6' }, ticks: { font: { size: 10 }, color: '#6b7684', callback: function (v) { return Math.round(v) + '원'; } } }
+            }
+          }
+        });
+      }
+      renderFxSubChart(fxSubMode);
+      calcFxSplitPlan();
+    }
+
+    function switchFxSubChart(mode, btn) {
+      fxSubMode = mode || 'jpy';
+      document.querySelectorAll('.kr-viz-seg-btn[data-fxsub]').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-fxsub') === fxSubMode);
+      });
+      renderFxSubChart(fxSubMode);
+    }
+
+    function renderFxSubChart(mode) {
+      var canvas = document.getElementById('chart-fx-jpy');
+      if (!canvas || typeof Chart === 'undefined') return;
+      var fv = (macroData && macroData.fx_visual) ? macroData.fx_visual : null;
+      var titleEl = document.getElementById('fx-jpy-title');
+      var subEl = document.getElementById('fx-jpy-sub');
+      var srcEl = document.getElementById('fx-jpy-src');
+      if (fxJpyChartInst) { try { fxJpyChartInst.destroy(); } catch (e) {} }
+      var ctx = canvas.getContext('2d');
+
+      if (mode === 'rates') {
+        if (titleEl) titleEl.textContent = '미 국채 10Y · 연준 기준금리 (달러 강세 동력)';
+        if (subEl) subEl.textContent = '한·미 금리차와 글로벌 달러 방향성을 좌우하는 기준 금리';
+        if (srcEl) srcEl.textContent = '출처: 미 세인트루이스 연준(FRED · DGS10 · FEDFUNDS)';
+        var d10 = (fv && Array.isArray(fv.dgs10_12m) && fv.dgs10_12m.length) ? fv.dgs10_12m : [
+          { ym: '2026-01', val: 4.25 }, { ym: '2026-06', val: 4.44 }, { ym: '2026-12', val: 5.08 }
+        ];
+        var fed = (fv && Array.isArray(fv.fed_12m) && fv.fed_12m.length) ? fv.fed_12m : [];
+        var fedMap = {};
+        fed.forEach(function (x) { fedMap[x.ym] = x.val; });
+        fxJpyChartInst = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: d10.map(function (x) { return String(x.ym || '').slice(2); }),
+            datasets: [
+              { label: '미 국채 10Y (%)', data: d10.map(function (x) { return Number(x.val); }), borderColor: '#f04452', backgroundColor: 'rgba(240,68,82,0.12)', borderWidth: 2.2, fill: true, tension: 0.3, pointRadius: 2.6 },
+              { label: '연준 금리 (%)', data: d10.map(function (x) { return fedMap[x.ym] != null ? Number(fedMap[x.ym]) : null; }), borderColor: '#191f28', borderDash: [4, 4], borderWidth: 2, spanGaps: true, pointRadius: 2.4, fill: false }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: { legend: { display: true, position: 'top', labels: { boxWidth: 10, font: { size: 10 }, color: '#4e5968' } } },
+            scales: {
+              x: { grid: { display: false }, ticks: { font: { size: 10 }, color: '#8b95a1' } },
+              y: { grid: { color: '#f2f4f6' }, ticks: { font: { size: 10 }, color: '#6b7684', callback: function (v) { return Number(v).toFixed(1) + '%'; } } }
+            }
+          }
+        });
+        return;
+      }
+
+      if (titleEl) titleEl.textContent = '원/엔(100엔) 12개월 실측 추이';
+      if (subEl) subEl.textContent = '엔화 분산 보유·여행·해외결제 참고 레인지 (100엔 기준)';
+      if (srcEl) srcEl.textContent = '출처: 미 세인트루이스 연준(FRED · DEXKOUS / DEXJPUS)';
+      var jpyArr = (fv && Array.isArray(fv.jpy100_12m) && fv.jpy100_12m.length) ? fv.jpy100_12m : [
+        { ym: '2026-01', val: 920.0 }, { ym: '2026-06', val: 880.0 }, { ym: '2026-11', val: 840.0 }
+      ];
+      var gradJ = ctx.createLinearGradient(0, 0, 0, 200);
+      gradJ.addColorStop(0, 'rgba(3, 199, 90, 0.20)');
+      gradJ.addColorStop(1, 'rgba(3, 199, 90, 0.01)');
+      fxJpyChartInst = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: jpyArr.map(function (x) { return String(x.ym || '').slice(2); }),
+          datasets: [{
+            label: '100엔당 원화',
+            data: jpyArr.map(function (x) { return Number(x.val); }),
+            borderColor: '#03c75a',
+            backgroundColor: gradJ,
+            borderWidth: 2.4,
+            fill: true,
+            tension: 0.3,
+            pointRadius: 2.8,
+            pointBackgroundColor: '#ffffff',
+            pointBorderColor: '#03c75a',
+            pointBorderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false }, tooltip: { callbacks: { label: function (c) { return ' 100엔 = ' + Number(c.parsed.y).toFixed(1) + '원'; } } } },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { size: 10 }, color: '#8b95a1' } },
+            y: { grid: { color: '#f2f4f6' }, ticks: { font: { size: 10 }, color: '#6b7684', callback: function (v) { return Math.round(v) + '원'; } } }
           }
         }
       });
