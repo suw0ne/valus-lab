@@ -1,6 +1,6 @@
 {
-  "schema": "valus-pro-catalog-v1",
-  "updated_at": "2026-12-06 17:05 KST",
+  "schema": "valus-pro-catalog-v2",
+  "updated_at": "2026-12-06 18:34 KST",
   "cycle": "2026-12",
   "stats": {
     "total_reports": 7,
@@ -9,8 +9,88 @@
     "max_margin_complex": "디에이치 반포124 (추정 시뮬레이션)",
     "max_margin_man": 103945.0,
     "weekly_issues_count": 1,
-    "briefings_tracked": 45
+    "briefings_tracked": 45,
+    "toolkits_retail_value_krw": 81600,
+    "playbooks_count": 3
   },
+  "comparison_rows": [
+    {
+      "feature": "6종 기본 금융·부동산 시뮬레이터 (DSR·취득세·전월세·절세·가점·마진)",
+      "free": "무제한 무료",
+      "pro": "무제한 포함"
+    },
+    {
+      "feature": "청약홈·LH 신규 공고 핵심 요약 (실질 총원가 vs 실거래가)",
+      "free": "상위 티저만",
+      "pro": "전 단지 전체"
+    },
+    {
+      "feature": "내 현금·연봉 1회 입력 → 전 청약 단지 통과/부족액 1초 자동 스크리너",
+      "free": "미제공 (1건씩 수동)",
+      "pro": "PRO 독점 무제한"
+    },
+    {
+      "feature": "단지별 4축 100점 정량 점수 & 연봉별(6천~1.5억) 잔금 통과 매트릭스",
+      "free": "미제공 (샘플 1편)",
+      "pro": "전 단지 자동 산출"
+    },
+    {
+      "feature": "계약금·중도금 자납·잔금 주담대 단계별 현금흐름표 & 규제 리스크 점검",
+      "free": "샘플 1편만",
+      "pro": "전 단지 전체 + PDF"
+    },
+    {
+      "feature": "후보 단지 나란히 비교 (가격·초기현금·잔금대출)",
+      "free": "최대 2개 제한",
+      "pro": "전 단지 + 10개 엑셀 비교"
+    },
+    {
+      "feature": "실전 계약서 복붙 특약 12선 · 청약 자금 함정 10선 · 절세 198만 플레이북",
+      "free": "미제공",
+      "pro": "PRO 독점 원클릭 복사"
+    },
+    {
+      "feature": "매주 일요일 발행 「VALUS 위클리 머니 브리핑」 TOP 랭킹 & 행동표",
+      "free": "3줄 요약만",
+      "pro": "전문 전체 열람"
+    },
+    {
+      "feature": "4종 오프라인 실무 엑셀 툴킷 (정가 ₩81,600 · 752개 자동수식)",
+      "free": "단건 별도 구매",
+      "pro": "구독자 전원 포함"
+    },
+    {
+      "feature": "결제 · 해지 · 업데이트",
+      "free": "₩0",
+      "pro": "네프콘 월 ₩5,900 (단건 ₩2,900~)"
+    }
+  ],
+  "playbook_teasers": [
+    {
+      "id": "pb_contract_12",
+      "badge": "PRO 독점 · 실전 복붙",
+      "title": "전세·매매 계약서 실전 방어 특약 12선 (원클릭 복사)",
+      "summary": "계약금 몰수·대출 거절·전세보증금 미반환·누수 분쟁을 계약서 1줄로 예방하는 실무 특약 문구 12종",
+      "item_count": 12,
+      "preview_item": "01. 주담대·전세대출 불허 시 계약금 반환"
+    },
+    {
+      "id": "pb_cheongyak_10",
+      "badge": "PRO 독점 · 자금 방어",
+      "title": "청약 당첨 후 계약 포기·재당첨 제한을 막는 10대 자금 함정 점검표",
+      "summary": "분양가 외 숨은 비용(옵션 취득세·중도금 이자후불제·자납 연체료)과 입주장 역전세 리스크 사전 차단",
+      "item_count": 10,
+      "preview_item": "01. 발코니 확장·시스템에어컨 취득세 과세표준 합산"
+    },
+    {
+      "id": "pb_tax_198",
+      "badge": "PRO 독점 · 12/31 마감",
+      "title": "12월 31일 마감 전 연말정산·연금저축·IRP·ISA 최대 198만 환급 실행표",
+      "summary": "총급여 5,500만 경계별 최적 납입 순서, ISA 3년 만기 60일 연금전환 10% 추가공제 실무 절차",
+      "item_count": 6,
+      "preview_item": "01. 1순위 납입: 연금저축펀드 연 600만 원"
+    }
+  ],
   "plans": [
     {
       "id": "free",
@@ -85,8 +165,68 @@
     },
     "premium": {
       "slug": "sample_template_2026_gyeonggi_84",
+      "complex_name": "수도권 공공택지 분양가상한제 84㎡ (표준 모델)",
+      "region": "수도권 공공택지",
+      "source_platform": "청약홈 / LH 표준 템플릿",
       "plan_ratio": "10-60-30",
       "assumed_cash_man": 20000,
+      "total_cost_man": 69147,
+      "upfront_cash_man": 13300,
+      "contract_man": 6800,
+      "mid_self_man": 6500,
+      "balance_loan_est_man": 49147,
+      "margin_man": 12853,
+      "margin_pct": 18.6,
+      "scorecard_4axis": {
+        "total": 81,
+        "grade": "A+ (자금·가격 균형 우수)",
+        "price_margin": 39,
+        "cash_access": 16,
+        "dsr_feasibility": 16,
+        "liquidity_flex": 10
+      },
+      "income_pass_matrix": [
+        {
+          "income_man": 6000,
+          "income_label": "연봉 6,000만",
+          "max_loan_dsr40_man": 34459,
+          "need_loan_man": 49147,
+          "gap_man": -14688,
+          "status": "현금 추가 필요"
+        },
+        {
+          "income_man": 8000,
+          "income_label": "연봉 8,000만",
+          "max_loan_dsr40_man": 45945,
+          "need_loan_man": 49147,
+          "gap_man": -3202,
+          "status": "현금 추가 필요"
+        },
+        {
+          "income_man": 10000,
+          "income_label": "연봉 1.0억",
+          "max_loan_dsr40_man": 57432,
+          "need_loan_man": 49147,
+          "gap_man": 8285,
+          "status": "DSR 통과"
+        },
+        {
+          "income_man": 12000,
+          "income_label": "연봉 1.2억",
+          "max_loan_dsr40_man": 68918,
+          "need_loan_man": 49147,
+          "gap_man": 19771,
+          "status": "DSR 통과"
+        },
+        {
+          "income_man": 15000,
+          "income_label": "연봉 1.5억",
+          "max_loan_dsr40_man": 86147,
+          "need_loan_man": 49147,
+          "gap_man": 37000,
+          "status": "DSR 통과"
+        }
+      ],
       "cashflow_stages": [
         {
           "stage": "① 당첨 직후 계약금 (+옵션 계약금 10%)",

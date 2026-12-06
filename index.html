@@ -3981,12 +3981,12 @@
             </div>
           </div>
 
-          <!-- 청약·매수 후보 단지 나란히 비교함 (최대 4개 · 브라우저 로컬 자동 저장) -->
+          <!-- 청약·매수 후보 단지 나란히 비교함 (무료 최대 2개 · 3개 이상 PRO 스크리너/엑셀 유도) -->
           <div class="compare-tray" id="margin-compare-tray" hidden aria-live="polite">
             <div class="compare-tray-head">
               <div>
-                <h3>내 청약·분양 후보 단지 비교함 <span class="compare-tray-sub" id="compare-tray-count">(0 / 4)</span></h3>
-                <p class="compare-tray-sub">브라우저 로컬에 자동 저장됩니다. 최고 안전마진과 최소 초기 현금 단지를 자동으로 표시합니다.</p>
+                <h3>내 청약·분양 후보 단지 비교함 <span class="compare-tray-sub" id="compare-tray-count">(0 / 2 · 무료)</span></h3>
+                <p class="compare-tray-sub">무료 버전은 최대 2개 단지 비교를 지원합니다. 3~10개 단지 비교 및 내 연봉·현금 전 단지 자동 판정은 <a href="./pro/#screener" style="color:var(--accent);font-weight:700;text-decoration:underline;">VALUS PRO(월 ₩5,900)</a>에서 무제한 이용하세요.</p>
               </div>
               <button type="button" class="compare-mini-btn" onclick="clearCompareItems()">비교함 비우기</button>
             </div>
@@ -5882,12 +5882,17 @@
       if (existingIdx >= 0) {
         marginCompareList[existingIdx] = entry;
       } else {
-        if (marginCompareList.length >= 4) marginCompareList.shift();
+        if (marginCompareList.length >= 2) {
+          showValusToast('무료 비교함은 최대 2개까지 지원합니다. 전 단지 자동 비교는 VALUS PRO(월 ₩5,900)에서 무제한 이용하세요.');
+          const trayEl = document.getElementById('margin-compare-tray');
+          if (trayEl) trayEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
         marginCompareList.push(entry);
       }
       saveCompareStore();
       renderMarginCompare();
-      if (btn) flashButtonState(btn, '비교함에 담김 (' + marginCompareList.length + '/4)');
+      if (btn) flashButtonState(btn, '비교함에 담김 (' + marginCompareList.length + '/2)');
     }
     function loadCompareItem(idx) {
       const it = marginCompareList[idx];
@@ -5925,7 +5930,7 @@
         return;
       }
       tray.hidden = false;
-      if (countEl) countEl.textContent = '(' + marginCompareList.length + ' / 4)';
+      if (countEl) countEl.textContent = '(' + marginCompareList.length + ' / 2 · 무료)';
 
       let bestMargin = -Infinity;
       let minUpfront = Infinity;
@@ -6047,7 +6052,7 @@
       }
     }
 
-    // 금리 시나리오 4구간(-0.5%p / 기준 / +1.0%p / +1.5%p 스트레스) 월 원리금 매트릭스 렌더링
+    // 금리 시나리오 핵심 2구간(기준 / 스트레스 +1.5%p) + PRO 독점 분석 브릿지 2타일
     function renderRateMatrix(gridId, tagId, loanMan, baseRatePct, years) {
       const grid = document.getElementById(gridId);
       const tag = document.getElementById(tagId);
@@ -6058,25 +6063,31 @@
       if (tag) tag.textContent = loan > 0 ? ('대출 ' + fmt(loan) + '만원 · ' + (years || 30) + '년') : '대출 없음';
 
       const basePmt = pmt((base / 100) / 12, nper, loan);
-      const scenarios = [
-        { label: '하락 -0.5%p', delta: -0.5, cls: '' },
-        { label: '기준 금리', delta: 0, cls: ' base' },
-        { label: '상승 +1.0%p', delta: 1.0, cls: '' },
-        { label: '스트레스 +1.5%p', delta: 1.5, cls: ' stress' }
-      ];
-      grid.innerHTML = scenarios.map(function (sc) {
-        const r = Math.max(0.5, base + sc.delta);
-        const monthly = pmt((r / 100) / 12, nper, loan);
-        const diff = monthly - basePmt;
-        const diffTxt = sc.delta === 0
-          ? (r.toFixed(1) + '% 적용')
-          : (r.toFixed(1) + '% (' + (diff >= 0 ? '+' : '-') + Math.abs(diff).toFixed(1) + '만/월)');
-        return '<div class="rate-cell' + sc.cls + '">' +
-          '<span class="rate-cell-lbl">' + sc.label + '</span>' +
-          '<span class="rate-cell-val">' + monthly.toFixed(1) + '만/월</span>' +
-          '<span class="rate-cell-diff">' + diffTxt + '</span>' +
-        '</div>';
-      }).join('');
+      const stressRate = base + 1.5;
+      const stressPmt = pmt((stressRate / 100) / 12, nper, loan);
+      const stressDiff = stressPmt - basePmt;
+
+      grid.innerHTML =
+        '<div class="rate-cell base">' +
+          '<span class="rate-cell-lbl">기준 금리</span>' +
+          '<span class="rate-cell-val">' + basePmt.toFixed(1) + '만/월</span>' +
+          '<span class="rate-cell-diff">' + base.toFixed(1) + '% 적용</span>' +
+        '</div>' +
+        '<div class="rate-cell stress">' +
+          '<span class="rate-cell-lbl">스트레스 +1.5%p</span>' +
+          '<span class="rate-cell-val">' + stressPmt.toFixed(1) + '만/월</span>' +
+          '<span class="rate-cell-diff">' + stressRate.toFixed(1) + '% (+' + stressDiff.toFixed(1) + '만/월)</span>' +
+        '</div>' +
+        '<a class="rate-cell" href="./pro/#screener" style="text-decoration:none;border-color:rgba(212,175,100,0.45);background:rgba(212,175,100,0.12);">' +
+          '<span class="rate-cell-lbl" style="color:#e7c888;">PRO 독점</span>' +
+          '<span class="rate-cell-val" style="font-size:0.84rem;color:#fef3c7;">전 단지 통과 판정</span>' +
+          '<span class="rate-cell-diff" style="color:#fde68a;">1초 자동 스크리너 →</span>' +
+        '</a>' +
+        '<a class="rate-cell" href="./pro/#playbooks" style="text-decoration:none;border-color:rgba(212,175,100,0.45);background:rgba(212,175,100,0.12);">' +
+          '<span class="rate-cell-lbl" style="color:#e7c888;">PRO 독점</span>' +
+          '<span class="rate-cell-val" style="font-size:0.84rem;color:#fef3c7;">실전 특약 12선</span>' +
+          '<span class="rate-cell-diff" style="color:#fde68a;">계약·자금 방어집 →</span>' +
+        '</a>';
     }
 
     function clearDsrPipeBanner() {
@@ -6216,14 +6227,16 @@
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (data) {
           if (!data || !Array.isArray(data.cheongyak_teasers)) return;
-          cheongyakRadarItems = data.cheongyak_teasers.filter(function (x) { return !x.is_sample; }).slice(0, 6);
+          const allReal = data.cheongyak_teasers.filter(function (x) { return !x.is_sample; });
+          cheongyakRadarItems = allReal.slice(0, 2);
           if (!cheongyakRadarItems.length) return;
+          const restCount = Math.max(0, allReal.length - cheongyakRadarItems.length);
           const box = document.getElementById('cheongyak-radar-box');
           const grid = document.getElementById('cheongyak-radar-grid');
           const badge = document.getElementById('radar-count-badge');
           if (!box || !grid) return;
-          if (badge) badge.textContent = '(' + cheongyakRadarItems.length + '개 공고 자동 동기화)';
-          grid.innerHTML = cheongyakRadarItems.map(function (it, idx) {
+          if (badge) badge.textContent = '(무료 요약 2건 · 전체 ' + allReal.length + '건은 PRO 스크리너)';
+          const freeCardsHtml = cheongyakRadarItems.map(function (it, idx) {
             const m = Number(it.margin_man) || 0;
             const pct = Number(it.margin_pct) || 0;
             const pos = m >= 0;
@@ -6236,14 +6249,31 @@
                   '<span class="radar-margin-pill ' + (pos ? 'pos' : 'neg') + '">' + pillTxt + '</span>' +
                 '</div>' +
                 '<h4>' + escapeHtml(it.complex_name) + '</h4>' +
-                '<div class="radar-meta">총원가 ' + (Number(it.total_cost_man || 0) / 10000).toFixed(2) + '억 · 인근 ' + (Number(it.comp_price_man || 0) / 10000).toFixed(2) + '억<br/>일정: ' + escapeHtml(it.subscription_date || it.notice_date || '-') + '</div>' +
+                '<div class="radar-meta">총원가 ' + (Number(it.total_cost_man || 0) / 10000).toFixed(2) + '억 · 인근 ' + (Number(it.comp_price_man || 0) / 10000).toFixed(2) + '억<br/><span style="color:#7c5b1e;font-weight:700;">PRO 전용: 4축 100점 등급 · 연봉별 DSR 통과표 · 현금흐름</span></div>' +
               '</div>' +
               '<div class="radar-actions">' +
-                '<button type="button" class="radar-calc-btn" onclick="loadCheongyakRadarPreset(' + idx + ')">내 조건으로 계산</button>' +
-                '<a class="radar-vault-btn" href="./pro/#vault">PRO 리포트</a>' +
+                '<button type="button" class="radar-calc-btn" onclick="loadCheongyakRadarPreset(' + idx + ')">기본 계산 대입</button>' +
+                '<a class="radar-vault-btn" href="./pro/#vault">PRO 심층 열기</a>' +
               '</div>' +
             '</article>';
           }).join('');
+
+          const proLockCardHtml =
+            '<article class="radar-card" style="background:linear-gradient(145deg,#0b1324 0%,#13203b 100%);border-color:rgba(212,175,100,0.45);color:#f8fafc;">' +
+              '<div>' +
+                '<div class="radar-card-top" style="color:#e7c888;">' +
+                  '<span>VALUS PRO · 네프콘 월 ₩5,900</span>' +
+                  '<span class="radar-margin-pill" style="background:rgba(212,175,100,0.2);color:#fef3c7;border:1px solid rgba(212,175,100,0.45);">+' + restCount + '개 공고 + 스크리너</span>' +
+                '</div>' +
+                '<h4 style="color:#ffffff;">내 현금·연봉 1회 입력 → 전 청약 단지 통과 판정</h4>' +
+                '<div class="radar-meta" style="color:#cbd5e1;">나머지 ' + restCount + '개 공고 심층 리포트 · 4축 100점 점수 · 실전 계약 특약 12선 · 정가 ₩81,600 엑셀 4종 전원 포함</div>' +
+              '</div>' +
+              '<div class="radar-actions" style="border-top-color:rgba(255,255,255,0.14);">' +
+                '<a class="radar-calc-btn" href="./pro/#screener" style="text-align:center;text-decoration:none;background:#d4af64;border-color:#d4af64;color:#0b1324;font-weight:800;">PRO 자동 스크리너 체험 →</a>' +
+              '</div>' +
+            '</article>';
+
+          grid.innerHTML = freeCardsHtml + proLockCardHtml;
           box.hidden = false;
         })
         .catch(function () {});
