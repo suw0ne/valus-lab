@@ -2810,7 +2810,8 @@
       tradeup: 'tradeup', acq: 'tradeup', cost: 'tradeup', switch: 'tradeup', '2': 'tradeup',
       rent: 'rent', jeonse: 'rent', monthly: 'rent', '3': 'rent',
       tax: 'tax', isa: 'tax', pension: 'tax', irp: 'tax', yearend: 'tax', '4': 'tax',
-      cheongyak: 'cheongyak', subscription: 'cheongyak', point: 'cheongyak', score: 'cheongyak', '5': 'cheongyak'
+      cheongyak: 'cheongyak', subscription: 'cheongyak', point: 'cheongyak', score: 'cheongyak', '5': 'cheongyak',
+      margin: 'margin', safety: 'margin', lh: 'margin', bunyang: 'margin', '6': 'margin'
     };
 
     const TAB_META = {
@@ -2833,6 +2834,10 @@
       cheongyak: {
         title: '2026 아파트 청약 가점 계산기 (배우자 통장 합산 반영) | VALUS LAB',
         desc: '무주택 기간(32점)·부양가족(35점)·본인 및 배우자 청약통장 합산(최대 3점, 상한 17점) 84점 만점 청약 가점을 10초 만에 계산합니다.'
+      },
+      margin: {
+        title: '2026 청약홈·LH 청약 안전마진 · 자금조달 분석기 | VALUS LAB',
+        desc: '공고 분양가·확장비·취득세와 인근 유사단지 실거래가를 비교해 추정 안전마진과 계약금·중도금·잔금 자금조달 계획을 10초 만에 계산합니다.'
       }
     };
 
@@ -2895,6 +2900,41 @@
         const params = new URLSearchParams(window.location.search);
         const requested = params.get('tool') || params.get('tab');
         const resolved = resolveTabId(requested);
+        if (resolved === 'margin') {
+          const pName = params.get('name');
+          const pPrice = Number(params.get('price'));
+          const pComp = Number(params.get('comp'));
+          const pOpt = Number(params.get('opt'));
+          const pCash = Number(params.get('cash'));
+          const pOver85 = params.get('over85');
+          const pPlan = params.get('plan');
+          const pMidLoan = params.get('midloan');
+          if (pName) document.getElementById('mg-name').value = pName.slice(0, 48);
+          if (pPrice > 0) {
+            document.getElementById('mg-price').value = pPrice;
+            syncRange('mg-price', 'mg-price-range');
+          }
+          if (pComp > 0) {
+            document.getElementById('mg-comp').value = pComp;
+            syncRange('mg-comp', 'mg-comp-range');
+          }
+          if (!Number.isNaN(pOpt) && params.get('opt') !== null && pOpt >= 0) {
+            document.getElementById('mg-opt').value = pOpt;
+          }
+          if (!Number.isNaN(pCash) && params.get('cash') !== null && pCash >= 0) {
+            document.getElementById('mg-cash').value = pCash;
+          }
+          if (pOver85 === '0' || pOver85 === '1') {
+            document.getElementById('mg-over85').value = pOver85;
+          }
+          if (pPlan && ['10-60-30', '20-60-20', '10-50-40'].indexOf(pPlan) !== -1) {
+            document.getElementById('mg-plan').value = pPlan;
+          }
+          if (pMidLoan && ['60', '50', '40', '0'].indexOf(pMidLoan) !== -1) {
+            document.getElementById('mg-midloan').value = pMidLoan;
+          }
+          calcMargin();
+        }
         if (resolved) {
           switchTab(resolved, null, false);
           const sec = document.getElementById('slide-simulator');
@@ -2962,6 +3002,19 @@
           '• 총 가점: ' + total,
           '• 세부: 무주택 ' + h + ' · 부양가족 ' + d + ' · 통장 ' + a,
           '• 무료 시뮬레이터: ' + deepLink
+        ].join('\n');
+      }
+      if (targetId === 'margin') {
+        const name = (document.getElementById('mg-name').value || '대상 청약 단지').trim();
+        const marginVal = document.getElementById('mg-margin-val').innerText;
+        const totalCost = document.getElementById('mg-s-total').innerText;
+        const upfront = document.getElementById('mg-s-upfront').innerText;
+        return [
+          '[밸루스 랩 청약 안전마진 분석 요약]',
+          '• 대상: ' + name,
+          '• 추정 안전마진: ' + marginVal + ' (총 취득원가 ' + totalCost + ')',
+          '• 계약금·중도금 자납 현금: ' + upfront,
+          '• 직접 계산하기: ' + buildMarginPresetUrl()
         ].join('\n');
       }
       const jeonse = Number(document.getElementById('rt-jeonse').value) || 0;
@@ -3293,6 +3346,110 @@
       document.getElementById('cy-bar-h').style.transform = 'scaleX(' + Math.max(0.05, hScore / 32).toFixed(3) + ')';
       document.getElementById('cy-bar-d').style.transform = 'scaleX(' + Math.max(0.05, dScore / 35).toFixed(3) + ')';
       document.getElementById('cy-bar-a').style.transform = 'scaleX(' + Math.max(0.05, accCombined / 17).toFixed(3) + ')';
+    }
+
+    function buildMarginPresetUrl() {
+      const qs = new URLSearchParams();
+      qs.set('tool', 'margin');
+      const name = (document.getElementById('mg-name').value || '').trim();
+      if (name) qs.set('name', name);
+      qs.set('price', String(Number(document.getElementById('mg-price').value) || 0));
+      qs.set('comp', String(Number(document.getElementById('mg-comp').value) || 0));
+      qs.set('opt', String(Number(document.getElementById('mg-opt').value) || 0));
+      qs.set('cash', String(Number(document.getElementById('mg-cash').value) || 0));
+      qs.set('over85', document.getElementById('mg-over85').value || '0');
+      qs.set('plan', document.getElementById('mg-plan').value || '10-60-30');
+      qs.set('midloan', document.getElementById('mg-midloan').value || '50');
+      return SITE_BASE_URL + '?' + qs.toString();
+    }
+
+    function copyMarginPresetLink(btn) {
+      copyTextSafe(buildMarginPresetUrl()).then(function () {
+        flashButtonState(btn, '단지 프리셋 링크 복사됨');
+      }).catch(function () {
+        flashButtonState(btn, '복사 실패 (주소창 복사)');
+      });
+    }
+
+    function calcAcqTaxOneHome(priceMan, isOver85) {
+      let baseRate = 0.01;
+      if (priceMan > 90000) {
+        baseRate = 0.03;
+      } else if (priceMan > 60000) {
+        baseRate = ((priceMan / 10000) * 2 / 3 - 3) / 100;
+      }
+      const acq = priceMan * baseRate;
+      const edu = acq * 0.1;
+      const rural = isOver85 ? priceMan * 0.002 : 0;
+      return { total: acq + edu + rural, ratePct: ((acq + edu + rural) / Math.max(1, priceMan)) * 100 };
+    }
+
+    function calcMargin() {
+      const priceEl = document.getElementById('mg-price');
+      const compEl = document.getElementById('mg-comp');
+      if (!priceEl || !compEl) return;
+
+      const name = (document.getElementById('mg-name').value || '대상 청약 단지').trim();
+      const price = Math.max(0, Number(priceEl.value) || 0);
+      const comp = Math.max(0, Number(compEl.value) || 0);
+      const opt = Math.max(0, Number(document.getElementById('mg-opt').value) || 0);
+      const cash = Math.max(0, Number(document.getElementById('mg-cash').value) || 0);
+      const isOver85 = Number(document.getElementById('mg-over85').value) === 1;
+      const planParts = (document.getElementById('mg-plan').value || '10-60-30').split('-').map(Number);
+      const cPct = planParts[0] || 10;
+      const mPct = planParts[1] || 60;
+      const midLoanPct = Math.min(mPct, Math.max(0, Number(document.getElementById('mg-midloan').value) || 0));
+
+      const taxBase = price + opt;
+      const taxInfo = calcAcqTaxOneHome(taxBase, isOver85);
+      const totalCost = price + opt + taxInfo.total;
+      const margin = comp - totalCost;
+      const marginRate = totalCost > 0 ? (margin / totalCost) * 100 : 0;
+
+      const contractAmt = price * (cPct / 100) + opt * 0.1;
+      const midSelfPct = Math.max(0, mPct - midLoanPct);
+      const midSelfAmt = price * (midSelfPct / 100);
+      const upfrontCashNeed = contractAmt + midSelfAmt;
+      const cashGap = cash - upfrontCashNeed;
+      const finalLoanNeed = Math.max(0, totalCost - cash);
+      const ltvEst = price > 0 ? (finalLoanNeed / price) * 100 : 0;
+
+      document.getElementById('lbl-mg-price').innerText = fmt(price) + '만원 (' + (price / 10000).toFixed(2) + '억)';
+      document.getElementById('lbl-mg-comp').innerText = fmt(comp) + '만원 (' + (comp / 10000).toFixed(2) + '억)';
+      document.getElementById('lbl-mg-midloan').innerText = midLoanPct + '% 대출 · 중도금 자납 ' + midSelfPct + '%';
+      document.getElementById('mg-kpi-label').innerText = name + ' · 추정 안전마진 (총원가 대비)';
+
+      const sign = margin >= 0 ? '+' : '-';
+      const absM = Math.abs(margin);
+      document.getElementById('mg-margin-val').innerText = sign + fmt(absM) + '만원 (' + (margin >= 0 ? '+' : '') + marginRate.toFixed(1) + '%)';
+      document.getElementById('mg-margin-sub').innerText =
+        '인근 실거래가 ' + (comp / 10000).toFixed(2) + '억 vs 총 취득원가 ' + (totalCost / 10000).toFixed(2) + '억 (계약 ' + cPct + '% · 중도 ' + mPct + '%)';
+
+      document.getElementById('mg-s-total').innerText = fmt(totalCost) + '만원 (' + (totalCost / 10000).toFixed(2) + '억)';
+      document.getElementById('mg-s-tax').innerText = fmt(taxInfo.total) + '만원 (약 ' + taxInfo.ratePct.toFixed(2) + '%)';
+      document.getElementById('mg-s-upfront').innerText = fmt(upfrontCashNeed) + '만원 (계약금 ' + fmt(contractAmt) + ' + 자납 ' + fmt(midSelfAmt) + ')';
+      document.getElementById('mg-s-loan').innerText = fmt(finalLoanNeed) + '만원 (분양가 대비 LTV ' + ltvEst.toFixed(1) + '%)';
+
+      const badge = document.getElementById('mg-status-badge');
+      if (cashGap < 0) {
+        badge.className = 'status-note warn';
+        badge.innerText = '계약금·중도금 자납 구간에서 보유 현금이 약 ' + fmt(Math.abs(cashGap)) + '만원 부족합니다. 당첨 후 계약 포기 불이익(재당첨 제한)을 막기 위해 사전 자금 조달 계획을 반드시 점검하세요.';
+      } else if (margin <= 0) {
+        badge.className = 'status-note warn';
+        badge.innerText = '입력된 인근 실거래가 대비 총 취득원가가 높거나 유사합니다(시세 괴리 ' + marginRate.toFixed(1) + '%). 신축 프리미엄·전매제한·입주 물량을 보수적으로 재검토하세요.';
+      } else if (marginRate >= 15) {
+        badge.className = 'status-note ok';
+        badge.innerText = '입력 시세 대비 +' + marginRate.toFixed(1) + '% 가격 괴리가 산출되며 초기 현금 여력이 ' + fmt(cashGap) + '만원 여유 있습니다. 입주 시점 잔금 대출(' + fmt(finalLoanNeed) + '만원)의 DSR 통과 여부와 거주의무 공고를 최종 확인하세요.';
+      } else {
+        badge.className = 'status-note ok';
+        badge.innerText = '입력 시세 대비 +' + marginRate.toFixed(1) + '% 완만한 안전마진 구간이며 초기 자금 여력이 확보됩니다. 입주 시점 금리·잔금 DSR 및 옵션 비용 변동을 함께 점검하세요.';
+      }
+
+      const maxBar = Math.max(1, totalCost, comp);
+      document.getElementById('mg-lbl-cost').innerText = (totalCost / 10000).toFixed(2) + '억 (' + fmt(totalCost) + '만)';
+      document.getElementById('mg-lbl-comp-bar').innerText = (comp / 10000).toFixed(2) + '억 (' + fmt(comp) + '만)';
+      document.getElementById('mg-bar-cost').style.transform = 'scaleX(' + Math.max(0.05, totalCost / maxBar).toFixed(3) + ')';
+      document.getElementById('mg-bar-comp').style.transform = 'scaleX(' + Math.max(0.05, comp / maxBar).toFixed(3) + ')';
     }
 
     const TOOLKIT_PREVIEWS = {
@@ -3784,6 +3941,7 @@
     calcRent();
     calcTax();
     calcCheongyak();
+    calcMargin();
     syncStoreButtons();
     applyDeepLinkFromUrl();
     updateDeckUI(0);
