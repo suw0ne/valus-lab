@@ -1009,6 +1009,46 @@
       .modal-backdrop { position: static; background: #fff; display: block !important; padding: 0; }
       .modal-sheet { max-height: none; width: 100%; padding: 0; box-shadow: none; }
     }
+
+    /* VALUS PRO v4.0 — TOSS DESIGN SYSTEM (TDS) 패밀리 디자인 통일 */
+    :root {
+      --bg-stone: #f2f4f6;
+      --ink-primary: #191f28;
+      --ink-body: #4e5968;
+      --ink-muted: #6b7684;
+      --accent: #3182f6;
+      --accent-hover: #1b64da;
+      --accent-soft: #e8f3ff;
+    }
+    body { background: var(--bg-stone); }
+    .block:not(.block-navy) { background: var(--bg-stone); }
+    .tier-card:not(.pro-highlight),
+    .screener-panel,
+    .report-card,
+    .playbook-card,
+    .weekly-card,
+    .pricing-card,
+    .compare-vs-wrap {
+      border: 0;
+      border-radius: 24px;
+      background: #ffffff;
+      box-shadow: 0 2px 14px rgba(25, 31, 40, 0.05);
+    }
+    .tier-card.pro-highlight { border-radius: 24px; }
+    .sc-field input, .search-input, .sort-select {
+      background: #f2f4f6;
+      border: 1.5px solid transparent;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-weight: 700;
+    }
+    .sc-field input:focus, .search-input:focus, .sort-select:focus {
+      background: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(49, 130, 246, 0.12);
+    }
+    .btn-primary, .btn-gold { border-radius: 14px; }
+    .btn-primary:active, .btn-gold:active, .pro-vtab:active { transform: scale(0.975); }
   </style>
 </head>
 <body>
