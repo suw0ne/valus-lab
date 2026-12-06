@@ -10423,7 +10423,47 @@
         if (subEl) subEl.textContent = '미 세인트루이스 연준(FRED) 기준금리·국채 10년물·M2 유동성과 해외주식 양도세 22%를 즉시 검증하세요.';
         if (hintEl) hintEl.textContent = '미국주식 집중 뷰 · 미 연준(FRED) · 양도세 22% (매수 권유 0%)';
         if (toolEl) {
+          var uv = (macroData && macroData.us_equity_visual) ? macroData.us_equity_visual : null;
+          var uRegime = (uv && uv.rate_regime) ? uv.rate_regime : '고금리 할인율 경계 구간';
+          var uTone = (uv && uv.rate_tone) ? uv.rate_tone : 'warn';
+          var uDate = (uv && uv.dgs10_12m && uv.dgs10_12m.length) ? uv.dgs10_12m[uv.dgs10_12m.length - 1].date : '최신 공시';
+          var us10yNow = Number(snap.us_10y || 5.08).toFixed(2);
+          var fedNow = Number(snap.fed_funds || 3.88).toFixed(2);
           toolEl.innerHTML =
+            '<div class="kr-viz-grid" aria-label="미국주식 공식 미 연준 FRED 시각 데이터 보드">' +
+              '<article class="kr-viz-card">' +
+                '<div class="kr-viz-head">' +
+                  '<div>' +
+                    '<h3 class="kr-viz-title">미 국채 10Y · 연준 기준금리 12개월</h3>' +
+                    '<p class="kr-viz-sub">나스닥·S&amp;P500 밸류에이션 할인율 · 10Y ' + us10yNow + '% / 연준 ' + fedNow + '%</p>' +
+                  '</div>' +
+                  '<span class="kr-regime-pill ' + escapeHtml(uTone) + '">' + escapeHtml(uRegime) + '</span>' +
+                '</div>' +
+                '<div class="kr-chart-box"><canvas id="chart-us-rates" aria-label="미국 국채 10년물 및 연준 기준금리 12개월 차트"></canvas></div>' +
+                '<div class="kr-viz-foot">' +
+                  '<span>출처: 미 세인트루이스 연준(FRED · DGS10 · FEDFUNDS)</span>' +
+                  '<span>기준일 ' + escapeHtml(uDate) + '</span>' +
+                '</div>' +
+              '</article>' +
+              '<article class="kr-viz-card">' +
+                '<div class="kr-viz-head">' +
+                  '<div>' +
+                    '<h3 class="kr-viz-title" id="us-macro-chart-title">미국 M2 광의통화 유동성 ($조)</h3>' +
+                    '<p class="kr-viz-sub" id="us-macro-chart-sub">글로벌 달러 유동성 확장 속도와 증시 하단 지지력</p>' +
+                  '</div>' +
+                  '<div class="kr-viz-seg" role="tablist" aria-label="미국주식 거시 차트 전환">' +
+                    '<button type="button" class="kr-viz-seg-btn active" data-usmode="m2" onclick="switchUsMacroChartMode(\'m2\', this)">M2 유동성</button>' +
+                    '<button type="button" class="kr-viz-seg-btn" data-usmode="cpi" onclick="switchUsMacroChartMode(\'cpi\', this)">미국 CPI</button>' +
+                    '<button type="button" class="kr-viz-seg-btn" data-usmode="spread" onclick="switchUsMacroChartMode(\'spread\', this)">10Y-2Y차</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="kr-chart-box"><canvas id="chart-us-macro" aria-label="미국 M2 CPI 장단기 금리차 차트"></canvas></div>' +
+                '<div class="kr-viz-foot">' +
+                  '<span id="us-macro-chart-src">출처: 미 세인트루이스 연준(FRED · M2SL)</span>' +
+                  '<span>공식 거시 통계 · 종목 추천 0%</span>' +
+                '</div>' +
+              '</article>' +
+            '</div>' +
             '<div class="asset-tool-card">' +
               '<div class="asset-tool-head">' +
                 '<h3 class="asset-tool-title">해외주식 양도소득세(22%) · 환율 민감도 계산기</h3>' +
@@ -10450,11 +10490,13 @@
                   '<div class="asset-out-cell primary"><div class="asset-out-k">예상 양도소득세 (지방세 포함 22%)</div><div class="asset-out-v" id="us-out-tax">-</div></div>' +
                   '<div class="asset-out-cell"><div class="asset-out-k">세후 순수익</div><div class="asset-out-v" id="us-out-net">-</div></div>' +
                   '<div class="asset-out-cell"><div class="asset-out-k">환율 ±5% 변동 시 원화 영향</div><div class="asset-out-v" id="us-out-fx">-</div></div>' +
+                  '<div class="kr-isa-chart-wrap"><canvas id="chart-us-tax" aria-label="해외주식 양도세 및 환율 시나리오 차트"></canvas></div>' +
                   '<p class="asset-out-note" id="us-out-note"></p>' +
                 '</div>' +
               '</div>' +
             '</div>';
           calcUsCapTax();
+          renderUsEquityCharts();
         }
       } else if (sectorId === 'btc') {
         if (kickEl) kickEl.textContent = 'BITCOIN · GLOBAL M2 LIQUIDITY';
@@ -10698,7 +10740,7 @@
             },
             scales: {
               x: { grid: { display: false }, ticks: { font: { size: 10 }, color: '#8b95a1' } },
-              y: { grid: { color: '#f2f4f6' }, ticks: { font: { size: 10 }, color: '#6b7684', callback: function (v) { return v + '%'; } } }
+              y: { grid: { color: '#f2f4f6' }, ticks: { font: { size: 10 }, color: '#6b7684', callback: function (v) { return Number(v).toFixed(1) + '%'; } } }
             }
           }
         });
@@ -10762,6 +10804,214 @@
           ? '✓ 연간 실현 순수익 250만원 이하 구간으로 납부할 해외주식 양도소득세가 0원입니다.'
           : '과세표준 ' + fmt(taxable) + '만원 × 22% 적용 (매년 5월 종합소득세·양도세 신고 기간 납부). 손실 종목 손익통산으로 과표를 낮출 수 있습니다.';
       }
+      updateUsTaxChart(net, tax, Math.round((net + fxSwing) * 10) / 10, Math.max(0, Math.round((net - fxSwing) * 10) / 10));
+    }
+
+    var usRatesChartInst = null;
+    var usMacroChartInst = null;
+    var usTaxChartInst = null;
+    var usMacroChartMode = 'm2';
+
+    function updateUsTaxChart(net, tax, fxUp, fxDown) {
+      var canvas = document.getElementById('chart-us-tax');
+      if (!canvas || typeof Chart === 'undefined') return;
+      if (usTaxChartInst) { try { usTaxChartInst.destroy(); } catch (e) {} }
+      usTaxChartInst = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: ['세후 순수익', '양도세 22%', '환율 +5% 시', '환율 -5% 시'],
+          datasets: [{
+            data: [net, tax, fxUp, fxDown],
+            backgroundColor: ['#3182f6', '#f04452', '#03c75a', '#94a3b8'],
+            borderRadius: 6,
+            barThickness: 14
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: function (c) { return ' ' + Number(c.parsed.x).toLocaleString('ko-KR') + '만원'; } } }
+          },
+          scales: {
+            x: { beginAtZero: true, grid: { color: '#f2f4f6' }, ticks: { font: { size: 10 }, color: '#8b95a1', callback: function (v) { return v + '만'; } } },
+            y: { grid: { display: false }, ticks: { font: { size: 10, weight: '700' }, color: '#333d4b' } }
+          }
+        }
+      });
+    }
+
+    function renderUsEquityCharts(retryCount) {
+      if (typeof Chart === 'undefined') {
+        if ((retryCount || 0) < 6) {
+          setTimeout(function () { renderUsEquityCharts((retryCount || 0) + 1); }, 200);
+        }
+        return;
+      }
+      var uv = (macroData && macroData.us_equity_visual) ? macroData.us_equity_visual : null;
+      var ratesCanvas = document.getElementById('chart-us-rates');
+      if (ratesCanvas) {
+        var d10 = (uv && Array.isArray(uv.dgs10_12m) && uv.dgs10_12m.length) ? uv.dgs10_12m : [
+          { ym: '2026-01', val: 4.25 }, { ym: '2026-04', val: 4.40 }, { ym: '2026-08', val: 4.74 }, { ym: '2026-12', val: 5.08 }
+        ];
+        var fed = (uv && Array.isArray(uv.fed_12m) && uv.fed_12m.length) ? uv.fed_12m : [];
+        var fedMap = {};
+        fed.forEach(function (x) { fedMap[x.ym] = x.val; });
+        var labels = d10.map(function (x) { return String(x.ym || '').slice(2); });
+        var d10Vals = d10.map(function (x) { return Number(x.val || 0); });
+        var fedVals = d10.map(function (x) { return fedMap[x.ym] != null ? Number(fedMap[x.ym]) : null; });
+        if (usRatesChartInst) { try { usRatesChartInst.destroy(); } catch (e) {} }
+        var ctx = ratesCanvas.getContext('2d');
+        var grad = ctx.createLinearGradient(0, 0, 0, 200);
+        grad.addColorStop(0, 'rgba(240, 68, 82, 0.18)');
+        grad.addColorStop(1, 'rgba(240, 68, 82, 0.01)');
+        usRatesChartInst = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: labels,
+            datasets: [
+              { label: '미 국채 10Y (%)', data: d10Vals, borderColor: '#f04452', backgroundColor: grad, borderWidth: 2.3, fill: true, tension: 0.3, pointRadius: 2.8, pointBackgroundColor: '#ffffff', pointBorderColor: '#f04452', pointBorderWidth: 2 },
+              { label: '연준 기준금리 (%)', data: fedVals, borderColor: '#191f28', borderDash: [4, 4], borderWidth: 2, spanGaps: true, pointRadius: 2.5, fill: false }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { display: true, position: 'top', labels: { boxWidth: 10, font: { size: 10 }, color: '#4e5968' } },
+              tooltip: { callbacks: { label: function (c) { return ' ' + c.dataset.label + ': ' + Number(c.parsed.y).toFixed(2) + '%'; } } }
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { font: { size: 10 }, color: '#8b95a1', maxRotation: 0 } },
+              y: { grid: { color: '#f2f4f6' }, ticks: { font: { size: 10 }, color: '#6b7684', callback: function (v) { return v + '%'; } } }
+            }
+          }
+        });
+      }
+      renderUsMacroChart(usMacroChartMode);
+      calcUsCapTax();
+    }
+
+    function switchUsMacroChartMode(mode, btn) {
+      usMacroChartMode = mode || 'm2';
+      document.querySelectorAll('.kr-viz-seg-btn[data-usmode]').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-usmode') === usMacroChartMode);
+      });
+      renderUsMacroChart(usMacroChartMode);
+    }
+
+    function renderUsMacroChart(mode) {
+      var canvas = document.getElementById('chart-us-macro');
+      if (!canvas || typeof Chart === 'undefined') return;
+      var uv = (macroData && macroData.us_equity_visual) ? macroData.us_equity_visual : null;
+      var titleEl = document.getElementById('us-macro-chart-title');
+      var subEl = document.getElementById('us-macro-chart-sub');
+      var srcEl = document.getElementById('us-macro-chart-src');
+      if (usMacroChartInst) { try { usMacroChartInst.destroy(); } catch (e) {} }
+
+      var ctx = canvas.getContext('2d');
+      if (mode === 'cpi') {
+        if (titleEl) titleEl.textContent = '미국 소비자물가(CPI) 전년 대비 추이 (%)';
+        if (subEl) subEl.textContent = '연준 목표치(점선 2.0%) 대비 인플레이션 압력 추적';
+        if (srcEl) srcEl.textContent = '출처: 미 세인트루이스 연준(FRED · CPIAUCSL)';
+        var cpiArr = (uv && Array.isArray(uv.cpi_yoy_12m) && uv.cpi_yoy_12m.length) ? uv.cpi_yoy_12m : [
+          { ym: '2026-01', val: 3.10 }, { ym: '2026-05', val: 3.55 }, { ym: '2026-10', val: 4.08 }
+        ];
+        usMacroChartInst = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: cpiArr.map(function (x) { return String(x.ym || '').slice(2); }),
+            datasets: [
+              { label: '미 CPI YoY (%)', data: cpiArr.map(function (x) { return Number(x.val); }), borderColor: '#ea580c', backgroundColor: 'rgba(234,88,12,0.14)', borderWidth: 2.3, fill: true, tension: 0.3, pointRadius: 2.8 },
+              { label: '연준 목표(2.0%)', data: cpiArr.map(function () { return 2.0; }), borderColor: '#03c75a', borderDash: [5, 4], borderWidth: 1.5, pointRadius: 0, fill: false }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: { legend: { display: false }, tooltip: { callbacks: { label: function (c) { return ' ' + c.dataset.label + ': ' + Number(c.parsed.y).toFixed(2) + '%'; } } } },
+            scales: {
+              x: { grid: { display: false }, ticks: { font: { size: 10 }, color: '#8b95a1' } },
+              y: { grid: { color: '#f2f4f6' }, ticks: { font: { size: 10 }, color: '#6b7684', callback: function (v) { return Number(v).toFixed(1) + '%'; } } }
+            }
+          }
+        });
+        return;
+      }
+
+      if (mode === 'spread') {
+        if (titleEl) titleEl.textContent = '미 국채 10Y-2Y 장단기 금리차 (%p)';
+        if (subEl) subEl.textContent = '0%p(점선) 기준 장단기 역전·정상화 및 경기 사이클 신호';
+        if (srcEl) srcEl.textContent = '출처: 미 세인트루이스 연준(FRED · T10Y2Y)';
+        var spArr = (uv && Array.isArray(uv.spread_10y2y_12m) && uv.spread_10y2y_12m.length) ? uv.spread_10y2y_12m : [
+          { ym: '2026-01', val: 0.32 }, { ym: '2026-06', val: 0.55 }, { ym: '2026-12', val: 0.68 }
+        ];
+        usMacroChartInst = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: spArr.map(function (x) { return String(x.ym || '').slice(2); }),
+            datasets: [{
+              label: '10Y-2Y 금리차 (%p)',
+              data: spArr.map(function (x) { return Number(x.val); }),
+              backgroundColor: spArr.map(function (x) { return Number(x.val) >= 0 ? '#3182f6' : '#f04452'; }),
+              borderRadius: 6,
+              barThickness: 18
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false }, tooltip: { callbacks: { label: function (c) { return ' 10Y-2Y: ' + (c.parsed.y >= 0 ? '+' : '') + Number(c.parsed.y).toFixed(2) + '%p'; } } } },
+            scales: {
+              x: { grid: { display: false }, ticks: { font: { size: 10 }, color: '#8b95a1' } },
+              y: { grid: { color: '#f2f4f6' }, ticks: { font: { size: 10 }, color: '#6b7684', callback: function (v) { return Number(v).toFixed(2) + '%p'; } } }
+            }
+          }
+        });
+        return;
+      }
+
+      if (titleEl) titleEl.textContent = '미국 M2 광의통화 유동성 ($조)';
+      if (subEl) subEl.textContent = '글로벌 달러 유동성 확장 속도와 증시 하단 지지력';
+      if (srcEl) srcEl.textContent = '출처: 미 세인트루이스 연준(FRED · M2SL)';
+      var m2Arr = (uv && Array.isArray(uv.m2_12m) && uv.m2_12m.length) ? uv.m2_12m : [
+        { ym: '2026-01', val: 22.4 }, { ym: '2026-05', val: 22.9 }, { ym: '2026-10', val: 23.53 }
+      ];
+      var gradM2 = ctx.createLinearGradient(0, 0, 0, 200);
+      gradM2.addColorStop(0, 'rgba(3, 199, 90, 0.22)');
+      gradM2.addColorStop(1, 'rgba(3, 199, 90, 0.01)');
+      usMacroChartInst = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: m2Arr.map(function (x) { return String(x.ym || '').slice(2); }),
+          datasets: [{
+            label: '미국 M2 ($조)',
+            data: m2Arr.map(function (x) { return Number(x.val); }),
+            borderColor: '#03c75a',
+            backgroundColor: gradM2,
+            borderWidth: 2.4,
+            fill: true,
+            tension: 0.3,
+            pointRadius: 2.8,
+            pointBackgroundColor: '#ffffff',
+            pointBorderColor: '#03c75a',
+            pointBorderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false }, tooltip: { callbacks: { label: function (c) { return ' 미 M2: $' + Number(c.parsed.y).toFixed(2) + '조'; } } } },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { size: 10 }, color: '#8b95a1' } },
+            y: { grid: { color: '#f2f4f6' }, ticks: { font: { size: 10 }, color: '#6b7684', callback: function (v) { return '$' + Number(v).toFixed(1) + '조'; } } }
+          }
+        }
+      });
     }
 
     function calcBtcKimchiDca() {
