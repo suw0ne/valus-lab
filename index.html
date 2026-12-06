@@ -30,8 +30,8 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <!-- 검증된 공식 GitHub 오픈소스 라이브러리 (MIT/ISC/BSD · defer 비차단 로드) -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.css" />
-  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.js" defer></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
@@ -3677,80 +3677,119 @@
       position: relative;
       border-radius: 22px;
       overflow: hidden;
-      background: #e5e8eb;
-      box-shadow: 0 4px 20px rgba(25, 31, 40, 0.08);
-      min-height: 520px;
+      background: #f4f6f9;
+      border: 1px solid #e5e8eb;
+      box-shadow: 0 8px 28px rgba(25, 31, 40, 0.08);
+      min-height: 540px;
     }
     #valus-leaflet-map {
       width: 100%;
-      height: 520px;
+      height: 540px;
       z-index: 1;
-    }
-    #valus-leaflet-map .leaflet-tile-pane {
-      filter: saturate(0.78) contrast(0.96) brightness(1.03);
     }
     .map-gtx-legend {
       position: absolute;
       left: 12px;
       bottom: 12px;
-      z-index: 450;
+      z-index: 10;
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
       background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
-      padding: 6px 10px;
-      border-radius: 10px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: #334155;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+      backdrop-filter: blur(10px);
+      padding: 7px 12px;
+      border-radius: 12px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #333d4b;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
     }
-    .map-gtx-legend span { display: inline-flex; align-items: center; gap: 4px; }
-    .gtx-dot { width: 8px; height: 8px; border-radius: 999px; display: inline-block; }
-    /* 호갱노노식 가격·안전마진 말풍선 마커 */
-    .valus-pin-wrap { background: transparent !important; border: 0 !important; }
+    .map-gtx-legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .gtx-line-sw { width: 14px; height: 4px; border-radius: 99px; display: inline-block; }
+    /* 호갱노노식 깔끔한 2단 가격·안전마진 말풍선 마커 (MapLibre native bottom anchor) */
     .valus-pin {
       position: relative;
       display: inline-flex;
       flex-direction: column;
       align-items: center;
-      min-width: 92px;
-      padding: 6px 10px 7px;
+      min-width: 86px;
+      padding: 5px 10px 6px;
       border-radius: 12px;
       background: #191f28;
       color: #ffffff;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.28);
-      border: 2px solid #ffffff;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.24);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
       font-family: var(--font-sans);
       text-align: center;
       cursor: pointer;
       white-space: nowrap;
-      transform: translate(-50%, -100%);
+      margin-bottom: 7px;
       transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 150ms ease;
     }
     .valus-pin.pin-hot { background: linear-gradient(135deg, #3182f6 0%, #1b64da 100%); }
-    .valus-pin.pin-warn { background: linear-gradient(135deg, #f04452 0%, #c81e2b 100%); }
+    .valus-pin.pin-warn { background: linear-gradient(135deg, #f04452 0%, #d92d3b 100%); }
     .valus-pin.pin-selected {
-      transform: translate(-50%, -106%) scale(1.08);
-      box-shadow: 0 10px 24px rgba(49, 130, 246, 0.45);
+      transform: scale(1.1);
+      box-shadow: 0 10px 26px rgba(49, 130, 246, 0.44);
       border-color: #fde68a;
-      z-index: 999 !important;
     }
     .valus-pin::after {
       content: '';
       position: absolute;
       left: 50%;
-      bottom: -7px;
+      bottom: -6px;
       transform: translateX(-50%);
       width: 0;
       height: 0;
-      border-left: 6px solid transparent;
-      border-right: 6px solid transparent;
-      border-top: 7px solid #191f28;
+      border-left: 5.5px solid transparent;
+      border-right: 5.5px solid transparent;
+      border-top: 6px solid #191f28;
     }
     .valus-pin.pin-hot::after { border-top-color: #1b64da; }
-    .valus-pin.pin-warn::after { border-top-color: #c81e2b; }
+    .valus-pin.pin-warn::after { border-top-color: #d92d3b; }
+    .map-ext-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .map-ext-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 10px 10px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .map-ext-btn.kakao { background: #fee500; color: #191f28; }
+    .map-ext-btn.naver { background: #e8f8ee; color: #039c4d; }
+    .map-mode-pill {
+      display: inline-flex;
+      background: #e5e8eb;
+      padding: 3px;
+      border-radius: 999px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .map-mode-btn {
+      border: 0;
+      background: transparent;
+      color: #4e5968;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .map-mode-btn.active {
+      background: #ffffff;
+      color: #191f28;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+    }
     .valus-pin-name {
       font-size: 0.68rem;
       font-weight: 700;
@@ -4057,6 +4096,10 @@
             <button type="button" class="map-chip" data-region="local" onclick="flyValusMapRegion('local', this)">세종·지방</button>
           </div>
           <div class="map-chip-row" role="group" aria-label="단지 필터 및 GTX 노선">
+            <div class="map-mode-pill" role="group" aria-label="표시 수치 전환">
+              <button type="button" class="map-mode-btn active" id="btn-mode-margin" onclick="setValusMapMode('margin')">안전마진</button>
+              <button type="button" class="map-mode-btn" id="btn-mode-cost" onclick="setValusMapMode('cost')">분양원가</button>
+            </div>
             <button type="button" class="map-chip gtx-chip active" id="btn-toggle-gtx" onclick="toggleGtxOverlay(this)">GTX 노선 ON</button>
             <button type="button" class="map-chip active" data-mfilter="all" onclick="setValusMapFilter('all', this)">전체</button>
             <button type="button" class="map-chip" data-mfilter="hot" onclick="setValusMapFilter('hot', this)">+1억↑</button>
@@ -4067,11 +4110,11 @@
 
         <div class="map-stage-grid">
           <div class="map-canvas-shell">
-            <div id="valus-leaflet-map" aria-label="청약 안전마진 인터랙티브 지도"></div>
+            <div id="valus-leaflet-map" aria-label="청약 안전마진 인터랙티브 벡터 지도"></div>
             <div class="map-gtx-legend" id="map-gtx-legend">
-              <span><i class="gtx-dot" style="background:#7c3aed;"></i>GTX-A</span>
-              <span><i class="gtx-dot" style="background:#059669;"></i>GTX-B</span>
-              <span><i class="gtx-dot" style="background:#d97706;"></i>GTX-C</span>
+              <span><i class="gtx-line-sw" style="background:#9A6292;"></i>GTX-A</span>
+              <span><i class="gtx-line-sw" style="background:#0052A4;"></i>GTX-B</span>
+              <span><i class="gtx-line-sw" style="background:#8B572A;"></i>GTX-C</span>
             </div>
           </div>
 
@@ -4079,7 +4122,7 @@
             <div>
               <span class="portal-live-pill" id="md-platform">청약홈 · 전용 84㎡</span>
               <h3 id="md-name" style="margin:10px 0 4px; font-size:1.18rem; color:#191f28;">단지를 선택해 주세요</h3>
-              <p id="md-region" style="margin:0 0 14px; font-size:0.84rem; color:#6b7684;">지도 위 말풍선 핀이나 아래 목록을 누르면 상세 수치가 표시돼요.</p>
+              <p id="md-region" style="margin:0 0 14px; font-size:0.84rem; color:#6b7684;">지도 위 가격 말풍선을 누르면 상세 수치가 바로 열려요.</p>
               <div class="map-detail-kpis">
                 <div class="map-kpi-cell"><div class="k">공고 분양가</div><div class="v" id="md-sale">-</div></div>
                 <div class="map-kpi-cell"><div class="k">실질 총원가(세·옵션)</div><div class="v" id="md-cost">-</div></div>
@@ -4090,14 +4133,18 @@
             </div>
             <div style="display:flex; flex-direction:column; gap:8px;">
               <button type="button" class="btn-result-primary" style="flex:none; width:100%; height:auto; padding:13px 16px;" onclick="openMapComplexInCalculator()">내 현금·연봉 대입 계산하기 →</button>
-              <a href="./pro/#vault" style="width:100%; text-align:center; background:#f2f4f6; color:#191f28; text-decoration:none; display:block; padding:12px 14px; border-radius:12px; font-weight:700; font-size:0.86rem;">중도금 이자·하락장 방어선 보기 (네프콘/PRO)</a>
+              <div class="map-ext-links">
+                <a id="md-kakao-link" href="https://map.kakao.com/" target="_blank" rel="noopener noreferrer" class="map-ext-btn kakao">카카오맵·로드뷰 ↗</a>
+                <a id="md-naver-link" href="https://map.naver.com/" target="_blank" rel="noopener noreferrer" class="map-ext-btn naver">네이버지도 ↗</a>
+              </div>
+              <a href="./pro/#vault" style="width:100%; text-align:center; background:#f2f4f6; color:#191f28; text-decoration:none; display:block; padding:11px 14px; border-radius:12px; font-weight:700; font-size:0.84rem;">중도금 이자·하락장 방어선 보기 (네프콘/PRO)</a>
             </div>
           </aside>
         </div>
 
         <div class="map-quick-list" id="map-quick-list" aria-label="지도 표시 단지 빠른 선택 목록"></div>
         <p style="margin:14px 0 0; font-size:0.78rem; color:#6b7684; line-height:1.5;">
-          ※ 지도 데이터는 공공 청약홈·LH청약플러스 모집공고 및 국토부 공개 GTX 노선 거점과 OpenStreetMap/CARTO 오픈소스 지도를 기반으로 한 객관적 참고 지표이며, 특정 단지 청약·매수 권유가 아닙니다.
+          ※ 벡터 지도는 OpenFreeMap Positron(OpenStreetMap) 0원 오픈소스를 기반으로 하며, 실제 주변 로드뷰·실거래 상세는 카카오맵·네이버지도 공식 링크로 바로 연동됩니다. 특정 단지 청약·매수 권유가 아닙니다.
         </p>
         <aside class="ad-zone" data-ad-slot="valus-map-bottom" hidden aria-label="광고 영역"></aside>
       </div>
@@ -7592,16 +7639,17 @@
     });
 
     // =========================================================================
-    // v6.5 호갱노노 스타일 인터랙티브 청약·안전마진·GTX 지도 엔진 (Leaflet 100% 0원)
+    // v7.0 MapLibre GL JS 벡터 지도 (OpenFreeMap Positron + 곡선 GTX 노선도 + 호갱노노 핀)
     // =========================================================================
     var valusMapInst = null;
-    var valusMapMarkersLayer = null;
-    var valusGtxLayer = null;
+    var valusMapMarkers = [];
     var valusMapItems = [];
     var valusMapSelectedSlug = '';
     var valusMapFilter = 'all';
+    var valusMapMode = 'margin'; // 'margin' | 'cost'
     var valusGtxVisible = true;
     var valusMapCatalogLoaded = false;
+    var valusMapStyleReady = false;
 
     var COMPLEX_COORDS_BY_SLUG = {
       '202612-dh-banpo-124-84': [37.5046, 126.9936],
@@ -7628,36 +7676,69 @@
       ['부산', [35.1796, 129.0756]], ['대구', [35.8714, 128.6014]], ['서울', [37.5665, 126.9780]]
     ];
 
+    // 공식 GTX 브랜드 컬러(A 자주 #9A6292 · B 파랑 #0052A4 · C 브라운 #8B572A) + 환승 거점 표시
     var GTX_LINES = [
       {
-        name: 'GTX-A', color: '#7c3aed',
+        id: 'gtx-a', name: 'GTX-A', color: '#9A6292',
         stops: [
-          ['운정중앙', 37.717, 126.747], ['대곡', 37.631, 126.811], ['서울역', 37.554, 126.970],
-          ['삼성', 37.508, 127.063], ['수서', 37.487, 127.101], ['성남', 37.411, 127.126],
-          ['구성', 37.299, 127.105], ['화성(A종점)', 37.200, 127.095]
+          ['운정중앙', 37.717, 126.747, false], ['킨텍스', 37.666, 126.744, false],
+          ['대곡', 37.631, 126.811, false], ['연신내', 37.619, 126.921, false],
+          ['서울역', 37.554, 126.970, true], ['삼성', 37.508, 127.063, true],
+          ['수서', 37.487, 127.101, true], ['성남', 37.411, 127.126, false],
+          ['구성', 37.299, 127.105, false], ['화성(A종점)', 37.200, 127.095, false]
         ]
       },
       {
-        name: 'GTX-B', color: '#059669',
+        id: 'gtx-b', name: 'GTX-B', color: '#0052A4',
         stops: [
-          ['인천대입구', 37.386, 126.639], ['부평', 37.489, 126.724], ['부천종합운동장', 37.505, 126.797],
-          ['신도림', 37.508, 126.891], ['여의도', 37.521, 126.924], ['용산', 37.529, 126.964],
-          ['서울역', 37.554, 126.970], ['청량리', 37.580, 127.046], ['별내', 37.642, 127.126], ['마석', 37.652, 127.311]
+          ['인천대입구', 37.386, 126.639, false], ['인천시청', 37.456, 126.701, false],
+          ['부평', 37.489, 126.724, false], ['부천운동장', 37.505, 126.797, false],
+          ['신도림', 37.508, 126.891, false], ['여의도', 37.521, 126.924, true],
+          ['용산', 37.529, 126.964, true], ['서울역', 37.554, 126.970, true],
+          ['청량리', 37.580, 127.046, true], ['상봉', 37.596, 127.085, false],
+          ['별내', 37.642, 127.126, false], ['마석', 37.652, 127.311, false]
         ]
       },
       {
-        name: 'GTX-C', color: '#d97706',
+        id: 'gtx-c', name: 'GTX-C', color: '#8B572A',
         stops: [
-          ['덕정', 37.843, 127.061], ['의정부', 37.738, 127.045], ['창동', 37.653, 127.047],
-          ['청량리', 37.580, 127.046], ['삼성', 37.508, 127.063], ['양재', 37.484, 127.034],
-          ['정부과천청사', 37.426, 126.989], ['인덕원', 37.397, 126.976], ['금정', 37.372, 126.943], ['수원', 37.266, 127.000]
+          ['덕정', 37.843, 127.061, false], ['의정부', 37.738, 127.045, false],
+          ['창동', 37.653, 127.047, false], ['광운대', 37.623, 127.061, false],
+          ['청량리', 37.580, 127.046, true], ['왕십리', 37.561, 127.037, false],
+          ['삼성', 37.508, 127.063, true], ['양재', 37.484, 127.034, true],
+          ['과천청사', 37.426, 126.989, false], ['인덕원', 37.397, 126.976, false],
+          ['금정', 37.372, 126.943, false], ['수원', 37.266, 127.000, true]
         ]
       }
     ];
 
+    // Catmull-Rom 부드러운 철도 곡선 보간 (직선 꺾임 제거 -> 실제 지하철 노선도 곡률)
+    function buildSmoothRailCoords(stops, stepsPerSeg) {
+      var pts = stops.map(function (s) { return [s[2], s[1]]; }); // [lng, lat]
+      if (pts.length < 3) return pts;
+      var out = [];
+      var n = stepsPerSeg || 14;
+      for (var i = 0; i < pts.length - 1; i++) {
+        var p0 = pts[Math.max(0, i - 1)];
+        var p1 = pts[i];
+        var p2 = pts[i + 1];
+        var p3 = pts[Math.min(pts.length - 1, i + 2)];
+        for (var tIdx = 0; tIdx < n; tIdx++) {
+          var t = tIdx / n;
+          var t2 = t * t;
+          var t3 = t2 * t;
+          var x = 0.5 * ((2 * p1[0]) + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3);
+          var y = 0.5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3);
+          out.push([x, y]);
+        }
+      }
+      out.push(pts[pts.length - 1]);
+      return out;
+    }
+
     function resolveComplexCoord(item, idx) {
       if (item.slug && COMPLEX_COORDS_BY_SLUG[item.slug]) return COMPLEX_COORDS_BY_SLUG[item.slug];
-      const text = String((item.region || '') + ' ' + (item.complex_name || ''));
+      var text = String((item.region || '') + ' ' + (item.complex_name || ''));
       for (var i = 0; i < REGION_FALLBACK_COORDS.length; i++) {
         if (text.indexOf(REGION_FALLBACK_COORDS[i][0]) !== -1) {
           var base = REGION_FALLBACK_COORDS[i][1];
@@ -7683,26 +7764,138 @@
       return sign + fmt(absM) + '만';
     }
 
+    function applyKoreanVectorLabels(map) {
+      try {
+        var style = map.getStyle();
+        if (!style || !Array.isArray(style.layers)) return;
+        style.layers.forEach(function (layer) {
+          if (layer.type === 'symbol' && layer.layout && layer.layout['text-field']) {
+            map.setLayoutProperty(layer.id, 'text-field', [
+              'coalesce',
+              ['get', 'name:ko'],
+              ['get', 'name:nonlatin'],
+              ['get', 'name']
+            ]);
+          }
+        });
+      } catch (e) {}
+    }
+
+    function mountGtxVectorLayers(map) {
+      var lineFeatures = GTX_LINES.map(function (ln) {
+        return {
+          type: 'Feature',
+          properties: { name: ln.name, color: ln.color },
+          geometry: { type: 'LineString', coordinates: buildSmoothRailCoords(ln.stops, 16) }
+        };
+      });
+      var stationFeatures = [];
+      GTX_LINES.forEach(function (ln) {
+        ln.stops.forEach(function (st) {
+          stationFeatures.push({
+            type: 'Feature',
+            properties: { name: st[0], line: ln.name, color: ln.color, hub: st[3] ? 1 : 0 },
+            geometry: { type: 'Point', coordinates: [st[2], st[1]] }
+          });
+        });
+      });
+
+      if (!map.getSource('valus-gtx-lines')) {
+        map.addSource('valus-gtx-lines', {
+          type: 'geojson',
+          data: { type: 'FeatureCollection', features: lineFeatures }
+        });
+        // 지하철 노선도 스타일 흰색 외곽선(Casing) + 공식 GTX 컬러 실선(Core)
+        map.addLayer({
+          id: 'gtx-line-casing',
+          type: 'line',
+          source: 'valus-gtx-lines',
+          layout: { 'line-join': 'round', 'line-cap': 'round' },
+          paint: { 'line-color': '#ffffff', 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 5.5, 13, 9], 'line-opacity': 0.92 }
+        });
+        map.addLayer({
+          id: 'gtx-line-core',
+          type: 'line',
+          source: 'valus-gtx-lines',
+          layout: { 'line-join': 'round', 'line-cap': 'round' },
+          paint: { 'line-color': ['get', 'color'], 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 2.8, 13, 5], 'line-opacity': 0.92 }
+        });
+      }
+
+      if (!map.getSource('valus-gtx-stations')) {
+        map.addSource('valus-gtx-stations', {
+          type: 'geojson',
+          data: { type: 'FeatureCollection', features: stationFeatures }
+        });
+        map.addLayer({
+          id: 'gtx-station-dots',
+          type: 'circle',
+          source: 'valus-gtx-stations',
+          paint: {
+            'circle-radius': ['case', ['==', ['get', 'hub'], 1], 5.5, 4],
+            'circle-color': '#ffffff',
+            'circle-stroke-color': ['get', 'color'],
+            'circle-stroke-width': ['case', ['==', ['get', 'hub'], 1], 3, 2.2]
+          }
+        });
+        map.addLayer({
+          id: 'gtx-station-labels',
+          type: 'symbol',
+          source: 'valus-gtx-stations',
+          minzoom: 9.6,
+          layout: {
+            'text-field': ['get', 'name'],
+            'text-font': ['Noto Sans Bold'],
+            'text-size': ['case', ['==', ['get', 'hub'], 1], 11.5, 10],
+            'text-offset': [0, 1.05],
+            'text-anchor': 'top',
+            'text-optional': true
+          },
+          paint: {
+            'text-color': '#191f28',
+            'text-halo-color': '#ffffff',
+            'text-halo-width': 2
+          }
+        });
+      }
+      setGtxLayerVisibility(valusGtxVisible);
+    }
+
+    function setGtxLayerVisibility(vis) {
+      if (!valusMapInst || !valusMapStyleReady) return;
+      var v = vis ? 'visible' : 'none';
+      ['gtx-line-casing', 'gtx-line-core', 'gtx-station-dots', 'gtx-station-labels'].forEach(function (id) {
+        if (valusMapInst.getLayer(id)) valusMapInst.setLayoutProperty(id, 'visibility', v);
+      });
+    }
+
     function initValusMap() {
       var mapEl = document.getElementById('valus-leaflet-map');
-      if (!mapEl || typeof L === 'undefined') {
-        setTimeout(function () { if (activeViewName === 'map' && typeof L !== 'undefined') initValusMap(); }, 250);
+      if (!mapEl || typeof maplibregl === 'undefined') {
+        setTimeout(function () { if (activeViewName === 'map' && typeof maplibregl !== 'undefined') initValusMap(); }, 250);
         return;
       }
 
       if (!valusMapInst) {
-        valusMapInst = L.map(mapEl, { zoomControl: true, scrollWheelZoom: true }).setView([37.44, 127.02], 10);
-        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-          attribution: '&copy; OpenStreetMap contributors',
-          maxZoom: 18
-        }).addTo(valusMapInst);
-        valusMapMarkersLayer = L.layerGroup().addTo(valusMapInst);
-        valusGtxLayer = L.layerGroup().addTo(valusMapInst);
-        drawGtxOverlay();
+        valusMapInst = new maplibregl.Map({
+          container: mapEl,
+          style: 'https://tiles.openfreemap.org/styles/positron',
+          center: [127.01, 37.45],
+          zoom: 9.6,
+          maxZoom: 17,
+          minZoom: 6.5,
+          attributionControl: true
+        });
+        valusMapInst.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+        valusMapInst.on('style.load', function () {
+          valusMapStyleReady = true;
+          applyKoreanVectorLabels(valusMapInst);
+          mountGtxVectorLayers(valusMapInst);
+        });
       }
 
       setTimeout(function () {
-        if (valusMapInst) valusMapInst.invalidateSize();
+        if (valusMapInst) valusMapInst.resize();
       }, 120);
 
       if (!valusMapCatalogLoaded) {
@@ -7725,25 +7918,6 @@
       }
     }
 
-    function drawGtxOverlay() {
-      if (!valusGtxLayer || typeof L === 'undefined') return;
-      valusGtxLayer.clearLayers();
-      if (!valusGtxVisible) return;
-      GTX_LINES.forEach(function (line) {
-        var latlngs = line.stops.map(function (s) { return [s[1], s[2]]; });
-        L.polyline(latlngs, { color: line.color, weight: 3.2, opacity: 0.72, dashArray: '6 5' }).addTo(valusGtxLayer);
-        line.stops.forEach(function (st) {
-          L.circleMarker([st[1], st[2]], {
-            radius: 4.5,
-            color: '#ffffff',
-            weight: 1.5,
-            fillColor: line.color,
-            fillOpacity: 0.95
-          }).bindTooltip(line.name + ' ' + st[0], { direction: 'top', offset: [0, -4] }).addTo(valusGtxLayer);
-        });
-      });
-    }
-
     function toggleGtxOverlay(btn) {
       valusGtxVisible = !valusGtxVisible;
       if (btn) {
@@ -7752,7 +7926,16 @@
       }
       var leg = document.getElementById('map-gtx-legend');
       if (leg) leg.style.display = valusGtxVisible ? 'flex' : 'none';
-      drawGtxOverlay();
+      setGtxLayerVisibility(valusGtxVisible);
+    }
+
+    function setValusMapMode(mode) {
+      valusMapMode = mode === 'cost' ? 'cost' : 'margin';
+      var mBtn = document.getElementById('btn-mode-margin');
+      var cBtn = document.getElementById('btn-mode-cost');
+      if (mBtn) mBtn.classList.toggle('active', valusMapMode === 'margin');
+      if (cBtn) cBtn.classList.toggle('active', valusMapMode === 'cost');
+      renderValusMapMarkers();
     }
 
     function flyValusMapRegion(regionKey, btn) {
@@ -7760,13 +7943,13 @@
       if (btn) btn.classList.add('active');
       if (!valusMapInst) return;
       var presets = {
-        metro: [[37.44, 127.02], 10],
-        seoul: [[37.53, 126.99], 12],
-        gyeonggi: [[37.42, 127.00], 10],
-        local: [[36.53, 127.33], 12]
+        metro: { center: [127.01, 37.45], zoom: 9.6 },
+        seoul: { center: [126.99, 37.53], zoom: 11.4 },
+        gyeonggi: { center: [127.00, 37.40], zoom: 9.4 },
+        local: { center: [127.335, 36.527], zoom: 11.8 }
       };
       var p = presets[regionKey] || presets.metro;
-      valusMapInst.flyTo(p[0], p[1], { duration: 0.6 });
+      valusMapInst.flyTo({ center: p.center, zoom: p.zoom, speed: 1.4 });
     }
 
     function setValusMapFilter(filterKey, btn) {
@@ -7786,29 +7969,40 @@
     }
 
     function renderValusMapMarkers() {
-      if (!valusMapMarkersLayer || typeof L === 'undefined') return;
-      valusMapMarkersLayer.clearLayers();
+      if (!valusMapInst || typeof maplibregl === 'undefined') return;
+      valusMapMarkers.forEach(function (mk) { mk.remove(); });
+      valusMapMarkers = [];
       var list = getFilteredMapItems();
 
       list.forEach(function (it) {
         var margin = Number(it.margin_man || 0);
         var cls = margin >= 10000 ? 'pin-hot' : (margin < 0 ? 'pin-warn' : '');
         if (it.slug === valusMapSelectedSlug) cls += ' pin-selected';
-        var iconHtml =
-          '<div class="valus-pin ' + cls + '">' +
-            '<span class="valus-pin-name">' + escapeHtml(shortComplexLabel(it.complex_name)) + ' · ' + escapeHtml(it.area_sqm || 84) + '㎡</span>' +
-            '<span class="valus-pin-val">' + fmtMapMarginShort(margin) + '</span>' +
-          '</div>';
-        var marker = L.marker(it._coord, {
-          icon: L.divIcon({
-            className: 'valus-pin-wrap',
-            html: iconHtml,
-            iconSize: [0, 0],
-            iconAnchor: [0, 0]
-          })
+        var valTxt = valusMapMode === 'cost'
+          ? (Number(it.total_cost_man || 0) / 10000).toFixed(1) + '억'
+          : fmtMapMarginShort(margin);
+
+        var root = document.createElement('div');
+        root.className = 'valus-marker-root';
+        if (it.slug === valusMapSelectedSlug) root.style.zIndex = '20';
+
+        var el = document.createElement('button');
+        el.type = 'button';
+        el.className = 'valus-pin ' + cls;
+        el.setAttribute('aria-label', it.complex_name + ' ' + valTxt);
+        el.innerHTML =
+          '<span class="valus-pin-name">' + escapeHtml(shortComplexLabel(it.complex_name)) + ' · ' + escapeHtml(it.area_sqm || 84) + '㎡</span>' +
+          '<span class="valus-pin-val">' + escapeHtml(valTxt) + '</span>';
+        el.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          selectValusMapComplex(it.slug, true);
         });
-        marker.on('click', function () { selectValusMapComplex(it.slug, true); });
-        marker.addTo(valusMapMarkersLayer);
+        root.appendChild(el);
+
+        var marker = new maplibregl.Marker({ element: root, anchor: 'bottom' })
+          .setLngLat([it._coord[1], it._coord[0]])
+          .addTo(valusMapInst);
+        valusMapMarkers.push(marker);
       });
 
       var quickEl = document.getElementById('map-quick-list');
@@ -7854,8 +8048,19 @@
       document.getElementById('md-note').textContent =
         '비교 기준: ' + (item.comp_note || '인근 유사 단지 실거래가') + ' · 확장/옵션 추정 ' + fmt(item.option_est_man || 0) + '만 원 · 취득세 추정 ' + fmt(item.tax_total_man || 0) + '만 원 반영';
 
+      // 카카오맵·로드뷰 & 네이버지도 공식 딥링크 즉시 갱신
+      var cleanQ = String(item.complex_name || '').replace(/\(.*?\)/g, '').trim();
+      var kLink = document.getElementById('md-kakao-link');
+      var nLink = document.getElementById('md-naver-link');
+      if (kLink && item._coord) {
+        kLink.href = 'https://map.kakao.com/link/map/' + encodeURIComponent(cleanQ) + ',' + item._coord[0] + ',' + item._coord[1];
+      }
+      if (nLink) {
+        nLink.href = 'https://map.naver.com/v5/search/' + encodeURIComponent(cleanQ);
+      }
+
       if (shouldFly && valusMapInst && item._coord) {
-        valusMapInst.flyTo(item._coord, 12, { duration: 0.55 });
+        valusMapInst.flyTo({ center: [item._coord[1], item._coord[0]], zoom: 11.8, speed: 1.4 });
       }
       renderValusMapMarkers();
     }
