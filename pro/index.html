@@ -1388,6 +1388,84 @@
     .ad-zone { margin: 22px 0; min-height: 90px; text-align: center; }
     .ad-zone[hidden] { display: none !important; }
     .ad-zone-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; color: #8b95a1; margin-bottom: 6px; }
+    /* v7.5 기관급 신뢰성 바 & 4대 리서치 검증 원칙 */
+    .pro-trust-strip {
+      background: #ffffff;
+      border-bottom: 1px solid #e5e8eb;
+      padding: 13px 0;
+    }
+    .pro-trust-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+    }
+    .pro-trust-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+    .pro-trust-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #0f766e;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+    .pro-trust-orgs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pro-trust-org {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #475569;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      padding: 3px 9px;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
+    .governance-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 22px 20px;
+      margin-bottom: 24px;
+    }
+    .governance-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .gov-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 15px;
+    }
+    .gov-item strong {
+      display: block;
+      font-size: 0.86rem;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+    .gov-item p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: #475569;
+      line-height: 1.55;
+    }
+    @media (max-width: 720px) {
+      .governance-grid { grid-template-columns: 1fr; }
+    }
     @media (hover: hover) and (pointer: fine) {
       .proof-card:hover, .plan-card:hover, .report-card:hover {
         transform: translateY(-2px);
@@ -1435,15 +1513,15 @@
           <div class="masthead-copy">
             <div class="eyebrow">
               <span class="live-dot" aria-hidden="true"></span>
-              <span id="meta-updated">하루 196원 · 월 5,900원 · 언제든 해지</span>
+              <span id="meta-updated">공공 공고·실거래가 검증 리서치 · 네이버 프리미엄콘텐츠 공식 발행</span>
             </div>
-            <h1>분양가만 보고 청약 넣으면, 숨은 돈 5천만 원에 막혀요</h1>
+            <h1>공고 분양가 너머, 숨은 취득원가와 잔금 DSR까지 검증합니다</h1>
             <p class="masthead-sub">
-              이번 주 청약홈·LH 7개 단지의 진짜 안전마진, 입주 전날 낼 중도금 이자, 하락장 방어선과 계약서 복붙 특약 12선까지 10초 만에 확인하세요.
+              한국부동산원 청약홈·LH청약플러스 모집공고와 국토부 실거래가를 대조해 중도금 후불이자, 하락(-10%) 세후 순자산, 연봉별 DSR 통과 여부를 객관적 수치로 제공합니다.
             </p>
             <div class="masthead-cta">
-              <button type="button" class="btn-primary" id="btn-open-sample" onclick="openFreeSample()">실제 리포트 1편 무료로 먼저 보기</button>
-              <a href="#pricing-cards" class="btn-gold" onclick="switchProView('pricing'); setTimeout(function(){ var el=document.getElementById('pricing-grid'); if(el) el.scrollIntoView({behavior:'smooth'}); }, 60); return false;">월 5,900원으로 전체 열기 →</a>
+              <button type="button" class="btn-primary" id="btn-open-sample" onclick="openFreeSample()">검증 샘플 리포트 1편 전문 열람</button>
+              <a href="#pricing-cards" class="btn-gold" onclick="switchProView('pricing'); setTimeout(function(){ var el=document.getElementById('pricing-grid'); if(el) el.scrollIntoView({behavior:'smooth'}); }, 60); return false;">네이버 프리미엄콘텐츠 구독 안내 →</a>
             </div>
           </div>
         </div>
@@ -1469,28 +1547,45 @@
       </div>
     </section>
 
-    <!-- PRO 5대 집중 워크스페이스 전환 바 -->
-    <div class="pro-view-bar" role="tablist" aria-label="VALUS PRO 메뉴 전환">
-      <div class="container">
-        <div class="pro-view-tabs">
-          <button type="button" class="pro-vtab active" role="tab" aria-selected="true" data-pv="pricing" onclick="switchProView('pricing')">★ 무료 vs PRO 혜택·요금제</button>
-          <button type="button" class="pro-vtab" role="tab" aria-selected="false" data-pv="screener" onclick="switchProView('screener')">전 단지 1초 스크리너</button>
-          <button type="button" class="pro-vtab" role="tab" aria-selected="false" data-pv="vault" onclick="switchProView('vault')">청약 심층 볼트</button>
-          <button type="button" class="pro-vtab" role="tab" aria-selected="false" data-pv="playbooks" onclick="switchProView('playbooks')">실전 특약 12선·플레이북</button>
-          <button type="button" class="pro-vtab" role="tab" aria-selected="false" data-pv="bundle" onclick="switchProView('bundle')">위클리 브리핑 · 엑셀 4종</button>
+    <!-- 공식 공공 데이터 검증 출처 바 (기관급 E-E-A-T) -->
+    <div class="pro-trust-strip" aria-label="공식 데이터 출처 및 결제 안전성">
+      <div class="container pro-trust-inner">
+        <span class="pro-trust-title">
+          <span class="pro-trust-dot" aria-hidden="true"></span>
+          공공 데이터 교차 검증 · 매수 권유 0% · 네이버페이 공식 결제
+        </span>
+        <div class="pro-trust-orgs">
+          <span class="pro-trust-org">국토부 실거래가</span>
+          <span class="pro-trust-org">한국부동산원 청약홈</span>
+          <span class="pro-trust-org">LH청약플러스</span>
+          <span class="pro-trust-org">금융위 DSR 3단계</span>
+          <span class="pro-trust-org">국세청 2026 세법</span>
         </div>
       </div>
     </div>
 
-    <!-- 뷰 A (기본): 실물 블러 미리보기 + 복붙 특약 맛보기 + 무료 vs PRO 명확한 비교 -->
+    <!-- PRO 5대 집중 워크스페이스 전환 바 -->
+    <div class="pro-view-bar" role="tablist" aria-label="VALUS PRO 메뉴 전환">
+      <div class="container">
+        <div class="pro-view-tabs">
+          <button type="button" class="pro-vtab active" role="tab" aria-selected="true" data-pv="pricing" onclick="switchProView('pricing')">리서치 개요 · 비교</button>
+          <button type="button" class="pro-vtab" role="tab" aria-selected="false" data-pv="screener" onclick="switchProView('screener')">전 단지 DSR 스크리너</button>
+          <button type="button" class="pro-vtab" role="tab" aria-selected="false" data-pv="vault" onclick="switchProView('vault')">청약 심층 볼트</button>
+          <button type="button" class="pro-vtab" role="tab" aria-selected="false" data-pv="playbooks" onclick="switchProView('playbooks')">계약 특약 · 플레이북</button>
+          <button type="button" class="pro-vtab" role="tab" aria-selected="false" data-pv="bundle" onclick="switchProView('bundle')">위클리 · 엑셀 4종</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 뷰 A (기본): 공공 데이터 검증 표본 + 복붙 특약 공개 + 무료 vs PRO 비교 -->
     <section id="pricing" class="block pro-view-active" data-pro-view="pricing">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="tag" style="margin-bottom:8px; display:inline-block;">이번 주 실전 분석 미리보기 · 보는 순간 왜 필요한지 바로 압니다</span>
-            <h2>구독하면 지금 바로 열리는 진짜 숫자</h2>
+            <span class="tag" style="margin-bottom:8px; display:inline-block;">2026.12 공공 공고 교차 검증 표본 · 원문 산출 모델 미리보기</span>
+            <h2>공고별 실질 취득원가 및 하방 리스크 검증 표본</h2>
             <p class="section-desc">
-              안전마진 1줄만 보고 청약하면 <strong>입주 전날 내야 할 중도금 이자 수천만 원과 잔금 대출 탈락</strong>을 놓칩니다. PRO에서 공개되는 실제 핵심 항목을 먼저 확인해 보세요.
+              단순 시세 차익뿐 아니라 <strong>입주 전 중도금 후불이자, 5년 보유비용(TCO), 스트레스 5.7% DSR 통과 기준</strong>까지 동일 공식으로 산출합니다. 아래 표본에서 분석 구조를 직접 확인하세요.
             </p>
           </div>
         </div>
@@ -1506,7 +1601,7 @@
                 하락(-10%) 시 세후 순자산: +5억 1,200만원<br/>
                 필요 최소 연봉 (DSR 5.7%): 2억 4,500만원
               </div>
-              <button type="button" class="proof-lock-chip" onclick="switchProView('vault')">🔒 숨은 비용·DSR 커트라인 열기</button>
+              <button type="button" class="proof-lock-chip" onclick="switchProView('vault')">심층 현금흐름·DSR 기준 확인 ›</button>
             </div>
           </article>
 
@@ -1520,7 +1615,7 @@
                 5년 보유 총소유비용(TCO): 10억 1,400만원<br/>
                 손익분기 매도가 기준선: 9억 4,200만원
               </div>
-              <button type="button" class="proof-lock-chip" onclick="switchProView('vault')">🔒 역전세·손실 방어선 열기</button>
+              <button type="button" class="proof-lock-chip" onclick="switchProView('vault')">역전세(-10%)·손익분기선 확인 ›</button>
             </div>
           </article>
 
@@ -1534,7 +1629,7 @@
                 중도금 이자 후불 추정액: 1,980만원<br/>
                 실거주 vs 전세 세팅 현금 차이: 6,500만원
               </div>
-              <button type="button" class="proof-lock-chip" onclick="switchProView('screener')">🔒 내 연봉 통과 여부 1초 판정</button>
+              <button type="button" class="proof-lock-chip" onclick="switchProView('screener')">연봉별 DSR 통과 판정 보기 ›</button>
             </div>
           </article>
         </div>
@@ -1556,26 +1651,26 @@
               [특약 #03] 잔금일 주담대 스트레스 DSR 한도 미달 시 해지 보호 조항…<br/>
               [특약 #04~12] 누수·결로 6개월 하자담보 · 근저당 말소 동시이행 · 매수인 권리보호 9종
             </div>
-            <button type="button" class="proof-lock-chip" onclick="switchProView('playbooks')">🔒 나머지 11개 복붙 특약 전체 보기</button>
+            <button type="button" class="proof-lock-chip" onclick="switchProView('playbooks')">나머지 11개 표준 특약 보기 ›</button>
           </div>
         </div>
 
         <div class="section-head" style="margin-top:8px;">
           <div>
-            <h2>무료 버전 vs VALUS PRO, 한눈에 비교</h2>
+            <h2>무료 웹사이트 vs 네이버 프리미엄콘텐츠(VALUS PRO)</h2>
             <p class="section-desc">
-              커피 1잔 값(월 5,900원)으로 정가 <strong>81,600원 엑셀 4종</strong>과 <strong>매주 자동 갱신되는 청약·특약·스크리너</strong>를 모두 쓰실 수 있어요.
+              본 웹사이트의 모든 계산기와 기본 브리핑은 평생 무료로 제공되며, 심층 데이터 볼트와 4종 엑셀 모델은 <strong>네이버 프리미엄콘텐츠 공식 구독(네이버페이 안심 결제)</strong>을 통해 투명하게 운영됩니다.
             </p>
           </div>
         </div>
 
-        <div class="pro-chart-showcase" aria-label="PRO 3대 시나리오 세후 순자산 차트 미리보기">
+        <div class="pro-chart-showcase" aria-label="5년 총소유비용 및 거시 시나리오 비교 모델">
           <div class="pro-chart-head">
             <div>
-              <span class="tag" style="background:rgba(229,197,123,0.16); color:#f3dba0; margin-bottom:6px; display:inline-block;">PRO 전용 시각 분석 · Chart.js 실시간 차트</span>
-              <h3 style="margin:0; font-size:1.08rem; color:#ffffff;">같은 청약도 하락장(-10%)에 들어가면 순자산 격차가 11억까지 벌어져요</h3>
+              <span class="tag" style="background:rgba(229,197,123,0.16); color:#f3dba0; margin-bottom:6px; display:inline-block;">5년 총소유비용(TCO) · 거시 시나리오 비교 모델</span>
+              <h3 style="margin:0; font-size:1.08rem; color:#ffffff;">입지·원가에 따라 하락(-10%) 시나리오 세후 순자산 편차가 크게 달라집니다</h3>
             </div>
-            <button type="button" class="btn-primary" style="padding:9px 14px; font-size:0.82rem;" onclick="openFreeSample()">샘플 전체 차트 열어보기</button>
+            <button type="button" class="btn-primary" style="padding:9px 14px; font-size:0.82rem;" onclick="openFreeSample()">검증 샘플 전문 열람</button>
           </div>
           <div class="pro-chart-wrap">
             <canvas id="chart-pro-teaser"></canvas>
@@ -1607,18 +1702,41 @@
             <h3 style="font-size:1.2rem; margin:0; color:#ffffff;">VALUS PRO 멤버십 볼트</h3>
             <div class="tier-price">월 ₩5,900 <span style="font-size:0.85rem; font-weight:600; color:#cbd5e1;">(단건 ₩2,900 · 연 ₩59,000)</span></div>
             <ul class="tier-list">
-              <li>★ <strong>전 단지 1초 자동 스크리너</strong> (현금·연봉 1회 입력 → 전 공고 일괄 판정)</li>
-              <li>★ <strong>기관급 5년 TCO 심층 볼트</strong> (중도금 후불이자·12억 초과 양도세·역전세 -10% 비교)</li>
-              <li>★ <strong>하락(-10%)·보합·상승(+10%) 3대 시나리오</strong> 세후 순자산·ROE·하방 방어선</li>
-              <li>★ <strong>실전 방어 플레이북 3종</strong> (계약서 복붙 특약 12선 · 청약 함정 10선 · 연말정산 198만)</li>
-              <li>★ <strong>매주 일요일 위클리 머니 브리핑</strong> + 안전마진 TOP 순위표 자동 갱신</li>
-              <li>★ <strong>정가 ₩81,600 상당 엑셀 4종(752개 자동수식)</strong> 전원 무료 포함</li>
+              <li>✓ <strong>전 단지 DSR 자동 스크리너</strong> (현금·연봉 1회 입력 → 전 공고 일괄 판정)</li>
+              <li>✓ <strong>5년 총소유비용(TCO) 심층 볼트</strong> (중도금 후불이자·12억 초과 양도세·역전세 -10% 비교)</li>
+              <li>✓ <strong>하락(-10%)·보합·상승(+10%) 3대 시나리오</strong> 세후 순자산·ROE·하방 방어선</li>
+              <li>✓ <strong>실전 방어 플레이북 3종</strong> (표준 특약 12선 · 청약 자금 점검 10선 · 연말정산 실행표)</li>
+              <li>✓ <strong>매주 일요일 위클리 머니 브리핑</strong> + 안전마진 순위표 정기 갱신</li>
+              <li>✓ <strong>오프라인 실무 엑셀 4종(752개 자동수식)</strong> 구독자 전원 제공</li>
             </ul>
             <div style="margin-top:18px; display:flex; flex-wrap:wrap; gap:10px;">
-              <button type="button" class="btn-primary" onclick="openFreeSample()">PRO 심층 샘플 1편 먼저 보기</button>
+              <button type="button" class="btn-primary" onclick="openFreeSample()">검증 샘플 1편 먼저 확인</button>
               <button type="button" class="btn-gold" onclick="switchProView('screener')">스크리너 체험하기 →</button>
             </div>
           </article>
+        </div>
+
+        <div class="governance-card" aria-label="밸루스 랩 리서치 검증 및 편집 원칙">
+          <span class="tag" style="margin-bottom:6px; display:inline-block;">RESEARCH GOVERNANCE · 검증 및 편집 원칙</span>
+          <h3 style="margin:4px 0 0; font-size:1.08rem; color:#0f172a;">밸루스 랩 리서치가 지키는 4가지 객관성 기준</h3>
+          <div class="governance-grid">
+            <div class="gov-item">
+              <strong>01. 공공 공고·실거래가 원본 대조</strong>
+              <p>모든 분양가·옵션·비교 실거래가는 한국부동산원 청약홈, LH청약플러스 모집공고 및 국토부 실거래가 공개시스템 기준으로 산출합니다.</p>
+            </div>
+            <div class="gov-item">
+              <strong>02. 법정 세율·DSR 산출 공식 공개</strong>
+              <p>2026 스트레스 DSR 3단계(+1.50%p), 6~9억 선형 누진 취득세, 12억 초과 양도세 안분 및 원리금균등 PMT 공식을 투명하게 적용합니다.</p>
+            </div>
+            <div class="gov-item">
+              <strong>03. 특정 매물 권유 0% · 정치 중립 100%</strong>
+              <p>개별 단지·종목의 청약·매수를 권유하거나 수익을 확약하지 않으며, 상방 기대와 함께 하방(-10%)·역전세 리스크를 동등하게 표기합니다.</p>
+            </div>
+            <div class="gov-item">
+              <strong>04. 개인정보 미수집 · 네이버페이 공식 결제</strong>
+              <p>웹사이트 입력값은 외부 서버로 전송되지 않으며, 유료 구독 결제는 네이버 프리미엄콘텐츠(네이버페이) 공식 플랫폼에서만 안전하게 처리됩니다.</p>
+            </div>
+          </div>
         </div>
 
         <div class="compare-vs-wrap" id="compare-vs-wrap"></div>
@@ -1991,7 +2109,7 @@
       if (!catalogData) return;
       const st = catalogData.stats || {};
       const metaEl = document.getElementById('meta-updated');
-      if (metaEl) metaEl.textContent = '하루 196원 · 월 5,900원 · 언제든 해지';
+      if (metaEl) metaEl.textContent = '공공 공고·실거래가 검증 리서치 · 기준 ' + (catalogData.updated_at || '2026-12');
       document.getElementById('stat-reports').textContent = (st.total_reports || 0) + '개 단지';
       const avg = Number(st.avg_margin_man || 0);
       document.getElementById('stat-avg-margin').textContent = (avg >= 0 ? '+' : '-') + (Math.abs(avg) / 10000).toFixed(2) + '억';

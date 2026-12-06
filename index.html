@@ -3868,6 +3868,103 @@
       .map-canvas-shell { min-height: 390px; }
       #valus-leaflet-map { height: 390px; }
     }
+    /* v7.5 기관급 신뢰성(E-E-A-T) 공공 출처 바 & 산출 근거 공개 패널 */
+    .trust-source-bar {
+      width: 100%;
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid #e5e8eb;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      text-align: left;
+    }
+    .trust-source-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #191f28;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .trust-verified-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #0f766e;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+    .trust-org-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .trust-org-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #4e5968;
+      background: #f2f4f6;
+      padding: 4px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .methodology-details {
+      width: 100%;
+      margin-top: 14px;
+      background: #ffffff;
+      border: 1px solid #e5e8eb;
+      border-radius: 18px;
+      text-align: left;
+      overflow: hidden;
+    }
+    .methodology-details summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #191f28;
+    }
+    .methodology-details summary::-webkit-details-marker { display: none; }
+    .methodology-body {
+      padding: 0 18px 18px;
+      border-top: 1px solid #f2f4f6;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 14px;
+    }
+    .method-item {
+      background: #f9fafb;
+      border: 1px solid #eef1f4;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .method-item strong {
+      display: block;
+      font-size: 0.82rem;
+      color: #191f28;
+      margin-bottom: 4px;
+    }
+    .method-item p {
+      margin: 0;
+      font-size: 0.78rem;
+      color: #4e5968;
+      line-height: 1.55;
+    }
+    @media (max-width: 720px) {
+      .methodology-body { grid-template-columns: 1fr; }
+    }
     @media print {
       .toss-bottom-nav { display: none !important; }
     }
@@ -3932,11 +4029,25 @@
     <!-- 뷰 1: 홈 포털 허브 (토스 TDS 3대 워크스페이스 + ListRow 빠른 진입) -->
     <section id="slide-cover" class="slide slide-cover view-active" data-view="home" data-slide-title="홈">
       <div class="slide-inner cover-stage">
-        <div class="chapter-kicker">VALUS RESEARCH LAB · 2026</div>
-        <h1 class="cover-title">내 집과 자산, 숫자만 보면 쉬워져요</h1>
+        <div class="chapter-kicker">VALUS RESEARCH LAB · INDEPENDENT FINANCIAL RESEARCH</div>
+        <h1 class="cover-title">내 집과 자산, 공공 데이터로 정확히 검증합니다</h1>
         <p class="cover-sub">
-          복잡한 부동산·경제 소식과 대출·청약 계산을 필요한 화면만 골라 10초 만에 확인하세요. 회원가입 없이 브라우저에서만 계산돼요.
+          국토부 실거래가·청약홈·금융위 DSR 3단계 기준을 바탕으로 대출 한도, 청약 안전마진, 거시 시나리오를 투명한 공식으로 계산합니다. 회원가입과 서버 저장 없이 브라우저에서만 연산됩니다.
         </p>
+
+        <div class="trust-source-bar" aria-label="공식 공공 데이터 출처 및 검증 원칙">
+          <span class="trust-source-label">
+            <span class="trust-verified-dot" aria-hidden="true"></span>
+            공식 데이터 검증 기준 · 2026.12
+          </span>
+          <div class="trust-org-list">
+            <span class="trust-org-pill">국토교통부 실거래가</span>
+            <span class="trust-org-pill">한국부동산원 청약홈</span>
+            <span class="trust-org-pill">LH청약플러스</span>
+            <span class="trust-org-pill">금융위 스트레스 DSR 3단계</span>
+            <span class="trust-org-pill">국세청 2026 세법</span>
+          </div>
+        </div>
 
         <div class="portal-hub" role="navigation" aria-label="4대 핵심 워크스페이스 선택">
           <button type="button" class="portal-card" onclick="jumpToCategory('map')">
@@ -3945,10 +4056,10 @@
                 <span class="tds-icon amber" aria-hidden="true">
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="11" r="2.2" stroke="currentColor" stroke-width="2"/></svg>
                 </span>
-                <span class="portal-live-pill">호갱노노식 지도 · GTX</span>
+                <span class="portal-live-pill">실거래·GTX 벡터 지도</span>
               </div>
               <h2>청약·안전마진 지도로 보기</h2>
-              <p>지도 위 말풍선 핀으로 청약홈·LH 단지별 안전마진과 GTX A·B·C 노선을 한눈에 비교해요.</p>
+              <p>지도 위 핀으로 청약홈·LH 단지별 안전마진과 GTX A·B·C 노선, 카카오맵·네이버지도 주변 입지를 비교합니다.</p>
             </div>
             <span class="portal-go">지도 열기 ›</span>
           </button>
@@ -4065,12 +4176,37 @@
 
         <aside class="ad-zone" data-ad-slot="valus-home-mid" hidden aria-label="광고 영역"></aside>
 
-        <div class="pro-bridge-bar" style="width:100%; margin-top:22px; text-align:left; background:linear-gradient(135deg,#191f28 0%,#242e40 100%); border:1.5px solid rgba(212,175,100,0.45); color:#e2e8f0; box-shadow:0 12px 28px rgba(25,31,40,0.14); border-radius:22px; padding:22px 20px;">
-          <div>
-            <strong style="color:#fef3c7; display:block; font-size:1.05rem; margin-bottom:6px;">이 웹사이트는 100% 무료예요 · 심층 리포트는 네프콘에서</strong>
-            <span style="color:#cbd5e1; font-size:0.875rem; line-height:1.55;">청약 7곳 숨은 중도금 이자 · 하락장 방어선 · 계약서 복붙 특약 12선 · 엑셀 4종은 <strong style="color:#ffffff;">네이버 프리미엄콘텐츠(월 5,900원)</strong> 공식 채널에서 제공돼요.</span>
+        <details class="methodology-details">
+          <summary>
+            <span>산출 공식 · 데이터 출처 · 편집 독립성 원칙 확인하기</span>
+            <span style="font-size:0.78rem; color:#4e5968; font-weight:700;">투명성 공시 ›</span>
+          </summary>
+          <div class="methodology-body">
+            <div class="method-item">
+              <strong>01. 스트레스 DSR 3단계 · 원리금균등 표준 공식</strong>
+              <p>금융위원회 스트레스 DSR 3단계(+1.50%p) 가산금리를 적용해 연소득 40% 한도 내 최대 주담대와 월 원리금(PMT)을 역산합니다.</p>
+            </div>
+            <div class="method-item">
+              <strong>02. 2026 취득세·안전마진 실질 원가 산출</strong>
+              <p>공고 분양가에 확장·필수옵션 추정액과 6~9억 선형 누진 취득세·지방교육세(10%)·85㎡ 초과 농특세(0.2%)를 합산해 인근 실거래가와 대조합니다.</p>
+            </div>
+            <div class="method-item">
+              <strong>03. 서버 개인정보 미수집 0% (로컬 연산)</strong>
+              <p>입력하신 연봉·보유현금·대출액은 사용자 브라우저 내부 JavaScript에서만 즉시 계산되며 외부 서버로 일절 전송·저장되지 않습니다.</p>
+            </div>
+            <div class="method-item">
+              <strong>04. 정치 중립 · 특정 매물 권유 금지 원칙</strong>
+              <p>특정 단지·종목의 매수·청약을 권유하거나 미래 수익을 보장하지 않으며, 공공 데이터 기반의 객관적 비교 수치와 면책 기준만 제공합니다.</p>
+            </div>
           </div>
-          <a href="./pro/#pricing" class="pro-bridge-cta" style="background:#e5c57b; color:#191f28; font-weight:800; border-radius:12px; padding:11px 16px;">네프콘(PRO) 미리보기 ›</a>
+        </details>
+
+        <div class="pro-bridge-bar" style="width:100%; margin-top:16px; text-align:left; background:#191f28; border:1px solid #334155; color:#e2e8f0; box-shadow:0 8px 24px rgba(15,23,42,0.1); border-radius:18px; padding:20px;">
+          <div>
+            <strong style="color:#ffffff; display:block; font-size:1rem; margin-bottom:5px;">본 웹사이트는 100% 무료 운영 · 심층 리서치는 네이버 프리미엄콘텐츠 발행</strong>
+            <span style="color:#cbd5e1; font-size:0.85rem; line-height:1.55;">공고별 중도금 후불이자 · 하락(-10%) 세후 순자산 · 계약서 방어 특약 12선 · 오프라인 엑셀 4종은 네이버 프리미엄콘텐츠 공식 채널에서 확인하실 수 있습니다.</span>
+          </div>
+          <a href="./pro/#pricing" class="pro-bridge-cta" style="background:#ffffff; color:#0f172a; font-weight:800; border-radius:10px; padding:10px 15px;">리서치 안내 보기 ›</a>
         </div>
       </div>
     </section>
@@ -7606,9 +7742,8 @@
       link.href = c.toDataURL('image/png');
       link.click();
 
-      fireValusConfetti();
       if (typeof showValusToast === 'function') {
-        showValusToast('결과 카드 PNG가 저장됐어요! 스레드·카톡에 공유해 보세요.');
+        showValusToast('리서치 결과 카드 PNG가 저장되었습니다.');
       }
       if (btn) {
         const orig = btn.textContent;
