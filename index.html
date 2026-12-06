@@ -6932,6 +6932,247 @@
     @media (max-width: 640px) {
       .port-input-grid { grid-template-columns: 1fr; }
     }
+    /* =========================================================================
+     * v32.0 현재 돈의 흐름 레이더 (Home 미니멀 요약 카드 + Macro 인터랙티브 플로우 보드)
+     * ========================================================================= */
+    .home-mf-card {
+      width: 100%;
+      margin: 14px 0 0;
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: #ffffff;
+      border: 1px solid #e5e8eb;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+      text-align: left;
+    }
+    .home-mf-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .home-mf-title-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .home-mf-title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #191f28;
+      letter-spacing: -0.02em;
+    }
+    .home-mf-regime {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: #eef4ff;
+      color: #1d4ed8;
+    }
+    .home-mf-more {
+      border: 0;
+      background: transparent;
+      color: #3182f6;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 4px 2px;
+      white-space: nowrap;
+    }
+    .home-mf-more:hover { text-decoration: underline; }
+    .home-mf-desc {
+      margin: 7px 0 12px;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: #4e5968;
+      word-break: keep-all;
+    }
+    .home-mf-chips {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .home-mf-node {
+      appearance: none;
+      border: 1px solid #edf0f3;
+      background: #f9fafb;
+      border-radius: 14px;
+      padding: 10px 9px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.14s ease;
+    }
+    .home-mf-node:hover { background: #ffffff; border-color: #3182f6; transform: translateY(-1px); }
+    .home-mf-node-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #191f28;
+    }
+    .home-mf-score {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #191f28;
+    }
+    .mf-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      width: fit-content;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.67rem;
+      font-weight: 800;
+    }
+    .mf-badge.inflow { background: #e8f8ee; color: #028a3f; }
+    .mf-badge.select { background: #eef4ff; color: #1d4ed8; }
+    .mf-badge.cool { background: #ffeeef; color: #d92d3a; }
+    /* Macro 전용 풀 인터랙티브 돈의 흐름 레이더 */
+    .mf-board {
+      background: #ffffff;
+      border: 1px solid #e5e8eb;
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 22px rgba(15, 23, 42, 0.04);
+    }
+    .mf-board-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .mf-board-title {
+      margin: 0;
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: #191f28;
+      letter-spacing: -0.02em;
+    }
+    .mf-board-sub {
+      margin: 5px 0 0;
+      font-size: 0.82rem;
+      color: #4e5968;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+    .mf-flow-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.38fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .mf-sources-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+    .mf-col-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #6b7684;
+      letter-spacing: 0.02em;
+      margin-bottom: 2px;
+    }
+    .mf-source-card {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #f9fafb;
+      border: 1px solid #eef1f4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .mf-src-name { font-size: 0.78rem; font-weight: 800; color: #333d4b; }
+    .mf-src-sub { font-size: 0.71rem; color: #6b7684; margin-top: 2px; }
+    .mf-src-val { font-size: 1.02rem; font-weight: 900; color: #191f28; font-variant-numeric: tabular-nums; text-align: right; }
+    .mf-chart-wrap {
+      height: 185px;
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: #f9fafb;
+      border: 1px solid #eef1f4;
+    }
+    .mf-dest-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+    .mf-dest-row {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      padding: 11px 13px;
+      border-radius: 14px;
+      border: 1px solid #edf0f3;
+      background: #ffffff;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .mf-dest-row:hover { border-color: #3182f6; background: #f8fbff; }
+    .mf-dest-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .mf-dest-name { font-size: 0.84rem; font-weight: 800; color: #191f28; }
+    .mf-dest-right { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+    .mf-dest-score { font-size: 0.84rem; font-weight: 900; color: #191f28; }
+    .mf-meter-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #eef1f4;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+    .mf-meter-fill {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s var(--ease-out);
+    }
+    .mf-meter-fill.inflow { background: #03c75a; }
+    .mf-meter-fill.select { background: #3182f6; }
+    .mf-meter-fill.cool { background: #f04452; }
+    .mf-dest-reason {
+      font-size: 0.74rem;
+      color: #4e5968;
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+    @media (max-width: 900px) {
+      .home-mf-chips {
+        display: flex;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+      .home-mf-chips::-webkit-scrollbar { display: none; }
+      .home-mf-node { flex: 0 0 132px; }
+      .mf-flow-layout { grid-template-columns: 1fr; }
+      .mf-board { padding: 15px 14px; }
+    }
     /* v23.0 5대 스킬 통합 최적화 (web-design-guidelines · animate · web-perf · cro · pricing) */
     :root {
       --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -8313,6 +8554,18 @@
             <div class="home-asset-sub">실시간 시세·김프·적립식</div>
           </button>
         </div>
+
+        <section class="home-mf-card" id="home-money-flow-card" aria-label="현재 글로벌·국내 돈의 흐름 요약">
+          <div class="home-mf-head">
+            <div class="home-mf-title-wrap">
+              <h3 class="home-mf-title">💧 지금 돈의 흐름</h3>
+              <span class="home-mf-regime" id="home-mf-regime">유동성 확장 × 고금리 선별 유입</span>
+            </div>
+            <button type="button" class="home-mf-more" onclick="jumpToCategory('macro')">전체 자금 흐름 보기 ›</button>
+          </div>
+          <p class="home-mf-desc" id="home-mf-desc">미 연준 M2 유동성·국채 10년물 금리·원/달러 환율·투자심리 지표를 종합해 지금 자금이 쏠리는 자산과 관망 구간을 실시간으로 보여줍니다.</p>
+          <div class="home-mf-chips" id="home-mf-chips"></div>
+        </section>
 
         <section class="toss-re-list-card" aria-label="부동산 핵심 기능 한눈에">
           <div class="toss-re-list-head">
@@ -11603,15 +11856,17 @@
           renderFxVisualCharts();
         }
       } else {
-        if (kickEl) kickEl.textContent = 'GLOBAL MACRO · FX · PORTFOLIO STRESS';
-        if (titleEl) titleEl.textContent = '글로벌 거시 일정 · 5대 자산 통합 진단';
-        if (subEl) subEl.textContent = '주요 청약·FOMC·CPI D-Day 일정과 부동산·한미 주식·비트코인·현금 통합 포트폴리오 거시 충격을 10초 만에 점검합니다.';
-        if (hintEl) hintEl.textContent = '글로벌 거시 종합 뷰 · D-Day 캘린더 · 5대 자산 스트레스 테스트';
+        if (kickEl) kickEl.textContent = 'GLOBAL MONEY FLOW · D-DAY · PORTFOLIO';
+        if (titleEl) titleEl.textContent = '💧 현재 돈의 흐름 · 거시 일정 · 통합 진단';
+        if (subEl) subEl.textContent = '미 M2 유동성·금리·환율이 지금 어느 자산으로 흐르고 있는지 한눈에 보고, 5대 자산 포트폴리오 충격을 진단합니다.';
+        if (hintEl) hintEl.textContent = '현재 돈의 흐름 레이더 · D-Day 캘린더 · 5대 자산 스트레스 테스트';
         if (toolEl) {
           var ddayHtml = typeof buildValusDdayStripHtml === 'function' ? buildValusDdayStripHtml() : '';
+          var mfBoardHtml = typeof buildMacroMoneyFlowBoardHtml === 'function' ? buildMacroMoneyFlowBoardHtml() : '';
           var savedPort = typeof loadValusPortfolio === 'function' ? loadValusPortfolio() : { re: 30000, kr: 5000, us: 8000, btc: 2000, cash: 5000 };
           toolEl.innerHTML =
             ddayHtml +
+            mfBoardHtml +
             '<div class="asset-tool-card">' +
               '<div class="asset-tool-head">' +
                 '<h3 class="asset-tool-title">내 5대 자산 통합 비중 · 거시 충격(환율·조정) 스트레스 진단</h3>' +
@@ -11641,6 +11896,7 @@
               '</div>' +
             '</div>';
           calcValusPortfolio();
+          if (typeof renderMoneyFlowChart === 'function') renderMoneyFlowChart();
         }
       }
     }
@@ -12869,6 +13125,7 @@
           if (data && Array.isArray(data.sectors) && data.sectors.length) {
             macroData = data;
             renderMacroSnapshots(data.snapshots, data.updated_at);
+            if (typeof renderHomeMoneyFlowCard === 'function') renderHomeMoneyFlowCard();
             var hKrw = document.getElementById('home-live-krw');
             var hUs = document.getElementById('home-live-us10y');
             var hBtc = document.getElementById('home-live-btckrw');
@@ -17743,6 +18000,146 @@
       document.addEventListener('DOMContentLoaded', renderValusRecentStrip);
     } else {
       renderValusRecentStrip();
+    }
+
+    // =========================================================================
+    // v32.0 현재 돈의 흐름 레이더 (Home 미니멀 카드 + Macro 인터랙티브 유입 온도계)
+    // =========================================================================
+    var moneyFlowChartInst = null;
+
+    function getMoneyFlowData() {
+      if (macroData && macroData.money_flow && Array.isArray(macroData.money_flow.destinations)) {
+        return macroData.money_flow;
+      }
+      var snap = (macroData && macroData.snapshots) ? macroData.snapshots : {};
+      var us10y = Number(snap.us_10y || 5.08);
+      var m2yoy = Number(snap.us_m2_yoy_pct || 5.89);
+      var fx = Number(snap.usd_krw || 1318.9);
+      var fng = Number(snap.btc_fng != null ? snap.btc_fng : 8);
+      return {
+        updated_at: (macroData && macroData.updated_at) || '실시간 동기화',
+        regime_label: '유동성 확장 × 고금리 선별 유입',
+        regime_summary: '미국 M2 통화량은 늘고 있지만(+' + m2yoy.toFixed(2) + '%), 미 국채 10년물(' + us10y.toFixed(2) + '%) 부담으로 자금이 채권·달러 파킹·원화 강세 수급·핵심 실물로 선별 유입되는 국면입니다.',
+        sources: [
+          { id: 'm2', label: '미 M2 통화량', value: '$' + Number(snap.us_m2_trillion || 23.53).toFixed(2) + '조', sub: '전년비 +' + m2yoy.toFixed(2) + '%', status: '유동성 수문 확대', tone: 'good' },
+          { id: 'us10y', label: '미 국채 10Y', value: us10y.toFixed(2) + '%', sub: '연준 ' + Number(snap.fed_funds || 3.88).toFixed(2) + '%', status: '고금리 할인율 압박', tone: 'warn' },
+          { id: 'fx', label: '원/달러 환율', value: fx.toLocaleString('ko-KR') + '원', sub: '12M 하단 구간', status: '원화 강세 · 외인 우호', tone: 'good' }
+        ],
+        destinations: [
+          { id: 'cash_fx', cat: 'fx', icon: '💵', name: '채권·현금·달러 파킹', score: 86, status: '유입 우위', tone: 'inflow', arrow: '▲', reason: '미 10Y ' + us10y.toFixed(2) + '% 고금리 이자 매력 + 원/달러 하단 분할 대기 수요' },
+          { id: 'kr_stock', cat: 'kr', icon: '🇰🇷', name: '한국주식 (외국인 수급)', score: 72, status: '유입 우위', tone: 'inflow', arrow: '▲', reason: '원/달러 ' + fx.toLocaleString('ko-KR') + '원대 원화 강세로 외국인 환차익 수급 여건 개선' },
+          { id: 'realestate', cat: 'map', icon: '🏢', name: '핵심지 부동산 · 청약', score: 65, status: '선별 유입', tone: 'select', arrow: '▶', reason: '입주 물량 감소(수급 지지) vs 주담대 금리 부담 교차로 상급지·안전마진 선별' },
+          { id: 'us_stock', cat: 'us', icon: '🇺🇸', name: '미국주식 (빅테크·지수)', score: 63, status: '선별 유입', tone: 'select', arrow: '▶', reason: '미 M2 확장 지지력 vs 미 10Y 5%대 밸류에이션 할인율 부담 대치' },
+          { id: 'btc', cat: 'btc', icon: '₿', name: '비트코인 · 디지털자산', score: Math.max(20, Math.min(90, Math.round(32 + fng * 0.55))), status: fng <= 25 ? '관망·위축' : '선별 유입', tone: fng <= 25 ? 'cool' : 'select', arrow: fng <= 25 ? '▼' : '▶', reason: '공포·탐욕 ' + fng + '점 단기 투심 위축 vs 글로벌 M2 유동성 확대 괴리 구간' }
+        ],
+        disclaimer: '미 연준(FRED)·Open ER-API·Alternative.me 공식 수치를 조합한 객관적 자금 흐름 참고 지표이며, 특정 자산 매매 권유가 아닙니다.'
+      };
+    }
+
+    function renderHomeMoneyFlowCard() {
+      var mf = getMoneyFlowData();
+      var regEl = document.getElementById('home-mf-regime');
+      var descEl = document.getElementById('home-mf-desc');
+      var chipsEl = document.getElementById('home-mf-chips');
+      if (regEl) regEl.textContent = mf.regime_label || '';
+      if (descEl) descEl.textContent = mf.regime_summary || '';
+      if (!chipsEl) return;
+      var shortNames = { cash_fx: '현금·달러', kr_stock: '한국주식', realestate: '부동산·청약', us_stock: '미국주식', btc: '비트코인' };
+      chipsEl.innerHTML = (mf.destinations || []).map(function (d) {
+        var nm = shortNames[d.id] || d.name;
+        return '<button type="button" class="home-mf-node" onclick="jumpToCategory(\'' + escapeHtml(d.cat || 'macro') + '\')" title="' + escapeHtml(d.reason) + '">' +
+          '<div class="home-mf-node-top"><span>' + escapeHtml(d.icon) + ' ' + escapeHtml(nm) + '</span></div>' +
+          '<div class="home-mf-score">' + Number(d.score) + '<span style="font-size:0.7rem;color:#8b95a1;font-weight:700;">점</span></div>' +
+          '<span class="mf-badge ' + escapeHtml(d.tone) + '">' + escapeHtml(d.arrow) + ' ' + escapeHtml(d.status) + '</span>' +
+        '</button>';
+      }).join('');
+    }
+
+    function buildMacroMoneyFlowBoardHtml() {
+      var mf = getMoneyFlowData();
+      var srcHtml = (mf.sources || []).map(function (s) {
+        return '<div class="mf-source-card">' +
+          '<div><div class="mf-src-name">' + escapeHtml(s.label) + '</div><div class="mf-src-sub">' + escapeHtml(s.status) + '</div></div>' +
+          '<div><div class="mf-src-val">' + escapeHtml(s.value) + '</div><div class="mf-src-sub" style="text-align:right;">' + escapeHtml(s.sub) + '</div></div>' +
+        '</div>';
+      }).join('');
+
+      var destHtml = (mf.destinations || []).map(function (d) {
+        return '<button type="button" class="mf-dest-row" onclick="jumpToCategory(\'' + escapeHtml(d.cat || 'macro') + '\')">' +
+          '<div class="mf-dest-top">' +
+            '<span class="mf-dest-name">' + escapeHtml(d.icon) + ' ' + escapeHtml(d.name) + '</span>' +
+            '<span class="mf-dest-right"><span class="mf-dest-score">' + Number(d.score) + '점</span><span class="mf-badge ' + escapeHtml(d.tone) + '">' + escapeHtml(d.arrow) + ' ' + escapeHtml(d.status) + '</span></span>' +
+          '</div>' +
+          '<div class="mf-meter-track"><span class="mf-meter-fill ' + escapeHtml(d.tone) + '" style="width:' + Math.max(10, Math.min(100, Number(d.score))) + '%;"></span></div>' +
+          '<div class="mf-dest-reason">' + escapeHtml(d.reason) + '</div>' +
+        '</button>';
+      }).join('');
+
+      return '<section class="mf-board" id="macro-money-flow-board" aria-label="글로벌 및 국내 5대 자산 돈의 흐름 레이더">' +
+        '<div class="mf-board-head">' +
+          '<div>' +
+            '<h3 class="mf-board-title">💧 지금 돈의 흐름 레이더 (유동성 → 5대 자산 유입 온도)</h3>' +
+            '<p class="mf-board-sub">' + escapeHtml(mf.regime_summary) + '</p>' +
+          '</div>' +
+          '<span class="home-mf-regime">' + escapeHtml(mf.regime_label) + '</span>' +
+        '</div>' +
+        '<div class="mf-flow-layout">' +
+          '<div class="mf-sources-col">' +
+            '<div class="mf-col-kicker">1단계 · 글로벌 유동성 3대 원천 (실측)</div>' +
+            srcHtml +
+            '<div class="mf-col-kicker" style="margin-top:8px;">2단계 · 5대 자산 자금 유입 강도 비교 (0~100)</div>' +
+            '<div class="mf-chart-wrap"><canvas id="chart-money-flow" aria-label="5대 자산 자금 유입 강도 차트"></canvas></div>' +
+          '</div>' +
+          '<div class="mf-dest-list">' +
+            '<div class="mf-col-kicker">3단계 · 자산별 자금 유입 진단 (클릭 시 해당 리서치로 이동)</div>' +
+            destHtml +
+          '</div>' +
+        '</div>' +
+        '<p class="asset-out-note" style="margin-top:10px;">' + escapeHtml(mf.disclaimer) + '</p>' +
+      '</section>';
+    }
+
+    function renderMoneyFlowChart(retry) {
+      var canvas = document.getElementById('chart-money-flow');
+      if (!canvas) return;
+      if (typeof Chart === 'undefined') {
+        if ((retry || 0) < 6) setTimeout(function () { renderMoneyFlowChart((retry || 0) + 1); }, 200);
+        return;
+      }
+      var mf = getMoneyFlowData();
+      var dests = mf.destinations || [];
+      if (moneyFlowChartInst) { try { moneyFlowChartInst.destroy(); } catch (e) {} }
+      moneyFlowChartInst = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: dests.map(function (d) { return d.icon + ' ' + d.name.split(' ')[0]; }),
+          datasets: [{
+            data: dests.map(function (d) { return Number(d.score); }),
+            backgroundColor: dests.map(function (d) { return d.tone === 'inflow' ? '#03c75a' : (d.tone === 'select' ? '#3182f6' : '#f04452'); }),
+            borderRadius: 6,
+            barThickness: 16
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: function (c) { return ' 유입 온도: ' + c.parsed.x + ' / 100'; } } }
+          },
+          scales: {
+            x: { min: 0, max: 100, grid: { color: '#eef1f4' }, ticks: { font: { size: 10 }, color: '#8b95a1', stepSize: 25 } },
+            y: { grid: { display: false }, ticks: { font: { size: 11, weight: '700' }, color: '#333d4b' } }
+          }
+        }
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', renderHomeMoneyFlowCard);
+    } else {
+      renderHomeMoneyFlowCard();
     }
 
     // =========================================================================

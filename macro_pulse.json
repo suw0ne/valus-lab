@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-07 07:49 KST",
-  "disclaimer": "본 경제·거시 브리핑은 미 연준(FRED)·공개 환율 피드와 보도 헤드라인 기반의 객관적 시나리오 정리이며, 특정 부동산·가상자산·주식·통화·금융상품의 매수·매도 권유나 수익 보장이 아닙니다.",
+  "updated_at": "2026-12-07 07:54 KST",
+  "disclaimer": "본 경제·거시 브리핑은 미 연준(FRED)·공개 환율 피드와 보도 헤드라인 기반의 객관적 시나리오 정리이며, 특정 부동산·가상자산·주식·통화·금융상품의 매수·매도 권유가 아닙니다.",
   "snapshots": {
     "usd_krw": 1318.9,
     "jpy100_krw": 820.5,
     "eur_krw": 1427.6,
-    "btc_usd": 45882,
-    "btc_krw": 60471438,
-    "btc_change_24h": 6.05,
+    "btc_usd": 45682,
+    "btc_krw": 60208414,
+    "btc_change_24h": 5.52,
     "us_10y": 5.08,
     "us_10y_date": "2026-12-03",
     "fed_funds": 3.88,
@@ -23,8 +23,99 @@
     "us_spread_10y2y": 0.22,
     "btc_fng": 8
   },
+  "money_flow": {
+    "updated_at": "2026-12-07 07:54 KST",
+    "regime_label": "유동성 확장 × 고금리 선별 유입",
+    "regime_summary": "미국 M2 통화량은 늘고 있지만(+5.89%), 미 국채 10년물(5.08%) 부담 때문에 자금이 무차별 위험자산 대신 채권·달러 파킹·원화 강세 수급·핵심 실물로 깐깐하게 쏠리는 국면입니다.",
+    "top_inflow": "채권·현금·달러 파킹",
+    "coolest_zone": "비트코인 · 디지털자산",
+    "sources": [
+      {
+        "id": "m2",
+        "label": "미 M2 통화량",
+        "value": "$23.53조",
+        "sub": "전년비 +5.89%",
+        "status": "유동성 수문 확대",
+        "tone": "good"
+      },
+      {
+        "id": "us10y",
+        "label": "미 국채 10Y",
+        "value": "5.08%",
+        "sub": "연준 3.88%",
+        "status": "고금리 할인율 압박",
+        "tone": "warn"
+      },
+      {
+        "id": "fx",
+        "label": "원/달러 환율",
+        "value": "1,318.9원",
+        "sub": "12M 하위 0% · 원화 강세",
+        "status": "12M 하위 0% · 원화 강세",
+        "tone": "good"
+      }
+    ],
+    "destinations": [
+      {
+        "id": "cash_fx",
+        "cat": "fx",
+        "icon": "💵",
+        "name": "채권·현금·달러 파킹",
+        "score": 86,
+        "reason": "미 10Y 5.08% 고금리 이자 매력 + 원/달러 1,318.9원(12M 하위 0%) 분할 대기 수요 집중",
+        "status": "유입 우위",
+        "tone": "inflow",
+        "arrow": "▲"
+      },
+      {
+        "id": "kr_stock",
+        "cat": "kr",
+        "icon": "🇰🇷",
+        "name": "한국주식 (외국인 수급)",
+        "score": 76,
+        "reason": "원/달러 1,318.9원(12M 하위 0%) 환차익 여건 개선으로 외국인 수급 문턱 완화",
+        "status": "유입 우위",
+        "tone": "inflow",
+        "arrow": "▲"
+      },
+      {
+        "id": "realestate",
+        "cat": "map",
+        "icon": "🏢",
+        "name": "핵심지 부동산 · 청약",
+        "score": 65,
+        "reason": "수도권·광역시 입주 물량 감소(수급 지지) vs 주담대 금리 상단(미 10Y 5.08%) 교차로 상급지·안전마진 선별",
+        "status": "선별 유입",
+        "tone": "select",
+        "arrow": "▶"
+      },
+      {
+        "id": "us_stock",
+        "cat": "us",
+        "icon": "🇺🇸",
+        "name": "미국주식 (빅테크·지수)",
+        "score": 63,
+        "reason": "미 M2 확장(+5.89%) 지지력 vs 미 10Y 5.08% 밸류에이션 할인율 부담이 맞서는 실적 장세",
+        "status": "선별 유입",
+        "tone": "select",
+        "arrow": "▶"
+      },
+      {
+        "id": "btc",
+        "cat": "btc",
+        "icon": "₿",
+        "name": "비트코인 · 디지털자산",
+        "score": 37,
+        "reason": "공포·탐욕 지수 8점(극단적 공포)으로 단기 투심 위축, 미 M2 유동성 확대와 괴리 관찰 구간",
+        "status": "관망·위축",
+        "tone": "cool",
+        "arrow": "▼"
+      }
+    ],
+    "disclaimer": "미 연준(FRED)·Open ER-API·Alternative.me 공식 수치를 조합한 객관적 자금 흐름 참고 지표이며, 특정 자산 매매 권유가 아닙니다."
+  },
   "kr_realestate_transmission": {
-    "updated_at": "2026-12-07 07:49 KST",
+    "updated_at": "2026-12-07 07:54 KST",
     "source_label": "미 연준(FRED) 공식 통계 · Open ER-API 실시간 동기화",
     "summary_line": "실시간 글로벌 지표(미 10Y 국채 5.08% · 연준 금리 3.88% · 미 M2 +5.9% YoY · 원/달러 1,318.9원) 기준: 장기 국채금리 부담이 커 무리한 영끌보다 스트레스 DSR 방어와 실수요 안전마진 검증이 우선되는 국면입니다.",
     "cards": [
@@ -67,7 +158,7 @@
     ]
   },
   "kr_equity_visual": {
-    "updated_at": "2026-12-07 07:49 KST",
+    "updated_at": "2026-12-07 07:54 KST",
     "source_label": "미 세인트루이스 연준(FRED: DEXKOUS · DGS10 · FEDFUNDS) · KRX 업종 참고",
     "fx_regime": "환율 안정 구간 (외국인 수급 우호)",
     "fx_tone": "good",
@@ -300,7 +391,7 @@
     "disclaimer": "공식 거시 통계 및 업종 평균 참고 지표이며 특정 종목의 매수·매도 추천이나 목표주가 제시가 아닙니다."
   },
   "us_equity_visual": {
-    "updated_at": "2026-12-07 07:49 KST",
+    "updated_at": "2026-12-07 07:54 KST",
     "source_label": "미 세인트루이스 연준(FRED: DGS10 · FEDFUNDS · M2SL · CPIAUCSL · T10Y2Y)",
     "rate_regime": "고금리 할인율 경계 구간",
     "rate_tone": "warn",
@@ -617,7 +708,7 @@
     "disclaimer": "미 연준(FRED) 공식 거시 통계 기반 시각 자료이며 특정 미국 주식·ETF의 매수·매도 추천이 아닙니다."
   },
   "btc_visual": {
-    "updated_at": "2026-12-07 07:49 KST",
+    "updated_at": "2026-12-07 07:54 KST",
     "fng_value": 8,
     "fng_date": "2026-12-06",
     "fng_label": "극단적 공포 · 과매도 경계",
@@ -875,7 +966,7 @@
     "disclaimer": "공개 시장 심리·유동성 통계 기반 시각 자료이며 특정 디지털자산의 매수·매도 권유가 아닌 객관 참고 자료입니다."
   },
   "fx_visual": {
-    "updated_at": "2026-12-07 07:49 KST",
+    "updated_at": "2026-12-07 07:54 KST",
     "source_label": "미 세인트루이스 연준(FRED: DEXKOUS · DEXJPUS · DGS10 · FEDFUNDS) · Open ER-API",
     "usd_krw": 1318.9,
     "jpy100_krw": 820.5,
