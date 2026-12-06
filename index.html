@@ -6490,6 +6490,166 @@
     @media (max-width: 900px) {
       .asset-pro-gate { grid-column: 1 / -1; }
     }
+    /* v17.5 급지역전 유료 PRO 에디토리얼 리포트 스타일 */
+    .tr-report-shell {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 22px;
+      padding: 26px 26px 24px;
+      box-shadow: 0 8px 26px rgba(15, 23, 42, 0.05);
+      margin-bottom: 18px;
+    }
+    .tr-report-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #f2f4f6;
+    }
+    .tr-report-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: #0b1324;
+      color: #f8d48b;
+    }
+    .tr-report-badge.unlocked {
+      background: #e8f8ee;
+      color: #028a3f;
+    }
+    .tr-report-lead-box {
+      background: #f8fafc;
+      border-left: 3.5px solid #3182f6;
+      border-radius: 0 14px 14px 0;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+    .tr-report-lead-box h3 {
+      margin: 4px 0 8px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #191f28;
+      line-height: 1.4;
+    }
+    .tr-report-lead-box p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: #333d4b;
+      line-height: 1.72;
+    }
+    .tr-toc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .tr-toc-item {
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: #f9fafb;
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .tr-toc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #3182f6;
+    }
+    .tr-toc-lock {
+      font-size: 0.7rem;
+      color: #6b7684;
+      background: #e5e8eb;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .tr-toc-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #191f28;
+      line-height: 1.45;
+    }
+    .tr-report-paywall {
+      background: linear-gradient(135deg, #0b1324 0%, #172554 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 22px 22px 20px;
+    }
+    .tr-report-paywall h4 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.4;
+    }
+    .tr-report-paywall p {
+      margin: 0 0 14px;
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+    .tr-report-chapter {
+      padding: 20px 0;
+      border-top: 1px solid #f2f4f6;
+    }
+    .tr-report-chapter:first-of-type { border-top: 0; padding-top: 6px; }
+    .tr-chapter-kicker {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #3182f6;
+      letter-spacing: 0.02em;
+    }
+    .tr-report-chapter h3 {
+      margin: 5px 0 12px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #191f28;
+      line-height: 1.4;
+    }
+    .tr-report-chapter p {
+      margin: 0 0 11px;
+      font-size: 0.94rem;
+      color: #333d4b;
+      line-height: 1.78;
+      max-width: 74ch;
+    }
+    .tr-report-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.83rem;
+      background: #f9fafb;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .tr-report-table th,
+    .tr-report-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid #e5e8eb;
+    }
+    .tr-report-table th {
+      background: #f2f4f6;
+      color: #333d4b;
+      font-weight: 800;
+    }
+    .tr-report-table tr:last-child td { border-bottom: 0; }
+    @media (max-width: 768px) {
+      .tr-report-shell { padding: 18px 16px; border-radius: 18px; }
+      .tr-toc-grid { grid-template-columns: 1fr; }
+    }
     @media (max-width: 900px) {
       .home-asset-feed { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .asset-tool-grid { grid-template-columns: 1fr; }
@@ -6553,7 +6713,7 @@
   <nav class="re-subnav" id="realestate-subnav" aria-label="부동산 세부 메뉴">
     <div class="re-subnav-inner">
       <button type="button" class="re-subtab active" data-resub="map" onclick="jumpToCategory('map')">종합 지도</button>
-      <button type="button" class="re-subtab" data-resub="radar" onclick="jumpToCategory('radar')">급지 역전</button>
+      <button type="button" class="re-subtab" data-resub="radar" onclick="jumpToCategory('radar')">급지역전 리포트 <span class="pro-mini-tag" data-pro-tag style="margin-left:3px;">PRO</span></button>
       <button type="button" class="re-subtab" data-resub="calc" onclick="jumpToCategory('calc')">DSR·청약 계산기</button>
       <button type="button" class="re-subtab" data-resub="realestate" onclick="jumpToCategory('realestate')">부동산 리서치</button>
     </div>
@@ -6883,9 +7043,9 @@
           <span class="view-bar-hint">VALUS ONLY · 수도권 5대 급지 순환매 · 전고점 회복률 · 전세가율 · 갈아타기 추가 현금</span>
         </div>
         <div class="slide-head reveal">
-          <div class="chapter-kicker">VALUS TIER RADAR · RELATIVE VALUATION</div>
-          <h2>급지 역전 · 상급지 갈아타기 정량 레이더</h2>
-          <p>절대 가격이 아니라 글로벌 금리·유동성(미 연준 FRED)과 상급지 가격 비율, 2021 전고점 회복률, 전세가율, 입주물량을 교차 분석해 상대적 저평가·과열 구간을 객관적으로 진단합니다.</p>
+          <div class="chapter-kicker">VALUS PRO SPECIAL REPORT · TIER REVERSAL</div>
+          <h2>수도권 급지 역전 · 키맞추기 정밀 리포트</h2>
+          <p>전고점 회복률·전세가율·2026~2028 입주물량·글로벌 금리(미 연준 FRED)를 교차해부한 밸루스 PRO 전용 심층 리포트입니다.</p>
         </div>
 
         <section class="global-re-macro-box" id="global-macro-re-radar" aria-label="글로벌 시장 거시 근거 — 한국 부동산 전이 지표">
@@ -6935,125 +7095,12 @@
           <div class="tier-chart-wrap"><canvas id="chart-tier-ladder"></canvas></div>
         </div>
 
-        <div style="margin-bottom:10px;">
-          <h3 style="margin:0 0 6px; font-size:1.12rem; color:#191f28;">급지 역전 · 상급지 갈아타기 1:1 정밀 스캐너</h3>
-          <p style="margin:0 0 12px; font-size:0.84rem; color:#4e5968;">대표 시나리오를 고르거나 보유(후보) 단지와 목표 상급지 가격·전고점·전세가를 직접 입력해 급지 역전 여부와 갈아타기 실제 필요 현금을 계산하세요.</p>
-          <div class="tier-preset-row" role="group" aria-label="대표 급지역전 시나리오 프리셋">
-            <button type="button" class="tier-preset-btn active" data-tpreset="reverse" onclick="applyTierPreset('reverse', this)">① 하급지 신축 vs 상급지 구축 역전</button>
-            <button type="button" class="tier-preset-btn" data-tpreset="catchup" onclick="applyTierPreset('catchup', this)">② 2급지 vs 1급지 키맞추기 격차</button>
-            <button type="button" class="tier-preset-btn" data-tpreset="presale" onclick="applyTierPreset('presale', this)">③ 3기 신도시 분양가 vs 인접 3급지</button>
-            <button type="button" class="tier-preset-btn" data-tpreset="bottom" onclick="applyTierPreset('bottom', this)">④ 전세가율 66% 입주절벽 바닥권</button>
-          </div>
-        </div>
-
-        <div class="tier-compare-shell">
-          <div class="tier-inputs-dual">
-            <div class="tier-col-card">
-              <h4>A. 현재 보유 / 하급지·신축 후보</h4>
-              <div class="tier-field">
-                <label for="tr-a-tier">급지 구간</label>
-                <select id="tr-a-tier" onchange="calcTierReversal()">
-                  <option value="1">1급지 (강남3구·용산)</option>
-                  <option value="2">2급지 (마용성·과천·분당·목동)</option>
-                  <option value="3">3급지 (강동·동작·광명·영통)</option>
-                  <option value="4" selected>4급지 (노원·부천·안양·수지)</option>
-                  <option value="5">5급지 (인천·파주·의정부·화성)</option>
-                </select>
-              </div>
-              <div class="tier-field">
-                <label for="tr-a-price"><span>현재 시세 / 분양 총원가 (만원)</span><span class="tier-kr-echo" id="echo-tr-a-price">11억 5,000만</span></label>
-                <input type="number" id="tr-a-price" value="115000" step="1000" min="10000" oninput="calcTierReversal()" />
-                <div class="tier-step-row">
-                  <button type="button" class="tier-step-btn" onclick="nudgeTierInput('tr-a-price', -10000)">-1억</button>
-                  <button type="button" class="tier-step-btn" onclick="nudgeTierInput('tr-a-price', -5000)">-5천</button>
-                  <button type="button" class="tier-step-btn" onclick="nudgeTierInput('tr-a-price', 5000)">+5천</button>
-                  <button type="button" class="tier-step-btn" onclick="nudgeTierInput('tr-a-price', 10000)">+1억</button>
-                </div>
-              </div>
-              <div class="tier-field">
-                <label for="tr-a-peak"><span>2021~22 전고점 (만원)</span><span class="tier-kr-echo" id="echo-tr-a-peak">12억</span></label>
-                <input type="number" id="tr-a-peak" value="120000" step="1000" min="10000" oninput="calcTierReversal()" />
-              </div>
-              <div class="tier-field">
-                <label for="tr-a-jeonse"><span>현재 전세가 (만원)</span><span class="tier-kr-echo" id="echo-tr-a-jeonse">6억 2,000만</span></label>
-                <input type="number" id="tr-a-jeonse" value="62000" step="1000" min="5000" oninput="calcTierReversal()" />
-              </div>
-              <div class="tier-field" style="margin-bottom:0;">
-                <label for="tr-a-supply">향후 2년 입주물량</label>
-                <select id="tr-a-supply" onchange="calcTierReversal()">
-                  <option value="tight">입주 절벽 (공급 부족)</option>
-                  <option value="mid" selected>적정 수준</option>
-                  <option value="heavy">입주 과다 (전세 하방 압박)</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="tier-col-card">
-              <h4>B. 목표 상급지 / 비교 대상</h4>
-              <div class="tier-field">
-                <label for="tr-b-tier">급지 구간</label>
-                <select id="tr-b-tier" onchange="calcTierReversal()">
-                  <option value="1">1급지 (강남3구·용산)</option>
-                  <option value="2" selected>2급지 (마용성·과천·분당·목동)</option>
-                  <option value="3">3급지 (강동·동작·광명·영통)</option>
-                  <option value="4">4급지 (노원·부천·안양·수지)</option>
-                  <option value="5">5급지 (인천·파주·의정부·화성)</option>
-                </select>
-              </div>
-              <div class="tier-field">
-                <label for="tr-b-price"><span>현재 시세 (만원)</span><span class="tier-kr-echo" id="echo-tr-b-price">12억 8,000만</span></label>
-                <input type="number" id="tr-b-price" value="128000" step="1000" min="10000" oninput="calcTierReversal()" />
-                <div class="tier-step-row">
-                  <button type="button" class="tier-step-btn" onclick="nudgeTierInput('tr-b-price', -10000)">-1억</button>
-                  <button type="button" class="tier-step-btn" onclick="nudgeTierInput('tr-b-price', -5000)">-5천</button>
-                  <button type="button" class="tier-step-btn" onclick="nudgeTierInput('tr-b-price', 5000)">+5천</button>
-                  <button type="button" class="tier-step-btn" onclick="nudgeTierInput('tr-b-price', 10000)">+1억</button>
-                </div>
-              </div>
-              <div class="tier-field">
-                <label for="tr-b-peak"><span>2021~22 전고점 (만원)</span><span class="tier-kr-echo" id="echo-tr-b-peak">14억 5,000만</span></label>
-                <input type="number" id="tr-b-peak" value="145000" step="1000" min="10000" oninput="calcTierReversal()" />
-              </div>
-              <div class="tier-field">
-                <label for="tr-b-jeonse"><span>현재 전세가 (만원)</span><span class="tier-kr-echo" id="echo-tr-b-jeonse">6억 8,000만</span></label>
-                <input type="number" id="tr-b-jeonse" value="68000" step="1000" min="5000" oninput="calcTierReversal()" />
-              </div>
-              <div class="tier-field" style="margin-bottom:0;">
-                <label for="tr-b-supply">향후 2년 입주물량</label>
-                <select id="tr-b-supply" onchange="calcTierReversal()">
-                  <option value="tight" selected>입주 절벽 (공급 부족)</option>
-                  <option value="mid">적정 수준</option>
-                  <option value="heavy">입주 과다 (전세 하방 압박)</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <aside class="tier-verdict-panel" aria-live="polite">
-            <span class="tier-verdict-badge alert" id="tr-badge">급지 압축 · 상급지 갈아타기 유리 구간</span>
-            <h3 id="tr-headline" style="margin:0 0 8px; font-size:1.14rem; color:#ffffff; line-height:1.4;">진단 결과 산출 중…</h3>
-            <p id="tr-explain" style="margin:0; font-size:0.84rem; color:#cbd5e1; line-height:1.6;"></p>
-
-            <div class="tier-kpi-grid">
-              <div class="tier-kpi-box"><div class="k">가격 비율 (A ÷ B)</div><div class="v" id="tr-ratio">-</div></div>
-              <div class="tier-kpi-box"><div class="k">전고점 회복률 괴리</div><div class="v" id="tr-peak-gap">-</div></div>
-              <div class="tier-kpi-box"><div class="k">전세가율 (A / B)</div><div class="v" id="tr-jrate">-</div></div>
-              <div class="tier-kpi-box"><div class="k">갈아타기 필요 추가 현금</div><div class="v" id="tr-jump-cash" style="color:#93c5fd;">-</div></div>
-            </div>
-
-            <div class="sim-chart-canvas-wrap" style="height:175px; margin-top:10px;">
-              <canvas id="chart-tier-compare"></canvas>
-            </div>
-
-            <div style="display:flex; flex-direction:column; gap:8px; margin-top:14px;">
-              <button type="button" class="btn-result-primary" style="flex:none; width:100%; height:auto; padding:12px 16px;" onclick="bridgeTierToTradeup()">이 가격으로 갈아타기 취득세·복비 정밀 계산 →</button>
-              <a href="./pro/#pricing" style="width:100%; text-align:center; background:#03c75a; color:#ffffff; text-decoration:none; display:block; padding:11px 14px; border-radius:12px; font-weight:800; font-size:0.86rem;">N 네프콘에서 급지별 심층 리포트·엑셀 보기 →</a>
-            </div>
-          </aside>
+        <div id="tier-report-stage" aria-live="polite">
+          <!-- v17.5 급지역전 유료 PRO 에디토리얼 리포트 렌더링 슬롯 (무료 티저 + AES-256-GCM 복호화 전문) -->
         </div>
 
         <p style="margin:14px 0 0; font-size:0.78rem; color:#6b7684; line-height:1.5;">
-          ※ 본 급지 역전 레이더는 입지 서열·전고점 대비 회복률·전세가율·입주물량 간 상대적 가격 괴리를 객관적으로 비교하는 정량 시뮬레이션 도구이며, 특정 단지나 지역의 매수·매도를 권유하지 않습니다.
+          ※ 본 급지 역전 리포트는 공공 통계·전고점 대비 회복률·전세가율·입주물량 간 상대적 가격 괴리를 객관적으로 정리한 리서치 문서이며, 특정 단지나 지역의 매수·매도를 권유하지 않습니다.
         </p>
         <aside class="ad-zone" data-ad-slot="valus-radar-bottom" hidden aria-label="광고 영역"></aside>
       </div>
@@ -10980,11 +11027,123 @@
       }
     };
 
+    var valusTierReportTeaser = null;
+
+    function loadTierReportTeaserIfNeeded() {
+      if (valusTierReportTeaser) {
+        renderTierReversalReport();
+        return;
+      }
+      fetch('./pro/catalog.json?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (data && data.tier_report_teaser) {
+            valusTierReportTeaser = data.tier_report_teaser;
+          }
+          renderTierReversalReport();
+        })
+        .catch(function () { renderTierReversalReport(); });
+    }
+
+    function renderTierReversalReport() {
+      var stage = document.getElementById('tier-report-stage');
+      if (!stage) return;
+      var proReport = (typeof valusMainProVault !== 'undefined' && valusMainProVault && valusMainProVault.map_pro_intel && valusMainProVault.map_pro_intel.tier_reversal_report)
+        ? valusMainProVault.map_pro_intel.tier_reversal_report
+        : null;
+
+      if (proReport) {
+        var sumHtml = (proReport.executive_summary || []).map(function (line) {
+          return '<li style="margin-bottom:6px; font-size:0.9rem; color:#1e293b; line-height:1.68;">' + escapeHtml(line) + '</li>';
+        }).join('');
+        var chaptersHtml = (proReport.chapters || []).map(function (ch) {
+          var paras = (ch.body || []).map(function (p) { return '<p>' + escapeHtml(p) + '</p>'; }).join('');
+          var rows = (ch.table_rows || []).map(function (r) {
+            return '<tr><td><strong>' + escapeHtml(r.label) + '</strong></td><td style="color:#1d4ed8;font-weight:700;">' + escapeHtml(r.signal) + '</td><td>' + escapeHtml(r.meaning) + '</td></tr>';
+          }).join('');
+          var tbl = rows
+            ? '<table class="tr-report-table"><thead><tr><th>비교 구간</th><th>정량 신호</th><th>실전 해석</th></tr></thead><tbody>' + rows + '</tbody></table>'
+            : '';
+          return '<article class="tr-report-chapter">' +
+            '<div class="tr-chapter-kicker">' + escapeHtml(ch.code) + ' · ' + escapeHtml(ch.tag) + '</div>' +
+            '<h3>' + escapeHtml(ch.title) + '</h3>' +
+            paras + tbl +
+          '</article>';
+        }).join('');
+
+        stage.innerHTML =
+          '<section class="tr-report-shell" aria-label="수도권 급지 역전 PRO 정밀 리포트 전문">' +
+            '<div class="tr-report-meta">' +
+              '<span class="tr-report-badge unlocked">✓ 네프콘 PRO 구독자 전용 전문 열람 중</span>' +
+              '<span style="font-size:0.78rem; color:#6b7684; font-weight:700;">' + escapeHtml(proReport.updated_basis || '') + '</span>' +
+            '</div>' +
+            '<div class="tr-report-lead-box">' +
+              '<div class="tr-chapter-kicker">EXECUTIVE SUMMARY · 핵심 요약 3줄</div>' +
+              '<h3>' + escapeHtml(proReport.title) + '</h3>' +
+              '<ul style="margin:6px 0 0; padding-left:18px;">' + sumHtml + '</ul>' +
+            '</div>' +
+            chaptersHtml +
+            '<div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; padding-top:16px; border-top:1px solid #f2f4f6;">' +
+              '<button type="button" class="btn-result-primary" style="flex:1; min-width:220px; height:auto; padding:13px 16px;" onclick="jumpToSimulator(\'tradeup\')">내 조건으로 갈아타기 취득세·실필요 현금 계산 →</button>' +
+              '<button type="button" class="view-back-btn" style="padding:12px 16px;" onclick="openMapLayerDirect(\'tier\')">지도에서 13대 권역 급지 히트맵 보기 →</button>' +
+            '</div>' +
+          '</section>';
+        return;
+      }
+
+      var t = valusTierReportTeaser || {
+        issue: '2026.12 SPECIAL ISSUE',
+        title: '2026 수도권 급지 역전 · 키맞추기 정밀 리포트',
+        reading_time: '약 6분 · 정량 비교표 4종',
+        preview_chapter: {
+          code: 'CASE 01',
+          tag: '가격 역전 포착',
+          title: '하급지 신축(분양 총원가) vs 상급지 핵심 구축 — 가격비율 90% 육박 구간의 의미',
+          lead: '3~4급지 신축 분양 총원가(발코니·옵션·취득세 포함)가 인접 2급지 핵심 구축 실거래가의 88~92%까지 압축될 때, 과거 수도권 시장에서는 예외 없이 상급지 갈아타기 수요가 먼저 반응했습니다.'
+        },
+        chapter_outline: [
+          { code: 'CASE 01', title: '하급지 신축 분양 총원가 vs 상급지 핵심 구축 가격 역전 해부', metric: '가격비율 90% 압축' },
+          { code: 'CASE 02', title: '1급지 전고점 돌파(108%) 이후 2급지(98%)·3급지(89%) 키맞추기 시차', metric: '전이 시차 6~12개월' },
+          { code: 'CASE 03', title: '2026~2028 입주 절벽 × 전세가율 60% 이상 권역별 하방 경직성 매트릭스', metric: '수도권 5대 급지 교차표' },
+          { code: 'CASE 04', title: '2026 스트레스 DSR 3단계 · 미 국채 금리 국면에서 피해야 할 갈아타기 4대 함정', metric: '리스크 방어선 4원칙' }
+        ]
+      };
+      var prev = t.preview_chapter || {};
+      var tocHtml = (t.chapter_outline || []).map(function (c) {
+        return '<div class="tr-toc-item">' +
+          '<div class="tr-toc-top"><span>' + escapeHtml(c.code) + ' · ' + escapeHtml(c.metric) + '</span><span class="tr-toc-lock">🔒 PRO</span></div>' +
+          '<div class="tr-toc-title">' + escapeHtml(c.title) + '</div>' +
+        '</div>';
+      }).join('');
+
+      stage.innerHTML =
+        '<section class="tr-report-shell" aria-label="수도권 급지 역전 유료 리포트 미리보기">' +
+          '<div class="tr-report-meta">' +
+            '<span class="tr-report-badge">🔒 VALUS PRO EXCLUSIVE REPORT · ' + escapeHtml(t.issue) + '</span>' +
+            '<span style="font-size:0.78rem; color:#6b7684; font-weight:700;">' + escapeHtml(t.reading_time || '정량 리포트 4챕터') + '</span>' +
+          '</div>' +
+          '<div class="tr-report-lead-box">' +
+            '<div class="tr-chapter-kicker">' + escapeHtml(prev.code || 'CASE 01') + ' 미리보기 · ' + escapeHtml(prev.tag || '무료 요약') + '</div>' +
+            '<h3>' + escapeHtml(prev.title || t.title) + '</h3>' +
+            '<p>' + escapeHtml(prev.lead || '') + '</p>' +
+          '</div>' +
+          '<div class="tr-toc-grid">' + tocHtml + '</div>' +
+          '<div class="tr-report-paywall" id="radar-pro-paywall">' +
+            '<h4>🔒 급지 역전 · 키맞추기 정밀 리포트 전문(4대 케이스 · 정량 비교표)은 네프콘 PRO 전용입니다</h4>' +
+            '<p>이상적인 매수 시점을 추측하는 대신, 전고점 회복률·전세가율·2026~2028 입주물량·스트레스 DSR 방어선을 실제 데이터로 정리했습니다. 패스키 1회 입력으로 본 리포트 전문과 지도 PRO 전체가 동시에 열립니다.</p>' +
+            '<div class="asset-pro-gate-actions">' +
+              '<a href="./pro/#pricing" class="asset-pro-btn-main" data-store-key="nepeucon">N 네이버 프리미엄콘텐츠 구독하고 전문 읽기 (월 ₩5,900) →</a>' +
+              '<button type="button" class="asset-pro-btn-code" onclick="openValusPaywallModal(\'2026 수도권 급지 역전·키맞추기 정밀 리포트 전문 해제\')">이미 네프콘 구독자입니다 · 패스키 입력</button>' +
+            '</div>' +
+          '</div>' +
+        '</section>';
+    }
+
     function initTierRadar() {
-      calcTierReversal();
+      loadTierReportTeaserIfNeeded();
       setTimeout(function () {
         renderTierLadderChart();
-        calcTierReversal();
+        renderTierReversalReport();
       }, 80);
     }
 
@@ -11070,6 +11229,7 @@
     }
 
     function calcTierReversal() {
+      if (!document.getElementById('tr-a-tier')) return;
       var aTier = Number((document.getElementById('tr-a-tier') || {}).value) || 4;
       var bTier = Number((document.getElementById('tr-b-tier') || {}).value) || 2;
       var aPrice = Math.max(1000, Number((document.getElementById('tr-a-price') || {}).value) || 115000);
@@ -11903,6 +12063,7 @@
             valusRail5Stations = (data && Array.isArray(data.rail5_stations_public)) ? data.rail5_stations_public : [];
             valusLandmarkApts = (data && Array.isArray(data.landmark_apts_public)) ? data.landmark_apts_public : [];
             valusSchoolDistricts = (data && Array.isArray(data.school_districts_public)) ? data.school_districts_public : [];
+            if (data && data.tier_report_teaser) valusTierReportTeaser = data.tier_report_teaser;
             mountSchoolDistrictPolygons(valusMapInst);
             mountRail5VectorLayers(valusMapInst);
             mountDevZonePolygons();
@@ -12657,6 +12818,9 @@
       }
       if (typeof renderMacroStage === 'function' && macroData) {
         renderMacroStage();
+      }
+      if (typeof renderTierReversalReport === 'function') {
+        renderTierReversalReport();
       }
       try {
         window.dispatchEvent(new CustomEvent('valus:pro-changed', { detail: { unlocked: isPro } }));

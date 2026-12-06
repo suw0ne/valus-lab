@@ -1,6 +1,6 @@
 {
   "schema": "valus-pro-catalog-v3",
-  "updated_at": "2026-12-06 23:05 KST",
+  "updated_at": "2026-12-06 23:11 KST",
   "cycle": "2026-12",
   "stats": {
     "total_reports": 7,
@@ -1874,8 +1874,42 @@
       "is_free_sample": false
     }
   ],
+  "tier_report_teaser": {
+    "issue": "2026.12 SPECIAL ISSUE",
+    "title": "2026 수도권 급지 역전 · 키맞추기 정밀 리포트",
+    "subtitle": "전고점 회복률 · 전세가율 · 2026~2028 입주물량 3대 정량 지표로 해부한 수도권 5대 급지 순환매 구조와 리스크 방어선",
+    "reading_time": "약 6분 · 정량 비교표 4종",
+    "preview_chapter": {
+      "code": "CASE 01",
+      "tag": "가격 역전 포착",
+      "title": "하급지 신축(분양 총원가) vs 상급지 핵심 구축 — 가격비율 90% 육박 구간의 의미",
+      "lead": "3~4급지 신축 분양 총원가(발코니·옵션·취득세 포함)가 인접 2급지 핵심 구축 실거래가의 88~92%까지 압축될 때, 과거 수도권 시장에서는 예외 없이 상급지 갈아타기 수요가 먼저 반응했습니다."
+    },
+    "chapter_outline": [
+      {
+        "code": "CASE 01",
+        "title": "하급지 신축 분양 총원가 vs 상급지 핵심 구축 가격 역전 해부",
+        "metric": "가격비율 90% 압축"
+      },
+      {
+        "code": "CASE 02",
+        "title": "1급지 전고점 돌파(108%) 이후 2급지(98%)·3급지(89%) 키맞추기 시차",
+        "metric": "전이 시차 6~12개월"
+      },
+      {
+        "code": "CASE 03",
+        "title": "2026~2028 입주 절벽 × 전세가율 60% 이상 권역별 하방 경직성 매트릭스",
+        "metric": "수도권 5대 급지 교차표"
+      },
+      {
+        "code": "CASE 04",
+        "title": "2026 스트레스 DSR 3단계 · 미 국채 금리 국면에서 피해야 할 갈아타기 4대 함정",
+        "metric": "리스크 방어선 4원칙"
+      }
+    ]
+  },
   "synthesis_meta": {
-    "updated_at": "2026-12-06 23:05 KST",
+    "updated_at": "2026-12-06 23:11 KST",
     "molit_mode": "awaiting_key",
     "data_basis": "공식 고시·인근 공고 기준 참고 범위",
     "briefings_indexed": 53,
