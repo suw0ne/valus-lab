@@ -456,15 +456,15 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* 커버 하단 와이드 키노트 5대 시뮬레이터 덱 스테이지 */
+    /* 커버 하단 와이드 키노트 6대 시뮬레이터 덱 스테이지 (3x2 기업형 그리드) */
     .cover-deck {
       width: 100%;
-      margin-top: clamp(3rem, 6vh, 4.5rem);
+      margin-top: clamp(2.5rem, 5vh, 4rem);
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       border-top: 1px solid var(--border-strong);
       border-bottom: 1px solid var(--border-light);
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(8px);
       text-align: left;
       animation: heroEnter 600ms var(--ease-out) 160ms both;
@@ -474,16 +474,18 @@
       background: transparent;
       border: 0;
       border-right: 1px solid var(--border-light);
-      padding: 22px 18px;
+      border-bottom: 1px solid var(--border-light);
+      padding: 20px 20px;
       text-align: left;
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       color: var(--ink-primary);
       transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
     }
-    .deck-tile:last-child { border-right: 0; }
+    .deck-tile:nth-child(3n) { border-right: 0; }
+    .deck-tile:nth-last-child(-n+3) { border-bottom: 0; }
     .deck-tile:active { transform: scale(0.99); }
     @media (hover: hover) and (pointer: fine) {
       .deck-tile:hover { background: var(--accent-soft); }
@@ -509,14 +511,19 @@
     }
     @media (max-width: 1020px) {
       .cover-deck { grid-template-columns: repeat(2, 1fr); }
-      .deck-tile { border-bottom: 1px solid var(--border-light); }
+      .deck-tile { border-right: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); }
+      .deck-tile:nth-child(3n) { border-right: 1px solid var(--border-light); }
+      .deck-tile:nth-last-child(-n+3) { border-bottom: 1px solid var(--border-light); }
       .deck-tile:nth-child(even) { border-right: 0; }
-      .deck-tile:last-child { grid-column: 1 / -1; border-right: 0; border-bottom: 0; }
+      .deck-tile:nth-last-child(-n+2) { border-bottom: 0; }
     }
     @media (max-width: 540px) {
       .cover-deck { grid-template-columns: 1fr; }
-      .deck-tile { border-right: 0; border-bottom: 1px solid var(--border-light); }
-      .deck-tile:last-child { grid-column: auto; border-bottom: 0; }
+      .deck-tile, .deck-tile:nth-child(3n), .deck-tile:nth-last-child(-n+3), .deck-tile:nth-last-child(-n+2) {
+        border-right: 0;
+        border-bottom: 1px solid var(--border-light);
+      }
+      .deck-tile:last-child { border-bottom: 0; }
     }
 
     /* 섹션 헤딩 공통 (3단계 본문 타이포그래피 규율) */
@@ -753,11 +760,11 @@
       .footer-links a:hover { color: var(--accent); text-decoration: underline; }
     }
 
-    /* 슬라이드 2: 인터랙티브 의사결정 시뮬레이터 (세그먼트 탭 + 슬라이딩 인디케이터) */
+    /* 슬라이드 2: 인터랙티브 의사결정 시뮬레이터 (6탭 세그먼트 + 슬라이딩 인디케이터) */
     .seg-tabs-wrap {
       position: relative;
       display: inline-grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       width: 100%;
       background: var(--bg-stone);
       border: 1px solid var(--border-light);
@@ -769,7 +776,7 @@
       position: absolute;
       top: 5px;
       left: 5px;
-      width: calc((100% - 10px) / 5);
+      width: calc((100% - 10px) / 6);
       height: calc(100% - 10px);
       background: var(--bg-paper);
       border-radius: 8px;
@@ -782,7 +789,7 @@
       z-index: 1;
       background: transparent;
       border: 0;
-      padding: 13px 10px;
+      padding: 13px 8px;
       border-radius: 8px;
       font-size: var(--text-sm);
       font-weight: 700;
@@ -795,15 +802,20 @@
     @media (hover: hover) and (pointer: fine) {
       .tab-btn:hover { color: var(--ink-primary); }
     }
-    @media (max-width: 680px) {
+    @media (max-width: 860px) {
       .seg-tabs-wrap {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(3, 1fr);
         gap: 6px;
       }
       .seg-indicator { display: none; }
       .tab-btn.active {
         background: var(--bg-paper);
         box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+      }
+    }
+    @media (max-width: 540px) {
+      .seg-tabs-wrap {
+        grid-template-columns: repeat(2, 1fr);
       }
     }
 
@@ -1748,7 +1760,7 @@
       <div class="slide-inner cover-stage">
         <h1 class="cover-title">숫자로 결정하는 내집마련과 자산 전략</h1>
         <p class="cover-sub">
-          2026 스트레스 DSR 3단계, 갈아타기 취득세, 전월세 손익, 연말정산 절세, 청약 가점 84점을 브라우저 로컬에서 10초 만에 검증합니다.
+          2026 스트레스 DSR 3단계, 갈아타기 취득세, 전월세 손익, 연말정산 절세, 청약 가점 84점, 청약홈·LH 안전마진 분석을 브라우저 로컬에서 10초 만에 검증합니다.
         </p>
         <a href="#slide-simulator" class="cover-cta" onclick="jumpToSimulator('dsr', event)">
           무료 시뮬레이터 시작하기
@@ -1757,7 +1769,7 @@
           </svg>
         </a>
 
-        <div class="cover-deck" role="region" aria-label="5대 시뮬레이터 빠른 진입">
+        <div class="cover-deck" role="region" aria-label="6대 시뮬레이터 빠른 진입">
           <button type="button" class="deck-tile" onclick="jumpToSimulator('dsr')">
             <span class="deck-tile-title">
               <span>내집마련 DSR</span>
@@ -1793,6 +1805,13 @@
             </span>
             <span class="deck-tile-desc">2026 배우자 통장 합산(+3점) 반영 당첨권 진단</span>
           </button>
+          <button type="button" class="deck-tile" onclick="jumpToSimulator('margin')">
+            <span class="deck-tile-title">
+              <span>청약 안전마진</span>
+              <span class="deck-tile-arrow" aria-hidden="true">→</span>
+            </span>
+            <span class="deck-tile-desc">청약홈·LH 분양가 vs 인근 실거래가 괴리·자금조달 분석</span>
+          </button>
         </div>
       </div>
     </section>
@@ -1808,6 +1827,7 @@
         <div class="brief-controls reveal">
           <div class="brief-filter-group" role="tablist" aria-label="브리핑 분야 필터">
             <button type="button" class="brief-filter-btn active" role="tab" aria-selected="true" data-lane="all" onclick="setBriefLane('all', this)">전체</button>
+            <button type="button" class="brief-filter-btn" role="tab" aria-selected="false" data-lane="cheongyak_lh" onclick="setBriefLane('cheongyak_lh', this)">청약·LH 안전마진</button>
             <button type="button" class="brief-filter-btn" role="tab" aria-selected="false" data-lane="transit_rail" onclick="setBriefLane('transit_rail', this)">철도·교통망</button>
             <button type="button" class="brief-filter-btn" role="tab" aria-selected="false" data-lane="real_estate_policy" onclick="setBriefLane('real_estate_policy', this)">부동산 정책</button>
             <button type="button" class="brief-filter-btn" role="tab" aria-selected="false" data-lane="housing_supply" onclick="setBriefLane('housing_supply', this)">수도권 수급</button>
@@ -1871,8 +1891,9 @@
           <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="dsr" data-idx="0" onclick="switchTab('dsr', this)">내집마련 DSR</button>
           <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tradeup" data-idx="1" onclick="switchTab('tradeup', this)">갈아타기 취득세</button>
           <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="rent" data-idx="2" onclick="switchTab('rent', this)">전세 vs 월세</button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tax" data-idx="3" onclick="switchTab('tax', this)">연말정산·ISA 절세</button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="cheongyak" data-idx="4" onclick="switchTab('cheongyak', this)">청약 가점 (84점)</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tax" data-idx="3" onclick="switchTab('tax', this)">연말정산·ISA</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="cheongyak" data-idx="4" onclick="switchTab('cheongyak', this)">청약 가점 84점</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="margin" data-idx="5" onclick="switchTab('margin', this)">청약 안전마진</button>
         </div>
 
         <!-- TAB 1: DSR & 내집마련 -->
@@ -2289,9 +2310,111 @@
                   <button type="button" class="btn-result-ghost" onclick="copyToolLink('cheongyak', this)">링크 복사</button>
                 </div>
                 <div class="inline-link-note">
-                  <span>청약 당첨 후 자금 계획·스트레스 DSR 한도까지 한 번에</span>
-                  <a href="#slide-simulator" onclick="jumpToSimulator('dsr', event)">내집마련 DSR 바로 계산 →</a>
+                  <span>청약 당첨 후 분양가 안전마진·계약금·잔금 자금 계획까지</span>
+                  <a href="#slide-simulator" onclick="jumpToSimulator('margin', event)">청약 안전마진 바로 분석 →</a>
                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 6: 청약홈·LH청약플러스 분양가 안전마진 · 자금조달 분석기 -->
+        <div id="tab-margin" class="panel" role="tabpanel">
+          <div class="sim-stage">
+            <div class="sim-inputs">
+              <h3 class="pane-title">청약홈·LH 공고 분양가 및 인근 실거래가 입력</h3>
+              <div class="field">
+                <label for="mg-name">분석 대상 단지·타입 메모 <span class="val-echo" id="lbl-mg-source">공공 공고 기준</span></label>
+                <input type="text" id="mg-name" name="mg_name" value="수도권 신축 청약 84㎡ (예시)" maxlength="48" autocomplete="off" oninput="calcMargin()" />
+              </div>
+              <div class="field">
+                <label for="mg-price">공고 분양가 (만원) <span class="val-echo" id="lbl-mg-price">65,000만원</span></label>
+                <input type="number" id="mg-price" name="mg_price" value="65000" step="500" min="5000" inputmode="numeric" autocomplete="off" oninput="syncRange('mg-price','mg-price-range'); calcMargin()" />
+                <input type="range" id="mg-price-range" aria-label="공고 분양가 슬라이더" min="15000" max="200000" step="1000" value="65000" oninput="syncNumber('mg-price-range','mg-price'); calcMargin()" />
+              </div>
+              <div class="field">
+                <label for="mg-comp">인근 유사단지 최근 실거래가 (만원) <span class="val-echo" id="lbl-mg-comp">82,000만원</span></label>
+                <input type="number" id="mg-comp" name="mg_comp" value="82000" step="500" min="5000" inputmode="numeric" autocomplete="off" oninput="syncRange('mg-comp','mg-comp-range'); calcMargin()" />
+                <input type="range" id="mg-comp-range" aria-label="인근 유사단지 최근 실거래가 슬라이더" min="15000" max="250000" step="1000" value="82000" oninput="syncNumber('mg-comp-range','mg-comp'); calcMargin()" />
+              </div>
+              <div class="inline-2">
+                <div class="field">
+                  <label for="mg-opt">발코니 확장·옵션비 (만원)</label>
+                  <input type="number" id="mg-opt" name="mg_opt" value="3000" step="100" min="0" inputmode="numeric" autocomplete="off" oninput="calcMargin()" />
+                </div>
+                <div class="field">
+                  <label for="mg-cash">보유 순현금 (만원)</label>
+                  <input type="number" id="mg-cash" name="mg_cash" value="20000" step="500" min="0" inputmode="numeric" autocomplete="off" oninput="calcMargin()" />
+                </div>
+              </div>
+              <div class="inline-2">
+                <div class="field">
+                  <label for="mg-over85">전용면적 (취득세·농특세)</label>
+                  <select id="mg-over85" name="mg_over85" onchange="calcMargin()">
+                    <option value="0" selected>85㎡ 이하 (농특세 면제)</option>
+                    <option value="1">85㎡ 초과 (농특세 0.2%)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="mg-plan">계약·중도·잔금 납부 비율</label>
+                  <select id="mg-plan" name="mg_plan" onchange="calcMargin()">
+                    <option value="10-60-30" selected>민간 표준 (10 / 60 / 30%)</option>
+                    <option value="20-60-20">계약금 20% (20 / 60 / 20%)</option>
+                    <option value="10-50-40">LH·공공분양 (10 / 50 / 40%)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="mg-midloan">중도금 집단대출 실행 비율 (분양가 대비) <span class="val-echo" id="lbl-mg-midloan">50% 대출 (일부 자납)</span></label>
+                <select id="mg-midloan" name="mg_midloan" onchange="calcMargin()">
+                  <option value="60">60% 전액 대출 (중도금 자납 없음)</option>
+                  <option value="50" selected>50% 대출 (중도금 일부 자납)</option>
+                  <option value="40">40% 대출 (규제지역·고분양가 보수)</option>
+                  <option value="0">중도금 대출 불가 / 전액 자납</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="sim-results" aria-live="polite">
+              <div>
+                <h3 class="pane-title">안전마진 · 자금조달 실시간 진단</h3>
+                <div class="kpi-stage">
+                  <div class="kpi-label" id="mg-kpi-label">총 취득원가 대비 추정 안전마진 (시세 괴리)</div>
+                  <div class="kpi-value" id="mg-margin-val">-</div>
+                  <div class="kpi-sub" id="mg-margin-sub">-</div>
+                </div>
+                <div class="stat-list">
+                  <div class="stat-row"><span class="k">총 취득원가 (분양가 + 옵션 + 취득세 추정)</span><span class="v" id="mg-s-total">-</span></div>
+                  <div class="stat-row"><span class="k">추정 취득세·교육세·농특세 (1주택 기준)</span><span class="v" id="mg-s-tax">-</span></div>
+                  <div class="stat-row"><span class="k">계약금 + 중도금 자납 필요 현금</span><span class="v" id="mg-s-upfront">-</span></div>
+                  <div class="stat-row"><span class="k">입주 잔금 시 필요 주담대 (총원가 - 순현금)</span><span class="v" id="mg-s-loan">-</span></div>
+                </div>
+                <div id="mg-status-badge" class="status-note ok">계산 중…</div>
+                <div class="chart-block" aria-label="분양 총 취득원가 대비 인근 실거래가 비교">
+                  <div class="chart-title">총 취득원가 vs 인근 유사단지 실거래가 비교</div>
+                  <div class="compare-row">
+                    <div class="compare-head"><span>총 취득원가 (분양가+옵션+취득세)</span><strong id="mg-lbl-cost">-</strong></div>
+                    <div class="compare-track"><div class="compare-fill blue" id="mg-bar-cost"></div></div>
+                  </div>
+                  <div class="compare-row">
+                    <div class="compare-head"><span>인근 유사단지 최근 실거래가</span><strong id="mg-lbl-comp-bar">-</strong></div>
+                    <div class="compare-track"><div class="compare-fill emerald" id="mg-bar-comp"></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="share-bar">
+                  <button type="button" class="btn-result-primary" onclick="copyShareSummary('margin', this)">안전마진 요약 복사</button>
+                  <button type="button" class="btn-result-ghost" onclick="copyMarginPresetLink(this)">이 단지 입력값 링크 복사</button>
+                </div>
+                <div class="inline-link-note">
+                  <span>잔금 주담대가 내 연봉 DSR 한도 안에 들어오는지 바로 확인</span>
+                  <a href="#slide-simulator" onclick="jumpToSimulator('dsr', event)">내집마련 DSR 검증 →</a>
+                </div>
+                <p style="margin-top:10px;font-size:12px;color:var(--ink-muted);line-height:1.5;">
+                  ※ 공공 입주자모집공고·실거래가 기준 참고용 시뮬레이션이며, 개별 단지 청약·매수 권유나 시세 수익 보장이 아닙니다.
+                </p>
               </div>
             </div>
           </div>
