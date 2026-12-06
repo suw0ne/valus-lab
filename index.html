@@ -497,20 +497,23 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 20px;
       list-style: none;
     }
     .nav-links a {
       text-decoration: none;
       color: var(--ink-muted);
       font-size: var(--text-sm);
-      font-weight: 600;
+      font-weight: 700;
       white-space: nowrap;
-      transition: color var(--dur-fast) var(--ease-out);
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
     }
     .nav-links a.active,
     .nav-links a:focus-visible {
       color: var(--ink-primary);
+      border-bottom-color: var(--accent);
     }
     @media (hover: hover) and (pointer: fine) {
       .nav-links a:hover { color: var(--ink-primary); }
@@ -539,9 +542,52 @@
       }
     }
 
-    @media (max-width: 860px) {
+    /* 모바일·태블릿 전용 7대 카테고리 고정 가로 스크롤 바 */
+    .mobile-cat-bar {
+      display: none;
+      position: fixed;
+      top: var(--header-h);
+      left: 0;
+      right: 0;
+      z-index: 990;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-light);
+      padding: 8px 14px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 8px;
+    }
+    .mobile-cat-bar::-webkit-scrollbar { display: none; }
+    .mobile-cat-pill {
+      appearance: none;
+      flex: 0 0 auto;
+      background: var(--bg-stone);
+      border: 1px solid var(--border-light);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--ink-body);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .mobile-cat-pill.active {
+      background: var(--ink-primary);
+      border-color: var(--ink-primary);
+      color: #ffffff;
+    }
+
+    @media (max-width: 960px) {
       .nav-links { display: none; }
-      .header-inner { padding: 0 18px; }
+      .mobile-cat-bar { display: flex; align-items: center; }
+      .header-inner { padding: 0 16px; }
+      .slide { scroll-margin-top: calc(var(--header-h) + 58px); }
+      .slide-cover { padding-top: calc(var(--header-h) + 74px); }
+    }
+    @media print {
+      .mobile-cat-bar { display: none !important; }
     }
 
     /* PPT 슬라이드 공통 레이아웃 */
@@ -2218,15 +2264,16 @@
         </span>
         <span>VALUS</span>
       </a>
-      <nav aria-label="주요 섹션 이동">
+      <nav aria-label="7대 핵심 카테고리 이동">
         <ul class="nav-links">
-          <li><a href="#slide-cover" data-slide-link="slide-cover">소개</a></li>
-          <li><a href="#slide-brief" data-slide-link="slide-brief">브리핑</a></li>
-          <li><a href="#slide-macro" data-slide-link="slide-macro">경제·거시</a></li>
-          <li><a href="#slide-simulator" data-slide-link="slide-simulator">시뮬레이터</a></li>
-          <li><a href="#slide-methodology" data-slide-link="slide-methodology">분석 기준</a></li>
-          <li><a href="#slide-toolkits" data-slide-link="slide-toolkits">엑셀 툴킷</a></li>
-          <li><a href="#slide-faq" data-slide-link="slide-faq">FAQ</a></li>
+          <li><a href="#slide-brief" data-cat="realestate" onclick="jumpToCategory('realestate', event)">부동산</a></li>
+          <li><a href="#slide-brief" data-cat="cheongyak" onclick="jumpToCategory('cheongyak', event)">청약·LH</a></li>
+          <li><a href="#slide-macro" data-cat="kr" onclick="jumpToCategory('kr', event)">한국경제</a></li>
+          <li><a href="#slide-macro" data-cat="us" onclick="jumpToCategory('us', event)">미국경제</a></li>
+          <li><a href="#slide-macro" data-cat="fx" onclick="jumpToCategory('fx', event)">달러·환율</a></li>
+          <li><a href="#slide-macro" data-cat="btc" onclick="jumpToCategory('btc', event)">비트코인</a></li>
+          <li><a href="#slide-simulator" data-cat="calc" onclick="jumpToCategory('calc', event)">계산기</a></li>
+          <li><a href="./pro/" style="color: var(--gold); font-weight: 700;">PRO 구독</a></li>
         </ul>
       </nav>
       <div class="header-tools">
@@ -2237,6 +2284,16 @@
       </div>
     </div>
   </header>
+
+  <nav class="mobile-cat-bar" aria-label="모바일 7대 카테고리 바로가기">
+    <button type="button" class="mobile-cat-pill" data-cat="realestate" onclick="jumpToCategory('realestate')">부동산</button>
+    <button type="button" class="mobile-cat-pill" data-cat="cheongyak" onclick="jumpToCategory('cheongyak')">청약·LH</button>
+    <button type="button" class="mobile-cat-pill" data-cat="kr" onclick="jumpToCategory('kr')">한국경제</button>
+    <button type="button" class="mobile-cat-pill" data-cat="us" onclick="jumpToCategory('us')">미국경제</button>
+    <button type="button" class="mobile-cat-pill" data-cat="fx" onclick="jumpToCategory('fx')">달러·환율</button>
+    <button type="button" class="mobile-cat-pill" data-cat="btc" onclick="jumpToCategory('btc')">비트코인</button>
+    <button type="button" class="mobile-cat-pill" data-cat="calc" onclick="jumpToCategory('calc')">계산기</button>
+  </nav>
 
   <main>
     <!-- 슬라이드 1: 코퍼레이트 키노트 커버 -->
@@ -2311,23 +2368,23 @@
       </div>
     </section>
 
-    <!-- 슬라이드 2: VALUS BRIEF 실시간 부동산 정책·철도·경제 브리핑 (호갱노노형 리서치 피드) -->
-    <section id="slide-brief" class="slide slide-stone" data-slide-title="브리핑">
+    <!-- 슬라이드 2: 부동산·청약 리서치 브리핑 피드 -->
+    <section id="slide-brief" class="slide slide-stone" data-slide-title="부동산·청약">
       <div class="slide-inner">
         <div class="slide-head reveal">
-          <div class="chapter-kicker">01 / VALUS BRIEF</div>
-          <h2>오늘의 부동산 정책·철도·청약 핵심 브리핑</h2>
+          <div class="chapter-kicker">01 / REAL ESTATE &amp; CHEONGYAK</div>
+          <h2>부동산 정책 · 청약·LH 안전마진 · 철도·수급 브리핑</h2>
           <p>정치 논평 없이 발표된 청약·LH 분양, 철도 노선, 대출·세제, 입주물량 지표를 실수요자 관점으로 정리해 시뮬레이터와 바로 연결합니다.</p>
         </div>
 
         <div class="brief-controls reveal">
-          <div class="brief-filter-group" role="tablist" aria-label="브리핑 분야 필터">
-            <button type="button" class="brief-filter-btn active" role="tab" aria-selected="true" data-lane="all" onclick="setBriefLane('all', this)">전체</button>
+          <div class="brief-filter-group" role="tablist" aria-label="부동산 브리핑 분야 필터">
+            <button type="button" class="brief-filter-btn active" role="tab" aria-selected="true" data-lane="all" onclick="setBriefLane('all', this)">전체 부동산</button>
             <button type="button" class="brief-filter-btn" role="tab" aria-selected="false" data-lane="cheongyak_lh" onclick="setBriefLane('cheongyak_lh', this)">청약·LH 안전마진</button>
-            <button type="button" class="brief-filter-btn" role="tab" aria-selected="false" data-lane="transit_rail" onclick="setBriefLane('transit_rail', this)">철도·교통망</button>
+            <button type="button" class="brief-filter-btn" role="tab" aria-selected="false" data-lane="transit_rail" onclick="setBriefLane('transit_rail', this)">철도·GTX</button>
             <button type="button" class="brief-filter-btn" role="tab" aria-selected="false" data-lane="real_estate_policy" onclick="setBriefLane('real_estate_policy', this)">부동산 정책</button>
             <button type="button" class="brief-filter-btn" role="tab" aria-selected="false" data-lane="housing_supply" onclick="setBriefLane('housing_supply', this)">수도권 수급</button>
-            <button type="button" class="brief-filter-btn" role="tab" aria-selected="false" data-lane="macro_tax_asset" onclick="setBriefLane('macro_tax_asset', this)">금리·세제·거시</button>
+            <button type="button" class="brief-filter-btn" role="tab" aria-selected="false" data-lane="macro_tax_asset" onclick="setBriefLane('macro_tax_asset', this)">금리·세제</button>
           </div>
           <div class="brief-search-wrap">
             <label class="sr-only" for="brief-search">브리핑 키워드 검색</label>
@@ -2407,11 +2464,11 @@
         </div>
 
         <div class="macro-tabs reveal" role="tablist" aria-label="경제 분야 선택">
-          <button type="button" class="macro-tab-btn active" role="tab" aria-selected="true" data-sector="all" onclick="setMacroSector('all', this)">전체 경제 대시보드</button>
-          <button type="button" class="macro-tab-btn" role="tab" aria-selected="false" data-sector="btc" onclick="setMacroSector('btc', this)">비트코인 방향성</button>
-          <button type="button" class="macro-tab-btn" role="tab" aria-selected="false" data-sector="us" onclick="setMacroSector('us', this)">미국 경제·연준·증시</button>
-          <button type="button" class="macro-tab-btn" role="tab" aria-selected="false" data-sector="kr" onclick="setMacroSector('kr', this)">한국 경제·기준금리</button>
-          <button type="button" class="macro-tab-btn" role="tab" aria-selected="false" data-sector="fx" onclick="setMacroSector('fx', this)">달러·환율·금·원자재</button>
+          <button type="button" class="macro-tab-btn active" role="tab" aria-selected="true" data-sector="all" onclick="setMacroSector('all', this)">전체 경제</button>
+          <button type="button" class="macro-tab-btn" role="tab" aria-selected="false" data-sector="kr" onclick="setMacroSector('kr', this)">한국경제</button>
+          <button type="button" class="macro-tab-btn" role="tab" aria-selected="false" data-sector="us" onclick="setMacroSector('us', this)">미국경제</button>
+          <button type="button" class="macro-tab-btn" role="tab" aria-selected="false" data-sector="fx" onclick="setMacroSector('fx', this)">달러·환율·금</button>
+          <button type="button" class="macro-tab-btn" role="tab" aria-selected="false" data-sector="btc" onclick="setMacroSector('btc', this)">비트코인</button>
         </div>
 
         <div id="macro-stage" class="reveal" aria-live="polite">
@@ -3099,6 +3156,13 @@
         <div class="slide-head reveal">
           <h2>단일 계산을 넘어 10개 후보 비교와 연간 현금흐름까지</h2>
           <p>웹 시뮬레이터로 1차 기준을 잡은 뒤, 실제 매수·절세·임대 의사결정을 오프라인 Excel(.xlsx) 파일 하나로 완결할 수 있습니다.</p>
+          <div style="margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 16px 20px; border-radius: 14px; background: rgba(212, 175, 100, 0.12); border: 1px solid rgba(212, 175, 100, 0.42);">
+            <div style="flex: 1 1 280px;">
+              <strong style="color: #fef3c7; display: block; margin-bottom: 4px;">VALUS PRO 정기구독 (월 ₩5,900 · 매주 자동 갱신)</strong>
+              <span style="color: #cbd5e1; font-size: 0.875rem;">청약홈·LH 전 단지 심층 안전마진 리포트 볼트 + 매주 일요일 위클리 머니 브리핑 + 자동 갱신 청약 마스터 DB 및 아래 3종 엑셀 툴킷 통합 제공</span>
+            </div>
+            <a href="./pro/" style="display: inline-flex; align-items: center; gap: 6px; padding: 11px 18px; border-radius: 10px; background: #1d4ed8; color: #ffffff; font-weight: 700; font-size: 0.875rem; white-space: nowrap;">VALUS PRO 포털 및 무료 샘플 보기 →</a>
+          </div>
         </div>
 
         <div class="toolkit-grid">
@@ -4305,9 +4369,15 @@
       if (prevBtn) prevBtn.disabled = idx <= 0;
       if (nextBtn) nextBtn.disabled = idx >= SLIDES.length - 1;
 
-      document.querySelectorAll('.nav-links a').forEach(function (a) {
-        a.classList.toggle('active', a.getAttribute('data-slide-link') === current.id);
-      });
+      if (current.id === 'slide-brief') {
+        markActiveCategory(briefActiveLane === 'cheongyak_lh' ? 'cheongyak' : 'realestate');
+      } else if (current.id === 'slide-macro') {
+        markActiveCategory(['kr', 'us', 'fx', 'btc'].indexOf(macroActiveSector) !== -1 ? macroActiveSector : 'kr');
+      } else if (current.id === 'slide-simulator') {
+        markActiveCategory('calc');
+      } else {
+        markActiveCategory('');
+      }
     }
 
     function revealSlideImmediately(slideEl) {
@@ -4624,6 +4694,50 @@
         '</div>';
     }
 
+    // 7대 최상위 카테고리 통합 라우터 (부동산 · 청약·LH · 한국경제 · 미국경제 · 달러·환율 · 비트코인 · 계산기)
+    function markActiveCategory(cat) {
+      document.querySelectorAll('.nav-links a[data-cat], .mobile-cat-pill[data-cat]').forEach(function (el) {
+        el.classList.toggle('active', el.getAttribute('data-cat') === cat);
+      });
+    }
+
+    function jumpToCategory(cat, event, skipScroll) {
+      if (event) event.preventDefault();
+      const key = String(cat || '').trim().toLowerCase();
+      markActiveCategory(key);
+
+      let targetId = 'slide-brief';
+      if (key === 'realestate' || key === 'property') {
+        targetId = 'slide-brief';
+        const btn = document.querySelector('.brief-filter-btn[data-lane="all"]');
+        setBriefLane('all', btn);
+      } else if (key === 'cheongyak' || key === 'lh') {
+        targetId = 'slide-brief';
+        const btn = document.querySelector('.brief-filter-btn[data-lane="cheongyak_lh"]');
+        setBriefLane('cheongyak_lh', btn);
+      } else if (key === 'kr' || key === 'us' || key === 'fx' || key === 'btc' || key === 'macro') {
+        targetId = 'slide-macro';
+        const secId = key === 'macro' ? 'all' : key;
+        const btn = document.querySelector('.macro-tab-btn[data-sector="' + secId + '"]');
+        setMacroSector(secId, btn);
+      } else if (key === 'calc' || key === 'sim') {
+        targetId = 'slide-simulator';
+      }
+
+      const secEl = document.getElementById(targetId);
+      if (secEl) {
+        revealSlideImmediately(secEl);
+        if (!skipScroll) secEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      try {
+        if (window.history && typeof window.history.replaceState === 'function' && !skipScroll) {
+          const url = new URL(window.location.href);
+          url.searchParams.set('cat', key);
+          window.history.replaceState(null, '', url.toString());
+        }
+      } catch (e) {}
+    }
+
     (function loadMacroPulse() {
       if (typeof fetch !== 'function') return;
       fetch('./macro_pulse.json', { cache: 'no-cache' })
@@ -4640,6 +4754,17 @@
           }
         })
         .catch(function () {});
+    })();
+
+    // URL ?cat=realestate|cheongyak|kr|us|fx|btc|calc 딥링크 자동 적용
+    (function applyCategoryDeepLink() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const cat = params.get('cat');
+        if (cat && !params.get('tool') && !params.get('tab')) {
+          jumpToCategory(cat, null, false);
+        }
+      } catch (e) {}
     })();
 
     // 가독성 글자 크기 토글 (표준 / 크게, 브라우저 로컬 저장 및 아티클 페이지 동기화)
