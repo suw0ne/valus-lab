@@ -5673,6 +5673,85 @@
         gap: 7px;
       }
     }
+    /* v13.7 수도권 12대 학군지·학원가 오버레이 (권역 폴리곤 + 학군 배지 핀 + HUD 토글) */
+    .map-hud-pill.accent-school.active {
+      background: #d97706;
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.30);
+    }
+    .map-hud-bottom-right .map-hud-pill {
+      padding: 6px 10px;
+      font-size: 0.74rem;
+    }
+    .valus-school-pin {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 251, 235, 0.96);
+      border: 1.5px solid #d97706;
+      color: #92400e;
+      font-size: 0.7rem;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.22);
+      transition: transform 140ms ease, box-shadow 140ms ease;
+    }
+    .valus-school-pin.grade-a {
+      background: rgba(245, 243, 255, 0.96);
+      border-color: #7c3aed;
+      color: #5b21b6;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.20);
+    }
+    .valus-school-pin:hover,
+    .valus-school-pin.sch-selected {
+      transform: translateY(-2px) scale(1.06);
+      box-shadow: 0 8px 20px rgba(217, 119, 6, 0.34);
+    }
+    .valus-school-pin.sch-selected {
+      background: #d97706;
+      color: #ffffff;
+      border-color: #ffffff;
+    }
+    .valus-school-pin.grade-a.sch-selected {
+      background: #6d28d9;
+      color: #ffffff;
+      border-color: #ffffff;
+    }
+    .valus-school-grade {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: #d97706;
+      color: #ffffff;
+      font-size: 0.64rem;
+      font-weight: 900;
+      line-height: 1.25;
+    }
+    .valus-school-pin.grade-a .valus-school-grade { background: #7c3aed; }
+    .valus-school-pin.sch-selected .valus-school-grade { background: rgba(255, 255, 255, 0.24); }
+    .valus-school-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .valus-school-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
     @media print {
       .toss-bottom-nav, .valus-pw-backdrop { display: none !important; }
     }
@@ -6255,6 +6334,7 @@
               <button type="button" class="map-hud-pill" data-region="local" onclick="flyValusMapRegion('local', this)">세종·지방</button>
             </div>
             <div class="map-hud-bottom-right" role="group" aria-label="지도 시각화 옵션">
+              <button type="button" class="map-hud-pill accent-school active" id="btn-toggle-school" onclick="toggleSchoolOverlay(this)">학군지 ON</button>
               <button type="button" class="map-hud-pill accent-subway active" id="btn-toggle-subway" onclick="toggleSubwayOverlay(this)">지하철 ON</button>
               <button type="button" class="map-hud-pill accent-apt active" id="btn-toggle-apt" onclick="toggleLandmarkAptOverlay(this)">대장 아파트 ON</button>
               <button type="button" class="map-hud-pill accent-gtx active" id="btn-toggle-gtx" onclick="toggleGtxOverlay(this)">GTX 노선 ON</button>
@@ -10519,6 +10599,7 @@
         valusMapInst.on('style.load', function () {
           valusMapStyleReady = true;
           applyKoreanVectorLabels(valusMapInst);
+          mountSchoolDistrictPolygons(valusMapInst);
           mountSubwayVectorLayers(valusMapInst);
           mountGtxVectorLayers(valusMapInst);
           mountRail5VectorLayers(valusMapInst);
@@ -10526,6 +10607,7 @@
         });
         valusMapInst.on('load', function () {
           valusMapStyleReady = true;
+          mountSchoolDistrictPolygons(valusMapInst);
           mountSubwayVectorLayers(valusMapInst);
         });
       }
@@ -10551,18 +10633,225 @@
             valusTierRegions = (data && Array.isArray(data.tier_heatmap_public)) ? data.tier_heatmap_public : [];
             valusRail5Stations = (data && Array.isArray(data.rail5_stations_public)) ? data.rail5_stations_public : [];
             valusLandmarkApts = (data && Array.isArray(data.landmark_apts_public)) ? data.landmark_apts_public : [];
+            valusSchoolDistricts = (data && Array.isArray(data.school_districts_public)) ? data.school_districts_public : [];
+            mountSchoolDistrictPolygons(valusMapInst);
             mountRail5VectorLayers(valusMapInst);
             mountDevZonePolygons();
             renderActiveMapLayer(false);
             renderLandmarkAptMarkers();
+            renderSchoolDistrictMarkers();
           })
           .catch(function () {});
         loadMolitRealTrades();
       } else {
+        mountSchoolDistrictPolygons(valusMapInst);
         mountRail5VectorLayers(valusMapInst);
         mountDevZonePolygons();
         renderActiveMapLayer(false);
         renderLandmarkAptMarkers();
+        renderSchoolDistrictMarkers();
+      }
+    }
+
+    // =========================================================================
+    // v13.7 수도권 12대 학군지·학원가 권역 폴리곤 및 배지 오버레이
+    // =========================================================================
+    var valusSchoolDistricts = [];
+    var valusSchoolMarkers = [];
+    var valusSchoolVisible = true;
+    var valusSelectedSchoolId = '';
+    var valusSchoolEventsBound = false;
+
+    function buildSchoolCircleCoords(lng, lat, radiusKm) {
+      var pts = [];
+      var steps = 40;
+      var latRad = lat * Math.PI / 180;
+      var dLat = radiusKm / 111.0;
+      var dLng = radiusKm / (111.32 * Math.cos(latRad));
+      for (var i = 0; i <= steps; i++) {
+        var ang = (i / steps) * Math.PI * 2;
+        pts.push([Number((lng + Math.cos(ang) * dLng).toFixed(5)), Number((lat + Math.sin(ang) * dLat).toFixed(5))]);
+      }
+      return [pts];
+    }
+
+    function mountSchoolDistrictPolygons(map) {
+      if (!map || !valusSchoolDistricts.length) return;
+      if (!valusMapStyleReady && !(typeof map.isStyleLoaded === 'function' && map.isStyleLoaded())) return;
+      var beforeId = map.getLayer('subway-line-casing')
+        ? 'subway-line-casing'
+        : (map.getLayer('gtx-line-casing') ? 'gtx-line-casing' : undefined);
+
+      var features = valusSchoolDistricts.map(function (s) {
+        var isTop = (s.grade === 'S+' || s.grade === 'S');
+        return {
+          type: 'Feature',
+          properties: {
+            id: s.id,
+            name: s.name,
+            grade: s.grade,
+            fillColor: isTop ? '#f59e0b' : '#7c3aed',
+            lineColor: isTop ? '#d97706' : '#6d28d9'
+          },
+          geometry: {
+            type: 'Polygon',
+            coordinates: buildSchoolCircleCoords(s.lng, s.lat, s.radius_km || 1.35)
+          }
+        };
+      });
+
+      if (!map.getSource('valus-school-zones')) {
+        map.addSource('valus-school-zones', {
+          type: 'geojson',
+          data: { type: 'FeatureCollection', features: features }
+        });
+        map.addLayer({
+          id: 'school-zone-fill',
+          type: 'fill',
+          source: 'valus-school-zones',
+          layout: { 'visibility': valusSchoolVisible ? 'visible' : 'none' },
+          paint: {
+            'fill-color': ['get', 'fillColor'],
+            'fill-opacity': 0.16
+          }
+        }, beforeId);
+        map.addLayer({
+          id: 'school-zone-line',
+          type: 'line',
+          source: 'valus-school-zones',
+          layout: { 'visibility': valusSchoolVisible ? 'visible' : 'none' },
+          paint: {
+            'line-color': ['get', 'lineColor'],
+            'line-width': 2.0,
+            'line-dasharray': [3, 2],
+            'line-opacity': 0.85
+          }
+        }, beforeId);
+      } else {
+        try { map.getSource('valus-school-zones').setData({ type: 'FeatureCollection', features: features }); } catch (e) {}
+      }
+
+      if (!valusSchoolEventsBound) {
+        valusSchoolEventsBound = true;
+        map.on('mouseenter', 'school-zone-fill', function () { map.getCanvas().style.cursor = 'pointer'; });
+        map.on('mouseleave', 'school-zone-fill', function () { map.getCanvas().style.cursor = ''; });
+        map.on('click', 'school-zone-fill', function (e) {
+          if (!e.features || !e.features.length) return;
+          var subHits = map.queryRenderedFeatures(e.point, { layers: ['subway-station-dots', 'subway-line-core'].filter(function (id) { return !!map.getLayer(id); }) });
+          if (subHits && subHits.length) return;
+          var sid = e.features[0].properties && e.features[0].properties.id;
+          if (sid) selectSchoolDistrict(sid, false);
+        });
+      }
+      setSchoolLayerVisibility(valusSchoolVisible);
+      if (typeof map.triggerRepaint === 'function') map.triggerRepaint();
+    }
+
+    function setSchoolLayerVisibility(vis) {
+      if (!valusMapInst || !valusMapStyleReady) return;
+      var v = vis ? 'visible' : 'none';
+      ['school-zone-fill', 'school-zone-line'].forEach(function (id) {
+        if (valusMapInst.getLayer(id)) valusMapInst.setLayoutProperty(id, 'visibility', v);
+      });
+    }
+
+    function toggleSchoolOverlay(btn) {
+      valusSchoolVisible = !valusSchoolVisible;
+      if (btn) {
+        btn.classList.toggle('active', valusSchoolVisible);
+        btn.textContent = valusSchoolVisible ? '학군지 ON' : '학군지 OFF';
+      }
+      setSchoolLayerVisibility(valusSchoolVisible);
+      renderSchoolDistrictMarkers();
+    }
+
+    function renderSchoolDistrictMarkers() {
+      valusSchoolMarkers.forEach(function (mk) { mk.remove(); });
+      valusSchoolMarkers = [];
+      if (!valusSchoolVisible || !valusMapInst || typeof maplibregl === 'undefined') return;
+
+      valusSchoolDistricts.forEach(function (s) {
+        var isTop = (s.grade === 'S+' || s.grade === 'S');
+        var cls = 'valus-school-pin' + (isTop ? '' : ' grade-a') + (s.id === valusSelectedSchoolId ? ' sch-selected' : '');
+        var root = document.createElement('div');
+        root.className = 'valus-marker-root';
+        root.style.zIndex = s.id === valusSelectedSchoolId ? '26' : '7';
+
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = cls;
+        btn.setAttribute('aria-label', s.name + ' 학군지 등급 ' + s.grade);
+        btn.innerHTML = '<span>🎓 ' + escapeHtml(s.short_name) + '</span><span class="valus-school-grade">' + escapeHtml(s.grade) + '</span>';
+        btn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          selectSchoolDistrict(s.id, true);
+        });
+        root.appendChild(btn);
+
+        // 대장 아파트 핀(anchor: bottom)과 겹치지 않도록 학군 배지는 상단 앵커(top)로 자연 분리
+        var mk = new maplibregl.Marker({ element: root, anchor: 'top' })
+          .setLngLat([s.lng, s.lat])
+          .addTo(valusMapInst);
+        valusSchoolMarkers.push(mk);
+      });
+    }
+
+    function selectSchoolDistrict(schId, shouldFly) {
+      var s = valusSchoolDistricts.find(function (x) { return x.id === schId; });
+      if (!s) return;
+      valusSelectedSchoolId = schId;
+
+      document.getElementById('md-platform').textContent = '수도권 핵심 학군지 · ' + s.grade + '등급 (' + s.grade_label + ')';
+      document.getElementById('md-name').textContent = '🎓 ' + s.name;
+      document.getElementById('md-region').textContent = s.region + ' · 교육부 학교알리미 공시 및 통학권 기준';
+      document.getElementById('md-k1').textContent = '학군 등급';
+      document.getElementById('md-k2').textContent = '핵심 학원가';
+      document.getElementById('md-k3').textContent = '권역 기준 시세(84㎡)';
+      document.getElementById('md-k4').textContent = '지하철 접근성';
+
+      document.getElementById('md-sale').textContent = s.grade + '급 (' + s.grade_label + ')';
+      document.getElementById('md-cost').textContent = s.academy_hub;
+      document.getElementById('md-comp').textContent = Number(s.benchmark_uk).toFixed(1) + '억 (' + s.benchmark_apt + ')';
+      document.getElementById('md-margin').textContent = s.subway_access;
+
+      var mBox = document.getElementById('md-margin-box');
+      if (mBox) { mBox.classList.remove('warn'); mBox.classList.add('highlight'); }
+      document.getElementById('md-note').textContent = s.valus_note;
+
+      var extraEl = document.getElementById('md-extra-slot');
+      if (extraEl) {
+        var schChips = (s.schools || []).map(function (sc) {
+          return '<span class="valus-school-chip">🏫 ' + escapeHtml(sc) + '</span>';
+        }).join('');
+        extraEl.innerHTML =
+          '<div class="valus-evidence-box">' +
+            '<h4><span>대표 배정·인기 중학교</span><span class="valus-basis-chip">학교알리미 공시 확인</span></h4>' +
+            '<div class="valus-school-chips">' + schChips + '</div>' +
+            '<div style="margin-top:10px; font-size:0.76rem; color:#4e5968; line-height:1.5;">※ 학군지 배정은 단지별 통학구역·교육지원청 기준에 따라 달라지므로 계약 전 <a href="https://www.schoolinfo.go.kr/" target="_blank" rel="noopener noreferrer" style="color:#d97706; font-weight:800; text-decoration:underline;">교육부 학교알리미 ↗</a>에서 최종 확인하세요.</div>' +
+          '</div>';
+      }
+
+      var priBtn = document.getElementById('md-primary-btn');
+      if (priBtn) {
+        priBtn.textContent = '내 연봉으로 ' + s.short_name + ' 기준 시세 DSR 계산 →';
+        priBtn.onclick = function () {
+          var targetMan = s.benchmark_man || Math.round(Number(s.benchmark_uk || 15) * 10000);
+          var targetEl = document.getElementById('dsr-target');
+          if (targetEl) targetEl.value = String(targetMan);
+          jumpToSimulator('dsr');
+          if (typeof calcDSR === 'function') calcDSR();
+          if (typeof showValusToast === 'function') showValusToast(s.name + ' 기준 시세(' + s.benchmark_uk + '억)를 DSR 계산기에 대입했습니다.');
+        };
+      }
+      var kakaoL = document.getElementById('md-kakao-link');
+      var naverL = document.getElementById('md-naver-link');
+      var qEnc = encodeURIComponent(s.region + ' ' + s.short_name);
+      if (kakaoL) kakaoL.href = 'https://map.kakao.com/?q=' + qEnc;
+      if (naverL) naverL.href = 'https://map.naver.com/p/search/' + qEnc;
+
+      renderSchoolDistrictMarkers();
+      if (shouldFly && valusMapInst) {
+        valusMapInst.flyTo({ center: [s.lng, s.lat], zoom: 12.6, speed: 1.35 });
       }
     }
 
@@ -11892,6 +12181,11 @@
         return false;
       };
       var hits = [];
+      (valusSchoolDistricts || []).forEach(function (s) {
+        if (matchText(s.name + ' ' + s.short_name + ' ' + s.region + ' ' + s.academy_hub + ' ' + (s.schools || []).join(' ') + ' 학군 학원가')) {
+          hits.push({ type: 'school', id: s.id, label: '🎓 ' + s.name + ' (' + s.grade + '급)', tag: '핵심 학군지' });
+        }
+      });
       (valusLandmarkApts || []).forEach(function (ap) {
         if (matchText(ap.name + ' ' + ap.short_name + ' ' + ap.region)) {
           hits.push({ type: 'apt', id: ap.id, label: ap.name + ' (' + ap.price_uk + '억)', tag: '대장 아파트' });
@@ -11934,6 +12228,11 @@
     function pickMapSearchResult(type, id) {
       var box = document.getElementById('map-search-results');
       if (box) box.hidden = true;
+      if (type === 'school') {
+        if (!valusSchoolVisible) toggleSchoolOverlay(document.getElementById('btn-toggle-school'));
+        selectSchoolDistrict(id, true);
+        return;
+      }
       if (type === 'apt') {
         if (!valusAptVisible) toggleLandmarkAptOverlay(document.getElementById('btn-toggle-apt'));
         selectLandmarkApt(id, true);
