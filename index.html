@@ -456,12 +456,12 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* 커버 하단 와이드 키노트 4대 시뮬레이터 덱 스테이지 */
+    /* 커버 하단 와이드 키노트 5대 시뮬레이터 덱 스테이지 */
     .cover-deck {
       width: 100%;
       margin-top: clamp(3rem, 6vh, 4.5rem);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       border-top: 1px solid var(--border-strong);
       border-bottom: 1px solid var(--border-light);
       background: rgba(255, 255, 255, 0.86);
@@ -474,7 +474,7 @@
       background: transparent;
       border: 0;
       border-right: 1px solid var(--border-light);
-      padding: 24px 22px;
+      padding: 22px 18px;
       text-align: left;
       cursor: pointer;
       display: flex;
@@ -496,7 +496,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
     }
     .deck-tile-arrow {
       color: var(--ink-muted);
@@ -507,15 +507,16 @@
       color: var(--ink-muted);
       line-height: 1.5;
     }
-    @media (max-width: 900px) {
+    @media (max-width: 1020px) {
       .cover-deck { grid-template-columns: repeat(2, 1fr); }
-      .deck-tile:nth-child(2) { border-right: 0; }
-      .deck-tile:nth-child(1), .deck-tile:nth-child(2) { border-bottom: 1px solid var(--border-light); }
+      .deck-tile { border-bottom: 1px solid var(--border-light); }
+      .deck-tile:nth-child(even) { border-right: 0; }
+      .deck-tile:last-child { grid-column: 1 / -1; border-right: 0; border-bottom: 0; }
     }
     @media (max-width: 540px) {
       .cover-deck { grid-template-columns: 1fr; }
       .deck-tile { border-right: 0; border-bottom: 1px solid var(--border-light); }
-      .deck-tile:last-child { border-bottom: 0; }
+      .deck-tile:last-child { grid-column: auto; border-bottom: 0; }
     }
 
     /* 섹션 헤딩 공통 (3단계 본문 타이포그래피 규율) */
@@ -1747,7 +1748,7 @@
       <div class="slide-inner cover-stage">
         <h1 class="cover-title">숫자로 결정하는 내집마련과 자산 전략</h1>
         <p class="cover-sub">
-          2026 스트레스 DSR 3단계, 갈아타기 취득세, 전월세 기회비용, 연말정산 절세를 브라우저 로컬에서 10초 만에 검증합니다.
+          2026 스트레스 DSR 3단계, 갈아타기 취득세, 전월세 손익, 연말정산 절세, 청약 가점 84점을 브라우저 로컬에서 10초 만에 검증합니다.
         </p>
         <a href="#slide-simulator" class="cover-cta" onclick="jumpToSimulator('dsr', event)">
           무료 시뮬레이터 시작하기
@@ -1756,34 +1757,41 @@
           </svg>
         </a>
 
-        <div class="cover-deck" role="region" aria-label="4대 시뮬레이터 빠른 진입">
+        <div class="cover-deck" role="region" aria-label="5대 시뮬레이터 빠른 진입">
           <button type="button" class="deck-tile" onclick="jumpToSimulator('dsr')">
             <span class="deck-tile-title">
-              <span>내집마련 DSR 한도</span>
+              <span>내집마련 DSR</span>
               <span class="deck-tile-arrow" aria-hidden="true">→</span>
             </span>
-            <span class="deck-tile-desc">스트레스 가산금리 반영 최대 주담대와 안전 매수 상한가 진단</span>
+            <span class="deck-tile-desc">스트레스 가산금리 반영 최대 주담대와 안전 매수 상한가</span>
           </button>
           <button type="button" class="deck-tile" onclick="jumpToSimulator('tradeup')">
             <span class="deck-tile-title">
-              <span>갈아타기 취득세·복비</span>
+              <span>갈아타기 취득세</span>
               <span class="deck-tile-arrow" aria-hidden="true">→</span>
             </span>
-            <span class="deck-tile-desc">6억~9억 누진 취득세, 농특세, 매도·매수 중개수수료 총합 계산</span>
+            <span class="deck-tile-desc">6억~9억 누진 취득세, 농특세, 매도·매수 복비 총합</span>
           </button>
           <button type="button" class="deck-tile" onclick="jumpToSimulator('rent')">
             <span class="deck-tile-title">
-              <span>전세 vs 월세 손익</span>
+              <span>전세 vs 월세</span>
               <span class="deck-tile-arrow" aria-hidden="true">→</span>
             </span>
-            <span class="deck-tile-desc">보증금 기회비용을 포함한 5년 누적 실질 주거비 정밀 비교</span>
+            <span class="deck-tile-desc">보증금 기회비용 포함 5년 누적 실질 주거비 비교</span>
           </button>
           <button type="button" class="deck-tile" onclick="jumpToSimulator('tax')">
             <span class="deck-tile-title">
-              <span>연말정산·ISA 절세</span>
+              <span>연말정산·ISA</span>
               <span class="deck-tile-arrow" aria-hidden="true">→</span>
             </span>
-            <span class="deck-tile-desc">연금저축·IRP 900만 한도와 ISA 비과세·만기전환 환급액 산출</span>
+            <span class="deck-tile-desc">연금·IRP 900만 한도와 ISA 비과세·전환 환급액</span>
+          </button>
+          <button type="button" class="deck-tile" onclick="jumpToSimulator('cheongyak')">
+            <span class="deck-tile-title">
+              <span>청약 가점 84점</span>
+              <span class="deck-tile-arrow" aria-hidden="true">→</span>
+            </span>
+            <span class="deck-tile-desc">2026 배우자 통장 합산(+3점) 반영 당첨권 진단</span>
           </button>
         </div>
       </div>
@@ -2500,9 +2508,14 @@
             <h3 translate="no">Threads @valus.insight</h3>
             <p>수도권 내집마련 제도 변화, 대출·금리 흐름, 조건별 실무 체크포인트를 매일 짧고 담백하게 정리합니다. 댓글에서 궁금한 시뮬레이션 조건을 함께 점검해 보세요.</p>
           </div>
-          <a href="https://www.threads.net/@valus.insight" target="_blank" rel="noopener noreferrer" class="channel-cta">
-            스레드 실시간 브리핑 보기 →
-          </a>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+            <a href="https://www.threads.net/@valus.insight" target="_blank" rel="noopener noreferrer" class="channel-cta">
+              스레드 실시간 브리핑 보기 →
+            </a>
+            <button type="button" id="pwa-install-btn" class="brief-more-btn" hidden onclick="triggerPwaInstall()">
+              홈 화면에 앱 설치
+            </button>
+          </div>
         </div>
 
         <div class="channel-card">
@@ -3618,7 +3631,23 @@
         .catch(function () {});
     })();
 
-    // PWA 서비스 워커 등록 (HTTPS 및 로컬 개발 환경)
+    // PWA 서비스 워커 등록 및 홈 화면 설치 프롬프트 연동 (HTTPS 및 로컬 개발 환경)
+    let deferredPwaPrompt = null;
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredPwaPrompt = e;
+      const btn = document.getElementById('pwa-install-btn');
+      if (btn) btn.hidden = false;
+    });
+    function triggerPwaInstall() {
+      if (!deferredPwaPrompt) return;
+      deferredPwaPrompt.prompt();
+      deferredPwaPrompt.userChoice.finally(function () {
+        deferredPwaPrompt = null;
+        const btn = document.getElementById('pwa-install-btn');
+        if (btn) btn.hidden = true;
+      });
+    }
     (function registerPwaSw() {
       try {
         if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost')) {
