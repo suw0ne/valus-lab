@@ -29,6 +29,18 @@
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <!-- 검증된 공식 GitHub 오픈소스 라이브러리 (MIT/ISC · defer 비차단 로드) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+  <script type="module">
+    try {
+      const m = await import('https://cdn.jsdelivr.net/npm/es-hangul@2.4.0/+esm');
+      window.valusHangul = { getChoseong: m.getChoseong, josa: m.josa };
+    } catch (e) {
+      window.valusHangul = null;
+    }
+  </script>
 
   <!-- Google AI Overviews / Gemini GEO 구조화 데이터 (화면 가시적 콘텐츠와 100% 일치) -->
   <script type="application/ld+json">
@@ -3592,6 +3604,25 @@
         color: #a17a34;
       }
     }
+    /* v6.0 Chart.js 금융 차트 컨테이너 & 결과 카드 PNG 저장 버튼 */
+    .sim-chart-canvas-wrap {
+      position: relative;
+      height: 186px;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .sim-chart-canvas-wrap canvas {
+      width: 100% !important;
+      height: 100% !important;
+    }
+    .btn-save-card {
+      background: rgba(229, 197, 123, 0.16) !important;
+      color: #f3dba0 !important;
+      border: 1px solid rgba(229, 197, 123, 0.42) !important;
+    }
     @media print {
       .toss-bottom-nav { display: none !important; }
     }
@@ -4050,6 +4081,9 @@
                   </div>
                   <div class="bar-legend"><span id="leg-own">자기자본</span><span id="leg-loan">대출 비중</span></div>
                 </div>
+                <div class="sim-chart-canvas-wrap" aria-label="월 소득 대비 원리금·여유현금 인터랙티브 차트">
+                  <canvas id="chart-dsr"></canvas>
+                </div>
                 <div class="rate-matrix-box" aria-label="금리 변동별 월 원리금 시나리오">
                   <div class="rate-matrix-head">
                     <span>금리 변동 시 월 원리금 시뮬레이션 (목표가 필요 대출 기준)</span>
@@ -4062,6 +4096,7 @@
               <div>
                 <div class="share-bar">
                   <button type="button" class="btn-result-primary" onclick="copyShareSummary('dsr', this)">스레드·카톡 공유 요약 복사</button>
+                  <button type="button" class="btn-result-ghost btn-save-card" onclick="exportResultCardPng('dsr', this)">결과 카드 PNG 저장</button>
                   <button type="button" class="btn-result-ghost" onclick="copyToolLink('dsr', this)">링크 복사</button>
                 </div>
                 <div class="inline-link-note">
@@ -4506,6 +4541,9 @@
                     <div class="compare-track"><div class="compare-fill emerald" id="mg-bar-comp"></div></div>
                   </div>
                 </div>
+                <div class="sim-chart-canvas-wrap" aria-label="분양가·옵션·취득세 vs 실거래가 인터랙티브 차트">
+                  <canvas id="chart-margin"></canvas>
+                </div>
                 <div class="rate-matrix-box" aria-label="입주 잔금 주담대 금리 스트레스 시나리오">
                   <div class="rate-matrix-head">
                     <span>입주 잔금 주담대 금리별 월 원리금 (30년 원리금균등)</span>
@@ -4518,6 +4556,7 @@
               <div>
                 <div class="share-bar">
                   <button type="button" class="btn-result-primary" onclick="bridgeMarginToDsr(event)">잔금 주담대 DSR 자동 검증 →</button>
+                  <button type="button" class="btn-result-ghost btn-save-card" onclick="exportResultCardPng('margin', this)">결과 카드 PNG 저장</button>
                   <button type="button" class="btn-result-ghost" onclick="addMarginToCompare(this)">+ 비교함 담기</button>
                   <button type="button" class="btn-result-ghost" onclick="copyMarginPresetLink(this)">링크 복사</button>
                   <button type="button" class="btn-result-ghost" onclick="printValusReport()">PDF 인쇄</button>
@@ -5022,6 +5061,9 @@
       });
 
       panel.classList.add('active');
+      if (typeof scheduleVisibleChartsRedraw === 'function') {
+        scheduleVisibleChartsRedraw();
+      }
       const targetBtn = btn || document.querySelector('.tab-btn[data-tab="' + targetId + '"]');
       if (targetBtn) {
         targetBtn.classList.add('active');
@@ -5321,6 +5363,9 @@
       if (typeof renderRateMatrix === 'function') {
         renderRateMatrix('dsr-rate-matrix', 'dsr-rm-loan-tag', needLoan, rate * 100, years);
       }
+      if (typeof updateDsrChart === 'function') {
+        updateDsrChart(income / 12, monthlyPay, incomeRatio);
+      }
     }
 
     function brokerFee(price) {
@@ -5613,6 +5658,9 @@
       document.getElementById('mg-bar-cost').style.transform = 'scaleX(' + Math.max(0.05, totalCost / maxBar).toFixed(3) + ')';
       document.getElementById('mg-bar-comp').style.transform = 'scaleX(' + Math.max(0.05, comp / maxBar).toFixed(3) + ')';
       renderRateMatrix('mg-rate-matrix', 'mg-rm-loan-tag', finalLoanNeed, 4.2, 30);
+      if (typeof updateMarginChart === 'function') {
+        updateMarginChart(price, opt, taxInfo.total, comp);
+      }
     }
 
     const TOOLKIT_PREVIEWS = {
@@ -6316,6 +6364,9 @@
         setMacroSector(secId, btn);
       } else if (key === 'calc' || key === 'sim') {
         switchView('calc', 'calc');
+        if (typeof scheduleVisibleChartsRedraw === 'function') {
+          scheduleVisibleChartsRedraw();
+        }
       } else if (key === 'guide' || key === 'toolkits' || key === 'faq') {
         switchView('guide', 'guide');
       } else {
@@ -6934,7 +6985,16 @@
       const all = buildCmdCatalog();
       cmdItemsFiltered = all.filter(function (item) {
         if (!kw) return true;
-        return (item.title + ' ' + item.sub + ' ' + item.tag).toLowerCase().indexOf(kw) !== -1;
+        const hay = (item.title + ' ' + item.sub + ' ' + item.tag).toLowerCase();
+        if (hay.indexOf(kw) !== -1) return true;
+        // 토스 공식 es-hangul 초성 검색 지원 (예: ㅂㅍ -> 반포, ㅊㅇ -> 청약, ㅂㅌㅋ -> 비트코인)
+        if (window.valusHangul && typeof window.valusHangul.getChoseong === 'function') {
+          try {
+            const cho = window.valusHangul.getChoseong(hay).toLowerCase();
+            if (cho.indexOf(kw) !== -1) return true;
+          } catch (e) {}
+        }
+        return false;
       }).slice(0, 14);
       cmdSelectedIdx = Math.min(cmdSelectedIdx, Math.max(0, cmdItemsFiltered.length - 1));
 
@@ -6980,6 +7040,258 @@
         }
       }
     });
+
+    // =========================================================================
+    // v6.0 GitHub 오픈소스 통합: Chart.js 실시간 금융 차트 + 결과 카드 PNG 저장 + Confetti
+    // =========================================================================
+    var dsrChartInst = dsrChartInst || null;
+    var marginChartInst = marginChartInst || null;
+    var pendingDsrChartArgs = pendingDsrChartArgs || null;
+    var pendingMarginChartArgs = pendingMarginChartArgs || null;
+
+    function updateDsrChart(monthlyIncome, monthlyPmt, ratioPct) {
+      pendingDsrChartArgs = [monthlyIncome, monthlyPmt, ratioPct];
+      const canvas = document.getElementById('chart-dsr');
+      if (!canvas || typeof Chart === 'undefined' || canvas.offsetParent === null) return;
+      const pmtVal = Math.max(0, Math.round(monthlyPmt || 0));
+      const freeVal = Math.max(0, Math.round((monthlyIncome || 0) - pmtVal));
+      const isRisk = Number(ratioPct || 0) > 40;
+      const pmtColor = isRisk ? '#f04452' : '#3182f6';
+      const dataArr = [pmtVal, Math.max(1, freeVal)];
+
+      if (dsrChartInst) {
+        dsrChartInst.data.datasets[0].data = dataArr;
+        dsrChartInst.data.datasets[0].backgroundColor = [pmtColor, '#22c55e'];
+        dsrChartInst.update('none');
+        return;
+      }
+      dsrChartInst = new Chart(canvas.getContext('2d'), {
+        type: 'doughnut',
+        data: {
+          labels: ['월 원리금 (만원)', '생활·저축 여유 (만원)'],
+          datasets: [{
+            data: dataArr,
+            backgroundColor: [pmtColor, '#22c55e'],
+            borderColor: '#191f28',
+            borderWidth: 3,
+            hoverOffset: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '64%',
+          plugins: {
+            legend: {
+              position: 'right',
+              labels: { color: '#cbd5e1', font: { size: 11, weight: '600' }, boxWidth: 10, padding: 12 }
+            },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) { return ' ' + ctx.label + ': ' + fmt(ctx.parsed) + '만원'; }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function updateMarginChart(salePrice, optAmt, taxAmt, compPrice) {
+      pendingMarginChartArgs = [salePrice, optAmt, taxAmt, compPrice];
+      const canvas = document.getElementById('chart-margin');
+      if (!canvas || typeof Chart === 'undefined' || canvas.offsetParent === null) return;
+      const pUk = Number(((salePrice || 0) / 10000).toFixed(2));
+      const extraUk = Number((((optAmt || 0) + (taxAmt || 0)) / 10000).toFixed(2));
+      const compUk = Number(((compPrice || 0) / 10000).toFixed(2));
+
+      if (marginChartInst) {
+        marginChartInst.data.datasets[0].data = [pUk, compUk];
+        marginChartInst.data.datasets[1].data = [extraUk, 0];
+        marginChartInst.update('none');
+        return;
+      }
+      marginChartInst = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: ['실질 취득원가', '인근 실거래가'],
+          datasets: [
+            {
+              label: '분양가 / 실거래가 (억)',
+              data: [pUk, compUk],
+              backgroundColor: ['#3182f6', '#22c55e'],
+              borderRadius: 6
+            },
+            {
+              label: '숨은 옵션·취득세 (억)',
+              data: [extraUk, 0],
+              backgroundColor: ['#f59e0b', 'transparent'],
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              stacked: true,
+              ticks: { color: '#94a3b8', font: { size: 10 }, callback: function (v) { return v + '억'; } },
+              grid: { color: 'rgba(255,255,255,0.06)' }
+            },
+            y: {
+              stacked: true,
+              ticks: { color: '#e2e8f0', font: { size: 11, weight: '700' } },
+              grid: { display: false }
+            }
+          },
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: '#cbd5e1', font: { size: 10 }, boxWidth: 10, padding: 8 }
+            }
+          }
+        }
+      });
+    }
+
+    function fireValusConfetti() {
+      if (typeof window.confetti !== 'function') return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      try {
+        window.confetti({
+          particleCount: 45,
+          spread: 58,
+          origin: { y: 0.72 },
+          colors: ['#3182f6', '#e5c57b', '#22c55e', '#ffffff']
+        });
+      } catch (e) {}
+    }
+
+    function exportResultCardPng(mode, btn) {
+      const c = document.createElement('canvas');
+      c.width = 1080;
+      c.height = 1080;
+      const ctx = c.getContext('2d');
+      if (!ctx) return;
+
+      // 딥 네이비 프라이빗 리서치 카드 배경
+      const grad = ctx.createLinearGradient(0, 0, 1080, 1080);
+      grad.addColorStop(0, '#0b1324');
+      grad.addColorStop(1, '#191f28');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 1080);
+
+      // 상단 골드 라인 & 브랜드 헤더
+      ctx.fillStyle = '#e5c57b';
+      ctx.fillRect(80, 84, 920, 4);
+      ctx.font = '800 32px Pretendard, sans-serif';
+      ctx.fillStyle = '#e5c57b';
+      ctx.fillText('VALUS LAB  ·  실시간 자금 리서치 리포트', 80, 148);
+
+      const isMargin = mode === 'margin';
+      const title = isMargin
+        ? (document.getElementById('mg-kpi-label') ? document.getElementById('mg-kpi-label').innerText : '청약 안전마진 분석')
+        : '2026 스트레스 DSR 내집마련 진단';
+      const heroVal = isMargin
+        ? (document.getElementById('mg-margin-val') ? document.getElementById('mg-margin-val').innerText : '-')
+        : (document.getElementById('out-max-price') ? document.getElementById('out-max-price').innerText : '-');
+      const heroSub = isMargin
+        ? (document.getElementById('mg-margin-sub') ? document.getElementById('mg-margin-sub').innerText : '')
+        : (document.getElementById('out-max-loan-sub') ? document.getElementById('out-max-loan-sub').innerText : '');
+
+      const rows = isMargin
+        ? [
+            ['실질 총 취득원가', (document.getElementById('mg-s-total') || {}).innerText || '-'],
+            ['추정 취득세 (1주택)', (document.getElementById('mg-s-tax') || {}).innerText || '-'],
+            ['초기 필요 현금', (document.getElementById('mg-s-upfront') || {}).innerText || '-'],
+            ['입주 시 필요 주담대', (document.getElementById('mg-s-loan') || {}).innerText || '-']
+          ]
+        : [
+            ['DSR 40% 최대 주담대', (document.getElementById('out-dsr-loan') || {}).innerText || '-'],
+            ['필요 대출액 (부대비 포함)', (document.getElementById('out-need-loan') || {}).innerText || '-'],
+            ['예상 월 원리금', (document.getElementById('out-monthly') || {}).innerText || '-'],
+            ['소득 대비 원리금 비중', (document.getElementById('out-ratio') || {}).innerText || '-']
+          ];
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 30px Pretendard, sans-serif';
+      ctx.fillText(title.slice(0, 34), 80, 240);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 76px Pretendard, sans-serif';
+      ctx.fillText(heroVal, 80, 340);
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '500 26px Pretendard, sans-serif';
+      ctx.fillText(heroSub.slice(0, 48), 80, 400);
+
+      // 수치 카드 박스
+      ctx.fillStyle = 'rgba(255,255,255,0.06)';
+      ctx.fillRect(80, 460, 920, 410);
+      ctx.strokeStyle = 'rgba(229,197,123,0.3)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(80, 460, 920, 410);
+
+      rows.forEach(function (r, idx) {
+        const y = 545 + idx * 92;
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 28px Pretendard, sans-serif';
+        ctx.fillText(r[0], 124, y);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 30px Pretendard, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(String(r[1]).slice(0, 26), 956, y);
+        ctx.textAlign = 'left';
+        if (idx < rows.length - 1) {
+          ctx.fillStyle = 'rgba(255,255,255,0.08)';
+          ctx.fillRect(124, y + 28, 832, 1);
+        }
+      });
+
+      // 하단 출처 & URL 워터마크
+      ctx.fillStyle = '#64748b';
+      ctx.font = '500 22px Pretendard, sans-serif';
+      ctx.fillText('※ 공공 기준 참고 시뮬레이션 · 최종 한도는 금융기관 심사 확인', 80, 945);
+      ctx.fillStyle = '#3182f6';
+      ctx.font = '700 26px Pretendard, sans-serif';
+      ctx.fillText('suw0ne.github.io/valus-lab  |  Threads @valus.insight', 80, 995);
+
+      const link = document.createElement('a');
+      link.download = isMargin ? 'valus-청약안전마진-결과카드.png' : 'valus-DSR-결과카드.png';
+      link.href = c.toDataURL('image/png');
+      link.click();
+
+      fireValusConfetti();
+      if (typeof showValusToast === 'function') {
+        showValusToast('결과 카드 PNG가 저장됐어요! 스레드·카톡에 공유해 보세요.');
+      }
+      if (btn) {
+        const orig = btn.textContent;
+        btn.textContent = 'PNG 저장됨 ✓';
+        setTimeout(function () { btn.textContent = orig; }, 1800);
+      }
+    }
+
+    function scheduleVisibleChartsRedraw() {
+      const run = function () {
+        if (pendingDsrChartArgs) updateDsrChart.apply(null, pendingDsrChartArgs);
+        else if (typeof calcDSR === 'function') calcDSR();
+        if (pendingMarginChartArgs) updateMarginChart.apply(null, pendingMarginChartArgs);
+        else if (typeof calcMargin === 'function') calcMargin();
+      };
+      if (typeof requestAnimationFrame === 'function') requestAnimationFrame(run);
+      setTimeout(run, 80);
+      setTimeout(run, 320);
+    }
+
+    document.addEventListener('DOMContentLoaded', scheduleVisibleChartsRedraw);
+    window.addEventListener('load', function () {
+      scheduleVisibleChartsRedraw();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        try { window.lucide.createIcons(); } catch (e) {}
+      }
+    });
   </script>
 
   <!-- 우측 하단 스마트 플로팅 퀵 독 -->
@@ -7002,7 +7314,7 @@
     <div class="cmd-modal">
       <div class="cmd-head">
         <svg width="18" height="18" viewBox="0 0 16 16" fill="none" style="color:var(--accent);flex-shrink:0;" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M11 11L14.2 14.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <input type="search" id="cmd-input" class="cmd-input" placeholder="비트코인, 미국경제, 환율, 청약, DSR, 반포, GTX 검색…" autocomplete="off" oninput="cmdSelectedIdx=0; renderCmdResults()" />
+        <input type="search" id="cmd-input" class="cmd-input" placeholder="초성 검색 지원: ㅂㅍ(반포), ㅊㅇ(청약), ㅂㅌㅋ(비트코인), DSR, GTX…" autocomplete="off" oninput="cmdSelectedIdx=0; renderCmdResults()" />
         <button type="button" class="cmd-close" onclick="closeCmdPalette()">ESC</button>
       </div>
       <div class="cmd-list" id="cmd-list"></div>

@@ -26,6 +26,18 @@
   <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <!-- 검증된 공식 GitHub 오픈소스 라이브러리 (MIT/ISC · defer 비차단 로드) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+  <script type="module">
+    try {
+      const m = await import('https://cdn.jsdelivr.net/npm/es-hangul@2.4.0/+esm');
+      window.valusHangul = { getChoseong: m.getChoseong, josa: m.josa };
+    } catch (e) {
+      window.valusHangul = null;
+    }
+  </script>
 
   <style>
     :root {
@@ -1299,6 +1311,85 @@
         white-space: nowrap;
       }
     }
+    /* v6.0 PRO 인터랙티브 Chart.js 쇼케이스 & 월간/연간 결제 토글 (gh-paywalls · gh-pricing) */
+    .pro-chart-showcase {
+      background: #191f28;
+      color: #f8fafc;
+      border-radius: 22px;
+      padding: 22px 20px;
+      margin-bottom: 26px;
+      border: 1px solid rgba(229, 197, 123, 0.25);
+      box-shadow: 0 12px 32px rgba(11, 19, 36, 0.14);
+    }
+    .pro-chart-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .pro-chart-wrap {
+      position: relative;
+      height: 220px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .modal-chart-wrap {
+      position: relative;
+      height: 210px;
+      margin: 12px 0 18px;
+      padding: 12px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+    .billing-toggle-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 26px 0 14px;
+    }
+    .billing-pill-group {
+      display: inline-flex;
+      background: #e5e8eb;
+      padding: 4px;
+      border-radius: 999px;
+      gap: 4px;
+    }
+    .billing-btn {
+      border: 0;
+      background: transparent;
+      color: #4e5968;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 180ms cubic-bezier(0.23, 1, 0.32, 1), color 180ms ease;
+    }
+    .billing-btn.active {
+      background: #ffffff;
+      color: #191f28;
+      box-shadow: 0 2px 8px rgba(25, 31, 40, 0.08);
+    }
+    .billing-save-badge {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #e8f3ff;
+      color: #3182f6;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .proof-card:hover, .plan-card:hover, .report-card:hover {
+        transform: translateY(-2px);
+      }
+    }
   </style>
 </head>
 <body>
@@ -1475,6 +1566,22 @@
           </div>
         </div>
 
+        <div class="pro-chart-showcase" aria-label="PRO 3대 시나리오 세후 순자산 차트 미리보기">
+          <div class="pro-chart-head">
+            <div>
+              <span class="tag" style="background:rgba(229,197,123,0.16); color:#f3dba0; margin-bottom:6px; display:inline-block;">PRO 전용 시각 분석 · Chart.js 실시간 차트</span>
+              <h3 style="margin:0; font-size:1.08rem; color:#ffffff;">같은 청약도 하락장(-10%)에 들어가면 순자산 격차가 11억까지 벌어져요</h3>
+            </div>
+            <button type="button" class="btn-primary" style="padding:9px 14px; font-size:0.82rem;" onclick="openFreeSample()">샘플 전체 차트 열어보기</button>
+          </div>
+          <div class="pro-chart-wrap">
+            <canvas id="chart-pro-teaser"></canvas>
+          </div>
+          <p style="margin:10px 0 0; font-size:0.78rem; color:#94a3b8;">
+            ※ 5년 보유 기준(중도금 후불이자·보유세·매도복비 차감 후 세후 순자산 추정). 무료 샘플 1편 및 PRO 구독 볼트에서 전 단지 시나리오 차트를 제공합니다.
+          </p>
+        </div>
+
         <div class="tier-split-grid">
           <article class="tier-card">
             <span class="tier-badge">FREE · 평생 무료</span>
@@ -1512,6 +1619,12 @@
         </div>
 
         <div class="compare-vs-wrap" id="compare-vs-wrap"></div>
+        <div class="billing-toggle-wrap" role="group" aria-label="결제 주기 선택">
+          <div class="billing-pill-group">
+            <button type="button" class="billing-btn active" id="bill-monthly-btn" onclick="setBillingCycle('monthly')">월간 결제 · ₩5,900</button>
+            <button type="button" class="billing-btn" id="bill-annual-btn" onclick="setBillingCycle('annual')">연간 결제 · 월 ₩4,916 <span class="billing-save-badge">2개월 무료</span></button>
+          </div>
+        </div>
         <div class="pricing-grid" id="pricing-grid"></div>
       </div>
     </section>
@@ -1573,7 +1686,7 @@
             type="search"
             id="vault-search"
             class="search-input"
-            placeholder="단지명, 지역(예: 반포, 부천, 용인, 세종) 검색…"
+            placeholder="단지명·지역·초성 검색 (예: ㅂㅍ, ㅇㅇ, 반포, 용인, 세종)…"
             autocomplete="off"
             spellcheck="false"
             oninput="renderReports()"
@@ -1829,6 +1942,7 @@
         try { sessionStorage.setItem(SESSION_STORAGE_KEY, key); } catch (e) {}
         setPasskeyMsg('✓ PRO 멤버십이 해제되었습니다. 모든 심층 리포트와 특약이 열렸어요.', 'ok');
         updateUnlockUI();
+        fireProConfetti();
         setTimeout(closePasskeyModal, 900);
       } catch (err) {
         unlockedVault = null;
@@ -1900,7 +2014,14 @@
       if (query) {
         items = items.filter(function (it) {
           const hay = (it.complex_name + ' ' + it.region + ' ' + it.source_platform).toLowerCase();
-          return hay.indexOf(query) !== -1;
+          if (hay.indexOf(query) !== -1) return true;
+          // 토스 공식 es-hangul 초성 검색 (예: ㅂㅍ -> 반포, ㅇㅇ -> 용인)
+          if (window.valusHangul && typeof window.valusHangul.getChoseong === 'function') {
+            try {
+              if (window.valusHangul.getChoseong(hay).toLowerCase().indexOf(query) !== -1) return true;
+            } catch (e) {}
+          }
+          return false;
         });
       }
       items.sort(function (a, b) {
@@ -2064,6 +2185,7 @@
               '<ul style="margin:0; padding-left:18px; font-size:0.875rem; color:#e2e8f0; line-height:1.6;">' + verdictLis + '</ul>' +
             '</div>' +
             '<h3 style="font-size:1rem; margin:22px 0 8px;">[PRO 심층] 5년 총소유비용(TCO) & Bull/Base/Bear 세후 순자산 시나리오</h3>' +
+            '<div class="modal-chart-wrap"><canvas id="chart-modal-scenario"></canvas></div>' +
             '<p style="margin:0 0 8px; font-size:0.8125rem; color:#475569;">숨은 현금(중도금 후불이자 추정 <strong>' + fmtMan(tco.mid_interest_man) + '</strong>) + 입주 후 2년 주담대 이자(<strong>' + fmtMan(tco.mortgage_interest_2y_man) + '</strong>) + 보유세(<strong>' + fmtMan(tco.holding_tax_2y_man) + '</strong>) = 5년 누적 보유비용 <strong>' + fmtMan(tco.total_carry_cost_man) + '</strong> 차감 기준</p>' +
             '<table class="data-table">' +
               '<thead><tr><th>거시 시나리오</th><th class="num">예상 매도가</th><th class="num">매도복비 / 양도세</th><th class="num">세후 순자산 변화</th><th class="num">자기자본 ROE</th></tr></thead>' +
@@ -2131,6 +2253,9 @@
       document.getElementById('modal-body').innerHTML = html;
       document.getElementById('modal-print-btn').style.display = proDetail ? 'inline-block' : 'none';
       document.getElementById('report-modal').classList.add('open');
+      if (proDetail && proDetail.institutional && Array.isArray(proDetail.institutional.scenarios_3way)) {
+        renderModalScenarioChart(proDetail.institutional.scenarios_3way);
+      }
     }
 
     function closeModal() {
@@ -2493,6 +2618,164 @@
     })();
 
     initPortal();
+
+    // =========================================================================
+    // v6.0 GitHub 오픈소스 통합: Chart.js 시나리오 차트 + 월간/연간 토글 + Confetti
+    // =========================================================================
+    let proTeaserChartInst = null;
+    let modalScenarioChartInst = null;
+
+    function fireProConfetti() {
+      if (typeof window.confetti !== 'function') return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      try {
+        window.confetti({
+          particleCount: 65,
+          spread: 70,
+          origin: { y: 0.65 },
+          colors: ['#3182f6', '#e5c57b', '#22c55e', '#ffffff']
+        });
+      } catch (e) {}
+    }
+
+    function setBillingCycle(mode) {
+      const mBtn = document.getElementById('bill-monthly-btn');
+      const aBtn = document.getElementById('bill-annual-btn');
+      const isAnnual = mode === 'annual';
+      if (mBtn) mBtn.classList.toggle('active', !isAnnual);
+      if (aBtn) aBtn.classList.toggle('active', isAnnual);
+
+      const stickyPrice = document.querySelector('.pro-sticky-price');
+      if (stickyPrice) {
+        stickyPrice.innerHTML = isAnnual
+          ? '연 ₩59,000<span>월 ₩4,916 · 2개월 무료 · 엑셀 4종</span>'
+          : '월 ₩5,900<span>하루 196원 · 엑셀 4종 포함</span>';
+      }
+
+      const cards = document.querySelectorAll('#pricing-grid .plan-card');
+      cards.forEach(function (card) {
+        const txt = card.textContent || '';
+        const isAnnualCard = txt.indexOf('연간') !== -1 || txt.indexOf('59,000') !== -1;
+        const isMonthlyCard = txt.indexOf('월간') !== -1 || txt.indexOf('5,900') !== -1;
+        if (isAnnual && isAnnualCard) card.classList.add('featured');
+        else if (!isAnnual && isMonthlyCard) card.classList.add('featured');
+        else card.classList.remove('featured');
+      });
+    }
+
+    function renderProTeaserChart() {
+      const canvas = document.getElementById('chart-pro-teaser');
+      if (!canvas || typeof Chart === 'undefined') return;
+      if (proTeaserChartInst) {
+        proTeaserChartInst.destroy();
+        proTeaserChartInst = null;
+      }
+      proTeaserChartInst = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: ['상승장 (+10%)', '보합장 (0%)', '하락장 (-10%)'],
+          datasets: [
+            {
+              label: '디에이치 반포124 (억)',
+              data: [12.4, 9.6, 6.8],
+              backgroundColor: '#3182f6',
+              borderRadius: 6
+            },
+            {
+              label: '용인 반도체클러스터 (억)',
+              data: [0.9, 0.2, -0.5],
+              backgroundColor: '#e5c57b',
+              borderRadius: 6
+            },
+            {
+              label: '인천 계양 신도시 (억)',
+              data: [0.1, -0.6, -1.2],
+              backgroundColor: '#f04452',
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              ticks: { color: '#e2e8f0', font: { size: 11, weight: '700' } },
+              grid: { display: false }
+            },
+            y: {
+              ticks: {
+                color: '#94a3b8',
+                font: { size: 10 },
+                callback: function (v) { return (v > 0 ? '+' : '') + v + '억'; }
+              },
+              grid: { color: 'rgba(255,255,255,0.07)' }
+            }
+          },
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: '#cbd5e1', font: { size: 10 }, boxWidth: 10, padding: 10 }
+            }
+          }
+        }
+      });
+    }
+
+    function renderModalScenarioChart(scenarios) {
+      const canvas = document.getElementById('chart-modal-scenario');
+      if (!canvas || typeof Chart === 'undefined' || !Array.isArray(scenarios) || !scenarios.length) return;
+      if (modalScenarioChartInst) {
+        modalScenarioChartInst.destroy();
+        modalScenarioChartInst = null;
+      }
+      const labels = scenarios.map(function (s) { return s.scenario; });
+      const vals = scenarios.map(function (s) { return Number((Number(s.net_wealth_impact_man || 0) / 10000).toFixed(2)); });
+      const colors = vals.map(function (v) { return v >= 0 ? '#3182f6' : '#f04452'; });
+
+      modalScenarioChartInst = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: '5년 세후 순자산 변화 (억 원)',
+            data: vals,
+            backgroundColor: colors,
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { ticks: { color: '#334155', font: { size: 11, weight: '700' } }, grid: { display: false } },
+            y: {
+              ticks: {
+                color: '#64748b',
+                font: { size: 11 },
+                callback: function (v) { return (v > 0 ? '+' : '') + v + '억'; }
+              },
+              grid: { color: '#e2e8f0' }
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) { return ' 세후 순자산: ' + (ctx.parsed.y >= 0 ? '+' : '') + ctx.parsed.y + '억 원'; }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    window.addEventListener('load', function () {
+      renderProTeaserChart();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        try { window.lucide.createIcons(); } catch (e) {}
+      }
+    });
   </script>
 </body>
 </html>
