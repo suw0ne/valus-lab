@@ -1,6 +1,6 @@
 {
   "schema": "valus-pro-catalog-v2",
-  "updated_at": "2026-12-06 18:34 KST",
+  "updated_at": "2026-12-06 18:38 KST",
   "cycle": "2026-12",
   "stats": {
     "total_reports": 7,
@@ -177,6 +177,80 @@
       "balance_loan_est_man": 49147,
       "margin_man": 12853,
       "margin_pct": 18.6,
+      "institutional": {
+        "mid_interest_est_man": 1828,
+        "true_entry_cost_man": 70975,
+        "downside_buffer_pct": 13.4,
+        "tco_5y": {
+          "mid_interest_man": 1828,
+          "mortgage_interest_2y_man": 4004,
+          "holding_tax_2y_man": 197,
+          "total_carry_cost_man": 6029
+        },
+        "scenarios_3way": [
+          {
+            "scenario": "하락장 시나리오 (-10%)",
+            "shock_pct": -10,
+            "exit_price_man": 73800,
+            "sell_fee_man": 325,
+            "capital_gains_tax_man": 0,
+            "net_wealth_impact_man": -1701,
+            "leveraged_roe_pct": -7.8
+          },
+          {
+            "scenario": "보합장 시나리오 (0%)",
+            "shock_pct": 0,
+            "exit_price_man": 82000,
+            "sell_fee_man": 361,
+            "capital_gains_tax_man": 0,
+            "net_wealth_impact_man": 6463,
+            "leveraged_roe_pct": 29.6
+          },
+          {
+            "scenario": "완만상승 시나리오 (+10%)",
+            "shock_pct": 10,
+            "exit_price_man": 90200,
+            "sell_fee_man": 496,
+            "capital_gains_tax_man": 0,
+            "net_wealth_impact_man": 14528,
+            "leveraged_roe_pct": 66.6
+          }
+        ],
+        "funding_comparison": {
+          "live_in_loan_man": 49147,
+          "live_in_cash_with_mid_int_man": 21828,
+          "est_jeonse_base_man": 45100,
+          "est_jeonse_stress_man": 40590,
+          "gap_cash_base_man": 25875,
+          "gap_cash_stress_man": 30385,
+          "reverse_jeonse_shock_man": 4510,
+          "feasible_note": "실거주 의무 유예(최대 3년) 또는 의무 없음 해당 시 전세 세팅 검토 가능 (공고문 최종 확인 필수)"
+        },
+        "tax_regime_note": "비교 시세(8.20억)가 12억 이하 구간으로, 1세대 1주택 비과세 요건(2년 보유·규제지역 2년 거주) 충족 시 양도세 0원 적용 구간입니다.",
+        "tax_timeline": [
+          {
+            "phase": "1단계 · 당첨~계약 체결",
+            "action": "계약금·옵션계약금 확보(초기현금 13,300만 원). 분양권은 취득 시 취득세가 없으나 양도세 주택 수 판정에 포함될 수 있으므로 기존 1주택자는 일시적 2주택 처분 요건을 사전 확인합니다."
+          },
+          {
+            "phase": "2단계 · 중도금 납부기 (약 2~3년)",
+            "action": "중도금 집단대출(32,500만 원) 이자후불제 적용 시 입주일에 약 1,828만 원의 후불이자가 일시 청구되므로 별도 현금 버퍼로 적립해 두어야 합니다."
+          },
+          {
+            "phase": "3단계 · 입주 잔금 & 등기 (60일 내)",
+            "action": "입주 시점 스트레스 DSR 3단계로 잔금 주담대(49,147만 원)를 실행하고, 잔금일로부터 60일 내 취득세·지방교육세·농특세를 신고 납부합니다."
+          },
+          {
+            "phase": "4단계 · 입주 후 보유·매도 시점",
+            "action": "비교 시세(8.20억)가 12억 이하 구간으로, 1세대 1주택 비과세 요건(2년 보유·규제지역 2년 거주) 충족 시 양도세 0원 적용 구간입니다."
+          }
+        ],
+        "executive_verdict": [
+          "[하방 방어선] 중도금 후불이자 추정치(1,828만 원)까지 반영한 실질 진입원가는 7.10억 원이며, 인근 시세가 지금보다 -13.4% 하락해도 원가 방어가 가능한 구조입니다.",
+          "[5년 TCO 세후 손익] 입주 후 2년 주담대 이자(4,004만 원)·보유세(197만 원)·매도비용을 전액 차감한 세후 순자산 변화는 보합장 +6,463만 원, 하락장(-10%) -1,701만 원으로 산출됩니다.",
+          "[자금조달 분기] 입주장 전세 세팅 시(전세가율 55% 가정) 필요 갭 현금은 약 25,875만 원이며, 입주 물량 집중으로 전세가가 -10% 눌릴 경우 4,510만 원의 추가 현금 방어가 필요합니다."
+        ]
+      },
       "scorecard_4axis": {
         "total": 81,
         "grade": "A+ (자금·가격 균형 우수)",

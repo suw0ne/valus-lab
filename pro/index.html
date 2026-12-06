@@ -1478,7 +1478,60 @@
             '</table>'
           : '';
 
+        const inst = proDetail.institutional;
+        let instHtml = '';
+        if (inst) {
+          const buf = Number(inst.downside_buffer_pct || 0);
+          const bufColor = buf >= 0 ? '#15803d' : '#b91c1c';
+          const verdictLis = (inst.executive_verdict || []).map(function (v) {
+            return '<li style="margin-bottom:6px;">' + esc(v) + '</li>';
+          }).join('');
+          const scenRows = (inst.scenarios_3way || []).map(function (sc) {
+            const np = Number(sc.net_wealth_impact_man || 0);
+            const npCls = np >= 0 ? 'pass' : 'fail';
+            return '<tr>' +
+              '<td><strong>' + esc(sc.scenario) + '</strong></td>' +
+              '<td class="num">' + fmtUk(sc.exit_price_man) + '</td>' +
+              '<td class="num">' + fmtMan(sc.sell_fee_man) + ' / ' + fmtMan(sc.capital_gains_tax_man) + '</td>' +
+              '<td class="num"><span class="status-pill ' + npCls + '">' + (np >= 0 ? '+' : '-') + fmtMan(Math.abs(np)) + '</span></td>' +
+              '<td class="num"><strong>' + (Number(sc.leveraged_roe_pct) >= 0 ? '+' : '') + esc(sc.leveraged_roe_pct) + '%</strong></td>' +
+            '</tr>';
+          }).join('');
+          const fc = inst.funding_comparison || {};
+          const tco = inst.tco_5y || {};
+          const tlRows = (inst.tax_timeline || []).map(function (tl) {
+            return '<li><strong>' + esc(tl.phase) + ':</strong> ' + esc(tl.action) + '</li>';
+          }).join('');
+
+          instHtml =
+            '<div style="margin:20px 0; padding:16px 18px; border-radius:12px; background:#0b1324; color:#f8fafc; border:1px solid rgba(212,175,100,0.45);">' +
+              '<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">' +
+                '<span style="font-size:0.75rem; font-weight:800; letter-spacing:0.08em; color:#e7c888;">VALUS INSTITUTIONAL VERDICT · 기관급 정량 진단</span>' +
+                '<span style="font-size:0.8125rem; font-weight:800; padding:3px 10px; border-radius:999px; background:#fff; color:' + bufColor + ';">하방 방어선 ' + (buf >= 0 ? '+' : '') + buf.toFixed(1) + '%</span>' +
+              '</div>' +
+              '<ul style="margin:0; padding-left:18px; font-size:0.875rem; color:#e2e8f0; line-height:1.6;">' + verdictLis + '</ul>' +
+            '</div>' +
+            '<h3 style="font-size:1rem; margin:22px 0 8px;">[PRO 심층] 5년 총소유비용(TCO) & Bull/Base/Bear 세후 순자산 시나리오</h3>' +
+            '<p style="margin:0 0 8px; font-size:0.8125rem; color:#475569;">숨은 현금(중도금 후불이자 추정 <strong>' + fmtMan(tco.mid_interest_man) + '</strong>) + 입주 후 2년 주담대 이자(<strong>' + fmtMan(tco.mortgage_interest_2y_man) + '</strong>) + 보유세(<strong>' + fmtMan(tco.holding_tax_2y_man) + '</strong>) = 5년 누적 보유비용 <strong>' + fmtMan(tco.total_carry_cost_man) + '</strong> 차감 기준</p>' +
+            '<table class="data-table">' +
+              '<thead><tr><th>거시 시나리오</th><th class="num">예상 매도가</th><th class="num">매도복비 / 양도세</th><th class="num">세후 순자산 변화</th><th class="num">자기자본 ROE</th></tr></thead>' +
+              '<tbody>' + scenRows + '</tbody>' +
+            '</table>' +
+            '<h3 style="font-size:1rem; margin:22px 0 8px;">[PRO 심층] 실거주(주담대) vs 입주장 전세 세팅 · 역전세(-10%) 비교</h3>' +
+            '<p style="margin:0 0 8px; font-size:0.8125rem; color:#475569;">' + esc(fc.feasible_note) + '</p>' +
+            '<table class="data-table">' +
+              '<thead><tr><th>조달 전략</th><th class="num">예상 전세가 / 대출</th><th class="num">필요 자기자본 (후불이자 포함)</th><th>스트레스 리스크</th></tr></thead>' +
+              '<tbody>' +
+                '<tr><td><strong>A안 · 실거주 + 주담대</strong></td><td class="num">주담대 ' + fmtMan(fc.live_in_loan_man) + '</td><td class="num"><strong>' + fmtMan(fc.live_in_cash_with_mid_int_man) + '</strong></td><td>스트레스 5.7% DSR 통과 및 월 원리금 방어</td></tr>' +
+                '<tr><td><strong>B안 · 입주장 전세 세팅 (55%)</strong></td><td class="num">전세 ' + fmtMan(fc.est_jeonse_base_man) + '</td><td class="num"><strong>' + fmtMan(fc.gap_cash_base_man) + '</strong></td><td>전세가 -10% 하락(' + fmtMan(fc.est_jeonse_stress_man) + ') 시 추가 현금 <strong>' + fmtMan(fc.reverse_jeonse_shock_man) + '</strong> 필요</td></tr>' +
+              '</tbody>' +
+            '</table>' +
+            '<h3 style="font-size:1rem; margin:22px 0 8px;">[PRO 심층] 분양권 → 입주 · 매도 세법 4단계 타임라인</h3>' +
+            '<ul class="checklist">' + tlRows + '</ul>';
+        }
+
         html +=
+          instHtml +
           sc4Html +
           incHtml +
           '<h3 style="font-size:1rem; margin:22px 0 10px;">4. [PRO 심층] 계약금 · 중도금 · 잔금 단계별 현금흐름표 (보유현금 ' + fmtMan(proDetail.assumed_cash_man) + ' 기준)</h3>' +
@@ -1498,8 +1551,8 @@
       } else {
         html +=
           '<div class="pro-lock-box">' +
-            '<h3>PRO 멤버십 전용 심층 분석 구간이 잠겨 있습니다</h3>' +
-            '<p>이 단지의 ① 계약·중도·잔금 단계별 필요 현금표, ② 금리 +1.5%p 스트레스 월 원리금 및 DSR 40% 필요 연봉, ③ 전매·거주의무 리스크 체크리스트는 AES-256-GCM 암호화 볼트에 보관되어 있습니다.</p>' +
+            '<h3>기관급 심층 리서치 구간이 암호화 볼트에 잠겨 있습니다</h3>' +
+            '<p>이 단지의 ① 5년 총소유비용(TCO) & 하락(-10%)/보합/상승(+10%) 세후 순자산·하방 방어선, ② 중도금 후불이자 일시납 추정 & 입주장 전세 세팅(역전세 -10%) 비교, ③ 12억 초과 양도세 안분·세법 4단계 타임라인, ④ 4축 100점 등급 & 연봉 구간별 DSR 통과표는 네프콘 구독자 전용 볼트에서 즉시 열람할 수 있습니다.</p>' +
             '<div style="display:flex; flex-wrap:wrap; gap:8px;">' +
               '<button type="button" class="btn-primary" onclick="focusPasskeyInput()">네프콘 구독자 패스키 입력</button>' +
               '<a href="#pricing" class="btn-secondary" onclick="closeModal()">네이버 프리미엄콘텐츠 구독 (월 ₩5,900)</a>' +
