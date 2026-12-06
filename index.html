@@ -5385,6 +5385,131 @@
       right: 14px !important;
       bottom: 14px !important;
     }
+    /* v13.0 제5차 국가철도망(2026.12.04 공청회) 역 핀 · 수혜 아파트 분석표 · 내 아파트 수혜도(%) 즉석 계산기 */
+    .valus-rail5-pin {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 6px 11px;
+      border-radius: 13px;
+      border: 2px solid #ffffff;
+      background: linear-gradient(135deg, #0f172a 0%, #0e7490 100%);
+      color: #ffffff;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 7px 20px rgba(14, 116, 144, 0.34);
+      transition: transform 140ms ease, box-shadow 140ms ease;
+    }
+    .valus-rail5-pin.r5-free { background: linear-gradient(135deg, #028a3f 0%, #0f766e 100%); }
+    .valus-rail5-pin.r5-unlocked { background: linear-gradient(135deg, #1d4ed8 0%, #0891b2 100%); }
+    .valus-rail5-pin.pin-selected {
+      transform: scale(1.08);
+      box-shadow: 0 0 0 4px rgba(8, 145, 178, 0.32), 0 10px 24px rgba(14, 116, 144, 0.38);
+    }
+    .valus-rail5-pin::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -6px;
+      transform: translateX(-50%);
+      border-width: 6px 6px 0 6px;
+      border-style: solid;
+      border-color: #0e7490 transparent transparent transparent;
+    }
+    .valus-rail5-pin.r5-free::after { border-top-color: #0f766e; }
+    .rail5-line-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 8px 0 10px;
+    }
+    .rail5-line-chip {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #ecfeff;
+      color: #0e7490;
+      border: 1px solid #a5f3fc;
+    }
+    .rail5-calc-box {
+      margin-top: 10px;
+      padding: 12px 13px;
+      border-radius: 14px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+    }
+    .rail5-calc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #14532d;
+    }
+    .rail5-calc-score {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #028a3f;
+      font-variant-numeric: tabular-nums;
+    }
+    .rail5-dist-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .rail5-dist-btn {
+      appearance: none;
+      border: 1px solid #86efac;
+      background: #ffffff;
+      color: #166534;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 6px 4px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .rail5-dist-btn.active {
+      background: #028a3f;
+      color: #ffffff;
+      border-color: #028a3f;
+    }
+    .rail5-apt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .rail5-apt-row {
+      padding: 10px 11px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+    }
+    .rail5-apt-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .rail5-apt-name { font-size: 0.8rem; font-weight: 800; color: #0f172a; }
+    .rail5-apt-pct {
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #0e7490;
+      background: #ecfeff;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .rail5-apt-sub { font-size: 0.74rem; color: #475569; line-height: 1.45; }
     @media print {
       .toss-bottom-nav, .valus-pw-backdrop { display: none !important; }
     }
@@ -5459,8 +5584,8 @@
             <span>내 연봉으로 집 얼마까지 살 수 있을까?</span>
             <span class="home-intent-arrow" aria-hidden="true">›</span>
           </button>
-          <button type="button" class="home-intent-btn" onclick="openMapLayerDirect('dev')">
-            <span>개발예정지·청약 지도로 바로 보기</span>
+          <button type="button" class="home-intent-btn" onclick="openMapLayerDirect('rail5')">
+            <span>12/4 제5차 철도망·역별 수혜도(%) 지도 보기</span>
             <span class="home-intent-arrow" aria-hidden="true">›</span>
           </button>
           <button type="button" class="home-intent-btn" onclick="jumpToCategory('radar')">
@@ -5924,12 +6049,13 @@
         <div class="map-layer-head" aria-label="지도 종합 데이터 레이어 전환 · 빠른 검색 · 네프콘 구독자 인증">
           <div class="map-layer-tabs" role="tablist" aria-label="지도 레이어 선택">
             <button type="button" class="map-layer-tab active" role="tab" aria-selected="true" data-mlayer="cheongyak" onclick="setValusMapLayer('cheongyak', this)">청약·분양가</button>
+            <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="rail5" onclick="setValusMapLayer('rail5', this)">5차 철도망 <span class="pro-mini-tag" data-pro-tag>PRO</span></button>
             <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="dev" onclick="setValusMapLayer('dev', this)">개발예정지 <span class="pro-mini-tag" data-pro-tag>PRO</span></button>
             <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="tier" onclick="setValusMapLayer('tier', this)">동네별 급지·시세 <span class="pro-mini-tag" data-pro-tag>PRO</span></button>
           </div>
           <div class="map-search-wrap">
             <svg class="map-search-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M11 11L14.2 14.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <input type="search" id="map-quick-search" class="map-search-input" placeholder="동네·단지 빠른 찾기 (용산, 성수, 반포, 용인)" autocomplete="off" oninput="renderMapQuickSearch()" onfocus="renderMapQuickSearch()" />
+            <input type="search" id="map-quick-search" class="map-search-input" placeholder="동네·역·단지 찾기 (대장, 수지, 김포, 용산, 성수)" autocomplete="off" oninput="renderMapQuickSearch()" onfocus="renderMapQuickSearch()" />
             <div class="map-search-results" id="map-search-results" hidden></div>
           </div>
           <div class="map-pro-auth-bar" id="map-pro-auth-bar">
@@ -10001,6 +10127,7 @@
           valusMapStyleReady = true;
           applyKoreanVectorLabels(valusMapInst);
           mountGtxVectorLayers(valusMapInst);
+          mountRail5VectorLayers(valusMapInst);
           mountDevZonePolygons();
         });
       }
@@ -10022,15 +10149,283 @@
             });
             valusDevZones = (data && Array.isArray(data.dev_zones_public)) ? data.dev_zones_public : [];
             valusTierRegions = (data && Array.isArray(data.tier_heatmap_public)) ? data.tier_heatmap_public : [];
+            valusRail5Stations = (data && Array.isArray(data.rail5_stations_public)) ? data.rail5_stations_public : [];
+            mountRail5VectorLayers(valusMapInst);
             mountDevZonePolygons();
             renderActiveMapLayer(false);
           })
           .catch(function () {});
         loadMolitRealTrades();
       } else {
+        mountRail5VectorLayers(valusMapInst);
         mountDevZonePolygons();
         renderActiveMapLayer(false);
       }
+    }
+
+    // =========================================================================
+    // v13.0 제5차 국가철도망 구축계획(2026.12.04 공청회) 4대 신규 노선 & 역별 수혜도(%) 엔진
+    // =========================================================================
+    var valusRail5Stations = [];
+    var valusSelectedRail5Id = '';
+    var valusRail5UserDist = '500'; // '500' | '1000' | '1500' | 'bus'
+
+    var RAIL5_LINES = [
+      {
+        id: 'gtx-d-north', name: 'GTX-D(김포~강남~팔당)', color: '#0891b2',
+        stops: [
+          ['김포장기', 37.644, 126.669], ['부천대장', 37.542, 126.782], ['가산', 37.481, 126.882],
+          ['신림', 37.484, 126.929], ['사당', 37.476, 126.981], ['삼성', 37.508, 127.063],
+          ['수서', 37.487, 127.101], ['하남교산', 37.532, 127.211], ['팔당', 37.547, 127.244]
+        ]
+      },
+      {
+        id: 'gtx-d-west', name: 'GTX-D(인천공항~대장)', color: '#0891b2',
+        stops: [
+          ['인천공항', 37.448, 126.452], ['청라', 37.533, 126.648], ['부천대장', 37.542, 126.782]
+        ]
+      },
+      {
+        id: 'gtx-d-south', name: 'GTX-D(수서~여주)', color: '#0891b2',
+        stops: [
+          ['수서', 37.487, 127.101], ['경기광주', 37.410, 127.255], ['여주', 37.282, 127.628]
+        ]
+      },
+      {
+        id: 'gtx-e', name: 'GTX-E(공항~대장~광운대~덕소)', color: '#ea580c',
+        stops: [
+          ['인천공항', 37.448, 126.452], ['청라', 37.533, 126.648], ['부천대장', 37.542, 126.782],
+          ['연신내', 37.619, 126.921], ['광운대', 37.623, 127.061], ['구리', 37.603, 127.143],
+          ['덕소', 37.586, 127.208]
+        ]
+      },
+      {
+        id: 'gtx-f', name: 'GTX-F(수도권 순환선)', color: '#16a34a',
+        stops: [
+          ['대곡', 37.631, 126.811], ['의정부', 37.738, 127.045], ['왕숙2', 37.615, 127.178],
+          ['덕소', 37.586, 127.208], ['하남교산', 37.532, 127.211], ['수원', 37.266, 127.000],
+          ['부천대장', 37.542, 126.782], ['대곡', 37.631, 126.811]
+        ]
+      },
+      {
+        id: 'gyeonggi-south', name: '경기남부광역철도(잠실~판교~수지~봉담)', color: '#db2777',
+        stops: [
+          ['잠실', 37.513, 127.100], ['판교', 37.394, 127.111], ['용인수지', 37.319, 127.076],
+          ['수원광교', 37.288, 127.051], ['화성봉담', 37.224, 126.955]
+        ]
+      }
+    ];
+
+    function mountRail5VectorLayers(map) {
+      if (!map || !valusMapStyleReady) return;
+      var lineFeatures = RAIL5_LINES.map(function (ln) {
+        return {
+          type: 'Feature',
+          properties: { name: ln.name, color: ln.color },
+          geometry: { type: 'LineString', coordinates: buildSmoothRailCoords(ln.stops, 14) }
+        };
+      });
+      if (!map.getSource('valus-rail5-lines')) {
+        map.addSource('valus-rail5-lines', {
+          type: 'geojson',
+          data: { type: 'FeatureCollection', features: lineFeatures }
+        });
+        map.addLayer({
+          id: 'rail5-line-casing',
+          type: 'line',
+          source: 'valus-rail5-lines',
+          layout: { 'line-join': 'round', 'line-cap': 'round' },
+          paint: { 'line-color': '#ffffff', 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 6, 13, 9.5], 'line-opacity': 0.94 }
+        });
+        map.addLayer({
+          id: 'rail5-line-core',
+          type: 'line',
+          source: 'valus-rail5-lines',
+          layout: { 'line-join': 'round', 'line-cap': 'round' },
+          paint: {
+            'line-color': ['get', 'color'],
+            'line-width': ['interpolate', ['linear'], ['zoom'], 9, 3.2, 13, 5.2],
+            'line-dasharray': [2.2, 1.3],
+            'line-opacity': 0.95
+          }
+        });
+      }
+      var vis = valusMapLayer === 'rail5' ? 'visible' : 'none';
+      ['rail5-line-casing', 'rail5-line-core'].forEach(function (id) {
+        if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', vis);
+      });
+    }
+
+    function getRail5ProData(st) {
+      if (!st) return null;
+      if (valusMainProVault && valusMainProVault.map_pro_intel && valusMainProVault.map_pro_intel.rail5_stations && valusMainProVault.map_pro_intel.rail5_stations[st.id]) {
+        return valusMainProVault.map_pro_intel.rail5_stations[st.id];
+      }
+      if (st.is_free_sample && st.free_preview_pro) return st.free_preview_pro;
+      return null;
+    }
+
+    function calcUserRail5BenefitScore(station, distKey) {
+      var base = Number(station && station.top_benefit_pct ? station.top_benefit_pct : 85);
+      var mult = distKey === '500' ? 1.0 : (distKey === '1000' ? 0.84 : (distKey === '1500' ? 0.69 : 0.56));
+      return Math.min(96, Math.max(35, Math.round(base * mult)));
+    }
+
+    function setRail5UserDist(distKey) {
+      valusRail5UserDist = distKey;
+      if (valusSelectedRail5Id) selectRail5Station(valusSelectedRail5Id, false);
+    }
+
+    function renderRail5Markers() {
+      if (!valusMapInst || typeof maplibregl === 'undefined') return;
+      valusMapMarkers.forEach(function (mk) { mk.remove(); });
+      valusMapMarkers = [];
+      var isPro = Boolean(valusMainProVault && valusMainProVault.map_pro_intel);
+
+      valusRail5Stations.forEach(function (st) {
+        var cls = st.is_free_sample ? 'r5-free' : (isPro ? 'r5-unlocked' : '');
+        if (st.id === valusSelectedRail5Id) cls += ' pin-selected';
+        var subTxt = st.is_free_sample
+          ? '무료 체험 · 수혜 ' + st.top_benefit_pct + '%'
+          : (isPro ? '수혜 ' + st.top_benefit_pct + '% · -' + st.commute_cut_pct + '%' : 'PRO · 수혜 최대 ' + st.top_benefit_pct + '%');
+
+        var root = document.createElement('div');
+        root.className = 'valus-marker-root';
+        if (st.id === valusSelectedRail5Id) root.style.zIndex = '22';
+
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'valus-rail5-pin ' + cls;
+        btn.innerHTML =
+          '<span class="valus-dev-pin-sub">' + escapeHtml(subTxt) + '</span>' +
+          '<span class="valus-dev-pin-title">' + escapeHtml(st.short_name) + '</span>';
+        btn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          selectRail5Station(st.id, true);
+        });
+        root.appendChild(btn);
+
+        var mk = new maplibregl.Marker({ element: root, anchor: 'bottom' })
+          .setLngLat([st.lng, st.lat])
+          .addTo(valusMapInst);
+        valusMapMarkers.push(mk);
+      });
+
+      var quickEl = document.getElementById('map-quick-list');
+      if (quickEl) {
+        quickEl.innerHTML = valusRail5Stations.map(function (st) {
+          var isAct = st.id === valusSelectedRail5Id;
+          var badge = st.is_free_sample
+            ? '<span class="map-list-margin pos">무료 · 최대 ' + st.top_benefit_pct + '%</span>'
+            : (isPro ? '<span class="map-list-margin pos">수혜 ' + st.top_benefit_pct + '%</span>' : '<span class="map-list-margin" style="color:#0e7490;">PRO · 최대 ' + st.top_benefit_pct + '%</span>');
+          return '<button type="button" class="map-list-item' + (isAct ? ' active' : '') + '" onclick="selectRail5Station(\'' + escapeHtml(st.id) + '\', true)">' +
+            '<div class="map-list-top"><span class="map-list-name">' + escapeHtml(st.name) + '</span>' + badge + '</div>' +
+            '<div class="map-list-sub">' + escapeHtml((st.lines || []).join(' · ')) + ' · 통근 -' + st.commute_cut_pct + '%</div>' +
+          '</button>';
+        }).join('');
+      }
+    }
+
+    function selectRail5Station(stId, shouldFly) {
+      var st = valusRail5Stations.find(function (x) { return x.id === stId; });
+      if (!st) return;
+      valusSelectedRail5Id = stId;
+      var proD = getRail5ProData(st);
+
+      document.getElementById('md-platform').textContent = '12/4 제5차 국가철도망' + (st.is_free_sample ? ' · 무료 샘플' : (proD ? ' · PRO 해제됨' : ' · 역별 아파트 PRO'));
+      document.getElementById('md-name').textContent = st.name;
+      document.getElementById('md-region').textContent = st.region + ' · ' + st.source_ref;
+      document.getElementById('md-k1').textContent = '반영 노선 수';
+      document.getElementById('md-k2').textContent = '핵심 통근 단축률';
+      document.getElementById('md-k3').textContent = '초역세권 수혜도';
+      document.getElementById('md-k4').textContent = '현재 추진 단계';
+
+      document.getElementById('md-sale').textContent = (st.lines || []).length + '개 노선 교차';
+      document.getElementById('md-cost').textContent = '-' + st.commute_cut_pct + '% 단축';
+      document.getElementById('md-comp').textContent = '최대 ' + st.top_benefit_pct + '%';
+      document.getElementById('md-margin').textContent = '공청회 정부안 (' + st.stage_pct + '%)';
+
+      var mBox = document.getElementById('md-margin-box');
+      if (mBox) { mBox.classList.remove('warn'); mBox.classList.add('highlight'); }
+      document.getElementById('md-note').textContent = st.commute_detail + ' · ' + st.stage;
+
+      var linesHtml = '<div class="rail5-line-chips">' + (st.lines || []).map(function (ln) {
+        return '<span class="rail5-line-chip">' + escapeHtml(ln) + '</span>';
+      }).join('') + '</div>';
+
+      var userScore = calcUserRail5BenefitScore(st, valusRail5UserDist);
+      var distCalcHtml =
+        '<div class="rail5-calc-box">' +
+          '<div class="rail5-calc-head"><span>내 아파트 역 도보거리별 수혜도(%) 즉석 진단</span><span class="rail5-calc-score">약 ' + userScore + '%</span></div>' +
+          '<div class="rail5-dist-row">' +
+            '<button type="button" class="rail5-dist-btn' + (valusRail5UserDist === '500' ? ' active' : '') + '" onclick="setRail5UserDist(\'500\')">500m 이내</button>' +
+            '<button type="button" class="rail5-dist-btn' + (valusRail5UserDist === '1000' ? ' active' : '') + '" onclick="setRail5UserDist(\'1000\')">1km 이내</button>' +
+            '<button type="button" class="rail5-dist-btn' + (valusRail5UserDist === '1500' ? ' active' : '') + '" onclick="setRail5UserDist(\'1500\')">1.5km</button>' +
+            '<button type="button" class="rail5-dist-btn' + (valusRail5UserDist === 'bus' ? ' active' : '') + '" onclick="setRail5UserDist(\'bus\')">버스 연계</button>' +
+          '</div>' +
+          '<div style="font-size:0.7rem; color:#166534; margin-top:6px;">※ 집값 상승 예측이 아닌 역 접근성·통근 단축·환승 가중 입지 개선 지수(0~100%)입니다.</div>' +
+        '</div>';
+
+      var relBriefsHtml = (Array.isArray(st.related_briefings) && st.related_briefings.length)
+        ? '<div class="valus-evidence-box"><h4><span>공식 공청회 근거 · 관련 브리핑</span><span class="valus-basis-chip">2026.12.04 공청회안</span></h4>' +
+          '<div class="valus-rel-briefs" style="margin-top:4px; padding-top:0; border-top:0;">' +
+          st.related_briefings.map(function (rb) {
+            return '<a class="valus-rel-link" href="' + escapeHtml(rb.url) + '" target="_blank" rel="noopener noreferrer">' +
+              '<span>' + escapeHtml(rb.title) + '</span>' +
+              '<span style="color:#6b7684; font-size:0.69rem; white-space:nowrap;">' + escapeHtml(rb.source) + ' ↗</span>' +
+            '</a>';
+          }).join('') + '</div></div>'
+        : '';
+
+      var extraEl = document.getElementById('md-extra-slot');
+      if (extraEl) {
+        if (proD) {
+          var aptHtml = '<div class="rail5-apt-list">' + (proD.apartments || []).map(function (ap) {
+            return '<div class="rail5-apt-row">' +
+              '<div class="rail5-apt-top"><span class="rail5-apt-name">' + escapeHtml(ap.zone) + '</span><span class="rail5-apt-pct">수혜도 ' + escapeHtml(ap.benefit_pct) + '%</span></div>' +
+              '<div class="rail5-apt-sub"><strong>' + escapeHtml(ap.walk) + '</strong> · 통근 ' + escapeHtml(ap.commute_cut) + ' · ' + escapeHtml(ap.note) + '</div>' +
+            '</div>';
+          }).join('') + '</div>';
+          extraEl.innerHTML = linesHtml + distCalcHtml +
+            '<div class="valus-thesis-card">' +
+              '<div class="valus-thesis-head"><span class="valus-thesis-title">VALUS 5차 철도망 핵심 관점</span></div>' +
+              '<p style="margin:0; font-size:0.8rem; color:#1e293b; line-height:1.58;">' + escapeHtml(proD.valus_thesis) + '</p>' +
+            '</div>' +
+            '<div class="map-pro-intel-box"><h4>역 인접 대표 생활권별 수혜도(%) 정량 비교</h4>' + aptHtml +
+              '<p style="margin:8px 0 0; font-size:0.75rem; color:#b45309; font-weight:700;">주의: ' + escapeHtml(proD.risk_note) + '</p>' +
+            '</div>' + relBriefsHtml;
+        } else {
+          extraEl.innerHTML = linesHtml + distCalcHtml + relBriefsHtml +
+            '<div class="map-pro-gate">' +
+              '<span class="map-pro-gate-kicker">5TH RAIL PLAN · PRO LOCKED</span>' +
+              '<h4>' + escapeHtml(st.short_name) + ' 역별 인접 아파트 수혜도(%) 비교표는 네프콘 구독자 전용입니다</h4>' +
+              '<p>부천 대장역 무료 샘플처럼 8개 핵심 거점역의 생활권별 도보거리·통근 단축률·수혜도(%)·예타 리스크를 1초 만에 해제하세요.</p>' +
+              '<a href="./pro/#pricing" class="btn-naver-solid" data-store-key="nepeucon">N 네이버 프리미엄콘텐츠 구독하고 전체 해제 →</a>' +
+              '<button type="button" class="btn-passkey-ghost" onclick="openValusPaywallModal(\'' + escapeHtml(st.name) + ' 역별 수혜아파트 분석 해제\')">이미 네프콘 구독자입니다 · 패스키 입력</button>' +
+            '</div>';
+        }
+      }
+
+      var primaryBtn = document.getElementById('md-primary-btn');
+      if (primaryBtn) {
+        if (proD) {
+          primaryBtn.textContent = '이 권역 급지 역전 레이더에서 시세 비교 →';
+          primaryBtn.onclick = function () { jumpToCategory('radar'); };
+        } else {
+          primaryBtn.textContent = 'N 네프콘 구독자 패스키로 8개 역 수혜표 열기 →';
+          primaryBtn.onclick = function () { openValusPaywallModal(st.name + ' 역별 수혜아파트 분석 해제'); };
+        }
+      }
+
+      var kLink = document.getElementById('md-kakao-link');
+      var nLink = document.getElementById('md-naver-link');
+      if (kLink) kLink.href = 'https://map.kakao.com/link/map/' + encodeURIComponent(st.short_name) + ',' + st.lat + ',' + st.lng;
+      if (nLink) nLink.href = 'https://map.naver.com/v5/search/' + encodeURIComponent(st.region);
+
+      if (shouldFly && valusMapInst) {
+        valusMapInst.flyTo({ center: [st.lng, st.lat], zoom: 11.2, speed: 1.4 });
+      }
+      renderRail5Markers();
     }
 
     // =========================================================================
@@ -10256,7 +10651,7 @@
     }
 
     function setValusMapLayer(layerName, btn) {
-      valusMapLayer = (layerName === 'dev' || layerName === 'tier') ? layerName : 'cheongyak';
+      valusMapLayer = (layerName === 'dev' || layerName === 'tier' || layerName === 'rail5') ? layerName : 'cheongyak';
       document.querySelectorAll('.map-layer-tab[data-mlayer]').forEach(function (b) {
         var act = b.getAttribute('data-mlayer') === valusMapLayer;
         b.classList.toggle('active', act);
@@ -10266,12 +10661,32 @@
       var mapTb = document.getElementById('map-toolbar');
       if (cyCtrl) cyCtrl.style.display = valusMapLayer === 'cheongyak' ? 'flex' : 'none';
       if (mapTb) mapTb.style.display = valusMapLayer === 'cheongyak' ? 'flex' : 'none';
+      var leg = document.getElementById('map-gtx-legend');
+      if (leg) {
+        leg.innerHTML = valusMapLayer === 'rail5'
+          ? '<span><i class="gtx-line-sw" style="background:#0891b2;"></i>GTX-D</span>' +
+            '<span><i class="gtx-line-sw" style="background:#ea580c;"></i>GTX-E</span>' +
+            '<span><i class="gtx-line-sw" style="background:#16a34a;"></i>GTX-F</span>' +
+            '<span><i class="gtx-line-sw" style="background:#db2777;"></i>경기남부(점선:12/4안)</span>'
+          : '<span><i class="gtx-line-sw" style="background:#9A6292;"></i>GTX-A</span>' +
+            '<span><i class="gtx-line-sw" style="background:#0052A4;"></i>GTX-B</span>' +
+            '<span><i class="gtx-line-sw" style="background:#8B572A;"></i>GTX-C</span>';
+      }
+      mountRail5VectorLayers(valusMapInst);
       mountDevZonePolygons();
       renderActiveMapLayer(true);
     }
 
     function renderActiveMapLayer(shouldSelectDefault) {
-      if (valusMapLayer === 'dev') {
+      if (valusMapLayer === 'rail5') {
+        renderRail5Markers();
+        if (shouldSelectDefault || !valusSelectedRail5Id) {
+          var firstR5 = valusRail5Stations[0];
+          if (firstR5) selectRail5Station(firstR5.id, false);
+        } else {
+          selectRail5Station(valusSelectedRail5Id, false);
+        }
+      } else if (valusMapLayer === 'dev') {
         renderDevZoneMarkers();
         if (shouldSelectDefault || !valusSelectedDevId) {
           var firstDev = valusDevZones[0];
@@ -10964,6 +11379,11 @@
         return false;
       };
       var hits = [];
+      (valusRail5Stations || []).forEach(function (st) {
+        if (matchText(st.name + ' ' + st.short_name + ' ' + st.region + ' ' + (st.lines || []).join(' '))) {
+          hits.push({ type: 'rail5', id: st.id, label: st.name, tag: st.is_free_sample ? '5차 철도망 · 무료' : '5차 철도망' });
+        }
+      });
       (valusDevZones || []).forEach(function (z) {
         if (matchText(z.name + ' ' + z.short_name + ' ' + z.region)) {
           hits.push({ type: 'dev', id: z.id, label: z.name, tag: z.is_free_sample ? '개발예정지 · 무료' : '개발예정지' });
@@ -10998,7 +11418,8 @@
       if (box) box.hidden = true;
       setValusMapLayer(type);
       setTimeout(function () {
-        if (type === 'dev') selectDevZone(id, true);
+        if (type === 'rail5') selectRail5Station(id, true);
+        else if (type === 'dev') selectDevZone(id, true);
         else if (type === 'tier') selectTierRegion(id, true);
         else selectValusMapComplex(id, true);
       }, 80);
