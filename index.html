@@ -5208,6 +5208,183 @@
       .global-re-macro-box { padding: 15px 14px; }
       .global-re-grid { grid-template-columns: 1fr; }
     }
+    /* v12.5 초보자 친화 · 3초 직관 UX · 지도 빠른 검색 · 실시간 한글 금액 에코 · 접근성 */
+    :focus-visible {
+      outline: 2.5px solid #3182f6;
+      outline-offset: 2px;
+    }
+    .home-intent-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 18px 0 6px;
+    }
+    .home-intent-btn {
+      appearance: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 48px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px solid #d9e2ec;
+      background: #ffffff;
+      color: #191f28;
+      font-size: 0.83rem;
+      font-weight: 800;
+      text-align: left;
+      line-height: 1.35;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+    }
+    .home-intent-btn:hover {
+      border-color: #3182f6;
+      background: #f5f9ff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(49, 130, 246, 0.12);
+    }
+    .home-intent-btn:active { transform: scale(0.98); }
+    .home-intent-arrow {
+      color: #3182f6;
+      font-size: 0.95rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    @media (max-width: 960px) {
+      .home-intent-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 480px) {
+      .home-intent-row { grid-template-columns: 1fr; gap: 8px; }
+    }
+    .map-search-wrap {
+      position: relative;
+      flex: 1 1 220px;
+      min-width: 190px;
+      max-width: 310px;
+    }
+    .map-search-input {
+      width: 100%;
+      min-height: 38px;
+      padding: 8px 12px 8px 34px;
+      border-radius: 11px;
+      border: 1.5px solid #d1d6db;
+      background: #f9fafb;
+      color: #191f28;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .map-search-input:focus {
+      outline: none;
+      border-color: #3182f6;
+      background: #ffffff;
+    }
+    .map-search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #6b7684;
+      pointer-events: none;
+    }
+    .map-search-results {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 6px);
+      z-index: 40;
+      background: #ffffff;
+      border: 1px solid #d1d6db;
+      border-radius: 14px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.18);
+      max-height: 250px;
+      overflow-y: auto;
+      padding: 5px;
+    }
+    .map-search-results[hidden] { display: none !important; }
+    .map-search-item {
+      width: 100%;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      padding: 9px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #191f28;
+    }
+    .map-search-item:hover { background: #eff6ff; color: #1b64da; }
+    .map-search-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #f2f4f6;
+      color: #4e5968;
+      white-space: nowrap;
+    }
+    .map-easy-tip {
+      margin: 0 0 10px;
+      padding: 8px 13px;
+      border-radius: 11px;
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+      color: #1e3a8a;
+      font-size: 0.79rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .tier-field label {
+      display: flex !important;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .tier-kr-echo {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #1b64da;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .tier-step-row {
+      display: flex;
+      gap: 5px;
+      margin-top: 6px;
+    }
+    .tier-step-btn {
+      flex: 1;
+      appearance: none;
+      border: 1px solid #d1d6db;
+      background: #ffffff;
+      color: #333d4b;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 5px 6px;
+      min-height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .tier-step-btn:hover { border-color: #3182f6; color: #1b64da; background: #eff6ff; }
+    @media (max-width: 768px) {
+      .map-search-wrap { max-width: 100%; width: 100%; }
+      .map-layer-tab, .map-chip, .map-hud-pill, .tier-preset-btn { min-height: 38px; }
+    }
+    section[data-view].view-active:not(#slide-cover) {
+      padding-bottom: 96px !important;
+    }
+    .quick-dock {
+      right: 14px !important;
+      bottom: 14px !important;
+    }
     @media print {
       .toss-bottom-nav, .valus-pw-backdrop { display: none !important; }
     }
@@ -5276,6 +5453,25 @@
         <p class="cover-sub">
           국토부 실거래가·청약홈·금융위 DSR 3단계 기준을 바탕으로 대출 한도, 청약 안전마진, 거시 시나리오를 투명한 공식으로 계산합니다. 회원가입과 서버 저장 없이 브라우저에서만 연산됩니다.
         </p>
+
+        <div class="home-intent-row" role="navigation" aria-label="처음 오신 분을 위한 1클릭 바로가기">
+          <button type="button" class="home-intent-btn" onclick="jumpToSimulator('dsr')">
+            <span>내 연봉으로 집 얼마까지 살 수 있을까?</span>
+            <span class="home-intent-arrow" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="home-intent-btn" onclick="openMapLayerDirect('dev')">
+            <span>개발예정지·청약 지도로 바로 보기</span>
+            <span class="home-intent-arrow" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="home-intent-btn" onclick="jumpToCategory('radar')">
+            <span>갈아타기할 때 진짜 얼마 더 필요할까?</span>
+            <span class="home-intent-arrow" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="home-intent-btn" onclick="jumpToSimulator('margin')">
+            <span>이번 주 청약, 시세보다 진짜 싼가요?</span>
+            <span class="home-intent-arrow" aria-hidden="true">›</span>
+          </button>
+        </div>
 
         <div class="trust-source-bar" aria-label="공식 공공 데이터 출처 및 검증 원칙">
           <span class="trust-source-label">
@@ -5614,15 +5810,21 @@
                 </select>
               </div>
               <div class="tier-field">
-                <label for="tr-a-price">현재 시세 / 분양 총원가 (만원)</label>
+                <label for="tr-a-price"><span>현재 시세 / 분양 총원가 (만원)</span><span class="tier-kr-echo" id="echo-tr-a-price">11억 5,000만</span></label>
                 <input type="number" id="tr-a-price" value="115000" step="1000" min="10000" oninput="calcTierReversal()" />
+                <div class="tier-step-row">
+                  <button type="button" class="tier-step-btn" onclick="nudgeTierInput('tr-a-price', -10000)">-1억</button>
+                  <button type="button" class="tier-step-btn" onclick="nudgeTierInput('tr-a-price', -5000)">-5천</button>
+                  <button type="button" class="tier-step-btn" onclick="nudgeTierInput('tr-a-price', 5000)">+5천</button>
+                  <button type="button" class="tier-step-btn" onclick="nudgeTierInput('tr-a-price', 10000)">+1억</button>
+                </div>
               </div>
               <div class="tier-field">
-                <label for="tr-a-peak">2021~22 전고점 (만원)</label>
+                <label for="tr-a-peak"><span>2021~22 전고점 (만원)</span><span class="tier-kr-echo" id="echo-tr-a-peak">12억</span></label>
                 <input type="number" id="tr-a-peak" value="120000" step="1000" min="10000" oninput="calcTierReversal()" />
               </div>
               <div class="tier-field">
-                <label for="tr-a-jeonse">현재 전세가 (만원)</label>
+                <label for="tr-a-jeonse"><span>현재 전세가 (만원)</span><span class="tier-kr-echo" id="echo-tr-a-jeonse">6억 2,000만</span></label>
                 <input type="number" id="tr-a-jeonse" value="62000" step="1000" min="5000" oninput="calcTierReversal()" />
               </div>
               <div class="tier-field" style="margin-bottom:0;">
@@ -5648,15 +5850,21 @@
                 </select>
               </div>
               <div class="tier-field">
-                <label for="tr-b-price">현재 시세 (만원)</label>
+                <label for="tr-b-price"><span>현재 시세 (만원)</span><span class="tier-kr-echo" id="echo-tr-b-price">12억 8,000만</span></label>
                 <input type="number" id="tr-b-price" value="128000" step="1000" min="10000" oninput="calcTierReversal()" />
+                <div class="tier-step-row">
+                  <button type="button" class="tier-step-btn" onclick="nudgeTierInput('tr-b-price', -10000)">-1억</button>
+                  <button type="button" class="tier-step-btn" onclick="nudgeTierInput('tr-b-price', -5000)">-5천</button>
+                  <button type="button" class="tier-step-btn" onclick="nudgeTierInput('tr-b-price', 5000)">+5천</button>
+                  <button type="button" class="tier-step-btn" onclick="nudgeTierInput('tr-b-price', 10000)">+1억</button>
+                </div>
               </div>
               <div class="tier-field">
-                <label for="tr-b-peak">2021~22 전고점 (만원)</label>
+                <label for="tr-b-peak"><span>2021~22 전고점 (만원)</span><span class="tier-kr-echo" id="echo-tr-b-peak">14억 5,000만</span></label>
                 <input type="number" id="tr-b-peak" value="145000" step="1000" min="10000" oninput="calcTierReversal()" />
               </div>
               <div class="tier-field">
-                <label for="tr-b-jeonse">현재 전세가 (만원)</label>
+                <label for="tr-b-jeonse"><span>현재 전세가 (만원)</span><span class="tier-kr-echo" id="echo-tr-b-jeonse">6억 8,000만</span></label>
                 <input type="number" id="tr-b-jeonse" value="68000" step="1000" min="5000" oninput="calcTierReversal()" />
               </div>
               <div class="tier-field" style="margin-bottom:0;">
@@ -5713,11 +5921,16 @@
           <p>청약 안전마진과 GTX 노선은 무료로 탐색하고, 수도권 8대 개발예정지·13대 권역 급지·실거래 종합 분석은 네프콘 구독자 패스키로 1초 만에 해제하세요.</p>
         </div>
 
-        <div class="map-layer-head" aria-label="지도 종합 데이터 레이어 전환 및 네프콘 구독자 인증">
+        <div class="map-layer-head" aria-label="지도 종합 데이터 레이어 전환 · 빠른 검색 · 네프콘 구독자 인증">
           <div class="map-layer-tabs" role="tablist" aria-label="지도 레이어 선택">
-            <button type="button" class="map-layer-tab active" role="tab" aria-selected="true" data-mlayer="cheongyak" onclick="setValusMapLayer('cheongyak', this)">청약·안전마진</button>
+            <button type="button" class="map-layer-tab active" role="tab" aria-selected="true" data-mlayer="cheongyak" onclick="setValusMapLayer('cheongyak', this)">청약·분양가</button>
             <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="dev" onclick="setValusMapLayer('dev', this)">개발예정지 <span class="pro-mini-tag" data-pro-tag>PRO</span></button>
-            <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="tier" onclick="setValusMapLayer('tier', this)">급지·실거래 <span class="pro-mini-tag" data-pro-tag>PRO</span></button>
+            <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="tier" onclick="setValusMapLayer('tier', this)">동네별 급지·시세 <span class="pro-mini-tag" data-pro-tag>PRO</span></button>
+          </div>
+          <div class="map-search-wrap">
+            <svg class="map-search-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M11 11L14.2 14.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input type="search" id="map-quick-search" class="map-search-input" placeholder="동네·단지 빠른 찾기 (용산, 성수, 반포, 용인)" autocomplete="off" oninput="renderMapQuickSearch()" onfocus="renderMapQuickSearch()" />
+            <div class="map-search-results" id="map-search-results" hidden></div>
           </div>
           <div class="map-pro-auth-bar" id="map-pro-auth-bar">
             <button type="button" class="map-pro-auth-btn" id="map-pro-auth-btn" onclick="openValusPaywallModal('지도 개발예정지 · 급지 PRO 전체 해제')">
@@ -5725,6 +5938,9 @@
             </button>
             <button type="button" class="map-pro-lock-btn" id="map-pro-lock-btn" hidden onclick="lockMainProVault()">잠금</button>
           </div>
+        </div>
+        <div class="map-easy-tip">
+          사용법: 위 검색창에 동네 이름을 치거나 지도 위 말풍선을 누르면 오른쪽에 분양가·개발 일정·급지 핵심 숫자가 바로 열려요.
         </div>
 
         <div class="map-toolbar" id="map-toolbar">
@@ -8405,9 +8621,9 @@
       } catch (e) {}
     }
 
-    (function loadMacroPulse() {
+    function loadMacroPulseNow() {
       if (typeof fetch !== 'function') return;
-      fetch('./macro_pulse.json', { cache: 'no-cache' })
+      fetch('./macro_pulse.json?t=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (data) {
           if (data && Array.isArray(data.sectors) && data.sectors.length) {
@@ -8421,7 +8637,8 @@
           }
         })
         .catch(function () {});
-    })();
+    }
+    loadMacroPulseNow();
 
     // URL ?cat=... 및 #slide-... 딥링크 자동 뷰 오픈 (100% 하위 호환)
     (function applyCategoryDeepLink() {
@@ -9410,6 +9627,23 @@
       });
     }
 
+    function fmtKrManEcho(v) {
+      var n = Math.max(0, Math.round(Number(v) || 0));
+      var uk = Math.floor(n / 10000);
+      var rem = n % 10000;
+      if (uk > 0 && rem > 0) return uk + '억 ' + fmt(rem) + '만';
+      if (uk > 0) return uk + '억';
+      return fmt(rem) + '만';
+    }
+
+    function nudgeTierInput(id, delta) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var cur = Number(el.value) || 0;
+      el.value = Math.max(10000, cur + delta);
+      calcTierReversal();
+    }
+
     function calcTierReversal() {
       var aTier = Number((document.getElementById('tr-a-tier') || {}).value) || 4;
       var bTier = Number((document.getElementById('tr-b-tier') || {}).value) || 2;
@@ -9421,6 +9655,14 @@
       var bJeonse = Math.max(0, Number((document.getElementById('tr-b-jeonse') || {}).value) || 68000);
       var aSupply = (document.getElementById('tr-a-supply') || {}).value || 'mid';
       var bSupply = (document.getElementById('tr-b-supply') || {}).value || 'tight';
+
+      var setEcho = function (id, val) { var el = document.getElementById(id); if (el) el.textContent = fmtKrManEcho(val); };
+      setEcho('echo-tr-a-price', aPrice);
+      setEcho('echo-tr-a-peak', aPeak);
+      setEcho('echo-tr-a-jeonse', aJeonse);
+      setEcho('echo-tr-b-price', bPrice);
+      setEcho('echo-tr-b-peak', bPeak);
+      setEcho('echo-tr-b-jeonse', bJeonse);
 
       var priceRatio = (aPrice / bPrice) * 100;
       var aRec = (aPrice / aPeak) * 100;
@@ -10570,7 +10812,8 @@
         });
         root.appendChild(el);
 
-        var marker = new maplibregl.Marker({ element: root, anchor: 'bottom' })
+        var pinAnchor = it.slug === '202612-bucheon-daejang-a2-84' ? 'top' : 'bottom';
+        var marker = new maplibregl.Marker({ element: root, anchor: pinAnchor })
           .setLngLat([it._coord[1], it._coord[0]])
           .addTo(valusMapInst);
         valusMapMarkers.push(marker);
@@ -10693,6 +10936,81 @@
     }
 
     // =========================================================================
+    // v12.5 초보자 친화: 홈→지도 레이어 직행 & 지도 3개 레이어 통합 빠른 검색 (초성 지원)
+    // =========================================================================
+    function openMapLayerDirect(layerName) {
+      jumpToCategory('map');
+      setTimeout(function () {
+        if (typeof setValusMapLayer === 'function') setValusMapLayer(layerName || 'dev');
+      }, 180);
+    }
+
+    function renderMapQuickSearch() {
+      var inp = document.getElementById('map-quick-search');
+      var box = document.getElementById('map-search-results');
+      if (!inp || !box) return;
+      var q = (inp.value || '').trim().toLowerCase();
+      if (!q) {
+        box.hidden = true;
+        box.innerHTML = '';
+        return;
+      }
+      var matchText = function (txt) {
+        var low = String(txt || '').toLowerCase();
+        if (low.indexOf(q) !== -1) return true;
+        if (window.valusHangul && typeof window.valusHangul.getChoseong === 'function') {
+          try { if (window.valusHangul.getChoseong(low).toLowerCase().indexOf(q) !== -1) return true; } catch (e) {}
+        }
+        return false;
+      };
+      var hits = [];
+      (valusDevZones || []).forEach(function (z) {
+        if (matchText(z.name + ' ' + z.short_name + ' ' + z.region)) {
+          hits.push({ type: 'dev', id: z.id, label: z.name, tag: z.is_free_sample ? '개발예정지 · 무료' : '개발예정지' });
+        }
+      });
+      (valusMapItems || []).forEach(function (it) {
+        if (matchText(it.complex_name + ' ' + it.region)) {
+          hits.push({ type: 'cheongyak', id: it.slug, label: it.complex_name, tag: '청약·분양가' });
+        }
+      });
+      (valusTierRegions || []).forEach(function (tr) {
+        if (matchText(tr.name + ' ' + tr.tier + '급지')) {
+          hits.push({ type: 'tier', id: tr.id, label: tr.name + ' (' + tr.tier + '급지)', tag: '동네별 급지' });
+        }
+      });
+
+      if (!hits.length) {
+        box.innerHTML = '<div style="padding:10px; font-size:0.78rem; color:#6b7684; text-align:center;">일치하는 지역·단지가 없어요. (예: 용산, 성수, 반포, 용인)</div>';
+      } else {
+        box.innerHTML = hits.slice(0, 8).map(function (h) {
+          return '<button type="button" class="map-search-item" onclick="pickMapSearchResult(\'' + escapeHtml(h.type) + '\', \'' + escapeHtml(h.id) + '\')">' +
+            '<span>' + escapeHtml(h.label) + '</span>' +
+            '<span class="map-search-tag">' + escapeHtml(h.tag) + '</span>' +
+          '</button>';
+        }).join('');
+      }
+      box.hidden = false;
+    }
+
+    function pickMapSearchResult(type, id) {
+      var box = document.getElementById('map-search-results');
+      if (box) box.hidden = true;
+      setValusMapLayer(type);
+      setTimeout(function () {
+        if (type === 'dev') selectDevZone(id, true);
+        else if (type === 'tier') selectTierRegion(id, true);
+        else selectValusMapComplex(id, true);
+      }, 80);
+    }
+
+    document.addEventListener('click', function (ev) {
+      var wrap = document.querySelector('.map-search-wrap');
+      var box = document.getElementById('map-search-results');
+      if (wrap && box && !wrap.contains(ev.target)) box.hidden = true;
+    });
+
+    // =========================================================================
     // v12.0 글로벌 시장 거시지표(미 연준 FRED · 환율) → 한국 부동산 전이 보드 자동 하이드레이션
     // =========================================================================
     (function hydrateGlobalMacroForRealEstate() {
@@ -10705,14 +11023,16 @@
             el.textContent = (tr.source_label || '미 연준(FRED) · Open ER-API') + (tr.updated_at ? ' · ' + tr.updated_at : '');
           });
           document.querySelectorAll('[data-gmacro-summary]').forEach(function (el) {
-            el.textContent = tr.summary_line || '';
+            el.textContent = String(tr.summary_line || '').replace(/YoY/g, '작년 대비');
           });
           var cardsHtml = tr.cards.map(function (c) {
+            var cleanVal = String(c.value || '').replace(/YoY/g, '작년 대비');
+            var cleanDesc = String(c.impact || '').replace(/YoY/g, '작년 대비');
             return '<article class="global-re-card">' +
               '<div class="global-re-lbl">' + escapeHtml(c.label) + (c.as_of ? ' · ' + escapeHtml(c.as_of) : '') + '</div>' +
-              '<div class="global-re-val">' + escapeHtml(c.value) + '</div>' +
+              '<div class="global-re-val">' + escapeHtml(cleanVal) + '</div>' +
               '<div class="global-re-link-tag">→ ' + escapeHtml(c.kr_link) + '</div>' +
-              '<div class="global-re-desc">' + escapeHtml(c.impact) + '</div>' +
+              '<div class="global-re-desc">' + escapeHtml(cleanDesc) + '</div>' +
             '</article>';
           }).join('');
           document.querySelectorAll('[data-gmacro-grid]').forEach(function (el) {
