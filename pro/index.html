@@ -1049,6 +1049,256 @@
     }
     .btn-primary, .btn-gold { border-radius: 14px; }
     .btn-primary:active, .btn-gold:active, .pro-vtab:active { transform: scale(0.975); }
+
+    /* =========================================================================
+       VALUS PRO v5.0 — 모바일 초고가독성 + 블러 실물 미리보기 + 구독 전환 극대화
+       ========================================================================= */
+    .masthead {
+      padding: 36px 0 28px !important;
+    }
+    .masthead-top {
+      grid-template-columns: 1fr !important;
+      gap: 18px !important;
+    }
+    .masthead-copy h1 {
+      font-size: clamp(1.55rem, 4.2vw, 2.25rem) !important;
+      line-height: 1.3 !important;
+      letter-spacing: -0.03em !important;
+      max-width: 24ch;
+    }
+    .masthead-sub {
+      font-size: 0.96rem !important;
+      line-height: 1.65 !important;
+      max-width: 56ch;
+    }
+    .pro-proof-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 860px) {
+      .pro-proof-grid { grid-template-columns: 1fr; }
+    }
+    .proof-card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 2px 14px rgba(25, 31, 40, 0.055);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .proof-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+    .proof-margin {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .proof-margin.pos { background: #e6f7f1; color: #008a5c; }
+    .proof-margin.neg { background: #ffeeef; color: #d92d3a; }
+    .proof-card h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+    .proof-open-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--ink-body);
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f2f4f6;
+    }
+    .proof-blur-box {
+      position: relative;
+      background: #f8fafc;
+      border-radius: 14px;
+      padding: 12px 14px;
+      overflow: hidden;
+    }
+    .proof-blur-lines {
+      filter: blur(4.5px);
+      user-select: none;
+      pointer-events: none;
+      font-size: 0.82rem;
+      line-height: 1.7;
+      color: var(--ink-primary);
+    }
+    .proof-lock-chip {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(25, 31, 40, 0.92);
+      color: #fef3c7;
+      border: 1px solid rgba(229, 197, 123, 0.55);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .clause-teaser-box {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 22px 20px;
+      box-shadow: 0 2px 14px rgba(25, 31, 40, 0.055);
+      margin-bottom: 26px;
+    }
+    .clause-free-quote {
+      background: #e8f3ff;
+      border-left: 4px solid #3182f6;
+      border-radius: 0 14px 14px 0;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: #191f28;
+      font-weight: 600;
+      margin: 12px 0;
+    }
+    /* 한국어 모바일 자연 줄바꿈(어절 단위) 전역 적용 */
+    body, h1, h2, h3, h4, p, li, td, th, button, a {
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    /* 모바일 비교표 세로 꺾임 제거 -> 깔끔한 1:1 카드 스택 */
+    @media (max-width: 720px) {
+      .compare-vs-wrap {
+        padding: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        overflow-x: visible !important;
+      }
+      .compare-vs-table {
+        min-width: 0 !important;
+        width: 100% !important;
+      }
+      .compare-vs-table, .compare-vs-table thead, .compare-vs-table tbody, .compare-vs-table tr, .compare-vs-table td {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .compare-vs-table thead { display: none; }
+      .compare-vs-table tr {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 14px 16px;
+        margin-bottom: 10px;
+        box-shadow: 0 2px 10px rgba(25, 31, 40, 0.045);
+      }
+      .compare-vs-table td {
+        border: 0 !important;
+        padding: 4px 0 !important;
+        background: transparent !important;
+        font-size: 0.88rem !important;
+      }
+      .compare-vs-table td:first-child {
+        font-size: 0.95rem !important;
+        color: #191f28 !important;
+        margin-bottom: 6px;
+        padding-bottom: 6px !important;
+        border-bottom: 1px solid #f2f4f6 !important;
+      }
+      .compare-vs-table td.col-free::before {
+        content: '무료: ';
+        font-weight: 700;
+        color: #8b95a1;
+      }
+      .compare-vs-table td.col-pro::before {
+        content: 'PRO: ';
+        font-weight: 800;
+        color: #3182f6;
+      }
+      .metrics-strip {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+      }
+      .metric-card { padding: 12px 14px !important; }
+      .metric-val { font-size: 1.15rem !important; }
+      .block { padding: 28px 0 !important; }
+      body { padding-bottom: 84px; }
+    }
+
+    /* 패스키 입력 전용 모달 (비구독자 첫 화면 이탈 방지) */
+    .passkey-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .passkey-modal-backdrop.open { display: flex; }
+    .passkey-modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: #191f28;
+      color: #f8fafc;
+      border-radius: 22px;
+      padding: 24px 22px;
+      border: 1px solid rgba(229, 197, 123, 0.35);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    /* 모바일 하단 고정 PRO 구독 바 */
+    .pro-sticky-cta {
+      display: none;
+    }
+    @media (max-width: 768px) {
+      .pro-sticky-cta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1050;
+        padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+        background: rgba(25, 31, 40, 0.96);
+        backdrop-filter: blur(14px);
+        border-top: 1px solid rgba(229, 197, 123, 0.3);
+      }
+      .pro-sticky-price {
+        color: #ffffff;
+        font-size: 0.92rem;
+        font-weight: 800;
+        line-height: 1.3;
+      }
+      .pro-sticky-price span {
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: #cbd5e1;
+      }
+      .pro-sticky-btn {
+        background: #3182f6;
+        color: #ffffff;
+        border: 0;
+        border-radius: 12px;
+        padding: 12px 18px;
+        font-size: 0.88rem;
+        font-weight: 800;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1077,75 +1327,49 @@
       </nav>
 
       <div class="header-actions">
-        <a href="../" class="btn-ghost-dark">무료 계산기</a>
-        <button type="button" class="btn-pro-key" id="header-pro-btn" onclick="focusPasskeyInput()">PRO 패스키 입력</button>
+        <a href="../" class="btn-ghost-dark">무료 홈</a>
+        <button type="button" class="btn-pro-key" id="header-pro-btn" onclick="focusPasskeyInput()">구독자 열기</button>
       </div>
     </div>
   </header>
 
   <main id="main-content">
-    <!-- 마스트헤드 + 라이브 패스키 언락 데스크 -->
+    <!-- 마스트헤드 (모바일 3초 손실 회피 훅 · 패스키 폼은 모달로 격리) -->
     <section class="masthead">
       <div class="container">
         <div class="masthead-top">
           <div class="masthead-copy">
             <div class="eyebrow">
               <span class="live-dot" aria-hidden="true"></span>
-              <span id="meta-updated">자동 리서치 파이프라인 동기화 중…</span>
+              <span id="meta-updated">하루 196원 · 월 5,900원 · 언제든 해지</span>
             </div>
-            <h1>청약 안전마진과 주간 머니 브리핑, 매주 자동으로 배달되는 리서치 볼트</h1>
+            <h1>분양가만 보고 청약 넣으면, 숨은 돈 5천만 원에 막혀요</h1>
             <p class="masthead-sub">
-              공고 분양가 착시를 걷어낸 실질 취득원가, 계약·중도·잔금 단계별 현금흐름, 입주 시점 금리 +1.5%p 스트레스 DSR 방어선과 자동 갱신 마스터 엑셀 DB까지. 별도 회원가입 없이 브라우저 로컬 복호화로 안전하게 열람합니다.
+              이번 주 청약홈·LH 7개 단지의 진짜 안전마진, 입주 전날 낼 중도금 이자, 하락장 방어선과 계약서 복붙 특약 12선까지 10초 만에 확인하세요.
             </p>
             <div class="masthead-cta">
-              <button type="button" class="btn-primary" id="btn-open-sample" onclick="openFreeSample()">무료 체험 샘플 1편 전체 보기</button>
-              <a href="#pricing" class="btn-gold" onclick="switchProView('pricing', event)">무료 vs PRO 혜택 비교 &amp; 구독 →</a>
+              <button type="button" class="btn-primary" id="btn-open-sample" onclick="openFreeSample()">실제 리포트 1편 무료로 먼저 보기</button>
+              <a href="#pricing-cards" class="btn-gold" onclick="switchProView('pricing'); setTimeout(function(){ var el=document.getElementById('pricing-grid'); if(el) el.scrollIntoView({behavior:'smooth'}); }, 60); return false;">월 5,900원으로 전체 열기 →</a>
             </div>
-          </div>
-
-          <div class="passkey-panel" aria-label="PRO 패스키 인증">
-            <div class="passkey-panel-head">
-              <span>네프콘 구독자 전용 볼트 패스키 해제</span>
-              <span class="status-badge" id="unlock-status-badge">무료 모드</span>
-            </div>
-            <form class="passkey-form" id="passkey-form" onsubmit="handleUnlockSubmit(event)">
-              <label for="passkey-input" class="skip-link">이달의 VALUS PRO 패스키</label>
-              <input
-                type="text"
-                id="passkey-input"
-                name="passkey"
-                class="passkey-input"
-                placeholder="VALUS-YYYYMM-XXXXXXXX…"
-                autocomplete="off"
-                spellcheck="false"
-                required
-              />
-              <button type="submit" class="btn-primary" id="unlock-submit-btn" style="padding:10px 14px; font-size:0.8125rem;">열기</button>
-            </form>
-            <div class="passkey-msg" id="passkey-msg" aria-live="polite"></div>
-            <p class="passkey-help">
-              네이버 프리미엄콘텐츠 구독자 전용 공지의 이달 패스키를 입력하세요(브라우저 로컬 AES-256-GCM 복호화 전용).
-              <button type="button" id="btn-lock-reset" onclick="lockVault()" style="display:none; margin-left:6px; background:none; border:none; color:#93c5fd; text-decoration:underline; padding:0; font-size:inherit;">잠금 전환</button>
-            </p>
           </div>
         </div>
 
         <div class="metrics-strip" aria-label="실시간 리서치 지표">
           <div class="metric-card">
-            <div class="metric-label">분석 완료 청약·LH 단지</div>
+            <div class="metric-label">분석 청약·LH 단지</div>
             <div class="metric-val" id="stat-reports">-</div>
           </div>
           <div class="metric-card">
-            <div class="metric-label">수록 단지 평균 안전마진</div>
+            <div class="metric-label">평균 안전마진</div>
             <div class="metric-val" id="stat-avg-margin">-</div>
           </div>
           <div class="metric-card">
-            <div class="metric-label">발행 위클리 브리핑</div>
+            <div class="metric-label">주간 머니 브리핑</div>
             <div class="metric-val" id="stat-weekly">-</div>
           </div>
           <div class="metric-card">
-            <div class="metric-label">구독 회차 (자동 갱신)</div>
-            <div class="metric-val" id="stat-cycle">-</div>
+            <div class="metric-label">포함 엑셀 정가</div>
+            <div class="metric-val" id="stat-cycle">₩81,600</div>
           </div>
         </div>
       </div>
@@ -1157,22 +1381,96 @@
         <div class="pro-view-tabs">
           <button type="button" class="pro-vtab active" role="tab" aria-selected="true" data-pv="pricing" onclick="switchProView('pricing')">★ 무료 vs PRO 혜택·요금제</button>
           <button type="button" class="pro-vtab" role="tab" aria-selected="false" data-pv="screener" onclick="switchProView('screener')">전 단지 1초 스크리너</button>
-          <button type="button" class="pro-vtab" role="tab" aria-selected="false" data-pv="vault" onclick="switchProView('vault')">청약 심층 볼트 (5년 TCO)</button>
+          <button type="button" class="pro-vtab" role="tab" aria-selected="false" data-pv="vault" onclick="switchProView('vault')">청약 심층 볼트</button>
           <button type="button" class="pro-vtab" role="tab" aria-selected="false" data-pv="playbooks" onclick="switchProView('playbooks')">실전 특약 12선·플레이북</button>
           <button type="button" class="pro-vtab" role="tab" aria-selected="false" data-pv="bundle" onclick="switchProView('bundle')">위클리 브리핑 · 엑셀 4종</button>
         </div>
       </div>
     </div>
 
-    <!-- 뷰 A (기본): 무료 vs PRO 압도적 가치 비교 & 투명한 요금제 -->
+    <!-- 뷰 A (기본): 실물 블러 미리보기 + 복붙 특약 맛보기 + 무료 vs PRO 명확한 비교 -->
     <section id="pricing" class="block pro-view-active" data-pro-view="pricing">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="tag" style="margin-bottom:8px; display:inline-block;">정가 ₩81,600 엑셀 4종 + 전 단지 스크리너 + 5년 TCO + 특약 12선 전원 포함</span>
-            <h2>무료 버전 vs VALUS PRO, 무엇이 분명히 다른가요?</h2>
+            <span class="tag" style="margin-bottom:8px; display:inline-block;">이번 주 실전 분석 미리보기 · 보는 순간 왜 필요한지 바로 압니다</span>
+            <h2>구독하면 지금 바로 열리는 진짜 숫자</h2>
             <p class="section-desc">
-              <strong>무료(Valus Lab)</strong>는 1개 단지 단순 계산·기본 브리핑용입니다. <strong>유료(VALUS PRO · 월 ₩5,900)</strong>는 실제 청약·계약에서 수천만 원 손실을 막아주는 <strong>전 단지 자동 판정·기관급 5년 세후 수익 분석·복붙 특약집·엑셀 4종</strong>을 독점 제공합니다.
+              안전마진 1줄만 보고 청약하면 <strong>입주 전날 내야 할 중도금 이자 수천만 원과 잔금 대출 탈락</strong>을 놓칩니다. PRO에서 공개되는 실제 핵심 항목을 먼저 확인해 보세요.
+            </p>
+          </div>
+        </div>
+
+        <div class="pro-proof-grid" aria-label="이번 주 청약 실물 블러 미리보기">
+          <article class="proof-card">
+            <div class="proof-top"><span>청약홈 · 서울 서초</span><span class="proof-margin pos">+10.39억</span></div>
+            <h3>디에이치 반포124 (84㎡)</h3>
+            <div class="proof-open-row"><span>실질 취득원가</span><strong>34.61억 (인근 45억)</strong></div>
+            <div class="proof-blur-box">
+              <div class="proof-blur-lines">
+                입주일 중도금 이자 일시납: 8,420만원<br/>
+                하락(-10%) 시 세후 순자산: +5억 1,200만원<br/>
+                필요 최소 연봉 (DSR 5.7%): 2억 4,500만원
+              </div>
+              <button type="button" class="proof-lock-chip" onclick="switchProView('vault')">🔒 숨은 비용·DSR 커트라인 열기</button>
+            </div>
+          </article>
+
+          <article class="proof-card">
+            <div class="proof-top"><span>청약홈 · 무순위 366가구</span><span class="proof-margin neg">-4,100만 주의</span></div>
+            <h3>계양 카이브 유보라 (84㎡)</h3>
+            <div class="proof-open-row"><span>실질 취득원가</span><strong>8.71억 (인근 8.3억)</strong></div>
+            <div class="proof-blur-box">
+              <div class="proof-blur-lines">
+                입주장 역전세(-10%) 추가 현금: 1억 2,800만원<br/>
+                5년 보유 총소유비용(TCO): 10억 1,400만원<br/>
+                손익분기 매도가 기준선: 9억 4,200만원
+              </div>
+              <button type="button" class="proof-lock-chip" onclick="switchProView('vault')">🔒 역전세·손실 방어선 열기</button>
+            </div>
+          </article>
+
+          <article class="proof-card">
+            <div class="proof-top"><span>청약홈 · 1순위 6억 이하</span><span class="proof-margin pos">+2,600만</span></div>
+            <h3>용인반도체 동일하이빌 2단지</h3>
+            <div class="proof-open-row"><span>실질 취득원가</span><strong>5.94억 (취득세 1.1%)</strong></div>
+            <div class="proof-blur-box">
+              <div class="proof-blur-lines">
+                연봉 8,000만 잔금 통과 여부: 여유 +4,100만원<br/>
+                중도금 이자 후불 추정액: 1,980만원<br/>
+                실거주 vs 전세 세팅 현금 차이: 6,500만원
+              </div>
+              <button type="button" class="proof-lock-chip" onclick="switchProView('screener')">🔒 내 연봉 통과 여부 1초 판정</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="clause-teaser-box">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+            <div>
+              <span class="tag tag-pro">PRO 독점 · 계약서 복붙 특약 12선 중 1번 무료 공개</span>
+              <h3 style="margin:8px 0 0; font-size:1.1rem;">특약 1줄만 제대로 써도 보증금·계약금 수천만 원을 지켜요</h3>
+            </div>
+          </div>
+          <div class="clause-free-quote">
+            <strong>[특약 #01 · 전세 대항력 익일 0시 방어]</strong><br/>
+            “임대인은 잔금 지급일 익일까지 본 목적물에 근저당권·전세권 등 어떠한 추가 권리도 설정하지 않으며, 위반 시 본 계약은 무효로 하고 임대인은 보증금 전액 반환 및 위약금을 배상한다.”
+          </div>
+          <div class="proof-blur-box">
+            <div class="proof-blur-lines">
+              [특약 #02] 토지거래허가 불허 시 계약금 100% 무위약금 반환 특약…<br/>
+              [특약 #03] 잔금일 주담대 스트레스 DSR 한도 미달 시 해지 보호 조항…<br/>
+              [특약 #04~12] 누수·결로 6개월 하자담보 · 근저당 말소 동시이행 · 매수인 권리보호 9종
+            </div>
+            <button type="button" class="proof-lock-chip" onclick="switchProView('playbooks')">🔒 나머지 11개 복붙 특약 전체 보기</button>
+          </div>
+        </div>
+
+        <div class="section-head" style="margin-top:8px;">
+          <div>
+            <h2>무료 버전 vs VALUS PRO, 한눈에 비교</h2>
+            <p class="section-desc">
+              커피 1잔 값(월 5,900원)으로 정가 <strong>81,600원 엑셀 4종</strong>과 <strong>매주 자동 갱신되는 청약·특약·스크리너</strong>를 모두 쓰실 수 있어요.
             </p>
           </div>
         </div>
@@ -1348,6 +1646,38 @@
     </section>
   </main>
 
+  <!-- 구독자 패스키 입력 모달 (비구독자 첫 화면 방해 0%) -->
+  <div class="passkey-modal-backdrop" id="passkey-modal" role="dialog" aria-modal="true" aria-label="구독자 패스키 입력" onclick="if(event.target===this) closePasskeyModal()">
+    <div class="passkey-modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <span style="font-size:0.95rem; font-weight:800; color:#fef3c7;">네이버 프리미엄콘텐츠 구독자 열기</span>
+        <button type="button" onclick="closePasskeyModal()" style="background:rgba(255,255,255,0.1); border:0; color:#ffffff; border-radius:8px; padding:4px 10px; cursor:pointer; font-weight:700;">닫기 ✕</button>
+      </div>
+      <div style="margin-bottom:12px;">
+        <span class="status-badge" id="unlock-status-badge">무료 모드</span>
+      </div>
+      <form class="passkey-form" id="passkey-form" onsubmit="handleUnlockSubmit(event)">
+        <label for="passkey-input" class="skip-link">이달의 VALUS PRO 패스키</label>
+        <input type="text" id="passkey-input" name="passkey" class="passkey-input" placeholder="이달의 구독자 패스키 입력…" autocomplete="off" spellcheck="false" required />
+        <button type="submit" class="btn-primary" id="unlock-submit-btn" style="padding:10px 16px; font-size:0.85rem;">열기</button>
+      </form>
+      <div class="passkey-msg" id="passkey-msg" aria-live="polite"></div>
+      <p class="passkey-help" style="margin-top:10px;">
+        네프콘 구독자 전용 고정 공지에 매월 1일 안내되는 코드를 입력하면 즉시 모든 리포트와 특약이 열립니다.
+        <button type="button" id="btn-lock-reset" onclick="lockVault()" style="display:none; margin-left:6px; background:none; border:none; color:#93c5fd; text-decoration:underline; padding:0; font-size:inherit;">잠금 전환</button>
+      </p>
+    </div>
+  </div>
+
+  <!-- 모바일 하단 고정 구독 CTA 바 -->
+  <div class="pro-sticky-cta" aria-label="PRO 구독 바로가기">
+    <div class="pro-sticky-price">
+      월 ₩5,900
+      <span>하루 196원 · 엑셀 4종 포함</span>
+    </div>
+    <a href="#pricing-grid" class="pro-sticky-btn" onclick="switchProView('pricing'); setTimeout(function(){ var el=document.getElementById('pricing-grid'); if(el) el.scrollIntoView({behavior:'smooth'}); }, 60); return false;">PRO 전체 잠금 해제 ›</a>
+  </div>
+
   <!-- 심층 리포트 상세 모달 -->
   <div class="modal-backdrop" id="report-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="handleBackdropClick(event)">
     <div class="modal-sheet">
@@ -1462,18 +1792,21 @@
       const badge = document.getElementById('unlock-status-badge');
       const headerBtn = document.getElementById('header-pro-btn');
       const resetBtn = document.getElementById('btn-lock-reset');
+      const stickyBar = document.querySelector('.pro-sticky-cta');
       if (unlockedVault) {
         badge.textContent = 'PRO 인증 완료 (' + unlockedVault.cycle + ')';
         badge.classList.add('active');
         headerBtn.textContent = 'PRO 활성화됨';
         headerBtn.classList.add('unlocked');
         resetBtn.style.display = 'inline';
+        if (stickyBar) stickyBar.style.display = 'none';
       } else {
         badge.textContent = '무료 모드';
         badge.classList.remove('active');
-        headerBtn.textContent = 'PRO 패스키 입력';
+        headerBtn.textContent = '구독자 열기';
         headerBtn.classList.remove('unlocked');
         resetBtn.style.display = 'none';
+        if (stickyBar) stickyBar.style.display = '';
       }
       renderScreener();
       renderReports();
@@ -1490,15 +1823,16 @@
       if (!key) return;
       btn.disabled = true;
       btn.textContent = '검증 중…';
-      setPasskeyMsg('브라우저 로컬에서 복호화 검증 중…', '');
+      setPasskeyMsg('구독자 코드를 확인하고 있어요…', '');
       try {
         unlockedVault = await decryptVaultWithPasskey(key);
         try { sessionStorage.setItem(SESSION_STORAGE_KEY, key); } catch (e) {}
-        setPasskeyMsg('✓ PRO 멤버십이 해제되었습니다. 모든 심층 리포트와 위클리 전문이 열렸습니다.', 'ok');
+        setPasskeyMsg('✓ PRO 멤버십이 해제되었습니다. 모든 심층 리포트와 특약이 열렸어요.', 'ok');
         updateUnlockUI();
+        setTimeout(closePasskeyModal, 900);
       } catch (err) {
         unlockedVault = null;
-        setPasskeyMsg('패스키가 일치하지 않습니다. 당월 발급된 패스키를 다시 확인해 주세요.', 'err');
+        setPasskeyMsg('코드가 일치하지 않아요. 이달의 고정 공지 패스키를 다시 확인해 주세요.', 'err');
         input.focus();
       } finally {
         btn.disabled = false;
@@ -1516,11 +1850,16 @@
 
     function focusPasskeyInput() {
       closeModal();
+      const bd = document.getElementById('passkey-modal');
+      if (bd) bd.classList.add('open');
       const el = document.getElementById('passkey-input');
       if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        setTimeout(function () { el.focus(); }, 250);
+        setTimeout(function () { el.focus(); }, 120);
       }
+    }
+    function closePasskeyModal() {
+      const bd = document.getElementById('passkey-modal');
+      if (bd) bd.classList.remove('open');
     }
 
     function setPlatformFilter(platform, btn) {
@@ -1533,12 +1872,14 @@
     function renderStats() {
       if (!catalogData) return;
       const st = catalogData.stats || {};
-      document.getElementById('meta-updated').textContent = '자동 리서치 갱신: ' + (catalogData.updated_at || '-');
+      const metaEl = document.getElementById('meta-updated');
+      if (metaEl) metaEl.textContent = '하루 196원 · 월 5,900원 · 언제든 해지';
       document.getElementById('stat-reports').textContent = (st.total_reports || 0) + '개 단지';
       const avg = Number(st.avg_margin_man || 0);
       document.getElementById('stat-avg-margin').textContent = (avg >= 0 ? '+' : '-') + (Math.abs(avg) / 10000).toFixed(2) + '억';
       document.getElementById('stat-weekly').textContent = (st.weekly_issues_count || 0) + '호 발행';
-      document.getElementById('stat-cycle').textContent = catalogData.cycle || '-';
+      const cycleEl = document.getElementById('stat-cycle');
+      if (cycleEl) cycleEl.textContent = '₩81,600';
       if (catalogData.disclaimer) {
         document.getElementById('footer-disclaimer').textContent = catalogData.disclaimer;
       }
@@ -1801,7 +2142,10 @@
     }
 
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeModal();
+      if (e.key === 'Escape') {
+        closeModal();
+        closePasskeyModal();
+      }
     });
 
     function renderWeekly() {
