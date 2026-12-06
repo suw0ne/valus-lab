@@ -5023,6 +5023,101 @@
         animation: none !important;
       }
     }
+    /* v11.5 멀티소스 근거 출처 & VALUS 고유 리서치 관점 카드 */
+    .valus-thesis-card {
+      margin-top: 12px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f0f6ff 0%, #f8fafc 100%);
+      border: 1px solid #dbeafe;
+      border-left: 3.5px solid #1d4ed8;
+    }
+    .valus-thesis-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .valus-thesis-title {
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #1e3a8a;
+    }
+    .valus-synth-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 8px;
+    }
+    .valus-synth-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #334155;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .valus-evidence-box {
+      margin-top: 10px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: #f9fafb;
+      border: 1px solid #e5e8eb;
+      font-size: 0.77rem;
+      color: #4e5968;
+      line-height: 1.55;
+    }
+    .valus-evidence-box h4 {
+      margin: 0 0 6px;
+      font-size: 0.77rem;
+      font-weight: 800;
+      color: #191f28;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .valus-basis-chip {
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: #0f766e;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .valus-evidence-box ul {
+      margin: 0;
+      padding-left: 15px;
+    }
+    .valus-evidence-box li { margin-bottom: 3px; }
+    .valus-rel-briefs {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #e2e8f0;
+    }
+    .valus-rel-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: 9px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      color: #191f28;
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .valus-rel-link:hover { border-color: #3182f6; color: #1b64da; }
     @media print {
       .toss-bottom-nav, .valus-pw-backdrop { display: none !important; }
     }
@@ -9944,14 +10039,41 @@
           '<div class="dev-stage-bar"><div class="dev-stage-fill" style="width:' + Number(z.stage_pct || 50) + '%;"></div></div>' +
         '</div>';
 
+      var milestonesHtml = (Array.isArray(z.evidence_milestones) && z.evidence_milestones.length)
+        ? '<ul>' + z.evidence_milestones.map(function (ms) { return '<li>' + escapeHtml(ms) + '</li>'; }).join('') + '</ul>'
+        : '';
+      var relBriefsHtml = (Array.isArray(z.related_briefings) && z.related_briefings.length)
+        ? '<div class="valus-rel-briefs">' + z.related_briefings.map(function (rb) {
+            return '<a class="valus-rel-link" href="' + escapeHtml(rb.url) + '" target="_blank" rel="noopener noreferrer">' +
+              '<span>' + escapeHtml(rb.title) + '</span>' +
+              '<span style="color:#6b7684; font-size:0.69rem; white-space:nowrap;">' + escapeHtml(rb.source) + ' ↗</span>' +
+            '</a>';
+          }).join('') + '</div>'
+        : '';
+      var evidenceHtml =
+        '<div class="valus-evidence-box">' +
+          '<h4><span>공식 근거 출처 · 관련 브리핑</span><span class="valus-basis-chip">' + escapeHtml(z.data_basis || '공식 고시 기준') + '</span></h4>' +
+          milestonesHtml +
+          relBriefsHtml +
+        '</div>';
+
       if (proD) {
         document.getElementById('md-sale').textContent = proD.tier_label;
         document.getElementById('md-cost').textContent = proD.price_84_band;
         document.getElementById('md-comp').textContent = proD.peak_recovery_pct + '%';
         document.getElementById('md-margin').textContent = proD.jeonse_ratio_pct + '% (' + proD.supply_2y + ')';
         document.getElementById('md-note').textContent = proD.reversal_signal + ' · ' + proD.gap_vs_nearby;
+        var thesisHtml = proD.valus_thesis
+          ? '<div class="valus-thesis-card">' +
+              '<div class="valus-thesis-head"><span class="valus-thesis-title">VALUS 멀티소스 관점 (공고·유튜브·스레드 종합)</span></div>' +
+              '<p style="margin:0; font-size:0.8rem; color:#1e293b; line-height:1.58;">' + escapeHtml(proD.valus_thesis) + '</p>' +
+              (Array.isArray(proD.synthesis_tags) && proD.synthesis_tags.length
+                ? '<div class="valus-synth-tags">' + proD.synthesis_tags.map(function (tg) { return '<span class="valus-synth-tag">' + escapeHtml(tg) + '</span>'; }).join('') + '</div>'
+                : '') +
+            '</div>'
+          : '';
         if (extraEl) {
-          extraEl.innerHTML = stageHtml +
+          extraEl.innerHTML = stageHtml + thesisHtml +
             '<div class="map-pro-intel-box">' +
               '<h4>핵심 개발 동력 (공공 고시 기준)</h4><ul>' +
                 (proD.catalysts || []).map(function (c) { return '<li>' + escapeHtml(c) + '</li>'; }).join('') +
@@ -9960,16 +10082,16 @@
                 (proD.risks || []).map(function (r) { return '<li>' + escapeHtml(r) + '</li>'; }).join('') +
               '</ul>' +
               '<p style="margin:6px 0 0; font-weight:700; color:#1b64da;">실전 점검: ' + escapeHtml(proD.action_note) + '</p>' +
-            '</div>';
+            '</div>' + evidenceHtml;
         }
       } else {
         document.getElementById('md-sale').innerHTML = '<span class="map-blur-preview">2급지 도약권</span>';
         document.getElementById('md-cost').innerHTML = '<span class="map-blur-preview">18.5억~23.0억</span>';
         document.getElementById('md-comp').innerHTML = '<span class="map-blur-preview">102.4%</span>';
         document.getElementById('md-margin').innerHTML = '<span class="map-blur-preview">52.0% (부족)</span>';
-        document.getElementById('md-note').textContent = '공공 사업명·위치·추진 단계는 무료 공개되며, 급지·실거래 갭·전고점 회복률·리스크 종합 분석은 네프콘 구독자에게 제공됩니다.';
+        document.getElementById('md-note').textContent = '공식 고시 일정·관련 브리핑은 무료 공개되며, 밸루스 종합 관점·급지·실거래 갭·리스크 분석은 네프콘 구독자에게 제공됩니다.';
         if (extraEl) {
-          extraEl.innerHTML = stageHtml +
+          extraEl.innerHTML = stageHtml + evidenceHtml +
             '<div class="map-pro-gate">' +
               '<span class="map-pro-gate-kicker">NAVER PREMIUM CONTENTS · PRO LOCKED</span>' +
               '<h4>' + escapeHtml(z.short_name) + ' 급지·실거래·리스크 분석은 네프콘 구독자 전용입니다</h4>' +
@@ -10070,6 +10192,17 @@
       if (mBox) { mBox.classList.remove('warn'); mBox.classList.add('highlight'); }
 
       var extraEl = document.getElementById('md-extra-slot');
+      var trBriefsHtml = (Array.isArray(tr.related_briefings) && tr.related_briefings.length)
+        ? '<div class="valus-evidence-box"><h4><span>관련 실증 브리핑 · 공고</span><span class="valus-basis-chip">' + escapeHtml(tr.data_basis || '공식 공고 기준') + '</span></h4>' +
+          '<div class="valus-rel-briefs" style="margin-top:4px; padding-top:0; border-top:0;">' +
+          tr.related_briefings.map(function (rb) {
+            return '<a class="valus-rel-link" href="' + escapeHtml(rb.url) + '" target="_blank" rel="noopener noreferrer">' +
+              '<span>' + escapeHtml(rb.title) + '</span>' +
+              '<span style="color:#6b7684; font-size:0.69rem; white-space:nowrap;">' + escapeHtml(rb.source) + ' ↗</span>' +
+            '</a>';
+          }).join('') + '</div></div>'
+        : '';
+
       if (proD) {
         document.getElementById('md-sale').textContent = proD.price_84_uk + '억 원';
         document.getElementById('md-cost').textContent = proD.peak_pct + '%';
@@ -10078,10 +10211,10 @@
         document.getElementById('md-note').textContent = proD.memo;
         if (extraEl) {
           extraEl.innerHTML =
-            '<div class="map-pro-intel-box">' +
-              '<h4>VALUS 급지·갈아타기 해석</h4>' +
-              '<p style="margin:0;">' + escapeHtml(proD.memo) + ' 보유 단지 시세와 이 권역의 가격비율(88% 압축 여부)을 급지 역전 레이더에서 1:1 대조할 수 있습니다.</p>' +
-            '</div>';
+            '<div class="valus-thesis-card">' +
+              '<div class="valus-thesis-head"><span class="valus-thesis-title">VALUS 급지·갈아타기 해석</span></div>' +
+              '<p style="margin:0; font-size:0.8rem; color:#1e293b; line-height:1.58;">' + escapeHtml(proD.memo) + ' 보유 단지 시세와 이 권역의 가격비율(88% 압축 여부)을 급지 역전 레이더에서 1:1 대조할 수 있습니다.</p>' +
+            '</div>' + trBriefsHtml;
         }
       } else {
         document.getElementById('md-sale').innerHTML = '<span class="map-blur-preview">14.2억 원</span>';
@@ -10090,7 +10223,7 @@
         document.getElementById('md-margin').innerHTML = '<span class="map-blur-preview">키맞추기 대기</span>';
         document.getElementById('md-note').textContent = '수도권 13대 권역의 84㎡ 실거래 구간·전고점 회복률·전세가율·급지 역전 시그널은 네프콘 구독자에게 전체 개방됩니다.';
         if (extraEl) {
-          extraEl.innerHTML =
+          extraEl.innerHTML = trBriefsHtml +
             '<div class="map-pro-gate">' +
               '<span class="map-pro-gate-kicker">TIER HEATMAP · PRO LOCKED</span>' +
               '<h4>' + escapeHtml(tr.name) + ' (' + tr.tier + '급지) 실거래·회복률 지표는 네프콘 구독자 전용입니다</h4>' +
