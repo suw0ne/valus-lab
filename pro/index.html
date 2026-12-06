@@ -26,10 +26,46 @@
   <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <!-- 검증된 공식 GitHub 오픈소스 라이브러리 (MIT/ISC · defer 비차단 로드) -->
+  <!-- 검증된 공식 GitHub 오픈소스 라이브러리 (MIT/ISC · defer 비차단 로드 · 미사용 번들 제거) -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+  <!-- AI 에이전트·검색엔진 가격 투명성 JSON-LD (Product + 3-Tier Offer) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "VALUS PRO 멤버십 (네이버 프리미엄콘텐츠 공식 구독)",
+    "description": "수도권 15대 대장 아파트·12대 학군지·개발예정지·급지 역전 정밀 리포트, 청약홈·LH 안전마진 분석, 18개 권역 입주물량·통근 차트, 4종 실무 엑셀 DB를 제공하는 밸루스 랩 구독 멤버십.",
+    "brand": { "@type": "Brand", "name": "VALUS LAB" },
+    "url": "https://suw0ne.github.io/valus-lab/pro/#pricing",
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "단건 심층 리포트",
+        "price": "2900",
+        "priceCurrency": "KRW",
+        "availability": "https://schema.org/InStock",
+        "url": "https://suw0ne.github.io/valus-lab/pro/#pricing"
+      },
+      {
+        "@type": "Offer",
+        "name": "월간 VALUS PRO 멤버십 (추천)",
+        "price": "5900",
+        "priceCurrency": "KRW",
+        "availability": "https://schema.org/InStock",
+        "url": "https://suw0ne.github.io/valus-lab/pro/#pricing"
+      },
+      {
+        "@type": "Offer",
+        "name": "연간 VALUS PRO 멤버십 (17% 할인)",
+        "price": "59000",
+        "priceCurrency": "KRW",
+        "availability": "https://schema.org/InStock",
+        "url": "https://suw0ne.github.io/valus-lab/pro/#pricing"
+      }
+    ]
+  }
+  </script>
   <script type="module">
     try {
       const m = await import('https://cdn.jsdelivr.net/npm/es-hangul@2.4.0/+esm');
@@ -113,7 +149,9 @@
     }
     .skip-link:focus { left: 12px; top: 12px; border-radius: 8px; }
 
-    a { color: inherit; text-decoration: none; }
+    a { color: inherit; text-decoration: none; touch-action: manipulation; }
+    button, input, select, summary { touch-action: manipulation; }
+    h1, h2, h3 { text-wrap: balance; }
     button {
       font-family: inherit;
       font-size: inherit;

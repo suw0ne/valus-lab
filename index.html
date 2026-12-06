@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b1324" />
+  <meta name="theme-color" content="#f9fafb" />
   <title>VALUS LAB | 부동산·청약 안전마진 · 글로벌 경제 리서치</title>
   <meta name="description" content="청약홈·LH 안전마진, 한국·미국 경제, 원/달러 환율, 비트코인 거시 방향성과 6대 무료 금융 시뮬레이터를 한곳에서 검증하는 밸루스 프라이빗 리서치 랩." />
   <meta property="og:site_name" content="VALUS RESEARCH · 밸루스 랩" />
@@ -28,12 +28,13 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <!-- 검증된 공식 GitHub 오픈소스 라이브러리 (MIT/ISC/BSD · defer 비차단 로드) -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.min.css" />
+  <!-- 검증된 공식 GitHub 오픈소스 라이브러리 (MIT/ISC/BSD · 비차단 로드 · 미사용 번들 제거) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.min.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.min.css" /></noscript>
   <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
   <script type="module">
     try {
@@ -76,7 +77,7 @@
         "operatingSystem": "Web Browser",
         "inLanguage": "ko-KR",
         "isAccessibleForFree": true,
-        "dateModified": "2026-12-06",
+        "dateModified": "2026-12-07",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
         "publisher": { "@id": "https://suw0ne.github.io/valus-lab/#org" },
         "featureList": [
@@ -6342,6 +6343,79 @@
       .home-pro-slim-banner { padding: 12px 14px; }
       .hps-sub { font-size: 0.72rem; }
     }
+    /* v23.0 5대 스킬 통합 최적화 (web-design-guidelines · animate · web-perf · cro · pricing) */
+    :root {
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    html {
+      color-scheme: light;
+    }
+    button, a, input, select, summary {
+      touch-action: manipulation;
+    }
+    h1, h2, h3 {
+      text-wrap: balance;
+    }
+    .slide[data-view] {
+      scroll-margin-top: 108px;
+    }
+    .map-layer-popover,
+    .cmd-list,
+    .valus-pw-modal,
+    .mobile-map-sheet {
+      overscroll-behavior: contain;
+    }
+    /* Emil Kowalski animate 원칙: 100+/day 단축키 모달(/ · Ctrl+K)은 지연 없이 즉시 개폐 */
+    .cmd-backdrop,
+    .cmd-modal {
+      transition: none !important;
+      animation: none !important;
+    }
+    /* 모바일 바텀시트는 iOS 표준 드로어 커브 적용 */
+    @media (max-width: 900px) {
+      .mobile-map-sheet {
+        transition: transform 280ms var(--ease-drawer), opacity 180ms var(--ease-out);
+      }
+    }
+    /* 촉각 프레스 피드백(110ms) + 터치 디바이스 false hover 방지 */
+    .toss-re-row:active,
+    .home-asset-card:active,
+    .valus-recent-chip:active,
+    .home-pro-slim-banner:active,
+    .mms-cta:active {
+      transform: scale(0.985);
+      transition: transform 110ms var(--ease-out);
+    }
+    @media (hover: none) and (pointer: coarse) {
+      .home-asset-card:hover,
+      .valus-recent-chip:hover,
+      .home-pro-slim-banner:hover,
+      .valus-region-bubble:hover,
+      .map-loc-pill:hover {
+        transform: none;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mobile-map-sheet {
+        transform: none !important;
+        transition: opacity 140ms ease !important;
+      }
+      .toss-re-row:active,
+      .home-asset-card:active,
+      .valus-recent-chip:active,
+      .home-pro-slim-banner:active,
+      .mms-cta:active {
+        transform: none !important;
+      }
+    }
+    .vpw-trust-note {
+      margin: 8px 0 0;
+      text-align: center;
+      font-size: 0.74rem;
+      color: #6b7684;
+      line-height: 1.4;
+    }
     /* 토스 스타일 플로팅 레이어 드로어 팝오버 */
     .map-layer-popover {
       position: absolute;
@@ -7623,7 +7697,7 @@
           <div class="map-search-row">
             <div class="map-search-wrap">
               <svg class="map-search-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M11 11L14.2 14.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-              <input type="search" id="map-quick-search" class="map-search-input" placeholder="동네·학군·역·단지 검색 (예: 대치, 원베일리)" autocomplete="off" oninput="renderMapQuickSearch()" onfocus="renderMapQuickSearch()" />
+              <input type="search" id="map-quick-search" class="map-search-input" placeholder="동네·학군·역·단지 검색 (예: 대치, 원베일리)" autocomplete="off" spellcheck="false" oninput="renderMapQuickSearch()" onfocus="renderMapQuickSearch()" />
               <div class="map-search-results" id="map-search-results" hidden></div>
             </div>
             <div class="map-pro-auth-bar" id="map-pro-auth-bar">
@@ -8556,7 +8630,7 @@
         <div class="reveal" id="geo-faq-summary">
           <div class="summary-table-head">
             <h3>2026 핵심 계산 기준 한눈에 보기</h3>
-            <span>최종 업데이트: <time id="geo-lastmod" datetime="2026-12-06">2026-12-06</time></span>
+            <span>최종 업데이트: <time id="geo-lastmod" datetime="2026-12-07">2026-12-07</time></span>
           </div>
           <div class="table-scroll">
             <table class="data-table">
@@ -14986,7 +15060,7 @@
       <div class="cmd-list" id="cmd-list"></div>
       <div class="cmd-foot">
         <span>↑↓ 이동 · Enter 실행 · ESC 닫기</span>
-        <span>7대 카테고리 · 6대 계산기 · 리서치 전체</span>
+        <span>부동산 지도 · 한/미 주식 · 비트코인 · 계산기</span>
       </div>
     </div>
   </div>
@@ -15012,6 +15086,7 @@
       <a href="./pro/#pricing" class="btn-naver-solid" data-store-key="nepeucon" style="padding:13px 16px; font-size:0.9rem;">
         N 네이버 프리미엄콘텐츠 구독하기 (월 ₩5,900 · 단건 ₩2,900~) →
       </a>
+      <p class="vpw-trust-note">네이버페이 안전결제 · 언제든 1클릭 해지(위약금 0원) · 무료 샘플은 계속 이용 가능</p>
 
       <div class="valus-pw-divider">
         <div style="font-size:0.82rem; font-weight:800; color:#191f28;">이미 네프콘 구독자신가요? 이달의 패스키 입력</div>

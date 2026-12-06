@@ -1,6 +1,6 @@
 {
   "schema": "valus-pro-catalog-v3",
-  "updated_at": "2026-12-06 23:59 KST",
+  "updated_at": "2026-12-07 00:05 KST",
   "cycle": "2026-12",
   "stats": {
     "total_reports": 7,
@@ -8,7 +8,7 @@
     "avg_margin_man": 15818.6,
     "max_margin_complex": "디에이치 반포124 (추정 시뮬레이션)",
     "max_margin_man": 103945.0,
-    "weekly_issues_count": 1,
+    "weekly_issues_count": 2,
     "briefings_tracked": 53,
     "toolkits_retail_value_krw": 81600,
     "playbooks_count": 3,
@@ -1909,7 +1909,7 @@
     ]
   },
   "synthesis_meta": {
-    "updated_at": "2026-12-06 23:59 KST",
+    "updated_at": "2026-12-07 00:05 KST",
     "molit_mode": "awaiting_key",
     "data_basis": "공식 고시·인근 공고 기준 참고 범위",
     "briefings_indexed": 53,
@@ -1929,6 +1929,24 @@
     "methodology": "2026.12.04 제5차 국가철도망 공청회 정부안 + 미 연준(FRED) 글로벌 거시지표 + 공공 고시·청약홈/LH 공고 + 국토부 실거래가 + 보도 브리핑 48편 + 유튜브·스레드 현장 질문을 밸루스 지갑 숫자 관점으로 교차 합성"
   },
   "weekly_teasers": [
+    {
+      "issue_id": "2026-W50",
+      "issue_label": "2026년 12월 50주차",
+      "published_at": "2026-12-07",
+      "title": "VALUS 위클리 머니 브리핑 #2026-W50 — 청약 안전마진 TOP 5 & 정책·금리 행동표",
+      "summary": "이번 주 자동 수집된 정책·철도·수급·청약 브리핑 15건과 청약홈·LH 공고 7건을 정량 교차 분석했습니다. 수록 단지 중 시세 괴리 최상위는 디에이치 반포124 (추정 시뮬레이션) (+10.39억 / +30.0%)입니다.",
+      "category_mix": [
+        "청약·LH 안전마진 10건",
+        "철도·교통망 3건",
+        "수도권 수급 1건",
+        "부동산 정책 1건"
+      ],
+      "top_teaser": [
+        "1위 디에이치 반포124 (추정 시뮬레이션) (+30.0%)",
+        "2위 용인반도체클러스터 동일하이빌 파크밸리 2단지 (+4.3%)",
+        "3위 세종스마트시티 엘 수자인 L8블록 (+3.5%)"
+      ]
+    },
     {
       "issue_id": "2026-W49",
       "issue_label": "2026년 12월 49주차",
@@ -1958,7 +1976,7 @@
       "specs": "5시트 · 170개 자동수식 · 7개 단지",
       "desc": "공고 분양가+옵션+누진 취득세 자동 합산, 안전마진 RANK 차트, 단계별 자금조달, 금리 스트레스 3구간 PMT와 DSR 40% 필요 연봉까지 한 파일에 자동 갱신됩니다.",
       "filename": "ValusLab_2026_청약홈_LH_안전마진_마스터DB_v1.xlsx",
-      "updated_at": "2026-12-06"
+      "updated_at": "2026-12-07"
     },
     {
       "id": "prod01",
