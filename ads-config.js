@@ -12,19 +12,40 @@
  */
 (function initValusAds() {
   window.VALUS_ADS_CONFIG = {
-    enabled: false, // Google AdSense·Kakao AdFit 승인 또는 직접 스폰서 계약 개시 후 true로 전환
-    provider: 'adsense', // 'adsense' | 'adfit' | 'direct' | 'dual'
-    adsenseClient: '', // 예: 'ca-pub-XXXXXXXXXXXXXXXX'
+    enabled: false, // Google AdSense(ca-pub-...) 심사 신청 또는 승인 즉시 true로 전환
+    autoAds: true, // true 시 adsenseClient만 입력해도 전 페이지 자동 광고·심사 크롤러 코드 자동 로드
+    provider: 'adsense', // 'adsense' | 'adfit' | 'direct' | 'dual' (웹사이트 수익원: 애드센스 기본)
+    adsenseClient: '', // 예: 'ca-pub-XXXXXXXXXXXXXXXX' (apply_adsense_id.py로 1초 자동 주입)
     slots: {
+      'valus-home-mid': {
+        preferred: 'adsense',
+        slotId: '',
+        format: 'horizontal',
+        adfitUnitPc: '',
+        adfitUnitMobile: '',
+        direct: null,
+        minHeight: 104,
+        label: 'ADVERTISEMENT'
+      },
       'valus-brief-mid': {
         preferred: 'adsense',
         slotId: '', // AdSense data-ad-slot
         format: 'horizontal',
         adfitUnitPc: '', // 예: 'DAN-XXXXXXXXXXXXXXXX' (728x90)
         adfitUnitMobile: '', // 예: 'DAN-YYYYYYYYYYYYYYYY' (320x100)
-        direct: null, // 예: { href:'https://...', title:'...', desc:'...', cta:'자세히 보기', imageUrl:'', alt:'', startDate:'2026-12-01', endDate:'2026-12-31' }
+        direct: null,
         minHeight: 104,
-        label: 'SPONSORED · 브리핑 파트너'
+        label: 'ADVERTISEMENT'
+      },
+      'valus-macro-bottom': {
+        preferred: 'adsense',
+        slotId: '',
+        format: 'horizontal',
+        adfitUnitPc: '',
+        adfitUnitMobile: '',
+        direct: null,
+        minHeight: 104,
+        label: 'ADVERTISEMENT'
       },
       'valus-sim-bottom': {
         preferred: 'adsense',
@@ -34,7 +55,17 @@
         adfitUnitMobile: '',
         direct: null,
         minHeight: 112,
-        label: 'SPONSORED · 금융 리서치 파트너'
+        label: 'ADVERTISEMENT'
+      },
+      'valus-pro-mid': {
+        preferred: 'adsense',
+        slotId: '',
+        format: 'horizontal',
+        adfitUnitPc: '',
+        adfitUnitMobile: '',
+        direct: null,
+        minHeight: 104,
+        label: 'ADVERTISEMENT'
       },
       'valus-article-top': {
         preferred: 'adsense',
@@ -44,7 +75,7 @@
         adfitUnitMobile: '',
         direct: null,
         minHeight: 112,
-        label: 'SPONSORED'
+        label: 'ADVERTISEMENT'
       },
       'valus-article-bottom': {
         preferred: 'adsense',
@@ -54,7 +85,7 @@
         adfitUnitMobile: '',
         direct: null,
         minHeight: 140,
-        label: 'SPONSORED · 추천 정보'
+        label: 'ADVERTISEMENT'
       }
     }
   };
@@ -194,7 +225,12 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     var cfg = window.VALUS_ADS_CONFIG;
-    if (!cfg || !cfg.enabled) return;
+    if (!cfg) return;
+    // AdSense 심사 대기/자동 광고 모드: adsenseClient가 등록되면 전 페이지에 공식 심사·자동광고 스크립트 즉시 로드
+    if (cfg.adsenseClient && cfg.autoAds) {
+      ensureAdSenseScript(cfg.adsenseClient);
+    }
+    if (!cfg.enabled) return;
     mountAllZones(cfg);
   });
 })();
