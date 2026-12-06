@@ -386,6 +386,69 @@
       color: #ffffff;
       border-color: var(--bg-navy);
     }
+    .pro-upsell-card {
+      margin: 28px 0 8px;
+      padding: 22px 24px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0b1324 0%, #13203b 100%);
+      border: 1px solid rgba(212, 175, 100, 0.45);
+      color: #f8fafc;
+    }
+    .pro-upsell-kicker {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: #e7c888;
+      margin-bottom: 8px;
+    }
+    .pro-upsell-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.125rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+    .pro-upsell-card p {
+      margin: 0 0 16px;
+      font-size: 0.875rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+    .pro-upsell-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pro-upsell-btn-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: #d4af64;
+      color: #0b1324;
+      font-size: 0.875rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .pro-upsell-btn-sub {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #f8fafc;
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-pro-link {
+      color: #a17a34 !important;
+      font-weight: 800 !important;
+    }
     @media (max-width: 640px) {
       .nav-links { gap: 12px; }
       .page-wrap, .archive-wrap { padding: 28px 16px 64px; }
@@ -404,6 +467,7 @@
       <nav class="nav-links" aria-label="주요 메뉴">
         <a href="./index.html">리서치 아카이브</a>
         <a href="../index.html?tool=tax">무료 계산기</a>
+        <a class="nav-pro-link" href="../pro/">PRO 구독</a>
         <button type="button" class="font-toggle-btn" id="font-toggle-btn" aria-pressed="false" onclick="toggleArticleFont()">가+ 크게</button>
       </nav>
     </div>
@@ -425,7 +489,7 @@
         <p>환율 1,314원, 기준금리 3.25%. 방향 맞히기 힘든 12월입니다. 수익률 1% 다투기보다 총급여 5,500만 이하 16.5%, 900만 절세 한도 채우는 게 큽니다.</p>
       </section>
 
-      <!-- Google AdSense 승인 후 활성화 전용 반응형 슬롯 (CLS 0 유지) -->
+      <!-- Google AdSense / Kakao AdFit 승인 후 활성화 전용 반응형 슬롯 (CLS 0 유지) -->
       <aside class="ad-zone" data-ad-slot="valus-article-top" hidden aria-label="광고 영역"></aside>
 
       <section class="checkpoint-panel" aria-label="실무 체크포인트 및 시뮬레이터">
@@ -459,6 +523,16 @@
         밸루스 랩의 모든 시뮬레이터는 회원가입이나 개인정보 서버 전송 없이 사용자 브라우저 내부에서만 즉시 연산되므로,
         기사 헤드라인을 본 직후 본인 숫자를 대입해 안전한 자금 마지노선을 확인하는 용도로 활용하시기 바랍니다.
       </p>
+
+      <section class="pro-upsell-card" aria-label="VALUS PRO 심층 리서치 안내">
+        <span class="pro-upsell-kicker">VALUS PRO · 연말정산·절세 &amp; 위클리 브리핑</span>
+        <h3>12월 31일 세액공제 마감 툴킷과 주간 머니 브리핑을 한 번에</h3>
+        <p>연금저축·IRP·ISA 1~12월 납입 트래커 엑셀(PROD-02)을 포함한 4종 실무 엑셀 번들과 매주 일요일 발행되는 위클리 정책·금리 행동표를 월 ₩5,900 멤버십으로 제공합니다.</p>
+        <div class="pro-upsell-actions">
+          <a class="pro-upsell-btn-main" href="../pro/#toolkits">무료 체험 샘플 1편 열기 &rarr;</a>
+          <a class="pro-upsell-btn-sub" href="../pro/#pricing">월 ₩5,900 PRO 혜택 보기</a>
+        </div>
+      </section>
 
       <aside class="ad-zone" data-ad-slot="valus-article-bottom" hidden aria-label="광고 영역"></aside>
 
