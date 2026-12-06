@@ -29,7 +29,9 @@
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <!-- 검증된 공식 GitHub 오픈소스 라이브러리 (MIT/ISC · defer 비차단 로드) -->
+  <!-- 검증된 공식 GitHub 오픈소스 라이브러리 (MIT/ISC/BSD · defer 비차단 로드) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
@@ -3145,12 +3147,12 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* 홈 3대 핵심 워크스페이스 포털 허브 (3초 구조 이해) */
+    /* 홈 4대 핵심 워크스페이스 포털 허브 (2x2 토스 그리드) */
     .portal-hub {
       width: 100%;
       margin-top: 26px;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
       text-align: left;
     }
@@ -3623,6 +3625,210 @@
       color: #f3dba0 !important;
       border: 1px solid rgba(229, 197, 123, 0.42) !important;
     }
+    /* v6.5 호갱노노 스타일 인터랙티브 청약·안전마진·GTX 지도 (Leaflet 0원) */
+    .map-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .map-chip-row {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 8px;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+      max-width: 100%;
+    }
+    .map-chip-row::-webkit-scrollbar { display: none; }
+    .map-chip {
+      flex-shrink: 0;
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+      color: var(--ink-body);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .map-chip.active {
+      background: #191f28;
+      color: #ffffff;
+      border-color: #191f28;
+    }
+    .map-chip.gtx-chip.active {
+      background: #7c3aed;
+      color: #ffffff;
+      border-color: #7c3aed;
+    }
+    .map-stage-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.85fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .map-canvas-shell {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #e5e8eb;
+      box-shadow: 0 4px 20px rgba(25, 31, 40, 0.08);
+      min-height: 520px;
+    }
+    #valus-leaflet-map {
+      width: 100%;
+      height: 520px;
+      z-index: 1;
+    }
+    #valus-leaflet-map .leaflet-tile-pane {
+      filter: saturate(0.78) contrast(0.96) brightness(1.03);
+    }
+    .map-gtx-legend {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      z-index: 450;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #334155;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+    }
+    .map-gtx-legend span { display: inline-flex; align-items: center; gap: 4px; }
+    .gtx-dot { width: 8px; height: 8px; border-radius: 999px; display: inline-block; }
+    /* 호갱노노식 가격·안전마진 말풍선 마커 */
+    .valus-pin-wrap { background: transparent !important; border: 0 !important; }
+    .valus-pin {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 92px;
+      padding: 6px 10px 7px;
+      border-radius: 12px;
+      background: #191f28;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.28);
+      border: 2px solid #ffffff;
+      font-family: var(--font-sans);
+      text-align: center;
+      cursor: pointer;
+      white-space: nowrap;
+      transform: translate(-50%, -100%);
+      transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 150ms ease;
+    }
+    .valus-pin.pin-hot { background: linear-gradient(135deg, #3182f6 0%, #1b64da 100%); }
+    .valus-pin.pin-warn { background: linear-gradient(135deg, #f04452 0%, #c81e2b 100%); }
+    .valus-pin.pin-selected {
+      transform: translate(-50%, -106%) scale(1.08);
+      box-shadow: 0 10px 24px rgba(49, 130, 246, 0.45);
+      border-color: #fde68a;
+      z-index: 999 !important;
+    }
+    .valus-pin::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -7px;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 7px solid #191f28;
+    }
+    .valus-pin.pin-hot::after { border-top-color: #1b64da; }
+    .valus-pin.pin-warn::after { border-top-color: #c81e2b; }
+    .valus-pin-name {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.2;
+      max-width: 132px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .valus-pin-val {
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: #fde68a;
+      margin-top: 1px;
+    }
+    .valus-pin.pin-hot .valus-pin-val,
+    .valus-pin.pin-warn .valus-pin-val { color: #ffffff; }
+    .map-detail-card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 22px 20px;
+      box-shadow: 0 4px 20px rgba(25, 31, 40, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .map-detail-kpis {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .map-kpi-cell {
+      background: #f2f4f6;
+      border-radius: 14px;
+      padding: 12px 13px;
+    }
+    .map-kpi-cell .k { font-size: 0.75rem; color: #6b7684; font-weight: 600; margin-bottom: 4px; }
+    .map-kpi-cell .v { font-size: 1rem; font-weight: 800; color: #191f28; font-variant-numeric: tabular-nums; }
+    .map-kpi-cell.highlight { background: #e8f3ff; }
+    .map-kpi-cell.highlight .v { color: #1b64da; }
+    .map-kpi-cell.warn { background: #ffeeef; }
+    .map-kpi-cell.warn .v { color: #e0313f; }
+    .map-quick-list {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .map-list-item {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 1.5px solid transparent;
+      border-radius: 16px;
+      padding: 13px 15px;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(25, 31, 40, 0.045);
+      transition: border-color 140ms ease, transform 140ms ease;
+    }
+    .map-list-item.active {
+      border-color: #3182f6;
+      background: #f8fbff;
+    }
+    .map-list-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
+    .map-list-name { font-size: 0.88rem; font-weight: 800; color: #191f28; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .map-list-margin { font-size: 0.85rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .map-list-margin.pos { color: #1b64da; }
+    .map-list-margin.neg { color: #e0313f; }
+    .map-list-sub { font-size: 0.76rem; color: #6b7684; }
+    @media (max-width: 900px) {
+      .map-stage-grid { grid-template-columns: 1fr; }
+      .map-canvas-shell { min-height: 390px; }
+      #valus-leaflet-map { height: 390px; }
+    }
     @media print {
       .toss-bottom-nav { display: none !important; }
     }
@@ -3648,6 +3854,7 @@
       <nav aria-label="핵심 워크스페이스 이동">
         <ul class="nav-links">
           <li><a href="?cat=home" class="active" data-cat="home" onclick="jumpToCategory('home', event)">홈</a></li>
+          <li><a href="?cat=map" data-cat="map" onclick="jumpToCategory('map', event)">지도</a></li>
           <li><a href="?cat=realestate" data-cat="realestate" onclick="jumpToCategory('realestate', event)">부동산·청약</a></li>
           <li><a href="?cat=kr" data-cat="kr" onclick="jumpToCategory('kr', event)">한국경제</a></li>
           <li><a href="?cat=us" data-cat="us" onclick="jumpToCategory('us', event)">미국경제</a></li>
@@ -3692,7 +3899,21 @@
           복잡한 부동산·경제 소식과 대출·청약 계산을 필요한 화면만 골라 10초 만에 확인하세요. 회원가입 없이 브라우저에서만 계산돼요.
         </p>
 
-        <div class="portal-hub" role="navigation" aria-label="3대 핵심 워크스페이스 선택">
+        <div class="portal-hub" role="navigation" aria-label="4대 핵심 워크스페이스 선택">
+          <button type="button" class="portal-card" onclick="jumpToCategory('map')">
+            <div>
+              <div class="portal-top-row">
+                <span class="tds-icon amber" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="11" r="2.2" stroke="currentColor" stroke-width="2"/></svg>
+                </span>
+                <span class="portal-live-pill">호갱노노식 지도 · GTX</span>
+              </div>
+              <h2>청약·안전마진 지도로 보기</h2>
+              <p>지도 위 말풍선 핀으로 청약홈·LH 단지별 안전마진과 GTX A·B·C 노선을 한눈에 비교해요.</p>
+            </div>
+            <span class="portal-go">지도 열기 ›</span>
+          </button>
+
           <button type="button" class="portal-card" onclick="jumpToCategory('realestate')">
             <div>
               <div class="portal-top-row">
@@ -3815,11 +4036,79 @@
       </div>
     </section>
 
+    <!-- 뷰 1.5: 호갱노노 스타일 인터랙티브 청약·안전마진·GTX 지도 워크스페이스 -->
+    <section id="slide-map" class="slide slide-stone" data-view="map" data-slide-title="지도">
+      <div class="slide-inner">
+        <div class="view-bar">
+          <button type="button" class="view-back-btn" onclick="jumpToCategory('home')">← 홈으로</button>
+          <span class="view-bar-hint">공공 청약홈·LH 공고 + GTX A·B·C 노선 지도 (0원 오픈소스)</span>
+        </div>
+        <div class="slide-head reveal">
+          <div class="chapter-kicker">MAP VIEW · CHEONGYAK &amp; GTX</div>
+          <h2>지도로 한눈에 보는 청약 안전마진 · GTX 노선</h2>
+          <p>지도 위 가격 말풍선을 누르면 실질 취득원가·안전마진·인근 실거래가가 바로 열리고, 내 조건 계산기로 1클릭 대입돼요.</p>
+        </div>
+
+        <div class="map-toolbar">
+          <div class="map-chip-row" role="group" aria-label="권역 빠른 이동">
+            <button type="button" class="map-chip active" data-region="metro" onclick="flyValusMapRegion('metro', this)">수도권 전체</button>
+            <button type="button" class="map-chip" data-region="seoul" onclick="flyValusMapRegion('seoul', this)">서울</button>
+            <button type="button" class="map-chip" data-region="gyeonggi" onclick="flyValusMapRegion('gyeonggi', this)">경기·인천</button>
+            <button type="button" class="map-chip" data-region="local" onclick="flyValusMapRegion('local', this)">세종·지방</button>
+          </div>
+          <div class="map-chip-row" role="group" aria-label="단지 필터 및 GTX 노선">
+            <button type="button" class="map-chip gtx-chip active" id="btn-toggle-gtx" onclick="toggleGtxOverlay(this)">GTX 노선 ON</button>
+            <button type="button" class="map-chip active" data-mfilter="all" onclick="setValusMapFilter('all', this)">전체</button>
+            <button type="button" class="map-chip" data-mfilter="hot" onclick="setValusMapFilter('hot', this)">+1억↑</button>
+            <button type="button" class="map-chip" data-mfilter="청약홈" onclick="setValusMapFilter('청약홈', this)">청약홈</button>
+            <button type="button" class="map-chip" data-mfilter="LH" onclick="setValusMapFilter('LH', this)">LH</button>
+          </div>
+        </div>
+
+        <div class="map-stage-grid">
+          <div class="map-canvas-shell">
+            <div id="valus-leaflet-map" aria-label="청약 안전마진 인터랙티브 지도"></div>
+            <div class="map-gtx-legend" id="map-gtx-legend">
+              <span><i class="gtx-dot" style="background:#7c3aed;"></i>GTX-A</span>
+              <span><i class="gtx-dot" style="background:#059669;"></i>GTX-B</span>
+              <span><i class="gtx-dot" style="background:#d97706;"></i>GTX-C</span>
+            </div>
+          </div>
+
+          <aside class="map-detail-card" id="map-detail-card" aria-live="polite">
+            <div>
+              <span class="portal-live-pill" id="md-platform">청약홈 · 전용 84㎡</span>
+              <h3 id="md-name" style="margin:10px 0 4px; font-size:1.18rem; color:#191f28;">단지를 선택해 주세요</h3>
+              <p id="md-region" style="margin:0 0 14px; font-size:0.84rem; color:#6b7684;">지도 위 말풍선 핀이나 아래 목록을 누르면 상세 수치가 표시돼요.</p>
+              <div class="map-detail-kpis">
+                <div class="map-kpi-cell"><div class="k">공고 분양가</div><div class="v" id="md-sale">-</div></div>
+                <div class="map-kpi-cell"><div class="k">실질 총원가(세·옵션)</div><div class="v" id="md-cost">-</div></div>
+                <div class="map-kpi-cell"><div class="k">인근 비교 실거래가</div><div class="v" id="md-comp">-</div></div>
+                <div class="map-kpi-cell highlight" id="md-margin-box"><div class="k">추정 안전마진</div><div class="v" id="md-margin">-</div></div>
+              </div>
+              <p id="md-note" style="margin:12px 0 0; font-size:0.8rem; color:#4e5968; line-height:1.55;"></p>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <button type="button" class="btn-result-primary" style="flex:none; width:100%; height:auto; padding:13px 16px;" onclick="openMapComplexInCalculator()">내 현금·연봉 대입 계산하기 →</button>
+              <a href="./pro/#vault" style="width:100%; text-align:center; background:#f2f4f6; color:#191f28; text-decoration:none; display:block; padding:12px 14px; border-radius:12px; font-weight:700; font-size:0.86rem;">중도금 이자·하락장 방어선 보기 (네프콘/PRO)</a>
+            </div>
+          </aside>
+        </div>
+
+        <div class="map-quick-list" id="map-quick-list" aria-label="지도 표시 단지 빠른 선택 목록"></div>
+        <p style="margin:14px 0 0; font-size:0.78rem; color:#6b7684; line-height:1.5;">
+          ※ 지도 데이터는 공공 청약홈·LH청약플러스 모집공고 및 국토부 공개 GTX 노선 거점과 OpenStreetMap/CARTO 오픈소스 지도를 기반으로 한 객관적 참고 지표이며, 특정 단지 청약·매수 권유가 아닙니다.
+        </p>
+        <aside class="ad-zone" data-ad-slot="valus-map-bottom" hidden aria-label="광고 영역"></aside>
+      </div>
+    </section>
+
     <!-- 뷰 2: 부동산·청약 전용 워크스페이스 -->
     <section id="slide-brief" class="slide slide-stone" data-view="realestate" data-slide-title="부동산·청약">
       <div class="slide-inner">
         <div class="view-bar">
           <button type="button" class="view-back-btn" onclick="jumpToCategory('home')">← 홈으로</button>
+          <button type="button" class="view-back-btn" style="background:#e8f3ff; color:#1b64da;" onclick="jumpToCategory('map')">지도로 보기 →</button>
           <span class="view-bar-hint">부동산·청약 집중 뷰 · 공공 공고 및 실거래가 기반</span>
         </div>
         <div class="slide-head reveal">
@@ -6316,6 +6605,7 @@
     function markActiveCategory(cat) {
       const navMap = {
         home: 'home',
+        map: 'map', gtx: 'map',
         realestate: 'realestate', property: 'realestate', cheongyak: 'realestate', lh: 'realestate',
         kr: 'kr', macro: 'kr',
         us: 'us',
@@ -6352,6 +6642,9 @@
 
       if (key === 'home' || key === 'intro') {
         switchView('home', 'home');
+      } else if (key === 'map' || key === 'gtx') {
+        switchView('map', 'map');
+        if (typeof initValusMap === 'function') initValusMap();
       } else if (key === 'realestate' || key === 'property') {
         switchView('realestate', 'realestate');
         const btn = document.querySelector('.brief-filter-btn[data-lane="all"]');
@@ -7292,10 +7585,303 @@
     document.addEventListener('DOMContentLoaded', scheduleVisibleChartsRedraw);
     window.addEventListener('load', function () {
       scheduleVisibleChartsRedraw();
+      if (activeViewName === 'map' && typeof initValusMap === 'function') initValusMap();
       if (window.lucide && typeof window.lucide.createIcons === 'function') {
         try { window.lucide.createIcons(); } catch (e) {}
       }
     });
+
+    // =========================================================================
+    // v6.5 호갱노노 스타일 인터랙티브 청약·안전마진·GTX 지도 엔진 (Leaflet 100% 0원)
+    // =========================================================================
+    var valusMapInst = null;
+    var valusMapMarkersLayer = null;
+    var valusGtxLayer = null;
+    var valusMapItems = [];
+    var valusMapSelectedSlug = '';
+    var valusMapFilter = 'all';
+    var valusGtxVisible = true;
+    var valusMapCatalogLoaded = false;
+
+    var COMPLEX_COORDS_BY_SLUG = {
+      '202612-dh-banpo-124-84': [37.5046, 126.9936],
+      '202612-yongin-dongil-highvill-2-84': [37.1636, 127.3132],
+      '202612-sejong-smartcity-l8-84': [36.5268, 127.3352],
+      '202612-byeongjeom-complex-1-84': [37.2074, 127.0332],
+      '202612-bucheon-daejang-a2-84': [37.5396, 126.7834],
+      '202612-uijeongbu-lawtown-s1-84': [37.7345, 127.1072],
+      '202612-gyeyang-kaive-ubora-84': [37.5528, 126.7536]
+    };
+
+    var REGION_FALLBACK_COORDS = [
+      ['반포', [37.5046, 126.9936]], ['서초', [37.4837, 127.0324]], ['강남', [37.5172, 127.0473]],
+      ['송파', [37.5145, 127.1059]], ['용산', [37.5326, 126.9905]], ['마포', [37.5663, 126.9014]],
+      ['성동', [37.5633, 127.0369]], ['강동', [37.5301, 127.1238]], ['노원', [37.6542, 127.0568]],
+      ['과천', [37.4292, 126.9876]], ['판교', [37.3947, 127.1112]], ['분당', [37.3827, 127.1189]],
+      ['성남', [37.4200, 127.1267]], ['수원', [37.2636, 127.0286]], ['병점', [37.2074, 127.0332]],
+      ['화성', [37.1995, 126.8312]], ['용인', [37.2411, 127.1776]],
+      ['부천', [37.5034, 126.7660]], ['광명', [37.4786, 126.8644]], ['안양', [37.3943, 126.9568]],
+      ['고양', [37.6584, 126.8320]], ['파주', [37.7600, 126.7800]], ['의정부', [37.7381, 127.0337]],
+      ['하남', [37.5393, 127.2148]], ['남양주', [37.6360, 127.2165]], ['김포', [37.6152, 126.7156]],
+      ['계양', [37.5528, 126.7536]], ['송도', [37.3860, 126.6420]], ['청라', [37.5340, 126.6480]],
+      ['인천', [37.4563, 126.7052]], ['세종', [36.5268, 127.3352]], ['대전', [36.3504, 127.3845]],
+      ['부산', [35.1796, 129.0756]], ['대구', [35.8714, 128.6014]], ['서울', [37.5665, 126.9780]]
+    ];
+
+    var GTX_LINES = [
+      {
+        name: 'GTX-A', color: '#7c3aed',
+        stops: [
+          ['운정중앙', 37.717, 126.747], ['대곡', 37.631, 126.811], ['서울역', 37.554, 126.970],
+          ['삼성', 37.508, 127.063], ['수서', 37.487, 127.101], ['성남', 37.411, 127.126],
+          ['구성', 37.299, 127.105], ['화성(A종점)', 37.200, 127.095]
+        ]
+      },
+      {
+        name: 'GTX-B', color: '#059669',
+        stops: [
+          ['인천대입구', 37.386, 126.639], ['부평', 37.489, 126.724], ['부천종합운동장', 37.505, 126.797],
+          ['신도림', 37.508, 126.891], ['여의도', 37.521, 126.924], ['용산', 37.529, 126.964],
+          ['서울역', 37.554, 126.970], ['청량리', 37.580, 127.046], ['별내', 37.642, 127.126], ['마석', 37.652, 127.311]
+        ]
+      },
+      {
+        name: 'GTX-C', color: '#d97706',
+        stops: [
+          ['덕정', 37.843, 127.061], ['의정부', 37.738, 127.045], ['창동', 37.653, 127.047],
+          ['청량리', 37.580, 127.046], ['삼성', 37.508, 127.063], ['양재', 37.484, 127.034],
+          ['정부과천청사', 37.426, 126.989], ['인덕원', 37.397, 126.976], ['금정', 37.372, 126.943], ['수원', 37.266, 127.000]
+        ]
+      }
+    ];
+
+    function resolveComplexCoord(item, idx) {
+      if (item.slug && COMPLEX_COORDS_BY_SLUG[item.slug]) return COMPLEX_COORDS_BY_SLUG[item.slug];
+      const text = String((item.region || '') + ' ' + (item.complex_name || ''));
+      for (var i = 0; i < REGION_FALLBACK_COORDS.length; i++) {
+        if (text.indexOf(REGION_FALLBACK_COORDS[i][0]) !== -1) {
+          var base = REGION_FALLBACK_COORDS[i][1];
+          return [base[0] + ((idx % 3) - 1) * 0.008, base[1] + ((idx % 2) * 2 - 1) * 0.008];
+        }
+      }
+      return [37.48 + (idx * 0.02), 127.02];
+    }
+
+    function shortComplexLabel(name) {
+      return String(name || '청약 단지')
+        .replace(/\(.*?\)/g, '')
+        .replace(/동일하이빌 파크밸리|하우스토리 디센트|카이브 유보라|엘 수자인/g, '')
+        .trim()
+        .slice(0, 10);
+    }
+
+    function fmtMapMarginShort(marginMan) {
+      var m = Number(marginMan || 0);
+      var sign = m >= 0 ? '+' : '-';
+      var absM = Math.abs(m);
+      if (absM >= 10000) return sign + (absM / 10000).toFixed(2) + '억';
+      return sign + fmt(absM) + '만';
+    }
+
+    function initValusMap() {
+      var mapEl = document.getElementById('valus-leaflet-map');
+      if (!mapEl || typeof L === 'undefined') {
+        setTimeout(function () { if (activeViewName === 'map' && typeof L !== 'undefined') initValusMap(); }, 250);
+        return;
+      }
+
+      if (!valusMapInst) {
+        valusMapInst = L.map(mapEl, { zoomControl: true, scrollWheelZoom: true }).setView([37.44, 127.02], 10);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap contributors',
+          maxZoom: 18
+        }).addTo(valusMapInst);
+        valusMapMarkersLayer = L.layerGroup().addTo(valusMapInst);
+        valusGtxLayer = L.layerGroup().addTo(valusMapInst);
+        drawGtxOverlay();
+      }
+
+      setTimeout(function () {
+        if (valusMapInst) valusMapInst.invalidateSize();
+      }, 120);
+
+      if (!valusMapCatalogLoaded) {
+        valusMapCatalogLoaded = true;
+        fetch('./pro/catalog.json?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            var raw = (data && Array.isArray(data.cheongyak_teasers)) ? data.cheongyak_teasers : [];
+            valusMapItems = raw.filter(function (it) { return !it.is_sample; }).map(function (it, idx) {
+              var copy = Object.assign({}, it);
+              copy._coord = resolveComplexCoord(it, idx);
+              return copy;
+            });
+            renderValusMapMarkers();
+            if (valusMapItems.length) selectValusMapComplex(valusMapItems[0].slug, false);
+          })
+          .catch(function () {});
+      } else {
+        renderValusMapMarkers();
+      }
+    }
+
+    function drawGtxOverlay() {
+      if (!valusGtxLayer || typeof L === 'undefined') return;
+      valusGtxLayer.clearLayers();
+      if (!valusGtxVisible) return;
+      GTX_LINES.forEach(function (line) {
+        var latlngs = line.stops.map(function (s) { return [s[1], s[2]]; });
+        L.polyline(latlngs, { color: line.color, weight: 3.2, opacity: 0.72, dashArray: '6 5' }).addTo(valusGtxLayer);
+        line.stops.forEach(function (st) {
+          L.circleMarker([st[1], st[2]], {
+            radius: 4.5,
+            color: '#ffffff',
+            weight: 1.5,
+            fillColor: line.color,
+            fillOpacity: 0.95
+          }).bindTooltip(line.name + ' ' + st[0], { direction: 'top', offset: [0, -4] }).addTo(valusGtxLayer);
+        });
+      });
+    }
+
+    function toggleGtxOverlay(btn) {
+      valusGtxVisible = !valusGtxVisible;
+      if (btn) {
+        btn.classList.toggle('active', valusGtxVisible);
+        btn.textContent = valusGtxVisible ? 'GTX 노선 ON' : 'GTX 노선 OFF';
+      }
+      var leg = document.getElementById('map-gtx-legend');
+      if (leg) leg.style.display = valusGtxVisible ? 'flex' : 'none';
+      drawGtxOverlay();
+    }
+
+    function flyValusMapRegion(regionKey, btn) {
+      document.querySelectorAll('.map-chip[data-region]').forEach(function (b) { b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+      if (!valusMapInst) return;
+      var presets = {
+        metro: [[37.44, 127.02], 10],
+        seoul: [[37.53, 126.99], 12],
+        gyeonggi: [[37.42, 127.00], 10],
+        local: [[36.53, 127.33], 12]
+      };
+      var p = presets[regionKey] || presets.metro;
+      valusMapInst.flyTo(p[0], p[1], { duration: 0.6 });
+    }
+
+    function setValusMapFilter(filterKey, btn) {
+      valusMapFilter = filterKey || 'all';
+      document.querySelectorAll('.map-chip[data-mfilter]').forEach(function (b) { b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+      renderValusMapMarkers();
+    }
+
+    function getFilteredMapItems() {
+      return valusMapItems.filter(function (it) {
+        if (valusMapFilter === 'hot') return Number(it.margin_man || 0) >= 10000;
+        if (valusMapFilter === '청약홈') return String(it.source_platform || '').indexOf('청약홈') !== -1;
+        if (valusMapFilter === 'LH') return String(it.source_platform || '').indexOf('LH') !== -1;
+        return true;
+      });
+    }
+
+    function renderValusMapMarkers() {
+      if (!valusMapMarkersLayer || typeof L === 'undefined') return;
+      valusMapMarkersLayer.clearLayers();
+      var list = getFilteredMapItems();
+
+      list.forEach(function (it) {
+        var margin = Number(it.margin_man || 0);
+        var cls = margin >= 10000 ? 'pin-hot' : (margin < 0 ? 'pin-warn' : '');
+        if (it.slug === valusMapSelectedSlug) cls += ' pin-selected';
+        var iconHtml =
+          '<div class="valus-pin ' + cls + '">' +
+            '<span class="valus-pin-name">' + escapeHtml(shortComplexLabel(it.complex_name)) + ' · ' + escapeHtml(it.area_sqm || 84) + '㎡</span>' +
+            '<span class="valus-pin-val">' + fmtMapMarginShort(margin) + '</span>' +
+          '</div>';
+        var marker = L.marker(it._coord, {
+          icon: L.divIcon({
+            className: 'valus-pin-wrap',
+            html: iconHtml,
+            iconSize: [0, 0],
+            iconAnchor: [0, 0]
+          })
+        });
+        marker.on('click', function () { selectValusMapComplex(it.slug, true); });
+        marker.addTo(valusMapMarkersLayer);
+      });
+
+      var quickEl = document.getElementById('map-quick-list');
+      if (quickEl) {
+        if (!list.length) {
+          quickEl.innerHTML = '<div style="grid-column:1/-1; padding:16px; text-align:center; color:#6b7684; font-size:0.86rem;">선택한 조건에 해당하는 공고 단지가 없어요.</div>';
+        } else {
+          quickEl.innerHTML = list.map(function (it) {
+            var m = Number(it.margin_man || 0);
+            var isAct = it.slug === valusMapSelectedSlug;
+            return '<button type="button" class="map-list-item' + (isAct ? ' active' : '') + '" onclick="selectValusMapComplex(\'' + escapeHtml(it.slug) + '\', true)">' +
+              '<div class="map-list-top">' +
+                '<span class="map-list-name">' + escapeHtml(it.complex_name) + '</span>' +
+                '<span class="map-list-margin ' + (m >= 0 ? 'pos' : 'neg') + '">' + fmtMapMarginShort(m) + '</span>' +
+              '</div>' +
+              '<div class="map-list-sub">' + escapeHtml(it.region) + ' · ' + escapeHtml(it.source_platform) + '</div>' +
+            '</button>';
+          }).join('');
+        }
+      }
+    }
+
+    function selectValusMapComplex(slug, shouldFly) {
+      var item = valusMapItems.find(function (x) { return x.slug === slug; });
+      if (!item) return;
+      valusMapSelectedSlug = slug;
+
+      var m = Number(item.margin_man || 0);
+      var sign = m >= 0 ? '+' : '-';
+      document.getElementById('md-platform').textContent = (item.source_platform || '청약') + ' · 전용 ' + (item.area_sqm || 84) + '㎡';
+      document.getElementById('md-name').textContent = item.complex_name;
+      document.getElementById('md-region').textContent = item.region + ' · 기준 ' + (item.notice_date || '-');
+      document.getElementById('md-sale').textContent = (Number(item.sale_price_man || 0) / 10000).toFixed(2) + '억';
+      document.getElementById('md-cost').textContent = (Number(item.total_cost_man || 0) / 10000).toFixed(2) + '억';
+      document.getElementById('md-comp').textContent = (Number(item.comp_price_man || 0) / 10000).toFixed(2) + '억';
+      document.getElementById('md-margin').textContent = sign + (Math.abs(m) / 10000).toFixed(2) + '억 (' + sign + Math.abs(Number(item.margin_pct || 0)).toFixed(1) + '%)';
+
+      var mBox = document.getElementById('md-margin-box');
+      if (mBox) {
+        mBox.classList.remove('highlight', 'warn');
+        mBox.classList.add(m >= 0 ? 'highlight' : 'warn');
+      }
+      document.getElementById('md-note').textContent =
+        '비교 기준: ' + (item.comp_note || '인근 유사 단지 실거래가') + ' · 확장/옵션 추정 ' + fmt(item.option_est_man || 0) + '만 원 · 취득세 추정 ' + fmt(item.tax_total_man || 0) + '만 원 반영';
+
+      if (shouldFly && valusMapInst && item._coord) {
+        valusMapInst.flyTo(item._coord, 12, { duration: 0.55 });
+      }
+      renderValusMapMarkers();
+    }
+
+    function openMapComplexInCalculator() {
+      var item = valusMapItems.find(function (x) { return x.slug === valusMapSelectedSlug; }) || valusMapItems[0];
+      if (!item) {
+        jumpToSimulator('margin');
+        return;
+      }
+      var setVal = function (id, val) {
+        var el = document.getElementById(id);
+        if (el) el.value = val;
+      };
+      setVal('mg-name', item.complex_name);
+      setVal('mg-price', Math.round(Number(item.sale_price_man || 65000)));
+      setVal('mg-price-range', Math.round(Number(item.sale_price_man || 65000)));
+      setVal('mg-comp', Math.round(Number(item.comp_price_man || 80000)));
+      setVal('mg-comp-range', Math.round(Number(item.comp_price_man || 80000)));
+      setVal('mg-opt', Math.round(Number(item.option_est_man || 2500)));
+      jumpToSimulator('margin');
+      if (typeof calcMargin === 'function') calcMargin();
+      if (typeof showValusToast === 'function') {
+        showValusToast(shortComplexLabel(item.complex_name) + ' 수치를 청약 안전마진 계산기에 대입했어요!');
+      }
+    }
   </script>
 
   <!-- 우측 하단 스마트 플로팅 퀵 독 -->

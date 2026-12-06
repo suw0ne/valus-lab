@@ -27,6 +27,16 @@
         minHeight: 104,
         label: 'ADVERTISEMENT'
       },
+      'valus-map-bottom': {
+        preferred: 'adsense',
+        slotId: '',
+        format: 'horizontal',
+        adfitUnitPc: '',
+        adfitUnitMobile: '',
+        direct: null,
+        minHeight: 104,
+        label: 'ADVERTISEMENT'
+      },
       'valus-brief-mid': {
         preferred: 'adsense',
         slotId: '', // AdSense data-ad-slot
