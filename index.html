@@ -5576,6 +5576,103 @@
       color: #ffffff;
       box-shadow: 0 6px 16px rgba(49, 130, 246, 0.32);
     }
+    /* v13.6 현재 운행 수도권 지하철 노선도 HUD & 노선 필터 바 */
+    .map-hud-pill.accent-subway.active {
+      background: #00A84D;
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(0, 168, 77, 0.28);
+    }
+    .map-subway-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 9px 12px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .map-subway-bar::-webkit-scrollbar { display: none; }
+    .map-subway-bar-label {
+      flex-shrink: 0;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #4e5968;
+      padding-right: 6px;
+      border-right: 1px solid #e5e8eb;
+      margin-right: 2px;
+      white-space: nowrap;
+    }
+    .subway-badge-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      background: #f9fafb;
+      color: #333d4b;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 120ms ease, background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+    }
+    .subway-badge-btn:hover { background: #ffffff; transform: translateY(-1px); }
+    .subway-badge-btn.active {
+      background: #191f28;
+      color: #ffffff;
+      border-color: #191f28;
+      box-shadow: 0 3px 10px rgba(25, 31, 40, 0.2);
+    }
+    .subway-dot-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      color: #ffffff;
+      font-size: 0.66rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .maplibregl-popup-content {
+      border-radius: 12px !important;
+      padding: 8px 12px !important;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16) !important;
+      font-family: inherit !important;
+      font-size: 0.78rem !important;
+      color: #191f28 !important;
+    }
+    @media (max-width: 720px) {
+      .map-hud-bottom-right {
+        right: 8px;
+        bottom: 42px;
+        left: 8px;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .map-hud-bottom-right .map-hud-pill {
+        padding: 5px 9px;
+        font-size: 0.71rem;
+        min-height: 30px;
+      }
+      .map-gtx-legend {
+        left: 8px;
+        bottom: 8px;
+        padding: 5px 9px;
+        font-size: 0.68rem;
+        gap: 7px;
+      }
+    }
     @media print {
       .toss-bottom-nav, .valus-pw-backdrop { display: none !important; }
     }
@@ -6158,6 +6255,7 @@
               <button type="button" class="map-hud-pill" data-region="local" onclick="flyValusMapRegion('local', this)">세종·지방</button>
             </div>
             <div class="map-hud-bottom-right" role="group" aria-label="지도 시각화 옵션">
+              <button type="button" class="map-hud-pill accent-subway active" id="btn-toggle-subway" onclick="toggleSubwayOverlay(this)">지하철 ON</button>
               <button type="button" class="map-hud-pill accent-apt active" id="btn-toggle-apt" onclick="toggleLandmarkAptOverlay(this)">대장 아파트 ON</button>
               <button type="button" class="map-hud-pill accent-gtx active" id="btn-toggle-gtx" onclick="toggleGtxOverlay(this)">GTX 노선 ON</button>
               <button type="button" class="map-hud-pill accent-3d" id="btn-toggle-3d" onclick="toggleMap3D(this)">3D 입체</button>
@@ -6193,6 +6291,10 @@
               <a href="./pro/#vault" id="md-pro-link" style="width:100%; text-align:center; background:#f2f4f6; color:#191f28; text-decoration:none; display:block; padding:11px 14px; border-radius:12px; font-weight:700; font-size:0.84rem;">중도금 이자·하락장 방어선 보기 (네프콘/PRO)</a>
             </div>
           </aside>
+        </div>
+
+        <div class="map-subway-bar" id="map-subway-bar" role="group" aria-label="현재 운행 수도권 지하철 노선 필터">
+          <span class="map-subway-bar-label">🚇 운행 지하철 17개 노선</span>
         </div>
 
         <div class="map-quick-list" id="map-quick-list" aria-label="지도 표시 단지 빠른 선택 목록"></div>
@@ -10084,6 +10186,230 @@
       } catch (e) {}
     }
 
+    // =========================================================================
+    // v13.6 현재 운행 수도권 지하철 노선도 벡터 레이어 (17개 노선 · 117개 환승/거점역)
+    // =========================================================================
+    var valusSubwayData = null;
+    var valusSubwayVisible = true;
+    var valusSubwayFilter = 'ALL';
+    var valusSubwayEventsBound = false;
+    var valusSubwayPopup = null;
+
+    function loadSubwayNetworkData() {
+      if (valusSubwayData) {
+        mountSubwayVectorLayers(valusMapInst);
+        renderSubwayLegendBar();
+        return;
+      }
+      fetch('./subway_lines.json?v=136', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (!data || !data.lines_geojson) return;
+          valusSubwayData = data;
+          renderSubwayLegendBar();
+          mountSubwayVectorLayers(valusMapInst);
+        })
+        .catch(function () {});
+    }
+
+    function renderSubwayLegendBar() {
+      var bar = document.getElementById('map-subway-bar');
+      if (!bar || !valusSubwayData || !Array.isArray(valusSubwayData.legend)) return;
+      var shortBadge = function (name) {
+        if (/^[1-9]호선$/.test(name)) return name.replace('호선', '');
+        if (name === '신분당선') return '신분당';
+        if (name === '수인분당선') return '수인분당';
+        if (name === '공항철도') return '공항';
+        if (name === '경의중앙선') return '경의중앙';
+        if (name === '김포골드라인') return '김포골드';
+        if (name === '인천1호선') return '인천1';
+        if (name === '서해선') return '서해';
+        if (name === '신림선') return '신림';
+        return name;
+      };
+      var html = '<span class="map-subway-bar-label">🚇 운행 지하철 (' + valusSubwayData.line_count + '개 노선)</span>';
+      html += '<button type="button" class="subway-badge-btn' + (valusSubwayFilter === 'ALL' ? ' active' : '') + '" data-subline="ALL" onclick="filterSubwayLine(\'ALL\')">전체</button>';
+      valusSubwayData.legend.forEach(function (it) {
+        var isAct = valusSubwayFilter === it.line;
+        var num = shortBadge(it.line);
+        var isSingle = /^[1-9]$/.test(num);
+        html += '<button type="button" class="subway-badge-btn' + (isAct ? ' active' : '') + '" data-subline="' + escapeHtml(it.line) + '" onclick="filterSubwayLine(\'' + escapeHtml(it.line) + '\')" title="' + escapeHtml(it.line) + ' 강조 보기">';
+        html += '<span class="subway-dot-num" style="background:' + escapeHtml(it.color) + ';">' + escapeHtml(num) + '</span>';
+        if (isSingle) html += '호선';
+        html += '</button>';
+      });
+      bar.innerHTML = html;
+      bar.style.display = valusSubwayVisible ? 'flex' : 'none';
+    }
+
+    function mountSubwayVectorLayers(map) {
+      if (!map || !valusSubwayData) return;
+      if (!valusMapStyleReady && !(typeof map.isStyleLoaded === 'function' && map.isStyleLoaded())) return;
+      // 기존 GTX 레이어가 이미 올라가 있으면 그 아래에 삽입해 미래 광역철도가 가려지지 않게 유지
+      var beforeId = map.getLayer('gtx-line-casing') ? 'gtx-line-casing' : undefined;
+
+      if (!map.getSource('valus-subway-lines')) {
+        map.addSource('valus-subway-lines', {
+          type: 'geojson',
+          data: valusSubwayData.lines_geojson
+        });
+        map.addLayer({
+          id: 'subway-line-casing',
+          type: 'line',
+          source: 'valus-subway-lines',
+          layout: { 'line-join': 'round', 'line-cap': 'round', 'visibility': valusSubwayVisible ? 'visible' : 'none' },
+          paint: {
+            'line-color': '#ffffff',
+            'line-width': ['interpolate', ['linear'], ['zoom'], 9, 3.2, 12, 4.8, 14, 6.8],
+            'line-opacity': 0.85
+          }
+        }, beforeId);
+        map.addLayer({
+          id: 'subway-line-core',
+          type: 'line',
+          source: 'valus-subway-lines',
+          layout: { 'line-join': 'round', 'line-cap': 'round', 'visibility': valusSubwayVisible ? 'visible' : 'none' },
+          paint: {
+            'line-color': ['get', 'color'],
+            'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.9, 12, 2.9, 14, 4.3],
+            'line-opacity': 0.88
+          }
+        }, beforeId);
+      }
+
+      if (!map.getSource('valus-subway-stations')) {
+        map.addSource('valus-subway-stations', {
+          type: 'geojson',
+          data: valusSubwayData.stations_geojson
+        });
+        map.addLayer({
+          id: 'subway-station-dots',
+          type: 'circle',
+          source: 'valus-subway-stations',
+          minzoom: 10.4,
+          layout: { 'visibility': valusSubwayVisible ? 'visible' : 'none' },
+          paint: {
+            'circle-radius': ['interpolate', ['linear'], ['zoom'], 10.4, 2.6, 13, 4.4],
+            'circle-color': '#ffffff',
+            'circle-stroke-color': ['get', 'color'],
+            'circle-stroke-width': ['case', ['==', ['get', 'transfer'], 1], 2.2, 1.6],
+            'circle-opacity': 0.94
+          }
+        }, beforeId);
+        map.addLayer({
+          id: 'subway-station-labels',
+          type: 'symbol',
+          source: 'valus-subway-stations',
+          minzoom: 11.2,
+          layout: {
+            'visibility': valusSubwayVisible ? 'visible' : 'none',
+            'text-field': ['get', 'name'],
+            'text-font': ['Noto Sans Bold'],
+            'text-size': ['case', ['==', ['get', 'transfer'], 1], 10.5, 9.5],
+            'text-offset': [0, 0.95],
+            'text-anchor': 'top',
+            'text-optional': true
+          },
+          paint: {
+            'text-color': '#333d4b',
+            'text-halo-color': '#ffffff',
+            'text-halo-width': 1.8
+          }
+        }, beforeId);
+      }
+
+      if (!valusSubwayEventsBound) {
+        valusSubwayEventsBound = true;
+        ['subway-line-core', 'subway-station-dots'].forEach(function (layerId) {
+          map.on('mouseenter', layerId, function () { map.getCanvas().style.cursor = 'pointer'; });
+          map.on('mouseleave', layerId, function () { map.getCanvas().style.cursor = ''; });
+        });
+        map.on('click', 'subway-station-dots', function (e) {
+          if (!e.features || !e.features.length) return;
+          var p = e.features[0].properties || {};
+          if (valusSubwayPopup) valusSubwayPopup.remove();
+          valusSubwayPopup = new maplibregl.Popup({ closeButton: true, offset: 10 })
+            .setLngLat(e.lngLat)
+            .setHTML('<div style="font-weight:800;color:#191f28;">🚇 ' + escapeHtml(p.name || '') + '역</div><div style="font-size:0.74rem;color:#4e5968;margin-top:2px;">' + escapeHtml(p.lines || '') + ' (현재 운행)</div>')
+            .addTo(map);
+        });
+        map.on('click', 'subway-line-core', function (e) {
+          if (!e.features || !e.features.length) return;
+          var hits = map.queryRenderedFeatures(e.point, { layers: ['subway-station-dots'] });
+          if (hits && hits.length) return;
+          var p = e.features[0].properties || {};
+          if (valusSubwayPopup) valusSubwayPopup.remove();
+          valusSubwayPopup = new maplibregl.Popup({ closeButton: true, offset: 8 })
+            .setLngLat(e.lngLat)
+            .setHTML('<div style="display:inline-flex;align-items:center;gap:6px;font-weight:800;"><span style="width:10px;height:10px;border-radius:99px;background:' + escapeHtml(p.color || '#00A84D') + ';display:inline-block;"></span>' + escapeHtml(p.line || '') + ' (현재 운행 노선)</div>')
+            .addTo(map);
+        });
+      }
+
+      if (valusSubwayFilter !== 'ALL') applySubwayStyleFilter();
+      setSubwayLayerVisibility(valusSubwayVisible);
+      if (typeof map.triggerRepaint === 'function') map.triggerRepaint();
+    }
+
+    function applySubwayStyleFilter() {
+      if (!valusMapInst || !valusMapStyleReady || !valusMapInst.getLayer('subway-line-core')) return;
+      if (valusSubwayFilter === 'ALL') {
+        valusMapInst.setPaintProperty('subway-line-core', 'line-opacity', 0.88);
+        valusMapInst.setPaintProperty('subway-line-casing', 'line-opacity', 0.85);
+        valusMapInst.setPaintProperty('subway-line-core', 'line-width', ['interpolate', ['linear'], ['zoom'], 9, 1.9, 12, 2.9, 14, 4.3]);
+        valusMapInst.setPaintProperty('subway-line-casing', 'line-width', ['interpolate', ['linear'], ['zoom'], 9, 3.2, 12, 4.8, 14, 6.8]);
+      } else {
+        // MapLibre GL 규격: ["zoom"]은 반드시 최상위 interpolate 표현식 내부에 배치
+        valusMapInst.setPaintProperty('subway-line-core', 'line-opacity', ['case', ['==', ['get', 'line'], valusSubwayFilter], 0.98, 0.14]);
+        valusMapInst.setPaintProperty('subway-line-casing', 'line-opacity', ['case', ['==', ['get', 'line'], valusSubwayFilter], 0.96, 0.12]);
+        valusMapInst.setPaintProperty('subway-line-core', 'line-width', [
+          'interpolate', ['linear'], ['zoom'],
+          9, ['case', ['==', ['get', 'line'], valusSubwayFilter], 3.4, 1.1],
+          12, ['case', ['==', ['get', 'line'], valusSubwayFilter], 4.8, 1.4],
+          14, ['case', ['==', ['get', 'line'], valusSubwayFilter], 6.4, 1.8]
+        ]);
+        valusMapInst.setPaintProperty('subway-line-casing', 'line-width', [
+          'interpolate', ['linear'], ['zoom'],
+          9, ['case', ['==', ['get', 'line'], valusSubwayFilter], 5.6, 2.0],
+          12, ['case', ['==', ['get', 'line'], valusSubwayFilter], 7.4, 2.4],
+          14, ['case', ['==', ['get', 'line'], valusSubwayFilter], 9.6, 3.0]
+        ]);
+      }
+      if (typeof valusMapInst.triggerRepaint === 'function') valusMapInst.triggerRepaint();
+    }
+
+    function filterSubwayLine(lineName) {
+      if (!valusSubwayVisible) {
+        toggleSubwayOverlay(document.getElementById('btn-toggle-subway'));
+      }
+      valusSubwayFilter = (valusSubwayFilter === lineName && lineName !== 'ALL') ? 'ALL' : (lineName || 'ALL');
+      renderSubwayLegendBar();
+      applySubwayStyleFilter();
+    }
+
+    function setSubwayLayerVisibility(vis) {
+      if (!valusMapInst || !valusMapStyleReady) return;
+      var v = vis ? 'visible' : 'none';
+      ['subway-line-casing', 'subway-line-core', 'subway-station-dots', 'subway-station-labels'].forEach(function (id) {
+        if (valusMapInst.getLayer(id)) valusMapInst.setLayoutProperty(id, 'visibility', v);
+      });
+    }
+
+    function toggleSubwayOverlay(btn) {
+      valusSubwayVisible = !valusSubwayVisible;
+      if (btn) {
+        btn.classList.toggle('active', valusSubwayVisible);
+        btn.textContent = valusSubwayVisible ? '지하철 ON' : '지하철 OFF';
+      }
+      var bar = document.getElementById('map-subway-bar');
+      if (bar) bar.style.display = valusSubwayVisible ? 'flex' : 'none';
+      if (!valusSubwayVisible && valusSubwayPopup) {
+        valusSubwayPopup.remove();
+        valusSubwayPopup = null;
+      }
+      setSubwayLayerVisibility(valusSubwayVisible);
+    }
+
     function mountGtxVectorLayers(map) {
       var lineFeatures = GTX_LINES.map(function (ln) {
         return {
@@ -10193,11 +10519,18 @@
         valusMapInst.on('style.load', function () {
           valusMapStyleReady = true;
           applyKoreanVectorLabels(valusMapInst);
+          mountSubwayVectorLayers(valusMapInst);
           mountGtxVectorLayers(valusMapInst);
           mountRail5VectorLayers(valusMapInst);
           mountDevZonePolygons();
         });
+        valusMapInst.on('load', function () {
+          valusMapStyleReady = true;
+          mountSubwayVectorLayers(valusMapInst);
+        });
       }
+
+      loadSubwayNetworkData();
 
       setTimeout(function () {
         if (valusMapInst) valusMapInst.resize();
