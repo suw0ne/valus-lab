@@ -1513,19 +1513,34 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      background: #03c75a;
+      background: linear-gradient(180deg, #04d361 0%, #03b853 100%);
       color: #ffffff;
       border: 0;
-      border-radius: 12px;
+      border-radius: 13px;
       padding: 13px 20px;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 800;
+      white-space: nowrap;
       text-decoration: none;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(3, 199, 90, 0.28);
-      transition: background-color 140ms ease, transform 140ms ease;
+      box-shadow: 0 8px 24px rgba(3, 199, 90, 0.30);
+      transition: background-color 140ms ease, transform 140ms ease, box-shadow 140ms ease;
     }
-    .btn-naver-pay:hover { background: #02b14f; }
+    .btn-naver-pay:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(3, 199, 90, 0.38); }
+    .masthead {
+      background:
+        radial-gradient(640px circle at 84% 12%, rgba(49, 130, 246, 0.22), transparent 58%),
+        radial-gradient(420px circle at 12% 88%, rgba(229, 197, 123, 0.12), transparent 56%),
+        #0b1324 !important;
+    }
+    .metric-card {
+      background: rgba(255, 255, 255, 0.045) !important;
+      border: 1px solid rgba(255, 255, 255, 0.11) !important;
+      backdrop-filter: blur(10px);
+    }
+    .pricing-top-panel {
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04), 0 18px 44px rgba(15, 23, 42, 0.07) !important;
+    }
     .btn-naver-header {
       display: inline-flex;
       align-items: center;
@@ -1645,8 +1660,9 @@
               한국부동산원 청약홈·LH청약플러스 모집공고와 국토부 실거래가를 대조해 중도금 후불이자, 하락(-10%) 세후 순자산, 연봉별 DSR 통과 여부를 객관적 수치로 제공합니다.
             </p>
             <div class="masthead-cta">
-              <button type="button" class="btn-naver-pay" onclick="openStoreOrGuide('nepeucon', 'VALUS PRO 네이버 프리미엄콘텐츠 구독')"><span class="naver-n-chip" aria-hidden="true">N</span>네이버 프리미엄콘텐츠 구독하기 (월 ₩5,900 · 단건 ₩2,900~) →</button>
-              <button type="button" class="btn-gold" id="btn-open-sample" onclick="openFreeSample()">검증 샘플 1편 먼저 열람</button>
+              <button type="button" class="btn-naver-pay" onclick="openStoreOrGuide('nepeucon', 'VALUS PRO 네이버 프리미엄콘텐츠 구독')"><span class="naver-n-chip" aria-hidden="true">N</span>네이버 프리미엄콘텐츠 구독 · 월 ₩5,900 →</button>
+              <a href="../?cat=map" class="btn-gold" style="text-decoration:none;">개발예정지 · 급지 PRO 지도</a>
+              <button type="button" class="btn-ghost-dark" id="btn-open-sample" onclick="openFreeSample()">검증 샘플 1편</button>
             </div>
           </div>
 

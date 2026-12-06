@@ -4745,6 +4745,284 @@
       .map-pro-auth-bar { width: 100%; justify-content: space-between; }
       .map-pro-auth-btn { width: 100%; justify-content: center; }
     }
+    /* =========================================================================
+       VALUS LAB v11.0 — VISUAL & SENSORY CRAFT OVERHAUL
+       (3D 입체 지도 · 글래스 HUD · 핀 펄스 · 토스/애플급 타이포·질감·대비 완성)
+       ========================================================================= */
+    .site-header {
+      background: rgba(255, 255, 255, 0.84) !important;
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.06) !important;
+    }
+    .nav-links a {
+      position: relative;
+      letter-spacing: -0.015em;
+    }
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: -3px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: #191f28;
+    }
+    .header-action {
+      box-shadow: 0 4px 14px rgba(3, 199, 90, 0.24);
+      transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms ease, background-color 140ms ease;
+    }
+    .header-action:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 7px 18px rgba(3, 199, 90, 0.32);
+    }
+    /* 홈 히어로 타이포그래피 위계 & 감각적 표면 질감 */
+    .cover-title {
+      letter-spacing: -0.04em !important;
+      line-height: 1.18 !important;
+    }
+    .hero-accent-ink {
+      background: linear-gradient(115deg, #191f28 0%, #1d4ed8 58%, #0f766e 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .trust-source-bar {
+      background: rgba(255, 255, 255, 0.72) !important;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(15, 23, 42, 0.06) !important;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03) !important;
+    }
+    .trust-org-pill {
+      background: rgba(242, 244, 246, 0.85) !important;
+      border-color: rgba(15, 23, 42, 0.06) !important;
+      color: #4e5968 !important;
+    }
+    .tier-home-featured {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(520px circle at 88% 15%, rgba(49, 130, 246, 0.26), transparent 62%),
+        radial-gradient(360px circle at 10% 95%, rgba(229, 197, 123, 0.16), transparent 60%),
+        linear-gradient(145deg, #0b1220 0%, #151e30 55%, #111827 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      box-shadow: 0 16px 40px rgba(11, 18, 32, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+    }
+    .tier-home-featured:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 48px rgba(11, 18, 32, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+    }
+    .tier-spark-mini {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 36px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .tier-spark-bar {
+      width: 7px;
+      border-radius: 3px 3px 1px 1px;
+      background: linear-gradient(180deg, #60a5fa 0%, #3182f6 100%);
+    }
+    .tier-spark-bar.gold { background: linear-gradient(180deg, #fde68a 0%, #d4af64 100%); }
+    .portal-card {
+      background: linear-gradient(180deg, #ffffff 0%, #fcfdfe 100%) !important;
+      border: 1px solid rgba(15, 23, 42, 0.06) !important;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px rgba(15, 23, 42, 0.05) !important;
+    }
+    .portal-card .tds-icon {
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .portal-card:hover {
+        transform: translateY(-4px) !important;
+        border-color: rgba(49, 130, 246, 0.28) !important;
+        box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05), 0 18px 38px rgba(15, 23, 42, 0.09) !important;
+      }
+      .portal-card:hover .tds-icon {
+        transform: scale(1.07);
+      }
+    }
+    /* 파란 주 버튼 WCAG AAA 흰색 글씨 대비 고정 */
+    .btn-result-primary {
+      background: linear-gradient(180deg, #3b8bff 0%, #2572e8 100%) !important;
+      color: #ffffff !important;
+      box-shadow: 0 6px 18px rgba(49, 130, 246, 0.28);
+      transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms ease, filter 140ms ease;
+    }
+    .btn-result-primary:hover {
+      filter: brightness(1.04);
+      box-shadow: 0 9px 22px rgba(49, 130, 246, 0.36);
+    }
+    .btn-result-primary:active { transform: scale(0.985); }
+    /* 지도 스튜디오 몰입형 비율 · 글래스 HUD · 3D 입체 토글 · 핀 펄스 */
+    #slide-map .slide-head {
+      margin-bottom: 14px !important;
+    }
+    #slide-map .slide-head h2 {
+      font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
+    }
+    .map-stage-grid {
+      grid-template-columns: minmax(0, 1.56fr) minmax(320px, 0.92fr) !important;
+      gap: 18px !important;
+    }
+    .map-canvas-shell {
+      min-height: clamp(560px, 68vh, 690px) !important;
+      border-radius: 24px !important;
+      border: 1px solid rgba(15, 23, 42, 0.08) !important;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04), 0 18px 42px rgba(15, 23, 42, 0.09) !important;
+    }
+    #valus-leaflet-map {
+      height: clamp(560px, 68vh, 690px) !important;
+    }
+    .map-hud-top-left {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 54px;
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      pointer-events: none;
+    }
+    .map-hud-top-left::-webkit-scrollbar { display: none; }
+    .map-hud-pill {
+      pointer-events: auto;
+      appearance: none;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px) saturate(180%);
+      -webkit-backdrop-filter: blur(14px) saturate(180%);
+      color: #191f28;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.09);
+      transition: background-color 140ms ease, color 140ms ease, transform 140ms ease, border-color 140ms ease;
+    }
+    .map-hud-pill:hover { background: #ffffff; transform: translateY(-1px); }
+    .map-hud-pill.active {
+      background: #191f28;
+      color: #ffffff;
+      border-color: #191f28;
+    }
+    .map-hud-bottom-right {
+      position: absolute;
+      right: 12px;
+      bottom: 34px;
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .map-hud-pill.accent-3d.active {
+      background: linear-gradient(135deg, #3182f6 0%, #1d4ed8 100%);
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(49, 130, 246, 0.36);
+    }
+    .map-hud-pill.accent-gtx.active {
+      background: #6d28d9;
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+    }
+    /* 선택 핀 방사형 펄스 모션 */
+    .valus-pin.pin-selected::before,
+    .valus-dev-pin.pin-selected::before,
+    .valus-tier-pin.pin-selected::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: inherit;
+      border: 2px solid rgba(49, 130, 246, 0.55);
+      pointer-events: none;
+      animation: valusPinPulse 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    @keyframes valusPinPulse {
+      0% { transform: scale(0.96); opacity: 0.78; }
+      70% { transform: scale(1.16); opacity: 0; }
+      100% { transform: scale(1.16); opacity: 0; }
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .valus-pin:hover,
+      .valus-dev-pin:hover,
+      .valus-tier-pin:hover {
+        transform: translateY(-2px) scale(1.04);
+      }
+    }
+    /* 우측 상세 카드 스티키 & 커스텀 슬림 스크롤바 */
+    .map-detail-card {
+      border-radius: 24px !important;
+      border: 1px solid rgba(15, 23, 42, 0.07) !important;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04), 0 14px 34px rgba(15, 23, 42, 0.07) !important;
+    }
+    @media (min-width: 980px) {
+      .map-detail-card {
+        position: sticky;
+        top: 82px;
+        max-height: clamp(560px, 68vh, 690px);
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(100, 116, 139, 0.3) transparent;
+      }
+      .map-detail-card::-webkit-scrollbar { width: 5px; }
+      .map-detail-card::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.28); border-radius: 99px; }
+    }
+    .map-pro-gate {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(280px circle at 92% 10%, rgba(229, 197, 123, 0.16), transparent 62%),
+        linear-gradient(155deg, #131a26 0%, #1d2636 100%) !important;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(229, 197, 123, 0.28) !important;
+    }
+    .btn-naver-solid {
+      box-shadow: 0 6px 18px rgba(3, 199, 90, 0.28);
+      transition: transform 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+    }
+    .btn-naver-solid:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 9px 22px rgba(3, 199, 90, 0.36);
+    }
+    @media (max-width: 979px) {
+      .map-stage-grid { grid-template-columns: 1fr !important; }
+      .map-canvas-shell, #valus-leaflet-map { min-height: 430px !important; height: 430px !important; }
+    }
+    @media (max-width: 768px) {
+      .toss-bottom-nav {
+        background: rgba(255, 255, 255, 0.88) !important;
+        backdrop-filter: blur(22px) saturate(180%) !important;
+        -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+        border-top: 1px solid rgba(15, 23, 42, 0.06) !important;
+      }
+      .toss-bottom-item:active { transform: scale(0.92); }
+      .toss-bottom-item.active {
+        background: rgba(49, 130, 246, 0.08);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .valus-pin.pin-selected::before,
+      .valus-dev-pin.pin-selected::before,
+      .valus-tier-pin.pin-selected::before {
+        animation: none !important;
+      }
+    }
     @media print {
       .toss-bottom-nav, .valus-pw-backdrop { display: none !important; }
     }
@@ -4809,7 +5087,7 @@
     <section id="slide-cover" class="slide slide-cover view-active" data-view="home" data-slide-title="홈">
       <div class="slide-inner cover-stage">
         <div class="chapter-kicker">VALUS RESEARCH LAB · INDEPENDENT FINANCIAL RESEARCH</div>
-        <h1 class="cover-title">내 집과 자산, 공공 데이터로 정확히 검증합니다</h1>
+        <h1 class="cover-title">내 집과 자산, <span class="hero-accent-ink">공공 데이터로 정확히 검증합니다</span></h1>
         <p class="cover-sub">
           국토부 실거래가·청약홈·금융위 DSR 3단계 기준을 바탕으로 대출 한도, 청약 안전마진, 거시 시나리오를 투명한 공식으로 계산합니다. 회원가입과 서버 저장 없이 브라우저에서만 연산됩니다.
         </p>
@@ -4836,7 +5114,16 @@
               단순 시세 조회를 넘어 수도권 5대 급지의 전고점 회복률·전세가율·입주물량과 두 단지 간 상급지 갈아타기 실제 추가 현금을 즉시 검증합니다.
             </p>
           </div>
-          <span style="background:#3182f6; color:#ffffff; font-size:0.88rem; font-weight:800; padding:11px 18px; border-radius:12px; white-space:nowrap;">급지 역전 레이더 열기 ›</span>
+          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <div class="tier-spark-mini" aria-hidden="true" title="1~5급지 전고점 회복률 격차">
+              <span class="tier-spark-bar gold" style="height:100%;"></span>
+              <span class="tier-spark-bar" style="height:86%;"></span>
+              <span class="tier-spark-bar" style="height:74%;"></span>
+              <span class="tier-spark-bar" style="height:58%;"></span>
+              <span class="tier-spark-bar" style="height:46%;"></span>
+            </div>
+            <span style="background:linear-gradient(180deg,#3b8bff 0%,#2572e8 100%); color:#ffffff; font-size:0.88rem; font-weight:800; padding:11px 18px; border-radius:12px; white-space:nowrap; box-shadow:0 6px 18px rgba(49,130,246,0.34);">급지 역전 레이더 열기 ›</span>
+          </div>
         </button>
 
         <div class="portal-hub" role="navigation" aria-label="4대 핵심 워크스페이스 선택">
@@ -5246,18 +5533,11 @@
         </div>
 
         <div class="map-toolbar" id="map-toolbar">
-          <div class="map-chip-row" role="group" aria-label="권역 빠른 이동">
-            <button type="button" class="map-chip active" data-region="metro" onclick="flyValusMapRegion('metro', this)">수도권 전체</button>
-            <button type="button" class="map-chip" data-region="seoul" onclick="flyValusMapRegion('seoul', this)">서울</button>
-            <button type="button" class="map-chip" data-region="gyeonggi" onclick="flyValusMapRegion('gyeonggi', this)">경기·인천</button>
-            <button type="button" class="map-chip" data-region="local" onclick="flyValusMapRegion('local', this)">세종·지방</button>
-          </div>
-          <div class="map-chip-row" id="map-cheongyak-controls" role="group" aria-label="단지 필터 및 GTX 노선">
+          <div class="map-chip-row" id="map-cheongyak-controls" role="group" aria-label="단지 필터">
             <div class="map-mode-pill" role="group" aria-label="표시 수치 전환">
               <button type="button" class="map-mode-btn active" id="btn-mode-margin" onclick="setValusMapMode('margin')">안전마진</button>
               <button type="button" class="map-mode-btn" id="btn-mode-cost" onclick="setValusMapMode('cost')">분양원가</button>
             </div>
-            <button type="button" class="map-chip gtx-chip active" id="btn-toggle-gtx" onclick="toggleGtxOverlay(this)">GTX 노선 ON</button>
             <button type="button" class="map-chip active" data-mfilter="all" onclick="setValusMapFilter('all', this)">전체</button>
             <button type="button" class="map-chip" data-mfilter="hot" onclick="setValusMapFilter('hot', this)">+1억↑</button>
             <button type="button" class="map-chip" data-mfilter="청약홈" onclick="setValusMapFilter('청약홈', this)">청약홈</button>
@@ -5268,6 +5548,16 @@
         <div class="map-stage-grid">
           <div class="map-canvas-shell">
             <div id="valus-leaflet-map" aria-label="청약 안전마진 · 개발예정지 · 급지 인터랙티브 벡터 지도"></div>
+            <div class="map-hud-top-left" role="group" aria-label="권역 빠른 이동">
+              <button type="button" class="map-hud-pill active" data-region="metro" onclick="flyValusMapRegion('metro', this)">수도권 전체</button>
+              <button type="button" class="map-hud-pill" data-region="seoul" onclick="flyValusMapRegion('seoul', this)">서울</button>
+              <button type="button" class="map-hud-pill" data-region="gyeonggi" onclick="flyValusMapRegion('gyeonggi', this)">경기·인천</button>
+              <button type="button" class="map-hud-pill" data-region="local" onclick="flyValusMapRegion('local', this)">세종·지방</button>
+            </div>
+            <div class="map-hud-bottom-right" role="group" aria-label="지도 시각화 옵션">
+              <button type="button" class="map-hud-pill accent-gtx active" id="btn-toggle-gtx" onclick="toggleGtxOverlay(this)">GTX 노선 ON</button>
+              <button type="button" class="map-hud-pill accent-3d" id="btn-toggle-3d" onclick="toggleMap3D(this)">3D 입체</button>
+            </div>
             <div class="map-gtx-legend" id="map-gtx-legend">
               <span><i class="gtx-line-sw" style="background:#9A6292;"></i>GTX-A</span>
               <span><i class="gtx-line-sw" style="background:#0052A4;"></i>GTX-B</span>
@@ -9527,7 +9817,9 @@
         b.setAttribute('aria-selected', act ? 'true' : 'false');
       });
       var cyCtrl = document.getElementById('map-cheongyak-controls');
+      var mapTb = document.getElementById('map-toolbar');
       if (cyCtrl) cyCtrl.style.display = valusMapLayer === 'cheongyak' ? 'flex' : 'none';
+      if (mapTb) mapTb.style.display = valusMapLayer === 'cheongyak' ? 'flex' : 'none';
       mountDevZonePolygons();
       renderActiveMapLayer(true);
     }
@@ -9924,8 +10216,59 @@
       renderValusMapMarkers();
     }
 
+    var valusMap3DEnabled = false;
+    function ensure3DBuildingLayer() {
+      if (!valusMapInst || !valusMapStyleReady) return;
+      if (valusMapInst.getLayer('valus-3d-buildings')) return;
+      try {
+        var style = valusMapInst.getStyle();
+        if (!style || !style.sources) return;
+        var vecSrc = style.sources.openmaptiles ? 'openmaptiles' : Object.keys(style.sources).find(function (k) {
+          return style.sources[k] && style.sources[k].type === 'vector';
+        });
+        if (!vecSrc) return;
+        var labelLayer = (style.layers || []).find(function (l) { return l.type === 'symbol' && l.layout && l.layout['text-field']; });
+        valusMapInst.addLayer({
+          id: 'valus-3d-buildings',
+          source: vecSrc,
+          'source-layer': 'building',
+          type: 'fill-extrusion',
+          minzoom: 12.2,
+          paint: {
+            'fill-extrusion-color': '#cbd5e1',
+            'fill-extrusion-height': ['coalesce', ['get', 'render_height'], ['get', 'height'], 18],
+            'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
+            'fill-extrusion-opacity': 0.72
+          }
+        }, labelLayer ? labelLayer.id : undefined);
+      } catch (e) {}
+    }
+
+    function toggleMap3D(btn) {
+      if (!valusMapInst) return;
+      valusMap3DEnabled = !valusMap3DEnabled;
+      if (btn) {
+        btn.classList.toggle('active', valusMap3DEnabled);
+        btn.textContent = valusMap3DEnabled ? '3D 입체 ON' : '3D 입체';
+      }
+      if (valusMap3DEnabled) {
+        ensure3DBuildingLayer();
+        if (valusMapInst.getLayer('valus-3d-buildings')) {
+          valusMapInst.setLayoutProperty('valus-3d-buildings', 'visibility', 'visible');
+        }
+        var targetZoom = Math.max(valusMapInst.getZoom(), 13.4);
+        valusMapInst.easeTo({ pitch: 48, bearing: -16, zoom: targetZoom, duration: 750 });
+        if (typeof showValusToast === 'function') showValusToast('3D 입체 건물 뷰를 활성화했습니다. 드래그로 각도를 조절할 수 있어요.');
+      } else {
+        if (valusMapInst.getLayer('valus-3d-buildings')) {
+          valusMapInst.setLayoutProperty('valus-3d-buildings', 'visibility', 'none');
+        }
+        valusMapInst.easeTo({ pitch: 0, bearing: 0, duration: 600 });
+      }
+    }
+
     function flyValusMapRegion(regionKey, btn) {
-      document.querySelectorAll('.map-chip[data-region]').forEach(function (b) { b.classList.remove('active'); });
+      document.querySelectorAll('.map-chip[data-region], .map-hud-pill[data-region]').forEach(function (b) { b.classList.remove('active'); });
       if (btn) btn.classList.add('active');
       if (!valusMapInst) return;
       var presets = {
