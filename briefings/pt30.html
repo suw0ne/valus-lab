@@ -391,33 +391,76 @@
     }
     .pro-upsell-card {
       margin: 28px 0 8px;
-      padding: 22px 24px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #0b1324 0%, #13203b 100%);
-      border: 1px solid rgba(212, 175, 100, 0.45);
-      color: #f8fafc;
+      padding: 22px 22px;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      box-shadow: 0 6px 22px rgba(15, 23, 42, 0.06);
+      color: #0f172a;
     }
-    .pro-upsell-kicker {
-      display: inline-block;
+    .pro-upsell-naver-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 0.75rem;
       font-weight: 800;
-      letter-spacing: 0.1em;
-      color: #e7c888;
-      margin-bottom: 8px;
+      color: #028a3f;
+      background: #e8f8ee;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .pro-upsell-n-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      background: #03c75a;
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 900;
     }
     .pro-upsell-card h3 {
       margin: 0 0 8px;
-      font-size: 1.125rem;
+      font-size: 1.1rem;
       font-weight: 800;
-      color: #ffffff;
-      line-height: 1.35;
+      color: #0f172a;
+      line-height: 1.38;
       word-break: keep-all;
     }
     .pro-upsell-card p {
-      margin: 0 0 16px;
+      margin: 0 0 14px;
       font-size: 0.875rem;
-      color: #cbd5e1;
+      color: #475569;
       line-height: 1.6;
+    }
+    .pro-upsell-fade-preview {
+      position: relative;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    .pro-upsell-fade-preview ul {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 0.82rem;
+      color: #334155;
+      line-height: 1.65;
+    }
+    .pro-upsell-fade-preview::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 36px;
+      background: linear-gradient(to bottom, rgba(248, 250, 252, 0), rgba(248, 250, 252, 0.96));
+      pointer-events: none;
     }
     .pro-upsell-actions {
       display: flex;
@@ -428,10 +471,10 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 10px 16px;
+      padding: 11px 16px;
       border-radius: 10px;
-      background: #d4af64;
-      color: #0b1324;
+      background: #03c75a;
+      color: #ffffff;
       font-size: 0.875rem;
       font-weight: 800;
       text-decoration: none;
@@ -440,10 +483,11 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 10px 16px;
+      padding: 11px 16px;
       border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
       font-size: 0.875rem;
       font-weight: 700;
       text-decoration: none;
@@ -453,7 +497,10 @@
       font-weight: 800 !important;
     }
     @media (max-width: 640px) {
-      .nav-links { gap: 12px; }
+      .header-inner { height: auto; min-height: 56px; padding: 8px 14px; flex-wrap: wrap; gap: 6px; }
+      .brand-link { font-size: 0.98rem; }
+      .nav-links { gap: 8px; flex-wrap: wrap; font-size: 0.78rem; }
+      .font-toggle-btn { padding: 4px 8px; font-size: 0.74rem; }
       .page-wrap, .archive-wrap { padding: 28px 16px 64px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -531,13 +578,20 @@
         기사 헤드라인을 본 직후 <a href="../index.html?tool=dsr&amp;utm_source=valus_brief&amp;utm_medium=companion">스트레스 DSR 3단계 주담대 한도 계산기</a>와 함께 교차 점검해 안전한 자금 마지노선을 확인하는 용도로 활용하시기 바랍니다.
       </p>
 
-      <section class="pro-upsell-card" aria-label="VALUS PRO 심층 리서치 안내">
-        <span class="pro-upsell-kicker">네이버 프리미엄콘텐츠 × VALUS PRO · 월 ₩5,900</span>
+      <section class="pro-upsell-card" aria-label="네이버 프리미엄콘텐츠 심층 이어보기">
+        <span class="pro-upsell-naver-pill"><span class="pro-upsell-n-badge" aria-hidden="true">N</span> 네이버 프리미엄콘텐츠 공식 연재 · 단건 ₩2,900 / 월 ₩5,900</span>
         <h3>주간 머니 브리핑 + 청약 안전마진 볼트 + 4종 실무 엑셀 툴킷 통합</h3>
         <p>네이버페이 안심 정기구독으로 심층 칼럼·위클리 브리핑·청약 볼트 패스키·4종 엑셀까지 한 번에 이용하세요. 먼저 회원가입 없이 무료 체험 샘플 1편을 열어볼 수 있습니다.</p>
+        <div class="pro-upsell-fade-preview" aria-label="네프콘 심층 연재 수록 항목 미리보기">
+          <ul>
+            <li><strong>01. 실질 취득원가·숨은 중도금 이자 정밀 산출표</strong> (분양가+옵션+취득세+후불이자)</li>
+            <li><strong>02. 하락(-10%)·보합·상승(+10%) 5년 세후 순자산</strong> 및 역전세 방어선 비교</li>
+            <li><strong>03. 연봉 구간별 스트레스 DSR 5.7% 통과 커트라인</strong> · 계약서 표준 특약 12선</li>
+          </ul>
+        </div>
         <div class="pro-upsell-actions">
-          <a class="pro-upsell-btn-main" href="../pro/">무료 체험 샘플 1편 열기 &rarr;</a>
-          <a class="pro-upsell-btn-sub" href="../pro/#pricing">월 ₩5,900 PRO 혜택 보기</a>
+          <a class="pro-upsell-btn-main" href="../pro/#pricing">네이버 프리미엄콘텐츠에서 심층 전문 이어 보기 &rarr;</a>
+          <a class="pro-upsell-btn-sub" href="../pro/">무료 공개 샘플 1편 먼저 읽기</a>
         </div>
       </section>
 

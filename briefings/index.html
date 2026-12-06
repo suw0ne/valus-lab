@@ -389,33 +389,76 @@
     }
     .pro-upsell-card {
       margin: 28px 0 8px;
-      padding: 22px 24px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #0b1324 0%, #13203b 100%);
-      border: 1px solid rgba(212, 175, 100, 0.45);
-      color: #f8fafc;
+      padding: 22px 22px;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      box-shadow: 0 6px 22px rgba(15, 23, 42, 0.06);
+      color: #0f172a;
     }
-    .pro-upsell-kicker {
-      display: inline-block;
+    .pro-upsell-naver-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 0.75rem;
       font-weight: 800;
-      letter-spacing: 0.1em;
-      color: #e7c888;
-      margin-bottom: 8px;
+      color: #028a3f;
+      background: #e8f8ee;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .pro-upsell-n-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      background: #03c75a;
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 900;
     }
     .pro-upsell-card h3 {
       margin: 0 0 8px;
-      font-size: 1.125rem;
+      font-size: 1.1rem;
       font-weight: 800;
-      color: #ffffff;
-      line-height: 1.35;
+      color: #0f172a;
+      line-height: 1.38;
       word-break: keep-all;
     }
     .pro-upsell-card p {
-      margin: 0 0 16px;
+      margin: 0 0 14px;
       font-size: 0.875rem;
-      color: #cbd5e1;
+      color: #475569;
       line-height: 1.6;
+    }
+    .pro-upsell-fade-preview {
+      position: relative;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    .pro-upsell-fade-preview ul {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 0.82rem;
+      color: #334155;
+      line-height: 1.65;
+    }
+    .pro-upsell-fade-preview::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 36px;
+      background: linear-gradient(to bottom, rgba(248, 250, 252, 0), rgba(248, 250, 252, 0.96));
+      pointer-events: none;
     }
     .pro-upsell-actions {
       display: flex;
@@ -426,10 +469,10 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 10px 16px;
+      padding: 11px 16px;
       border-radius: 10px;
-      background: #d4af64;
-      color: #0b1324;
+      background: #03c75a;
+      color: #ffffff;
       font-size: 0.875rem;
       font-weight: 800;
       text-decoration: none;
@@ -438,10 +481,11 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 10px 16px;
+      padding: 11px 16px;
       border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
       font-size: 0.875rem;
       font-weight: 700;
       text-decoration: none;
@@ -451,7 +495,10 @@
       font-weight: 800 !important;
     }
     @media (max-width: 640px) {
-      .nav-links { gap: 12px; }
+      .header-inner { height: auto; min-height: 56px; padding: 8px 14px; flex-wrap: wrap; gap: 6px; }
+      .brand-link { font-size: 0.98rem; }
+      .nav-links { gap: 8px; flex-wrap: wrap; font-size: 0.78rem; }
+      .font-toggle-btn { padding: 4px 8px; font-size: 0.74rem; }
       .page-wrap, .archive-wrap { padding: 28px 16px 64px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -482,7 +529,7 @@
     </nav>
     <h1>밸루스 리서치 브리핑 아카이브</h1>
     <div class="meta-line">
-      누적 45편 · 최종 업데이트 2026-12-06 20:32 KST · 정치 0% · 투자권유 0% · 출처 명기
+      누적 45편 · 최종 업데이트 2026-12-06 20:39 KST · 정치 0% · 투자권유 0% · 출처 명기
     </div>
 
     <div class="filter-bar" role="tablist" aria-label="분야 필터">
