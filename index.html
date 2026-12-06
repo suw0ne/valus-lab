@@ -6765,25 +6765,6 @@
           </button>
         </div>
 
-        <div class="home-intent-row" role="navigation" aria-label="처음 오신 분을 위한 1클릭 바로가기">
-          <button type="button" class="home-intent-btn" onclick="jumpToSimulator('dsr')">
-            <span>내 연봉으로 집 얼마까지 살 수 있을까?</span>
-            <span class="home-intent-arrow" aria-hidden="true">›</span>
-          </button>
-          <button type="button" class="home-intent-btn" onclick="openMapLayerDirect('rail5')">
-            <span>12/4 제5차 철도망·역별 수혜도(%) 지도 보기</span>
-            <span class="home-intent-arrow" aria-hidden="true">›</span>
-          </button>
-          <button type="button" class="home-intent-btn" onclick="jumpToCategory('radar')">
-            <span>갈아타기할 때 진짜 얼마 더 필요할까?</span>
-            <span class="home-intent-arrow" aria-hidden="true">›</span>
-          </button>
-          <button type="button" class="home-intent-btn" onclick="jumpToSimulator('margin')">
-            <span>이번 주 청약, 시세보다 진짜 싼가요?</span>
-            <span class="home-intent-arrow" aria-hidden="true">›</span>
-          </button>
-        </div>
-
         <div class="trust-source-bar" aria-label="공식 공공 데이터 출처 및 검증 원칙">
           <span class="trust-source-label">
             <span class="trust-verified-dot" aria-hidden="true"></span>
@@ -6801,10 +6782,10 @@
 
         <button type="button" class="tier-home-featured" onclick="jumpToCategory('radar')">
           <div style="flex:1 1 320px;">
-            <span class="tier-only-pill">VALUS ONLY · 급지 역전 &amp; 상급지 갈아타기 레이더</span>
-            <h2 style="margin:0 0 6px; font-size:1.18rem; color:#ffffff; letter-spacing:-0.02em;">지금 어느 급지가 비정상적으로 싼가? (급지 역전 · 키맞추기 · 전고점 괴리)</h2>
+            <span class="tier-only-pill">VALUS PRO · 급지 역전 정밀 리포트</span>
+            <h2 style="margin:0 0 6px; font-size:1.18rem; color:#ffffff; letter-spacing:-0.02em;">2026 수도권 급지 역전 · 키맞추기 정밀 리포트</h2>
             <p style="margin:0; font-size:0.86rem; color:#cbd5e1; line-height:1.55;">
-              단순 시세 조회를 넘어 수도권 5대 급지의 전고점 회복률·전세가율·입주물량과 두 단지 간 상급지 갈아타기 실제 추가 현금을 즉시 검증합니다.
+              전고점 회복률·전세가율·2026~2028 입주물량 3대 정량 지표로 포착한 급지 압축 구간과 4대 리스크 방어선을 리포트로 정리했습니다.
             </p>
           </div>
           <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
@@ -6815,90 +6796,11 @@
               <span class="tier-spark-bar" style="height:58%;"></span>
               <span class="tier-spark-bar" style="height:46%;"></span>
             </div>
-            <span style="background:linear-gradient(180deg,#3b8bff 0%,#2572e8 100%); color:#ffffff; font-size:0.88rem; font-weight:800; padding:11px 18px; border-radius:12px; white-space:nowrap; box-shadow:0 6px 18px rgba(49,130,246,0.34);">급지 역전 레이더 열기 ›</span>
+            <span style="background:linear-gradient(180deg,#3b8bff 0%,#2572e8 100%); color:#ffffff; font-size:0.88rem; font-weight:800; padding:11px 18px; border-radius:12px; white-space:nowrap; box-shadow:0 6px 18px rgba(49,130,246,0.34);">급지역전 리포트 보기 ›</span>
           </div>
         </button>
 
-        <div class="portal-hub" role="navigation" aria-label="4대 핵심 워크스페이스 선택">
-          <button type="button" class="portal-card" onclick="jumpToCategory('map')">
-            <div>
-              <div class="portal-top-row">
-                <span class="tds-icon amber" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="11" r="2.2" stroke="currentColor" stroke-width="2"/></svg>
-                </span>
-                <span class="portal-live-pill">개발예정지 · 급지 · GTX</span>
-              </div>
-              <h2>개발예정지 · 급지 · 청약 지도</h2>
-              <p>8대 핵심 개발예정지, 13대 권역 급지·실거래 히트맵, 청약 안전마진과 GTX A·B·C 노선을 한 지도에서 확인합니다.</p>
-            </div>
-            <span class="portal-go">종합 지도 열기 ›</span>
-          </button>
-
-          <button type="button" class="portal-card" onclick="jumpToCategory('realestate')">
-            <div>
-              <div class="portal-top-row">
-                <span class="tds-icon blue" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-                </span>
-                <span class="portal-live-pill">리서치 <strong id="trust-brief-count">45편</strong></span>
-              </div>
-              <h2>부동산 · 청약·LH 안전마진</h2>
-              <p>공고 분양가가 주변 시세보다 진짜 싼지, GTX·정책 변화를 지갑 숫자로 바로 확인해요.</p>
-            </div>
-            <span class="portal-go">부동산·청약 보기 ›</span>
-          </button>
-
-          <button type="button" class="portal-card" onclick="jumpToCategory('kr')">
-            <div>
-              <div class="portal-top-row">
-                <span class="tds-icon green" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-                <span class="portal-live-pill">USD · BTC 실시간</span>
-              </div>
-              <h2>한국·미국 경제 · 환율 · 비트코인</h2>
-              <p>원/달러·비트코인 실시간 지표와 전 분야 3대 방향성 시나리오를 30초 만에 훑어봐요.</p>
-            </div>
-            <span class="portal-go">경제·거시 보기 ›</span>
-          </button>
-
-          <button type="button" class="portal-card" onclick="jumpToCategory('calc')">
-            <div>
-              <div class="portal-top-row">
-                <span class="tds-icon purple" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="3" stroke="currentColor" stroke-width="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-                </span>
-                <span class="portal-live-pill">평생 무료 6종</span>
-              </div>
-              <h2>6대 금융·청약 계산기</h2>
-              <p>내 연봉과 현금으로 스트레스 DSR 한도, 취득세, 전월세, 절세, 청약 가점과 안전마진을 계산해요.</p>
-            </div>
-            <span class="portal-go">계산기 열기 ›</span>
-          </button>
-        </div>
-
-        <div class="live-ticker-wrap" id="live-ticker-wrap" aria-label="실시간 거시·자산 바로가기 티커">
-          <div class="live-ticker-track" id="live-ticker-track">
-            <div class="ticker-group">
-              <button type="button" class="ticker-pill" onclick="jumpToCategory('fx')"><span class="ticker-dot"></span><span class="ticker-tag">USD/KRW</span><span data-tk="usdkrw">동기화 중</span></button>
-              <button type="button" class="ticker-pill" onclick="jumpToCategory('btc')"><span class="ticker-dot gold"></span><span class="ticker-tag">BTC/USD</span><span data-tk="btcusd">동기화 중</span></button>
-              <button type="button" class="ticker-pill" onclick="jumpToCategory('fx')"><span class="ticker-dot"></span><span class="ticker-tag">JPY 100</span><span data-tk="jpykrw">동기화 중</span></button>
-              <button type="button" class="ticker-pill" onclick="jumpToCategory('cheongyak')"><span class="ticker-dot gold"></span><span class="ticker-tag">청약·LH 안전마진</span><span>실전 공고 분석 →</span></button>
-              <button type="button" class="ticker-pill" onclick="jumpToCategory('us')"><span class="ticker-dot"></span><span class="ticker-tag">미국경제·연준</span><span>3대 시나리오 →</span></button>
-              <button type="button" class="ticker-pill" onclick="jumpToCategory('kr')"><span class="ticker-dot"></span><span class="ticker-tag">한국경제·기준금리</span><span>주담대·내수 점검 →</span></button>
-            </div>
-            <div class="ticker-group" aria-hidden="true">
-              <button type="button" class="ticker-pill" tabindex="-1" onclick="jumpToCategory('fx')"><span class="ticker-dot"></span><span class="ticker-tag">USD/KRW</span><span data-tk="usdkrw">동기화 중</span></button>
-              <button type="button" class="ticker-pill" tabindex="-1" onclick="jumpToCategory('btc')"><span class="ticker-dot gold"></span><span class="ticker-tag">BTC/USD</span><span data-tk="btcusd">동기화 중</span></button>
-              <button type="button" class="ticker-pill" tabindex="-1" onclick="jumpToCategory('fx')"><span class="ticker-dot"></span><span class="ticker-tag">JPY 100</span><span data-tk="jpykrw">동기화 중</span></button>
-              <button type="button" class="ticker-pill" tabindex="-1" onclick="jumpToCategory('cheongyak')"><span class="ticker-dot gold"></span><span class="ticker-tag">청약·LH 안전마진</span><span>실전 공고 분석 →</span></button>
-              <button type="button" class="ticker-pill" tabindex="-1" onclick="jumpToCategory('us')"><span class="ticker-dot"></span><span class="ticker-tag">미국경제·연준</span><span>3대 시나리오 →</span></button>
-              <button type="button" class="ticker-pill" tabindex="-1" onclick="jumpToCategory('kr')"><span class="ticker-dot"></span><span class="ticker-tag">한국경제·기준금리</span><span>주담대·내수 점검 →</span></button>
-            </div>
-          </div>
-        </div>
-
-        <div class="home-quick-label">자주 쓰는 계산기 바로 열기</div>
+        <div class="home-quick-label">자주 쓰는 무료 계산기</div>
         <div class="cover-deck" role="region" aria-label="6대 시뮬레이터 빠른 진입">
           <button type="button" class="deck-tile" onclick="jumpToSimulator('dsr')">
             <span class="deck-tile-icon" style="background:#e8f3ff;color:#3182f6;" aria-hidden="true">₩</span>
@@ -7037,25 +6939,10 @@
     <!-- 뷰 1.2: VALUS ONLY — 급지 역전 · 상급지 갈아타기 · 전고점 키맞추기 레이더 -->
     <section id="slide-radar" class="slide slide-stone" data-view="radar" data-slide-title="급지역전">
       <div class="slide-inner">
-        <div class="view-bar">
-          <button type="button" class="view-back-btn" onclick="jumpToCategory('home')">← 홈으로</button>
-          <button type="button" class="view-back-btn" style="background:#e8f3ff; color:#1b64da;" onclick="jumpToCategory('map')">벡터 지도 보기 →</button>
-          <span class="view-bar-hint">VALUS ONLY · 수도권 5대 급지 순환매 · 전고점 회복률 · 전세가율 · 갈아타기 추가 현금</span>
-        </div>
         <div class="slide-head reveal">
-          <div class="chapter-kicker">VALUS PRO SPECIAL REPORT · TIER REVERSAL</div>
           <h2>수도권 급지 역전 · 키맞추기 정밀 리포트</h2>
-          <p>전고점 회복률·전세가율·2026~2028 입주물량·글로벌 금리(미 연준 FRED)를 교차해부한 밸루스 PRO 전용 심층 리포트입니다.</p>
+          <p>전고점 회복률·전세가율·2026~2028 입주물량을 교차 분석한 밸루스 PRO 전용 심층 리포트입니다.</p>
         </div>
-
-        <section class="global-re-macro-box" id="global-macro-re-radar" aria-label="글로벌 시장 거시 근거 — 한국 부동산 전이 지표">
-          <div class="global-re-head">
-            <span class="global-re-kicker">GLOBAL MACRO BASIS · 미 연준(FRED) · 환율 → 한국 부동산 전이</span>
-            <span class="global-re-source" data-gmacro-source>미 연준(FRED) 공식 통계 · Open ER-API 실시간 동기화</span>
-          </div>
-          <p class="global-re-summary" data-gmacro-summary>글로벌 국채금리·유동성·환율 공식 데이터를 불러오는 중…</p>
-          <div class="global-re-grid" data-gmacro-grid></div>
-        </section>
 
         <div class="tier-ladder-grid" aria-label="수도권 5대 급지 순환매 지표 요약">
           <article class="tier-card">
@@ -7109,13 +6996,9 @@
     <!-- 뷰 1.5: 호갱노노 스타일 인터랙티브 청약·안전마진·GTX 지도 워크스페이스 -->
     <section id="slide-map" class="slide slide-stone" data-view="map" data-slide-title="지도">
       <div class="slide-inner">
-        <div class="view-bar">
-          <button type="button" class="view-back-btn" onclick="jumpToCategory('home')">← 홈으로</button>
-          <span class="view-bar-hint">공공 청약홈·LH 공고 + GTX A·B·C 노선 지도 (0원 오픈소스)</span>
-        </div>
         <div class="slide-head reveal">
           <h2>부동산 · 청약 · 철도 · 학군 종합 지도</h2>
-          <p>필요한 레이어만 골라 켜고, 말풍선이나 검색으로 분양가·시세·학군·DSR까지 바로 확인하세요.</p>
+          <p>원하는 탭을 고르고 말풍선이나 검색으로 분양가·시세·학군·DSR을 바로 확인하세요.</p>
         </div>
 
         <div class="map-layer-head" aria-label="지도 종합 데이터 레이어 전환 · 빠른 검색 · 네프콘 구독자 인증">
@@ -7228,12 +7111,6 @@
             </div>
             <div id="md-actions-slot" style="display:flex; flex-direction:column; gap:8px;">
               <button type="button" class="btn-result-primary" id="md-primary-btn" style="flex:none; width:100%; height:auto; padding:13px 16px;" onclick="openMapComplexInCalculator()">내 현금·연봉 대입 계산하기 →</button>
-              <div class="map-ext-links">
-                <a id="md-kakao-link" href="https://map.kakao.com/" target="_blank" rel="noopener noreferrer" class="map-ext-btn kakao">카카오맵·로드뷰 ↗</a>
-                <a id="md-naver-link" href="https://map.naver.com/" target="_blank" rel="noopener noreferrer" class="map-ext-btn naver">네이버지도 ↗</a>
-                <a href="https://rt.molit.go.kr/" target="_blank" rel="noopener noreferrer" class="map-ext-btn molit">국토교통부 실거래가 공개시스템 공식 조회 ↗</a>
-              </div>
-              <a href="./pro/#vault" id="md-pro-link" style="width:100%; text-align:center; background:#f2f4f6; color:#191f28; text-decoration:none; display:block; padding:11px 14px; border-radius:12px; font-weight:700; font-size:0.84rem;">중도금 이자·하락장 방어선 보기 (네프콘/PRO)</a>
             </div>
           </aside>
         </div>
@@ -7244,31 +7121,8 @@
 
         <div class="map-quick-list" id="map-quick-list" aria-label="지도 표시 단지 빠른 선택 목록"></div>
 
-        <section class="global-re-macro-box" id="global-macro-re-map" style="margin-top:18px; margin-bottom:0;" aria-label="글로벌 시장 거시 근거 — 한국 부동산 전이 지표">
-          <div class="global-re-head">
-            <span class="global-re-kicker">GLOBAL MACRO BASIS · 글로벌 시장 근거로 읽는 한국 부동산</span>
-            <span class="global-re-source" data-gmacro-source>미 연준(FRED) 공식 통계 · Open ER-API 실시간 동기화</span>
-          </div>
-          <p class="global-re-summary" data-gmacro-summary>글로벌 국채금리·유동성·환율 공식 데이터를 불러오는 중…</p>
-          <div class="global-re-grid" data-gmacro-grid></div>
-        </section>
-
-        <section class="molit-board" id="molit-trades-board" aria-label="국토교통부 공식 아파트 실거래가 연동 보드">
-          <div class="molit-board-head">
-            <div>
-              <span class="molit-status-pill" id="molit-status-pill">국토교통부 실거래가 Open API 연동 준비</span>
-              <h3 style="margin:8px 0 0; font-size:1.04rem; color:#191f28;">국토교통부 공식 아파트 매매 실거래가 (공공데이터포털 0원)</h3>
-            </div>
-            <a href="https://rt.molit.go.kr/" target="_blank" rel="noopener noreferrer" style="font-size:0.8rem; font-weight:800; color:#1d4ed8; text-decoration:none; white-space:nowrap;">국토부 실거래가 공개시스템 ↗</a>
-          </div>
-          <div class="molit-district-grid" id="molit-district-grid"></div>
-          <div id="molit-trades-body" style="font-size:0.83rem; color:#4e5968; line-height:1.6;">
-            공공데이터포털 국토교통부 실거래가 데이터를 불러오는 중…
-          </div>
-        </section>
-
         <p style="margin:14px 0 0; font-size:0.78rem; color:#6b7684; line-height:1.5;">
-          ※ 벡터 지도는 OpenFreeMap Positron(OpenStreetMap) 0원 오픈소스를 기반으로 하며, 실제 주변 로드뷰·실거래 상세는 카카오맵·네이버지도 공식 링크로 바로 연동됩니다. 특정 단지 청약·매수 권유가 아닙니다.
+          ※ 본 지도는 공공 청약홈·LH·국토부 실거래가·학교알리미 공시 및 OpenFreeMap 데이터를 바탕으로 정리한 참고 도구이며, 특정 단지 청약·매수 권유가 아닙니다.
         </p>
         <aside class="ad-zone" data-ad-slot="valus-map-bottom" hidden aria-label="광고 영역"></aside>
       </div>
@@ -7277,15 +7131,9 @@
     <!-- 뷰 2: 부동산·청약 전용 워크스페이스 -->
     <section id="slide-brief" class="slide slide-stone" data-view="realestate" data-slide-title="부동산·청약">
       <div class="slide-inner">
-        <div class="view-bar">
-          <button type="button" class="view-back-btn" onclick="jumpToCategory('home')">← 홈으로</button>
-          <button type="button" class="view-back-btn" style="background:#e8f3ff; color:#1b64da;" onclick="jumpToCategory('map')">지도로 보기 →</button>
-          <span class="view-bar-hint">부동산·청약 집중 뷰 · 공공 공고 및 실거래가 기반</span>
-        </div>
         <div class="slide-head reveal">
-          <div class="chapter-kicker">01 / REAL ESTATE &amp; CHEONGYAK</div>
           <h2>부동산 정책 · 청약·LH 안전마진 · 철도·수급 브리핑</h2>
-          <p>정치 논평 없이 발표된 청약·LH 분양, 철도 노선, 대출·세제, 입주물량 지표를 실수요자 관점으로 정리해 시뮬레이터와 바로 연결합니다.</p>
+          <p>정치 논평 없이 발표된 청약·LH 분양, 철도 노선, 대출·세제, 입주물량 지표를 실수요자 관점으로 정리했습니다.</p>
         </div>
 
         <!-- 청약홈·LH 실시간 안전마진 레이더 보드 (pro/catalog.json 자동 연동 · 1클릭 계산기/PRO 직결) -->
@@ -7357,22 +7205,9 @@
     <!-- 뷰 3: 한국주식 · 미국주식 · 비트코인 전용 토스형 라이트 자산 워크스페이스 -->
     <section id="slide-macro" class="slide slide-navy" data-view="macro" data-slide-title="자산 리서치">
       <div class="slide-inner">
-        <div class="view-bar">
-          <button type="button" class="view-back-btn" onclick="jumpToCategory('home')">← 홈으로</button>
-          <span class="view-bar-hint" id="asset-view-hint">공식 거시·시세 기반 자산별 독립 리서치 (매매 권유 0%)</span>
-        </div>
         <div class="slide-head reveal">
-          <div class="chapter-kicker" id="asset-hero-kicker">VALUS EQUITY &amp; DIGITAL ASSET</div>
           <h2 id="asset-hero-title">한국주식 · 미국주식 · 비트코인 리서치</h2>
-          <p id="asset-hero-sub">미 연준(FRED)·환율·실시간 시세와 0원 세금·프리미엄 계산기를 토스 스타일로 한 화면에 정리했습니다.</p>
-        </div>
-
-        <div class="macro-tabs reveal" role="tablist" aria-label="자산 카테고리 전환" style="margin-bottom:16px;">
-          <button type="button" class="macro-tab-btn active" role="tab" aria-selected="true" data-sector="kr" onclick="jumpToCategory('kr')">🇰🇷 한국주식</button>
-          <button type="button" class="macro-tab-btn" role="tab" aria-selected="false" data-sector="us" onclick="jumpToCategory('us')">🇺🇸 미국주식</button>
-          <button type="button" class="macro-tab-btn" role="tab" aria-selected="false" data-sector="btc" onclick="jumpToCategory('btc')">₿ 비트코인</button>
-          <button type="button" class="macro-tab-btn" role="tab" aria-selected="false" data-sector="fx" onclick="setMacroSector('fx', this)">💵 달러·환율·금</button>
-          <button type="button" class="macro-tab-btn" role="tab" aria-selected="false" data-sector="all" onclick="setMacroSector('all', this)">전체 보기</button>
+          <p id="asset-hero-sub">미 연준(FRED)·환율·실시간 시세와 0원 세금·프리미엄 계산기를 한 화면에 정리했습니다.</p>
         </div>
 
         <div class="macro-kpi-grid reveal" id="macro-kpi-grid" aria-label="자산별 핵심 라이브 지표">
@@ -7421,27 +7256,9 @@
     <!-- 뷰 4: 6대 인터랙티브 금융·청약 시뮬레이터 전용 워크스페이스 -->
     <section id="slide-simulator" class="slide slide-paper" data-view="calc" data-slide-title="시뮬레이터">
       <div class="slide-inner">
-        <div class="view-bar">
-          <button type="button" class="view-back-btn" onclick="jumpToCategory('home')">← 홈으로</button>
-          <span class="view-bar-hint">6대 금융·청약 계산기 집중 뷰 · 100% 브라우저 로컬</span>
-        </div>
         <div class="slide-head reveal">
-          <div class="chapter-kicker">03 / FINANCIAL SIMULATOR</div>
-          <h2>내 조건에 맞는 자금과 세금을 바로 시뮬레이션하세요</h2>
-          <p>모든 입력값은 사용자 브라우저 내부에서만 계산되며 외부 서버로 전송하거나 저장하지 않습니다.</p>
-        </div>
-
-        <!-- 10초 맞춤형 상황 진단 위저드 (선택 시 최적 시뮬레이터 + 체크리스트 + PRO/툴킷 처방) -->
-        <div class="diag-bar reveal" aria-label="10초 맞춤형 상황 진단">
-          <div class="diag-row" role="group" aria-label="현재 재무·주거 상황 선택">
-            <span class="diag-label">10초 맞춤 진단:</span>
-            <button type="button" class="diag-chip" data-goal="cheongyak" onclick="applyGoalDiagnosis('cheongyak', this)">무주택 청약 준비</button>
-            <button type="button" class="diag-chip" data-goal="tradeup" onclick="applyGoalDiagnosis('tradeup', this)">1주택 갈아타기</button>
-            <button type="button" class="diag-chip" data-goal="rent" onclick="applyGoalDiagnosis('rent', this)">전세 vs 월세 고민</button>
-            <button type="button" class="diag-chip" data-goal="tax" onclick="applyGoalDiagnosis('tax', this)">12/31 연말정산 절세</button>
-            <button type="button" class="diag-chip" data-goal="firsthome" onclick="applyGoalDiagnosis('firsthome', this)">내 연봉 매수 상한가</button>
-          </div>
-          <div class="diag-result" id="diag-result" hidden aria-live="polite"></div>
+          <h2>내 조건에 맞는 자금과 세금을 바로 계산하세요</h2>
+          <p>모든 입력값은 사용자 브라우저 내부에서만 계산되며 외부 서버로 전송하지 않습니다.</p>
         </div>
 
         <div class="seg-tabs-wrap reveal" role="tablist" aria-label="계산기 유형 선택">
@@ -13914,21 +13731,6 @@
         .catch(function () {});
     })();
   </script>
-
-  <!-- 우측 하단 스마트 플로팅 퀵 독 -->
-  <div class="quick-dock" id="quick-dock" aria-label="빠른 탐색 도구">
-    <button type="button" class="dock-btn" onclick="openCmdPalette()" title="빠른 검색 (Ctrl+K)">
-      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M11 11L14.2 14.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      <span class="dock-lbl-hide">검색</span>
-    </button>
-    <button type="button" class="dock-btn" onclick="jumpToCategory('calc')" title="6대 무료 시뮬레이터로 바로 이동">
-      <span>계산기</span>
-    </button>
-    <button type="button" class="dock-btn dock-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="맨 위로 이동" title="맨 위로 이동">
-      <svg class="dock-ring" viewBox="0 0 42 42" aria-hidden="true"><circle id="dock-ring-circle" cx="21" cy="21" r="19" /></svg>
-      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 12.5V3.5M8 3.5L4 7.5M8 3.5L12 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-  </div>
 
   <!-- 퀵 커맨드 팔레트 모달 (Ctrl+K) -->
   <div class="cmd-backdrop" id="cmd-backdrop" role="dialog" aria-modal="true" aria-label="밸루스 랩 빠른 검색" onclick="if(event.target===this) closeCmdPalette()">
