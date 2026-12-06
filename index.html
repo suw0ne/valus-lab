@@ -7173,6 +7173,135 @@
       .mf-flow-layout { grid-template-columns: 1fr; }
       .mf-board { padding: 15px 14px; }
     }
+    /* =========================================================================
+     * v33.0 Impeccable + UI/UX Pro Max 디자인 시스템 (OKLCH 토큰 · Anti-Slop 평탄화 · 촉각 모션)
+     * DESIGN.md 기준: Card-in-Card 중첩 그림자 제거 · 1px 헤어라인 · 전 수치 tabular-nums
+     * ========================================================================= */
+    :root {
+      --v-canvas: #f6f8fa;
+      --v-surface: #ffffff;
+      --v-tint: #f2f4f7;
+      --v-hairline: rgba(15, 23, 42, 0.075);
+      --v-hairline-strong: rgba(15, 23, 42, 0.13);
+      --v-ink: #191f28;
+      --v-ink-2: #4e5968;
+      --v-muted: #6b7684;
+      --v-accent: #3182f6;
+      --v-shadow-whisper: 0 1px 2px rgba(15, 23, 42, 0.03), 0 6px 20px rgba(15, 23, 42, 0.035);
+      --v-ease-tactile: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @supports (color: oklch(98% 0.004 248)) {
+      :root {
+        --v-canvas: oklch(97.8% 0.004 248);
+        --v-surface: oklch(100% 0 0);
+        --v-tint: oklch(96.3% 0.005 250);
+        --v-ink: oklch(23.5% 0.018 256);
+        --v-ink-2: oklch(46.5% 0.024 256);
+        --v-muted: oklch(56.2% 0.022 256);
+        --v-accent: oklch(60.5% 0.195 258);
+      }
+    }
+    body {
+      background: var(--v-canvas);
+      color: var(--v-ink);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    .topbar,
+    #topbar {
+      background: rgba(255, 255, 255, 0.88) !important;
+      backdrop-filter: saturate(160%) blur(14px);
+      -webkit-backdrop-filter: saturate(160%) blur(14px);
+      border-bottom: 1px solid var(--v-hairline) !important;
+    }
+    .cover-title,
+    .slide-head h2 {
+      letter-spacing: -0.03em;
+      color: var(--v-ink);
+      word-break: keep-all;
+    }
+    .cover-sub,
+    .slide-head p {
+      color: var(--v-ink-2);
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+    /* 전 수치 tabular-nums 강제 (세로 줄맞춤 · 깜빡임 방지) */
+    .home-asset-val,
+    .macro-kpi-val,
+    .kpi-value,
+    .asset-out-v,
+    .stat-row .v,
+    .map-kpi-cell .v,
+    .home-mf-score,
+    .mf-src-val,
+    .mf-dest-score,
+    .valus-dday-tag {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    /* Anti-Slop Surface 평탄화: 무거운 그림자 제거 -> 헤어라인 + 은은한 부유감 */
+    .home-asset-card,
+    .toss-re-list-card,
+    .home-mf-card,
+    .deck-tile,
+    .macro-kpi-card,
+    .kr-viz-card,
+    .asset-tool-card,
+    .mf-board,
+    .valus-recent-strip,
+    .fx-guide-card {
+      background: var(--v-surface);
+      border: 1px solid var(--v-hairline);
+      box-shadow: var(--v-shadow-whisper);
+    }
+    /* Card-in-Card 중첩 완화: 내부 셀은 테두리 최소화 + 소프트 틴트 */
+    .asset-out-cell,
+    .mf-source-card,
+    .map-kpi-cell {
+      background: var(--v-tint);
+      border: 1px solid transparent;
+      box-shadow: none;
+    }
+    .asset-out-cell.primary {
+      background: #eef5ff;
+      border-color: rgba(49, 130, 246, 0.18);
+    }
+    .home-asset-card,
+    .deck-tile,
+    .home-mf-node,
+    .mf-dest-row,
+    .toss-re-row,
+    .valus-dday-pill {
+      transition: transform 160ms var(--v-ease-tactile), border-color 160ms var(--v-ease-tactile), background-color 160ms var(--v-ease-tactile), box-shadow 160ms var(--v-ease-tactile);
+    }
+    @media (hover: hover) {
+      .home-asset-card:hover,
+      .deck-tile:hover,
+      .home-mf-node:hover,
+      .mf-dest-row:hover {
+        transform: translateY(-2px);
+        border-color: rgba(49, 130, 246, 0.36);
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      }
+    }
+    .home-asset-card:active,
+    .deck-tile:active,
+    .home-mf-node:active,
+    .mf-dest-row:active {
+      transform: scale(0.985);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .home-asset-card,
+      .deck-tile,
+      .home-mf-node,
+      .mf-dest-row,
+      .toss-re-row,
+      .valus-dday-pill,
+      .mf-meter-fill {
+        transition: none !important;
+      }
+    }
     /* v23.0 5대 스킬 통합 최적화 (web-design-guidelines · animate · web-perf · cro · pricing) */
     :root {
       --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
