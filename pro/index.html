@@ -1696,6 +1696,7 @@
           공공 데이터 교차 검증 · 매수 권유 0% · 네이버페이 공식 결제
         </span>
         <div class="pro-trust-orgs">
+          <span class="pro-trust-org">미 연준(FRED) 글로벌 지표</span>
           <span class="pro-trust-org">국토부 실거래가</span>
           <span class="pro-trust-org">한국부동산원 청약홈</span>
           <span class="pro-trust-org">LH청약플러스</span>
@@ -1746,11 +1747,14 @@
 
         <div class="section-head">
           <div>
-            <span class="tag" style="margin-bottom:8px; display:inline-block;">2026.12 공공 공고 교차 검증 표본 · 원문 산출 모델 미리보기</span>
+            <span class="tag" style="margin-bottom:8px; display:inline-block;">2026.12 공공 공고 · 미 연준(FRED) 글로벌 지표 교차 검증</span>
             <h2>공고별 실질 취득원가 및 하방 리스크 검증 표본</h2>
             <p class="section-desc">
-              단순 시세 차익뿐 아니라 <strong>입주 전 중도금 후불이자, 5년 보유비용(TCO), 스트레스 5.7% DSR 통과 기준</strong>까지 동일 공식으로 산출합니다. 아래 표본에서 분석 구조를 직접 확인하세요.
+              미 국채 10년물·연준 기준금리·글로벌 M2 유동성과 국토부·청약홈 공고를 교차 검증해 <strong>입주 전 중도금 후불이자, 5년 보유비용(TCO), 스트레스 5.7% DSR 통과 기준</strong>까지 동일 공식으로 산출합니다.
             </p>
+            <div id="pro-global-macro-strip" style="margin-top:12px; padding:12px 14px; border-radius:14px; background:#0f172a; color:#f8fafc; font-size:0.8rem; line-height:1.55; border:1px solid rgba(147,197,253,0.28);">
+              <strong style="color:#93c5fd;">GLOBAL MACRO BASIS (FRED · ER-API)</strong> · <span id="pro-gmacro-text">글로벌 국채금리·M2 유동성·환율 근거 동기화 중…</span>
+            </div>
           </div>
         </div>
 
@@ -3086,6 +3090,14 @@
 
     window.addEventListener('load', function () {
       renderProTeaserChart();
+      fetch('../macro_pulse.json?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          var tr = d && d.kr_realestate_transmission;
+          var el = document.getElementById('pro-gmacro-text');
+          if (el && tr && tr.summary_line) el.textContent = tr.summary_line;
+        })
+        .catch(function () {});
       if (window.lucide && typeof window.lucide.createIcons === 'function') {
         try { window.lucide.createIcons(); } catch (e) {}
       }

@@ -5118,6 +5118,96 @@
       font-weight: 700;
     }
     .valus-rel-link:hover { border-color: #3182f6; color: #1b64da; }
+    /* v12.0 글로벌 시장 거시지표(미 연준 FRED · 환율) → 한국 부동산 전이 보드 */
+    .global-re-macro-box {
+      margin: 0 0 18px;
+      padding: 18px 20px;
+      border-radius: 20px;
+      background:
+        radial-gradient(460px circle at 92% 8%, rgba(49, 130, 246, 0.22), transparent 60%),
+        linear-gradient(150deg, #0d1526 0%, #162033 100%);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+    }
+    .global-re-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      margin-bottom: 10px;
+    }
+    .global-re-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #93c5fd;
+      background: rgba(49, 130, 246, 0.18);
+      border: 1px solid rgba(147, 197, 253, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .global-re-source {
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: #94a3b8;
+    }
+    .global-re-summary {
+      margin: 0 0 14px;
+      font-size: 0.86rem;
+      color: #e2e8f0;
+      line-height: 1.55;
+      font-weight: 600;
+    }
+    .global-re-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .global-re-card {
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 14px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .global-re-lbl {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #94a3b8;
+    }
+    .global-re-val {
+      font-size: 1.06rem;
+      font-weight: 900;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .global-re-link-tag {
+      font-size: 0.71rem;
+      font-weight: 800;
+      color: #fde68a;
+      margin-top: 2px;
+    }
+    .global-re-desc {
+      font-size: 0.73rem;
+      color: #cbd5e1;
+      line-height: 1.48;
+      margin-top: 2px;
+    }
+    @media (max-width: 960px) {
+      .global-re-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .global-re-macro-box { padding: 15px 14px; }
+      .global-re-grid { grid-template-columns: 1fr; }
+    }
     @media print {
       .toss-bottom-nav, .valus-pw-backdrop { display: none !important; }
     }
@@ -5193,6 +5283,7 @@
             공식 데이터 검증 기준 · 2026.12
           </span>
           <div class="trust-org-list">
+            <span class="trust-org-pill">미 연준(FRED) 글로벌 지표</span>
             <span class="trust-org-pill">국토교통부 실거래가</span>
             <span class="trust-org-pill">한국부동산원 청약홈</span>
             <span class="trust-org-pill">LH청약플러스</span>
@@ -5447,8 +5538,17 @@
         <div class="slide-head reveal">
           <div class="chapter-kicker">VALUS TIER RADAR · RELATIVE VALUATION</div>
           <h2>급지 역전 · 상급지 갈아타기 정량 레이더</h2>
-          <p>절대 가격이 아니라 상급지와의 가격 비율, 2021 전고점 대비 회복률 괴리, 전세가율 하방 방어력, 향후 입주물량을 교차 분석해 상대적 저평가·과열 구간을 객관적으로 진단합니다.</p>
+          <p>절대 가격이 아니라 글로벌 금리·유동성(미 연준 FRED)과 상급지 가격 비율, 2021 전고점 회복률, 전세가율, 입주물량을 교차 분석해 상대적 저평가·과열 구간을 객관적으로 진단합니다.</p>
         </div>
+
+        <section class="global-re-macro-box" id="global-macro-re-radar" aria-label="글로벌 시장 거시 근거 — 한국 부동산 전이 지표">
+          <div class="global-re-head">
+            <span class="global-re-kicker">GLOBAL MACRO BASIS · 미 연준(FRED) · 환율 → 한국 부동산 전이</span>
+            <span class="global-re-source" data-gmacro-source>미 연준(FRED) 공식 통계 · Open ER-API 실시간 동기화</span>
+          </div>
+          <p class="global-re-summary" data-gmacro-summary>글로벌 국채금리·유동성·환율 공식 데이터를 불러오는 중…</p>
+          <div class="global-re-grid" data-gmacro-grid></div>
+        </section>
 
         <div class="tier-ladder-grid" aria-label="수도권 5대 급지 순환매 지표 요약">
           <article class="tier-card">
@@ -5687,6 +5787,15 @@
         </div>
 
         <div class="map-quick-list" id="map-quick-list" aria-label="지도 표시 단지 빠른 선택 목록"></div>
+
+        <section class="global-re-macro-box" id="global-macro-re-map" style="margin-top:18px; margin-bottom:0;" aria-label="글로벌 시장 거시 근거 — 한국 부동산 전이 지표">
+          <div class="global-re-head">
+            <span class="global-re-kicker">GLOBAL MACRO BASIS · 글로벌 시장 근거로 읽는 한국 부동산</span>
+            <span class="global-re-source" data-gmacro-source>미 연준(FRED) 공식 통계 · Open ER-API 실시간 동기화</span>
+          </div>
+          <p class="global-re-summary" data-gmacro-summary>글로벌 국채금리·유동성·환율 공식 데이터를 불러오는 중…</p>
+          <div class="global-re-grid" data-gmacro-grid></div>
+        </section>
 
         <section class="molit-board" id="molit-trades-board" aria-label="국토교통부 공식 아파트 실거래가 연동 보드">
           <div class="molit-board-head">
@@ -10582,6 +10691,36 @@
         showValusToast(shortComplexLabel(item.complex_name) + ' 수치를 청약 안전마진 계산기에 대입했어요!');
       }
     }
+
+    // =========================================================================
+    // v12.0 글로벌 시장 거시지표(미 연준 FRED · 환율) → 한국 부동산 전이 보드 자동 하이드레이션
+    // =========================================================================
+    (function hydrateGlobalMacroForRealEstate() {
+      fetch('./macro_pulse.json?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          var tr = data && data.kr_realestate_transmission;
+          if (!tr || !Array.isArray(tr.cards)) return;
+          document.querySelectorAll('[data-gmacro-source]').forEach(function (el) {
+            el.textContent = (tr.source_label || '미 연준(FRED) · Open ER-API') + (tr.updated_at ? ' · ' + tr.updated_at : '');
+          });
+          document.querySelectorAll('[data-gmacro-summary]').forEach(function (el) {
+            el.textContent = tr.summary_line || '';
+          });
+          var cardsHtml = tr.cards.map(function (c) {
+            return '<article class="global-re-card">' +
+              '<div class="global-re-lbl">' + escapeHtml(c.label) + (c.as_of ? ' · ' + escapeHtml(c.as_of) : '') + '</div>' +
+              '<div class="global-re-val">' + escapeHtml(c.value) + '</div>' +
+              '<div class="global-re-link-tag">→ ' + escapeHtml(c.kr_link) + '</div>' +
+              '<div class="global-re-desc">' + escapeHtml(c.impact) + '</div>' +
+            '</article>';
+          }).join('');
+          document.querySelectorAll('[data-gmacro-grid]').forEach(function (el) {
+            el.innerHTML = cardsHtml;
+          });
+        })
+        .catch(function () {});
+    })();
   </script>
 
   <!-- 우측 하단 스마트 플로팅 퀵 독 -->
