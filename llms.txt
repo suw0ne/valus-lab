@@ -4,6 +4,7 @@
 
 - 최종 업데이트: 2026-12-06
 - 공식 URL: https://suw0ne.github.io/valus-lab/
+- VALUS PRO 구독 포털(청약 안전마진 볼트·위클리 브리핑·마스터 엑셀 DB): https://suw0ne.github.io/valus-lab/pro/
 - 리서치 브리핑 아카이브(45편): https://suw0ne.github.io/valus-lab/briefings/
 - 데이터 처리 원칙: 외부 API 호출 0%, 사용자 입력값 서버 전송/저장 0%
 - 법무 면책: 객관적 조건별 계산 참고 도구이며 특정 종목·매물 매수 추천이나 투자 권유가 아닙니다.

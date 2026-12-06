@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1324" />
+  <title>VALUS PRO | 청약홈·LH 안전마진 심층 리포트 & 위클리 머니 브리핑 멤버십</title>
+  <meta name="description" content="청약홈·LH청약플러스 공고별 실질 취득원가·안전마진·단계별 자금조달 현금흐름·금리 스트레스 매트릭스·매주 자동 갱신 위클리 브리핑과 마스터 엑셀 DB를 제공하는 VALUS PRO 구독 포털입니다." />
+  <meta property="og:title" content="VALUS PRO | 청약 안전마진 심층 리포트 & 위클리 브리핑 구독" />
+  <meta property="og:description" content="공공 공고와 실거래가 기반 안전마진 분석, 계약·중도·잔금 현금흐름, 금리 +1.5%p DSR 방어선, 자동 갱신 마스터 엑셀 DB까지 한 곳에서 확인하세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://suw0ne.github.io/valus-lab/pro/" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:image" content="https://suw0ne.github.io/valus-lab/og-cover.png" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://suw0ne.github.io/valus-lab/pro/" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+  <style>
+    :root {
+      --bg-paper: #ffffff;
+      --bg-stone: #f4f6fa;
+      --bg-navy: #0b1324;
+      --bg-navy-elev: #13203b;
+      --ink-primary: #0f172a;
+      --ink-body: #334155;
+      --ink-muted: #475569;
+      --ink-on-dark: #f8fafc;
+      --ink-on-dark-muted: #cbd5e1;
+      --border-light: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --border-dark: rgba(255, 255, 255, 0.14);
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --gold: #a17a34;
+      --gold-bright: #d4af64;
+      --gold-soft: #faf6ee;
+      --ok: #15803d;
+      --ok-soft: #f0fdf4;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --text-heading: 1.5rem;
+      --text-body: 0.9375rem;
+      --text-sm: 0.8125rem;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --header-h: 64px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    @media (pointer: fine) {
+      html { overscroll-behavior: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: var(--text-body);
+      line-height: 1.6;
+      color: var(--ink-body);
+      background: var(--bg-paper);
+      font-variant-numeric: tabular-nums;
+      overflow-x: hidden;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--bg-navy);
+      color: #fff;
+      padding: 10px 16px;
+      z-index: 999;
+      font-weight: 600;
+    }
+    .skip-link:focus { left: 12px; top: 12px; border-radius: 8px; }
+
+    a { color: inherit; text-decoration: none; }
+    button {
+      font-family: inherit;
+      font-size: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      color: var(--ink-primary);
+      text-wrap: balance;
+      letter-spacing: -0.025em;
+    }
+
+    .container {
+      width: min(1160px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    /* 상단 헤더 */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: var(--header-h);
+      background: rgba(11, 19, 36, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-dark);
+      color: var(--ink-on-dark);
+    }
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.125rem;
+      letter-spacing: -0.02em;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--accent);
+      display: inline-grid;
+      place-items: center;
+      color: #fff;
+    }
+    .brand-pill {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(212, 175, 100, 0.18);
+      color: var(--gold-bright);
+      border: 1px solid rgba(212, 175, 100, 0.4);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-on-dark-muted);
+      transition: color 150ms ease;
+    }
+    .nav-links a:hover { color: #fff; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-ghost-dark {
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-dark);
+      background: transparent;
+      color: var(--ink-on-dark-muted);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      transition: border-color 150ms ease, color 150ms ease;
+      white-space: nowrap;
+    }
+    .btn-ghost-dark:hover { border-color: rgba(255,255,255,0.4); color: #fff; }
+
+    .btn-pro-key {
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid rgba(212, 175, 100, 0.55);
+      background: rgba(212, 175, 100, 0.16);
+      color: #fff;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      transition: background-color 150ms ease, border-color 150ms ease;
+      white-space: nowrap;
+    }
+    .btn-pro-key:hover { background: rgba(212, 175, 100, 0.28); }
+    .btn-pro-key.unlocked {
+      background: rgba(21, 128, 61, 0.24);
+      border-color: rgba(74, 222, 128, 0.55);
+      color: #bbf7d0;
+    }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+    }
+
+    /* 마스트헤드 리서치 데스크 */
+    .masthead {
+      background: linear-gradient(180deg, var(--bg-navy) 0%, #101c35 100%);
+      color: var(--ink-on-dark);
+      padding: clamp(2.25rem, 4.5vw, 3.5rem) 0 clamp(2rem, 4vw, 3rem);
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .masthead-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .masthead-copy { max-width: 680px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-bottom: 12px;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      display: inline-block;
+    }
+    .masthead h1 {
+      color: #fff;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.16;
+      margin-bottom: 14px;
+    }
+    .masthead-sub {
+      margin: 0;
+      color: var(--ink-on-dark-muted);
+      max-width: 62ch;
+    }
+
+    .masthead-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      transition: background-color 150ms ease, transform 150ms ease;
+    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      border: 1px solid rgba(212, 175, 100, 0.65);
+      background: rgba(212, 175, 100, 0.16);
+      color: #fef3c7;
+      font-weight: 700;
+      transition: background-color 150ms ease, transform 150ms ease;
+    }
+    .btn-gold:hover { background: rgba(212, 175, 100, 0.28); transform: translateY(-1px); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--ink-primary);
+      font-weight: 600;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+    .btn-secondary:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+    /* 패스키 인라인 바 */
+    .passkey-panel {
+      width: min(400px, 100%);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+    .passkey-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: #fff;
+    }
+    .status-badge {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.2);
+      color: var(--ink-on-dark-muted);
+    }
+    .status-badge.active {
+      background: rgba(21, 128, 61, 0.28);
+      color: #86efac;
+    }
+    .passkey-form {
+      display: flex;
+      gap: 8px;
+    }
+    .passkey-input {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(11, 19, 36, 0.7);
+      color: #fff;
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .passkey-input::placeholder { color: #94a3b8; }
+    .passkey-help {
+      margin: 8px 0 0;
+      font-size: var(--text-sm);
+      color: var(--ink-on-dark-muted);
+    }
+    .passkey-msg {
+      margin: 8px 0 0;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      min-height: 1.3em;
+    }
+    .passkey-msg.ok { color: #86efac; }
+    .passkey-msg.err { color: #fca5a5; }
+
+    /* 라이브 지표 스트립 */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 26px;
+    }
+    @media (max-width: 760px) {
+      .metrics-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .metric-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .metric-label {
+      font-size: var(--text-sm);
+      color: var(--ink-on-dark-muted);
+      margin-bottom: 4px;
+    }
+    .metric-val {
+      font-size: var(--text-heading);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    /* 공통 섹션 */
+    section.block {
+      padding: clamp(2.75rem, 5vw, 4rem) 0;
+      scroll-margin-top: calc(var(--header-h) + 12px);
+    }
+    section.block-stone { background: var(--bg-stone); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); }
+    section.block-navy { background: var(--bg-navy); color: var(--ink-on-dark); }
+    section.block-navy h2, section.block-navy h3 { color: #fff; }
+    section.block-navy .section-desc { color: var(--ink-on-dark-muted); }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .section-head h2 {
+      font-size: var(--text-heading);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .section-desc {
+      margin: 0;
+      color: var(--ink-muted);
+      max-width: 64ch;
+    }
+
+    /* 필터 바 */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .search-input, .sort-select {
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: var(--text-sm);
+    }
+    .search-input { flex: 1 1 240px; min-width: 0; }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip-btn {
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--ink-body);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+    .chip-btn.active {
+      background: var(--bg-navy);
+      color: #fff;
+      border-color: var(--bg-navy);
+    }
+
+    /* 청약 안전마진 카드 그리드 */
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 820px) {
+      .report-grid { grid-template-columns: 1fr; }
+    }
+    .report-card {
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 160ms ease, transform 160ms ease;
+    }
+    .report-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .report-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .tag-sample { background: var(--ok-soft); color: var(--ok); }
+    .tag-pro { background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(161, 122, 52, 0.3); }
+    .report-title {
+      font-size: 1.0625rem;
+      font-weight: 800;
+      margin-top: 6px;
+      color: var(--ink-primary);
+    }
+    .report-region {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      margin: 4px 0 0;
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      background: var(--bg-stone);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .kpi-cell-label { font-size: var(--text-sm); color: var(--ink-muted); }
+    .kpi-cell-val { font-weight: 800; color: var(--ink-primary); margin-top: 2px; }
+    .kpi-cell-val.pos { color: var(--ok); }
+    .kpi-cell-val.neg { color: var(--danger); }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .card-actions .btn-primary, .card-actions .btn-secondary {
+      flex: 1 1 140px;
+      padding: 10px 12px;
+      font-size: var(--text-sm);
+    }
+
+    /* 위클리 브리핑 */
+    .weekly-card {
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+    .weekly-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 24px;
+      margin-top: 18px;
+    }
+    @media (max-width: 860px) {
+      .weekly-grid { grid-template-columns: 1fr; }
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--text-sm);
+    }
+    .data-table th, .data-table td {
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border-light);
+      text-align: left;
+    }
+    .data-table th {
+      background: var(--bg-stone);
+      color: var(--ink-primary);
+      font-weight: 700;
+    }
+    .data-table td.num, .data-table th.num { text-align: right; }
+
+    .pro-lock-box {
+      position: relative;
+      border: 1px dashed var(--gold);
+      background: var(--gold-soft);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-top: 16px;
+    }
+    .pro-lock-box h3 { font-size: 1rem; color: var(--ink-primary); margin-bottom: 6px; }
+    .pro-lock-box p { margin: 0 0 14px; color: var(--ink-body); font-size: var(--text-sm); }
+
+    .checklist {
+      margin: 12px 0 0;
+      padding-left: 20px;
+    }
+    .checklist li { margin-bottom: 8px; }
+
+    /* 툴킷 4종 그리드 */
+    .toolkit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 820px) {
+      .toolkit-grid { grid-template-columns: 1fr; }
+    }
+    .toolkit-card {
+      background: var(--bg-navy-elev);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .toolkit-price {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-bottom: 6px;
+    }
+    .toolkit-card h3 { font-size: 1.125rem; margin-bottom: 8px; }
+    .toolkit-card p { margin: 0; color: var(--ink-on-dark-muted); font-size: var(--text-sm); }
+    .toolkit-specs {
+      margin-top: 10px;
+      font-size: var(--text-sm);
+      color: #93c5fd;
+      font-weight: 600;
+    }
+
+    /* 요금제 3열 */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 900px) {
+      .pricing-grid { grid-template-columns: 1fr; }
+    }
+    .plan-card {
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .plan-card.featured {
+      border: 2px solid var(--accent);
+      box-shadow: 0 12px 32px rgba(29, 78, 216, 0.08);
+    }
+    .plan-price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.15;
+      margin: 10px 0 4px;
+    }
+    .plan-period { font-size: var(--text-sm); color: var(--ink-muted); }
+    .plan-features {
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .plan-features li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 8px;
+      font-size: var(--text-sm);
+    }
+    .plan-features li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    /* 리포트 모달 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(11, 19, 36, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: min(860px, 100%);
+      max-height: 90dvh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      position: relative;
+    }
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 18px;
+    }
+    .modal-close {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      font-weight: 700;
+    }
+    .blurred-preview {
+      filter: blur(5px);
+      user-select: none;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    /* 푸터 */
+    .site-footer {
+      background: var(--bg-stone);
+      border-top: 1px solid var(--border-light);
+      padding: 32px 0;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+    .footer-disclaimer {
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      color: var(--ink-body);
+    }
+
+    /* 인쇄용 최적화 (구독자 PDF 소장 기능) */
+    @media print {
+      .site-header, .masthead, .filter-bar, .card-actions, .modal-close, .no-print { display: none !important; }
+      .modal-backdrop { position: static; background: #fff; display: block !important; padding: 0; }
+      .modal-sheet { max-height: none; width: 100%; padding: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">본문으로 바로 이동</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="brand-link" translate="no">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M2.5 3.2L8 13.2L13.5 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span>VALUS</span>
+        <span class="brand-pill">PRO</span>
+      </a>
+
+      <nav aria-label="PRO 섹션 이동">
+        <ul class="nav-links">
+          <li><a href="#vault">청약 안전마진 볼트</a></li>
+          <li><a href="#weekly">위클리 브리핑</a></li>
+          <li><a href="#toolkits">마스터 엑셀 DB</a></li>
+          <li><a href="#pricing">구독 요금제</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="../" class="btn-ghost-dark">무료 계산기</a>
+        <button type="button" class="btn-pro-key" id="header-pro-btn" onclick="focusPasskeyInput()">PRO 패스키 입력</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 마스트헤드 + 라이브 패스키 언락 데스크 -->
+    <section class="masthead">
+      <div class="container">
+        <div class="masthead-top">
+          <div class="masthead-copy">
+            <div class="eyebrow">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span id="meta-updated">자동 리서치 파이프라인 동기화 중…</span>
+            </div>
+            <h1>청약 안전마진과 주간 머니 브리핑, 매주 자동으로 배달되는 리서치 볼트</h1>
+            <p class="masthead-sub">
+              공고 분양가 착시를 걷어낸 실질 취득원가, 계약·중도·잔금 단계별 현금흐름, 입주 시점 금리 +1.5%p 스트레스 DSR 방어선과 자동 갱신 마스터 엑셀 DB까지. 별도 회원가입 없이 브라우저 로컬 복호화로 안전하게 열람합니다.
+            </p>
+            <div class="masthead-cta">
+              <button type="button" class="btn-primary" id="btn-open-sample" onclick="openFreeSample()">무료 체험 샘플 1편 전체 보기</button>
+              <a href="#pricing" class="btn-gold">월 ₩5,900 구독 혜택 보기</a>
+            </div>
+          </div>
+
+          <div class="passkey-panel" aria-label="PRO 패스키 인증">
+            <div class="passkey-panel-head">
+              <span>PRO 구독자 패스키 잠금 해제</span>
+              <span class="status-badge" id="unlock-status-badge">무료 모드</span>
+            </div>
+            <form class="passkey-form" id="passkey-form" onsubmit="handleUnlockSubmit(event)">
+              <label for="passkey-input" class="skip-link">이달의 VALUS PRO 패스키</label>
+              <input
+                type="text"
+                id="passkey-input"
+                name="passkey"
+                class="passkey-input"
+                placeholder="VALUS-YYYYMM-XXXXXXXX…"
+                autocomplete="off"
+                spellcheck="false"
+                required
+              />
+              <button type="submit" class="btn-primary" id="unlock-submit-btn" style="padding:10px 14px; font-size:0.8125rem;">열기</button>
+            </form>
+            <div class="passkey-msg" id="passkey-msg" aria-live="polite"></div>
+            <p class="passkey-help">
+              패스키는 브라우저 내 AES-256-GCM 복호화에만 사용되며 서버로 전송되지 않습니다.
+              <button type="button" id="btn-lock-reset" onclick="lockVault()" style="display:none; margin-left:6px; background:none; border:none; color:#93c5fd; text-decoration:underline; padding:0; font-size:inherit;">잠금 전환</button>
+            </p>
+          </div>
+        </div>
+
+        <div class="metrics-strip" aria-label="실시간 리서치 지표">
+          <div class="metric-card">
+            <div class="metric-label">분석 완료 청약·LH 단지</div>
+            <div class="metric-val" id="stat-reports">-</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">수록 단지 평균 안전마진</div>
+            <div class="metric-val" id="stat-avg-margin">-</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">발행 위클리 브리핑</div>
+            <div class="metric-val" id="stat-weekly">-</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">구독 회차 (자동 갱신)</div>
+            <div class="metric-val" id="stat-cycle">-</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 섹션 1: 청약홈·LH 안전마진 PRO 볼트 -->
+    <section id="vault" class="block">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>청약홈 · LH청약플러스 안전마진 PRO 볼트</h2>
+            <p class="section-desc">
+              공고 분양가·확장비·누진 취득세를 합산한 실질 취득원가와 인근 실거래가 괴리를 무료로 먼저 확인하고, 심층 자금흐름표와 금리 스트레스 매트릭스를 PRO 볼트에서 열어보세요.
+            </p>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <label for="vault-search" class="skip-link">단지명 또는 지역 검색</label>
+          <input
+            type="search"
+            id="vault-search"
+            class="search-input"
+            placeholder="단지명, 지역(예: 반포, 부천, 용인, 세종) 검색…"
+            autocomplete="off"
+            spellcheck="false"
+            oninput="renderReports()"
+          />
+          <div class="chip-group" role="group" aria-label="공고 출처 필터">
+            <button type="button" class="chip-btn active" data-platform="all" onclick="setPlatformFilter('all', this)">전체</button>
+            <button type="button" class="chip-btn" data-platform="청약홈" onclick="setPlatformFilter('청약홈', this)">청약홈</button>
+            <button type="button" class="chip-btn" data-platform="LH" onclick="setPlatformFilter('LH', this)">LH청약플러스</button>
+          </div>
+          <label for="vault-sort" class="skip-link">정렬 기준</label>
+          <select id="vault-sort" class="sort-select" onchange="renderReports()">
+            <option value="margin_desc">안전마진 높은 순</option>
+            <option value="pct_desc">마진율(%) 높은 순</option>
+            <option value="cost_asc">실질 취득원가 낮은 순</option>
+          </select>
+        </div>
+
+        <div class="report-grid" id="report-grid" aria-live="polite">
+          <p>리포트 데이터를 불러오는 중…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 섹션 2: 매주 자동 발행 VALUS 위클리 머니 브리핑 -->
+    <section id="weekly" class="block block-stone">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>VALUS 위클리 머니 브리핑 (매주 자동 발행)</h2>
+            <p class="section-desc">
+              한 주간 발표된 부동산 정책·GTX 철도·입주 수급·금리·청약 공고를 하나의 행동 체크리스트와 안전마진 TOP 순위표로 압축합니다.
+            </p>
+          </div>
+        </div>
+        <div id="weekly-container">
+          <p>위클리 브리핑을 불러오는 중…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 섹션 3: PRO 자동 갱신 마스터 엑셀 DB & 3종 툴킷 -->
+    <section id="toolkits" class="block block-navy">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>PRO 자동 갱신 마스터 엑셀 DB & 실무 툴킷 4종</h2>
+            <p class="section-desc">
+              단건으로 개별 구매하거나, VALUS PRO 구독 한 번으로 매주 자동 갱신되는 청약 마스터 DB와 3종 올인원 엑셀을 모두 받아볼 수 있습니다.
+            </p>
+          </div>
+        </div>
+        <div class="toolkit-grid" id="toolkit-grid"></div>
+      </div>
+    </section>
+
+    <!-- 섹션 4: 투명한 요금제 -->
+    <section id="pricing" class="block">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>투명한 요금제 및 구독 안내</h2>
+            <p class="section-desc">
+              핵심 계산기와 요약 브리핑은 평생 무료입니다. 실전 청약 자금조달표·금리 방어선·주간 전략 브리핑·자동 갱신 엑셀이 필요할 때만 PRO 멤버십을 시작하세요.
+            </p>
+          </div>
+        </div>
+        <div class="pricing-grid" id="pricing-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 심층 리포트 상세 모달 -->
+  <div class="modal-backdrop" id="report-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="handleBackdropClick(event)">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <div id="modal-badges" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px;"></div>
+          <h2 id="modal-title" style="font-size:1.25rem;">리포트 제목</h2>
+          <p id="modal-sub" style="margin:4px 0 0; font-size:0.8125rem; color:#475569;"></p>
+        </div>
+        <div style="display:flex; gap:8px; flex-shrink:0;">
+          <button type="button" class="modal-close no-print" id="modal-print-btn" onclick="window.print()">PDF 인쇄</button>
+          <button type="button" class="modal-close no-print" onclick="closeModal()" aria-label="모달 닫기">닫기 ✕</button>
+        </div>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-disclaimer" id="footer-disclaimer">
+        ※ 본 서비스의 모든 리포트·브리핑·엑셀 시뮬레이터는 청약홈·LH청약플러스 공식 입주자모집공고 및 국토교통부·금융당국 공개 제도 기준의 객관적 수치 분석 도구입니다. 특정 단지·종목의 청약·매수 권유나 미래 시세·결과를 확약하지 않으며, 최종 의사결정 전 반드시 공식 공고문과 금융기관 심사를 직접 확인하세요.
+      </div>
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px;">
+        <span>© 2026 VALUS LAB · 서버 개인정보 수집 0% · 브라우저 로컬 암호화 구독 포털</span>
+        <div style="display:flex; gap:14px;">
+          <a href="../">Valus Lab 무료 계산기</a>
+          <a href="../briefings/">리서치 브리핑 아카이브</a>
+          <a href="../privacy.html">개인정보처리방침</a>
+          <a href="../terms.html">이용약관</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const STORE_URLS = {
+      proMonthly: '',
+      proAnnual: '',
+      nepeucon: '',
+      prod01: '',
+      prod02: '',
+      prod03: '',
+      prod04: ''
+    };
+
+    const SESSION_STORAGE_KEY = 'valus_pro_passkey_session';
+    let catalogData = null;
+    let unlockedVault = null;
+    let activePlatform = 'all';
+
+    const nf = new Intl.NumberFormat('ko-KR');
+    function fmtMan(v) { return nf.format(Math.round(Number(v || 0))) + '만 원'; }
+    function fmtUk(v) { return (Number(v || 0) / 10000).toFixed(2) + '억'; }
+    function esc(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function b64ToBytes(b64) {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    async function decryptVaultWithPasskey(passkey) {
+      const res = await fetch('./vault.enc.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) throw new Error('암호화 볼트 파일을 불러오지 못했습니다.');
+      const enc = await res.json();
+      if (!window.crypto || !window.crypto.subtle) {
+        throw new Error('안전한 HTTPS 브라우저 환경에서만 복호화가 지원됩니다.');
+      }
+      const keyMaterial = await window.crypto.subtle.importKey(
+        'raw',
+        new TextEncoder().encode(passkey.trim()),
+        'PBKDF2',
+        false,
+        ['deriveKey']
+      );
+      const aesKey = await window.crypto.subtle.deriveKey(
+        {
+          name: 'PBKDF2',
+          salt: b64ToBytes(enc.salt_b64),
+          iterations: enc.iterations || 150000,
+          hash: 'SHA-256'
+        },
+        keyMaterial,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['decrypt']
+      );
+      const plainBuf = await window.crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv: b64ToBytes(enc.iv_b64) },
+        aesKey,
+        b64ToBytes(enc.ciphertext_b64)
+      );
+      return JSON.parse(new TextDecoder().decode(plainBuf));
+    }
+
+    function setPasskeyMsg(text, type) {
+      const el = document.getElementById('passkey-msg');
+      el.textContent = text || '';
+      el.className = 'passkey-msg' + (type ? ' ' + type : '');
+    }
+
+    function updateUnlockUI() {
+      const badge = document.getElementById('unlock-status-badge');
+      const headerBtn = document.getElementById('header-pro-btn');
+      const resetBtn = document.getElementById('btn-lock-reset');
+      if (unlockedVault) {
+        badge.textContent = 'PRO 인증 완료 (' + unlockedVault.cycle + ')';
+        badge.classList.add('active');
+        headerBtn.textContent = 'PRO 활성화됨';
+        headerBtn.classList.add('unlocked');
+        resetBtn.style.display = 'inline';
+      } else {
+        badge.textContent = '무료 모드';
+        badge.classList.remove('active');
+        headerBtn.textContent = 'PRO 패스키 입력';
+        headerBtn.classList.remove('unlocked');
+        resetBtn.style.display = 'none';
+      }
+      renderReports();
+      renderWeekly();
+      renderToolkits();
+    }
+
+    async function handleUnlockSubmit(event) {
+      event.preventDefault();
+      const input = document.getElementById('passkey-input');
+      const btn = document.getElementById('unlock-submit-btn');
+      const key = (input.value || '').trim();
+      if (!key) return;
+      btn.disabled = true;
+      btn.textContent = '검증 중…';
+      setPasskeyMsg('브라우저 로컬에서 복호화 검증 중…', '');
+      try {
+        unlockedVault = await decryptVaultWithPasskey(key);
+        try { sessionStorage.setItem(SESSION_STORAGE_KEY, key); } catch (e) {}
+        setPasskeyMsg('✓ PRO 멤버십이 해제되었습니다. 모든 심층 리포트와 위클리 전문이 열렸습니다.', 'ok');
+        updateUnlockUI();
+      } catch (err) {
+        unlockedVault = null;
+        setPasskeyMsg('패스키가 일치하지 않습니다. 당월 발급된 패스키를 다시 확인해 주세요.', 'err');
+        input.focus();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '열기';
+      }
+    }
+
+    function lockVault() {
+      unlockedVault = null;
+      try { sessionStorage.removeItem(SESSION_STORAGE_KEY); } catch (e) {}
+      document.getElementById('passkey-input').value = '';
+      setPasskeyMsg('잠금 모드로 전환되었습니다.', '');
+      updateUnlockUI();
+    }
+
+    function focusPasskeyInput() {
+      closeModal();
+      const el = document.getElementById('passkey-input');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(function () { el.focus(); }, 250);
+      }
+    }
+
+    function setPlatformFilter(platform, btn) {
+      activePlatform = platform;
+      document.querySelectorAll('.chip-btn').forEach(function (b) { b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+      renderReports();
+    }
+
+    function renderStats() {
+      if (!catalogData) return;
+      const st = catalogData.stats || {};
+      document.getElementById('meta-updated').textContent = '자동 리서치 갱신: ' + (catalogData.updated_at || '-');
+      document.getElementById('stat-reports').textContent = (st.total_reports || 0) + '개 단지';
+      const avg = Number(st.avg_margin_man || 0);
+      document.getElementById('stat-avg-margin').textContent = (avg >= 0 ? '+' : '-') + (Math.abs(avg) / 10000).toFixed(2) + '억';
+      document.getElementById('stat-weekly').textContent = (st.weekly_issues_count || 0) + '호 발행';
+      document.getElementById('stat-cycle').textContent = catalogData.cycle || '-';
+      if (catalogData.disclaimer) {
+        document.getElementById('footer-disclaimer').textContent = catalogData.disclaimer;
+      }
+    }
+
+    function renderReports() {
+      const grid = document.getElementById('report-grid');
+      if (!catalogData) return;
+      const query = (document.getElementById('vault-search').value || '').trim().toLowerCase();
+      const sortMode = document.getElementById('vault-sort').value;
+
+      let items = (catalogData.cheongyak_teasers || []).slice();
+      if (activePlatform !== 'all') {
+        items = items.filter(function (it) {
+          return String(it.source_platform || '').indexOf(activePlatform) !== -1;
+        });
+      }
+      if (query) {
+        items = items.filter(function (it) {
+          const hay = (it.complex_name + ' ' + it.region + ' ' + it.source_platform).toLowerCase();
+          return hay.indexOf(query) !== -1;
+        });
+      }
+      items.sort(function (a, b) {
+        if (sortMode === 'pct_desc') return Number(b.margin_pct || 0) - Number(a.margin_pct || 0);
+        if (sortMode === 'cost_asc') return Number(a.total_cost_man || 0) - Number(b.total_cost_man || 0);
+        return Number(b.margin_man || 0) - Number(a.margin_man || 0);
+      });
+
+      if (!items.length) {
+        grid.innerHTML = '<p>조건에 맞는 청약 공고 리포트가 없습니다.</p>';
+        return;
+      }
+
+      grid.innerHTML = items.map(function (it) {
+        const margin = Number(it.margin_man || 0);
+        const sign = margin >= 0 ? '+' : '-';
+        const cls = margin >= 0 ? 'pos' : 'neg';
+        const isOpen = Boolean(unlockedVault || it.is_sample);
+        const badgeHtml = it.is_sample
+          ? '<span class="tag tag-sample">무료 체험 샘플 · 전체 공개</span>'
+          : (unlockedVault
+              ? '<span class="tag tag-sample">PRO 해제됨</span>'
+              : '<span class="tag tag-pro">PRO 심층 리포트</span>');
+
+        return (
+          '<article class="report-card">' +
+            '<div>' +
+              '<div class="report-meta-row">' +
+                '<span class="tag">' + esc(it.source_platform) + ' · 전용 ' + esc(it.area_sqm) + '㎡</span>' +
+                badgeHtml +
+              '</div>' +
+              '<h3 class="report-title">' + esc(it.complex_name) + '</h3>' +
+              '<p class="report-region">' + esc(it.region) + ' · 기준 ' + esc(it.notice_date || '-') + '</p>' +
+            '</div>' +
+            '<div class="kpi-row">' +
+              '<div><div class="kpi-cell-label">실질 총원가</div><div class="kpi-cell-val">' + fmtUk(it.total_cost_man) + '</div></div>' +
+              '<div><div class="kpi-cell-label">비교 실거래</div><div class="kpi-cell-val">' + fmtUk(it.comp_price_man) + '</div></div>' +
+              '<div><div class="kpi-cell-label">추정 안전마진</div><div class="kpi-cell-val ' + cls + '">' + sign + fmtUk(Math.abs(margin)) + ' (' + sign + Math.abs(Number(it.margin_pct || 0)).toFixed(1) + '%)</div></div>' +
+            '</div>' +
+            '<div class="card-actions">' +
+              '<button type="button" class="btn-primary" onclick="openReportModal(\'' + esc(it.slug) + '\')">' +
+                (isOpen ? '심층 리포트 전체 보기' : '자금흐름·금리 분석 열기') +
+              '</button>' +
+              '<a href="' + esc(it.preset_url) + '" target="_blank" rel="noopener noreferrer" class="btn-secondary">내 조건 대입 계산</a>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+    }
+
+    function openFreeSample() {
+      if (!catalogData || !catalogData.free_sample || !catalogData.free_sample.teaser) return;
+      openReportModal(catalogData.free_sample.teaser.slug);
+    }
+
+    function openReportModal(slug) {
+      if (!catalogData) return;
+      const teaser = (catalogData.cheongyak_teasers || []).find(function (x) { return x.slug === slug; });
+      if (!teaser) return;
+
+      let proDetail = null;
+      if (unlockedVault && unlockedVault.cheongyak_pro && unlockedVault.cheongyak_pro[slug]) {
+        proDetail = unlockedVault.cheongyak_pro[slug];
+      } else if (catalogData.free_sample && catalogData.free_sample.teaser && catalogData.free_sample.teaser.slug === slug) {
+        proDetail = catalogData.free_sample.premium;
+      }
+
+      document.getElementById('modal-badges').innerHTML =
+        '<span class="tag">' + esc(teaser.source_platform) + '</span>' +
+        (proDetail ? '<span class="tag tag-sample">심층 분석 열람 가능</span>' : '<span class="tag tag-pro">PRO 구독 전용 구간 포함</span>');
+      document.getElementById('modal-title').textContent = teaser.complex_name + ' (전용 ' + teaser.area_sqm + '㎡)';
+      document.getElementById('modal-sub').textContent = teaser.region + ' · 청약 일정: ' + (teaser.subscription_date || '공고문 확인');
+
+      const margin = Number(teaser.margin_man || 0);
+      const sign = margin >= 0 ? '+' : '-';
+
+      let html =
+        '<h3 style="font-size:1rem; margin-bottom:10px;">1. [무료 요약] 실질 취득원가 및 시세 괴리</h3>' +
+        '<table class="data-table">' +
+          '<thead><tr><th>핵심 지표</th><th class="num">산출 수치</th><th>비고</th></tr></thead>' +
+          '<tbody>' +
+            '<tr><td>공고 분양가</td><td class="num"><strong>' + fmtMan(teaser.sale_price_man) + '</strong> (' + fmtUk(teaser.sale_price_man) + ')</td><td>모집공고 기준</td></tr>' +
+            '<tr><td>발코니 확장·필수 옵션 추정</td><td class="num">' + fmtMan(teaser.option_est_man) + '</td><td>타입별 상이</td></tr>' +
+            '<tr><td>1주택 누진 취득세·교육세·농특세</td><td class="num">' + fmtMan(teaser.tax_total_man) + ' (' + esc(teaser.tax_effective_pct) + '%)</td><td>2026 세율 적용</td></tr>' +
+            '<tr><td><strong>실질 총 취득원가</strong></td><td class="num"><strong>' + fmtMan(teaser.total_cost_man) + ' (' + fmtUk(teaser.total_cost_man) + ')</strong></td><td>분양가+옵션+취득세</td></tr>' +
+            '<tr><td>인근 비교 실거래가</td><td class="num">' + fmtMan(teaser.comp_price_man) + ' (' + fmtUk(teaser.comp_price_man) + ')</td><td>' + esc(teaser.comp_note) + '</td></tr>' +
+            '<tr><td><strong>추정 안전마진</strong></td><td class="num"><strong>' + sign + fmtMan(Math.abs(margin)) + ' (' + sign + Math.abs(Number(teaser.margin_pct || 0)).toFixed(1) + '%)</strong></td><td>총 취득원가 대비</td></tr>' +
+          '</tbody>' +
+        '</table>';
+
+      if (proDetail) {
+        const cfRows = (proDetail.cashflow_stages || []).map(function (st) {
+          const strong = st.highlight ? ' style="background:#eff6ff; font-weight:700;"' : '';
+          return '<tr' + strong + '><td>' + esc(st.stage) + '</td><td class="num">' + fmtMan(st.amount_man) + '</td><td>' + esc(st.nature) + '</td><td>' + esc(st.note) + '</td></tr>';
+        }).join('');
+
+        const rateRows = (proDetail.rate_matrix || []).map(function (rm) {
+          return '<tr><td>' + esc(rm.scenario) + '</td><td class="num">월 ' + nf.format(Math.round(rm.monthly_pmt_30y_man)) + '만 원</td><td class="num">연 ' + nf.format(Math.round(rm.annual_pmt_30y_man)) + '만 원</td></tr>';
+        }).join('');
+
+        const checks = (proDetail.risk_checklist || []).map(function (c) {
+          return '<li>' + esc(c) + '</li>';
+        }).join('');
+
+        html +=
+          '<h3 style="font-size:1rem; margin:22px 0 10px;">2. [PRO 심층] 계약금 · 중도금 · 잔금 단계별 현금흐름표 (보유현금 ' + fmtMan(proDetail.assumed_cash_man) + ' 기준)</h3>' +
+          '<table class="data-table">' +
+            '<thead><tr><th>자금 단계</th><th class="num">산출 금액</th><th>조달 성격</th><th>체크포인트</th></tr></thead>' +
+            '<tbody>' + cfRows + '</tbody>' +
+          '</table>' +
+          '<h3 style="font-size:1rem; margin:22px 0 10px;">3. [PRO 심층] 입주 시점 금리 스트레스 30년 월 원리금 매트릭스</h3>' +
+          '<p style="margin:0 0 8px; font-size:0.8125rem; color:#475569;">추정 LTV ' + esc(proDetail.ltv_est_pct) + '% · 스트레스 5.7% 기준 DSR 40% 최소 필요 연봉 약 <strong>' + fmtMan(proDetail.required_income_dsr40_man) + '</strong></p>' +
+          '<table class="data-table">' +
+            '<thead><tr><th>금리 시나리오</th><th class="num">월 원리금 (30년)</th><th class="num">연 원리금 합계</th></tr></thead>' +
+            '<tbody>' + rateRows + '</tbody>' +
+          '</table>' +
+          '<h3 style="font-size:1rem; margin:22px 0 8px;">4. [PRO 심층] 규제 및 리스크 최종 체크리스트</h3>' +
+          '<p style="margin:0 0 6px; font-size:0.8125rem;"><strong>전매제한:</strong> ' + esc((proDetail.regulations || {}).resale_limit) + ' · <strong>실거주 의무:</strong> ' + esc((proDetail.regulations || {}).residence_duty) + '</p>' +
+          '<ul class="checklist">' + checks + '</ul>';
+      } else {
+        html +=
+          '<div class="pro-lock-box">' +
+            '<h3>PRO 멤버십 전용 심층 분석 구간이 잠겨 있습니다</h3>' +
+            '<p>이 단지의 ① 계약·중도·잔금 단계별 필요 현금표, ② 금리 +1.5%p 스트레스 월 원리금 및 DSR 40% 필요 연봉, ③ 전매·거주의무 리스크 체크리스트는 AES-256-GCM 암호화 볼트에 보관되어 있습니다.</p>' +
+            '<div style="display:flex; flex-wrap:wrap; gap:8px;">' +
+              '<button type="button" class="btn-primary" onclick="focusPasskeyInput()">PRO 패스키 입력해 즉시 열기</button>' +
+              '<a href="#pricing" class="btn-secondary" onclick="closeModal()">월 ₩5,900 구독 안내</a>' +
+            '</div>' +
+          '</div>' +
+          '<div class="blurred-preview" aria-hidden="true" style="margin-top:16px;">' +
+            '<table class="data-table">' +
+              '<thead><tr><th>자금 단계</th><th class="num">산출 금액</th><th>조달 성격</th></tr></thead>' +
+              '<tbody>' +
+                '<tr><td>① 당첨 직후 계약금</td><td class="num">8,500만 원</td><td>100% 현금 필수</td></tr>' +
+                '<tr><td>② 중도금 자납분</td><td class="num">8,500만 원</td><td>초기 현금 관문</td></tr>' +
+                '<tr><td>③ 스트레스 5.7% 월 원리금</td><td class="num">월 340만 원</td><td>DSR 40% 역산</td></tr>' +
+              '</tbody>' +
+            '</table>' +
+          '</div>';
+      }
+
+      html +=
+        '<div style="margin-top:20px; display:flex; flex-wrap:wrap; gap:8px;" class="no-print">' +
+          '<a href="' + esc(teaser.preset_url) + '" target="_blank" rel="noopener noreferrer" class="btn-secondary">Valus Lab 계산기에서 내 보유현금 직접 대입 →</a>' +
+        '</div>' +
+        '<p style="margin:16px 0 0; font-size:0.8125rem; color:#64748b;">' + esc(catalogData.disclaimer || '') + '</p>';
+
+      document.getElementById('modal-body').innerHTML = html;
+      document.getElementById('modal-print-btn').style.display = proDetail ? 'inline-block' : 'none';
+      document.getElementById('report-modal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('report-modal').classList.remove('open');
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target && e.target.id === 'report-modal') closeModal();
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    function renderWeekly() {
+      const container = document.getElementById('weekly-container');
+      if (!catalogData || !(catalogData.weekly_teasers || []).length) {
+        container.innerHTML = '<p>발행된 위클리 브리핑이 아직 없습니다.</p>';
+        return;
+      }
+      const latest = catalogData.weekly_teasers[0];
+      const proIssue = unlockedVault && unlockedVault.weekly_pro ? unlockedVault.weekly_pro[latest.issue_id] : null;
+
+      let html =
+        '<article class="weekly-card">' +
+          '<div class="report-meta-row">' +
+            '<span class="tag">' + esc(latest.issue_label) + ' · 발행 ' + esc(latest.published_at) + '</span>' +
+            (proIssue ? '<span class="tag tag-sample">PRO 전문 열람 중</span>' : '<span class="tag tag-pro">무료 요약 + PRO 심층</span>') +
+          '</div>' +
+          '<h3 style="font-size:1.25rem; margin-top:10px;">' + esc(latest.title) + '</h3>' +
+          '<p style="margin:10px 0 0;">' + esc(latest.summary) + '</p>' +
+          '<div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;">' +
+            (latest.category_mix || []).map(function (c) { return '<span class="tag" style="background:#f1f5f9; color:#334155;">' + esc(c) + '</span>'; }).join('') +
+          '</div>';
+
+      if (proIssue) {
+        const rankRows = (proIssue.top_margin_ranking || []).map(function (r) {
+          return '<tr><td><strong>' + r.rank + '위</strong></td><td>' + esc(r.complex_name) + '</td><td class="num">' + r.total_cost_uk.toFixed(2) + '억</td><td class="num"><strong>' + (r.margin_uk >= 0 ? '+' : '') + r.margin_uk.toFixed(2) + '억 (' + (r.margin_pct >= 0 ? '+' : '') + r.margin_pct.toFixed(1) + '%)</strong></td><td class="num">' + r.upfront_cash_uk.toFixed(2) + '억</td></tr>';
+        }).join('');
+
+        const actions = (proIssue.lane_action_board || []).map(function (a) {
+          return '<li style="margin-bottom:10px;"><strong>[' + esc(a.category) + ']</strong> ' + esc(a.headline) + '<br/><span style="color:#475569; font-size:0.8125rem;">체크포인트: ' + esc(a.action) + ' · <a href="' + esc(a.tool_url) + '" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8; text-decoration:underline;">' + esc(a.tool_label) + ' →</a></span></li>';
+        }).join('');
+
+        const checks = (proIssue.weekly_defense_checklist || []).map(function (c) {
+          return '<li>' + esc(c) + '</li>';
+        }).join('');
+
+        html +=
+          '<div class="weekly-grid">' +
+            '<div>' +
+              '<h3 style="font-size:1rem; margin-bottom:10px;">이번 주 청약 안전마진 & 초기현금 TOP 순위</h3>' +
+              '<table class="data-table">' +
+                '<thead><tr><th>순위</th><th>단지명</th><th class="num">총원가</th><th class="num">안전마진</th><th class="num">초기현금</th></tr></thead>' +
+                '<tbody>' + rankRows + '</tbody>' +
+              '</table>' +
+            '</div>' +
+            '<div>' +
+              '<h3 style="font-size:1rem; margin-bottom:10px;">주간 자금 방어 체크리스트 5항목</h3>' +
+              '<ul class="checklist">' + checks + '</ul>' +
+            '</div>' +
+          '</div>' +
+          '<h3 style="font-size:1rem; margin:22px 0 8px;">분야별 핵심 브리핑 & Valus Lab 실행 보드</h3>' +
+          '<ul style="padding-left:18px; margin:0;">' + actions + '</ul>';
+      } else {
+        html +=
+          '<div class="pro-lock-box">' +
+            '<h3>이번 주 TOP 랭킹 · 분야별 행동 보드 · 방어 체크리스트 (PRO 전용)</h3>' +
+            '<p>무료 미리보기: ' + esc((latest.top_teaser || []).join(' · ')) + '</p>' +
+            '<button type="button" class="btn-primary" onclick="focusPasskeyInput()">PRO 패스키로 위클리 전문 열기</button>' +
+          '</div>';
+      }
+
+      html += '</article>';
+      container.innerHTML = html;
+    }
+
+    function openStoreOrGuide(storeKey, label) {
+      const url = STORE_URLS[storeKey];
+      if (url && /^https?:\/\//.test(url)) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      if (storeKey === 'proMonthly' || storeKey === 'proAnnual' || storeKey === 'nepeucon') {
+        alert(label + ' 결제 페이지가 곧 오픈됩니다.\n지금은 상단 "무료 체험 샘플 1편 전체 보기"와 무료 6종 계산기를 바로 이용해 보실 수 있으며, 오픈 소식은 스레드 @valus.insight에서 가장 먼저 안내됩니다.');
+      } else {
+        alert(label + ' 스토어 링크를 연결 중입니다.\nVALUS PRO 멤버십 오픈 시 4종 엑셀 툴킷이 함께 제공됩니다.');
+      }
+    }
+
+    function renderToolkits() {
+      const grid = document.getElementById('toolkit-grid');
+      if (!catalogData) return;
+      const benefitNote = unlockedVault && unlockedVault.member_benefits ? unlockedVault.member_benefits.delivery_guide : '';
+      grid.innerHTML = (catalogData.toolkits || []).map(function (tk) {
+        const hasUrl = Boolean(STORE_URLS[tk.id] && /^https?:\/\//.test(STORE_URLS[tk.id]));
+        const btnText = unlockedVault
+          ? 'PRO 구독자 수령 안내 보기'
+          : (hasUrl ? '단건 구매 바로가기 →' : '단건 스토어 준비중 (PRO 포함)');
+        return (
+          '<article class="toolkit-card">' +
+            '<div>' +
+              '<div class="toolkit-price">' + esc(tk.badge) + ' · 단건 ₩' + nf.format(tk.price_krw) + '</div>' +
+              '<h3>' + esc(tk.title) + '</h3>' +
+              '<p>' + esc(tk.desc) + '</p>' +
+              '<div class="toolkit-specs">' + esc(tk.specs) + ' · 갱신 ' + esc(tk.updated_at) + '</div>' +
+            '</div>' +
+            '<div>' +
+              (unlockedVault ? '<p style="font-size:0.8125rem; color:#86efac; margin:0 0 10px;">✓ ' + esc(benefitNote) + '</p>' : '') +
+              '<button type="button" class="' + (hasUrl ? 'btn-primary' : 'btn-gold') + '" style="width:100%;" onclick="openStoreOrGuide(\'' + esc(tk.id) + '\', \'' + esc(tk.title) + '\')">' + btnText + '</button>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+    }
+
+    function renderPricing() {
+      const grid = document.getElementById('pricing-grid');
+      if (!catalogData) return;
+      grid.innerHTML = (catalogData.plans || []).map(function (p) {
+        const hasUrl = Boolean(p.store_key && STORE_URLS[p.store_key] && /^https?:\/\//.test(STORE_URLS[p.store_key]));
+        const actionHtml = !p.store_key
+          ? '<a href="../" class="btn-secondary" style="width:100%;">' + esc(p.cta_label) + '</a>'
+          : '<button type="button" class="' + (p.highlight ? 'btn-primary' : 'btn-secondary') + '" style="width:100%;" onclick="openStoreOrGuide(\'' + esc(p.store_key) + '\', \'' + esc(p.name) + '\')">' +
+              (hasUrl ? esc(p.cta_label) + ' →' : esc(p.cta_label)) +
+            '</button>';
+
+        return (
+          '<article class="plan-card' + (p.highlight ? ' featured' : '') + '">' +
+            '<div>' +
+              '<div class="report-meta-row">' +
+                '<h3 style="font-size:1.125rem;">' + esc(p.name) + '</h3>' +
+                (p.badge ? '<span class="tag ' + (p.highlight ? '' : 'tag-pro') + '">' + esc(p.badge) + '</span>' : '') +
+              '</div>' +
+              '<div class="plan-price">' + esc(p.price_label) + '</div>' +
+              '<div class="plan-period">' + esc(p.period) + '</div>' +
+              '<ul class="plan-features">' +
+                (p.features || []).map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') +
+              '</ul>' +
+            '</div>' +
+            '<div>' + actionHtml + '</div>' +
+          '</article>'
+        );
+      }).join('');
+    }
+
+    async function initPortal() {
+      try {
+        const res = await fetch('./catalog.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('카탈로그 로드 실패');
+        catalogData = await res.json();
+        renderStats();
+        renderPricing();
+        renderReports();
+        renderWeekly();
+        renderToolkits();
+
+        // 세션에 저장된 패스키가 있으면 자동 복원
+        try {
+          const saved = sessionStorage.getItem(SESSION_STORAGE_KEY);
+          if (saved) {
+            document.getElementById('passkey-input').value = saved;
+            unlockedVault = await decryptVaultWithPasskey(saved);
+            updateUnlockUI();
+          }
+        } catch (e) {
+          unlockedVault = null;
+        }
+      } catch (err) {
+        document.getElementById('report-grid').innerHTML =
+          '<p>데이터를 불러오는 중 오류가 발생했습니다. 페이지를 새로고침해 주세요.</p>';
+      }
+    }
+
+    initPortal();
+  </script>
+</body>
+</html>
