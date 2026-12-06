@@ -6877,6 +6877,61 @@
         bottom: 12px !important;
       }
     }
+    /* v31.0 거시·청약 D-Day 스트립 & 5대 자산 통합 포트폴리오 진단 */
+    .valus-dday-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 0 14px;
+      margin-bottom: 6px;
+    }
+    .valus-dday-strip::-webkit-scrollbar { display: none; }
+    .valus-dday-pill {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid #e5e8eb;
+      background: #ffffff;
+      color: #191f28;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+    .valus-dday-pill:hover { background: #f2f4f6; border-color: #3182f6; transform: translateY(-1px); }
+    .valus-dday-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      background: #3182f6;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+    .valus-dday-tag.is-urgent { background: #f04452; }
+    .valus-dday-tag.is-macro { background: #03c75a; }
+    .port-input-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .asset-tool-grid > *,
+    .port-input-grid > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+    @media (max-width: 640px) {
+      .port-input-grid { grid-template-columns: 1fr; }
+    }
     /* v23.0 5대 스킬 통합 최적화 (web-design-guidelines · animate · web-perf · cro · pricing) */
     :root {
       --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -11548,11 +11603,45 @@
           renderFxVisualCharts();
         }
       } else {
-        if (kickEl) kickEl.textContent = 'GLOBAL MACRO · FX · COMMODITIES';
-        if (titleEl) titleEl.textContent = '글로벌 4대 거시 방향성 종합 브리핑';
-        if (subEl) subEl.textContent = '원/달러 환율, 미 연준(FRED) 금리·유동성, 글로벌 핵심 시나리오를 한눈에 비교합니다.';
-        if (hintEl) hintEl.textContent = '글로벌 거시 집중 뷰 · 한국·미국·환율·비트코인';
-        if (toolEl) toolEl.innerHTML = '';
+        if (kickEl) kickEl.textContent = 'GLOBAL MACRO · FX · PORTFOLIO STRESS';
+        if (titleEl) titleEl.textContent = '글로벌 거시 일정 · 5대 자산 통합 진단';
+        if (subEl) subEl.textContent = '주요 청약·FOMC·CPI D-Day 일정과 부동산·한미 주식·비트코인·현금 통합 포트폴리오 거시 충격을 10초 만에 점검합니다.';
+        if (hintEl) hintEl.textContent = '글로벌 거시 종합 뷰 · D-Day 캘린더 · 5대 자산 스트레스 테스트';
+        if (toolEl) {
+          var ddayHtml = typeof buildValusDdayStripHtml === 'function' ? buildValusDdayStripHtml() : '';
+          var savedPort = typeof loadValusPortfolio === 'function' ? loadValusPortfolio() : { re: 30000, kr: 5000, us: 8000, btc: 2000, cash: 5000 };
+          toolEl.innerHTML =
+            ddayHtml +
+            '<div class="asset-tool-card">' +
+              '<div class="asset-tool-head">' +
+                '<h3 class="asset-tool-title">내 5대 자산 통합 비중 · 거시 충격(환율·조정) 스트레스 진단</h3>' +
+                '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+                  '<button type="button" class="asset-preset-btn" onclick="applyPortPreset(\'balanced\')">30대 실거주 균형</button>' +
+                  '<button type="button" class="asset-preset-btn" onclick="applyPortPreset(\'global\')">미국주식·현금 중심</button>' +
+                  '<button type="button" class="fx-jump-inline" onclick="syncPortFromProfile()">내 자금 프로필 현금 불러오기</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="asset-tool-grid">' +
+                '<div class="asset-tool-inputs">' +
+                  '<div class="port-input-grid">' +
+                    '<div class="asset-field"><label for="port-re"><span>🏢 부동산 순자산 (만원)</span></label><input type="number" id="port-re" value="' + savedPort.re + '" min="0" step="1000" inputmode="numeric" oninput="calcValusPortfolio()" /></div>' +
+                    '<div class="asset-field"><label for="port-kr"><span>🇰🇷 한국주식·ETF (만원)</span></label><input type="number" id="port-kr" value="' + savedPort.kr + '" min="0" step="500" inputmode="numeric" oninput="calcValusPortfolio()" /></div>' +
+                    '<div class="asset-field"><label for="port-us"><span>🇺🇸 미국주식·달러 (만원)</span></label><input type="number" id="port-us" value="' + savedPort.us + '" min="0" step="500" inputmode="numeric" oninput="calcValusPortfolio()" /></div>' +
+                    '<div class="asset-field"><label for="port-btc"><span>₿ 비트코인·크립토 (만원)</span></label><input type="number" id="port-btc" value="' + savedPort.btc + '" min="0" step="100" inputmode="numeric" oninput="calcValusPortfolio()" /></div>' +
+                    '<div class="asset-field" style="grid-column:1/-1;"><label for="port-cash"><span>💵 원화 현금·예적금·파킹 (만원)</span></label><input type="number" id="port-cash" value="' + savedPort.cash + '" min="0" step="500" inputmode="numeric" oninput="calcValusPortfolio()" /></div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="asset-tool-output">' +
+                  '<div class="asset-out-cell primary"><div class="asset-out-k">총 순자산 · 외화(달러+BTC) 비중</div><div class="asset-out-v" id="port-out-total">-</div></div>' +
+                  '<div class="asset-out-cell"><div class="asset-out-k">증시·코인 -20% 동반 조정 시 순자산</div><div class="asset-out-v" id="port-out-crash">-</div></div>' +
+                  '<div class="asset-out-cell"><div class="asset-out-k">원/달러 환율 -10% 하락 시 평가 변화</div><div class="asset-out-v" id="port-out-fx">-</div></div>' +
+                  '<div class="kr-isa-chart-wrap" style="height:170px;"><canvas id="chart-port-donut" aria-label="5대 자산 통합 비중 도넛 차트"></canvas></div>' +
+                  '<p class="asset-out-note" id="port-out-note"></p>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+          calcValusPortfolio();
+        }
       }
     }
 
@@ -12740,9 +12829,9 @@
         const btn = document.querySelector('.brief-filter-btn[data-lane="cheongyak_lh"]');
         setBriefLane('cheongyak_lh', btn);
       } else if (key === 'kr' || key === 'us' || key === 'fx' || key === 'btc' || key === 'macro') {
-        const navKey = key === 'macro' ? 'kr' : key;
+        const navKey = key;
         switchView('macro', navKey);
-        const secId = key === 'macro' ? 'kr' : key;
+        const secId = key;
         const btn = document.querySelector('.macro-tab-btn[data-sector="' + secId + '"]');
         setMacroSector(secId, btn);
       } else if (key === 'calc' || key === 'sim') {
@@ -15595,12 +15684,16 @@
       document.getElementById('md-platform').textContent = '주요 대장 아파트 · ' + ap.tier + '급지' + (ap.is_free_sample ? ' · 무료 샘플' : (full ? ' · PRO 해제됨' : ' · PRO 전용'));
       document.getElementById('md-name').textContent = ap.name + ' (전용 ' + ap.area_sqm + '㎡)';
       document.getElementById('md-region').textContent = ap.region + (full ? (' · ' + full.built_year + '년 입주 · ' + full.source) : ' · 국토부 실거래가 신고 기준');
-      document.getElementById('md-k1').textContent = '대표 실거래가';
-      document.getElementById('md-k2').textContent = '최근 거래 구간';
+      document.getElementById('md-k1').textContent = '대표 실거래가 · 평당가';
+      document.getElementById('md-k2').textContent = '추정 전세가 · 거래구간';
       document.getElementById('md-k3').textContent = '기준일 · 면적';
       document.getElementById('md-k4').textContent = '단지 규모 · 급지';
 
-      document.getElementById('md-sale').textContent = Number(ap.price_uk).toFixed(1) + '억 원';
+      var perPyManD = Math.round((Number(ap.price_uk || 0) * 10000) / Math.max(10, Number(ap.pyeong || 34)));
+      var perPyLblD = perPyManD >= 10000 ? ((perPyManD / 10000).toFixed(2) + '억/평') : (perPyManD.toLocaleString('ko-KR') + '만/평');
+      var jRatioD = typeof estimateJeonseRatioForApt === 'function' ? estimateJeonseRatioForApt(ap) : 0.54;
+      var jPriceD = (Number(ap.price_uk || 0) * jRatioD).toFixed(1);
+      document.getElementById('md-sale').textContent = Number(ap.price_uk).toFixed(1) + '억 (' + perPyLblD + ')';
       var mBox = document.getElementById('md-margin-box');
       if (mBox) { mBox.classList.remove('warn'); mBox.classList.add('highlight'); }
 
@@ -15608,7 +15701,7 @@
       var primaryBtn = document.getElementById('md-primary-btn');
 
       if (full) {
-        document.getElementById('md-cost').textContent = full.price_band;
+        document.getElementById('md-cost').textContent = '전세 ~' + jPriceD + '억 (' + Math.round(jRatioD * 100) + '%) · ' + full.price_band;
         document.getElementById('md-comp').textContent = full.deal_date + ' · ' + ap.pyeong + '평(' + ap.area_sqm + '㎡)';
         document.getElementById('md-margin').textContent = fmt(full.units) + '세대 · ' + ap.tier + '급지';
         document.getElementById('md-note').textContent = full.transit_note + ' (빌라·오피스텔을 제외하고 대표 대단지 아파트만 선별 표시합니다.)';
@@ -17491,6 +17584,150 @@
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape' && hgnMeasureActive) toggleHgnMeasureMode(false);
     });
+
+    // =========================================================================
+    // v31.0 주요 거시·청약 D-Day 캘린더 & 5대 자산 통합 포트폴리오 스트레스 진단기
+    // =========================================================================
+    var PORT_STORAGE_KEY = 'valus_portfolio_v1';
+    var portDonutInst = null;
+
+    function buildValusDdayStripHtml() {
+      var events = [
+        { date: '2026-12-07', title: 'LH 병점역 서해그랑블 접수', kind: 're', cat: 'map' },
+        { date: '2026-12-09', title: '인천 계양 무순위 366세대', kind: 're', cat: 'map' },
+        { date: '2026-12-10', title: '미 11월 CPI 물가 발표', kind: 'macro', cat: 'us' },
+        { date: '2026-12-16', title: '미 연준 FOMC 금리 결정', kind: 'macro', cat: 'us' },
+        { date: '2026-12-17', title: '디에이치 반포124 본공고 예정', kind: 're', cat: 'map' },
+        { date: '2026-12-18', title: '일본은행(BOJ) 금리 회의', kind: 'macro', cat: 'fx' }
+      ];
+      var today = new Date();
+      var baseMs = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
+      var pills = events.map(function (ev) {
+        var p = ev.date.split('-');
+        var evMs = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])).getTime();
+        var diff = Math.round((evMs - baseMs) / 86400000);
+        var dTxt = diff === 0 ? 'D-Day' : (diff > 0 ? ('D-' + diff) : ('D+' + Math.abs(diff)));
+        var cls = diff >= 0 && diff <= 2 ? 'is-urgent' : (ev.kind === 'macro' ? 'is-macro' : '');
+        return '<button type="button" class="valus-dday-pill" onclick="jumpToCategory(\'' + ev.cat + '\')">' +
+          '<span class="valus-dday-tag ' + cls + '">' + escapeHtml(dTxt) + '</span>' +
+          '<span>' + escapeHtml(ev.title) + ' (' + ev.date.slice(5).replace('-', '/') + ')</span>' +
+        '</button>';
+      }).join('');
+      return '<div class="valus-dday-strip" id="valus-dday-strip" role="region" aria-label="주요 청약 및 글로벌 거시 D-Day 일정">' + pills + '</div>';
+    }
+
+    function loadValusPortfolio() {
+      try {
+        var raw = window.localStorage.getItem(PORT_STORAGE_KEY);
+        if (raw) {
+          var o = JSON.parse(raw);
+          if (o && typeof o === 'object') {
+            return {
+              re: Math.max(0, Number(o.re) || 0),
+              kr: Math.max(0, Number(o.kr) || 0),
+              us: Math.max(0, Number(o.us) || 0),
+              btc: Math.max(0, Number(o.btc) || 0),
+              cash: Math.max(0, Number(o.cash) || 0)
+            };
+          }
+        }
+      } catch (e) {}
+      return { re: 30000, kr: 5000, us: 8000, btc: 2000, cash: 5000 };
+    }
+
+    function applyPortPreset(key) {
+      var p = key === 'global'
+        ? { re: 10000, kr: 4000, us: 22000, btc: 4000, cash: 10000 }
+        : { re: 35000, kr: 4000, us: 8000, btc: 2000, cash: 6000 };
+      ['re', 'kr', 'us', 'btc', 'cash'].forEach(function (k) {
+        var el = document.getElementById('port-' + k);
+        if (el) el.value = String(p[k]);
+      });
+      calcValusPortfolio();
+    }
+
+    function syncPortFromProfile() {
+      try {
+        var raw = window.localStorage.getItem('valus_user_finance_profile_v1');
+        var prof = raw ? JSON.parse(raw) : null;
+        if (prof && Number(prof.cashMan) >= 0) {
+          var cEl = document.getElementById('port-cash');
+          if (cEl) cEl.value = String(Math.round(Number(prof.cashMan)));
+          calcValusPortfolio();
+          if (typeof showValusToast === 'function') showValusToast('내 자금 프로필 보유 현금(' + fmt(prof.cashMan) + '만원)을 반영했습니다.');
+          return;
+        }
+      } catch (e) {}
+      if (typeof showValusToast === 'function') showValusToast('지도 탭에서 [내 자금 프로필]을 먼저 저장하면 현금을 자동 불러올 수 있어요.');
+    }
+
+    function calcValusPortfolio() {
+      var re = Math.max(0, Number((document.getElementById('port-re') || {}).value) || 0);
+      var kr = Math.max(0, Number((document.getElementById('port-kr') || {}).value) || 0);
+      var us = Math.max(0, Number((document.getElementById('port-us') || {}).value) || 0);
+      var btc = Math.max(0, Number((document.getElementById('port-btc') || {}).value) || 0);
+      var cash = Math.max(0, Number((document.getElementById('port-cash') || {}).value) || 0);
+      try {
+        window.localStorage.setItem(PORT_STORAGE_KEY, JSON.stringify({ re: re, kr: kr, us: us, btc: btc, cash: cash }));
+      } catch (e) {}
+
+      var total = re + kr + us + btc + cash;
+      var fxExposed = us + btc;
+      var fxPct = total > 0 ? Math.round((fxExposed / total) * 100) : 0;
+      var cashPct = total > 0 ? Math.round((cash / total) * 100) : 0;
+      var rePct = total > 0 ? Math.round((re / total) * 100) : 0;
+      var riskDrop = Math.round((kr + us + btc) * 0.20);
+      var afterCrash = Math.max(0, total - riskDrop);
+      var fxDrop10 = Math.round(fxExposed * 0.10);
+
+      var tEl = document.getElementById('port-out-total');
+      var cEl = document.getElementById('port-out-crash');
+      var fEl = document.getElementById('port-out-fx');
+      var nEl = document.getElementById('port-out-note');
+      if (tEl) tEl.textContent = (total / 10000).toFixed(2) + '억 (외화 ' + fxPct + '% · 현금 ' + cashPct + '%)';
+      if (cEl) cEl.textContent = (afterCrash / 10000).toFixed(2) + '억 (-' + fmt(riskDrop) + '만)';
+      if (fEl) fEl.textContent = '-' + fmt(fxDrop10) + '만원 (외화 ' + fmt(fxExposed) + '만 기준)';
+      if (nEl) {
+        var diag = rePct >= 75
+          ? '부동산 집중도(' + rePct + '%)가 높은 구조입니다. 금리 변동·환금성 대비 현금 쿠션(현재 ' + cashPct + '%)을 함께 점검하세요.'
+          : (cashPct < 10
+            ? '현금 비중(' + cashPct + '%)이 10% 미만으로 조정장 대응 여력이 빠듯할 수 있습니다.'
+            : '원화·외화(' + fxPct + '%) 및 현금 쿠션(' + cashPct + '%) 균형이 양호한 구간입니다.');
+        nEl.textContent = diag + ' (브라우저 로컬 계산 · 투자 권유 0%)';
+      }
+      renderValusPortDonut([re, kr, us, btc, cash]);
+    }
+
+    function renderValusPortDonut(vals, retry) {
+      var canvas = document.getElementById('chart-port-donut');
+      if (!canvas) return;
+      if (typeof Chart === 'undefined') {
+        if ((retry || 0) < 6) setTimeout(function () { renderValusPortDonut(vals, (retry || 0) + 1); }, 200);
+        return;
+      }
+      if (portDonutInst) { try { portDonutInst.destroy(); } catch (e) {} }
+      portDonutInst = new Chart(canvas.getContext('2d'), {
+        type: 'doughnut',
+        data: {
+          labels: ['부동산', '한국주식', '미국주식', '비트코인', '현금'],
+          datasets: [{
+            data: vals,
+            backgroundColor: ['#3182f6', '#03c75a', '#6366f1', '#f59e0b', '#94a3b8'],
+            borderWidth: 2,
+            borderColor: '#ffffff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '62%',
+          plugins: {
+            legend: { position: 'right', labels: { boxWidth: 10, font: { size: 11, weight: '700' }, color: '#333d4b' } },
+            tooltip: { callbacks: { label: function (c) { return ' ' + c.label + ': ' + Number(c.parsed).toLocaleString('ko-KR') + '만원'; } } }
+          }
+        }
+      });
+    }
 
     function toggleMobileSheetFav() {
       toggleCurrentItemFavorite();
