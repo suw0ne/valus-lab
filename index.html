@@ -4312,8 +4312,32 @@
       .tier-ladder-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .tier-compare-shell { grid-template-columns: 1fr; }
     }
+    @media (max-width: 768px) {
+      /* v9.5 토스식 모바일 단일 내비게이션: 하단 5탭 바 사용 시 상단 중복 칩 바 숨김 (+52px 여유 확보) */
+      .mobile-cat-bar { display: none !important; }
+      /* 5대 급지 카드 모바일 가로 스와이프 캐러셀 (세로 스크롤 600px+ 절감) */
+      .tier-ladder-grid {
+        display: flex !important;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 10px;
+        padding-bottom: 6px;
+        scrollbar-width: none;
+      }
+      .tier-ladder-grid::-webkit-scrollbar { display: none; }
+      .tier-ladder-grid .tier-card {
+        flex: 0 0 218px;
+        scroll-snap-align: start;
+      }
+    }
     @media (max-width: 640px) {
-      .tier-ladder-grid, .tier-inputs-dual { grid-template-columns: 1fr; }
+      .tier-inputs-dual { grid-template-columns: 1fr; }
+    }
+    /* PC 와이드 호흡 최적화 (toss.im 1120px 리듬) */
+    @media (min-width: 1024px) {
+      .slide-inner { max-width: 1120px; }
+      .header-inner { max-width: 1120px; }
+      .cover-stage { padding-top: 24px; }
     }
     @media print {
       .toss-bottom-nav { display: none !important; }
@@ -4343,12 +4367,8 @@
           <li><a href="?cat=radar" data-cat="radar" onclick="jumpToCategory('radar', event)">급지역전</a></li>
           <li><a href="?cat=map" data-cat="map" onclick="jumpToCategory('map', event)">지도</a></li>
           <li><a href="?cat=realestate" data-cat="realestate" onclick="jumpToCategory('realestate', event)">부동산·청약</a></li>
-          <li><a href="?cat=kr" data-cat="kr" onclick="jumpToCategory('kr', event)">한국경제</a></li>
-          <li><a href="?cat=us" data-cat="us" onclick="jumpToCategory('us', event)">미국경제</a></li>
-          <li><a href="?cat=fx" data-cat="fx" onclick="jumpToCategory('fx', event)">환율·BTC</a></li>
+          <li><a href="?cat=kr" data-cat="macro" onclick="jumpToCategory('kr', event)">경제·거시</a></li>
           <li><a href="?cat=calc" data-cat="calc" onclick="jumpToCategory('calc', event)">계산기</a></li>
-          <li><a href="?cat=guide" data-cat="guide" onclick="jumpToCategory('guide', event)">툴킷·FAQ</a></li>
-          <li><a href="./pro/" style="background:#03c75a; color:#ffffff; padding:5px 11px; border-radius:999px; font-weight:800; font-size:0.8rem;">N 네프콘</a></li>
         </ul>
       </nav>
       <div class="header-tools">
@@ -4358,8 +4378,8 @@
           <span class="cmd-kbd">Ctrl K</span>
         </button>
         <button type="button" class="font-toggle-btn" id="font-toggle-btn" aria-pressed="false" title="본문 글자 크기 크게 보기 전환" onclick="toggleFontSize()">가+ 크게</button>
-        <a href="https://www.threads.net/@valus.insight" target="_blank" rel="noopener noreferrer" class="header-action" translate="no">
-          @valus.insight
+        <a href="./pro/#pricing" class="header-action" style="background:#03c75a; color:#ffffff; border-color:#03c75a; font-weight:800;">
+          N 네프콘
         </a>
       </div>
     </div>
@@ -4595,6 +4615,10 @@
               <span class="nf-arrow">이어 보기 ›</span>
             </a>
           </div>
+          <div style="margin-top:14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding-top:14px; border-top:1px solid #eef1f4;">
+            <span style="font-size:0.8rem; color:#4e5968;">본 웹사이트는 100% 무료 운영 · 심층 리포트·엑셀 4종은 네이버페이로 간편 구독</span>
+            <a href="./pro/#pricing" style="display:inline-flex; align-items:center; gap:6px; background:#03c75a; color:#ffffff; font-size:0.84rem; font-weight:800; padding:10px 16px; border-radius:10px; text-decoration:none; white-space:nowrap;">N 네이버 프리미엄콘텐츠 바로 구독 ›</a>
+          </div>
         </section>
 
         <details class="methodology-details">
@@ -4621,14 +4645,6 @@
             </div>
           </div>
         </details>
-
-        <div class="pro-bridge-bar" style="width:100%; margin-top:16px; text-align:left; background:#191f28; border:1px solid #334155; color:#e2e8f0; box-shadow:0 8px 24px rgba(15,23,42,0.1); border-radius:18px; padding:20px;">
-          <div>
-            <strong style="color:#ffffff; display:block; font-size:1rem; margin-bottom:5px;">본 웹사이트는 100% 무료 · 심층 리서치·엑셀은 네프콘 공식 발행</strong>
-            <span style="color:#cbd5e1; font-size:0.85rem; line-height:1.55;">공고별 중도금 후불이자 · 하락(-10%) 세후 순자산 · 표준 특약 12선 · 엑셀 4종은 네이버페이로 간편하게 구독하실 수 있습니다(단건 ₩2,900~ / 월 ₩5,900).</span>
-          </div>
-          <a href="./pro/#pricing" class="pro-bridge-cta" style="background:#03c75a; color:#ffffff; font-weight:800; border-radius:10px; padding:11px 16px;">N 네프콘 바로 구독 ›</a>
-        </div>
       </div>
     </section>
 
@@ -9132,19 +9148,19 @@
   <!-- 하단 스프링 토스트 알림 -->
   <div class="valus-toast" id="valus-toast" role="status" aria-live="polite"></div>
 
-  <!-- 토스식 모바일 하단 고정 5탭 바 (<= 768px) -->
+  <!-- 토스식 모바일 하단 고정 5탭 바 (<= 768px · 중복 상단 칩 제거 후 단일 내비) -->
   <nav class="toss-bottom-nav" aria-label="모바일 하단 메인 메뉴">
     <button type="button" class="toss-bottom-item active" data-cat="home" onclick="jumpToCategory('home')">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
       <span>홈</span>
     </button>
-    <button type="button" class="toss-bottom-item" data-cat="realestate" onclick="jumpToCategory('realestate')">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 21V7l8-4 8 4v14M9 21v-5h6v5M9 10h.01M15 10h.01M9 13h.01M15 13h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>부동산</span>
-    </button>
-    <button type="button" class="toss-bottom-item" data-cat="macro" onclick="jumpToCategory('kr')">
+    <button type="button" class="toss-bottom-item" data-cat="radar" onclick="jumpToCategory('radar')">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>경제</span>
+      <span>급지역전</span>
+    </button>
+    <button type="button" class="toss-bottom-item" data-cat="map" onclick="jumpToCategory('map')">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="11" r="2.2" stroke="currentColor" stroke-width="2"/></svg>
+      <span>지도</span>
     </button>
     <button type="button" class="toss-bottom-item" data-cat="calc" onclick="jumpToCategory('calc')">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3" stroke="currentColor" stroke-width="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>

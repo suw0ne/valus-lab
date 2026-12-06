@@ -1570,6 +1570,23 @@
       .btn-naver-header { padding: 7px 10px; font-size: 0.75rem; }
       .pricing-top-panel { padding: 18px 14px 20px; }
     }
+    /* v9.5 토스식 PC 2단 히어로 분할 (첫 화면에 요금제 상단까지 동시 노출) */
+    @media (min-width: 1024px) {
+      .masthead { padding: 38px 0 36px !important; }
+      .masthead-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1.38fr) minmax(300px, 0.82fr);
+        gap: 32px;
+        align-items: center;
+      }
+      .masthead-split .metrics-strip {
+        margin-top: 0 !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+      }
+      .masthead-split .metric-card { padding: 16px 18px !important; }
+      .masthead h1 { font-size: 2.15rem !important; line-height: 1.28 !important; }
+    }
     @media (max-width: 720px) {
       .governance-grid, .course-grid { grid-template-columns: 1fr; }
     }
@@ -1614,10 +1631,10 @@
   </header>
 
   <main id="main-content">
-    <!-- 마스트헤드 (모바일 3초 손실 회피 훅 · 패스키 폼은 모달로 격리) -->
+    <!-- 마스트헤드 (PC 2단 분할 · 모바일 1단 · 첫 화면 요금제 시인성 극대화) -->
     <section class="masthead">
       <div class="container">
-        <div class="masthead-top">
+        <div class="masthead-split">
           <div class="masthead-copy">
             <div class="eyebrow">
               <span class="live-dot" aria-hidden="true"></span>
@@ -1632,24 +1649,24 @@
               <button type="button" class="btn-gold" id="btn-open-sample" onclick="openFreeSample()">검증 샘플 1편 먼저 열람</button>
             </div>
           </div>
-        </div>
 
-        <div class="metrics-strip" aria-label="실시간 리서치 지표">
-          <div class="metric-card">
-            <div class="metric-label">분석 청약·LH 단지</div>
-            <div class="metric-val" id="stat-reports">-</div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-label">평균 안전마진</div>
-            <div class="metric-val" id="stat-avg-margin">-</div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-label">주간 머니 브리핑</div>
-            <div class="metric-val" id="stat-weekly">-</div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-label">포함 엑셀 정가</div>
-            <div class="metric-val" id="stat-cycle">₩81,600</div>
+          <div class="metrics-strip" aria-label="실시간 리서치 지표">
+            <div class="metric-card">
+              <div class="metric-label">분석 청약·LH 단지</div>
+              <div class="metric-val" id="stat-reports">-</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">평균 안전마진</div>
+              <div class="metric-val" id="stat-avg-margin">-</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">주간 머니 브리핑</div>
+              <div class="metric-val" id="stat-weekly">-</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">포함 엑셀 정가</div>
+              <div class="metric-val" id="stat-cycle">₩81,600</div>
+            </div>
           </div>
         </div>
       </div>
