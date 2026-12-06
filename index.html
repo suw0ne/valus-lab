@@ -6523,6 +6523,59 @@
       height: 118px;
       position: relative;
     }
+    .btc-fng-center {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 22px;
+      text-align: center;
+      pointer-events: none;
+    }
+    .btc-fng-score {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #191f28;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+    }
+    .btc-fng-sub {
+      margin-top: 4px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #4e5968;
+    }
+    .btc-mind-box {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: #f9fafb;
+      border: 1px solid #eef1f4;
+      font-size: 0.75rem;
+      color: #333d4b;
+      line-height: 1.45;
+    }
+    .btc-halving-bar {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.71rem;
+      color: #6b7684;
+    }
+    .btc-halving-track {
+      flex: 1 1 auto;
+      height: 6px;
+      border-radius: 999px;
+      background: #eef1f4;
+      overflow: hidden;
+    }
+    .btc-halving-fill {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f59e0b, #3182f6);
+    }
     @media (max-width: 860px) {
       .kr-viz-grid { grid-template-columns: minmax(0, 1fr); }
       .kr-chart-box { height: 196px; }
@@ -10505,7 +10558,63 @@
         if (hintEl) hintEl.textContent = '비트코인 집중 뷰 · CoinGecko·FRED 유동성 (투자 권유 0%)';
         if (toolEl) {
           var defaultKrPriceMan = Math.round((btcKrwNow * 1.015) / 10000);
+          var bv = (macroData && macroData.btc_visual) ? macroData.btc_visual : null;
+          var fngVal = (bv && bv.fng_value != null) ? Number(bv.fng_value) : 50;
+          var fngLabel = (bv && bv.fng_label) ? bv.fng_label : '중립 · 방향성 탐색 구간';
+          var fngTone = (bv && bv.fng_tone) ? bv.fng_tone : 'mid';
+          var fngMind = (bv && bv.fng_mind) ? bv.fng_mind : '공포와 탐욕이 균형을 이룬 구간입니다. 미 국채금리·M2 유동성 흐름을 확인하며 분할 원칙을 점검하세요.';
+          var fngDate = (bv && bv.fng_date) ? bv.fng_date : '최신 공시';
+          var hDays = (bv && bv.days_since_halving != null) ? Number(bv.days_since_halving) : 961;
+          var hPct = (bv && bv.halving_cycle_pct != null) ? Number(bv.halving_cycle_pct) : 65.8;
           toolEl.innerHTML =
+            '<div class="kr-viz-grid" aria-label="비트코인 투자심리 및 유동성 시각 데이터 보드">' +
+              '<article class="kr-viz-card">' +
+                '<div class="kr-viz-head">' +
+                  '<div>' +
+                    '<h3 class="kr-viz-title" id="btc-fng-title">크립토 공포 · 탐욕 심리 지수</h3>' +
+                    '<p class="kr-viz-sub" id="btc-fng-desc">실시간 글로벌 투자 심리 온도 · 기준일 ' + escapeHtml(fngDate) + '</p>' +
+                  '</div>' +
+                  '<div class="kr-viz-seg" role="tablist" aria-label="공포탐욕 보기 전환">' +
+                    '<button type="button" class="kr-viz-seg-btn active" data-btcfng="gauge" onclick="switchBtcFngMode(\'gauge\', this)">오늘 게이지</button>' +
+                    '<button type="button" class="kr-viz-seg-btn" data-btcfng="trend" onclick="switchBtcFngMode(\'trend\', this)">30일 추이</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="kr-chart-box">' +
+                  '<canvas id="chart-btc-fng" aria-label="크립토 공포 탐욕 지수 차트"></canvas>' +
+                  '<div class="btc-fng-center" id="btc-fng-center">' +
+                    '<div class="btc-fng-score">' + fngVal + '<span style="font-size:0.9rem; color:#8b95a1; font-weight:700;"> / 100</span></div>' +
+                    '<div class="btc-fng-sub"><span class="kr-regime-pill ' + escapeHtml(fngTone) + '">' + escapeHtml(fngLabel) + '</span></div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="btc-mind-box">' + escapeHtml(fngMind) + '</div>' +
+                '<div class="btc-halving-bar">' +
+                  '<span>4차 반감기 +' + fmt(hDays) + '일</span>' +
+                  '<span class="btc-halving-track"><span class="btc-halving-fill" style="width:' + Math.min(100, Math.max(5, hPct)) + '%;"></span></span>' +
+                  '<span>' + hPct.toFixed(1) + '%</span>' +
+                '</div>' +
+                '<div class="kr-viz-foot">' +
+                  '<span>출처: Alternative.me Fear &amp; Greed Index</span>' +
+                  '<span>심리 참고 · 매수 권유 0%</span>' +
+                '</div>' +
+              '</article>' +
+              '<article class="kr-viz-card">' +
+                '<div class="kr-viz-head">' +
+                  '<div>' +
+                    '<h3 class="kr-viz-title" id="btc-price-title">비트코인 12개월 추이 (FRED · USD)</h3>' +
+                    '<p class="kr-viz-sub" id="btc-price-sub">미 연준 FRED 등재 Coinbase 시세 · 글로벌 유동성 대조</p>' +
+                  '</div>' +
+                  '<div class="kr-viz-seg" role="tablist" aria-label="비트코인 가격 차트 전환">' +
+                    '<button type="button" class="kr-viz-seg-btn active" data-btcprice="price" onclick="switchBtcPriceMode(\'price\', this)">BTC 12M</button>' +
+                    '<button type="button" class="kr-viz-seg-btn" data-btcprice="m2" onclick="switchBtcPriceMode(\'m2\', this)">BTC vs 미 M2</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="kr-chart-box"><canvas id="chart-btc-price" aria-label="비트코인 12개월 가격 및 미 M2 유동성 차트"></canvas></div>' +
+                '<div class="kr-viz-foot">' +
+                  '<span id="btc-price-src">출처: 미 세인트루이스 연준(FRED · CBBTCUSD)</span>' +
+                  '<span>공식 통계 · 투자 권유 0%</span>' +
+                '</div>' +
+              '</article>' +
+            '</div>' +
             '<div class="asset-tool-card">' +
               '<div class="asset-tool-head">' +
                 '<h3 class="asset-tool-title">비트코인 김치프리미엄 · 월 적립식(DCA) 계산기</h3>' +
@@ -10531,11 +10640,13 @@
                   '<div class="asset-out-cell primary"><div class="asset-out-k">실시간 추정 김치프리미엄</div><div class="asset-out-v" id="btc-out-kimp">-</div></div>' +
                   '<div class="asset-out-cell"><div class="asset-out-k">1년 누적 적립원금</div><div class="asset-out-v" id="btc-out-sum">-</div></div>' +
                   '<div class="asset-out-cell"><div class="asset-out-k">현재가 기준 예상 누적 BTC</div><div class="asset-out-v" id="btc-out-qty">-</div></div>' +
+                  '<div class="kr-isa-chart-wrap"><canvas id="chart-btc-dca" aria-label="비트코인 12개월 적립식 변동성 시나리오 차트"></canvas></div>' +
                   '<p class="asset-out-note" id="btc-out-note"></p>' +
                 '</div>' +
               '</div>' +
             '</div>';
           calcBtcKimchiDca();
+          renderBtcVisualCharts();
         }
       } else {
         if (kickEl) kickEl.textContent = 'GLOBAL MACRO · FX · COMMODITIES';
@@ -11034,6 +11145,234 @@
           ? '⚠️ 김치프리미엄 괴리가 5% 이상 확대된 구간입니다. 글로벌 시세와 환율 변동성을 함께 점검하세요.'
           : '글로벌 환산가(' + fmt(globalMan) + '만원) 대비 정상 괴리 구간입니다. 적립식(DCA) 시뮬레이션은 참고용이며 가격 변동을 보장하지 않습니다.';
       }
+      updateBtcDcaChart(sum12);
+    }
+
+    var btcFngChartInst = null;
+    var btcPriceChartInst = null;
+    var btcDcaChartInst = null;
+    var btcFngMode = 'gauge';
+    var btcPriceMode = 'price';
+
+    function updateBtcDcaChart(sum12) {
+      var canvas = document.getElementById('chart-btc-dca');
+      if (!canvas || typeof Chart === 'undefined') return;
+      if (btcDcaChartInst) { try { btcDcaChartInst.destroy(); } catch (e) {} }
+      var down20 = Math.round(sum12 * 0.80);
+      var up20 = Math.round(sum12 * 1.20);
+      btcDcaChartInst = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: ['총 적립원금', '-20% 조정 시', '현재가 유지', '+20% 반등 시'],
+          datasets: [{
+            data: [sum12, down20, sum12, up20],
+            backgroundColor: ['#94a3b8', '#f04452', '#3182f6', '#03c75a'],
+            borderRadius: 6,
+            barThickness: 14
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: function (c) { return ' ' + Number(c.parsed.x).toLocaleString('ko-KR') + '만원'; } } }
+          },
+          scales: {
+            x: { beginAtZero: true, grid: { color: '#f2f4f6' }, ticks: { font: { size: 10 }, color: '#8b95a1', callback: function (v) { return v + '만'; } } },
+            y: { grid: { display: false }, ticks: { font: { size: 10, weight: '700' }, color: '#333d4b' } }
+          }
+        }
+      });
+    }
+
+    function renderBtcVisualCharts(retryCount) {
+      if (typeof Chart === 'undefined') {
+        if ((retryCount || 0) < 6) {
+          setTimeout(function () { renderBtcVisualCharts((retryCount || 0) + 1); }, 200);
+        }
+        return;
+      }
+      renderBtcFngChart(btcFngMode);
+      renderBtcPriceChart(btcPriceMode);
+      calcBtcKimchiDca();
+    }
+
+    function switchBtcFngMode(mode, btn) {
+      btcFngMode = mode || 'gauge';
+      document.querySelectorAll('.kr-viz-seg-btn[data-btcfng]').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-btcfng') === btcFngMode);
+      });
+      renderBtcFngChart(btcFngMode);
+    }
+
+    function renderBtcFngChart(mode) {
+      var canvas = document.getElementById('chart-btc-fng');
+      var centerEl = document.getElementById('btc-fng-center');
+      if (!canvas || typeof Chart === 'undefined') return;
+      var bv = (macroData && macroData.btc_visual) ? macroData.btc_visual : null;
+      var val = (bv && bv.fng_value != null) ? Number(bv.fng_value) : 50;
+      if (btcFngChartInst) { try { btcFngChartInst.destroy(); } catch (e) {} }
+
+      var ctx = canvas.getContext('2d');
+      if (mode === 'trend') {
+        if (centerEl) centerEl.style.display = 'none';
+        var arr = (bv && Array.isArray(bv.fng_30d) && bv.fng_30d.length) ? bv.fng_30d : [
+          { date: '2026-11-10', val: 38 }, { date: '2026-11-20', val: 45 }, { date: '2026-12-06', val: val }
+        ];
+        btcFngChartInst = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: arr.map(function (x) { return String(x.date || '').slice(5); }),
+            datasets: [
+              { label: '공포·탐욕 지수', data: arr.map(function (x) { return Number(x.val); }), borderColor: '#f59e0b', backgroundColor: 'rgba(245,158,11,0.16)', borderWidth: 2.3, fill: true, tension: 0.3, pointRadius: 2 },
+              { label: '극단적 공포(25)', data: arr.map(function () { return 25; }), borderColor: '#f04452', borderDash: [4, 4], borderWidth: 1.3, pointRadius: 0, fill: false },
+              { label: '극단적 탐욕(75)', data: arr.map(function () { return 75; }), borderColor: '#03c75a', borderDash: [4, 4], borderWidth: 1.3, pointRadius: 0, fill: false }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { grid: { display: false }, ticks: { font: { size: 9 }, color: '#8b95a1', maxTicksLimit: 6 } },
+              y: { min: 0, max: 100, grid: { color: '#f2f4f6' }, ticks: { font: { size: 10 }, color: '#6b7684', stepSize: 25 } }
+            }
+          }
+        });
+        return;
+      }
+
+      if (centerEl) centerEl.style.display = 'block';
+      var activeColor = val <= 25 ? '#f04452' : (val <= 45 ? '#f59e0b' : (val <= 55 ? '#3182f6' : '#03c75a'));
+      btcFngChartInst = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['현재 심리 점수', '잔여'],
+          datasets: [{
+            data: [Math.max(2, val), Math.max(0, 100 - val)],
+            backgroundColor: [activeColor, '#eef1f4'],
+            borderWidth: 0,
+            borderRadius: 10
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          rotation: -90,
+          circumference: 180,
+          cutout: '76%',
+          plugins: { legend: { display: false }, tooltip: { enabled: false } }
+        }
+      });
+    }
+
+    function switchBtcPriceMode(mode, btn) {
+      btcPriceMode = mode || 'price';
+      document.querySelectorAll('.kr-viz-seg-btn[data-btcprice]').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-btcprice') === btcPriceMode);
+      });
+      renderBtcPriceChart(btcPriceMode);
+    }
+
+    function renderBtcPriceChart(mode) {
+      var canvas = document.getElementById('chart-btc-price');
+      if (!canvas || typeof Chart === 'undefined') return;
+      var bv = (macroData && macroData.btc_visual) ? macroData.btc_visual : null;
+      var titleEl = document.getElementById('btc-price-title');
+      var subEl = document.getElementById('btc-price-sub');
+      var srcEl = document.getElementById('btc-price-src');
+      if (btcPriceChartInst) { try { btcPriceChartInst.destroy(); } catch (e) {} }
+
+      var btcArr = (bv && Array.isArray(bv.btc_12m) && bv.btc_12m.length) ? bv.btc_12m : [
+        { ym: '2026-01', val: 42500 }, { ym: '2026-05', val: 48200 }, { ym: '2026-09', val: 44100 }, { ym: '2026-12', val: 46300 }
+      ];
+      var labels = btcArr.map(function (x) { return String(x.ym || '').slice(2); });
+      var btcVals = btcArr.map(function (x) { return Number(x.val || 0); });
+      var ctx = canvas.getContext('2d');
+
+      if (mode === 'm2') {
+        if (titleEl) titleEl.textContent = '비트코인($) vs 미국 M2 유동성($조)';
+        if (subEl) subEl.textContent = '글로벌 달러 유동성(M2) 확장과 비트코인 가격 동조화 비교';
+        if (srcEl) srcEl.textContent = '출처: 미 세인트루이스 연준(FRED · CBBTCUSD · M2SL)';
+        var m2Arr = (bv && Array.isArray(bv.m2_12m) && bv.m2_12m.length) ? bv.m2_12m : [];
+        var m2Map = {};
+        m2Arr.forEach(function (x) { m2Map[x.ym] = x.val; });
+        var m2Vals = btcArr.map(function (x) { return m2Map[x.ym] != null ? Number(m2Map[x.ym]) : null; });
+        btcPriceChartInst = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: labels,
+            datasets: [
+              { label: 'BTC ($)', yAxisID: 'y', data: btcVals, borderColor: '#f59e0b', backgroundColor: 'rgba(245,158,11,0.12)', borderWidth: 2.3, fill: true, tension: 0.3, pointRadius: 2.5 },
+              { label: '미 M2 ($조)', yAxisID: 'y1', data: m2Vals, borderColor: '#03c75a', borderDash: [4, 3], borderWidth: 2.1, spanGaps: true, pointRadius: 2.5, fill: false }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { display: true, position: 'top', labels: { boxWidth: 10, font: { size: 10 }, color: '#4e5968' } },
+              tooltip: {
+                callbacks: {
+                  label: function (c) {
+                    return c.datasetIndex === 0
+                      ? (' BTC: $' + Math.round(c.parsed.y).toLocaleString('en-US'))
+                      : (' 미 M2: $' + Number(c.parsed.y).toFixed(2) + '조');
+                  }
+                }
+              }
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { font: { size: 10 }, color: '#8b95a1' } },
+              y: { position: 'left', grid: { color: '#f2f4f6' }, ticks: { font: { size: 9 }, color: '#d97706', callback: function (v) { return '$' + Math.round(v / 1000) + 'k'; } } },
+              y1: { position: 'right', grid: { drawOnChartArea: false }, ticks: { font: { size: 9 }, color: '#028a3f', callback: function (v) { return '$' + Number(v).toFixed(1) + '조'; } } }
+            }
+          }
+        });
+        return;
+      }
+
+      if (titleEl) titleEl.textContent = '비트코인 12개월 추이 (FRED · USD)';
+      if (subEl) subEl.textContent = '미 연준 FRED 등재 Coinbase 시세 · 글로벌 유동성 대조';
+      if (srcEl) srcEl.textContent = '출처: 미 세인트루이스 연준(FRED · CBBTCUSD)';
+      var gradB = ctx.createLinearGradient(0, 0, 0, 200);
+      gradB.addColorStop(0, 'rgba(245, 158, 11, 0.22)');
+      gradB.addColorStop(1, 'rgba(245, 158, 11, 0.01)');
+      btcPriceChartInst = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'BTC ($)',
+            data: btcVals,
+            borderColor: '#f59e0b',
+            backgroundColor: gradB,
+            borderWidth: 2.4,
+            fill: true,
+            tension: 0.3,
+            pointRadius: 2.8,
+            pointBackgroundColor: '#ffffff',
+            pointBorderColor: '#f59e0b',
+            pointBorderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: function (c) { return ' BTC: $' + Math.round(c.parsed.y).toLocaleString('en-US'); } } }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { size: 10 }, color: '#8b95a1' } },
+            y: { grid: { color: '#f2f4f6' }, ticks: { font: { size: 10 }, color: '#6b7684', callback: function (v) { return '$' + Math.round(v / 1000) + 'k'; } } }
+          }
+        }
+      });
     }
 
     function renderMacroStage() {
