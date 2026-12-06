@@ -5848,6 +5848,8 @@
       bottom: 56px;
       z-index: 25;
       width: 256px;
+      max-height: calc(100% - 68px);
+      overflow-y: auto;
       padding: 14px 14px 12px;
       border-radius: 18px;
       background: rgba(255, 255, 255, 0.96);
@@ -5978,6 +5980,22 @@
       cursor: pointer;
     }
     .ml-foot-btn:hover { background: #e5e8eb; color: #191f28; }
+    .ml-line-key {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 8px;
+      padding: 6px 8px;
+      border-radius: 9px;
+      background: #f9fafb;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #4e5968;
+    }
+    .ml-line-key span { display: inline-flex; align-items: center; gap: 5px; }
+    .ml-sw-solid { width: 16px; height: 3px; border-radius: 99px; background: #00A84D; display: inline-block; }
+    .ml-sw-dashed { width: 16px; height: 0; border-top: 2.5px dashed #F04938; display: inline-block; }
     /* 핀 시각 경량화 — 지도 여백과 조화롭게 */
     .valus-apt-pin {
       border-width: 1.5px;
@@ -6603,7 +6621,7 @@
               <button type="button" class="map-hud-pill hud-clean active" id="btn-toggle-subway" onclick="toggleSubwayOverlay()"><i class="hud-dot dot-subway"></i>지하철</button>
               <button type="button" class="map-hud-pill hud-clean" id="btn-toggle-school" onclick="toggleSchoolOverlay()"><i class="hud-dot dot-school"></i>학군지</button>
               <button type="button" class="map-hud-pill hud-clean active hide-xs" id="btn-toggle-apt" onclick="toggleLandmarkAptOverlay()"><i class="hud-dot dot-apt"></i>대장 아파트</button>
-              <button type="button" class="map-hud-pill hud-layers-btn" id="btn-map-layers" aria-expanded="false" onclick="toggleMapLayerPopover(event)">레이어 <span class="hud-count-badge" id="hud-active-count">2</span> ▾</button>
+              <button type="button" class="map-hud-pill hud-layers-btn" id="btn-map-layers" aria-expanded="false" onclick="toggleMapLayerPopover(event)">레이어 <span class="hud-count-badge" id="hud-active-count">3</span> ▾</button>
             </div>
             <div class="map-layer-popover" id="map-layer-popover" role="dialog" aria-label="지도 레이어 설정" hidden>
               <div class="ml-head">
@@ -6611,7 +6629,11 @@
                 <button type="button" class="ml-close" aria-label="닫기" onclick="closeMapLayerPopover()">✕</button>
               </div>
               <button type="button" class="ml-row is-on" id="ml-row-subway" onclick="toggleSubwayOverlay()">
-                <span class="ml-row-left"><i class="ml-row-dot" style="background:#00A84D;"></i><span><span class="ml-row-label">운행 지하철</span><span class="ml-row-sub">수도권 17개 노선 · 117개 환승역</span></span></span>
+                <span class="ml-row-left"><i class="ml-row-dot" style="background:#00A84D;"></i><span><span class="ml-row-label">운행 지하철 (실선)</span><span class="ml-row-sub">수도권 17개 노선 · 117개 환승역</span></span></span>
+                <span class="ml-switch" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="ml-row is-on" id="ml-row-planned" onclick="togglePlannedRailOverlay()">
+                <span class="ml-row-left"><i class="ml-row-dot" style="background:transparent; border:2px dashed #F04938; box-sizing:border-box;"></i><span><span class="ml-row-label">개통 예정 노선 (점선)</span><span class="ml-row-sub">신안산·동북·월판·대장홍대 등 10개</span></span></span>
                 <span class="ml-switch" aria-hidden="true"></span>
               </button>
               <button type="button" class="ml-row is-on" id="ml-row-apt" onclick="toggleLandmarkAptOverlay()">
@@ -6630,6 +6652,10 @@
                 <span class="ml-row-left"><i class="ml-row-dot" style="background:#191f28;"></i><span><span class="ml-row-label">3D 입체 건물</span><span class="ml-row-sub">확대 시 주변 건물 입체 보기</span></span></span>
                 <span class="ml-switch" aria-hidden="true"></span>
               </button>
+              <div class="ml-line-key" aria-label="노선 실선 점선 구분">
+                <span><i class="ml-sw-solid"></i>운행 중 (실선)</span>
+                <span><i class="ml-sw-dashed"></i>개통 예정 (점선)</span>
+              </div>
               <button type="button" class="ml-sub-action" id="btn-toggle-subway-bar" onclick="toggleSubwayFilterBar()">🚇 지하철 노선별 필터 펼치기 ▾</button>
               <div class="ml-footer">
                 <button type="button" class="ml-foot-btn" onclick="resetCleanMapLayers()">깔끔하게 정리</button>
@@ -10567,6 +10593,7 @@
     // =========================================================================
     var valusSubwayData = null;
     var valusSubwayVisible = true;
+    var valusPlannedVisible = true;
     var valusSubwayBarExpanded = false;
     var valusSubwayFilter = 'ALL';
     var valusSubwayEventsBound = false;
@@ -10578,7 +10605,7 @@
         renderSubwayLegendBar();
         return;
       }
-      fetch('./subway_lines.json?v=136', { cache: 'no-store' })
+      fetch('./subway_lines.json?v=141', { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (data) {
           if (!data || !data.lines_geojson) return;
@@ -10696,11 +10723,105 @@
         }, beforeId);
       }
 
+      // v14.1 개통 예정(착공·공사 중) 10대 철도 노선 점선 레이어 (호갱노노·네이버지도형 실선/점선 구분)
+      if (valusSubwayData.planned_lines_geojson && !map.getSource('valus-planned-lines')) {
+        map.addSource('valus-planned-lines', {
+          type: 'geojson',
+          data: valusSubwayData.planned_lines_geojson
+        });
+        map.addLayer({
+          id: 'planned-line-casing',
+          type: 'line',
+          source: 'valus-planned-lines',
+          layout: { 'line-join': 'round', 'line-cap': 'butt', 'visibility': valusPlannedVisible ? 'visible' : 'none' },
+          paint: {
+            'line-color': '#ffffff',
+            'line-width': ['interpolate', ['linear'], ['zoom'], 9, 3.0, 12, 4.4, 14, 6.0],
+            'line-opacity': ['interpolate', ['linear'], ['zoom'], 9, 0.55, 12.5, 0.85]
+          }
+        }, beforeId);
+        map.addLayer({
+          id: 'planned-line-core',
+          type: 'line',
+          source: 'valus-planned-lines',
+          layout: { 'line-join': 'round', 'line-cap': 'butt', 'visibility': valusPlannedVisible ? 'visible' : 'none' },
+          paint: {
+            'line-color': ['get', 'color'],
+            'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.8, 12, 2.7, 14, 3.9],
+            'line-dasharray': [2.4, 1.8],
+            'line-opacity': ['interpolate', ['linear'], ['zoom'], 9, 0.62, 12.5, 0.90]
+          }
+        }, beforeId);
+      }
+
+      if (valusSubwayData.planned_stations_geojson && !map.getSource('valus-planned-stations')) {
+        map.addSource('valus-planned-stations', {
+          type: 'geojson',
+          data: valusSubwayData.planned_stations_geojson
+        });
+        map.addLayer({
+          id: 'planned-station-dots',
+          type: 'circle',
+          source: 'valus-planned-stations',
+          minzoom: 11.2,
+          filter: ['==', ['get', 'is_new'], 1],
+          layout: { 'visibility': valusPlannedVisible ? 'visible' : 'none' },
+          paint: {
+            'circle-radius': ['interpolate', ['linear'], ['zoom'], 11.2, 2.5, 13.5, 4.0],
+            'circle-color': '#ffffff',
+            'circle-stroke-color': ['get', 'color'],
+            'circle-stroke-width': 2.0,
+            'circle-opacity': 0.94
+          }
+        }, beforeId);
+        map.addLayer({
+          id: 'planned-station-labels',
+          type: 'symbol',
+          source: 'valus-planned-stations',
+          minzoom: 12.0,
+          filter: ['==', ['get', 'is_new'], 1],
+          layout: {
+            'visibility': valusPlannedVisible ? 'visible' : 'none',
+            'text-field': ['get', 'label'],
+            'text-font': ['Noto Sans Bold'],
+            'text-size': 9.5,
+            'text-offset': [0, 0.95],
+            'text-anchor': 'top',
+            'text-optional': true
+          },
+          paint: {
+            'text-color': '#6b7684',
+            'text-halo-color': '#ffffff',
+            'text-halo-width': 1.8
+          }
+        }, beforeId);
+      }
+
       if (!valusSubwayEventsBound) {
         valusSubwayEventsBound = true;
-        ['subway-line-core', 'subway-station-dots'].forEach(function (layerId) {
+        ['subway-line-core', 'subway-station-dots', 'planned-line-core', 'planned-station-dots'].forEach(function (layerId) {
           map.on('mouseenter', layerId, function () { map.getCanvas().style.cursor = 'pointer'; });
           map.on('mouseleave', layerId, function () { map.getCanvas().style.cursor = ''; });
+        });
+        map.on('click', 'planned-station-dots', function (e) {
+          if (!e.features || !e.features.length) return;
+          var p = e.features[0].properties || {};
+          if (valusSubwayPopup) valusSubwayPopup.remove();
+          valusSubwayPopup = new maplibregl.Popup({ closeButton: true, offset: 10 })
+            .setLngLat(e.lngLat)
+            .setHTML('<div style="font-weight:800;color:#191f28;">🚧 ' + escapeHtml(p.name || '') + '역 (개통 예정)</div><div style="font-size:0.74rem;color:#4e5968;margin-top:2px;">' + escapeHtml(p.lines || '') + ' · ' + escapeHtml(p.target_year || '') + ' (' + escapeHtml(p.status || '추진') + ')</div>')
+            .addTo(map);
+        });
+        map.on('click', 'planned-line-core', function (e) {
+          if (!e.features || !e.features.length) return;
+          var hits = map.queryRenderedFeatures(e.point, { layers: ['planned-station-dots', 'subway-station-dots'].filter(function (id) { return !!map.getLayer(id); }) });
+          if (hits && hits.length) return;
+          var p = e.features[0].properties || {};
+          if (valusSubwayPopup) valusSubwayPopup.remove();
+          valusSubwayPopup = new maplibregl.Popup({ closeButton: true, offset: 8 })
+            .setLngLat(e.lngLat)
+            .setHTML('<div style="display:inline-flex;align-items:center;gap:6px;font-weight:800;"><span style="width:14px;height:0;border-top:2.5px dashed ' + escapeHtml(p.color || '#F04938') + ';display:inline-block;"></span>' + escapeHtml(p.line || '') + ' (개통 예정)</div><div style="font-size:0.73rem;color:#4e5968;margin-top:3px;">' + escapeHtml(p.target_year || '') + ' · ' + escapeHtml(p.status || '') + '</div>')
+            .addTo(map);
         });
         map.on('click', 'subway-station-dots', function (e) {
           if (!e.features || !e.features.length) return;
@@ -10726,6 +10847,7 @@
 
       if (valusSubwayFilter !== 'ALL') applySubwayStyleFilter();
       setSubwayLayerVisibility(valusSubwayVisible);
+      setPlannedRailVisibility(valusPlannedVisible);
       if (typeof map.triggerRepaint === 'function') map.triggerRepaint();
     }
 
@@ -10773,6 +10895,24 @@
       });
     }
 
+    function setPlannedRailVisibility(vis) {
+      if (!valusMapInst || !valusMapStyleReady) return;
+      var v = vis ? 'visible' : 'none';
+      ['planned-line-casing', 'planned-line-core', 'planned-station-dots', 'planned-station-labels'].forEach(function (id) {
+        if (valusMapInst.getLayer(id)) valusMapInst.setLayoutProperty(id, 'visibility', v);
+      });
+    }
+
+    function togglePlannedRailOverlay() {
+      valusPlannedVisible = !valusPlannedVisible;
+      if (!valusPlannedVisible && valusSubwayPopup) {
+        valusSubwayPopup.remove();
+        valusSubwayPopup = null;
+      }
+      setPlannedRailVisibility(valusPlannedVisible);
+      syncMapHudUi();
+    }
+
     function toggleSubwayOverlay() {
       valusSubwayVisible = !valusSubwayVisible;
       if (!valusSubwayVisible && valusSubwayPopup) {
@@ -10812,6 +10952,7 @@
 
     function resetCleanMapLayers() {
       valusSubwayVisible = true;
+      valusPlannedVisible = true;
       valusAptVisible = true;
       valusSchoolVisible = false;
       valusGtxVisible = false;
@@ -10819,6 +10960,7 @@
       valusSubwayFilter = 'ALL';
       if (valusMap3DEnabled) toggleMap3D();
       setSubwayLayerVisibility(true);
+      setPlannedRailVisibility(true);
       applySubwayStyleFilter();
       setSchoolLayerVisibility(false);
       setGtxLayerVisibility(false);
@@ -10831,10 +10973,12 @@
 
     function enableAllMapLayers() {
       valusSubwayVisible = true;
+      valusPlannedVisible = true;
       valusAptVisible = true;
       valusSchoolVisible = true;
       valusGtxVisible = true;
       setSubwayLayerVisibility(true);
+      setPlannedRailVisibility(true);
       setSchoolLayerVisibility(true);
       setGtxLayerVisibility(true);
       renderLandmarkAptMarkers();
@@ -10852,17 +10996,19 @@
       if (bApt) bApt.classList.toggle('active', !!valusAptVisible);
 
       var rSub = document.getElementById('ml-row-subway');
+      var rPlan = document.getElementById('ml-row-planned');
       var rApt = document.getElementById('ml-row-apt');
       var rSch = document.getElementById('ml-row-school');
       var rGtx = document.getElementById('ml-row-gtx');
       var r3d = document.getElementById('ml-row-3d');
       if (rSub) rSub.classList.toggle('is-on', !!valusSubwayVisible);
+      if (rPlan) rPlan.classList.toggle('is-on', !!valusPlannedVisible);
       if (rApt) rApt.classList.toggle('is-on', !!valusAptVisible);
       if (rSch) rSch.classList.toggle('is-on', !!valusSchoolVisible);
       if (rGtx) rGtx.classList.toggle('is-on', !!valusGtxVisible);
       if (r3d) r3d.classList.toggle('is-on', !!valusMap3DEnabled);
 
-      var cnt = (valusSubwayVisible ? 1 : 0) + (valusAptVisible ? 1 : 0) + (valusSchoolVisible ? 1 : 0) + (valusGtxVisible ? 1 : 0) + (valusMap3DEnabled ? 1 : 0);
+      var cnt = (valusSubwayVisible ? 1 : 0) + (valusPlannedVisible ? 1 : 0) + (valusAptVisible ? 1 : 0) + (valusSchoolVisible ? 1 : 0) + (valusGtxVisible ? 1 : 0) + (valusMap3DEnabled ? 1 : 0);
       var badge = document.getElementById('hud-active-count');
       if (badge) badge.textContent = String(cnt);
 
