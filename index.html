@@ -6042,6 +6042,376 @@
         bottom: 50px;
       }
     }
+    /* =========================================================================
+       v16.0 4대 자산 탭(부동산·한국주식·미국주식·비트코인) × 토스 모바일 퍼스트 UX
+       ========================================================================= */
+    .mobile-cat-bar { display: none !important; }
+    .re-subnav {
+      display: none;
+      position: sticky;
+      top: 56px;
+      z-index: 84;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px) saturate(180%);
+      -webkit-backdrop-filter: blur(14px) saturate(180%);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      padding: 0 16px;
+    }
+    .re-subnav.is-open { display: block; }
+    .re-subnav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .re-subnav-inner::-webkit-scrollbar { display: none; }
+    .re-subtab {
+      position: relative;
+      flex-shrink: 0;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: #6b7684;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 12px 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 140ms ease;
+    }
+    .re-subtab:hover { color: #191f28; }
+    .re-subtab.active {
+      color: #191f28;
+      font-weight: 800;
+    }
+    .re-subtab.active::after {
+      content: '';
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 0;
+      height: 2.5px;
+      border-radius: 99px;
+      background: #191f28;
+    }
+    /* 홈 4대 자산 토스형 라이브 허브 카드 */
+    .home-asset-feed {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0 22px;
+      text-align: left;
+    }
+    .home-asset-card {
+      appearance: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      background: #ffffff;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+    }
+    .home-asset-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(49, 130, 246, 0.35);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    }
+    .home-asset-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .home-asset-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #191f28;
+    }
+    .home-asset-arrow { color: #8b95a1; font-size: 1.05rem; font-weight: 700; }
+    .home-asset-val {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #3182f6;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .home-asset-sub {
+      font-size: 0.78rem;
+      color: #6b7684;
+      line-height: 1.4;
+    }
+    /* 한국주식·미국주식·비트코인 — 토스 스타일 고가독성 라이트 워크스페이스 */
+    #slide-macro.slide-navy {
+      background: #f4f6f9 !important;
+      color: #191f28 !important;
+    }
+    #slide-macro .view-back-btn {
+      background: #ffffff;
+      color: #333d4b;
+      border: 1px solid rgba(15, 23, 42, 0.10);
+    }
+    #slide-macro .view-bar-hint { color: #6b7684; }
+    #slide-macro .slide-head .chapter-kicker { color: #3182f6; }
+    #slide-macro .slide-head h2 { color: #191f28; }
+    #slide-macro .slide-head p { color: #4e5968; }
+    #slide-macro .macro-kpi-card {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      border-radius: 18px;
+      padding: 16px 18px;
+    }
+    #slide-macro .macro-kpi-label { color: #6b7684; font-weight: 700; }
+    #slide-macro .macro-kpi-val { color: #191f28; font-variant-numeric: tabular-nums; }
+    #slide-macro .macro-kpi-sub { color: #8b95a1; }
+    #slide-macro .macro-tabs {
+      background: #e9edf3;
+      padding: 4px;
+      border-radius: 14px;
+      display: inline-flex;
+      gap: 4px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      max-width: 100%;
+      scrollbar-width: none;
+    }
+    #slide-macro .macro-tabs::-webkit-scrollbar { display: none; }
+    #slide-macro .macro-tab-btn {
+      background: transparent;
+      color: #4e5968;
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    #slide-macro .macro-tab-btn.active {
+      background: #ffffff;
+      color: #191f28;
+      font-weight: 800;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+    /* 자산별 0원 즉석 계산기 카드 (배당/ISA · 해외양도세 · 비트코인 김프/적립식) */
+    .asset-tool-card {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 20px;
+      padding: 20px;
+      margin: 16px 0 20px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    }
+    .asset-tool-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .asset-tool-title {
+      margin: 0;
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: #191f28;
+    }
+    .asset-tool-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #eef4ff;
+      color: #2563eb;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+    .asset-tool-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .asset-tool-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .asset-field label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #333d4b;
+      margin-bottom: 6px;
+    }
+    .asset-field input,
+    .asset-field select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1.5px solid #e5e8eb;
+      background: #f9fafb;
+      color: #191f28;
+      font-size: 0.94rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      box-sizing: border-box;
+    }
+    .asset-field input:focus {
+      outline: none;
+      border-color: #3182f6;
+      background: #ffffff;
+    }
+    .asset-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .asset-preset-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid #e5e8eb;
+      background: #ffffff;
+      color: #4e5968;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .asset-preset-btn:hover { border-color: #3182f6; color: #3182f6; }
+    .asset-tool-output {
+      background: #f8fafc;
+      border: 1px solid #e5e8eb;
+      border-radius: 16px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .asset-out-cell {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 12px;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+    .asset-out-cell.primary {
+      grid-column: 1 / -1;
+      background: #eef4ff;
+      border-color: rgba(49, 130, 246, 0.22);
+    }
+    .asset-out-k { font-size: 0.75rem; font-weight: 700; color: #6b7684; }
+    .asset-out-v {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #191f28;
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+    .asset-out-cell.primary .asset-out-v { color: #1d4ed8; font-size: 1.24rem; }
+    .asset-out-note {
+      grid-column: 1 / -1;
+      font-size: 0.78rem;
+      color: #4e5968;
+      line-height: 1.5;
+      margin: 2px 0 0;
+    }
+    /* 라이트 모드 시나리오 & 뉴스 카드 고가독성 보정 */
+    #slide-macro .macro-card,
+    #slide-macro .macro-detail-hero,
+    #slide-macro .macro-scen-card,
+    #slide-macro .macro-news-panel {
+      background: #ffffff !important;
+      color: #191f28 !important;
+      border: 1px solid rgba(15, 23, 42, 0.08) !important;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04) !important;
+      border-radius: 20px !important;
+    }
+    #slide-macro .macro-detail-hero h3,
+    #slide-macro .macro-card h3,
+    #slide-macro .macro-scen-card h4,
+    #slide-macro .macro-news-panel h4,
+    #slide-macro .macro-news-title { color: #191f28 !important; }
+    #slide-macro .macro-detail-hero p,
+    #slide-macro .macro-card p,
+    #slide-macro .macro-scen-outlook,
+    #slide-macro .macro-scen-trigger,
+    #slide-macro .macro-mini-row { color: #333d4b !important; }
+    #slide-macro .macro-news-meta,
+    #slide-macro .macro-disclaimer { color: #6b7684 !important; }
+    #slide-macro .macro-card-stance {
+      background: #eef4ff !important;
+      color: #1d4ed8 !important;
+      border-color: rgba(49, 130, 246, 0.2) !important;
+    }
+    #slide-macro .macro-watch-chip {
+      background: #f2f4f6 !important;
+      color: #333d4b !important;
+      border-color: transparent !important;
+    }
+    #slide-macro .macro-news-item { border-bottom-color: #f2f4f6 !important; }
+    #slide-macro .macro-detail-btn {
+      background: #191f28 !important;
+      color: #ffffff !important;
+    }
+    #slide-macro .macro-tool-link {
+      background: #eef4ff !important;
+      color: #1d4ed8 !important;
+    }
+    .toss-sub-cta-card {
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #0b1324 0%, #172554 100%);
+      color: #ffffff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .toss-sub-cta-card h4 { margin: 0 0 4px; font-size: 1rem; font-weight: 800; color: #ffffff; }
+    .toss-sub-cta-card p { margin: 0; font-size: 0.82rem; color: #cbd5e1; line-height: 1.45; }
+    .toss-sub-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: #03c75a;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 800;
+      white-space: nowrap;
+      min-height: 44px;
+    }
+    @media (max-width: 900px) {
+      .home-asset-feed { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .asset-tool-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .re-subnav { top: 52px; padding: 0 10px; }
+      .re-subtab { padding: 11px 11px; font-size: 0.82rem; }
+      .home-asset-feed { gap: 10px; margin: 14px 0 16px; }
+      .home-asset-card { padding: 14px; border-radius: 16px; }
+      .asset-tool-card { padding: 16px; border-radius: 18px; }
+      .asset-tool-output { grid-template-columns: 1fr; }
+      .toss-sub-cta-btn { width: 100%; }
+      .toss-bottom-nav .toss-bottom-item { font-size: 0.68rem; gap: 3px; }
+    }
     @media print {
       .toss-bottom-nav, .valus-pw-backdrop { display: none !important; }
     }
@@ -6064,14 +6434,13 @@
         </span>
         <span>VALUS</span>
       </a>
-      <nav aria-label="핵심 워크스페이스 이동">
+      <nav aria-label="4대 자산 워크스페이스 이동">
         <ul class="nav-links">
           <li><a href="?cat=home" class="active" data-cat="home" onclick="jumpToCategory('home', event)">홈</a></li>
-          <li><a href="?cat=radar" data-cat="radar" onclick="jumpToCategory('radar', event)">급지역전</a></li>
-          <li><a href="?cat=map" data-cat="map" onclick="jumpToCategory('map', event)">지도</a></li>
-          <li><a href="?cat=realestate" data-cat="realestate" onclick="jumpToCategory('realestate', event)">부동산·청약</a></li>
-          <li><a href="?cat=kr" data-cat="macro" onclick="jumpToCategory('kr', event)">경제·거시</a></li>
-          <li><a href="?cat=calc" data-cat="calc" onclick="jumpToCategory('calc', event)">계산기</a></li>
+          <li><a href="?cat=map" data-cat="realestate" onclick="jumpToCategory('map', event)">부동산</a></li>
+          <li><a href="?cat=kr" data-cat="kr" onclick="jumpToCategory('kr', event)">한국주식</a></li>
+          <li><a href="?cat=us" data-cat="us" onclick="jumpToCategory('us', event)">미국주식</a></li>
+          <li><a href="?cat=btc" data-cat="btc" onclick="jumpToCategory('btc', event)">비트코인</a></li>
         </ul>
       </nav>
       <div class="header-tools">
@@ -6087,6 +6456,16 @@
       </div>
     </div>
   </header>
+
+  <!-- v16.0 부동산 카테고리 전용 토스형 스티키 서브탭 (지도 · 급지역전 · 계산기 · 리서치) -->
+  <nav class="re-subnav" id="realestate-subnav" aria-label="부동산 세부 메뉴">
+    <div class="re-subnav-inner">
+      <button type="button" class="re-subtab active" data-resub="map" onclick="jumpToCategory('map')">종합 지도</button>
+      <button type="button" class="re-subtab" data-resub="radar" onclick="jumpToCategory('radar')">급지 역전</button>
+      <button type="button" class="re-subtab" data-resub="calc" onclick="jumpToCategory('calc')">DSR·청약 계산기</button>
+      <button type="button" class="re-subtab" data-resub="realestate" onclick="jumpToCategory('realestate')">부동산 리서치</button>
+    </div>
+  </nav>
 
   <nav class="mobile-cat-bar" aria-label="모바일 워크스페이스 전환">
     <button type="button" class="mobile-cat-pill active" data-cat="home" onclick="jumpToCategory('home')">홈</button>
@@ -6110,6 +6489,29 @@
         <p class="cover-sub">
           국토부 실거래가·청약홈·금융위 DSR 3단계 기준을 바탕으로 대출 한도, 청약 안전마진, 거시 시나리오를 투명한 공식으로 계산합니다. 회원가입과 서버 저장 없이 브라우저에서만 연산됩니다.
         </p>
+
+        <div class="home-asset-feed" role="navigation" aria-label="4대 자산 카테고리 바로가기">
+          <button type="button" class="home-asset-card" onclick="jumpToCategory('map')">
+            <div class="home-asset-top"><span class="home-asset-badge">🏢 부동산</span><span class="home-asset-arrow">›</span></div>
+            <div class="home-asset-val">6대 지도 · DSR</div>
+            <div class="home-asset-sub">실거래·청약·학군·철도·급지</div>
+          </button>
+          <button type="button" class="home-asset-card" onclick="jumpToCategory('kr')">
+            <div class="home-asset-top"><span class="home-asset-badge">🇰🇷 한국주식</span><span class="home-asset-arrow">›</span></div>
+            <div class="home-asset-val" id="home-live-krw">1,318.9원</div>
+            <div class="home-asset-sub">환율·수급·배당/ISA 절세</div>
+          </button>
+          <button type="button" class="home-asset-card" onclick="jumpToCategory('us')">
+            <div class="home-asset-top"><span class="home-asset-badge">🇺🇸 미국주식</span><span class="home-asset-arrow">›</span></div>
+            <div class="home-asset-val" id="home-live-us10y">미 10Y 5.08%</div>
+            <div class="home-asset-sub">연준 FRED·양도세 22% 계산</div>
+          </button>
+          <button type="button" class="home-asset-card" onclick="jumpToCategory('btc')">
+            <div class="home-asset-top"><span class="home-asset-badge">₿ 비트코인</span><span class="home-asset-arrow">›</span></div>
+            <div class="home-asset-val" id="home-live-btckrw">시세 로딩중</div>
+            <div class="home-asset-sub">실시간 시세·김프·적립식</div>
+          </button>
+        </div>
 
         <div class="home-intent-row" role="navigation" aria-label="처음 오신 분을 위한 1클릭 바로가기">
           <button type="button" class="home-intent-btn" onclick="jumpToSimulator('dsr')">
@@ -6813,71 +7215,65 @@
       </div>
     </section>
 
-    <!-- 뷰 3: 글로벌 경제·거시 전용 워크스페이스 -->
-    <section id="slide-macro" class="slide slide-navy" data-view="macro" data-slide-title="경제·거시">
+    <!-- 뷰 3: 한국주식 · 미국주식 · 비트코인 전용 토스형 라이트 자산 워크스페이스 -->
+    <section id="slide-macro" class="slide slide-navy" data-view="macro" data-slide-title="자산 리서치">
       <div class="slide-inner">
         <div class="view-bar">
           <button type="button" class="view-back-btn" onclick="jumpToCategory('home')">← 홈으로</button>
-          <span class="view-bar-hint">글로벌 경제 집중 뷰 · 한국·미국·환율·비트코인</span>
+          <span class="view-bar-hint" id="asset-view-hint">공식 거시·시세 기반 자산별 독립 리서치 (매매 권유 0%)</span>
         </div>
         <div class="slide-head reveal">
-          <div class="chapter-kicker">02 / VALUS MACRO · GLOBAL ECONOMY</div>
-          <h2>비트코인·미국·한국·달러 전 분야 거시 방향성 브리핑</h2>
-          <p>예언이나 매수 권유 없이 글로벌 유동성·금리·환율·물가 핵심 지표 기반 3대 시나리오(상방 · 중립 · 하방 리스크)와 최신 경제 뉴스를 한 화면에서 점검합니다.</p>
+          <div class="chapter-kicker" id="asset-hero-kicker">VALUS EQUITY &amp; DIGITAL ASSET</div>
+          <h2 id="asset-hero-title">한국주식 · 미국주식 · 비트코인 리서치</h2>
+          <p id="asset-hero-sub">미 연준(FRED)·환율·실시간 시세와 0원 세금·프리미엄 계산기를 토스 스타일로 한 화면에 정리했습니다.</p>
         </div>
 
-        <div class="macro-kpi-grid reveal" id="macro-kpi-grid" aria-label="주요 거시 참고 지표">
+        <div class="macro-tabs reveal" role="tablist" aria-label="자산 카테고리 전환" style="margin-bottom:16px;">
+          <button type="button" class="macro-tab-btn active" role="tab" aria-selected="true" data-sector="kr" onclick="jumpToCategory('kr')">🇰🇷 한국주식</button>
+          <button type="button" class="macro-tab-btn" role="tab" aria-selected="false" data-sector="us" onclick="jumpToCategory('us')">🇺🇸 미국주식</button>
+          <button type="button" class="macro-tab-btn" role="tab" aria-selected="false" data-sector="btc" onclick="jumpToCategory('btc')">₿ 비트코인</button>
+          <button type="button" class="macro-tab-btn" role="tab" aria-selected="false" data-sector="fx" onclick="setMacroSector('fx', this)">💵 달러·환율·금</button>
+          <button type="button" class="macro-tab-btn" role="tab" aria-selected="false" data-sector="all" onclick="setMacroSector('all', this)">전체 보기</button>
+        </div>
+
+        <div class="macro-kpi-grid reveal" id="macro-kpi-grid" aria-label="자산별 핵심 라이브 지표">
           <div class="macro-kpi-card">
-            <span class="macro-kpi-label">원 / 달러 환율 (USD/KRW)</span>
+            <span class="macro-kpi-label" id="mk-l1">원 / 달러 환율 (USD/KRW)</span>
             <span class="macro-kpi-val" id="mk-usdkrw">-</span>
             <span class="macro-kpi-sub" id="mk-usdkrw-sub">공개 환율 피드 자동 동기화</span>
           </div>
           <div class="macro-kpi-card">
-            <span class="macro-kpi-label">비트코인 (BTC / USD)</span>
+            <span class="macro-kpi-label" id="mk-l2">비트코인 (BTC / USD)</span>
             <span class="macro-kpi-val" id="mk-btcusd">-</span>
             <span class="macro-kpi-sub" id="mk-btcusd-sub">CoinGecko 공개 시세 기준</span>
           </div>
           <div class="macro-kpi-card">
-            <span class="macro-kpi-label">엔 / 원 · 유로 / 원 참고</span>
+            <span class="macro-kpi-label" id="mk-l3">미 국채 10년물 · 연준 금리</span>
             <span class="macro-kpi-val" id="mk-jpykrw">-</span>
-            <span class="macro-kpi-sub" id="mk-jpykrw-sub">100엔 기준 · 주요 통화 점검</span>
+            <span class="macro-kpi-sub" id="mk-jpykrw-sub">미 연준(FRED) 공식 통계</span>
           </div>
           <div class="macro-kpi-card">
-            <span class="macro-kpi-label">거시 리서치 커버리지</span>
-            <span class="macro-kpi-val">4대 경제 전 분야</span>
-            <span class="macro-kpi-sub" id="mk-updated">비트코인 · 미국 · 한국 · 달러/원자재</span>
+            <span class="macro-kpi-label" id="mk-l4">미국 M2 유동성 · CPI</span>
+            <span class="macro-kpi-val" id="mk-m2val">실시간 동기화</span>
+            <span class="macro-kpi-sub" id="mk-updated">공식 데이터 기준 업데이트</span>
           </div>
         </div>
 
-        <div class="macro-tabs reveal" role="tablist" aria-label="경제 분야 선택">
-          <button type="button" class="macro-tab-btn active" role="tab" aria-selected="true" data-sector="all" onclick="setMacroSector('all', this)">전체 경제</button>
-          <button type="button" class="macro-tab-btn" role="tab" aria-selected="false" data-sector="kr" onclick="setMacroSector('kr', this)">한국경제</button>
-          <button type="button" class="macro-tab-btn" role="tab" aria-selected="false" data-sector="us" onclick="setMacroSector('us', this)">미국경제</button>
-          <button type="button" class="macro-tab-btn" role="tab" aria-selected="false" data-sector="fx" onclick="setMacroSector('fx', this)">달러·환율·금</button>
-          <button type="button" class="macro-tab-btn" role="tab" aria-selected="false" data-sector="btc" onclick="setMacroSector('btc', this)">비트코인</button>
-        </div>
+        <!-- v16.0 자산별 0원 즉석 계산기 (한국주식 배당/ISA · 미국주식 양도세 22% · 비트코인 김프/적립식) -->
+        <div id="asset-tool-stage" aria-live="polite"></div>
 
-        <div id="macro-stage" class="reveal" aria-live="polite">
-          <div class="macro-overview-grid">
-            <article class="macro-card">
-              <div>
-                <div class="macro-card-kicker">DIGITAL ASSET &amp; LIQUIDITY</div>
-                <h3>비트코인 · 디지털자산 방향성</h3>
-                <p>미국 현물 ETF 기관 순유입, 글로벌 M2 유동성, 달러인덱스(DXY) 연동 3대 시나리오를 로딩 중입니다.</p>
-              </div>
-            </article>
-            <article class="macro-card">
-              <div>
-                <div class="macro-card-kicker">US &amp; KOREA MACRO · FX</div>
-                <h3>미국·한국 경제 · 달러 · 금·원자재</h3>
-                <p>연준·한국은행 금리 경로, 원/달러 환율, 국제 금·유가 분기 지표를 로딩 중입니다.</p>
-              </div>
-            </article>
+        <div id="macro-stage" class="reveal" aria-live="polite"></div>
+
+        <div class="toss-sub-cta-card">
+          <div>
+            <h4>매주 일요일, 부동산·주식·비트코인 핵심 숫자 리포트 받아보기</h4>
+            <p>광고·권유 없이 공식 통계와 실거래로만 정리한 밸루스 심층 리서치를 네이버 프리미엄콘텐츠에서 확인하세요.</p>
           </div>
+          <a href="./pro/#pricing" class="toss-sub-cta-btn">N 네프콘 구독 알아보기 →</a>
         </div>
 
         <p class="macro-disclaimer" id="macro-disclaimer">
-          ※ 본 경제·거시 브리핑은 공개 지표와 보도 헤드라인 기반의 객관적 시나리오 정리이며, 특정 가상자산·주식·통화·금융상품의 매매 권유나 미래 결과를 확약하지 않습니다.
+          ※ 본 자산 리서치와 세금·시뮬레이션 계산기는 공개 통계와 세법 일반 기준에 따른 참고 도구이며, 특정 종목·가상자산의 매매를 권유하거나 수익을 보장하지 않습니다.
         </p>
         <aside class="ad-zone" data-ad-slot="valus-macro-bottom" hidden aria-label="광고 영역"></aside>
       </div>
@@ -9065,8 +9461,8 @@
           : '';
         btcSub.innerHTML = '원화 약 ' + Math.round(snap.btc_krw / 10000).toLocaleString('ko-KR') + '만원' + chHtml;
       }
-      if (jpyEl && snap.jpy100_krw) animateMacroKpi(jpyEl, Number(snap.jpy100_krw), 1, '', '원');
-      if (jpySub) jpySub.textContent = '100엔 기준 · 엔/원 및 달러 동시 추적';
+      if (jpyEl && snap.us_10y) jpyEl.textContent = Number(snap.us_10y).toFixed(2) + '%';
+      if (jpySub && snap.fed_funds) jpySub.textContent = '연준 기준금리 ' + Number(snap.fed_funds).toFixed(2) + '% · 미 연준(FRED)';
       if (updEl && updatedAt) updEl.textContent = '기준시각 ' + updatedAt + ' (정치·매수권유 0%)';
       syncLiveTicker(snap);
     }
@@ -9151,7 +9547,215 @@
       }
     })();
 
+    function renderAssetWorkspaceHeaderAndTool(sectorId) {
+      var titleEl = document.getElementById('asset-hero-title');
+      var subEl = document.getElementById('asset-hero-sub');
+      var kickEl = document.getElementById('asset-hero-kicker');
+      var hintEl = document.getElementById('asset-view-hint');
+      var toolEl = document.getElementById('asset-tool-stage');
+      var snap = (macroData && macroData.snapshots) ? macroData.snapshots : {};
+      var btcKrwNow = Number(snap.btc_krw || 60500000);
+      var usdKrwNow = Number(snap.usd_krw || 1318.9);
+
+      if (sectorId === 'kr') {
+        if (kickEl) kickEl.textContent = 'KOREA EQUITY · FX · TAX';
+        if (titleEl) titleEl.textContent = '🇰🇷 한국주식 · 환율·수급·절세 리서치';
+        if (subEl) subEl.textContent = '원/달러 환율, 외국인 수급 환경, 배당·ISA 절세 계산과 최신 시나리오를 한 화면에 정리했습니다.';
+        if (hintEl) hintEl.textContent = '한국주식 집중 뷰 · 환율·수급·배당/ISA 절세 (종목 매수 권유 0%)';
+        if (toolEl) {
+          toolEl.innerHTML =
+            '<div class="asset-tool-card">' +
+              '<div class="asset-tool-head">' +
+                '<h3 class="asset-tool-title">배당소득세 · ISA 절세 즉석 계산기</h3>' +
+                '<span class="asset-tool-pill">2026 세법 · 100% 브라우저 계산</span>' +
+              '</div>' +
+              '<div class="asset-tool-grid">' +
+                '<div class="asset-tool-inputs">' +
+                  '<div class="asset-field">' +
+                    '<label for="kr-div-input"><span>연간 국내 배당·이자 수익 (만원)</span></label>' +
+                    '<input type="number" id="kr-div-input" value="500" min="0" step="50" inputmode="numeric" oninput="calcKrDivTax()" />' +
+                    '<div class="asset-presets">' +
+                      '<button type="button" class="asset-preset-btn" onclick="setValAndRun(\'kr-div-input\', 200, calcKrDivTax)">200만원</button>' +
+                      '<button type="button" class="asset-preset-btn" onclick="setValAndRun(\'kr-div-input\', 500, calcKrDivTax)">500만원</button>' +
+                      '<button type="button" class="asset-preset-btn" onclick="setValAndRun(\'kr-div-input\', 1200, calcKrDivTax)">1,200만원</button>' +
+                      '<button type="button" class="asset-preset-btn" onclick="setValAndRun(\'kr-div-input\', 2500, calcKrDivTax)">2,500만원</button>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="asset-field">' +
+                    '<label for="kr-isa-type"><span>ISA 계좌 유형</span></label>' +
+                    '<select id="kr-isa-type" onchange="calcKrDivTax()">' +
+                      '<option value="200">일반형 (비과세 200만원 · 초과 9.9%)</option>' +
+                      '<option value="400" selected>서민형 (비과세 400만원 · 초과 9.9%)</option>' +
+                    '</select>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="asset-tool-output">' +
+                  '<div class="asset-out-cell primary"><div class="asset-out-k">ISA 활용 시 예상 절세액</div><div class="asset-out-v" id="kr-out-save">-</div></div>' +
+                  '<div class="asset-out-cell"><div class="asset-out-k">일반계좌 세금 (15.4%)</div><div class="asset-out-v" id="kr-out-gen">-</div></div>' +
+                  '<div class="asset-out-cell"><div class="asset-out-k">ISA 계좌 세금 (9.9%)</div><div class="asset-out-v" id="kr-out-isa">-</div></div>' +
+                  '<p class="asset-out-note" id="kr-out-note"></p>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+          calcKrDivTax();
+        }
+      } else if (sectorId === 'us') {
+        if (kickEl) kickEl.textContent = 'US EQUITY · FEDERAL RESERVE (FRED)';
+        if (titleEl) titleEl.textContent = '🇺🇸 미국주식 · 미 연준·유동성·양도세 리서치';
+        if (subEl) subEl.textContent = '미 세인트루이스 연준(FRED) 기준금리·국채 10년물·M2 유동성과 해외주식 양도세 22%를 즉시 검증하세요.';
+        if (hintEl) hintEl.textContent = '미국주식 집중 뷰 · 미 연준(FRED) · 양도세 22% (매수 권유 0%)';
+        if (toolEl) {
+          toolEl.innerHTML =
+            '<div class="asset-tool-card">' +
+              '<div class="asset-tool-head">' +
+                '<h3 class="asset-tool-title">해외주식 양도소득세(22%) · 환율 민감도 계산기</h3>' +
+                '<span class="asset-tool-pill">250만원 기본공제 자동 반영</span>' +
+              '</div>' +
+              '<div class="asset-tool-grid">' +
+                '<div class="asset-tool-inputs">' +
+                  '<div class="asset-field">' +
+                    '<label for="us-gain-input"><span>연간 해외주식 실현 순수익 (만원)</span></label>' +
+                    '<input type="number" id="us-gain-input" value="1250" min="0" step="100" inputmode="numeric" oninput="calcUsCapTax()" />' +
+                    '<div class="asset-presets">' +
+                      '<button type="button" class="asset-preset-btn" onclick="setValAndRun(\'us-gain-input\', 500, calcUsCapTax)">500만원</button>' +
+                      '<button type="button" class="asset-preset-btn" onclick="setValAndRun(\'us-gain-input\', 1250, calcUsCapTax)">1,250만원</button>' +
+                      '<button type="button" class="asset-preset-btn" onclick="setValAndRun(\'us-gain-input\', 3000, calcUsCapTax)">3,000만원</button>' +
+                      '<button type="button" class="asset-preset-btn" onclick="setValAndRun(\'us-gain-input\', 5000, calcUsCapTax)">5,000만원</button>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="asset-field">' +
+                    '<label for="us-fx-input"><span>현재 참고 환율 (원/달러)</span></label>' +
+                    '<input type="number" id="us-fx-input" value="' + Math.round(usdKrwNow) + '" min="900" max="2000" step="10" inputmode="numeric" oninput="calcUsCapTax()" />' +
+                  '</div>' +
+                '</div>' +
+                '<div class="asset-tool-output">' +
+                  '<div class="asset-out-cell primary"><div class="asset-out-k">예상 양도소득세 (지방세 포함 22%)</div><div class="asset-out-v" id="us-out-tax">-</div></div>' +
+                  '<div class="asset-out-cell"><div class="asset-out-k">세후 순수익</div><div class="asset-out-v" id="us-out-net">-</div></div>' +
+                  '<div class="asset-out-cell"><div class="asset-out-k">환율 ±5% 변동 시 원화 영향</div><div class="asset-out-v" id="us-out-fx">-</div></div>' +
+                  '<p class="asset-out-note" id="us-out-note"></p>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+          calcUsCapTax();
+        }
+      } else if (sectorId === 'btc') {
+        if (kickEl) kickEl.textContent = 'BITCOIN · GLOBAL M2 LIQUIDITY';
+        if (titleEl) titleEl.textContent = '₿ 비트코인 · 실시간 시세·김프·유동성 리서치';
+        if (subEl) subEl.textContent = '글로벌 실시간 시세·원화 환산가·미국 M2 통화량 흐름과 김치프리미엄·적립식 시뮬레이션을 확인하세요.';
+        if (hintEl) hintEl.textContent = '비트코인 집중 뷰 · CoinGecko·FRED 유동성 (투자 권유 0%)';
+        if (toolEl) {
+          var defaultKrPriceMan = Math.round((btcKrwNow * 1.015) / 10000);
+          toolEl.innerHTML =
+            '<div class="asset-tool-card">' +
+              '<div class="asset-tool-head">' +
+                '<h3 class="asset-tool-title">비트코인 김치프리미엄 · 월 적립식(DCA) 계산기</h3>' +
+                '<span class="asset-tool-pill">글로벌 환산 ' + fmt(Math.round(btcKrwNow / 10000)) + '만원 기준</span>' +
+              '</div>' +
+              '<div class="asset-tool-grid">' +
+                '<div class="asset-tool-inputs">' +
+                  '<div class="asset-field">' +
+                    '<label for="btc-kr-input"><span>국내 거래소 BTC 현재가 (만원)</span></label>' +
+                    '<input type="number" id="btc-kr-input" value="' + defaultKrPriceMan + '" min="1000" step="50" inputmode="numeric" oninput="calcBtcKimchiDca()" />' +
+                  '</div>' +
+                  '<div class="asset-field">' +
+                    '<label for="btc-dca-input"><span>매월 적립 금액 (만원 · 12개월 기준)</span></label>' +
+                    '<input type="number" id="btc-dca-input" value="50" min="5" step="10" inputmode="numeric" oninput="calcBtcKimchiDca()" />' +
+                    '<div class="asset-presets">' +
+                      '<button type="button" class="asset-preset-btn" onclick="setValAndRun(\'btc-dca-input\', 30, calcBtcKimchiDca)">월 30만</button>' +
+                      '<button type="button" class="asset-preset-btn" onclick="setValAndRun(\'btc-dca-input\', 50, calcBtcKimchiDca)">월 50만</button>' +
+                      '<button type="button" class="asset-preset-btn" onclick="setValAndRun(\'btc-dca-input\', 100, calcBtcKimchiDca)">월 100만</button>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="asset-tool-output">' +
+                  '<div class="asset-out-cell primary"><div class="asset-out-k">실시간 추정 김치프리미엄</div><div class="asset-out-v" id="btc-out-kimp">-</div></div>' +
+                  '<div class="asset-out-cell"><div class="asset-out-k">1년 누적 적립원금</div><div class="asset-out-v" id="btc-out-sum">-</div></div>' +
+                  '<div class="asset-out-cell"><div class="asset-out-k">현재가 기준 예상 누적 BTC</div><div class="asset-out-v" id="btc-out-qty">-</div></div>' +
+                  '<p class="asset-out-note" id="btc-out-note"></p>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+          calcBtcKimchiDca();
+        }
+      } else {
+        if (kickEl) kickEl.textContent = 'GLOBAL MACRO · FX · COMMODITIES';
+        if (titleEl) titleEl.textContent = sectorId === 'fx' ? '💵 달러 · 환율 · 금 거시 리서치' : '글로벌 4대 거시 방향성 종합 브리핑';
+        if (subEl) subEl.textContent = '원/달러 환율, 미 연준(FRED) 금리·유동성, 글로벌 핵심 시나리오를 한눈에 비교합니다.';
+        if (hintEl) hintEl.textContent = '글로벌 거시 집중 뷰 · 한국·미국·환율·비트코인';
+        if (toolEl) toolEl.innerHTML = '';
+      }
+    }
+
+    function setValAndRun(id, val, fn) {
+      var el = document.getElementById(id);
+      if (el) el.value = String(val);
+      if (typeof fn === 'function') fn();
+    }
+
+    function calcKrDivTax() {
+      var amt = Math.max(0, Number((document.getElementById('kr-div-input') || {}).value) || 0);
+      var free = Number((document.getElementById('kr-isa-type') || {}).value) || 200;
+      var genTax = Math.round(amt * 0.154 * 10) / 10;
+      var isaTax = Math.round(Math.max(0, amt - free) * 0.099 * 10) / 10;
+      var save = Math.max(0, Math.round((genTax - isaTax) * 10) / 10);
+      var sEl = document.getElementById('kr-out-save');
+      var gEl = document.getElementById('kr-out-gen');
+      var iEl = document.getElementById('kr-out-isa');
+      var nEl = document.getElementById('kr-out-note');
+      if (sEl) sEl.textContent = '연 ' + fmt(save) + '만원 절세';
+      if (gEl) gEl.textContent = fmt(genTax) + '만원';
+      if (iEl) iEl.textContent = fmt(isaTax) + '만원';
+      if (nEl) {
+        nEl.textContent = amt > 2000
+          ? '⚠️ 일반계좌 금융소득이 연 2,000만원을 초과해 금융소득종합과세 대상이 될 수 있습니다. ISA 분리과세 활용 시 건보료·누진세 방어 효과가 큽니다.'
+          : '✓ 연 2,000만원 이하 분리과세 구간입니다. ISA 만기(3년) 유지 시 비과세 한도(' + free + '만원)까지 세금 0원으로 수령합니다.';
+      }
+    }
+
+    function calcUsCapTax() {
+      var gain = Math.max(0, Number((document.getElementById('us-gain-input') || {}).value) || 0);
+      var taxable = Math.max(0, gain - 250);
+      var tax = Math.round(taxable * 0.22 * 10) / 10;
+      var net = Math.max(0, Math.round((gain - tax) * 10) / 10);
+      var fxSwing = Math.round(gain * 0.05 * 10) / 10;
+      var tEl = document.getElementById('us-out-tax');
+      var nEl = document.getElementById('us-out-net');
+      var fEl = document.getElementById('us-out-fx');
+      var mEl = document.getElementById('us-out-note');
+      if (tEl) tEl.textContent = fmt(tax) + '만원';
+      if (nEl) nEl.textContent = fmt(net) + '만원';
+      if (fEl) fEl.textContent = '±' + fmt(fxSwing) + '만원';
+      if (mEl) {
+        mEl.textContent = gain <= 250
+          ? '✓ 연간 실현 순수익 250만원 이하 구간으로 납부할 해외주식 양도소득세가 0원입니다.'
+          : '과세표준 ' + fmt(taxable) + '만원 × 22% 적용 (매년 5월 종합소득세·양도세 신고 기간 납부). 손실 종목 손익통산으로 과표를 낮출 수 있습니다.';
+      }
+    }
+
+    function calcBtcKimchiDca() {
+      var snap = (macroData && macroData.snapshots) ? macroData.snapshots : {};
+      var globalMan = Math.max(1000, Math.round(Number(snap.btc_krw || 60500000) / 10000));
+      var krMan = Math.max(1000, Number((document.getElementById('btc-kr-input') || {}).value) || globalMan);
+      var dcaMan = Math.max(0, Number((document.getElementById('btc-dca-input') || {}).value) || 50);
+      var kimp = ((krMan - globalMan) / globalMan) * 100;
+      var sum12 = dcaMan * 12;
+      var qty = krMan > 0 ? (sum12 / krMan) : 0;
+      var kEl = document.getElementById('btc-out-kimp');
+      var sEl = document.getElementById('btc-out-sum');
+      var qEl = document.getElementById('btc-out-qty');
+      var nEl = document.getElementById('btc-out-note');
+      if (kEl) kEl.textContent = (kimp >= 0 ? '+' : '') + kimp.toFixed(2) + '% (' + (kimp >= 0 ? '+' : '') + fmt(krMan - globalMan) + '만)';
+      if (sEl) sEl.textContent = fmt(sum12) + '만원';
+      if (qEl) qEl.textContent = qty.toFixed(4) + ' BTC';
+      if (nEl) {
+        nEl.textContent = Math.abs(kimp) >= 5
+          ? '⚠️ 김치프리미엄 괴리가 5% 이상 확대된 구간입니다. 글로벌 시세와 환율 변동성을 함께 점검하세요.'
+          : '글로벌 환산가(' + fmt(globalMan) + '만원) 대비 정상 괴리 구간입니다. 적립식(DCA) 시뮬레이션은 참고용이며 가격 변동을 보장하지 않습니다.';
+      }
+    }
+
     function renderMacroStage() {
+      renderAssetWorkspaceHeaderAndTool(macroActiveSector);
       const stage = document.getElementById('macro-stage');
       if (!stage || !macroData || !Array.isArray(macroData.sectors)) return;
       const sectors = macroData.sectors;
@@ -9235,21 +9839,29 @@
     function markActiveCategory(cat) {
       const navMap = {
         home: 'home',
-        radar: 'radar', tier: 'radar',
-        map: 'map', gtx: 'map',
+        radar: 'realestate', tier: 'realestate',
+        map: 'realestate', gtx: 'realestate',
         realestate: 'realestate', property: 'realestate', cheongyak: 'realestate', lh: 'realestate',
-        kr: 'kr', macro: 'kr',
+        calc: 'realestate', sim: 'realestate',
+        kr: 'kr', macro: 'kr', fx: 'kr',
         us: 'us',
-        fx: 'fx', btc: 'fx',
-        calc: 'calc', sim: 'calc',
-        guide: 'guide', toolkits: 'guide', faq: 'guide'
+        btc: 'btc',
+        guide: 'home', toolkits: 'home', faq: 'home'
       };
       const target = navMap[cat] || cat;
-      document.querySelectorAll('.nav-links a[data-cat], .mobile-cat-pill[data-cat], .toss-bottom-item[data-cat]').forEach(function (el) {
-        const elCat = el.getAttribute('data-cat');
-        const isMatch = (elCat === target) || (elCat === 'macro' && (target === 'kr' || target === 'us' || target === 'fx'));
-        el.classList.toggle('active', isMatch);
+      document.querySelectorAll('.nav-links a[data-cat], .toss-bottom-item[data-cat]').forEach(function (el) {
+        el.classList.toggle('active', el.getAttribute('data-cat') === target);
       });
+
+      // 부동산 카테고리 진입 시 토스형 스티키 서브탭(지도·급지역전·계산기·리서치) 자동 표시
+      const reSub = document.getElementById('realestate-subnav');
+      const isReView = (activeViewName === 'map' || activeViewName === 'radar' || activeViewName === 'calc' || activeViewName === 'realestate');
+      if (reSub) {
+        reSub.classList.toggle('is-open', isReView);
+        reSub.querySelectorAll('.re-subtab[data-resub]').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-resub') === activeViewName);
+        });
+      }
     }
 
     function switchView(viewName, navKey) {
@@ -9288,9 +9900,9 @@
         const btn = document.querySelector('.brief-filter-btn[data-lane="cheongyak_lh"]');
         setBriefLane('cheongyak_lh', btn);
       } else if (key === 'kr' || key === 'us' || key === 'fx' || key === 'btc' || key === 'macro') {
-        const navKey = key === 'btc' ? 'fx' : (key === 'macro' ? 'kr' : key);
+        const navKey = key === 'macro' ? 'kr' : key;
         switchView('macro', navKey);
-        const secId = key === 'macro' ? 'all' : key;
+        const secId = key === 'macro' ? 'kr' : key;
         const btn = document.querySelector('.macro-tab-btn[data-sector="' + secId + '"]');
         setMacroSector(secId, btn);
       } else if (key === 'calc' || key === 'sim') {
@@ -9328,6 +9940,14 @@
           if (data && Array.isArray(data.sectors) && data.sectors.length) {
             macroData = data;
             renderMacroSnapshots(data.snapshots, data.updated_at);
+            var hKrw = document.getElementById('home-live-krw');
+            var hUs = document.getElementById('home-live-us10y');
+            var hBtc = document.getElementById('home-live-btckrw');
+            var m2v = document.getElementById('mk-m2val');
+            if (hKrw && data.snapshots && data.snapshots.usd_krw) hKrw.textContent = fmt(data.snapshots.usd_krw) + '원';
+            if (hUs && data.snapshots && data.snapshots.us_10y) hUs.textContent = '미 10Y ' + Number(data.snapshots.us_10y).toFixed(2) + '%';
+            if (hBtc && data.snapshots && data.snapshots.btc_krw) hBtc.textContent = fmt(Math.round(Number(data.snapshots.btc_krw) / 10000)) + '만원';
+            if (m2v && data.snapshots && data.snapshots.us_m2_trillion) m2v.textContent = '$' + Number(data.snapshots.us_m2_trillion).toFixed(2) + '조 (+' + Number(data.snapshots.us_m2_yoy_pct || 0).toFixed(1) + '%)';
             if (data.disclaimer) {
               const discEl = document.getElementById('macro-disclaimer');
               if (discEl) discEl.textContent = '※ ' + data.disclaimer;
@@ -12988,28 +13608,28 @@
   <!-- 하단 스프링 토스트 알림 -->
   <div class="valus-toast" id="valus-toast" role="status" aria-live="polite"></div>
 
-  <!-- 토스식 모바일 하단 고정 5탭 바 (<= 768px · 중복 상단 칩 제거 후 단일 내비) -->
-  <nav class="toss-bottom-nav" aria-label="모바일 하단 메인 메뉴">
+  <!-- 토스식 모바일 하단 고정 5탭 바 (<= 768px · 홈 · 부동산 · 한국주식 · 미국주식 · 비트코인) -->
+  <nav class="toss-bottom-nav" aria-label="모바일 하단 4대 자산 메인 메뉴">
     <button type="button" class="toss-bottom-item active" data-cat="home" onclick="jumpToCategory('home')">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
       <span>홈</span>
     </button>
-    <button type="button" class="toss-bottom-item" data-cat="radar" onclick="jumpToCategory('radar')">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>급지역전</span>
+    <button type="button" class="toss-bottom-item" data-cat="realestate" onclick="jumpToCategory('map')">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 21V7l8-4 8 4v14M9 21v-5h6v5M9 10h.01M15 10h.01M9 13h.01M15 13h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>부동산</span>
     </button>
-    <button type="button" class="toss-bottom-item" data-cat="map" onclick="jumpToCategory('map')">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="11" r="2.2" stroke="currentColor" stroke-width="2"/></svg>
-      <span>지도</span>
+    <button type="button" class="toss-bottom-item" data-cat="kr" onclick="jumpToCategory('kr')">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17l5.5-5.5 4 3.5L21 6.5M15 6.5h6v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>한국주식</span>
     </button>
-    <button type="button" class="toss-bottom-item" data-cat="calc" onclick="jumpToCategory('calc')">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3" stroke="currentColor" stroke-width="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <span>계산기</span>
+    <button type="button" class="toss-bottom-item" data-cat="us" onclick="jumpToCategory('us')">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z" stroke="currentColor" stroke-width="1.8"/></svg>
+      <span>미국주식</span>
     </button>
-    <a class="toss-bottom-item pro-tab" href="./pro/" style="color:#028a3f; font-weight:800;">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l2.6 5.5 6 .8-4.3 4.2 1 6-5.3-2.9-5.3 2.9 1-6-4.3-4.2 6-.8L12 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-      <span>네프콘</span>
-    </a>
+    <button type="button" class="toss-bottom-item" data-cat="btc" onclick="jumpToCategory('btc')">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M9.5 8h3.5a2 2 0 1 1 0 4H9.5m0-4v8m0-4h4a2 2 0 1 1 0 4H9.5M11 6.5V8m2-1.5V8m-2 8v1.5m2-1.5v1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>비트코인</span>
+    </button>
   </nav>
 
   <script src="./ads-config.js" defer></script>
