@@ -1,0 +1,144 @@
+{
+  "schema": "valus-molit-real-trades-v1",
+  "mode": "awaiting_key",
+  "updated_at": "2026-12-06 20:47 KST",
+  "deal_ymd": "202612",
+  "source_name": "국토교통부 아파트 매매 실거래가 상세 자료 (공공데이터포털 Open API)",
+  "official_lookup_url": "https://rt.molit.go.kr/",
+  "data_go_kr_url": "https://www.data.go.kr/data/15126468/openapi.do",
+  "total_trades": 0,
+  "districts": [
+    {
+      "lawd_cd": "11650",
+      "name": "서울 서초구",
+      "group": "서울",
+      "lat": 37.4837,
+      "lng": 127.0324,
+      "trade_count": 0,
+      "avg_84_man": 0,
+      "latest_sample": null
+    },
+    {
+      "lawd_cd": "11680",
+      "name": "서울 강남구",
+      "group": "서울",
+      "lat": 37.5172,
+      "lng": 127.0473,
+      "trade_count": 0,
+      "avg_84_man": 0,
+      "latest_sample": null
+    },
+    {
+      "lawd_cd": "11710",
+      "name": "서울 송파구",
+      "group": "서울",
+      "lat": 37.5145,
+      "lng": 127.1059,
+      "trade_count": 0,
+      "avg_84_man": 0,
+      "latest_sample": null
+    },
+    {
+      "lawd_cd": "11440",
+      "name": "서울 마포구",
+      "group": "서울",
+      "lat": 37.5663,
+      "lng": 126.9014,
+      "trade_count": 0,
+      "avg_84_man": 0,
+      "latest_sample": null
+    },
+    {
+      "lawd_cd": "11200",
+      "name": "서울 성동구",
+      "group": "서울",
+      "lat": 37.5633,
+      "lng": 127.0369,
+      "trade_count": 0,
+      "avg_84_man": 0,
+      "latest_sample": null
+    },
+    {
+      "lawd_cd": "11170",
+      "name": "서울 용산구",
+      "group": "서울",
+      "lat": 37.5326,
+      "lng": 126.9905,
+      "trade_count": 0,
+      "avg_84_man": 0,
+      "latest_sample": null
+    },
+    {
+      "lawd_cd": "41290",
+      "name": "경기 과천시",
+      "group": "경기·인천",
+      "lat": 37.4292,
+      "lng": 126.9876,
+      "trade_count": 0,
+      "avg_84_man": 0,
+      "latest_sample": null
+    },
+    {
+      "lawd_cd": "41135",
+      "name": "경기 성남분당",
+      "group": "경기·인천",
+      "lat": 37.3827,
+      "lng": 127.1189,
+      "trade_count": 0,
+      "avg_84_man": 0,
+      "latest_sample": null
+    },
+    {
+      "lawd_cd": "41461",
+      "name": "경기 용인처인",
+      "group": "경기·인천",
+      "lat": 37.2342,
+      "lng": 127.2014,
+      "trade_count": 0,
+      "avg_84_man": 0,
+      "latest_sample": null
+    },
+    {
+      "lawd_cd": "41590",
+      "name": "경기 화성시",
+      "group": "경기·인천",
+      "lat": 37.1995,
+      "lng": 126.8312,
+      "trade_count": 0,
+      "avg_84_man": 0,
+      "latest_sample": null
+    },
+    {
+      "lawd_cd": "41190",
+      "name": "경기 부천시",
+      "group": "경기·인천",
+      "lat": 37.5034,
+      "lng": 126.766,
+      "trade_count": 0,
+      "avg_84_man": 0,
+      "latest_sample": null
+    },
+    {
+      "lawd_cd": "28245",
+      "name": "인천 계양구",
+      "group": "경기·인천",
+      "lat": 37.5374,
+      "lng": 126.7377,
+      "trade_count": 0,
+      "avg_84_man": 0,
+      "latest_sample": null
+    },
+    {
+      "lawd_cd": "36110",
+      "name": "세종특별자치시",
+      "group": "세종·지방",
+      "lat": 36.4801,
+      "lng": 127.289,
+      "trade_count": 0,
+      "avg_84_man": 0,
+      "latest_sample": null
+    }
+  ],
+  "recent_trades": [],
+  "disclaimer": "본 실거래 데이터 모듈은 국토교통부 공식 실거래가 Open API(공공데이터포털 0원)만 사용하며, 타사 부동산 앱 데이터를 무단 수집하지 않습니다."
+}

@@ -3767,6 +3767,83 @@
     }
     .map-ext-btn.kakao { background: #fee500; color: #191f28; }
     .map-ext-btn.naver { background: #e8f8ee; color: #039c4d; }
+    .map-ext-btn.molit { background: #eff6ff; color: #1d4ed8; grid-column: 1 / -1; }
+    /* v8.2 국토교통부 공식 실거래가 보드 & 지도 실거래 핀 */
+    .valus-trade-pin {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 4px 8px;
+      border-radius: 10px;
+      background: #0f766e;
+      color: #ffffff;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.3);
+      font-size: 0.7rem;
+      font-weight: 800;
+      white-space: nowrap;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+    .molit-board {
+      margin-top: 18px;
+      background: #ffffff;
+      border: 1px solid #e5e8eb;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 2px 14px rgba(15, 23, 42, 0.04);
+    }
+    .molit-board-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .molit-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #0f766e;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .molit-district-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .molit-dist-chip {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #334155;
+      background: #f2f4f6;
+      border: 0;
+      border-radius: 9px;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+    .molit-dist-chip:hover { background: #e8f3ff; color: #1b64da; }
+    .molit-table-wrap { overflow-x: auto; }
+    .molit-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    .molit-table th, .molit-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #eef1f4;
+      text-align: left;
+      white-space: nowrap;
+    }
+    .molit-table th { color: #6b7684; font-weight: 700; font-size: 0.75rem; }
+    .molit-table td.num { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; color: #191f28; }
     .map-mode-pill {
       display: inline-flex;
       background: #e5e8eb;
@@ -4443,6 +4520,7 @@
               <div class="map-ext-links">
                 <a id="md-kakao-link" href="https://map.kakao.com/" target="_blank" rel="noopener noreferrer" class="map-ext-btn kakao">카카오맵·로드뷰 ↗</a>
                 <a id="md-naver-link" href="https://map.naver.com/" target="_blank" rel="noopener noreferrer" class="map-ext-btn naver">네이버지도 ↗</a>
+                <a href="https://rt.molit.go.kr/" target="_blank" rel="noopener noreferrer" class="map-ext-btn molit">국토교통부 실거래가 공개시스템 공식 조회 ↗</a>
               </div>
               <a href="./pro/#vault" style="width:100%; text-align:center; background:#f2f4f6; color:#191f28; text-decoration:none; display:block; padding:11px 14px; border-radius:12px; font-weight:700; font-size:0.84rem;">중도금 이자·하락장 방어선 보기 (네프콘/PRO)</a>
             </div>
@@ -4450,6 +4528,21 @@
         </div>
 
         <div class="map-quick-list" id="map-quick-list" aria-label="지도 표시 단지 빠른 선택 목록"></div>
+
+        <section class="molit-board" id="molit-trades-board" aria-label="국토교통부 공식 아파트 실거래가 연동 보드">
+          <div class="molit-board-head">
+            <div>
+              <span class="molit-status-pill" id="molit-status-pill">국토교통부 실거래가 Open API 연동 준비</span>
+              <h3 style="margin:8px 0 0; font-size:1.04rem; color:#191f28;">국토교통부 공식 아파트 매매 실거래가 (공공데이터포털 0원)</h3>
+            </div>
+            <a href="https://rt.molit.go.kr/" target="_blank" rel="noopener noreferrer" style="font-size:0.8rem; font-weight:800; color:#1d4ed8; text-decoration:none; white-space:nowrap;">국토부 실거래가 공개시스템 ↗</a>
+          </div>
+          <div class="molit-district-grid" id="molit-district-grid"></div>
+          <div id="molit-trades-body" style="font-size:0.83rem; color:#4e5968; line-height:1.6;">
+            공공데이터포털 국토교통부 실거래가 데이터를 불러오는 중…
+          </div>
+        </section>
+
         <p style="margin:14px 0 0; font-size:0.78rem; color:#6b7684; line-height:1.5;">
           ※ 벡터 지도는 OpenFreeMap Positron(OpenStreetMap) 0원 오픈소스를 기반으로 하며, 실제 주변 로드뷰·실거래 상세는 카카오맵·네이버지도 공식 링크로 바로 연동됩니다. 특정 단지 청약·매수 권유가 아닙니다.
         </p>
@@ -8219,9 +8312,76 @@
             if (valusMapItems.length) selectValusMapComplex(valusMapItems[0].slug, false);
           })
           .catch(function () {});
+        loadMolitRealTrades();
       } else {
         renderValusMapMarkers();
       }
+    }
+
+    var valusTradeMarkers = [];
+    function loadMolitRealTrades() {
+      fetch('./real_trades.json?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (!data) return;
+          var pill = document.getElementById('molit-status-pill');
+          var distEl = document.getElementById('molit-district-grid');
+          var bodyEl = document.getElementById('molit-trades-body');
+          var districts = Array.isArray(data.districts) ? data.districts : [];
+          var trades = Array.isArray(data.recent_trades) ? data.recent_trades : [];
+
+          if (distEl) {
+            distEl.innerHTML = districts.map(function (d) {
+              var avgTxt = d.avg_84_man > 0 ? ' · ' + (d.avg_84_man / 10000).toFixed(1) + '억' : '';
+              return '<button type="button" class="molit-dist-chip" onclick="if(valusMapInst) valusMapInst.flyTo({center:[' + d.lng + ',' + d.lat + '], zoom:12, speed:1.4})">' +
+                escapeHtml(d.name) + avgTxt + '</button>';
+            }).join('');
+          }
+
+          if (data.mode === 'live_molit_api' && trades.length) {
+            if (pill) pill.textContent = '국토부 Open API 실시간 연동 · ' + (data.deal_ymd || '') + ' 기준 (' + trades.length + '건)';
+            // 지도 위에 권역별 실거래 평균 마커 추가
+            valusTradeMarkers.forEach(function (mk) { mk.remove(); });
+            valusTradeMarkers = [];
+            if (valusMapInst && typeof maplibregl !== 'undefined') {
+              districts.forEach(function (d) {
+                if (!d.avg_84_man) return;
+                var root = document.createElement('div');
+                var badge = document.createElement('div');
+                badge.className = 'valus-trade-pin';
+                badge.textContent = d.name.replace(/^서울 |^경기 |^인천 /, '') + ' 실거래 ' + (d.avg_84_man / 10000).toFixed(1) + '억';
+                root.appendChild(badge);
+                var mk = new maplibregl.Marker({ element: root, anchor: 'bottom' })
+                  .setLngLat([d.lng, d.lat])
+                  .addTo(valusMapInst);
+                valusTradeMarkers.push(mk);
+              });
+            }
+            if (bodyEl) {
+              bodyEl.innerHTML =
+                '<div class="molit-table-wrap"><table class="molit-table">' +
+                  '<thead><tr><th>권역</th><th>아파트명</th><th>전용면적</th><th>층</th><th>거래일</th><th style="text-align:right;">실거래가</th></tr></thead>' +
+                  '<tbody>' + trades.slice(0, 15).map(function (t) {
+                    return '<tr>' +
+                      '<td>' + escapeHtml(t.district) + '</td>' +
+                      '<td><strong>' + escapeHtml(t.apt_name) + '</strong> <span style="color:#8b95a1;font-size:0.75rem;">' + escapeHtml(t.dong) + '</span></td>' +
+                      '<td>' + escapeHtml(t.area_sqm) + '㎡</td>' +
+                      '<td>' + escapeHtml(t.floor) + '층</td>' +
+                      '<td>' + escapeHtml(t.deal_date) + '</td>' +
+                      '<td class="num">' + (Number(t.price_man) / 10000).toFixed(2) + '억 (' + fmt(t.price_man) + '만)</td>' +
+                    '</tr>';
+                  }).join('') + '</tbody>' +
+                '</table></div>';
+            }
+          } else {
+            if (pill) pill.textContent = '국토부 Open API 13개 권역 파이프라인 연동 완료 (무료 인증키 등록 대기)';
+            if (bodyEl) {
+              bodyEl.innerHTML =
+                '<p style="margin:0;">타사 부동산 앱 데이터를 무단 수집하지 않고, <strong>대한민국 공공데이터포털(data.go.kr) 국토교통부 아파트 매매 실거래가 공식 Open API(무료 · 일 1만 건)</strong>만 연동하도록 구축되어 있습니다. 위 13개 권역 칩을 누르면 지도가 해당 지역으로 즉시 이동하며, 무료 공공데이터 인증키 등록 즉시 실제 거래가·지도 핀이 자동 표출됩니다.</p>';
+            }
+          }
+        })
+        .catch(function () {});
     }
 
     function toggleGtxOverlay(btn) {
