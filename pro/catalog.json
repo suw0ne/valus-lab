@@ -1,6 +1,6 @@
 {
   "schema": "valus-pro-catalog-v2",
-  "updated_at": "2026-12-06 21:01 KST",
+  "updated_at": "2026-12-06 21:04 KST",
   "cycle": "2026-12",
   "stats": {
     "total_reports": 7,
@@ -9,7 +9,7 @@
     "max_margin_complex": "디에이치 반포124 (추정 시뮬레이션)",
     "max_margin_man": 103945.0,
     "weekly_issues_count": 1,
-    "briefings_tracked": 45,
+    "briefings_tracked": 48,
     "toolkits_retail_value_krw": 81600,
     "playbooks_count": 3
   },
@@ -547,10 +547,10 @@
       "title": "VALUS 위클리 머니 브리핑 #2026-W49 — 청약 안전마진 TOP 5 & 정책·금리 행동표",
       "summary": "이번 주 자동 수집된 정책·철도·수급·청약 브리핑 15건과 청약홈·LH 공고 7건을 정량 교차 분석했습니다. 수록 단지 중 시세 괴리 최상위는 디에이치 반포124 (추정 시뮬레이션) (+10.39억 / +30.0%)입니다.",
       "category_mix": [
-        "청약·LH 안전마진 7건",
-        "수도권 수급 4건",
-        "부동산 정책 3건",
-        "금리·세제·거시 1건"
+        "청약·LH 안전마진 10건",
+        "수도권 수급 3건",
+        "금리·세제·거시 1건",
+        "부동산 정책 1건"
       ],
       "top_teaser": [
         "1위 디에이치 반포124 (추정 시뮬레이션) (+30.0%)",
