@@ -6207,6 +6207,141 @@
         cursor: pointer;
       }
     }
+    /* v22.0 토스 미니멀리즘 대청소: 홈 슬림 PRO 배너 + 지도 1줄 초슬림 툴바 */
+    .home-pro-slim-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      margin: 16px 0 0;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 1px solid rgba(3, 199, 90, 0.24);
+      text-decoration: none;
+      color: #191f28;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      transition: transform 150ms ease, border-color 150ms ease;
+    }
+    .home-pro-slim-banner:hover {
+      transform: translateY(-1px);
+      border-color: #03c75a;
+    }
+    .hps-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .hps-title {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #191f28;
+      letter-spacing: -0.02em;
+    }
+    .hps-sub {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.76rem;
+      color: #6b7684;
+      line-height: 1.35;
+    }
+    .hps-cta {
+      flex-shrink: 0;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #028a3f;
+      white-space: nowrap;
+    }
+    .slide-map-compact {
+      padding-top: 66px !important;
+    }
+    .map-layer-slim {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 12px !important;
+      margin-bottom: 10px !important;
+      border-radius: 18px !important;
+    }
+    .map-layer-slim .map-layer-tabs {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      width: 100%;
+      max-width: 100%;
+      gap: 4px;
+      padding: 4px;
+    }
+    .map-layer-slim .map-layer-tabs::-webkit-scrollbar { display: none; }
+    .map-layer-slim .map-layer-tab {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      padding: 7px 11px;
+      font-size: 0.8rem;
+    }
+    .map-search-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      min-width: 0;
+    }
+    .map-search-row .map-search-wrap {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .map-search-row .map-pro-auth-bar {
+      flex: 0 0 auto;
+      width: auto !important;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .map-search-row .map-pro-auth-btn {
+      width: auto !important;
+      padding: 8px 11px !important;
+      font-size: 0.76rem !important;
+      border-radius: 10px !important;
+      white-space: nowrap;
+      background: #f2f4f6 !important;
+      color: #333d4b !important;
+      border: 1px solid #e5e8eb !important;
+    }
+    .map-search-row .map-pro-auth-btn:hover {
+      background: #e8f8ee !important;
+      color: #028a3f !important;
+      border-color: rgba(3, 199, 90, 0.35) !important;
+    }
+    @media (min-width: 1024px) {
+      .map-layer-slim {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .map-layer-slim .map-layer-tabs {
+        width: auto;
+        flex: 0 1 auto;
+      }
+      .map-search-row {
+        width: auto;
+        flex: 0 1 360px;
+      }
+    }
+    @media (max-width: 640px) {
+      .slide-map-compact { padding-top: 60px !important; }
+      .map-layer-slim { padding: 8px 10px !important; gap: 6px; }
+      #slide-map .map-toolbar { margin-bottom: 8px !important; }
+      #slide-map .map-canvas-shell { height: 54vh !important; min-height: 360px !important; }
+      .home-pro-slim-banner { padding: 12px 14px; }
+      .hps-sub { font-size: 0.72rem; }
+    }
     /* 토스 스타일 플로팅 레이어 드로어 팝오버 */
     .map-layer-popover {
       position: absolute;
@@ -7237,27 +7372,26 @@
     <!-- 뷰 1: 홈 포털 허브 (토스 TDS 3대 워크스페이스 + ListRow 빠른 진입) -->
     <section id="slide-cover" class="slide slide-cover view-active" data-view="home" data-slide-title="홈">
       <div class="slide-inner cover-stage">
-        <div class="chapter-kicker">VALUS RESEARCH LAB · INDEPENDENT FINANCIAL RESEARCH</div>
-        <h1 class="cover-title">내 집과 자산, <span class="hero-accent-ink">공공 데이터로 정확히 검증합니다</span></h1>
+        <h1 class="cover-title">내 집과 자산, <span class="hero-accent-ink">공공 데이터로 한눈에</span></h1>
         <p class="cover-sub">
-          국토부 실거래가·청약홈·금융위 DSR 3단계 기준을 바탕으로 대출 한도, 청약 안전마진, 거시 시나리오를 투명한 공식으로 계산합니다. 회원가입과 서버 저장 없이 브라우저에서만 연산됩니다.
+          부동산 지도·청약·DSR부터 한·미 주식과 비트코인까지, 로그인 없이 브라우저에서 바로 계산합니다.
         </p>
 
         <div class="home-asset-feed" role="navigation" aria-label="4대 자산 카테고리 바로가기">
           <button type="button" class="home-asset-card" onclick="jumpToCategory('map')">
             <div class="home-asset-top"><span class="home-asset-badge">🏢 부동산</span><span class="home-asset-arrow">›</span></div>
             <div class="home-asset-val">6대 지도 · DSR</div>
-            <div class="home-asset-sub">실거래·청약·학군·철도·급지</div>
+            <div class="home-asset-sub">실거래·청약·학군·철도</div>
           </button>
           <button type="button" class="home-asset-card" onclick="jumpToCategory('kr')">
             <div class="home-asset-top"><span class="home-asset-badge">🇰🇷 한국주식</span><span class="home-asset-arrow">›</span></div>
             <div class="home-asset-val" id="home-live-krw">1,318.9원</div>
-            <div class="home-asset-sub">환율·수급·배당/ISA 절세</div>
+            <div class="home-asset-sub">환율·배당·ISA 절세</div>
           </button>
           <button type="button" class="home-asset-card" onclick="jumpToCategory('us')">
             <div class="home-asset-top"><span class="home-asset-badge">🇺🇸 미국주식</span><span class="home-asset-arrow">›</span></div>
             <div class="home-asset-val" id="home-live-us10y">미 10Y 5.08%</div>
-            <div class="home-asset-sub">연준 FRED·양도세 22% 계산</div>
+            <div class="home-asset-sub">연준 FRED·양도세 22%</div>
           </button>
           <button type="button" class="home-asset-card" onclick="jumpToCategory('btc')">
             <div class="home-asset-top"><span class="home-asset-badge">₿ 비트코인</span><span class="home-asset-arrow">›</span></div>
@@ -7266,52 +7400,17 @@
           </button>
         </div>
 
-        <div class="trust-source-bar" aria-label="공식 공공 데이터 출처 및 검증 원칙">
-          <span class="trust-source-label">
-            <span class="trust-verified-dot" aria-hidden="true"></span>
-            공식 데이터 검증 기준 · 2026.12
-          </span>
-          <div class="trust-org-list">
-            <span class="trust-org-pill">미 연준(FRED) 글로벌 지표</span>
-            <span class="trust-org-pill">국토교통부 실거래가</span>
-            <span class="trust-org-pill">한국부동산원 청약홈</span>
-            <span class="trust-org-pill">LH청약플러스</span>
-            <span class="trust-org-pill">금융위 스트레스 DSR 3단계</span>
-            <span class="trust-org-pill">국세청 2026 세법</span>
-          </div>
-        </div>
-
-        <button type="button" class="tier-home-featured" onclick="jumpToCategory('radar')">
-          <div style="flex:1 1 320px;">
-            <span class="tier-only-pill">VALUS PRO · 급지 역전 정밀 리포트</span>
-            <h2 style="margin:0 0 6px; font-size:1.18rem; color:#ffffff; letter-spacing:-0.02em;">2026 수도권 급지 역전 · 키맞추기 정밀 리포트</h2>
-            <p style="margin:0; font-size:0.86rem; color:#cbd5e1; line-height:1.55;">
-              전고점 회복률·전세가율·2026~2028 입주물량 3대 정량 지표로 포착한 급지 압축 구간과 4대 리스크 방어선을 리포트로 정리했습니다.
-            </p>
-          </div>
-          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-            <div class="tier-spark-mini" aria-hidden="true" title="1~5급지 전고점 회복률 격차">
-              <span class="tier-spark-bar gold" style="height:100%;"></span>
-              <span class="tier-spark-bar" style="height:86%;"></span>
-              <span class="tier-spark-bar" style="height:74%;"></span>
-              <span class="tier-spark-bar" style="height:58%;"></span>
-              <span class="tier-spark-bar" style="height:46%;"></span>
-            </div>
-            <span style="background:linear-gradient(180deg,#3b8bff 0%,#2572e8 100%); color:#ffffff; font-size:0.88rem; font-weight:800; padding:11px 18px; border-radius:12px; white-space:nowrap; box-shadow:0 6px 18px rgba(49,130,246,0.34);">급지역전 리포트 보기 ›</span>
-          </div>
-        </button>
-
         <section class="toss-re-list-card" aria-label="부동산 핵심 기능 한눈에">
           <div class="toss-re-list-head">
-            <h3>부동산 올인원 · 필요한 기능만 바로 열기</h3>
-            <span>호갱노노 · 아실 · 청약홈 핵심 통합</span>
+            <h3>부동산 올인원</h3>
+            <span>실거래 · 청약 · 학군 · 철도</span>
           </div>
           <button type="button" class="toss-re-row" onclick="openMapLayerDirect('apt')">
             <span class="toss-re-row-left">
               <span class="toss-re-ico" style="background:#eef4ff;">🏢</span>
               <span>
                 <span class="toss-re-row-title">실거래 · 대장 아파트 지도</span>
-                <span class="toss-re-row-sub">수도권 15대 랜드마크 실거래가 · 내 예산 필터 · 관심 찜하기</span>
+                <span class="toss-re-row-sub">자치구·동 시세 · 내 예산 필터 · 찜하기</span>
               </span>
             </span>
             <span class="toss-re-chev" aria-hidden="true">›</span>
@@ -7321,7 +7420,7 @@
               <span class="toss-re-ico" style="background:#e8f8ee;">🎯</span>
               <span>
                 <span class="toss-re-row-title">청약 · LH 안전마진 지도</span>
-                <span class="toss-re-row-sub">공고 분양 총원가 vs 인근 실거래가 괴리 · 내 연봉 DSR 연동</span>
+                <span class="toss-re-row-sub">분양 총원가 vs 인근 실거래가 비교</span>
               </span>
             </span>
             <span class="toss-re-chev" aria-hidden="true">›</span>
@@ -7330,8 +7429,8 @@
             <span class="toss-re-row-left">
               <span class="toss-re-ico" style="background:#fef3c7;">🎓</span>
               <span>
-                <span class="toss-re-row-title">수도권 12대 학군 · 학원가 지도</span>
-                <span class="toss-re-row-sub">대치·반포·목동·분당·중계·평촌 권역 폴리곤 · 배정 중학교</span>
+                <span class="toss-re-row-title">수도권 12대 학군 · 학원가</span>
+                <span class="toss-re-row-sub">대치·반포·목동·분당 권역 및 중학교</span>
               </span>
             </span>
             <span class="toss-re-chev" aria-hidden="true">›</span>
@@ -7340,8 +7439,8 @@
             <span class="toss-re-row-left">
               <span class="toss-re-ico" style="background:#f3e8ff;">🚇</span>
               <span>
-                <span class="toss-re-row-title">운행 17노선 · 개통예정 점선 · 5차 철도망</span>
-                <span class="toss-re-row-sub">신안산·동북·월판·GTX-D/E/F 노선 및 역 도보거리 수혜도(%)</span>
+                <span class="toss-re-row-title">지하철 17노선 · 개통예정 · 철도망</span>
+                <span class="toss-re-row-sub">운행 실선 · 개통예정 점선 · GTX 노선</span>
               </span>
             </span>
             <span class="toss-re-chev" aria-hidden="true">›</span>
@@ -7351,7 +7450,7 @@
               <span class="toss-re-ico" style="background:#191f28; color:#f8d48b;">📑</span>
               <span>
                 <span class="toss-re-row-title">급지역전 · 키맞추기 정밀 리포트 <span class="pro-mini-tag" data-pro-tag>PRO</span></span>
-                <span class="toss-re-row-sub">전고점 회복률 · 전세가율 · 2026~2028 입주물량 4대 케이스 해부</span>
+                <span class="toss-re-row-sub">전고점 회복률 · 전세가율 · 입주물량 분석</span>
               </span>
             </span>
             <span class="toss-re-chev" aria-hidden="true">›</span>
@@ -7414,66 +7513,16 @@
 
         <aside class="ad-zone" data-ad-slot="valus-home-mid" hidden aria-label="광고 영역"></aside>
 
-        <section class="nepeucon-feed-box" aria-label="네이버 프리미엄콘텐츠 최신 발행 연재">
-          <div class="nf-head">
-            <div>
-              <span class="nf-naver-badge"><span class="nf-n-box" aria-hidden="true">N</span> 네이버 프리미엄콘텐츠 공식 연재 · 네이버페이 결제</span>
-              <h3 style="margin:8px 0 0; font-size:1.06rem; color:#191f28;">최신 심층 리서치 발행 목차 (무료 공개 1편 포함)</h3>
-            </div>
-            <a href="./pro/#pricing" style="font-size:0.82rem; font-weight:800; color:#028a3f; text-decoration:none; white-space:nowrap;">전체 연재·구독 안내 ›</a>
-          </div>
-          <div class="nf-tabs" role="tablist" aria-label="상황별 추천 리서치 코스">
-            <button type="button" class="nf-tab active" data-nfc="all" onclick="filterNepeuconFeed('all', this)">전체 연재</button>
-            <button type="button" class="nf-tab" data-nfc="cheongyak" onclick="filterNepeuconFeed('cheongyak', this)">무주택 청약·무순위</button>
-            <button type="button" class="nf-tab" data-nfc="tradeup" onclick="filterNepeuconFeed('tradeup', this)">1주택 갈아타기·절세</button>
-          </div>
-          <div class="nf-list" id="home-nepeucon-feed">
-            <a href="./pro/#vault" class="nf-row" data-nfc-cat="cheongyak">
-              <div class="nf-row-left">
-                <span class="nf-tag free">무료 공개</span>
-                <span class="nf-title">수도권 공공택지 분양가상한제 84㎡ — 실질 취득원가·자금흐름 검증 샘플 전문</span>
-                <span class="nf-sub">구독 전 분석 깊이를 먼저 확인할 수 있는 전체 공개 표본 리포트</span>
-              </div>
-              <span class="nf-arrow">열람 ›</span>
-            </a>
-            <a href="./pro/#vault" class="nf-row" data-nfc-cat="cheongyak">
-              <div class="nf-row-left">
-                <span class="nf-tag paid">네프콘 단독</span>
-                <span class="nf-title">디에이치 반포124 (84㎡) — 중도금 후불이자·12억 초과 양도세·하락(-10%) 순자산 검증</span>
-                <span class="nf-sub">청약홈 공고 · 추정 안전마진 +10.39억 · 스트레스 DSR 5.7% 연봉 커트라인 수록</span>
-              </div>
-              <span class="nf-arrow">이어 보기 ›</span>
-            </a>
-            <a href="./pro/#vault" class="nf-row" data-nfc-cat="cheongyak">
-              <div class="nf-row-left">
-                <span class="nf-tag paid">네프콘 단독</span>
-                <span class="nf-title">계양신도시 카이브 유보라 (무순위 366가구) — 입주장 역전세(-10%)·손익분기선 분석</span>
-                <span class="nf-sub">분양가만 보고 청약 시 주의해야 할 시세 괴리(-4,057만) 및 5년 보유비용 점검</span>
-              </div>
-              <span class="nf-arrow">이어 보기 ›</span>
-            </a>
-            <a href="./pro/#vault" class="nf-row" data-nfc-cat="cheongyak">
-              <div class="nf-row-left">
-                <span class="nf-tag paid">네프콘 단독</span>
-                <span class="nf-title">용인반도체클러스터 동일하이빌 2단지 — 연봉 8천~1억 잔금 DSR 통과표 &amp; 자금계획</span>
-                <span class="nf-sub">6억 이하 취득세 1.1% 구간 · 실거주 주담대 vs 입주장 전세 세팅 현금 비교</span>
-              </div>
-              <span class="nf-arrow">이어 보기 ›</span>
-            </a>
-            <a href="./pro/#playbooks" class="nf-row" data-nfc-cat="tradeup">
-              <div class="nf-row-left">
-                <span class="nf-tag paid">네프콘 단독</span>
-                <span class="nf-title">2026 계약서 표준 방어 특약 12선 &amp; 연말정산·ISA 최대 198만 환급 실행표</span>
-                <span class="nf-sub">전세 대항력·토허제 반환·DSR 미달 해지 특약 원클릭 복사 + 오프라인 엑셀 4종 포함</span>
-              </div>
-              <span class="nf-arrow">이어 보기 ›</span>
-            </a>
-          </div>
-          <div style="margin-top:14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding-top:14px; border-top:1px solid #eef1f4;">
-            <span style="font-size:0.8rem; color:#4e5968;">본 웹사이트는 100% 무료 운영 · 심층 리포트·엑셀 4종은 네이버페이로 간편 구독</span>
-            <a href="./pro/#pricing" style="display:inline-flex; align-items:center; gap:6px; background:#03c75a; color:#ffffff; font-size:0.84rem; font-weight:800; padding:10px 16px; border-radius:10px; text-decoration:none; white-space:nowrap;">N 네이버 프리미엄콘텐츠 바로 구독 ›</a>
-          </div>
-        </section>
+        <a href="./pro/#pricing" class="home-pro-slim-banner" aria-label="네이버 프리미엄콘텐츠 VALUS PRO 안내">
+          <span class="hps-left">
+            <span class="nf-n-box" aria-hidden="true">N</span>
+            <span>
+              <strong class="hps-title">VALUS PRO · 네이버 프리미엄콘텐츠</strong>
+              <span class="hps-sub">급지역전 리포트 · 15대 대장·12대 학군 · 청약 엑셀 4종 전체 해제</span>
+            </span>
+          </span>
+          <span class="hps-cta">구독 안내 ›</span>
+        </a>
 
         <details class="methodology-details">
           <summary>
@@ -7560,14 +7609,9 @@
     </section>
 
     <!-- 뷰 1.5: 호갱노노 스타일 인터랙티브 청약·안전마진·GTX 지도 워크스페이스 -->
-    <section id="slide-map" class="slide slide-stone" data-view="map" data-slide-title="지도">
+    <section id="slide-map" class="slide slide-stone slide-map-compact" data-view="map" data-slide-title="지도">
       <div class="slide-inner">
-        <div class="slide-head reveal">
-          <h2>부동산 · 청약 · 철도 · 학군 종합 지도</h2>
-          <p>원하는 탭을 고르고 말풍선이나 검색으로 분양가·시세·학군·DSR을 바로 확인하세요.</p>
-        </div>
-
-        <div class="map-layer-head" aria-label="지도 종합 데이터 레이어 전환 · 빠른 검색 · 네프콘 구독자 인증">
+        <div class="map-layer-head map-layer-slim" aria-label="지도 종합 데이터 레이어 전환 · 빠른 검색 · 네프콘 구독자 인증">
           <div class="map-layer-tabs" role="tablist" aria-label="지도 목적별 모드 탭">
             <button type="button" class="map-layer-tab active" role="tab" aria-selected="true" data-mlayer="cheongyak" onclick="setValusMapLayer('cheongyak', this)">청약·분양가</button>
             <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="apt" onclick="setValusMapLayer('apt', this)">실거래·대장</button>
@@ -7576,16 +7620,18 @@
             <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="dev" onclick="setValusMapLayer('dev', this)">개발예정지 <span class="pro-mini-tag" data-pro-tag>PRO</span></button>
             <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="tier" onclick="setValusMapLayer('tier', this)">급지·시세 <span class="pro-mini-tag" data-pro-tag>PRO</span></button>
           </div>
-          <div class="map-search-wrap">
-            <svg class="map-search-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M11 11L14.2 14.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <input type="search" id="map-quick-search" class="map-search-input" placeholder="동네·학군·역·단지 검색 (예: 대치, 원베일리, 용산)" autocomplete="off" oninput="renderMapQuickSearch()" onfocus="renderMapQuickSearch()" />
-            <div class="map-search-results" id="map-search-results" hidden></div>
-          </div>
-          <div class="map-pro-auth-bar" id="map-pro-auth-bar">
-            <button type="button" class="map-pro-auth-btn" id="map-pro-auth-btn" onclick="openValusPaywallModal('지도 개발예정지 · 급지 PRO 전체 해제')">
-              N 네프콘 코드
-            </button>
-            <button type="button" class="map-pro-lock-btn" id="map-pro-lock-btn" hidden onclick="lockMainProVault()">잠금</button>
+          <div class="map-search-row">
+            <div class="map-search-wrap">
+              <svg class="map-search-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M11 11L14.2 14.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <input type="search" id="map-quick-search" class="map-search-input" placeholder="동네·학군·역·단지 검색 (예: 대치, 원베일리)" autocomplete="off" oninput="renderMapQuickSearch()" onfocus="renderMapQuickSearch()" />
+              <div class="map-search-results" id="map-search-results" hidden></div>
+            </div>
+            <div class="map-pro-auth-bar" id="map-pro-auth-bar">
+              <button type="button" class="map-pro-auth-btn" id="map-pro-auth-btn" onclick="openValusPaywallModal('지도 개발예정지 · 급지 PRO 전체 해제')">
+                PRO 코드
+              </button>
+              <button type="button" class="map-pro-lock-btn" id="map-pro-lock-btn" hidden onclick="lockMainProVault()">잠금</button>
+            </div>
           </div>
         </div>
 
