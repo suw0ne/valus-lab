@@ -5752,6 +5752,276 @@
       font-size: 0.74rem;
       font-weight: 800;
     }
+    /* =========================================================================
+       v14.0 토스·애플맵 스타일 클린 맵 UI 전면 리디자인 (시각적 과밀 제거 · 절제된 모노톤)
+       ========================================================================= */
+    #slide-map .slide-head {
+      margin-bottom: 14px;
+    }
+    #slide-map .slide-head .chapter-kicker {
+      display: none;
+    }
+    #slide-map .slide-head h2 {
+      font-size: clamp(1.32rem, 2.2vw, 1.62rem);
+      margin: 0 0 4px;
+      letter-spacing: -0.025em;
+    }
+    #slide-map .slide-head p {
+      font-size: 0.86rem;
+      color: #6b7684;
+      margin: 0;
+    }
+    #slide-map .map-layer-head {
+      margin-bottom: 10px;
+    }
+    #slide-map .map-toolbar {
+      margin-bottom: 12px;
+    }
+    /* 지도 위 HUD — 원색 네온 5버튼 대신 절제된 화이트/옵시디언 글래스 + 7px 시맨틱 도트 */
+    .map-hud-bottom-right {
+      right: 12px;
+      bottom: 14px;
+      gap: 6px;
+    }
+    .map-hud-pill.hud-clean {
+      background: rgba(255, 255, 255, 0.90);
+      color: #4e5968;
+      border: 1px solid rgba(15, 23, 42, 0.10);
+      padding: 7px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+    .map-hud-pill.hud-clean:hover {
+      background: #ffffff;
+      color: #191f28;
+    }
+    .map-hud-pill.hud-clean.active {
+      background: #ffffff;
+      color: #191f28;
+      border: 1.5px solid #191f28;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+    }
+    .hud-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      display: inline-block;
+      background: #cbd5e1;
+      transition: background-color 140ms ease, transform 140ms ease;
+    }
+    .map-hud-pill.hud-clean.active .hud-dot.dot-subway { background: #00A84D; }
+    .map-hud-pill.hud-clean.active .hud-dot.dot-school { background: #d97706; }
+    .map-hud-pill.hud-clean.active .hud-dot.dot-apt { background: #3182f6; }
+    .map-hud-pill.hud-layers-btn {
+      background: #191f28;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 7px 12px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(25, 31, 40, 0.22);
+    }
+    .map-hud-pill.hud-layers-btn:hover {
+      background: #111827;
+      color: #ffffff;
+    }
+    .hud-count-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.20);
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+    /* 토스 스타일 플로팅 레이어 드로어 팝오버 */
+    .map-layer-popover {
+      position: absolute;
+      right: 12px;
+      bottom: 56px;
+      z-index: 25;
+      width: 256px;
+      padding: 14px 14px 12px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.18);
+    }
+    .map-layer-popover[hidden] { display: none !important; }
+    .ml-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #f2f4f6;
+    }
+    .ml-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #191f28;
+    }
+    .ml-close {
+      appearance: none;
+      border: none;
+      background: #f2f4f6;
+      color: #4e5968;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .ml-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 7px 4px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      border-radius: 10px;
+      transition: background-color 120ms ease;
+    }
+    .ml-row:hover { background: #f9fafb; }
+    .ml-row-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .ml-row-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .ml-row-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #191f28;
+      display: block;
+      line-height: 1.25;
+    }
+    .ml-row-sub {
+      font-size: 0.69rem;
+      color: #8b95a1;
+      display: block;
+      margin-top: 1px;
+    }
+    .ml-switch {
+      position: relative;
+      width: 34px;
+      height: 20px;
+      border-radius: 999px;
+      background: #d1d6db;
+      flex-shrink: 0;
+      transition: background-color 160ms ease;
+    }
+    .ml-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2);
+      transition: transform 160ms ease;
+    }
+    .ml-row.is-on .ml-switch { background: #3182f6; }
+    .ml-row.is-on .ml-switch::after { transform: translateX(14px); }
+    .ml-sub-action {
+      width: 100%;
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid #e5e8eb;
+      background: #f9fafb;
+      color: #333d4b;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .ml-sub-action:hover { background: #f2f4f6; }
+    .ml-footer {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #f2f4f6;
+    }
+    .ml-foot-btn {
+      flex: 1;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: none;
+      background: #f2f4f6;
+      color: #4e5968;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .ml-foot-btn:hover { background: #e5e8eb; color: #191f28; }
+    /* 핀 시각 경량화 — 지도 여백과 조화롭게 */
+    .valus-apt-pin {
+      border-width: 1.5px;
+      border-radius: 9px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
+    }
+    .valus-apt-top {
+      padding: 2px 6px 1px;
+      font-size: 0.63rem;
+    }
+    .valus-apt-price {
+      padding: 2px 6px 3px;
+      font-size: 0.73rem;
+    }
+    .valus-school-pin {
+      padding: 3px 8px;
+      font-size: 0.68rem;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
+    }
+    .map-subway-bar[hidden] { display: none !important; }
+    @media (max-width: 720px) {
+      .map-hud-bottom-right {
+        right: 8px;
+        bottom: 12px;
+        left: auto;
+        flex-wrap: nowrap;
+        gap: 5px;
+      }
+      .map-hud-bottom-right .hide-xs { display: none !important; }
+      .map-hud-bottom-right .map-hud-pill {
+        padding: 6px 10px;
+        font-size: 0.73rem;
+        min-height: 32px;
+      }
+      .map-layer-popover {
+        right: 8px;
+        bottom: 50px;
+        width: min(256px, calc(100% - 16px));
+      }
+      .map-gtx-legend {
+        left: 8px;
+        bottom: 50px;
+      }
+    }
     @media print {
       .toss-bottom-nav, .valus-pw-backdrop { display: none !important; }
     }
@@ -6283,9 +6553,8 @@
           <span class="view-bar-hint">공공 청약홈·LH 공고 + GTX A·B·C 노선 지도 (0원 오픈소스)</span>
         </div>
         <div class="slide-head reveal">
-          <div class="chapter-kicker">MAP INTELLIGENCE · DEV ZONES · TIER · CHEONGYAK</div>
-          <h2>개발예정지 · 급지·실거래 · 청약 종합 지도</h2>
-          <p>청약 안전마진과 GTX 노선은 무료로 탐색하고, 수도권 8대 개발예정지·13대 권역 급지·실거래 종합 분석은 네프콘 구독자 패스키로 1초 만에 해제하세요.</p>
+          <h2>부동산 · 청약 · 철도 · 학군 종합 지도</h2>
+          <p>필요한 레이어만 골라 켜고, 말풍선이나 검색으로 분양가·시세·학군·DSR까지 바로 확인하세요.</p>
         </div>
 
         <div class="map-layer-head" aria-label="지도 종합 데이터 레이어 전환 · 빠른 검색 · 네프콘 구독자 인증">
@@ -6297,18 +6566,15 @@
           </div>
           <div class="map-search-wrap">
             <svg class="map-search-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M11 11L14.2 14.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <input type="search" id="map-quick-search" class="map-search-input" placeholder="동네·역·단지 찾기 (대장, 수지, 김포, 용산, 성수)" autocomplete="off" oninput="renderMapQuickSearch()" onfocus="renderMapQuickSearch()" />
+            <input type="search" id="map-quick-search" class="map-search-input" placeholder="동네·학군·역·단지 검색 (예: 대치, 원베일리, 용산)" autocomplete="off" oninput="renderMapQuickSearch()" onfocus="renderMapQuickSearch()" />
             <div class="map-search-results" id="map-search-results" hidden></div>
           </div>
           <div class="map-pro-auth-bar" id="map-pro-auth-bar">
             <button type="button" class="map-pro-auth-btn" id="map-pro-auth-btn" onclick="openValusPaywallModal('지도 개발예정지 · 급지 PRO 전체 해제')">
-              N 네프콘 구독자 코드 입력
+              N 네프콘 코드
             </button>
             <button type="button" class="map-pro-lock-btn" id="map-pro-lock-btn" hidden onclick="lockMainProVault()">잠금</button>
           </div>
-        </div>
-        <div class="map-easy-tip">
-          사용법: 위 검색창에 동네 이름을 치거나 지도 위 말풍선을 누르면 오른쪽에 분양가·개발 일정·급지 핵심 숫자가 바로 열려요.
         </div>
 
         <div class="map-toolbar" id="map-toolbar">
@@ -6334,13 +6600,43 @@
               <button type="button" class="map-hud-pill" data-region="local" onclick="flyValusMapRegion('local', this)">세종·지방</button>
             </div>
             <div class="map-hud-bottom-right" role="group" aria-label="지도 시각화 옵션">
-              <button type="button" class="map-hud-pill accent-school active" id="btn-toggle-school" onclick="toggleSchoolOverlay(this)">학군지 ON</button>
-              <button type="button" class="map-hud-pill accent-subway active" id="btn-toggle-subway" onclick="toggleSubwayOverlay(this)">지하철 ON</button>
-              <button type="button" class="map-hud-pill accent-apt active" id="btn-toggle-apt" onclick="toggleLandmarkAptOverlay(this)">대장 아파트 ON</button>
-              <button type="button" class="map-hud-pill accent-gtx active" id="btn-toggle-gtx" onclick="toggleGtxOverlay(this)">GTX 노선 ON</button>
-              <button type="button" class="map-hud-pill accent-3d" id="btn-toggle-3d" onclick="toggleMap3D(this)">3D 입체</button>
+              <button type="button" class="map-hud-pill hud-clean active" id="btn-toggle-subway" onclick="toggleSubwayOverlay()"><i class="hud-dot dot-subway"></i>지하철</button>
+              <button type="button" class="map-hud-pill hud-clean" id="btn-toggle-school" onclick="toggleSchoolOverlay()"><i class="hud-dot dot-school"></i>학군지</button>
+              <button type="button" class="map-hud-pill hud-clean active hide-xs" id="btn-toggle-apt" onclick="toggleLandmarkAptOverlay()"><i class="hud-dot dot-apt"></i>대장 아파트</button>
+              <button type="button" class="map-hud-pill hud-layers-btn" id="btn-map-layers" aria-expanded="false" onclick="toggleMapLayerPopover(event)">레이어 <span class="hud-count-badge" id="hud-active-count">2</span> ▾</button>
             </div>
-            <div class="map-gtx-legend" id="map-gtx-legend">
+            <div class="map-layer-popover" id="map-layer-popover" role="dialog" aria-label="지도 레이어 설정" hidden>
+              <div class="ml-head">
+                <span class="ml-title">지도 표시 레이어</span>
+                <button type="button" class="ml-close" aria-label="닫기" onclick="closeMapLayerPopover()">✕</button>
+              </div>
+              <button type="button" class="ml-row is-on" id="ml-row-subway" onclick="toggleSubwayOverlay()">
+                <span class="ml-row-left"><i class="ml-row-dot" style="background:#00A84D;"></i><span><span class="ml-row-label">운행 지하철</span><span class="ml-row-sub">수도권 17개 노선 · 117개 환승역</span></span></span>
+                <span class="ml-switch" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="ml-row is-on" id="ml-row-apt" onclick="toggleLandmarkAptOverlay()">
+                <span class="ml-row-left"><i class="ml-row-dot" style="background:#3182f6;"></i><span><span class="ml-row-label">주요 대장 아파트</span><span class="ml-row-sub">수도권 15곳 실거래가 (빌라 제외)</span></span></span>
+                <span class="ml-switch" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="ml-row" id="ml-row-school" onclick="toggleSchoolOverlay()">
+                <span class="ml-row-left"><i class="ml-row-dot" style="background:#d97706;"></i><span><span class="ml-row-label">핵심 학군지·학원가</span><span class="ml-row-sub">수도권 12대 학군 권역·중학교</span></span></span>
+                <span class="ml-switch" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="ml-row" id="ml-row-gtx" onclick="toggleGtxOverlay()">
+                <span class="ml-row-left"><i class="ml-row-dot" style="background:#7c3aed;"></i><span><span class="ml-row-label">GTX A·B·C 광역철도</span><span class="ml-row-sub">착공·예정 광역급행 노선</span></span></span>
+                <span class="ml-switch" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="ml-row" id="ml-row-3d" onclick="toggleMap3D()">
+                <span class="ml-row-left"><i class="ml-row-dot" style="background:#191f28;"></i><span><span class="ml-row-label">3D 입체 건물</span><span class="ml-row-sub">확대 시 주변 건물 입체 보기</span></span></span>
+                <span class="ml-switch" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="ml-sub-action" id="btn-toggle-subway-bar" onclick="toggleSubwayFilterBar()">🚇 지하철 노선별 필터 펼치기 ▾</button>
+              <div class="ml-footer">
+                <button type="button" class="ml-foot-btn" onclick="resetCleanMapLayers()">깔끔하게 정리</button>
+                <button type="button" class="ml-foot-btn" onclick="enableAllMapLayers()">전체 켜기</button>
+              </div>
+            </div>
+            <div class="map-gtx-legend" id="map-gtx-legend" style="display:none;">
               <span><i class="gtx-line-sw" style="background:#9A6292;"></i>GTX-A</span>
               <span><i class="gtx-line-sw" style="background:#0052A4;"></i>GTX-B</span>
               <span><i class="gtx-line-sw" style="background:#8B572A;"></i>GTX-C</span>
@@ -6373,7 +6669,7 @@
           </aside>
         </div>
 
-        <div class="map-subway-bar" id="map-subway-bar" role="group" aria-label="현재 운행 수도권 지하철 노선 필터">
+        <div class="map-subway-bar" id="map-subway-bar" role="group" aria-label="현재 운행 수도권 지하철 노선 필터" hidden>
           <span class="map-subway-bar-label">🚇 운행 지하철 17개 노선</span>
         </div>
 
@@ -10132,7 +10428,7 @@
     var valusMapSelectedSlug = '';
     var valusMapFilter = 'all';
     var valusMapMode = 'margin'; // 'margin' | 'cost'
-    var valusGtxVisible = true;
+    var valusGtxVisible = false;
     var valusMapCatalogLoaded = false;
     var valusMapStyleReady = false;
 
@@ -10271,6 +10567,7 @@
     // =========================================================================
     var valusSubwayData = null;
     var valusSubwayVisible = true;
+    var valusSubwayBarExpanded = false;
     var valusSubwayFilter = 'ALL';
     var valusSubwayEventsBound = false;
     var valusSubwayPopup = null;
@@ -10319,7 +10616,8 @@
         html += '</button>';
       });
       bar.innerHTML = html;
-      bar.style.display = valusSubwayVisible ? 'flex' : 'none';
+      bar.hidden = !(valusSubwayVisible && valusSubwayBarExpanded);
+      bar.style.display = (valusSubwayVisible && valusSubwayBarExpanded) ? 'flex' : 'none';
     }
 
     function mountSubwayVectorLayers(map) {
@@ -10340,8 +10638,8 @@
           layout: { 'line-join': 'round', 'line-cap': 'round', 'visibility': valusSubwayVisible ? 'visible' : 'none' },
           paint: {
             'line-color': '#ffffff',
-            'line-width': ['interpolate', ['linear'], ['zoom'], 9, 3.2, 12, 4.8, 14, 6.8],
-            'line-opacity': 0.85
+            'line-width': ['interpolate', ['linear'], ['zoom'], 9, 2.4, 12, 3.8, 14, 5.4],
+            'line-opacity': ['interpolate', ['linear'], ['zoom'], 9, 0.45, 12.5, 0.78]
           }
         }, beforeId);
         map.addLayer({
@@ -10351,8 +10649,8 @@
           layout: { 'line-join': 'round', 'line-cap': 'round', 'visibility': valusSubwayVisible ? 'visible' : 'none' },
           paint: {
             'line-color': ['get', 'color'],
-            'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.9, 12, 2.9, 14, 4.3],
-            'line-opacity': 0.88
+            'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.3, 12, 2.2, 14, 3.4],
+            'line-opacity': ['interpolate', ['linear'], ['zoom'], 9, 0.48, 12.5, 0.80]
           }
         }, beforeId);
       }
@@ -10366,21 +10664,21 @@
           id: 'subway-station-dots',
           type: 'circle',
           source: 'valus-subway-stations',
-          minzoom: 10.4,
+          minzoom: 11.2,
           layout: { 'visibility': valusSubwayVisible ? 'visible' : 'none' },
           paint: {
-            'circle-radius': ['interpolate', ['linear'], ['zoom'], 10.4, 2.6, 13, 4.4],
+            'circle-radius': ['interpolate', ['linear'], ['zoom'], 11.2, 2.4, 13.5, 4.0],
             'circle-color': '#ffffff',
             'circle-stroke-color': ['get', 'color'],
-            'circle-stroke-width': ['case', ['==', ['get', 'transfer'], 1], 2.2, 1.6],
-            'circle-opacity': 0.94
+            'circle-stroke-width': ['case', ['==', ['get', 'transfer'], 1], 2.0, 1.4],
+            'circle-opacity': 0.90
           }
         }, beforeId);
         map.addLayer({
           id: 'subway-station-labels',
           type: 'symbol',
           source: 'valus-subway-stations',
-          minzoom: 11.2,
+          minzoom: 12.0,
           layout: {
             'visibility': valusSubwayVisible ? 'visible' : 'none',
             'text-field': ['get', 'name'],
@@ -10434,10 +10732,10 @@
     function applySubwayStyleFilter() {
       if (!valusMapInst || !valusMapStyleReady || !valusMapInst.getLayer('subway-line-core')) return;
       if (valusSubwayFilter === 'ALL') {
-        valusMapInst.setPaintProperty('subway-line-core', 'line-opacity', 0.88);
-        valusMapInst.setPaintProperty('subway-line-casing', 'line-opacity', 0.85);
-        valusMapInst.setPaintProperty('subway-line-core', 'line-width', ['interpolate', ['linear'], ['zoom'], 9, 1.9, 12, 2.9, 14, 4.3]);
-        valusMapInst.setPaintProperty('subway-line-casing', 'line-width', ['interpolate', ['linear'], ['zoom'], 9, 3.2, 12, 4.8, 14, 6.8]);
+        valusMapInst.setPaintProperty('subway-line-core', 'line-opacity', ['interpolate', ['linear'], ['zoom'], 9, 0.48, 12.5, 0.80]);
+        valusMapInst.setPaintProperty('subway-line-casing', 'line-opacity', ['interpolate', ['linear'], ['zoom'], 9, 0.45, 12.5, 0.78]);
+        valusMapInst.setPaintProperty('subway-line-core', 'line-width', ['interpolate', ['linear'], ['zoom'], 9, 1.3, 12, 2.2, 14, 3.4]);
+        valusMapInst.setPaintProperty('subway-line-casing', 'line-width', ['interpolate', ['linear'], ['zoom'], 9, 2.4, 12, 3.8, 14, 5.4]);
       } else {
         // MapLibre GL 규격: ["zoom"]은 반드시 최상위 interpolate 표현식 내부에 배치
         valusMapInst.setPaintProperty('subway-line-core', 'line-opacity', ['case', ['==', ['get', 'line'], valusSubwayFilter], 0.98, 0.14]);
@@ -10475,20 +10773,129 @@
       });
     }
 
-    function toggleSubwayOverlay(btn) {
+    function toggleSubwayOverlay() {
       valusSubwayVisible = !valusSubwayVisible;
-      if (btn) {
-        btn.classList.toggle('active', valusSubwayVisible);
-        btn.textContent = valusSubwayVisible ? '지하철 ON' : '지하철 OFF';
-      }
-      var bar = document.getElementById('map-subway-bar');
-      if (bar) bar.style.display = valusSubwayVisible ? 'flex' : 'none';
       if (!valusSubwayVisible && valusSubwayPopup) {
         valusSubwayPopup.remove();
         valusSubwayPopup = null;
       }
       setSubwayLayerVisibility(valusSubwayVisible);
+      syncMapHudUi();
     }
+
+    function toggleSubwayFilterBar() {
+      if (!valusSubwayVisible) {
+        valusSubwayVisible = true;
+        setSubwayLayerVisibility(true);
+      }
+      valusSubwayBarExpanded = !valusSubwayBarExpanded;
+      renderSubwayLegendBar();
+      syncMapHudUi();
+    }
+
+    function toggleMapLayerPopover(ev) {
+      if (ev) ev.stopPropagation();
+      var pop = document.getElementById('map-layer-popover');
+      var btn = document.getElementById('btn-map-layers');
+      if (!pop) return;
+      var willOpen = pop.hidden;
+      pop.hidden = !willOpen;
+      if (btn) btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    }
+
+    function closeMapLayerPopover() {
+      var pop = document.getElementById('map-layer-popover');
+      var btn = document.getElementById('btn-map-layers');
+      if (pop) pop.hidden = true;
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+
+    function resetCleanMapLayers() {
+      valusSubwayVisible = true;
+      valusAptVisible = true;
+      valusSchoolVisible = false;
+      valusGtxVisible = false;
+      valusSubwayBarExpanded = false;
+      valusSubwayFilter = 'ALL';
+      if (valusMap3DEnabled) toggleMap3D();
+      setSubwayLayerVisibility(true);
+      applySubwayStyleFilter();
+      setSchoolLayerVisibility(false);
+      setGtxLayerVisibility(false);
+      renderLandmarkAptMarkers();
+      renderSchoolDistrictMarkers();
+      renderSubwayLegendBar();
+      syncMapHudUi();
+      closeMapLayerPopover();
+    }
+
+    function enableAllMapLayers() {
+      valusSubwayVisible = true;
+      valusAptVisible = true;
+      valusSchoolVisible = true;
+      valusGtxVisible = true;
+      setSubwayLayerVisibility(true);
+      setSchoolLayerVisibility(true);
+      setGtxLayerVisibility(true);
+      renderLandmarkAptMarkers();
+      renderSchoolDistrictMarkers();
+      renderSubwayLegendBar();
+      syncMapHudUi();
+    }
+
+    function syncMapHudUi() {
+      var bSub = document.getElementById('btn-toggle-subway');
+      var bSch = document.getElementById('btn-toggle-school');
+      var bApt = document.getElementById('btn-toggle-apt');
+      if (bSub) bSub.classList.toggle('active', !!valusSubwayVisible);
+      if (bSch) bSch.classList.toggle('active', !!valusSchoolVisible);
+      if (bApt) bApt.classList.toggle('active', !!valusAptVisible);
+
+      var rSub = document.getElementById('ml-row-subway');
+      var rApt = document.getElementById('ml-row-apt');
+      var rSch = document.getElementById('ml-row-school');
+      var rGtx = document.getElementById('ml-row-gtx');
+      var r3d = document.getElementById('ml-row-3d');
+      if (rSub) rSub.classList.toggle('is-on', !!valusSubwayVisible);
+      if (rApt) rApt.classList.toggle('is-on', !!valusAptVisible);
+      if (rSch) rSch.classList.toggle('is-on', !!valusSchoolVisible);
+      if (rGtx) rGtx.classList.toggle('is-on', !!valusGtxVisible);
+      if (r3d) r3d.classList.toggle('is-on', !!valusMap3DEnabled);
+
+      var cnt = (valusSubwayVisible ? 1 : 0) + (valusAptVisible ? 1 : 0) + (valusSchoolVisible ? 1 : 0) + (valusGtxVisible ? 1 : 0) + (valusMap3DEnabled ? 1 : 0);
+      var badge = document.getElementById('hud-active-count');
+      if (badge) badge.textContent = String(cnt);
+
+      var leg = document.getElementById('map-gtx-legend');
+      if (leg) {
+        var showLeg = !!valusGtxVisible || (typeof valusMapLayer !== 'undefined' && valusMapLayer === 'rail5');
+        leg.style.display = showLeg ? 'flex' : 'none';
+      }
+
+      var bar = document.getElementById('map-subway-bar');
+      if (bar) {
+        var showBar = !!(valusSubwayVisible && valusSubwayBarExpanded);
+        bar.hidden = !showBar;
+        bar.style.display = showBar ? 'flex' : 'none';
+      }
+      var barBtn = document.getElementById('btn-toggle-subway-bar');
+      if (barBtn) {
+        barBtn.textContent = (valusSubwayVisible && valusSubwayBarExpanded)
+          ? '🚇 지하철 노선별 필터 접기 ▴'
+          : '🚇 지하철 노선별 필터 펼치기 ▾';
+      }
+    }
+
+    document.addEventListener('click', function (ev) {
+      var pop = document.getElementById('map-layer-popover');
+      var btn = document.getElementById('btn-map-layers');
+      if (pop && !pop.hidden && !pop.contains(ev.target) && !(btn && btn.contains(ev.target))) {
+        closeMapLayerPopover();
+      }
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') closeMapLayerPopover();
+    });
 
     function mountGtxVectorLayers(map) {
       var lineFeatures = GTX_LINES.map(function (ln) {
@@ -10613,6 +11020,7 @@
       }
 
       loadSubwayNetworkData();
+      syncMapHudUi();
 
       setTimeout(function () {
         if (valusMapInst) valusMapInst.resize();
@@ -10658,7 +11066,7 @@
     // =========================================================================
     var valusSchoolDistricts = [];
     var valusSchoolMarkers = [];
-    var valusSchoolVisible = true;
+    var valusSchoolVisible = false;
     var valusSelectedSchoolId = '';
     var valusSchoolEventsBound = false;
 
@@ -10712,7 +11120,7 @@
           layout: { 'visibility': valusSchoolVisible ? 'visible' : 'none' },
           paint: {
             'fill-color': ['get', 'fillColor'],
-            'fill-opacity': 0.16
+            'fill-opacity': 0.11
           }
         }, beforeId);
         map.addLayer({
@@ -10722,9 +11130,9 @@
           layout: { 'visibility': valusSchoolVisible ? 'visible' : 'none' },
           paint: {
             'line-color': ['get', 'lineColor'],
-            'line-width': 2.0,
+            'line-width': 1.6,
             'line-dasharray': [3, 2],
-            'line-opacity': 0.85
+            'line-opacity': 0.72
           }
         }, beforeId);
       } else {
@@ -10755,14 +11163,11 @@
       });
     }
 
-    function toggleSchoolOverlay(btn) {
+    function toggleSchoolOverlay() {
       valusSchoolVisible = !valusSchoolVisible;
-      if (btn) {
-        btn.classList.toggle('active', valusSchoolVisible);
-        btn.textContent = valusSchoolVisible ? '학군지 ON' : '학군지 OFF';
-      }
       setSchoolLayerVisibility(valusSchoolVisible);
       renderSchoolDistrictMarkers();
+      syncMapHudUi();
     }
 
     function renderSchoolDistrictMarkers() {
@@ -10800,6 +11205,7 @@
       var s = valusSchoolDistricts.find(function (x) { return x.id === schId; });
       if (!s) return;
       valusSelectedSchoolId = schId;
+      if (valusSelectedAptId) { valusSelectedAptId = ''; renderLandmarkAptMarkers(); }
 
       document.getElementById('md-platform').textContent = '수도권 핵심 학군지 · ' + s.grade + '등급 (' + s.grade_label + ')';
       document.getElementById('md-name').textContent = '🎓 ' + s.name;
@@ -10863,13 +11269,10 @@
     var valusAptVisible = true;
     var valusSelectedAptId = '';
 
-    function toggleLandmarkAptOverlay(btn) {
+    function toggleLandmarkAptOverlay() {
       valusAptVisible = !valusAptVisible;
-      if (btn) {
-        btn.classList.toggle('active', valusAptVisible);
-        btn.textContent = valusAptVisible ? '대장 아파트 ON' : '대장 아파트 OFF';
-      }
       renderLandmarkAptMarkers();
+      syncMapHudUi();
     }
 
     function renderLandmarkAptMarkers() {
@@ -10909,6 +11312,7 @@
       var ap = valusLandmarkApts.find(function (x) { return x.id === aptId; });
       if (!ap) return;
       valusSelectedAptId = aptId;
+      if (valusSelectedSchoolId) { valusSelectedSchoolId = ''; renderSchoolDistrictMarkers(); }
 
       document.getElementById('md-platform').textContent = '주요 대장 아파트 전용 · ' + ap.tier + '급지 · ' + fmt(ap.units) + '세대';
       document.getElementById('md-name').textContent = ap.name + ' (전용 ' + ap.area_sqm + '㎡)';
@@ -11477,6 +11881,7 @@
       mountRail5VectorLayers(valusMapInst);
       mountDevZonePolygons();
       renderActiveMapLayer(true);
+      syncMapHudUi();
     }
 
     function renderActiveMapLayer(shouldSelectDefault) {
@@ -11897,15 +12302,10 @@
         .catch(function () {});
     }
 
-    function toggleGtxOverlay(btn) {
+    function toggleGtxOverlay() {
       valusGtxVisible = !valusGtxVisible;
-      if (btn) {
-        btn.classList.toggle('active', valusGtxVisible);
-        btn.textContent = valusGtxVisible ? 'GTX 노선 ON' : 'GTX 노선 OFF';
-      }
-      var leg = document.getElementById('map-gtx-legend');
-      if (leg) leg.style.display = valusGtxVisible ? 'flex' : 'none';
       setGtxLayerVisibility(valusGtxVisible);
+      syncMapHudUi();
     }
 
     function setValusMapMode(mode) {
@@ -11945,13 +12345,9 @@
       } catch (e) {}
     }
 
-    function toggleMap3D(btn) {
+    function toggleMap3D() {
       if (!valusMapInst) return;
       valusMap3DEnabled = !valusMap3DEnabled;
-      if (btn) {
-        btn.classList.toggle('active', valusMap3DEnabled);
-        btn.textContent = valusMap3DEnabled ? '3D 입체 ON' : '3D 입체';
-      }
       if (valusMap3DEnabled) {
         ensure3DBuildingLayer();
         if (valusMapInst.getLayer('valus-3d-buildings')) {
@@ -11966,6 +12362,7 @@
         }
         valusMapInst.easeTo({ pitch: 0, bearing: 0, duration: 600 });
       }
+      syncMapHudUi();
     }
 
     function flyValusMapRegion(regionKey, btn) {
