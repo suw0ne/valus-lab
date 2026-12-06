@@ -2128,6 +2128,7 @@
     };
 
     const SESSION_STORAGE_KEY = 'valus_pro_passkey_session';
+    const LOCAL_STORAGE_KEY = 'valus_pro_passkey_v1';
     let catalogData = null;
     let unlockedVault = null;
     let activePlatform = 'all';
@@ -2230,7 +2231,8 @@
       try {
         unlockedVault = await decryptVaultWithPasskey(key);
         try { sessionStorage.setItem(SESSION_STORAGE_KEY, key); } catch (e) {}
-        setPasskeyMsg('✓ PRO 멤버십이 해제되었습니다. 모든 심층 리포트와 특약이 열렸어요.', 'ok');
+        try { localStorage.setItem(LOCAL_STORAGE_KEY, key); } catch (e) {}
+        setPasskeyMsg('✓ PRO 멤버십이 해제되었습니다. 심층 볼트와 메인 지도(개발예정지·급지 PRO)가 동시에 열렸어요.', 'ok');
         updateUnlockUI();
         fireProConfetti();
         setTimeout(closePasskeyModal, 900);
@@ -2247,6 +2249,7 @@
     function lockVault() {
       unlockedVault = null;
       try { sessionStorage.removeItem(SESSION_STORAGE_KEY); } catch (e) {}
+      try { localStorage.removeItem(LOCAL_STORAGE_KEY); } catch (e) {}
       document.getElementById('passkey-input').value = '';
       setPasskeyMsg('잠금 모드로 전환되었습니다.', '');
       updateUnlockUI();
@@ -2847,16 +2850,28 @@
         renderWeekly();
         renderToolkits();
 
-        // 세션에 저장된 패스키가 있으면 자동 복원
+        // URL 원클릭 해제(?unlock=) 또는 메인 지도와 공유된 localStorage/sessionStorage 패스키 자동 복원
         try {
-          const saved = sessionStorage.getItem(SESSION_STORAGE_KEY);
+          const sp = new URLSearchParams(window.location.search);
+          const urlKey = (sp.get('unlock') || sp.get('passkey') || '').trim();
+          if (urlKey) {
+            sp.delete('unlock');
+            sp.delete('passkey');
+            const nextQ = sp.toString();
+            window.history.replaceState({}, '', window.location.pathname + (nextQ ? '?' + nextQ : '') + window.location.hash);
+          }
+          const saved = urlKey || localStorage.getItem(LOCAL_STORAGE_KEY) || sessionStorage.getItem(SESSION_STORAGE_KEY);
           if (saved) {
             document.getElementById('passkey-input').value = saved;
             unlockedVault = await decryptVaultWithPasskey(saved);
+            try { localStorage.setItem(LOCAL_STORAGE_KEY, saved); } catch (e) {}
+            try { sessionStorage.setItem(SESSION_STORAGE_KEY, saved); } catch (e) {}
             updateUnlockUI();
           }
         } catch (e) {
           unlockedVault = null;
+          try { localStorage.removeItem(LOCAL_STORAGE_KEY); } catch (e2) {}
+          try { sessionStorage.removeItem(SESSION_STORAGE_KEY); } catch (e2) {}
         }
       } catch (err) {
         document.getElementById('report-grid').innerHTML =

@@ -4339,8 +4339,414 @@
       .header-inner { max-width: 1120px; }
       .cover-stage { padding-top: 24px; }
     }
+    /* v10.0 개발예정지·급지·실거래 PRO 지도 레이어 & 네프콘 패스키 인앱 페이월 */
+    .map-layer-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      background: #ffffff;
+      border: 1px solid #e5e8eb;
+      border-radius: 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .map-layer-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: #f2f4f6;
+      padding: 4px;
+      border-radius: 12px;
+    }
+    .map-layer-tab {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 0;
+      background: transparent;
+      color: #4e5968;
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 8px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+    }
+    .map-layer-tab.active {
+      background: #ffffff;
+      color: #191f28;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+    .pro-mini-tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.66rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: #191f28;
+      color: #e5c57b;
+    }
+    .pro-mini-tag.unlocked {
+      background: #e8f8ee;
+      color: #028a3f;
+    }
+    .map-pro-auth-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .map-pro-auth-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid #bbf7d0;
+      background: #e8f8ee;
+      color: #028a3f;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .map-pro-auth-btn:hover { background: #dcfce7; }
+    .map-pro-auth-btn.unlocked {
+      background: #028a3f;
+      color: #ffffff;
+      border-color: #028a3f;
+    }
+    .map-pro-lock-btn {
+      appearance: none;
+      border: 1px solid #d1d6db;
+      background: #ffffff;
+      color: #4e5968;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .valus-dev-pin {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 6px 11px;
+      border-radius: 12px;
+      border: 2px solid #ffffff;
+      background: #191f28;
+      color: #ffffff;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.28);
+      transition: transform 140ms ease, box-shadow 140ms ease;
+    }
+    .valus-dev-pin.dev-free { background: #028a3f; }
+    .valus-dev-pin.dev-unlocked { background: #1d4ed8; }
+    .valus-dev-pin.pin-selected {
+      transform: scale(1.08);
+      box-shadow: 0 0 0 4px rgba(49, 130, 246, 0.32), 0 8px 22px rgba(15, 23, 42, 0.34);
+    }
+    .valus-dev-pin::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -6px;
+      transform: translateX(-50%);
+      border-width: 6px 6px 0 6px;
+      border-style: solid;
+      border-color: #191f28 transparent transparent transparent;
+    }
+    .valus-dev-pin.dev-free::after { border-top-color: #028a3f; }
+    .valus-dev-pin.dev-unlocked::after { border-top-color: #1d4ed8; }
+    .valus-dev-pin-sub {
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: #fde68a;
+      line-height: 1.2;
+    }
+    .valus-dev-pin.dev-free .valus-dev-pin-sub { color: #d1fae5; }
+    .valus-dev-pin.dev-unlocked .valus-dev-pin-sub { color: #dbeafe; }
+    .valus-dev-pin-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+    .valus-tier-pin {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 2px solid #ffffff;
+      background: #191f28;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.24);
+    }
+    .valus-tier-pin.t1 { background: #0f172a; }
+    .valus-tier-pin.t2 { background: #1d4ed8; }
+    .valus-tier-pin.t3 { background: #0f766e; }
+    .valus-tier-pin.t4 { background: #b45309; }
+    .valus-tier-pin.t5 { background: #475569; }
+    .valus-tier-pin.pin-selected {
+      transform: scale(1.08);
+      box-shadow: 0 0 0 4px rgba(49, 130, 246, 0.34), 0 8px 20px rgba(15, 23, 42, 0.32);
+    }
+    .valus-tier-chip {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 900;
+    }
+    .dev-stage-wrap {
+      margin: 10px 0 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+    .dev-stage-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+    .dev-stage-bar {
+      height: 7px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+    .dev-stage-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #3182f6 0%, #028a3f 100%);
+    }
+    .map-pro-intel-box {
+      margin-top: 12px;
+      padding: 12px 13px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 0.79rem;
+      color: #334155;
+      line-height: 1.55;
+    }
+    .map-pro-intel-box h4 {
+      margin: 0 0 6px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .map-pro-intel-box ul {
+      margin: 0 0 8px;
+      padding-left: 16px;
+    }
+    .map-pro-intel-box li { margin-bottom: 4px; }
+    .map-pro-gate {
+      margin-top: 12px;
+      padding: 14px 14px;
+      border-radius: 16px;
+      background: linear-gradient(155deg, #191f28 0%, #242d3d 100%);
+      color: #f8fafc;
+      border: 1px solid rgba(229, 197, 123, 0.35);
+    }
+    .map-pro-gate-kicker {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      color: #e5c57b;
+      background: rgba(229, 197, 123, 0.14);
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 7px;
+    }
+    .map-pro-gate h4 {
+      margin: 0 0 6px;
+      font-size: 0.92rem;
+      color: #ffffff;
+      line-height: 1.4;
+    }
+    .map-pro-gate p {
+      margin: 0 0 11px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+    .map-blur-preview {
+      filter: blur(5px);
+      user-select: none;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+    .btn-naver-solid {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 11px 14px;
+      border: 0;
+      border-radius: 12px;
+      background: #03c75a;
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-naver-solid:hover { background: #02b14f; }
+    .btn-passkey-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      margin-top: 7px;
+      padding: 9px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-passkey-ghost:hover { background: rgba(255, 255, 255, 0.15); }
+    /* 토스형 인앱 페이월 · 네프콘 패스키 연동 모달 */
+    .valus-pw-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2400;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .valus-pw-backdrop.open { display: flex; }
+    .valus-pw-modal {
+      width: 100%;
+      max-width: 460px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      background: #ffffff;
+      color: #191f28;
+      border-radius: 24px;
+      padding: 24px 22px 20px;
+      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.34);
+    }
+    .valus-pw-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .valus-pw-close {
+      border: 0;
+      background: #f2f4f6;
+      color: #4e5968;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .valus-pw-benefits {
+      list-style: none;
+      padding: 12px 14px;
+      margin: 12px 0 16px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid #e5e8eb;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: #334155;
+    }
+    .valus-pw-benefits li strong { color: #191f28; }
+    .valus-pw-divider {
+      margin: 18px 0 14px;
+      border-top: 1px solid #e5e8eb;
+      padding-top: 14px;
+    }
+    .valus-pw-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .valus-pw-input {
+      flex: 1;
+      min-width: 0;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #d1d6db;
+      background: #f9fafb;
+      color: #191f28;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .valus-pw-input:focus {
+      outline: none;
+      border-color: #3182f6;
+      background: #ffffff;
+    }
+    .valus-pw-submit {
+      border: 0;
+      border-radius: 12px;
+      background: #191f28;
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 0 16px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .valus-pw-msg {
+      margin: 8px 0 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      min-height: 18px;
+    }
+    .valus-pw-msg.ok { color: #028a3f; }
+    .valus-pw-msg.err { color: #dc2626; }
+    @media (max-width: 640px) {
+      .map-layer-head { padding: 9px 10px; }
+      .map-layer-tabs { width: 100%; justify-content: space-between; }
+      .map-layer-tab { flex: 1; justify-content: center; padding: 8px 6px; font-size: 0.77rem; }
+      .map-pro-auth-bar { width: 100%; justify-content: space-between; }
+      .map-pro-auth-btn { width: 100%; justify-content: center; }
+    }
     @media print {
-      .toss-bottom-nav { display: none !important; }
+      .toss-bottom-nav, .valus-pw-backdrop { display: none !important; }
     }
   </style>
 </head>
@@ -4440,12 +4846,12 @@
                 <span class="tds-icon amber" aria-hidden="true">
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="11" r="2.2" stroke="currentColor" stroke-width="2"/></svg>
                 </span>
-                <span class="portal-live-pill">실거래·GTX 벡터 지도</span>
+                <span class="portal-live-pill">개발예정지 · 급지 · GTX</span>
               </div>
-              <h2>청약·안전마진 지도로 보기</h2>
-              <p>지도 위 핀으로 청약홈·LH 단지별 안전마진과 GTX A·B·C 노선, 카카오맵·네이버지도 주변 입지를 비교합니다.</p>
+              <h2>개발예정지 · 급지 · 청약 지도</h2>
+              <p>8대 핵심 개발예정지, 13대 권역 급지·실거래 히트맵, 청약 안전마진과 GTX A·B·C 노선을 한 지도에서 확인합니다.</p>
             </div>
-            <span class="portal-go">지도 열기 ›</span>
+            <span class="portal-go">종합 지도 열기 ›</span>
           </button>
 
           <button type="button" class="portal-card" onclick="jumpToCategory('realestate')">
@@ -4820,19 +5226,33 @@
           <span class="view-bar-hint">공공 청약홈·LH 공고 + GTX A·B·C 노선 지도 (0원 오픈소스)</span>
         </div>
         <div class="slide-head reveal">
-          <div class="chapter-kicker">MAP VIEW · CHEONGYAK &amp; GTX</div>
-          <h2>지도로 한눈에 보는 청약 안전마진 · GTX 노선</h2>
-          <p>지도 위 가격 말풍선을 누르면 실질 취득원가·안전마진·인근 실거래가가 바로 열리고, 내 조건 계산기로 1클릭 대입돼요.</p>
+          <div class="chapter-kicker">MAP INTELLIGENCE · DEV ZONES · TIER · CHEONGYAK</div>
+          <h2>개발예정지 · 급지·실거래 · 청약 종합 지도</h2>
+          <p>청약 안전마진과 GTX 노선은 무료로 탐색하고, 수도권 8대 개발예정지·13대 권역 급지·실거래 종합 분석은 네프콘 구독자 패스키로 1초 만에 해제하세요.</p>
         </div>
 
-        <div class="map-toolbar">
+        <div class="map-layer-head" aria-label="지도 종합 데이터 레이어 전환 및 네프콘 구독자 인증">
+          <div class="map-layer-tabs" role="tablist" aria-label="지도 레이어 선택">
+            <button type="button" class="map-layer-tab active" role="tab" aria-selected="true" data-mlayer="cheongyak" onclick="setValusMapLayer('cheongyak', this)">청약·안전마진</button>
+            <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="dev" onclick="setValusMapLayer('dev', this)">개발예정지 <span class="pro-mini-tag" data-pro-tag>PRO</span></button>
+            <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="tier" onclick="setValusMapLayer('tier', this)">급지·실거래 <span class="pro-mini-tag" data-pro-tag>PRO</span></button>
+          </div>
+          <div class="map-pro-auth-bar" id="map-pro-auth-bar">
+            <button type="button" class="map-pro-auth-btn" id="map-pro-auth-btn" onclick="openValusPaywallModal('지도 개발예정지 · 급지 PRO 전체 해제')">
+              N 네프콘 구독자 코드 입력
+            </button>
+            <button type="button" class="map-pro-lock-btn" id="map-pro-lock-btn" hidden onclick="lockMainProVault()">잠금</button>
+          </div>
+        </div>
+
+        <div class="map-toolbar" id="map-toolbar">
           <div class="map-chip-row" role="group" aria-label="권역 빠른 이동">
             <button type="button" class="map-chip active" data-region="metro" onclick="flyValusMapRegion('metro', this)">수도권 전체</button>
             <button type="button" class="map-chip" data-region="seoul" onclick="flyValusMapRegion('seoul', this)">서울</button>
             <button type="button" class="map-chip" data-region="gyeonggi" onclick="flyValusMapRegion('gyeonggi', this)">경기·인천</button>
             <button type="button" class="map-chip" data-region="local" onclick="flyValusMapRegion('local', this)">세종·지방</button>
           </div>
-          <div class="map-chip-row" role="group" aria-label="단지 필터 및 GTX 노선">
+          <div class="map-chip-row" id="map-cheongyak-controls" role="group" aria-label="단지 필터 및 GTX 노선">
             <div class="map-mode-pill" role="group" aria-label="표시 수치 전환">
               <button type="button" class="map-mode-btn active" id="btn-mode-margin" onclick="setValusMapMode('margin')">안전마진</button>
               <button type="button" class="map-mode-btn" id="btn-mode-cost" onclick="setValusMapMode('cost')">분양원가</button>
@@ -4847,7 +5267,7 @@
 
         <div class="map-stage-grid">
           <div class="map-canvas-shell">
-            <div id="valus-leaflet-map" aria-label="청약 안전마진 인터랙티브 벡터 지도"></div>
+            <div id="valus-leaflet-map" aria-label="청약 안전마진 · 개발예정지 · 급지 인터랙티브 벡터 지도"></div>
             <div class="map-gtx-legend" id="map-gtx-legend">
               <span><i class="gtx-line-sw" style="background:#9A6292;"></i>GTX-A</span>
               <span><i class="gtx-line-sw" style="background:#0052A4;"></i>GTX-B</span>
@@ -4856,26 +5276,27 @@
           </div>
 
           <aside class="map-detail-card" id="map-detail-card" aria-live="polite">
-            <div>
+            <div id="md-body-slot">
               <span class="portal-live-pill" id="md-platform">청약홈 · 전용 84㎡</span>
               <h3 id="md-name" style="margin:10px 0 4px; font-size:1.18rem; color:#191f28;">단지를 선택해 주세요</h3>
               <p id="md-region" style="margin:0 0 14px; font-size:0.84rem; color:#6b7684;">지도 위 가격 말풍선을 누르면 상세 수치가 바로 열려요.</p>
               <div class="map-detail-kpis">
-                <div class="map-kpi-cell"><div class="k">공고 분양가</div><div class="v" id="md-sale">-</div></div>
-                <div class="map-kpi-cell"><div class="k">실질 총원가(세·옵션)</div><div class="v" id="md-cost">-</div></div>
-                <div class="map-kpi-cell"><div class="k">인근 비교 실거래가</div><div class="v" id="md-comp">-</div></div>
-                <div class="map-kpi-cell highlight" id="md-margin-box"><div class="k">추정 안전마진</div><div class="v" id="md-margin">-</div></div>
+                <div class="map-kpi-cell"><div class="k" id="md-k1">공고 분양가</div><div class="v" id="md-sale">-</div></div>
+                <div class="map-kpi-cell"><div class="k" id="md-k2">실질 총원가(세·옵션)</div><div class="v" id="md-cost">-</div></div>
+                <div class="map-kpi-cell"><div class="k" id="md-k3">인근 비교 실거래가</div><div class="v" id="md-comp">-</div></div>
+                <div class="map-kpi-cell highlight" id="md-margin-box"><div class="k" id="md-k4">추정 안전마진</div><div class="v" id="md-margin">-</div></div>
               </div>
               <p id="md-note" style="margin:12px 0 0; font-size:0.8rem; color:#4e5968; line-height:1.55;"></p>
+              <div id="md-extra-slot"></div>
             </div>
-            <div style="display:flex; flex-direction:column; gap:8px;">
-              <button type="button" class="btn-result-primary" style="flex:none; width:100%; height:auto; padding:13px 16px;" onclick="openMapComplexInCalculator()">내 현금·연봉 대입 계산하기 →</button>
+            <div id="md-actions-slot" style="display:flex; flex-direction:column; gap:8px;">
+              <button type="button" class="btn-result-primary" id="md-primary-btn" style="flex:none; width:100%; height:auto; padding:13px 16px;" onclick="openMapComplexInCalculator()">내 현금·연봉 대입 계산하기 →</button>
               <div class="map-ext-links">
                 <a id="md-kakao-link" href="https://map.kakao.com/" target="_blank" rel="noopener noreferrer" class="map-ext-btn kakao">카카오맵·로드뷰 ↗</a>
                 <a id="md-naver-link" href="https://map.naver.com/" target="_blank" rel="noopener noreferrer" class="map-ext-btn naver">네이버지도 ↗</a>
                 <a href="https://rt.molit.go.kr/" target="_blank" rel="noopener noreferrer" class="map-ext-btn molit">국토교통부 실거래가 공개시스템 공식 조회 ↗</a>
               </div>
-              <a href="./pro/#vault" style="width:100%; text-align:center; background:#f2f4f6; color:#191f28; text-decoration:none; display:block; padding:11px 14px; border-radius:12px; font-weight:700; font-size:0.84rem;">중도금 이자·하락장 방어선 보기 (네프콘/PRO)</a>
+              <a href="./pro/#vault" id="md-pro-link" style="width:100%; text-align:center; background:#f2f4f6; color:#191f28; text-decoration:none; display:block; padding:11px 14px; border-radius:12px; font-weight:700; font-size:0.84rem;">중도금 이자·하락장 방어선 보기 (네프콘/PRO)</a>
             </div>
           </aside>
         </div>
@@ -8117,6 +8538,10 @@
     }
 
     document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        var pwBd = document.getElementById('valus-paywall-modal');
+        if (pwBd && pwBd.classList.contains('open')) { closeValusPaywallModal(); return; }
+      }
       if ((e.ctrlKey || e.metaKey) && String(e.key).toLowerCase() === 'k') {
         e.preventDefault();
         const bd = document.getElementById('cmd-backdrop');
@@ -8840,6 +9265,7 @@
           valusMapStyleReady = true;
           applyKoreanVectorLabels(valusMapInst);
           mountGtxVectorLayers(valusMapInst);
+          mountDevZonePolygons();
         });
       }
 
@@ -8858,14 +9284,558 @@
               copy._coord = resolveComplexCoord(it, idx);
               return copy;
             });
-            renderValusMapMarkers();
-            if (valusMapItems.length) selectValusMapComplex(valusMapItems[0].slug, false);
+            valusDevZones = (data && Array.isArray(data.dev_zones_public)) ? data.dev_zones_public : [];
+            valusTierRegions = (data && Array.isArray(data.tier_heatmap_public)) ? data.tier_heatmap_public : [];
+            mountDevZonePolygons();
+            renderActiveMapLayer(false);
           })
           .catch(function () {});
         loadMolitRealTrades();
       } else {
-        renderValusMapMarkers();
+        mountDevZonePolygons();
+        renderActiveMapLayer(false);
       }
+    }
+
+    // =========================================================================
+    // v10.0 개발예정지 8대 권역 · 수도권 13대 권역 급지/실거래 PRO 레이어 & 네프콘 패스키 엔진
+    // =========================================================================
+    var VALUS_PASSKEY_LS = 'valus_pro_passkey_v1';
+    var VALUS_PASSKEY_SS = 'valus_pro_passkey_session';
+    var valusMapLayer = 'cheongyak'; // 'cheongyak' | 'dev' | 'tier'
+    var valusDevZones = [];
+    var valusTierRegions = [];
+    var valusSelectedDevId = '';
+    var valusSelectedTierId = '';
+    var valusMainProVault = null;
+
+    function b64ToUint8(b64) {
+      var bin = atob(b64);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    async function decryptMainProVault(passkey) {
+      var res = await fetch('./pro/vault.enc.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) throw new Error('암호화 볼트를 불러오지 못했습니다.');
+      var enc = await res.json();
+      if (!window.crypto || !window.crypto.subtle) {
+        throw new Error('안전한 HTTPS 브라우저 환경에서만 패스키 복호화가 지원됩니다.');
+      }
+      var km = await window.crypto.subtle.importKey(
+        'raw',
+        new TextEncoder().encode(String(passkey || '').trim()),
+        'PBKDF2',
+        false,
+        ['deriveKey']
+      );
+      var aesKey = await window.crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: b64ToUint8(enc.salt_b64), iterations: enc.iterations || 150000, hash: 'SHA-256' },
+        km,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['decrypt']
+      );
+      var plainBuf = await window.crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv: b64ToUint8(enc.iv_b64) },
+        aesKey,
+        b64ToUint8(enc.ciphertext_b64)
+      );
+      return JSON.parse(new TextDecoder().decode(plainBuf));
+    }
+
+    function updateMainProAuthUI() {
+      var isPro = Boolean(valusMainProVault && valusMainProVault.map_pro_intel);
+      var authBtn = document.getElementById('map-pro-auth-btn');
+      var lockBtn = document.getElementById('map-pro-lock-btn');
+      if (authBtn) {
+        if (isPro) {
+          authBtn.textContent = '✓ 네프콘 PRO 인증 완료 (' + (valusMainProVault.cycle || '활성') + ')';
+          authBtn.classList.add('unlocked');
+        } else {
+          authBtn.textContent = 'N 네프콘 구독자 코드 입력';
+          authBtn.classList.remove('unlocked');
+        }
+      }
+      if (lockBtn) lockBtn.hidden = !isPro;
+      document.querySelectorAll('[data-pro-tag]').forEach(function (el) {
+        el.textContent = isPro ? '해제됨' : 'PRO';
+        el.classList.toggle('unlocked', isPro);
+      });
+      if (valusMapCatalogLoaded) {
+        renderActiveMapLayer(false);
+      }
+    }
+
+    function lockMainProVault() {
+      valusMainProVault = null;
+      try { localStorage.removeItem(VALUS_PASSKEY_LS); } catch (e) {}
+      try { sessionStorage.removeItem(VALUS_PASSKEY_SS); } catch (e) {}
+      updateMainProAuthUI();
+      if (typeof showValusToast === 'function') showValusToast('무료 모드로 전환했습니다.');
+    }
+
+    function openValusPaywallModal(featureTitle) {
+      var bd = document.getElementById('valus-paywall-modal');
+      var titleEl = document.getElementById('vpw-title');
+      var msgEl = document.getElementById('vpw-msg');
+      if (titleEl) {
+        titleEl.textContent = featureTitle
+          ? featureTitle
+          : '개발예정지 · 급지·실거래 PRO 지도 전체 해제';
+      }
+      if (msgEl) { msgEl.textContent = ''; msgEl.className = 'valus-pw-msg'; }
+      if (bd) bd.classList.add('open');
+      setTimeout(function () {
+        var inp = document.getElementById('vpw-passkey-input');
+        if (inp) inp.focus();
+      }, 120);
+    }
+
+    function closeValusPaywallModal() {
+      var bd = document.getElementById('valus-paywall-modal');
+      if (bd) bd.classList.remove('open');
+    }
+
+    async function handleMainPasskeySubmit(event) {
+      if (event) event.preventDefault();
+      var inp = document.getElementById('vpw-passkey-input');
+      var btn = document.getElementById('vpw-submit-btn');
+      var msgEl = document.getElementById('vpw-msg');
+      var key = (inp ? inp.value : '').trim();
+      if (!key) return;
+      if (btn) { btn.disabled = true; btn.textContent = '검증 중…'; }
+      if (msgEl) { msgEl.textContent = '네프콘 구독자 패스키를 로컬 복호화 검증 중입니다…'; msgEl.className = 'valus-pw-msg'; }
+      try {
+        valusMainProVault = await decryptMainProVault(key);
+        try { localStorage.setItem(VALUS_PASSKEY_LS, key); } catch (e) {}
+        try { sessionStorage.setItem(VALUS_PASSKEY_SS, key); } catch (e) {}
+        if (msgEl) {
+          msgEl.textContent = '✓ 인증 완료! 개발예정지 8곳과 수도권 13대 권역 급지 지도가 모두 열렸습니다.';
+          msgEl.className = 'valus-pw-msg ok';
+        }
+        updateMainProAuthUI();
+        if (typeof showValusToast === 'function') {
+          showValusToast('✓ 네프콘 구독자 PRO 지도 레이어가 전체 해제되었습니다.');
+        }
+        setTimeout(closeValusPaywallModal, 850);
+      } catch (err) {
+        valusMainProVault = null;
+        if (msgEl) {
+          msgEl.textContent = '패스키가 일치하지 않습니다. 네프콘 이달의 고정 공지 코드를 다시 확인해 주세요.';
+          msgEl.className = 'valus-pw-msg err';
+        }
+        if (inp) inp.focus();
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '해제'; }
+      }
+    }
+
+    (function bootstrapMainProPasskey() {
+      var urlKey = '';
+      try {
+        var sp = new URLSearchParams(window.location.search);
+        urlKey = (sp.get('unlock') || sp.get('passkey') || '').trim();
+        if (urlKey) {
+          sp.delete('unlock');
+          sp.delete('passkey');
+          var nextQ = sp.toString();
+          var cleanUrl = window.location.pathname + (nextQ ? '?' + nextQ : '') + window.location.hash;
+          window.history.replaceState({}, '', cleanUrl);
+        }
+      } catch (e) {}
+
+      var savedKey = urlKey;
+      if (!savedKey) {
+        try { savedKey = localStorage.getItem(VALUS_PASSKEY_LS) || sessionStorage.getItem(VALUS_PASSKEY_SS) || ''; } catch (e) {}
+      }
+      if (!savedKey) return;
+
+      decryptMainProVault(savedKey).then(function (vault) {
+        valusMainProVault = vault;
+        try { localStorage.setItem(VALUS_PASSKEY_LS, savedKey); } catch (e) {}
+        try { sessionStorage.setItem(VALUS_PASSKEY_SS, savedKey); } catch (e) {}
+        updateMainProAuthUI();
+        if (urlKey && typeof showValusToast === 'function') {
+          showValusToast('✓ 네프콘 구독자 원클릭 인증 완료 · 개발예정지·급지 PRO가 열렸습니다.');
+        }
+      }).catch(function () {
+        valusMainProVault = null;
+        try { localStorage.removeItem(VALUS_PASSKEY_LS); } catch (e) {}
+        try { sessionStorage.removeItem(VALUS_PASSKEY_SS); } catch (e) {}
+      });
+    })();
+
+    function createGeoCirclePolygon(lng, lat, radiusKm, points) {
+      var n = points || 36;
+      var coords = [];
+      var dLat = radiusKm / 111.32;
+      var dLng = radiusKm / (111.32 * Math.cos(lat * Math.PI / 180));
+      for (var i = 0; i <= n; i++) {
+        var theta = (i / n) * Math.PI * 2;
+        coords.push([lng + dLng * Math.cos(theta), lat + dLat * Math.sin(theta)]);
+      }
+      return [coords];
+    }
+
+    function mountDevZonePolygons() {
+      if (!valusMapInst || !valusMapStyleReady || !valusDevZones.length) return;
+      var feats = valusDevZones.map(function (z) {
+        return {
+          type: 'Feature',
+          properties: { id: z.id, name: z.short_name, free: z.is_free_sample ? 1 : 0 },
+          geometry: { type: 'Polygon', coordinates: createGeoCirclePolygon(z.lng, z.lat, z.radius_km || 1.5, 40) }
+        };
+      });
+      var fc = { type: 'FeatureCollection', features: feats };
+      if (!valusMapInst.getSource('valus-dev-zones')) {
+        valusMapInst.addSource('valus-dev-zones', { type: 'geojson', data: fc });
+        valusMapInst.addLayer({
+          id: 'valus-dev-zones-fill',
+          type: 'fill',
+          source: 'valus-dev-zones',
+          paint: {
+            'fill-color': ['case', ['==', ['get', 'free'], 1], '#03c75a', '#3182f6'],
+            'fill-opacity': 0.16
+          }
+        });
+        valusMapInst.addLayer({
+          id: 'valus-dev-zones-line',
+          type: 'line',
+          source: 'valus-dev-zones',
+          paint: {
+            'line-color': ['case', ['==', ['get', 'free'], 1], '#028a3f', '#1d4ed8'],
+            'line-width': 2,
+            'line-dasharray': [2, 2]
+          }
+        });
+      } else {
+        valusMapInst.getSource('valus-dev-zones').setData(fc);
+      }
+      var vis = valusMapLayer === 'dev' ? 'visible' : 'none';
+      ['valus-dev-zones-fill', 'valus-dev-zones-line'].forEach(function (id) {
+        if (valusMapInst.getLayer(id)) valusMapInst.setLayoutProperty(id, 'visibility', vis);
+      });
+    }
+
+    function setValusMapLayer(layerName, btn) {
+      valusMapLayer = (layerName === 'dev' || layerName === 'tier') ? layerName : 'cheongyak';
+      document.querySelectorAll('.map-layer-tab[data-mlayer]').forEach(function (b) {
+        var act = b.getAttribute('data-mlayer') === valusMapLayer;
+        b.classList.toggle('active', act);
+        b.setAttribute('aria-selected', act ? 'true' : 'false');
+      });
+      var cyCtrl = document.getElementById('map-cheongyak-controls');
+      if (cyCtrl) cyCtrl.style.display = valusMapLayer === 'cheongyak' ? 'flex' : 'none';
+      mountDevZonePolygons();
+      renderActiveMapLayer(true);
+    }
+
+    function renderActiveMapLayer(shouldSelectDefault) {
+      if (valusMapLayer === 'dev') {
+        renderDevZoneMarkers();
+        if (shouldSelectDefault || !valusSelectedDevId) {
+          var firstDev = valusDevZones[0];
+          if (firstDev) selectDevZone(firstDev.id, false);
+        } else {
+          selectDevZone(valusSelectedDevId, false);
+        }
+      } else if (valusMapLayer === 'tier') {
+        renderTierHeatmapMarkers();
+        if (shouldSelectDefault || !valusSelectedTierId) {
+          var firstTier = valusTierRegions[0];
+          if (firstTier) selectTierRegion(firstTier.id, false);
+        } else {
+          selectTierRegion(valusSelectedTierId, false);
+        }
+      } else {
+        renderValusMapMarkers();
+        if (valusMapItems.length) {
+          selectValusMapComplex(valusMapSelectedSlug || valusMapItems[0].slug, false);
+        }
+      }
+    }
+
+    function getDevZoneProData(zone) {
+      if (!zone) return null;
+      if (valusMainProVault && valusMainProVault.map_pro_intel && valusMainProVault.map_pro_intel.dev_zones && valusMainProVault.map_pro_intel.dev_zones[zone.id]) {
+        return valusMainProVault.map_pro_intel.dev_zones[zone.id];
+      }
+      if (zone.is_free_sample && zone.free_preview_pro) return zone.free_preview_pro;
+      return null;
+    }
+
+    function getTierRegionProData(tr) {
+      if (!tr) return null;
+      if (valusMainProVault && valusMainProVault.map_pro_intel && valusMainProVault.map_pro_intel.tier_heatmap && valusMainProVault.map_pro_intel.tier_heatmap[tr.id]) {
+        return valusMainProVault.map_pro_intel.tier_heatmap[tr.id];
+      }
+      if (tr.is_free_sample && tr.free_preview_pro) return tr.free_preview_pro;
+      return null;
+    }
+
+    function renderDevZoneMarkers() {
+      if (!valusMapInst || typeof maplibregl === 'undefined') return;
+      valusMapMarkers.forEach(function (mk) { mk.remove(); });
+      valusMapMarkers = [];
+      var isProUnlocked = Boolean(valusMainProVault && valusMainProVault.map_pro_intel);
+
+      valusDevZones.forEach(function (z) {
+        var unlocked = Boolean(z.is_free_sample || isProUnlocked);
+        var proD = getDevZoneProData(z);
+        var cls = z.is_free_sample ? 'dev-free' : (isProUnlocked ? 'dev-unlocked' : '');
+        if (z.id === valusSelectedDevId) cls += ' pin-selected';
+        var subTxt = z.is_free_sample
+          ? '무료 체험 · ' + (proD ? proD.tier_rank + '급지' : '공개')
+          : (proD ? proD.tier_rank + '급지 · ' + proD.price_84_band.split('~')[0].trim() : 'PRO 잠금 · ' + z.stage_pct + '%');
+
+        var root = document.createElement('div');
+        root.className = 'valus-marker-root';
+        if (z.id === valusSelectedDevId) root.style.zIndex = '22';
+
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'valus-dev-pin ' + cls;
+        btn.innerHTML =
+          '<span class="valus-dev-pin-sub">' + escapeHtml(subTxt) + '</span>' +
+          '<span class="valus-dev-pin-title">' + escapeHtml(z.short_name) + '</span>';
+        btn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          selectDevZone(z.id, true);
+        });
+        root.appendChild(btn);
+
+        var mk = new maplibregl.Marker({ element: root, anchor: 'bottom' })
+          .setLngLat([z.lng, z.lat])
+          .addTo(valusMapInst);
+        valusMapMarkers.push(mk);
+      });
+
+      var quickEl = document.getElementById('map-quick-list');
+      if (quickEl) {
+        quickEl.innerHTML = valusDevZones.map(function (z) {
+          var proD = getDevZoneProData(z);
+          var isAct = z.id === valusSelectedDevId;
+          var badge = z.is_free_sample
+            ? '<span class="map-list-margin pos">무료 체험</span>'
+            : (proD ? '<span class="map-list-margin pos">' + escapeHtml(proD.tier_rank + '급지 · 해제됨') + '</span>' : '<span class="map-list-margin" style="color:#b45309;">PRO 잠금</span>');
+          return '<button type="button" class="map-list-item' + (isAct ? ' active' : '') + '" onclick="selectDevZone(\'' + escapeHtml(z.id) + '\', true)">' +
+            '<div class="map-list-top"><span class="map-list-name">' + escapeHtml(z.name) + '</span>' + badge + '</div>' +
+            '<div class="map-list-sub">' + escapeHtml(z.region) + ' · ' + escapeHtml(z.stage) + '</div>' +
+          '</button>';
+        }).join('');
+      }
+    }
+
+    function selectDevZone(devId, shouldFly) {
+      var z = valusDevZones.find(function (x) { return x.id === devId; });
+      if (!z) return;
+      valusSelectedDevId = devId;
+      var proD = getDevZoneProData(z);
+
+      document.getElementById('md-platform').textContent = z.category + (z.is_free_sample ? ' · 무료 샘플' : (proD ? ' · PRO 해제됨' : ' · 네프콘 PRO 전용'));
+      document.getElementById('md-name').textContent = z.name;
+      document.getElementById('md-region').textContent = z.region + ' · ' + z.source_ref;
+      document.getElementById('md-k1').textContent = '배정 급지';
+      document.getElementById('md-k2').textContent = '84㎡ 실거래 구간';
+      document.getElementById('md-k3').textContent = '2021 전고점 회복률';
+      document.getElementById('md-k4').textContent = '전세가율 · 수급';
+
+      var mBox = document.getElementById('md-margin-box');
+      if (mBox) { mBox.classList.remove('warn'); mBox.classList.add('highlight'); }
+
+      var extraEl = document.getElementById('md-extra-slot');
+      var stageHtml =
+        '<div class="dev-stage-wrap">' +
+          '<div class="dev-stage-top"><span>공공 개발 추진 단계: ' + escapeHtml(z.stage) + '</span><span>' + escapeHtml(z.stage_pct) + '%</span></div>' +
+          '<div class="dev-stage-bar"><div class="dev-stage-fill" style="width:' + Number(z.stage_pct || 50) + '%;"></div></div>' +
+        '</div>';
+
+      if (proD) {
+        document.getElementById('md-sale').textContent = proD.tier_label;
+        document.getElementById('md-cost').textContent = proD.price_84_band;
+        document.getElementById('md-comp').textContent = proD.peak_recovery_pct + '%';
+        document.getElementById('md-margin').textContent = proD.jeonse_ratio_pct + '% (' + proD.supply_2y + ')';
+        document.getElementById('md-note').textContent = proD.reversal_signal + ' · ' + proD.gap_vs_nearby;
+        if (extraEl) {
+          extraEl.innerHTML = stageHtml +
+            '<div class="map-pro-intel-box">' +
+              '<h4>핵심 개발 동력 (공공 고시 기준)</h4><ul>' +
+                (proD.catalysts || []).map(function (c) { return '<li>' + escapeHtml(c) + '</li>'; }).join('') +
+              '</ul>' +
+              '<h4>체크해야 할 리스크</h4><ul>' +
+                (proD.risks || []).map(function (r) { return '<li>' + escapeHtml(r) + '</li>'; }).join('') +
+              '</ul>' +
+              '<p style="margin:6px 0 0; font-weight:700; color:#1b64da;">실전 점검: ' + escapeHtml(proD.action_note) + '</p>' +
+            '</div>';
+        }
+      } else {
+        document.getElementById('md-sale').innerHTML = '<span class="map-blur-preview">2급지 도약권</span>';
+        document.getElementById('md-cost').innerHTML = '<span class="map-blur-preview">18.5억~23.0억</span>';
+        document.getElementById('md-comp').innerHTML = '<span class="map-blur-preview">102.4%</span>';
+        document.getElementById('md-margin').innerHTML = '<span class="map-blur-preview">52.0% (부족)</span>';
+        document.getElementById('md-note').textContent = '공공 사업명·위치·추진 단계는 무료 공개되며, 급지·실거래 갭·전고점 회복률·리스크 종합 분석은 네프콘 구독자에게 제공됩니다.';
+        if (extraEl) {
+          extraEl.innerHTML = stageHtml +
+            '<div class="map-pro-gate">' +
+              '<span class="map-pro-gate-kicker">NAVER PREMIUM CONTENTS · PRO LOCKED</span>' +
+              '<h4>' + escapeHtml(z.short_name) + ' 급지·실거래·리스크 분석은 네프콘 구독자 전용입니다</h4>' +
+              '<p>네이버 프리미엄콘텐츠(월 ₩5,900) 구독 공지의 원클릭 링크 또는 패스키 1회 입력으로 8대 개발예정지·13대 권역 급지 지도가 즉시 열립니다.</p>' +
+              '<a href="./pro/#pricing" class="btn-naver-solid" data-store-key="nepeucon">N 네이버 프리미엄콘텐츠 구독하고 전체 해제 →</a>' +
+              '<button type="button" class="btn-passkey-ghost" onclick="openValusPaywallModal(\'' + escapeHtml(z.name) + ' 종합 분석 해제\')">이미 네프콘 구독자입니다 · 패스키 입력</button>' +
+            '</div>';
+        }
+      }
+
+      var primaryBtn = document.getElementById('md-primary-btn');
+      if (primaryBtn) {
+        if (proD) {
+          primaryBtn.textContent = '이 개발권역 급지 역전 레이더로 비교 →';
+          primaryBtn.onclick = function () { jumpToCategory('radar'); };
+        } else {
+          primaryBtn.textContent = 'N 네프콘 구독자 패스키로 전체 분석 열기 →';
+          primaryBtn.onclick = function () { openValusPaywallModal(z.name + ' 종합 분석 해제'); };
+        }
+      }
+
+      var kLink = document.getElementById('md-kakao-link');
+      var nLink = document.getElementById('md-naver-link');
+      if (kLink) kLink.href = 'https://map.kakao.com/link/map/' + encodeURIComponent(z.short_name) + ',' + z.lat + ',' + z.lng;
+      if (nLink) nLink.href = 'https://map.naver.com/v5/search/' + encodeURIComponent(z.short_name);
+
+      if (shouldFly && valusMapInst) {
+        valusMapInst.flyTo({ center: [z.lng, z.lat], zoom: 11.6, speed: 1.4 });
+      }
+      renderDevZoneMarkers();
+    }
+
+    function renderTierHeatmapMarkers() {
+      if (!valusMapInst || typeof maplibregl === 'undefined') return;
+      valusMapMarkers.forEach(function (mk) { mk.remove(); });
+      valusMapMarkers = [];
+
+      valusTierRegions.forEach(function (tr) {
+        var proD = getTierRegionProData(tr);
+        var cls = 't' + (tr.tier || 3) + (tr.id === valusSelectedTierId ? ' pin-selected' : '');
+        var valLabel = proD
+          ? (proD.price_84_uk + '억 · ' + proD.peak_pct + '%')
+          : 'PRO';
+
+        var root = document.createElement('div');
+        root.className = 'valus-marker-root';
+        if (tr.id === valusSelectedTierId) root.style.zIndex = '22';
+
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'valus-tier-pin ' + cls;
+        btn.innerHTML =
+          '<span class="valus-tier-chip">' + escapeHtml(tr.tier) + '급지</span>' +
+          '<span>' + escapeHtml(tr.name) + ' · ' + escapeHtml(valLabel) + '</span>';
+        btn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          selectTierRegion(tr.id, true);
+        });
+        root.appendChild(btn);
+
+        var mk = new maplibregl.Marker({ element: root, anchor: 'bottom' })
+          .setLngLat([tr.lng, tr.lat])
+          .addTo(valusMapInst);
+        valusMapMarkers.push(mk);
+      });
+
+      var quickEl = document.getElementById('map-quick-list');
+      if (quickEl) {
+        quickEl.innerHTML = valusTierRegions.map(function (tr) {
+          var proD = getTierRegionProData(tr);
+          var isAct = tr.id === valusSelectedTierId;
+          var rightTxt = proD
+            ? '<span class="map-list-margin pos">84㎡ ' + proD.price_84_uk + '억 (' + proD.peak_pct + '%)</span>'
+            : '<span class="map-list-margin" style="color:#b45309;">PRO 잠금</span>';
+          return '<button type="button" class="map-list-item' + (isAct ? ' active' : '') + '" onclick="selectTierRegion(\'' + escapeHtml(tr.id) + '\', true)">' +
+            '<div class="map-list-top"><span class="map-list-name">' + escapeHtml(tr.tier + '급지 · ' + tr.name) + '</span>' + rightTxt + '</div>' +
+            '<div class="map-list-sub">' + (proD ? escapeHtml(proD.signal + ' · 전세가율 ' + proD.jeonse_pct + '%') : '네프콘 구독자 전용 급지·실거래 지표') + '</div>' +
+          '</button>';
+        }).join('');
+      }
+    }
+
+    function selectTierRegion(tierId, shouldFly) {
+      var tr = valusTierRegions.find(function (x) { return x.id === tierId; });
+      if (!tr) return;
+      valusSelectedTierId = tierId;
+      var proD = getTierRegionProData(tr);
+
+      document.getElementById('md-platform').textContent = '수도권 ' + tr.tier + '급지' + (tr.is_free_sample ? ' · 무료 샘플' : (proD ? ' · PRO 해제됨' : ' · 네프콘 PRO 전용'));
+      document.getElementById('md-name').textContent = tr.name + ' (' + tr.tier + '급지 권역)';
+      document.getElementById('md-region').textContent = '국토부 실거래가 · 2021 전고점 대비 회복률 · 입주물량 기준';
+      document.getElementById('md-k1').textContent = '84㎡ 대표 실거래';
+      document.getElementById('md-k2').textContent = '2021 전고점 회복률';
+      document.getElementById('md-k3').textContent = '평균 전세가율';
+      document.getElementById('md-k4').textContent = '급지 시그널 · 수급';
+
+      var mBox = document.getElementById('md-margin-box');
+      if (mBox) { mBox.classList.remove('warn'); mBox.classList.add('highlight'); }
+
+      var extraEl = document.getElementById('md-extra-slot');
+      if (proD) {
+        document.getElementById('md-sale').textContent = proD.price_84_uk + '억 원';
+        document.getElementById('md-cost').textContent = proD.peak_pct + '%';
+        document.getElementById('md-comp').textContent = proD.jeonse_pct + '%';
+        document.getElementById('md-margin').textContent = proD.signal + ' (' + proD.supply + ')';
+        document.getElementById('md-note').textContent = proD.memo;
+        if (extraEl) {
+          extraEl.innerHTML =
+            '<div class="map-pro-intel-box">' +
+              '<h4>VALUS 급지·갈아타기 해석</h4>' +
+              '<p style="margin:0;">' + escapeHtml(proD.memo) + ' 보유 단지 시세와 이 권역의 가격비율(88% 압축 여부)을 급지 역전 레이더에서 1:1 대조할 수 있습니다.</p>' +
+            '</div>';
+        }
+      } else {
+        document.getElementById('md-sale').innerHTML = '<span class="map-blur-preview">14.2억 원</span>';
+        document.getElementById('md-cost').innerHTML = '<span class="map-blur-preview">93.4%</span>';
+        document.getElementById('md-comp').innerHTML = '<span class="map-blur-preview">57.2%</span>';
+        document.getElementById('md-margin').innerHTML = '<span class="map-blur-preview">키맞추기 대기</span>';
+        document.getElementById('md-note').textContent = '수도권 13대 권역의 84㎡ 실거래 구간·전고점 회복률·전세가율·급지 역전 시그널은 네프콘 구독자에게 전체 개방됩니다.';
+        if (extraEl) {
+          extraEl.innerHTML =
+            '<div class="map-pro-gate">' +
+              '<span class="map-pro-gate-kicker">TIER HEATMAP · PRO LOCKED</span>' +
+              '<h4>' + escapeHtml(tr.name) + ' (' + tr.tier + '급지) 실거래·회복률 지표는 네프콘 구독자 전용입니다</h4>' +
+              '<p>강남·서초(1급지) 무료 샘플처럼 13대 권역 전체의 급지 서열과 갈아타기 타이밍 지표를 지도에서 바로 확인하세요.</p>' +
+              '<a href="./pro/#pricing" class="btn-naver-solid" data-store-key="nepeucon">N 네이버 프리미엄콘텐츠 구독하고 전체 해제 →</a>' +
+              '<button type="button" class="btn-passkey-ghost" onclick="openValusPaywallModal(\'수도권 13대 권역 급지·실거래 히트맵 해제\')">이미 네프콘 구독자입니다 · 패스키 입력</button>' +
+            '</div>';
+        }
+      }
+
+      var primaryBtn = document.getElementById('md-primary-btn');
+      if (primaryBtn) {
+        if (proD) {
+          primaryBtn.textContent = '이 권역 급지 역전 레이더에 대입하기 →';
+          primaryBtn.onclick = function () {
+            var bTierEl = document.getElementById('tr-b-tier');
+            var bPriceEl = document.getElementById('tr-b-price');
+            if (bTierEl) bTierEl.value = tr.tier;
+            if (bPriceEl) bPriceEl.value = Math.round(proD.price_84_uk * 10000);
+            jumpToCategory('radar');
+            if (typeof calcTierReversal === 'function') calcTierReversal();
+          };
+        } else {
+          primaryBtn.textContent = 'N 네프콘 구독자 패스키로 13대 권역 열기 →';
+          primaryBtn.onclick = function () { openValusPaywallModal(tr.name + ' 급지·실거래 히트맵 해제'); };
+        }
+      }
+
+      var kLink = document.getElementById('md-kakao-link');
+      var nLink = document.getElementById('md-naver-link');
+      if (kLink) kLink.href = 'https://map.kakao.com/link/map/' + encodeURIComponent(tr.name) + ',' + tr.lat + ',' + tr.lng;
+      if (nLink) nLink.href = 'https://map.naver.com/v5/search/' + encodeURIComponent(tr.name + ' 아파트');
+
+      if (shouldFly && valusMapInst) {
+        valusMapInst.flyTo({ center: [tr.lng, tr.lat], zoom: 11.4, speed: 1.4 });
+      }
+      renderTierHeatmapMarkers();
     }
 
     var valusTradeMarkers = [];
@@ -9051,6 +10021,10 @@
       document.getElementById('md-platform').textContent = (item.source_platform || '청약') + ' · 전용 ' + (item.area_sqm || 84) + '㎡';
       document.getElementById('md-name').textContent = item.complex_name;
       document.getElementById('md-region').textContent = item.region + ' · 기준 ' + (item.notice_date || '-');
+      document.getElementById('md-k1').textContent = '공고 분양가';
+      document.getElementById('md-k2').textContent = '실질 총원가(세·옵션)';
+      document.getElementById('md-k3').textContent = '인근 비교 실거래가';
+      document.getElementById('md-k4').textContent = '추정 안전마진';
       document.getElementById('md-sale').textContent = (Number(item.sale_price_man || 0) / 10000).toFixed(2) + '억';
       document.getElementById('md-cost').textContent = (Number(item.total_cost_man || 0) / 10000).toFixed(2) + '억';
       document.getElementById('md-comp').textContent = (Number(item.comp_price_man || 0) / 10000).toFixed(2) + '억';
@@ -9063,6 +10037,26 @@
       }
       document.getElementById('md-note').textContent =
         '비교 기준: ' + (item.comp_note || '인근 유사 단지 실거래가') + ' · 확장/옵션 추정 ' + fmt(item.option_est_man || 0) + '만 원 · 취득세 추정 ' + fmt(item.tax_total_man || 0) + '만 원 반영';
+
+      var extraEl = document.getElementById('md-extra-slot');
+      var proRep = (valusMainProVault && valusMainProVault.cheongyak_pro) ? valusMainProVault.cheongyak_pro[slug] : null;
+      if (extraEl) {
+        if (proRep && proRep.scorecard_4axis) {
+          var instBuf = proRep.institutional ? Number(proRep.institutional.downside_buffer_pct || 0).toFixed(1) + '%' : '-';
+          extraEl.innerHTML =
+            '<div class="map-pro-intel-box">' +
+              '<h4>✓ 네프콘 PRO 심층 요약 (복호화 해제됨)</h4>' +
+              '<p style="margin:0;">4축 정량 점수 <strong>' + escapeHtml(proRep.scorecard_4axis.total) + '점 (' + escapeHtml(proRep.scorecard_4axis.grade) + ')</strong> · 하락장 하방 방어선 <strong>' + escapeHtml(instBuf) + '</strong> · 스트레스 5.7% DSR 최소 연봉 <strong>' + fmt(proRep.required_income_dsr40_man || 0) + '만 원</strong></p>' +
+            '</div>';
+        } else {
+          extraEl.innerHTML = '';
+        }
+      }
+      var primaryBtn = document.getElementById('md-primary-btn');
+      if (primaryBtn) {
+        primaryBtn.textContent = '내 현금·연봉 대입 계산하기 →';
+        primaryBtn.onclick = openMapComplexInCalculator;
+      }
 
       // 카카오맵·로드뷰 & 네이버지도 공식 딥링크 즉시 갱신
       var cleanQ = String(item.complex_name || '').replace(/\(.*?\)/g, '').trim();
@@ -9142,6 +10136,44 @@
         <span>↑↓ 이동 · Enter 실행 · ESC 닫기</span>
         <span>7대 카테고리 · 6대 계산기 · 리서치 전체</span>
       </div>
+    </div>
+  </div>
+
+  <!-- v10.0 토스형 인앱 페이월 · 네프콘 구독자 패스키 연동 모달 -->
+  <div class="valus-pw-backdrop" id="valus-paywall-modal" role="dialog" aria-modal="true" aria-labelledby="vpw-title" onclick="if(event.target===this) closeValusPaywallModal()">
+    <div class="valus-pw-modal">
+      <div class="valus-pw-head">
+        <div>
+          <span style="display:inline-block; font-size:0.7rem; font-weight:900; color:#028a3f; background:#e8f8ee; padding:3px 8px; border-radius:6px; margin-bottom:6px;">NAVER PREMIUM CONTENTS · VALUS PRO</span>
+          <h3 id="vpw-title" style="margin:0; font-size:1.12rem; line-height:1.35; color:#191f28;">개발예정지 · 급지·실거래 PRO 지도 전체 해제</h3>
+        </div>
+        <button type="button" class="valus-pw-close" onclick="closeValusPaywallModal()" aria-label="닫기">×</button>
+      </div>
+      <p style="margin:0; font-size:0.84rem; color:#4e5968; line-height:1.55;">
+        네이버 프리미엄콘텐츠(네프콘) 구독자에게만 제공되는 <strong>암호화 PRO 지도 레이어</strong>입니다. 네이버페이로 안전하게 구독하고 고정 공지의 코드만 입력하면 1초 만에 모든 잠금이 해제됩니다.
+      </p>
+      <ul class="valus-pw-benefits">
+        <li><strong>① 수도권 8대 개발예정지 종합 분석</strong> — 용산·성수·여의도·목동·창동·판교·용인·3기 신도시 급지·실거래·리스크 전체 해제</li>
+        <li><strong>② 수도권 13대 권역 급지·실거래 히트맵</strong> — 1~5급지 84㎡ 실거래·2021 전고점 회복률·전세가율·급지역전 경보 오버레이</li>
+        <li><strong>③ 청약 심층 볼트 + 4종 실무 엑셀 DB</strong> — 전 단지 현금흐름표·하락장 방어선·특약 12선·주간 위클리 브리핑 포함</li>
+      </ul>
+      <a href="./pro/#pricing" class="btn-naver-solid" data-store-key="nepeucon" style="padding:13px 16px; font-size:0.9rem;">
+        N 네이버 프리미엄콘텐츠 구독하기 (월 ₩5,900 · 단건 ₩2,900~) →
+      </a>
+
+      <div class="valus-pw-divider">
+        <div style="font-size:0.82rem; font-weight:800; color:#191f28;">이미 네프콘 구독자신가요? 이달의 패스키 입력</div>
+        <div style="font-size:0.75rem; color:#6b7684; margin-top:2px;">네프콘 구독자 고정 공지의 패스키(또는 원클릭 링크)로 메인 지도와 PRO 볼트가 동시에 열립니다.</div>
+        <form class="valus-pw-form" onsubmit="handleMainPasskeySubmit(event)">
+          <input type="text" id="vpw-passkey-input" class="valus-pw-input" placeholder="예: VALUS-202612-XXXXXXXX" autocomplete="off" spellcheck="false" />
+          <button type="submit" id="vpw-submit-btn" class="valus-pw-submit">해제</button>
+        </form>
+        <div class="valus-pw-msg" id="vpw-msg" role="status" aria-live="polite"></div>
+      </div>
+
+      <button type="button" onclick="closeValusPaywallModal()" style="width:100%; margin-top:10px; border:0; background:transparent; color:#6b7684; font-size:0.8rem; font-weight:700; padding:8px; cursor:pointer;">
+        무료 지도 계속 둘러보기
+      </button>
     </div>
   </div>
 

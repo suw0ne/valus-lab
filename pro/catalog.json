@@ -1,6 +1,6 @@
 {
-  "schema": "valus-pro-catalog-v2",
-  "updated_at": "2026-12-06 21:04 KST",
+  "schema": "valus-pro-catalog-v3",
+  "updated_at": "2026-12-06 21:15 KST",
   "cycle": "2026-12",
   "stats": {
     "total_reports": 7,
@@ -11,13 +11,25 @@
     "weekly_issues_count": 1,
     "briefings_tracked": 48,
     "toolkits_retail_value_krw": 81600,
-    "playbooks_count": 3
+    "playbooks_count": 3,
+    "dev_zones_count": 8,
+    "tier_regions_count": 13
   },
   "comparison_rows": [
     {
       "feature": "6종 기본 금융·부동산 시뮬레이터 (DSR·취득세·전월세·절세·가점·마진)",
       "free": "무제한 무료",
       "pro": "무제한 포함"
+    },
+    {
+      "feature": "지도: 수도권 8대 개발예정지 (정비·신도시·산단) 급지·실거래·리스크 종합 분석",
+      "free": "용산 1곳 체험",
+      "pro": "8대 개발예정지 전체 해제"
+    },
+    {
+      "feature": "지도: 수도권 13대 권역 급지·84㎡ 실거래·전고점 회복률·급지역전 히트맵",
+      "free": "강남·서초 1곳 체험",
+      "pro": "13대 권역 전체 오버레이"
     },
     {
       "feature": "청약홈·LH 신규 공고 핵심 요약 (실질 총원가 vs 실거래가)",
@@ -38,11 +50,6 @@
       "feature": "계약금·중도금 자납·잔금 주담대 단계별 현금흐름표 & 규제 리스크 점검",
       "free": "샘플 1편만",
       "pro": "전 단지 전체 + PDF"
-    },
-    {
-      "feature": "후보 단지 나란히 비교 (가격·초기현금·잔금대출)",
-      "free": "최대 2개 제한",
-      "pro": "전 단지 + 10개 엑셀 비교"
     },
     {
       "feature": "실전 계약서 복붙 특약 12선 · 청약 자금 함정 10선 · 절세 198만 플레이북",
@@ -100,8 +107,8 @@
       "highlight": false,
       "features": [
         "Valus Lab 6종 실시간 시뮬레이터 무제한",
+        "벡터 지도 GTX 노선 + 청약 기본 핀 + 개발예정지 1곳(용산) 체험",
         "일일 부동산 정책·철도·수급 1분 브리핑",
-        "청약홈·LH 공고 안전마진 핵심 요약(티저)",
         "PRO 심층 리포트 무료 체험 샘플 1편 열람"
       ],
       "cta_label": "무료 시뮬레이터 열기",
@@ -115,11 +122,10 @@
       "highlight": true,
       "badge": "공식 구독 · 가장 인기",
       "features": [
-        "네이버 프리미엄콘텐츠 심층 칼럼 + 청약홈·LH 전 단지 안전마진 볼트 무제한",
-        "매주 일요일 자동 발행 「VALUS 위클리 머니 브리핑」 전문 열람",
-        "네프콘 구독자 전용 공지로 이달의 VALUS PRO 볼트 패스키 즉시 제공",
-        "매주 자동 갱신 「청약 안전마진 마스터 엑셀 DB(PROD-04)」 + 3종 엑셀 번들 포함",
-        "리포트 원클릭 PDF 인쇄 및 내 조건 계산기 즉시 연동"
+        "[지도 PRO] 수도권 8대 개발예정지 종합 분석 + 13대 권역 급지·실거래 히트맵 전체 해제",
+        "네프콘 구독자 공지 원클릭 링크·패스키로 웹사이트 PRO 기능 1초 연동 해제",
+        "청약홈·LH 전 단지 안전마진·현금흐름·하락장 방어선 심층 볼트 무제한",
+        "매주 일요일 「VALUS 위클리 머니 브리핑」 + 4종 실무 엑셀 툴킷 포함"
       ],
       "cta_label": "네이버 프리미엄콘텐츠 월 5,900원 구독",
       "store_key": "nepeucon"
@@ -132,10 +138,10 @@
       "highlight": false,
       "badge": "부담 없는 체험 · 연 17% 절감",
       "features": [
-        "관심 청약 단지 1곳의 현금흐름·금리 스트레스 리포트만 건별(₩2,900) 열람 가능",
-        "연간 패스(₩59,000) 이용 시 2개월 무료 혜택 + 4종 오프라인 엑셀 툴킷 포함",
+        "관심 청약·개발권역 1곳 심층 리포트 단건(₩2,900) 열람 가능",
+        "연간 패스(₩59,000) 이용 시 2개월 무료 + 지도 PRO·4종 엑셀 1년 전체 해제",
         "네이버페이 안심 결제 및 네이버 앱·PC 알림 자동 수신",
-        "연중 세법·DSR·청약 제도 개정판 리포트 자동 업데이트"
+        "연중 세법·DSR·개발예정지 고시 개정판 자동 업데이트"
       ],
       "cta_label": "네이버 프리미엄콘텐츠 상품 보기",
       "store_key": "proAnnual"
@@ -537,6 +543,253 @@
       "margin_man": 12853.1,
       "margin_pct": 18.6,
       "preset_url": "https://suw0ne.github.io/valus-lab/?tool=margin&price=65000&comp=82000&opt=3000&cash=20000&over85=0&plan=10-60-30&midloan=50&name=%EC%88%98%EB%8F%84%EA%B6%8C+%EA%B3%B5%EA%B3%B5%ED%83%9D%EC%A7%80+%EB%B6%84%EC%96%91%EA%B0%80%EC%83%81%ED%95%9C%EC%A0%9C+84%E3%8E%A1+%28%ED%91%9C%EC%A4%80+%EB%AA%A8%EB%8D%B8%29+84%E3%8E%A1&utm_source=threads&utm_medium=cheongyak_margin&utm_campaign=sample_template_2026_gyeonggi_84"
+    }
+  ],
+  "dev_zones_public": [
+    {
+      "id": "dev_yongsan",
+      "is_free_sample": true,
+      "name": "용산 국제업무지구 · 철도지하화",
+      "short_name": "용산 국제업무",
+      "category": "도심 복합개발",
+      "region": "서울 용산구 한강로 일대",
+      "lat": 37.5262,
+      "lng": 126.9648,
+      "radius_km": 1.3,
+      "stage": "구역지정 · 기반시설 착공",
+      "stage_pct": 68,
+      "source_ref": "서울시·국토부 공공 고시 기준",
+      "free_preview_pro": {
+        "tier_label": "1급지 (핵심 도심)",
+        "tier_rank": 1,
+        "price_84_band": "24.5억 ~ 31.0억",
+        "peak_recovery_pct": 107.4,
+        "jeonse_ratio_pct": 43.5,
+        "supply_2y": "입주 절벽 (극소)",
+        "reversal_signal": "선도 상급지 · 신고가 축적 구간",
+        "gap_vs_nearby": "강남3구 핵심지 대비 약 10~15% 가격 격차(키맞추기 관전 포인트)",
+        "catalysts": [
+          "약 49만㎡ 용산정비창 부지 글로벌 업무·상업·주거 복합개발 및 GTX-B 용산역 환승 거점",
+          "경부선 철도지하화 선도사업 연계 시 동서 단절 해소 및 한강변 스카이라인 재편"
+        ],
+        "risks": [
+          "토지거래허가구역·실거주 의무 적용으로 전세 낀 매수 불가(전액 자금조달·DSR 필수)",
+          "대규모 기반시설 완공까지 7~10년 장기 호흡 필요, 단기 호가 급등 구간 추격 주의"
+        ],
+        "action_note": "1급지 진입 검토 시 보유 자산 매도 후 부대비(4.5%+) 포함 필요 현금과 스트레스 DSR 한도를 먼저 검증하세요."
+      }
+    },
+    {
+      "id": "dev_seongsu",
+      "is_free_sample": false,
+      "name": "성수 전략정비구역 (1~4지구)",
+      "short_name": "성수 전략정비",
+      "category": "한강변 재개발",
+      "region": "서울 성동구 성수동1가 일대",
+      "lat": 37.5378,
+      "lng": 127.0462,
+      "radius_km": 1.1,
+      "stage": "정비계획 변경 확정 · 시공사 선정 추진",
+      "stage_pct": 58,
+      "source_ref": "서울시 정비사업 고시 기준"
+    },
+    {
+      "id": "dev_yeouido",
+      "is_free_sample": false,
+      "name": "여의도 금융중심 · 신속통합 재건축",
+      "short_name": "여의도 재건축",
+      "category": "도심 재건축",
+      "region": "서울 영등포구 여의도동 일대",
+      "lat": 37.5236,
+      "lng": 126.9292,
+      "radius_km": 1.2,
+      "stage": "지구단위계획 확정 · 사업시행인가 준비",
+      "stage_pct": 62,
+      "source_ref": "서울시 지구단위계획 고시 기준"
+    },
+    {
+      "id": "dev_mokdong",
+      "is_free_sample": false,
+      "name": "목동 신시가지 1~14단지 재건축",
+      "short_name": "목동 1~14단지",
+      "category": "대규모 재건축",
+      "region": "서울 양천구 목동·신정동 일대",
+      "lat": 37.5284,
+      "lng": 126.8748,
+      "radius_km": 1.6,
+      "stage": "전 단지 정비구역 지정 · 통합심의 가속",
+      "stage_pct": 54,
+      "source_ref": "양천구·서울시 정비구역 공고 기준"
+    },
+    {
+      "id": "dev_changdong",
+      "is_free_sample": false,
+      "name": "창동·상계 서울아레나 · GTX-C 환승권",
+      "short_name": "창동·상계 개발",
+      "category": "동북권 거점개발",
+      "region": "서울 도봉구 창동 · 노원구 상계동",
+      "lat": 37.6532,
+      "lng": 127.0496,
+      "radius_km": 1.8,
+      "stage": "서울아레나 착공 · 환승센터·재건축 추진",
+      "stage_pct": 48,
+      "source_ref": "서울시 동북권 신경제중심지 공고 기준"
+    },
+    {
+      "id": "dev_pangyo",
+      "is_free_sample": false,
+      "name": "판교 제2·3테크노밸리 · 백현마이스",
+      "short_name": "판교·백현마이스",
+      "category": "IT 일자리·복합개발",
+      "region": "경기 성남시 분당구 판교·백현 일대",
+      "lat": 37.3948,
+      "lng": 127.1112,
+      "radius_km": 2.0,
+      "stage": "제3밸리·월판선 착공 · 분당 1기 신도시 선도지구",
+      "stage_pct": 64,
+      "source_ref": "국토부·성남시 공공 고시 기준"
+    },
+    {
+      "id": "dev_yongin",
+      "is_free_sample": false,
+      "name": "용인 이동·남사 반도체 국가산단",
+      "short_name": "용인 반도체산단",
+      "category": "국가산업단지",
+      "region": "경기 용인시 처인구 이동·남사읍",
+      "lat": 37.1636,
+      "lng": 127.255,
+      "radius_km": 3.2,
+      "stage": "국가산단 계획 승인 · 보상·부지조성 단계",
+      "stage_pct": 42,
+      "source_ref": "국토부 첨단시스템반도체 국가산단 고시 기준"
+    },
+    {
+      "id": "dev_3rd_newtown",
+      "is_free_sample": false,
+      "name": "부천 대장 · 인천 계양 3기 신도시",
+      "short_name": "대장·계양 3기",
+      "category": "3기 신도시 · 광역철도",
+      "region": "경기 부천시 대장동 · 인천 계양구",
+      "lat": 37.5458,
+      "lng": 126.7685,
+      "radius_km": 2.4,
+      "stage": "본청약 진행 · 대장~홍대 광역철도 착공 추진",
+      "stage_pct": 66,
+      "source_ref": "LH청약플러스 · 국토부 3기 신도시 고시 기준"
+    }
+  ],
+  "tier_heatmap_public": [
+    {
+      "id": "th_gangnam",
+      "is_free_sample": true,
+      "name": "강남·서초",
+      "tier": 1,
+      "lat": 37.498,
+      "lng": 127.028,
+      "free_preview_pro": {
+        "price_84_uk": 27.5,
+        "peak_pct": 109.2,
+        "jeonse_pct": 43.0,
+        "supply": "부족",
+        "signal": "선도 신고가",
+        "memo": "상급지 선도 구간. 반포·개포 신축이 전체 수도권 가격 상단을 견인."
+      }
+    },
+    {
+      "id": "th_songpa",
+      "is_free_sample": false,
+      "name": "송파·잠실",
+      "tier": 1,
+      "lat": 37.513,
+      "lng": 127.102
+    },
+    {
+      "id": "th_yongsan",
+      "is_free_sample": false,
+      "name": "용산",
+      "tier": 1,
+      "lat": 37.532,
+      "lng": 126.988
+    },
+    {
+      "id": "th_mayongseong",
+      "is_free_sample": false,
+      "name": "마포·성동",
+      "tier": 2,
+      "lat": 37.556,
+      "lng": 126.955
+    },
+    {
+      "id": "th_gwacheon",
+      "is_free_sample": false,
+      "name": "과천",
+      "tier": 2,
+      "lat": 37.429,
+      "lng": 126.989
+    },
+    {
+      "id": "th_bundang",
+      "is_free_sample": false,
+      "name": "분당·판교",
+      "tier": 2,
+      "lat": 37.382,
+      "lng": 127.119
+    },
+    {
+      "id": "th_gangdong",
+      "is_free_sample": false,
+      "name": "강동·동작",
+      "tier": 3,
+      "lat": 37.53,
+      "lng": 127.136
+    },
+    {
+      "id": "th_gwangmyeong",
+      "is_free_sample": false,
+      "name": "광명·안양",
+      "tier": 3,
+      "lat": 37.448,
+      "lng": 126.882
+    },
+    {
+      "id": "th_suji",
+      "is_free_sample": false,
+      "name": "수지·영통",
+      "tier": 3,
+      "lat": 37.305,
+      "lng": 127.082
+    },
+    {
+      "id": "th_nowon",
+      "is_free_sample": false,
+      "name": "노원·도봉",
+      "tier": 4,
+      "lat": 37.654,
+      "lng": 127.06
+    },
+    {
+      "id": "th_bucheon",
+      "is_free_sample": false,
+      "name": "부천·고양",
+      "tier": 4,
+      "lat": 37.504,
+      "lng": 126.766
+    },
+    {
+      "id": "th_incheon",
+      "is_free_sample": false,
+      "name": "송도·청라·계양",
+      "tier": 4,
+      "lat": 37.432,
+      "lng": 126.678
+    },
+    {
+      "id": "th_hwaseong",
+      "is_free_sample": false,
+      "name": "화성·용인처인",
+      "tier": 5,
+      "lat": 37.204,
+      "lng": 127.085
     }
   ],
   "weekly_teasers": [
