@@ -756,7 +756,7 @@
     .seg-tabs-wrap {
       position: relative;
       display: inline-grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       width: 100%;
       background: var(--bg-stone);
       border: 1px solid var(--border-light);
@@ -768,7 +768,7 @@
       position: absolute;
       top: 5px;
       left: 5px;
-      width: calc((100% - 10px) / 4);
+      width: calc((100% - 10px) / 5);
       height: calc(100% - 10px);
       background: var(--bg-paper);
       border-radius: 8px;
@@ -1864,6 +1864,7 @@
           <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tradeup" data-idx="1" onclick="switchTab('tradeup', this)">갈아타기 취득세</button>
           <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="rent" data-idx="2" onclick="switchTab('rent', this)">전세 vs 월세</button>
           <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tax" data-idx="3" onclick="switchTab('tax', this)">연말정산·ISA 절세</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="cheongyak" data-idx="4" onclick="switchTab('cheongyak', this)">청약 가점 (84점)</button>
         </div>
 
         <!-- TAB 1: DSR & 내집마련 -->
@@ -2165,6 +2166,123 @@
                 <div class="inline-link-note">
                   <span>1~12월 월별 납입 트래커와 15대 누락 점검표</span>
                   <a href="#toolkit-tax-list" data-product="prod02" onclick="scrollToToolkitById('toolkit-tax-list', event)">2호 절세 엑셀 툴킷 →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: 2026 아파트 청약 가점 계산기 (배우자 통장 합산 최대 3점 반영) -->
+        <div id="tab-cheongyak" class="panel" role="tabpanel">
+          <div class="sim-stage">
+            <div class="sim-inputs">
+              <h3 class="pane-title">2026 청약 가점 조건 입력 (84점 만점)</h3>
+              <div class="field">
+                <label for="cy-homeless">무주택 기간 <span class="val-echo" id="lbl-cy-homeless">7년 이상 ~ 8년 미만 (16점)</span></label>
+                <select id="cy-homeless" name="cy_homeless" onchange="calcCheongyak()">
+                  <option value="0">유주택 또는 만 30세 미만 미혼 (0점)</option>
+                  <option value="2">1년 미만 (2점)</option>
+                  <option value="4">1년 이상 ~ 2년 미만 (4점)</option>
+                  <option value="6">2년 이상 ~ 3년 미만 (6점)</option>
+                  <option value="8">3년 이상 ~ 4년 미만 (8점)</option>
+                  <option value="10">4년 이상 ~ 5년 미만 (10점)</option>
+                  <option value="12">5년 이상 ~ 6년 미만 (12점)</option>
+                  <option value="14">6년 이상 ~ 7년 미만 (14점)</option>
+                  <option value="16" selected>7년 이상 ~ 8년 미만 (16점)</option>
+                  <option value="18">8년 이상 ~ 9년 미만 (18점)</option>
+                  <option value="20">9년 이상 ~ 10년 미만 (20점)</option>
+                  <option value="22">10년 이상 ~ 11년 미만 (22점)</option>
+                  <option value="24">11년 이상 ~ 12년 미만 (24점)</option>
+                  <option value="26">12년 이상 ~ 13년 미만 (26점)</option>
+                  <option value="28">13년 이상 ~ 14년 미만 (28점)</option>
+                  <option value="30">14년 이상 ~ 15년 미만 (30점)</option>
+                  <option value="32">15년 이상 (32점 만점)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cy-dependents">부양가족 수 (본인 제외) <span class="val-echo" id="lbl-cy-deps">2명 (15점)</span></label>
+                <select id="cy-dependents" name="cy_dependents" onchange="calcCheongyak()">
+                  <option value="0">0명 (5점)</option>
+                  <option value="1">1명 · 배우자 등 (10점)</option>
+                  <option value="2" selected>2명 · 배우자+자녀1 등 (15점)</option>
+                  <option value="3">3명 (20점)</option>
+                  <option value="4">4명 (25점)</option>
+                  <option value="5">5명 (30점)</option>
+                  <option value="6">6명 이상 (35점 만점)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cy-account">본인 청약통장 가입기간 <span class="val-echo" id="lbl-cy-acc">10년 이상 ~ 11년 미만 (12점)</span></label>
+                <select id="cy-account" name="cy_account" onchange="calcCheongyak()">
+                  <option value="1">6개월 미만 (1점)</option>
+                  <option value="2">6개월 이상 ~ 1년 미만 (2점)</option>
+                  <option value="3">1년 이상 ~ 2년 미만 (3점)</option>
+                  <option value="4">2년 이상 ~ 3년 미만 (4점)</option>
+                  <option value="5">3년 이상 ~ 4년 미만 (5점)</option>
+                  <option value="6">4년 이상 ~ 5년 미만 (6점)</option>
+                  <option value="7">5년 이상 ~ 6년 미만 (7점)</option>
+                  <option value="8">6년 이상 ~ 7년 미만 (8점)</option>
+                  <option value="9">7년 이상 ~ 8년 미만 (9점)</option>
+                  <option value="10">8년 이상 ~ 9년 미만 (10점)</option>
+                  <option value="11">9년 이상 ~ 10년 미만 (11점)</option>
+                  <option value="12" selected>10년 이상 ~ 11년 미만 (12점)</option>
+                  <option value="13">11년 이상 ~ 12년 미만 (13점)</option>
+                  <option value="14">12년 이상 ~ 13년 미만 (14점)</option>
+                  <option value="15">13년 이상 ~ 14년 미만 (15점)</option>
+                  <option value="16">14년 이상 ~ 15년 미만 (16점)</option>
+                  <option value="17">15년 이상 (17점 만점)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cy-spouse">배우자 청약통장 합산 (2026 개편 · 최대 +3점) <span class="val-echo" id="lbl-cy-spouse">+3점</span></label>
+                <select id="cy-spouse" name="cy_spouse" onchange="calcCheongyak()">
+                  <option value="0">해당 없음 / 미혼 (0점)</option>
+                  <option value="1">1년 미만 (+1점)</option>
+                  <option value="2">1년 이상 ~ 2년 미만 (+2점)</option>
+                  <option value="3" selected>2년 이상 (+3점 최대)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="sim-results">
+              <div>
+                <div class="kpi-stage">
+                  <div class="kpi-label">2026 아파트 청약 총 가점 (84점 만점)</div>
+                  <div class="kpi-value" id="cy-total-score">-</div>
+                  <div class="kpi-sub" id="cy-tier-sub">-</div>
+                </div>
+                <div class="stat-list">
+                  <div class="stat-row"><span class="k">무주택 기간 점수 (32점 만점)</span><span class="v" id="cy-s-homeless">-</span></div>
+                  <div class="stat-row"><span class="k">부양가족 수 점수 (35점 만점)</span><span class="v" id="cy-s-deps">-</span></div>
+                  <div class="stat-row"><span class="k">청약통장 합산 (본인+배우자, 상한 17점)</span><span class="v" id="cy-s-acc">-</span></div>
+                  <div class="stat-row"><span class="k">만점(84점) 대비 잔여 가점</span><span class="v" id="cy-s-gap">-</span></div>
+                </div>
+                <div id="cy-tip-badge" class="status-note ok">계산 중…</div>
+                <div class="chart-block" aria-label="청약 가점 항목별 충족률 비교 차트">
+                  <div class="chart-title">항목별 만점 대비 충족률</div>
+                  <div class="compare-row">
+                    <div class="compare-head"><span>무주택 기간 (32점 만점)</span><strong id="cy-lbl-h">-</strong></div>
+                    <div class="compare-track"><div class="compare-fill blue" id="cy-bar-h"></div></div>
+                  </div>
+                  <div class="compare-row">
+                    <div class="compare-head"><span>부양가족 수 (35점 만점)</span><strong id="cy-lbl-d">-</strong></div>
+                    <div class="compare-track"><div class="compare-fill emerald" id="cy-bar-d"></div></div>
+                  </div>
+                  <div class="compare-row">
+                    <div class="compare-head"><span>청약통장 + 배우자 합산 (17점 만점)</span><strong id="cy-lbl-a">-</strong></div>
+                    <div class="compare-track"><div class="compare-fill blue" id="cy-bar-a"></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="share-bar">
+                  <button type="button" class="btn-result-primary" onclick="copyShareSummary('cheongyak', this)">스레드·카톡 공유 요약 복사</button>
+                  <button type="button" class="btn-result-ghost" onclick="copyToolLink('cheongyak', this)">링크 복사</button>
+                </div>
+                <div class="inline-link-note">
+                  <span>청약 당첨 후 자금 계획·스트레스 DSR 한도까지 한 번에</span>
+                  <a href="#slide-simulator" onclick="jumpToSimulator('dsr', event)">내집마련 DSR 바로 계산 →</a>
                 </div>
               </div>
             </div>
@@ -2555,7 +2673,8 @@
       dsr: 'dsr', loan: 'dsr', home: 'dsr', '1': 'dsr',
       tradeup: 'tradeup', acq: 'tradeup', cost: 'tradeup', switch: 'tradeup', '2': 'tradeup',
       rent: 'rent', jeonse: 'rent', monthly: 'rent', '3': 'rent',
-      tax: 'tax', isa: 'tax', pension: 'tax', irp: 'tax', yearend: 'tax', '4': 'tax'
+      tax: 'tax', isa: 'tax', pension: 'tax', irp: 'tax', yearend: 'tax', '4': 'tax',
+      cheongyak: 'cheongyak', subscription: 'cheongyak', point: 'cheongyak', score: 'cheongyak', '5': 'cheongyak'
     };
 
     const TAB_META = {
@@ -2574,6 +2693,10 @@
       tax: {
         title: '2026 연말정산·연금저축·IRP·ISA 절세 환급 시뮬레이터 | VALUS LAB',
         desc: '총급여별 16.5%/13.2% 세액공제율 자동 분기와 연금저축·IRP·ISA 비과세 및 만기전환 절세 효과를 한 번에 계산합니다.'
+      },
+      cheongyak: {
+        title: '2026 아파트 청약 가점 계산기 (배우자 통장 합산 반영) | VALUS LAB',
+        desc: '무주택 기간(32점)·부양가족(35점)·본인 및 배우자 청약통장 합산(최대 3점, 상한 17점) 84점 만점 청약 가점을 10초 만에 계산합니다.'
       }
     };
 
@@ -2690,6 +2813,18 @@
           '[밸루스 랩 2026 연말정산·ISA 절세 요약]',
           '• 조건: 총급여 ' + fmt(salary) + '만원 / 연금저축 ' + fmt(pension) + '만원 + IRP ' + fmt(irp) + '만원',
           '• 결과: 추정 총 절세효과 ' + totalBen + ' (세액공제 ' + refund + ' · ISA ' + isaSave + ')',
+          '• 무료 시뮬레이터: ' + deepLink
+        ].join('\n');
+      }
+      if (targetId === 'cheongyak') {
+        const total = document.getElementById('cy-total-score').innerText;
+        const h = document.getElementById('cy-s-homeless').innerText;
+        const d = document.getElementById('cy-s-deps').innerText;
+        const a = document.getElementById('cy-s-acc').innerText;
+        return [
+          '[밸루스 랩 2026 청약 가점 요약]',
+          '• 총 가점: ' + total,
+          '• 세부: 무주택 ' + h + ' · 부양가족 ' + d + ' · 통장 ' + a,
           '• 무료 시뮬레이터: ' + deepLink
         ].join('\n');
       }
@@ -2970,6 +3105,58 @@
       document.getElementById('tx-lbl-isa').innerText = isaCombined.toFixed(1) + '만원';
       document.getElementById('tx-bar-pen').style.transform = 'scaleX(' + Math.max(0.05, pensionRefund / txMax).toFixed(3) + ')';
       document.getElementById('tx-bar-isa').style.transform = 'scaleX(' + Math.max(0.05, isaCombined / txMax).toFixed(3) + ')';
+    }
+
+    function calcCheongyak() {
+      const hEl = document.getElementById('cy-homeless');
+      const dEl = document.getElementById('cy-dependents');
+      const aEl = document.getElementById('cy-account');
+      const sEl = document.getElementById('cy-spouse');
+      if (!hEl || !dEl || !aEl || !sEl) return;
+
+      const hScore = Number(hEl.value) || 0;
+      const depsCount = Number(dEl.value) || 0;
+      const dScore = 5 + Math.min(6, depsCount) * 5;
+      const ownAcc = Number(aEl.value) || 0;
+      const spouseRaw = Number(sEl.value) || 0;
+      const accCombined = Math.min(17, ownAcc + spouseRaw);
+      const spouseApplied = Math.max(0, accCombined - ownAcc);
+      const total = hScore + dScore + accCombined;
+      const gap = Math.max(0, 84 - total);
+
+      document.getElementById('lbl-cy-homeless').innerText = hEl.options[hEl.selectedIndex].text;
+      document.getElementById('lbl-cy-deps').innerText = depsCount + '명 (' + dScore + '점)';
+      document.getElementById('lbl-cy-acc').innerText = aEl.options[aEl.selectedIndex].text;
+      document.getElementById('lbl-cy-spouse').innerText = spouseApplied > 0 ? '+' + spouseApplied + '점 적용' : (spouseRaw > 0 ? '상한 17점 도달' : '0점');
+
+      document.getElementById('cy-total-score').innerText = total + '점 / 84점';
+      document.getElementById('cy-s-homeless').innerText = hScore + '점 / 32점';
+      document.getElementById('cy-s-deps').innerText = dScore + '점 / 35점';
+      document.getElementById('cy-s-acc').innerText = accCombined + '점 (본인 ' + ownAcc + ' + 배우자 ' + spouseApplied + ')';
+      document.getElementById('cy-s-gap').innerText = gap + '점 남음';
+
+      const subEl = document.getElementById('cy-tier-sub');
+      const badge = document.getElementById('cy-tip-badge');
+      if (total >= 65) {
+        subEl.innerText = '상위 고가점 구간 · 서울 핵심지 분양가상한제 가점제 경쟁권';
+        badge.className = 'status-note ok';
+        badge.innerText = '65점 이상 고가점 구간입니다. 인기 단지 가점제 지원 시에도 계약금·중도금·잔금 스트레스 DSR 한도를 반드시 먼저 점검하세요.';
+      } else if (total >= 50) {
+        subEl.innerText = '중상위 구간 · 수도권 인기지 가점제 + 85㎡ 이하 추첨제 병행권';
+        badge.className = 'status-note ok';
+        badge.innerText = '50~64점 구간은 가점제 비선호 타입 또는 중소형 추첨제(60%)·특별공급(신혼·생애최초·신생아)을 병행할 때 당첨 확률이 높습니다.';
+      } else {
+        subEl.innerText = '추첨제·특별공급 전략 구간 · 신생아·신혼·생애최초 특공 우선 검토';
+        badge.className = 'status-note warn';
+        badge.innerText = '50점 미만은 일반 가점제 경쟁보다 추첨제 물량과 특별공급(신생아·신혼부부·생애최초) 자격 요건을 먼저 확인하는 편이 현실적입니다.';
+      }
+
+      document.getElementById('cy-lbl-h').innerText = hScore + ' / 32점';
+      document.getElementById('cy-lbl-d').innerText = dScore + ' / 35점';
+      document.getElementById('cy-lbl-a').innerText = accCombined + ' / 17점';
+      document.getElementById('cy-bar-h').style.transform = 'scaleX(' + Math.max(0.05, hScore / 32).toFixed(3) + ')';
+      document.getElementById('cy-bar-d').style.transform = 'scaleX(' + Math.max(0.05, dScore / 35).toFixed(3) + ')';
+      document.getElementById('cy-bar-a').style.transform = 'scaleX(' + Math.max(0.05, accCombined / 17).toFixed(3) + ')';
     }
 
     const TOOLKIT_PREVIEWS = {
@@ -3444,6 +3631,7 @@
     calcTradeup();
     calcRent();
     calcTax();
+    calcCheongyak();
     syncStoreButtons();
     applyDeepLinkFromUrl();
     updateDeckUI(0);

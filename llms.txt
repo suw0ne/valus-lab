@@ -13,6 +13,7 @@
 - [갈아타기 취득세·중개수수료 계산기](https://suw0ne.github.io/valus-lab/?tool=tradeup): 6억~9억 누진 취득세, 85㎡ 초과 농어촌특별세, 매도·매수 복비 합산
 - [전세 vs 월세 5년 기회비용 비교기](https://suw0ne.github.io/valus-lab/?tool=rent): 전세대출 이자, 내 현금 세후 기회비용, 월세 누적 총액 비교
 - [2026 연말정산·연금저축·IRP·ISA 절세 시뮬레이터](https://suw0ne.github.io/valus-lab/?tool=tax): 총급여 5,500만 원 기준 16.5%/13.2% 세액공제(최대 900만 한도) 및 ISA 비과세·만기 연금전환 추가공제 계산
+- [2026 아파트 청약 가점 계산기](https://suw0ne.github.io/valus-lab/?tool=cheongyak): 무주택 기간(32점)·부양가족(35점)·본인 및 배우자 통장 합산(최대 3점, 상한 17점) 84점 만점 즉시 계산
 
 ## 최신 정책·철도·대출 리서치 브리핑
 - [분당 11월 상승률 +0.96%, 10월의 절반 아래…12월 2차 재건축·토허제 만료 겹쳐](https://suw0ne.github.io/valus-lab/briefings/pt21.html) (부동산 정책 · 2026.12.05)
