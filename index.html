@@ -5843,6 +5843,155 @@
       font-weight: 900;
       font-variant-numeric: tabular-nums;
     }
+    /* v20.0 호갱노노식 줌 반응형 행정구역(시/도 → 자치구 → 주요 동) 버블 & 실시간 위치 뱃지 */
+    .map-hud-bottom-left {
+      position: absolute;
+      left: 12px;
+      bottom: 14px;
+      z-index: 16;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .map-loc-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 23, 42, 0.10);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #191f28;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10);
+      cursor: pointer;
+      transition: transform 140ms ease, background-color 140ms ease;
+    }
+    .map-loc-pill:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+    .map-loc-pill .loc-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #3182f6;
+      flex-shrink: 0;
+    }
+    .map-loc-pill .loc-level {
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #f2f4f6;
+      color: #4e5968;
+      font-size: 0.66rem;
+      font-weight: 800;
+    }
+    .valus-region-bubble {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 66px;
+      padding: 6px 11px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(49, 130, 246, 0.22);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #191f28;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
+      cursor: pointer;
+      transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms ease, background-color 150ms ease;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .valus-region-bubble:hover {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 12px 26px rgba(49, 130, 246, 0.22);
+      border-color: #3182f6;
+    }
+    .valus-region-bubble.lvl-sido {
+      min-width: 78px;
+      padding: 8px 14px;
+      border-radius: 18px;
+      background: #191f28;
+      border-color: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      box-shadow: 0 10px 26px rgba(25, 31, 40, 0.28);
+    }
+    .valus-region-bubble.lvl-sido .vrb-name { color: #e5e8eb; font-size: 0.72rem; }
+    .valus-region-bubble.lvl-sido .vrb-price { color: #ffffff; font-size: 0.88rem; }
+    .valus-region-bubble.lvl-gu.tier-prime {
+      background: #3182f6;
+      border-color: rgba(255, 255, 255, 0.26);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(49, 130, 246, 0.28);
+    }
+    .valus-region-bubble.lvl-gu.tier-prime .vrb-name { color: rgba(255, 255, 255, 0.88); }
+    .valus-region-bubble.lvl-gu.tier-prime .vrb-price { color: #ffffff; }
+    .valus-region-bubble .vrb-name {
+      font-size: 0.69rem;
+      font-weight: 800;
+      color: #4e5968;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .valus-region-bubble .vrb-price {
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: #191f28;
+      line-height: 1.2;
+      margin-top: 1px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .valus-region-bubble.is-subtle {
+      min-width: auto;
+      flex-direction: row;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(15, 23, 42, 0.10);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+    }
+    .valus-region-bubble.is-subtle .vrb-name {
+      font-size: 0.71rem;
+      font-weight: 800;
+      color: #333d4b;
+    }
+    .valus-region-bubble.is-subtle .vrb-price {
+      display: none;
+    }
+    .valus-region-bubble.lvl-dong {
+      min-width: auto;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(25, 31, 40, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.16);
+    }
+    .valus-region-bubble.lvl-dong .vrb-name {
+      font-size: 0.67rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .valus-region-bubble.lvl-dong .vrb-price {
+      display: none;
+    }
+    @media (max-width: 640px) {
+      .map-hud-bottom-left { left: 10px; bottom: 12px; }
+      .map-loc-pill { padding: 6px 10px; font-size: 0.72rem; }
+      .valus-region-bubble { min-width: 58px; padding: 5px 9px; border-radius: 12px; }
+      .valus-region-bubble .vrb-name { font-size: 0.65rem; }
+      .valus-region-bubble .vrb-price { font-size: 0.76rem; }
+    }
     /* 토스 스타일 플로팅 레이어 드로어 팝오버 */
     .map-layer-popover {
       position: absolute;
@@ -7247,6 +7396,13 @@
               <button type="button" class="map-hud-pill" data-region="gyeonggi" onclick="flyValusMapRegion('gyeonggi', this)">경기·인천</button>
               <button type="button" class="map-hud-pill" data-region="local" onclick="flyValusMapRegion('local', this)">세종·지방</button>
             </div>
+            <div class="map-hud-bottom-left" role="status" aria-live="polite">
+              <button type="button" class="map-loc-pill" id="map-loc-pill" onclick="stepOutAdminZoom()" title="클릭하면 상위 행정구역으로 한 단계 축소합니다">
+                <span class="loc-dot" aria-hidden="true"></span>
+                <span id="map-loc-label">서울 · 경기 수도권</span>
+                <span class="loc-level" id="map-loc-level">자치구</span>
+              </button>
+            </div>
             <div class="map-hud-bottom-right" role="group" aria-label="지도 겹쳐보기 설정">
               <button type="button" class="map-hud-pill hud-layers-btn" id="btn-map-layers" aria-expanded="false" onclick="toggleMapLayerPopover(event)">겹쳐보기 <span class="hud-count-badge" id="hud-active-count">2</span> ▾</button>
             </div>
@@ -7255,6 +7411,10 @@
                 <span class="ml-title">지도 표시 레이어</span>
                 <button type="button" class="ml-close" aria-label="닫기" onclick="closeMapLayerPopover()">✕</button>
               </div>
+              <button type="button" class="ml-row is-on" id="ml-row-region" onclick="toggleAdminRegionOverlay()">
+                <span class="ml-row-left"><i class="ml-row-dot" style="background:#3182f6;"></i><span><span class="ml-row-label">자치구·동 지역 표시 (줌 연동)</span><span class="ml-row-sub">확대·축소 시 시/도 → 구 → 동 자동 전환</span></span></span>
+                <span class="ml-switch" aria-hidden="true"></span>
+              </button>
               <button type="button" class="ml-row is-on" id="ml-row-subway" onclick="toggleSubwayOverlay()">
                 <span class="ml-row-left"><i class="ml-row-dot" style="background:#00A84D;"></i><span><span class="ml-row-label">운행 지하철 (실선)</span><span class="ml-row-sub">수도권 17개 노선 · 117개 환승역</span></span></span>
                 <span class="ml-switch" aria-hidden="true"></span>
@@ -11869,6 +12029,7 @@
     }
 
     function enableAllMapLayers() {
+      valusAdminRegionVisible = true;
       valusSubwayVisible = true;
       valusPlannedVisible = true;
       valusAptVisible = true;
@@ -11881,6 +12042,7 @@
       renderLandmarkAptMarkers();
       renderSchoolDistrictMarkers();
       renderSubwayLegendBar();
+      scheduleAdminRegionUpdate();
       syncMapHudUi();
     }
 
@@ -11892,12 +12054,14 @@
       if (bSch) bSch.classList.toggle('active', !!valusSchoolVisible);
       if (bApt) bApt.classList.toggle('active', !!valusAptVisible);
 
+      var rReg = document.getElementById('ml-row-region');
       var rSub = document.getElementById('ml-row-subway');
       var rPlan = document.getElementById('ml-row-planned');
       var rApt = document.getElementById('ml-row-apt');
       var rSch = document.getElementById('ml-row-school');
       var rGtx = document.getElementById('ml-row-gtx');
       var r3d = document.getElementById('ml-row-3d');
+      if (rReg) rReg.classList.toggle('is-on', !!valusAdminRegionVisible);
       if (rSub) rSub.classList.toggle('is-on', !!valusSubwayVisible);
       if (rPlan) rPlan.classList.toggle('is-on', !!valusPlannedVisible);
       if (rApt) rApt.classList.toggle('is-on', !!valusAptVisible);
@@ -11905,7 +12069,7 @@
       if (rGtx) rGtx.classList.toggle('is-on', !!valusGtxVisible);
       if (r3d) r3d.classList.toggle('is-on', !!valusMap3DEnabled);
 
-      var cnt = (valusSubwayVisible ? 1 : 0) + (valusPlannedVisible ? 1 : 0) + (valusAptVisible ? 1 : 0) + (valusSchoolVisible ? 1 : 0) + (valusGtxVisible ? 1 : 0) + (valusMap3DEnabled ? 1 : 0);
+      var cnt = (valusAdminRegionVisible ? 1 : 0) + (valusSubwayVisible ? 1 : 0) + (valusPlannedVisible ? 1 : 0) + (valusAptVisible ? 1 : 0) + (valusSchoolVisible ? 1 : 0) + (valusGtxVisible ? 1 : 0) + (valusMap3DEnabled ? 1 : 0);
       var badge = document.getElementById('hud-active-count');
       if (badge) badge.textContent = String(cnt);
 
@@ -12059,7 +12223,10 @@
           valusMapStyleReady = true;
           mountSchoolDistrictPolygons(valusMapInst);
           mountSubwayVectorLayers(valusMapInst);
+          scheduleAdminRegionUpdate();
         });
+        valusMapInst.on('zoomend', scheduleAdminRegionUpdate);
+        valusMapInst.on('moveend', scheduleAdminRegionUpdate);
       }
 
       loadSubwayNetworkData();
@@ -12092,6 +12259,7 @@
             renderActiveMapLayer(false);
             renderLandmarkAptMarkers();
             renderSchoolDistrictMarkers();
+            scheduleAdminRegionUpdate();
           })
           .catch(function () {});
         loadMolitRealTrades();
@@ -12102,7 +12270,259 @@
         renderActiveMapLayer(false);
         renderLandmarkAptMarkers();
         renderSchoolDistrictMarkers();
+        scheduleAdminRegionUpdate();
       }
+    }
+
+    // =========================================================================
+    // v20.0 호갱노노식 줌 반응형 행정구역(시/도 → 자치구 → 주요 동) 버블 & 위치 뱃지
+    // =========================================================================
+    var valusAdminRegionVisible = true;
+    var valusAdminRegionMarkers = [];
+    var valusAdminRegionTimer = null;
+
+    var VALUS_ADMIN_REGIONS = {
+      sido: [
+        { id: 'sido_seoul', name: '서울', full: '서울특별시', price: '25.8억', lng: 126.9780, lat: 37.5665, flyZoom: 10.7, p: 100 },
+        { id: 'sido_gyeonggi', name: '경기', full: '경기도', price: '14.2억', lng: 127.1150, lat: 37.3200, flyZoom: 10.3, p: 95 },
+        { id: 'sido_incheon', name: '인천', full: '인천광역시', price: '9.8억', lng: 126.6700, lat: 37.4563, flyZoom: 10.8, p: 90 },
+        { id: 'sido_sejong', name: '세종·충청', full: '세종특별자치시', price: '7.5억', lng: 127.2890, lat: 36.4800, flyZoom: 11.6, p: 85 }
+      ],
+      gu: [
+        // 서울 25개 자치구 전체 (실제 중심 WGS84 · 우선순위 기반 화면 겹침 방지)
+        { id: 'gu_gangnam', name: '강남구', parent: '서울', price: '33.5억', prime: true, lng: 127.0475, lat: 37.5172, flyZoom: 12.4, p: 100 },
+        { id: 'gu_seocho', name: '서초구', parent: '서울', price: '35.8억', prime: true, lng: 127.0075, lat: 37.4935, flyZoom: 12.4, p: 99 },
+        { id: 'gu_songpa', name: '송파구', parent: '서울', price: '25.6억', prime: true, lng: 127.1059, lat: 37.5145, flyZoom: 12.4, p: 98 },
+        { id: 'gu_yongsan', name: '용산구', parent: '서울', price: '29.2억', prime: true, lng: 126.9810, lat: 37.5326, flyZoom: 12.5, p: 97 },
+        { id: 'gu_seongdong', name: '성동구', parent: '서울', price: '21.5억', prime: true, lng: 127.0369, lat: 37.5633, flyZoom: 12.5, p: 95 },
+        { id: 'gu_mapo', name: '마포구', parent: '서울', price: '18.8억', lng: 126.9084, lat: 37.5563, flyZoom: 12.4, p: 94 },
+        { id: 'gu_yangcheon', name: '양천구', parent: '서울', price: '18.4억', lng: 126.8664, lat: 37.5240, flyZoom: 12.5, p: 92 },
+        { id: 'gu_yeongdeungpo', name: '영등포구', parent: '서울', price: '16.5억', lng: 126.9135, lat: 37.5210, flyZoom: 12.5, p: 90 },
+        { id: 'gu_gangdong', name: '강동구', parent: '서울', price: '17.2억', lng: 127.1438, lat: 37.5492, flyZoom: 12.4, p: 89 },
+        { id: 'gu_dongjak', name: '동작구', parent: '서울', price: '16.2억', lng: 126.9445, lat: 37.5024, flyZoom: 12.5, p: 88 },
+        { id: 'gu_gwangjin', name: '광진구', parent: '서울', price: '18.5억', lng: 127.0823, lat: 37.5385, flyZoom: 12.5, p: 87 },
+        { id: 'gu_nowon', name: '노원구', parent: '서울', price: '10.4억', lng: 127.0568, lat: 37.6542, flyZoom: 12.3, p: 86 },
+        { id: 'gu_gangseo', name: '강서구', parent: '서울', price: '12.9억', lng: 126.8350, lat: 37.5590, flyZoom: 12.3, p: 83 },
+        { id: 'gu_jongno', name: '종로구', parent: '서울', price: '16.8억', lng: 126.9794, lat: 37.5810, flyZoom: 12.6, p: 82 },
+        { id: 'gu_seodaemun', name: '서대문구', parent: '서울', price: '14.2억', lng: 126.9368, lat: 37.5791, flyZoom: 12.5, p: 81 },
+        { id: 'gu_jung', name: '중구', parent: '서울', price: '15.4억', lng: 126.9979, lat: 37.5641, flyZoom: 12.7, p: 80 },
+        { id: 'gu_dongdaemun', name: '동대문구', parent: '서울', price: '12.8억', lng: 127.0550, lat: 37.5838, flyZoom: 12.5, p: 80 },
+        { id: 'gu_seongbuk', name: '성북구', parent: '서울', price: '12.4억', lng: 127.0175, lat: 37.6034, flyZoom: 12.5, p: 79 },
+        { id: 'gu_eunpyeong', name: '은평구', parent: '서울', price: '11.5억', lng: 126.9291, lat: 37.6176, flyZoom: 12.3, p: 78 },
+        { id: 'gu_guro', name: '구로구', parent: '서울', price: '10.8억', lng: 126.8660, lat: 37.4954, flyZoom: 12.4, p: 77 },
+        { id: 'gu_gwanak', name: '관악구', parent: '서울', price: '10.6억', lng: 126.9516, lat: 37.4784, flyZoom: 12.4, p: 76 },
+        { id: 'gu_dobong', name: '도봉구', parent: '서울', price: '8.9억', lng: 127.0471, lat: 37.6688, flyZoom: 12.4, p: 75 },
+        { id: 'gu_gangbuk', name: '강북구', parent: '서울', price: '9.2억', lng: 127.0257, lat: 37.6396, flyZoom: 12.4, p: 74 },
+        { id: 'gu_jungnang', name: '중랑구', parent: '서울', price: '9.8억', lng: 127.0928, lat: 37.6063, flyZoom: 12.4, p: 73 },
+        { id: 'gu_geumcheon', name: '금천구', parent: '서울', price: '9.1억', lng: 126.8955, lat: 37.4568, flyZoom: 12.5, p: 72 },
+        // 경기·인천 핵심 15개 시/구
+        { id: 'gu_gwacheon', name: '과천시', parent: '경기', price: '25.2억', prime: true, lng: 126.9877, lat: 37.4292, flyZoom: 12.5, p: 96 },
+        { id: 'gu_bundang', name: '분당구', parent: '성남', price: '21.8억', prime: true, lng: 127.1189, lat: 37.3827, flyZoom: 12.2, p: 95 },
+        { id: 'gu_suji', name: '수지구', parent: '용인', price: '13.4억', lng: 127.0977, lat: 37.3222, flyZoom: 12.3, p: 88 },
+        { id: 'gu_yeongtong', name: '영통구', parent: '수원', price: '13.1억', lng: 127.0566, lat: 37.2740, flyZoom: 12.3, p: 87 },
+        { id: 'gu_hanam', name: '하남시', parent: '경기', price: '13.6억', lng: 127.1940, lat: 37.5495, flyZoom: 12.2, p: 86 },
+        { id: 'gu_gwangmyeong', name: '광명시', parent: '경기', price: '13.8억', lng: 126.8644, lat: 37.4786, flyZoom: 12.4, p: 86 },
+        { id: 'gu_yeonsu', name: '연수구(송도)', parent: '인천', price: '11.2억', lng: 126.6495, lat: 37.3925, flyZoom: 12.2, p: 85 },
+        { id: 'gu_dongan', name: '동안구(평촌)', parent: '안양', price: '12.2억', lng: 126.9568, lat: 37.3926, flyZoom: 12.4, p: 84 },
+        { id: 'gu_ilsanseo', name: '일산서구', parent: '고양', price: '9.4억', lng: 126.7505, lat: 37.6752, flyZoom: 12.2, p: 82 },
+        { id: 'gu_gimpo', name: '김포시', parent: '경기', price: '6.2억', lng: 126.6780, lat: 37.6380, flyZoom: 12.1, p: 80 },
+        { id: 'gu_namyangju', name: '남양주시', parent: '경기', price: '8.8억', lng: 127.1860, lat: 37.6360, flyZoom: 11.9, p: 79 },
+        { id: 'gu_guri', name: '구리시', parent: '경기', price: '10.6억', lng: 127.1398, lat: 37.5943, flyZoom: 12.4, p: 78 },
+        { id: 'gu_deogyang', name: '덕양구', parent: '고양', price: '9.8억', lng: 126.8320, lat: 37.6374, flyZoom: 12.1, p: 77 },
+        { id: 'gu_bucheon', name: '부천시', parent: '경기', price: '9.5억', lng: 126.7660, lat: 37.5034, flyZoom: 12.2, p: 76 },
+        { id: 'gu_manan', name: '만안구', parent: '안양', price: '9.1억', lng: 126.9218, lat: 37.4005, flyZoom: 12.4, p: 74 }
+      ],
+      dong: [
+        { id: 'dong_banpo', name: '반포동', parent: '서초구', lng: 127.0012, lat: 37.5056, p: 100 },
+        { id: 'dong_apgujeong', name: '압구정동', parent: '강남구', lng: 127.0285, lat: 37.5274, p: 99 },
+        { id: 'dong_daechi', name: '대치동', parent: '강남구', lng: 127.0615, lat: 37.4995, p: 98 },
+        { id: 'dong_jamsil', name: '잠실동', parent: '송파구', lng: 127.0860, lat: 37.5133, p: 97 },
+        { id: 'dong_gaepo', name: '개포동', parent: '강남구', lng: 127.0660, lat: 37.4840, p: 95 },
+        { id: 'dong_samsung', name: '삼성동', parent: '강남구', lng: 127.0560, lat: 37.5140, p: 94 },
+        { id: 'dong_ichon', name: '이촌동', parent: '용산구', lng: 126.9720, lat: 37.5205, p: 96 },
+        { id: 'dong_hannam', name: '한남동', parent: '용산구', lng: 127.0055, lat: 37.5345, p: 95 },
+        { id: 'dong_seongsu', name: '성수동', parent: '성동구', lng: 127.0490, lat: 37.5445, p: 95 },
+        { id: 'dong_oksu', name: '옥수동', parent: '성동구', lng: 127.0165, lat: 37.5425, p: 93 },
+        { id: 'dong_ahyeon', name: '아현동', parent: '마포구', lng: 126.9555, lat: 37.5565, p: 94 },
+        { id: 'dong_gongdeok', name: '공덕동', parent: '마포구', lng: 126.9520, lat: 37.5435, p: 91 },
+        { id: 'dong_mokdong', name: '목동', parent: '양천구', lng: 126.8745, lat: 37.5310, p: 96 },
+        { id: 'dong_yeouido', name: '여의도동', parent: '영등포구', lng: 126.9255, lat: 37.5260, p: 95 },
+        { id: 'dong_dunchon', name: '둔촌동', parent: '강동구', lng: 127.1415, lat: 37.5270, p: 94 },
+        { id: 'dong_godeok', name: '고덕동', parent: '강동구', lng: 127.1590, lat: 37.5570, p: 92 },
+        { id: 'dong_heukseok', name: '흑석동', parent: '동작구', lng: 126.9615, lat: 37.5070, p: 92 },
+        { id: 'dong_sanggye', name: '상계동', parent: '노원구', lng: 127.0640, lat: 37.6565, p: 91 },
+        { id: 'dong_magok', name: '마곡동', parent: '강서구', lng: 126.8270, lat: 37.5610, p: 92 },
+        { id: 'dong_gwacheon_c', name: '중앙동', parent: '과천시', lng: 126.9910, lat: 37.4310, p: 94 },
+        { id: 'dong_pangyo', name: '백현·판교동', parent: '분당구', lng: 127.1105, lat: 37.3925, p: 96 },
+        { id: 'dong_jeongja', name: '정자동', parent: '분당구', lng: 127.1120, lat: 37.3675, p: 93 },
+        { id: 'dong_gwanggyo', name: '광교동', parent: '영통구', lng: 127.0580, lat: 37.2895, p: 93 },
+        { id: 'dong_pungdeok', name: '풍덕천동', parent: '수지구', lng: 127.0955, lat: 37.3240, p: 91 },
+        { id: 'dong_songdo', name: '송도동', parent: '연수구', lng: 126.6470, lat: 37.3895, p: 94 },
+        { id: 'dong_janggi', name: '장기동', parent: '김포시', lng: 126.6710, lat: 37.6435, p: 90 },
+        { id: 'dong_cheolsan', name: '철산동', parent: '광명시', lng: 126.8685, lat: 37.4765, p: 92 },
+        { id: 'dong_juyeop', name: '주엽동', parent: '일산서구', lng: 126.7610, lat: 37.6705, p: 90 }
+      ]
+    };
+
+    function findNearestAdmin(list, lng, lat) {
+      var best = null;
+      var bestD = Infinity;
+      list.forEach(function (r) {
+        var dlng = (r.lng - lng) * 0.8;
+        var dlat = r.lat - lat;
+        var d = dlng * dlng + dlat * dlat;
+        if (d < bestD) { bestD = d; best = r; }
+      });
+      return best;
+    }
+
+    function updateMapLocationPill() {
+      if (!valusMapInst || typeof valusMapInst.getCenter !== 'function') return;
+      var labelEl = document.getElementById('map-loc-label');
+      var levelEl = document.getElementById('map-loc-level');
+      if (!labelEl || !levelEl) return;
+
+      var c = valusMapInst.getCenter();
+      var z = valusMapInst.getZoom();
+      if (z < 9.4) {
+        var sd = findNearestAdmin(VALUS_ADMIN_REGIONS.sido, c.lng, c.lat);
+        labelEl.textContent = sd ? sd.full : '대한민국 수도권';
+        levelEl.textContent = '시/도';
+      } else if (z < 12.0) {
+        var gu = findNearestAdmin(VALUS_ADMIN_REGIONS.gu, c.lng, c.lat);
+        labelEl.textContent = gu ? (gu.parent + ' ' + gu.name) : '수도권';
+        levelEl.textContent = '자치구';
+      } else {
+        var dg = findNearestAdmin(VALUS_ADMIN_REGIONS.dong, c.lng, c.lat);
+        var gu2 = findNearestAdmin(VALUS_ADMIN_REGIONS.gu, c.lng, c.lat);
+        if (dg && Math.hypot((dg.lng - c.lng) * 0.8, dg.lat - c.lat) < 0.045) {
+          labelEl.textContent = dg.parent + ' · ' + dg.name;
+          levelEl.textContent = '동네';
+        } else {
+          labelEl.textContent = gu2 ? (gu2.parent + ' ' + gu2.name) : '상세 구역';
+          levelEl.textContent = '자치구';
+        }
+      }
+    }
+
+    function stepOutAdminZoom() {
+      if (!valusMapInst) return;
+      var z = valusMapInst.getZoom();
+      if (z >= 12.0) {
+        valusMapInst.easeTo({ zoom: 10.6, duration: 420 });
+      } else if (z >= 9.4) {
+        valusMapInst.easeTo({ zoom: 8.8, duration: 420 });
+      } else {
+        valusMapInst.flyTo({ center: [127.01, 37.45], zoom: 9.8, speed: 1.4 });
+      }
+    }
+
+    function toggleAdminRegionOverlay() {
+      valusAdminRegionVisible = !valusAdminRegionVisible;
+      renderLandmarkAptMarkers();
+      renderAdminRegionOverlays();
+      syncMapHudUi();
+    }
+
+    function scheduleAdminRegionUpdate() {
+      if (valusAdminRegionTimer) clearTimeout(valusAdminRegionTimer);
+      valusAdminRegionTimer = setTimeout(function () {
+        if (valusMapLayer === 'apt' && valusAptFilter === 'all') {
+          renderLandmarkAptMarkers();
+        }
+        renderAdminRegionOverlays();
+        updateMapLocationPill();
+      }, 45);
+    }
+
+    function renderAdminRegionOverlays() {
+      valusAdminRegionMarkers.forEach(function (mk) { mk.remove(); });
+      valusAdminRegionMarkers = [];
+      if (!valusAdminRegionVisible || !valusMapInst || typeof maplibregl === 'undefined') return;
+
+      var z = valusMapInst.getZoom();
+      var container = valusMapInst.getContainer();
+      var w = container ? container.clientWidth : 800;
+      var h = container ? container.clientHeight : 500;
+      if (w < 80 || h < 80) return;
+
+      var isMobile = w <= 640;
+      var isAptCluster = (valusMapLayer === 'apt' && valusAptFilter === 'all' && z < 11.1);
+      var level = z < 9.4 ? 'sido' : (z < 12.0 ? 'gu' : 'dong');
+      var pool = (VALUS_ADMIN_REGIONS[level] || []).slice().sort(function (a, b) { return (b.p || 0) - (a.p || 0); });
+
+      // 기존 활성 마커 좌표는 충돌 회피 대상으로 미리 등록해 지역 라벨이 가격 핀을 가리지 않도록 방지
+      var occupied = [];
+      var avoidLists = [valusAptMarkers, valusMapMarkers, valusSchoolMarkers];
+      avoidLists.forEach(function (arr) {
+        if (!Array.isArray(arr)) return;
+        arr.forEach(function (mk) {
+          try {
+            var ll = mk.getLngLat();
+            var pt = valusMapInst.project(ll);
+            if (pt && pt.x >= -20 && pt.x <= w + 20 && pt.y >= -20 && pt.y <= h + 20) {
+              occupied.push({ x: pt.x, y: pt.y - 16, rx: isMobile ? 54 : 62, ry: 30 });
+            }
+          } catch (e) {}
+        });
+      });
+
+      var minDx = level === 'sido' ? (isMobile ? 76 : 92) : (level === 'gu' ? (isAptCluster ? (isMobile ? 64 : 74) : (isMobile ? 58 : 66)) : (isMobile ? 56 : 64));
+      var minDy = level === 'sido' ? 44 : (level === 'gu' ? (isAptCluster ? 40 : 28) : 26);
+
+      pool.forEach(function (r) {
+        var pt = valusMapInst.project([r.lng, r.lat]);
+        if (!pt || pt.x < 34 || pt.x > w - 34 || pt.y < 34 || pt.y > h - 34) return;
+        // HUD 버튼 안전 영역 회피 (좌상단 권역칩 · 좌하단 위치뱃지 · 우하단 겹쳐보기)
+        if (pt.y < 56 && pt.x < (isMobile ? 280 : 340)) return;
+        if (pt.y > h - 54 && (pt.x < 210 || pt.x > w - 135)) return;
+
+        var hit = occupied.some(function (o) {
+          return Math.abs(pt.x - o.x) < Math.max(minDx, o.rx || 0) && Math.abs(pt.y - o.y) < Math.max(minDy, o.ry || 0);
+        });
+        if (hit) return;
+        occupied.push({ x: pt.x, y: pt.y, rx: minDx, ry: minDy });
+
+        var root = document.createElement('div');
+        root.className = 'valus-marker-root';
+        root.style.zIndex = isAptCluster ? '12' : '4';
+
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        var cls = 'valus-region-bubble lvl-' + level;
+        if (level === 'gu' && r.prime && isAptCluster) cls += ' tier-prime';
+        if (level === 'gu' && !isAptCluster) cls += ' is-subtle';
+        btn.className = cls;
+        btn.setAttribute('data-region-level', level);
+        btn.setAttribute('aria-label', r.name + (r.price ? (' 대표 시세 ' + r.price) : ''));
+
+        if (level === 'sido' || (level === 'gu' && isAptCluster)) {
+          btn.innerHTML =
+            '<span class="vrb-name">' + escapeHtml(r.name) + '</span>' +
+            '<span class="vrb-price">' + escapeHtml(r.price) + '</span>';
+        } else {
+          btn.innerHTML = '<span class="vrb-name">' + escapeHtml(r.name) + '</span>';
+        }
+
+        btn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          var targetZ = r.flyZoom || (level === 'sido' ? 10.6 : (level === 'gu' ? 12.4 : 13.6));
+          valusMapInst.flyTo({ center: [r.lng, r.lat], zoom: targetZ, speed: 1.35 });
+          if (level === 'gu' && valusMapLayer === 'apt' && Array.isArray(valusLandmarkApts)) {
+            var guKey = r.name.replace(/\(.*?\)/g, '');
+            var matched = valusLandmarkApts.find(function (ap) {
+              return String(ap.region || '').indexOf(guKey) !== -1;
+            });
+            if (matched) selectLandmarkApt(matched.id, false);
+          }
+        });
+
+        root.appendChild(btn);
+        var mk = new maplibregl.Marker({ element: root, anchor: 'center' })
+          .setLngLat([r.lng, r.lat])
+          .addTo(valusMapInst);
+        valusAdminRegionMarkers.push(mk);
+      });
     }
 
     // =========================================================================
@@ -12497,6 +12917,7 @@
       });
       renderLandmarkAptMarkers();
       renderAptQuickList();
+      scheduleAdminRegionUpdate();
       var list = getFilteredLandmarkApts();
       if (list.length && !list.some(function (a) { return a.id === valusSelectedAptId; })) {
         selectLandmarkApt(list[0].id, false);
@@ -12528,6 +12949,13 @@
       valusAptMarkers.forEach(function (mk) { mk.remove(); });
       valusAptMarkers = [];
       if (!valusAptVisible || !valusMapInst || typeof maplibregl === 'undefined') return;
+
+      // v20.0 호갱노노식 줌 클러스터링: 실거래·대장 기본(전체 15곳) 상태에서 광역 축소(zoom < 11.1) 시
+      // 개별 아파트 핀 대신 시/도·자치구 시세 버블을 깔끔하게 표시하고, 확대하거나 구를 클릭하면 개별 핀 등장
+      var curZoom = typeof valusMapInst.getZoom === 'function' ? valusMapInst.getZoom() : 11.5;
+      if (valusMapLayer === 'apt' && valusAptFilter === 'all' && valusAdminRegionVisible && curZoom < 11.1) {
+        return;
+      }
 
       var aptSource = (valusMapLayer === 'apt') ? getFilteredLandmarkApts() : valusLandmarkApts;
       aptSource.forEach(function (ap) {
@@ -13286,6 +13714,7 @@
       mountRail5VectorLayers(valusMapInst);
       mountDevZonePolygons();
       renderActiveMapLayer(true);
+      scheduleAdminRegionUpdate();
       syncMapHudUi();
     }
 
