@@ -6416,6 +6416,15 @@
       color: #6b7684;
       line-height: 1.4;
     }
+    .map-hud-top-left.map-hud-scroll {
+      max-width: calc(100% - 62px);
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .map-hud-top-left.map-hud-scroll::-webkit-scrollbar { display: none; }
+    .map-hud-top-left.map-hud-scroll .map-hud-pill { flex: 0 0 auto; white-space: nowrap; }
     /* 토스 스타일 플로팅 레이어 드로어 팝오버 */
     .map-layer-popover {
       position: absolute;
@@ -7503,8 +7512,8 @@
             <span class="toss-re-row-left">
               <span class="toss-re-ico" style="background:#fef3c7;">🎓</span>
               <span>
-                <span class="toss-re-row-title">수도권 12대 학군 · 학원가</span>
-                <span class="toss-re-row-sub">대치·반포·목동·분당 권역 및 중학교</span>
+                <span class="toss-re-row-title">전국 17대 학군 · 학원가</span>
+                <span class="toss-re-row-sub">대치·목동·분당·수성·해운대·둔산·봉선·옥동</span>
               </span>
             </span>
             <span class="toss-re-chev" aria-hidden="true">›</span>
@@ -7721,7 +7730,7 @@
             <button type="button" class="map-chip" data-mfilter="LH" onclick="setValusMapFilter('LH', this)">LH</button>
           </div>
           <div class="map-chip-row" id="map-apt-controls" role="group" aria-label="대장 아파트 예산·가격 필터" style="display:none;">
-            <button type="button" class="map-chip active" data-aptfilter="all" onclick="setValusAptFilter('all', this)">전체 15곳</button>
+            <button type="button" class="map-chip active" data-aptfilter="all" onclick="setValusAptFilter('all', this)">전국 21곳</button>
             <button type="button" class="map-chip" data-aptfilter="u15" onclick="setValusAptFilter('u15', this)">15억 이하</button>
             <button type="button" class="map-chip" data-aptfilter="u25" onclick="setValusAptFilter('u25', this)">25억 이하</button>
             <button type="button" class="map-chip" data-aptfilter="o30" onclick="setValusAptFilter('o30', this)">30억 이상</button>
@@ -7733,11 +7742,14 @@
         <div class="map-stage-grid">
           <div class="map-canvas-shell">
             <div id="valus-leaflet-map" aria-label="청약 안전마진 · 개발예정지 · 급지 인터랙티브 벡터 지도"></div>
-            <div class="map-hud-top-left" role="group" aria-label="권역 빠른 이동">
-              <button type="button" class="map-hud-pill active" data-region="metro" onclick="flyValusMapRegion('metro', this)">수도권 전체</button>
-              <button type="button" class="map-hud-pill" data-region="seoul" onclick="flyValusMapRegion('seoul', this)">서울</button>
-              <button type="button" class="map-hud-pill" data-region="gyeonggi" onclick="flyValusMapRegion('gyeonggi', this)">경기·인천</button>
-              <button type="button" class="map-hud-pill" data-region="local" onclick="flyValusMapRegion('local', this)">세종·지방</button>
+            <div class="map-hud-top-left map-hud-scroll" role="group" aria-label="전국 권역 빠른 이동">
+              <button type="button" class="map-hud-pill" data-region="korea" onclick="flyValusMapRegion('korea', this)">전국</button>
+              <button type="button" class="map-hud-pill active" data-region="metro" onclick="flyValusMapRegion('metro', this)">수도권</button>
+              <button type="button" class="map-hud-pill" data-region="busan" onclick="flyValusMapRegion('busan', this)">부산</button>
+              <button type="button" class="map-hud-pill" data-region="daegu" onclick="flyValusMapRegion('daegu', this)">대구</button>
+              <button type="button" class="map-hud-pill" data-region="daejeon" onclick="flyValusMapRegion('daejeon', this)">대전·세종</button>
+              <button type="button" class="map-hud-pill" data-region="gwangju" onclick="flyValusMapRegion('gwangju', this)">광주</button>
+              <button type="button" class="map-hud-pill" data-region="ulsan" onclick="flyValusMapRegion('ulsan', this)">울산</button>
             </div>
             <div class="map-hud-bottom-left" role="status" aria-live="polite">
               <button type="button" class="map-loc-pill" id="map-loc-pill" onclick="stepOutAdminZoom()" title="클릭하면 상위 행정구역으로 한 단계 축소합니다">
@@ -7767,11 +7779,11 @@
                 <span class="ml-switch" aria-hidden="true"></span>
               </button>
               <button type="button" class="ml-row is-on" id="ml-row-apt" onclick="toggleLandmarkAptOverlay()">
-                <span class="ml-row-left"><i class="ml-row-dot" style="background:#3182f6;"></i><span><span class="ml-row-label">주요 대장 아파트</span><span class="ml-row-sub">수도권 15곳 실거래가 (빌라 제외)</span></span></span>
+                <span class="ml-row-left"><i class="ml-row-dot" style="background:#3182f6;"></i><span><span class="ml-row-label">주요 대장 아파트</span><span class="ml-row-sub">전국 21곳 실거래가 (수도권+5대 광역시)</span></span></span>
                 <span class="ml-switch" aria-hidden="true"></span>
               </button>
               <button type="button" class="ml-row" id="ml-row-school" onclick="toggleSchoolOverlay()">
-                <span class="ml-row-left"><i class="ml-row-dot" style="background:#d97706;"></i><span><span class="ml-row-label">핵심 학군지·학원가</span><span class="ml-row-sub">수도권 12대 학군 권역·중학교</span></span></span>
+                <span class="ml-row-left"><i class="ml-row-dot" style="background:#d97706;"></i><span><span class="ml-row-label">핵심 학군지·학원가</span><span class="ml-row-sub">전국 17대 학군 권역·중학교</span></span></span>
                 <span class="ml-switch" aria-hidden="true"></span>
               </button>
               <button type="button" class="ml-row" id="ml-row-gtx" onclick="toggleGtxOverlay()">
@@ -12641,7 +12653,12 @@
         { id: 'sido_seoul', name: '서울', full: '서울특별시', price: '25.8억', lng: 126.9780, lat: 37.5665, flyZoom: 10.7, p: 100 },
         { id: 'sido_gyeonggi', name: '경기', full: '경기도', price: '14.2억', lng: 127.1150, lat: 37.3200, flyZoom: 10.3, p: 95 },
         { id: 'sido_incheon', name: '인천', full: '인천광역시', price: '9.8억', lng: 126.6700, lat: 37.4563, flyZoom: 10.8, p: 90 },
-        { id: 'sido_sejong', name: '세종·충청', full: '세종특별자치시', price: '7.5억', lng: 127.2890, lat: 36.4800, flyZoom: 11.6, p: 85 }
+        { id: 'sido_sejong', name: '세종', full: '세종특별자치시', price: '7.5억', lng: 127.2890, lat: 36.4800, flyZoom: 11.4, p: 86 },
+        { id: 'sido_busan', name: '부산', full: '부산광역시', price: '8.4억', lng: 129.0756, lat: 35.1796, flyZoom: 11.0, p: 98 },
+        { id: 'sido_daegu', name: '대구', full: '대구광역시', price: '7.2억', lng: 128.6014, lat: 35.8714, flyZoom: 11.2, p: 94 },
+        { id: 'sido_daejeon', name: '대전', full: '대전광역시', price: '7.1억', lng: 127.3845, lat: 36.3504, flyZoom: 11.2, p: 91 },
+        { id: 'sido_gwangju', name: '광주', full: '광주광역시', price: '6.4억', lng: 126.8526, lat: 35.1595, flyZoom: 11.3, p: 92 },
+        { id: 'sido_ulsan', name: '울산', full: '울산광역시', price: '6.1억', lng: 129.3114, lat: 35.5384, flyZoom: 11.4, p: 89 }
       ],
       gu: [
         // 서울 25개 자치구 전체 (실제 중심 WGS84 · 우선순위 기반 화면 겹침 방지)
@@ -12685,7 +12702,30 @@
         { id: 'gu_guri', name: '구리시', parent: '경기', price: '10.6억', lng: 127.1398, lat: 37.5943, flyZoom: 12.4, p: 78 },
         { id: 'gu_deogyang', name: '덕양구', parent: '고양', price: '9.8억', lng: 126.8320, lat: 37.6374, flyZoom: 12.1, p: 77 },
         { id: 'gu_bucheon', name: '부천시', parent: '경기', price: '9.5억', lng: 126.7660, lat: 37.5034, flyZoom: 12.2, p: 76 },
-        { id: 'gu_manan', name: '만안구', parent: '안양', price: '9.1억', lng: 126.9218, lat: 37.4005, flyZoom: 12.4, p: 74 }
+        { id: 'gu_manan', name: '만안구', parent: '안양', price: '9.1억', lng: 126.9218, lat: 37.4005, flyZoom: 12.4, p: 74 },
+        // 5대 지방광역시 핵심 자치구 22곳 (부산 6 · 대구 5 · 대전 4 · 광주 4 · 울산 3)
+        { id: 'gu_busan_haeundae', name: '해운대구', parent: '부산', price: '12.6억', prime: true, lng: 129.1635, lat: 35.1631, flyZoom: 12.4, p: 98 },
+        { id: 'gu_busan_suyeong', name: '수영구', parent: '부산', price: '11.8억', prime: true, lng: 129.1131, lat: 35.1456, flyZoom: 12.5, p: 96 },
+        { id: 'gu_busan_dongnae', name: '동래구', parent: '부산', price: '8.2억', lng: 129.0837, lat: 35.2048, flyZoom: 12.4, p: 90 },
+        { id: 'gu_busan_nam', name: '남구(대연)', parent: '부산', price: '7.9억', lng: 129.0842, lat: 35.1366, flyZoom: 12.4, p: 88 },
+        { id: 'gu_busan_yeonje', name: '연제구', parent: '부산', price: '7.5억', lng: 129.0794, lat: 35.1765, flyZoom: 12.5, p: 86 },
+        { id: 'gu_busan_jin', name: '부산진구', parent: '부산', price: '6.8억', lng: 129.0532, lat: 35.1628, flyZoom: 12.4, p: 84 },
+        { id: 'gu_daegu_suseong', name: '수성구', parent: '대구', price: '11.4억', prime: true, lng: 128.6306, lat: 35.8582, flyZoom: 12.4, p: 98 },
+        { id: 'gu_daegu_jung', name: '중구(대구)', parent: '대구', price: '7.1억', lng: 128.5955, lat: 35.8693, flyZoom: 12.6, p: 90 },
+        { id: 'gu_daegu_dalseo', name: '달서구', parent: '대구', price: '6.3억', lng: 128.5326, lat: 35.8299, flyZoom: 12.3, p: 88 },
+        { id: 'gu_daegu_dong', name: '동구(대구)', parent: '대구', price: '5.9억', lng: 128.6355, lat: 35.8868, flyZoom: 12.3, p: 84 },
+        { id: 'gu_daegu_buk', name: '북구(대구)', parent: '대구', price: '5.7억', lng: 128.5829, lat: 35.8858, flyZoom: 12.3, p: 82 },
+        { id: 'gu_daejeon_yuseong', name: '유성구', parent: '대전', price: '8.6억', prime: true, lng: 127.3561, lat: 36.3623, flyZoom: 12.3, p: 96 },
+        { id: 'gu_daejeon_seo', name: '서구(둔산)', parent: '대전', price: '7.8억', prime: true, lng: 127.3834, lat: 36.3554, flyZoom: 12.5, p: 95 },
+        { id: 'gu_daejeon_jung', name: '중구(대전)', parent: '대전', price: '5.6억', lng: 127.4214, lat: 36.3256, flyZoom: 12.4, p: 84 },
+        { id: 'gu_daejeon_dong', name: '동구(대전)', parent: '대전', price: '5.1억', lng: 127.4548, lat: 36.3120, flyZoom: 12.3, p: 80 },
+        { id: 'gu_gwangju_nam', name: '남구(봉선)', parent: '광주', price: '8.1억', prime: true, lng: 126.9024, lat: 35.1329, flyZoom: 12.5, p: 96 },
+        { id: 'gu_gwangju_seo', name: '서구(상무)', parent: '광주', price: '6.7억', lng: 126.8606, lat: 35.1520, flyZoom: 12.5, p: 90 },
+        { id: 'gu_gwangju_gwangsan', name: '광산구(수완)', parent: '광주', price: '6.4억', lng: 126.7936, lat: 35.1896, flyZoom: 12.2, p: 88 },
+        { id: 'gu_gwangju_buk', name: '북구(광주)', parent: '광주', price: '5.3억', lng: 126.9120, lat: 35.1741, flyZoom: 12.3, p: 82 },
+        { id: 'gu_ulsan_nam', name: '남구(옥동)', parent: '울산', price: '7.6억', prime: true, lng: 129.3075, lat: 35.5345, flyZoom: 12.5, p: 96 },
+        { id: 'gu_ulsan_jung', name: '중구(울산)', parent: '울산', price: '5.9억', lng: 129.3323, lat: 35.5694, flyZoom: 12.4, p: 88 },
+        { id: 'gu_ulsan_buk', name: '북구(울산)', parent: '울산', price: '5.2억', lng: 129.3612, lat: 35.5825, flyZoom: 12.3, p: 82 }
       ],
       dong: [
         { id: 'dong_banpo', name: '반포동', parent: '서초구', lng: 127.0012, lat: 37.5056, p: 100 },
@@ -12715,7 +12755,20 @@
         { id: 'dong_songdo', name: '송도동', parent: '연수구', lng: 126.6470, lat: 37.3895, p: 94 },
         { id: 'dong_janggi', name: '장기동', parent: '김포시', lng: 126.6710, lat: 37.6435, p: 90 },
         { id: 'dong_cheolsan', name: '철산동', parent: '광명시', lng: 126.8685, lat: 37.4765, p: 92 },
-        { id: 'dong_juyeop', name: '주엽동', parent: '일산서구', lng: 126.7610, lat: 37.6705, p: 90 }
+        { id: 'dong_juyeop', name: '주엽동', parent: '일산서구', lng: 126.7610, lat: 37.6705, p: 90 },
+        // 5대 지방광역시 · 세종 핵심 대장 법정동 12곳
+        { id: 'dong_busan_udong', name: '우동(마린시티)', parent: '해운대구', lng: 129.1445, lat: 35.1585, p: 98 },
+        { id: 'dong_busan_jaesong', name: '센텀·재송동', parent: '해운대구', lng: 129.1265, lat: 35.1775, p: 96 },
+        { id: 'dong_busan_namcheon', name: '남천동', parent: '수영구', lng: 129.1095, lat: 35.1445, p: 95 },
+        { id: 'dong_daegu_beomeo', name: '범어동', parent: '수성구', lng: 128.6260, lat: 35.8590, p: 98 },
+        { id: 'dong_daegu_manchon', name: '만촌동', parent: '수성구', lng: 128.6455, lat: 35.8620, p: 94 },
+        { id: 'dong_daejeon_dunsan', name: '둔산동', parent: '대전 서구', lng: 127.3865, lat: 36.3575, p: 97 },
+        { id: 'dong_daejeon_doryong', name: '도룡동', parent: '유성구', lng: 127.3855, lat: 36.3820, p: 95 },
+        { id: 'dong_gwangju_bongseon', name: '봉선동', parent: '광주 남구', lng: 126.9125, lat: 35.1258, p: 97 },
+        { id: 'dong_gwangju_suwan', name: '수완동', parent: '광산구', lng: 126.8245, lat: 35.1915, p: 93 },
+        { id: 'dong_ulsan_okdong', name: '옥동', parent: '울산 남구', lng: 129.2985, lat: 35.5315, p: 96 },
+        { id: 'dong_ulsan_sinjeong', name: '신정동', parent: '울산 남구', lng: 129.3125, lat: 35.5370, p: 94 },
+        { id: 'dong_sejong_saerom', name: '새롬동', parent: '세종시', lng: 127.2515, lat: 36.4855, p: 94 }
       ]
     };
 
@@ -13055,7 +13108,7 @@
       if (valusSelectedAptId) { valusSelectedAptId = ''; renderLandmarkAptMarkers(); }
       var full = getSchoolDistrictProData(s);
 
-      document.getElementById('md-platform').textContent = '수도권 핵심 학군지 · ' + s.grade + '등급' + (s.is_free_sample ? ' · 무료 샘플' : (full ? ' · PRO 해제됨' : ' · PRO 전용'));
+      document.getElementById('md-platform').textContent = '전국 핵심 학군지 · ' + s.grade + '등급' + (s.is_free_sample ? ' · 무료 샘플' : (full ? ' · PRO 해제됨' : ' · PRO 전용'));
       document.getElementById('md-name').textContent = '🎓 ' + s.name;
       document.getElementById('md-region').textContent = s.region + ' · 교육부 학교알리미 공시 및 통학권 기준';
       document.getElementById('md-k1').textContent = '학군 등급';
@@ -14593,10 +14646,16 @@
       if (btn) btn.classList.add('active');
       if (!valusMapInst) return;
       var presets = {
+        korea: { center: [127.78, 36.35], zoom: 6.8 },
         metro: { center: [127.01, 37.45], zoom: 9.6 },
         seoul: { center: [126.99, 37.53], zoom: 11.4 },
         gyeonggi: { center: [127.00, 37.40], zoom: 9.4 },
-        local: { center: [127.335, 36.527], zoom: 11.8 }
+        busan: { center: [129.1150, 35.1650], zoom: 11.1 },
+        daegu: { center: [128.6150, 35.8620], zoom: 11.2 },
+        daejeon: { center: [127.3650, 36.3750], zoom: 11.1 },
+        gwangju: { center: [126.8800, 35.1500], zoom: 11.3 },
+        ulsan: { center: [129.3114, 35.5384], zoom: 11.4 },
+        local: { center: [127.335, 36.527], zoom: 11.4 }
       };
       var p = presets[regionKey] || presets.metro;
       valusMapInst.flyTo({ center: p.center, zoom: p.zoom, speed: 1.4 });
@@ -14872,9 +14931,9 @@
     var VALUS_RECENT_KEY = 'valus_recent_items_v1';
     var VALUS_POPULAR_PICKS = [
       { type: 'apt', id: 'apt_onebailey', icon: '🏢', name: '래미안 원베일리', price: '60.0억', badge: '무료' },
-      { type: 'apt', id: 'apt_els', icon: '🏢', name: '잠실 엘스', price: '31.5억', badge: '무료' },
       { type: 'apt', id: 'apt_marapu', icon: '🏢', name: '마포래미안푸르지오', price: '25.5억', badge: '무료' },
-      { type: 'school', id: 'sch_daechi', icon: '🎓', name: '대치·도곡 학군', price: '1급 학군', badge: '무료' }
+      { type: 'apt', id: 'apt_busan_centum', icon: '🌊', name: '부산 센텀파크', price: '11.4억', badge: '무료' },
+      { type: 'school', id: 'sch_suseong', icon: '🎓', name: '대구 수성 학군', price: 'S급', badge: '무료' }
     ];
 
     function loadValusRecentItems() {

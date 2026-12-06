@@ -1,6 +1,6 @@
 {
   "schema": "valus-pro-catalog-v3",
-  "updated_at": "2026-12-07 00:05 KST",
+  "updated_at": "2026-12-07 00:15 KST",
   "cycle": "2026-12",
   "stats": {
     "total_reports": 7,
@@ -1702,6 +1702,96 @@
       "lat": 37.6382,
       "lng": 126.6785,
       "is_free_sample": false
+    },
+    {
+      "id": "apt_busan_centum",
+      "name": "더샵 센텀파크 1차",
+      "short_name": "센텀파크",
+      "region": "부산 해운대구 재송동",
+      "tier": 3,
+      "units": 2752,
+      "built_year": 2005,
+      "area_sqm": 84,
+      "pyeong": 34,
+      "price_uk": 11.4,
+      "price_band": "10.8억 ~ 11.9억",
+      "deal_date": "2026.11",
+      "lat": 35.1768,
+      "lng": 129.1246,
+      "transit_note": "동해선 재송역·센텀시티 인접 · 부산 해운대 대표 2,752세대 대단지",
+      "source": "국토부 실거래가 신고 기준",
+      "is_free_sample": true
+    },
+    {
+      "id": "apt_busan_namcheon",
+      "name": "남천 더샵 프레스티지",
+      "short_name": "남천더샵",
+      "region": "부산 수영구 남천동",
+      "tier": 3,
+      "area_sqm": 84,
+      "pyeong": 34,
+      "price_uk": 13.6,
+      "lat": 35.1444,
+      "lng": 129.1095,
+      "is_free_sample": false
+    },
+    {
+      "id": "apt_daegu_beomeo",
+      "name": "수성 범어 W",
+      "short_name": "수성범어W",
+      "region": "대구 수성구 범어동",
+      "tier": 3,
+      "units": 1340,
+      "built_year": 2023,
+      "area_sqm": 84,
+      "pyeong": 34,
+      "price_uk": 13.8,
+      "price_band": "13.2억 ~ 14.5억",
+      "deal_date": "2026.11",
+      "lat": 35.859,
+      "lng": 128.6256,
+      "transit_note": "대구 2호선 범어역 초역세권 · 수성 학군지 핵심 신축 랜드마크",
+      "source": "국토부 실거래가 신고 기준",
+      "is_free_sample": true
+    },
+    {
+      "id": "apt_daejeon_croba",
+      "name": "둔산 크로바아파트",
+      "short_name": "둔산크로바",
+      "region": "대전 서구 둔산동",
+      "tier": 4,
+      "area_sqm": 84,
+      "pyeong": 31,
+      "price_uk": 10.6,
+      "lat": 36.3578,
+      "lng": 127.3865,
+      "is_free_sample": false
+    },
+    {
+      "id": "apt_gwangju_bongseon",
+      "name": "봉선 포스코 더샵",
+      "short_name": "봉선더샵",
+      "region": "광주 남구 봉선동",
+      "tier": 4,
+      "area_sqm": 84,
+      "pyeong": 34,
+      "price_uk": 8.4,
+      "lat": 35.1255,
+      "lng": 126.9128,
+      "is_free_sample": false
+    },
+    {
+      "id": "apt_ulsan_munsuro",
+      "name": "문수로 아이파크 2차",
+      "short_name": "문수로IP2",
+      "region": "울산 남구 신정동",
+      "tier": 4,
+      "area_sqm": 84,
+      "pyeong": 34,
+      "price_uk": 10.2,
+      "lat": 35.5345,
+      "lng": 129.3075,
+      "is_free_sample": false
     }
   ],
   "school_districts_public": [
@@ -1872,6 +1962,78 @@
       "lng": 126.9895,
       "radius_km": 1.35,
       "is_free_sample": false
+    },
+    {
+      "id": "sch_suseong",
+      "name": "대구 수성구 범어·만촌 학군지",
+      "short_name": "수성 학군",
+      "region": "대구 수성구 범어·만촌동",
+      "grade": "S",
+      "grade_label": "비수도권 최상위 학군·학원가",
+      "academy_hub": "범어네거리~만촌역 수성 학원가",
+      "schools": [
+        "경신중",
+        "대륜중",
+        "정화중",
+        "오성중"
+      ],
+      "benchmark_apt": "수성 범어 W · 힐스테이트 범어",
+      "benchmark_uk": 13.8,
+      "benchmark_man": 138000,
+      "subway_access": "대구 2호선 범어·수성구청·만촌역",
+      "lat": 35.8588,
+      "lng": 128.6342,
+      "radius_km": 1.6,
+      "valus_note": "비수도권 최대 규모 입시 학원가와 명문 중·고교가 집적돼 대구·경북 전역의 학령기 실수요가 꾸준히 모이는 핵심 학군입니다.",
+      "is_free_sample": true
+    },
+    {
+      "id": "sch_haeundae",
+      "name": "부산 해운대 좌동·센텀 학군지",
+      "short_name": "해운대 학군",
+      "region": "부산 해운대구 좌동·우동·재송동",
+      "grade": "A+",
+      "grade_label": "부산 대표 신도시·센텀 학군",
+      "lat": 35.1715,
+      "lng": 129.1585,
+      "radius_km": 1.9,
+      "is_free_sample": false
+    },
+    {
+      "id": "sch_dunsan",
+      "name": "대전 서구 둔산동 학군·학원가",
+      "short_name": "둔산 학군",
+      "region": "대전 서구 둔산동",
+      "grade": "A+",
+      "grade_label": "충청권 최대 학군·학원가",
+      "lat": 36.3562,
+      "lng": 127.3868,
+      "radius_km": 1.45,
+      "is_free_sample": false
+    },
+    {
+      "id": "sch_bongseon",
+      "name": "광주 남구 봉선동 학군·학원가",
+      "short_name": "봉선 학군",
+      "region": "광주 남구 봉선동",
+      "grade": "A+",
+      "grade_label": "호남권 최대 학군·학원가",
+      "lat": 35.1258,
+      "lng": 126.9122,
+      "radius_km": 1.35,
+      "is_free_sample": false
+    },
+    {
+      "id": "sch_okdong",
+      "name": "울산 남구 옥동·신정 학군지",
+      "short_name": "옥동 학군",
+      "region": "울산 남구 옥동·신정동",
+      "grade": "A+",
+      "grade_label": "울산 최대 학군·학원가",
+      "lat": 35.5322,
+      "lng": 129.3025,
+      "radius_km": 1.5,
+      "is_free_sample": false
     }
   ],
   "tier_report_teaser": {
@@ -1909,12 +2071,12 @@
     ]
   },
   "synthesis_meta": {
-    "updated_at": "2026-12-07 00:05 KST",
+    "updated_at": "2026-12-07 00:15 KST",
     "molit_mode": "awaiting_key",
     "data_basis": "공식 고시·인근 공고 기준 참고 범위",
     "briefings_indexed": 53,
     "rail5_stations_count": 8,
-    "landmark_apts_count": 15,
+    "landmark_apts_count": 21,
     "threads_pulse": "스레드(@valus.insight) 최근 30일 조회 28만회·반응 2,187건 실수요 질문 반영",
     "global_macro_basis": {
       "us_10y": 5.08,
