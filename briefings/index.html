@@ -150,6 +150,28 @@
     }
     .summary-box p { margin: 0 0 10px; max-width: 65ch; }
     .summary-box p:last-child { margin-bottom: 0; }
+    .scorecard-figure {
+      margin: 28px 0;
+      padding: 16px;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      background: var(--bg-stone);
+      text-align: center;
+    }
+    .scorecard-figure img {
+      display: block;
+      width: 100%;
+      max-width: 640px;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    .scorecard-figure figcaption {
+      margin-top: 10px;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
     .checkpoint-panel {
       background: var(--bg-navy);
       color: #f8fafc;
@@ -310,7 +332,7 @@
     <div class="header-inner">
       <a class="brand" href="../index.html"><span class="brand-mark">V</span>VALUS LAB</a>
       <nav class="nav-links" aria-label="주요 메뉴">
-        <a href="../index.html#slide-simulator">4대 무료 계산기</a>
+        <a href="../index.html#slide-simulator">6대 무료 계산기</a>
         <a href="../index.html#slide-toolkits">엑셀 툴킷</a>
         <a href="https://www.threads.net/@valus.insight" target="_blank" rel="noopener noreferrer">스레드</a>
       </nav>
@@ -323,11 +345,12 @@
     </nav>
     <h1>밸루스 리서치 브리핑 아카이브</h1>
     <div class="meta-line">
-      누적 42편 · 최종 업데이트 2026-12-06 10:55 KST · 정치 0% · 매수추천 0% · 출처 명기
+      누적 42편 · 최종 업데이트 2026-12-06 13:02 KST · 정치 0% · 매수추천 0% · 출처 명기
     </div>
 
     <div class="filter-bar" role="tablist" aria-label="분야 필터">
       <button type="button" class="filter-tab active" data-lane="all">전체 (42)</button>
+      <button type="button" class="filter-tab" data-lane="cheongyak_lh">청약·LH 안전마진</button>
       <button type="button" class="filter-tab" data-lane="transit_rail">철도·교통망</button>
       <button type="button" class="filter-tab" data-lane="real_estate_policy">부동산 정책</button>
       <button type="button" class="filter-tab" data-lane="housing_supply">수도권 수급</button>
