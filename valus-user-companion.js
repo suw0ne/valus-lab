@@ -295,7 +295,13 @@
           '<button type="button" class="vc-compare-btn' + (isAdded ? ' is-added' : '') + '" id="vc-toggle-compare-btn">' +
             (isAdded ? '✓ 비교함 담김 (' + state.compare.length + '/' + curMax + ')' : '+ 관심 단지 비교 담기 (' + state.compare.length + '/' + curMax + (curMax < 3 ? ' · PRO 3곳' : '') + ')') +
           '</button>' +
-        '</div>'
+        '</div>' +
+        (snap.priceMan > 0
+          ? '<div class="vc-pipe-row">' +
+              '<button type="button" class="vc-pipe-btn" id="vc-pipe-dsr-btn">🧮 이 가격 DSR 정밀계산</button>' +
+              '<button type="button" class="vc-pipe-btn" id="vc-pipe-tu-btn">🔁 갈아타기 취득세·복비</button>' +
+            '</div>'
+          : '')
       : '';
 
     root.innerHTML =
@@ -354,6 +360,23 @@
         saveProfile(state.profile);
         state.formOpen = false;
         renderAll();
+      };
+    }
+
+    var pipeDsrBtn = document.getElementById('vc-pipe-dsr-btn');
+    if (pipeDsrBtn && snap) {
+      pipeDsrBtn.onclick = function () {
+        if (typeof window.pipeApartmentToCalc === 'function') {
+          window.pipeApartmentToCalc('dsr', snap, state.profile);
+        }
+      };
+    }
+    var pipeTuBtn = document.getElementById('vc-pipe-tu-btn');
+    if (pipeTuBtn && snap) {
+      pipeTuBtn.onclick = function () {
+        if (typeof window.pipeApartmentToCalc === 'function') {
+          window.pipeApartmentToCalc('tradeup', snap, state.profile);
+        }
       };
     }
 
@@ -435,26 +458,41 @@
     }
     modal.hidden = false;
 
-    var cols = state.compare.map(function (it, idx) {
+    var bestIdx = -1;
+    var bestGap = -Infinity;
+    var evalList = state.compare.map(function (it, idx) {
       var ev = it.priceMan > 0 ? evaluateAffordability(it.priceMan, state.profile) : null;
+      if (ev && state.compare.length >= 2 && ev.gapMan > bestGap) {
+        bestGap = ev.gapMan;
+        bestIdx = idx;
+      }
+      return ev;
+    });
+
+    var cols = state.compare.map(function (it, idx) {
+      var ev = evalList[idx];
       var dsrLabel = ev
         ? (ev.gapMan >= 0 ? '가능 (' + fmtUk(ev.gapMan) + ' 여유)' : '부족 (' + fmtUk(ev.gapMan) + ')')
         : '가격 정보 없음';
       var dsrColor = ev
         ? (ev.gapMan >= 0 ? '#065f46' : '#991b1b')
         : '#4e5968';
+      var bestBadge = (idx === bestIdx && ev)
+        ? '<span class="vc-best-badge">✓ 예산 여유 1위</span>'
+        : '';
 
       return (
         '<article class="vc-compare-col">' +
           '<div class="vc-compare-col-head">' +
             '<div>' +
-              '<div class="vc-compare-col-name">' + escapeHtml(it.name) + '</div>' +
+              '<div class="vc-compare-col-name">' + escapeHtml(it.name) + bestBadge + '</div>' +
               '<div class="vc-compare-col-sub">' + escapeHtml(it.platform || it.region) + '</div>' +
             '</div>' +
             '<button type="button" class="vc-compare-rm" data-rm-idx="' + idx + '" aria-label="삭제">×</button>' +
           '</div>' +
           '<dl class="vc-compare-dl">' +
             '<div><dt>기준 가격</dt><dd>' + escapeHtml(it.saleText || '-') + '</dd></div>' +
+            '<div><dt>총 필요(세금포함)</dt><dd>' + escapeHtml(ev ? fmtUk(ev.totalNeedMan) : '-') + '</dd></div>' +
             '<div><dt>핵심 지표</dt><dd>' + escapeHtml(it.marginText || '-') + '</dd></div>' +
             '<div><dt>내 DSR 판정</dt><dd style="color:' + dsrColor + ';">' + escapeHtml(dsrLabel) + '</dd></div>' +
             '<div><dt>최대 주담대</dt><dd>' + escapeHtml(ev ? fmtUk(ev.maxLoan) : '-') + '</dd></div>' +

@@ -9337,6 +9337,73 @@
       switchTab(tabId, null, true);
     }
 
+    /** 지도 상세카드 단지 가격·사용자 자금 프로필을 DSR/갈아타기 시뮬레이터로 1클릭 연동 */
+    function pipeApartmentToCalc(tabId, snap, prof) {
+      var targetTab = resolveTabId(tabId) || 'dsr';
+      var priceMan = snap && snap.priceMan ? Math.round(snap.priceMan) : 0;
+      if (typeof switchView === 'function') switchView('calc', 'calc');
+      switchTab(targetTab, null, true);
+
+      if (targetTab === 'dsr') {
+        if (priceMan > 0 && document.getElementById('dsr-target')) {
+          document.getElementById('dsr-target').value = String(priceMan);
+        }
+        if (prof && prof.configured) {
+          if (document.getElementById('dsr-cash')) {
+            document.getElementById('dsr-cash').value = String(Math.round(prof.cashMan || 0));
+            syncRange('dsr-cash', 'dsr-cash-range');
+          }
+          if (document.getElementById('dsr-income')) {
+            document.getElementById('dsr-income').value = String(Math.round(prof.annualIncomeMan || 0));
+            syncRange('dsr-income', 'dsr-income-range');
+          }
+          if (document.getElementById('dsr-debt')) {
+            document.getElementById('dsr-debt').value = String(Math.round((prof.existingDebtMan || 0) * 0.23));
+          }
+          if (document.getElementById('dsr-rate') && prof.ratePct) {
+            document.getElementById('dsr-rate').value = String(Number(prof.ratePct).toFixed(1));
+          }
+        }
+        calcDSR();
+        var banner = document.getElementById('dsr-pipe-banner');
+        var bText = document.getElementById('dsr-pipe-text');
+        if (banner && bText && snap && snap.name) {
+          bText.textContent = '지도 선택 단지 [' + snap.name + ' · ' + (snap.saleText || (fmt(priceMan) + '만원')) + '] 조건이 자동 반영되었습니다.';
+          banner.hidden = false;
+        }
+      } else if (targetTab === 'tradeup') {
+        if (priceMan > 0 && document.getElementById('tu-buy')) {
+          document.getElementById('tu-buy').value = String(priceMan);
+        }
+        calcTradeup();
+      }
+      if (typeof showValusToast === 'function' && snap && snap.name) {
+        showValusToast(snap.name + ' 가격이 ' + (targetTab === 'dsr' ? 'DSR' : '갈아타기') + ' 계산기에 반영되었습니다.');
+      }
+    }
+    window.pipeApartmentToCalc = pipeApartmentToCalc;
+
+    var TOOL_STATE_FIELDS = {
+      dsr: ['dsr-cash', 'dsr-income', 'dsr-debt', 'dsr-rate', 'dsr-stress', 'dsr-years', 'dsr-target'],
+      tradeup: ['tu-sell', 'tu-buy', 'tu-over85'],
+      rent: ['rt-jeonse', 'rt-deposit', 'rt-monthly', 'rt-rate', 'rt-years'],
+      tax: ['tx-salary', 'tx-pension', 'tx-irp', 'tx-isa'],
+      cheongyak: ['cy-homeless', 'cy-dependents', 'cy-bank', 'cy-spouse'],
+      margin: ['mg-price', 'mg-comp', 'mg-opt', 'mg-cash', 'mg-over85', 'mg-plan', 'mg-midloan']
+    };
+
+    function buildToolShareUrl(tabId) {
+      var targetId = resolveTabId(tabId) || 'dsr';
+      var qs = new URLSearchParams();
+      qs.set('tool', targetId);
+      var fields = TOOL_STATE_FIELDS[targetId] || [];
+      fields.forEach(function (fid) {
+        var el = document.getElementById(fid);
+        if (el && el.value !== '') qs.set('v_' + fid, String(el.value));
+      });
+      return SITE_BASE_URL + '?' + qs.toString();
+    }
+
     function applyDeepLinkFromUrl() {
       try {
         const params = new URLSearchParams(window.location.search);
@@ -9378,6 +9445,25 @@
           calcMargin();
         }
         if (resolved) {
+          var restFields = (typeof TOOL_STATE_FIELDS !== 'undefined' && TOOL_STATE_FIELDS[resolved]) ? TOOL_STATE_FIELDS[resolved] : [];
+          var restoredAny = false;
+          restFields.forEach(function (fid) {
+            var pv = params.get('v_' + fid);
+            var el = document.getElementById(fid);
+            if (pv !== null && el) {
+              el.value = pv.slice(0, 24);
+              if (document.getElementById(fid + '-range')) syncRange(fid, fid + '-range');
+              restoredAny = true;
+            }
+          });
+          if (restoredAny) {
+            if (resolved === 'dsr') calcDSR();
+            else if (resolved === 'tradeup') calcTradeup();
+            else if (resolved === 'rent') calcRent();
+            else if (resolved === 'tax') calcTax();
+            else if (resolved === 'cheongyak') calcCheongyak();
+            else if (resolved === 'margin') calcMargin();
+          }
           if (typeof switchView === 'function') switchView('calc', 'calc');
           switchTab(resolved, null, false);
         }
@@ -9520,9 +9606,9 @@
 
     function copyToolLink(tabId, btn) {
       const targetId = resolveTabId(tabId) || 'dsr';
-      const link = SITE_BASE_URL + '?tool=' + targetId;
+      const link = typeof buildToolShareUrl === 'function' ? buildToolShareUrl(targetId) : (SITE_BASE_URL + '?tool=' + targetId);
       copyTextSafe(link).then(function () {
-        flashButtonState(btn, '복사됨');
+        flashButtonState(btn, '조건 포함 링크 복사됨');
       }).catch(function () {
         window.prompt('아래 링크를 복사해 주세요:', link);
       });
@@ -10607,7 +10693,13 @@
             '<div class="asset-tool-card">' +
               '<div class="asset-tool-head">' +
                 '<h3 class="asset-tool-title">해외주식 양도소득세(22%) · 환율 민감도 계산기</h3>' +
-                '<button type="button" class="fx-jump-inline" onclick="jumpToCategory(\'fx\')">💵 환율 전략 · 분할환전 →</button>' +
+                '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+                  '<div class="kr-viz-seg" role="tablist" aria-label="미국주식 표시 통화 전환">' +
+                    '<button type="button" class="kr-viz-seg-btn' + (usCurrMode === 'krw' ? ' active' : '') + '" data-uscurr="krw" onclick="switchUsCurrencyMode(\'krw\', this)">₩ 원화</button>' +
+                    '<button type="button" class="kr-viz-seg-btn' + (usCurrMode === 'usd' ? ' active' : '') + '" data-uscurr="usd" onclick="switchUsCurrencyMode(\'usd\', this)">$ 달러</button>' +
+                  '</div>' +
+                  '<button type="button" class="fx-jump-inline" onclick="jumpToCategory(\'fx\')">💵 환율 전략 →</button>' +
+                '</div>' +
               '</div>' +
               '<div class="asset-tool-grid">' +
                 '<div class="asset-tool-inputs">' +
@@ -10691,8 +10783,9 @@
                     '<p class="kr-viz-sub" id="btc-price-sub">미 연준 FRED 등재 Coinbase 시세 · 글로벌 유동성 대조</p>' +
                   '</div>' +
                   '<div class="kr-viz-seg" role="tablist" aria-label="비트코인 가격 차트 전환">' +
-                    '<button type="button" class="kr-viz-seg-btn active" data-btcprice="price" onclick="switchBtcPriceMode(\'price\', this)">BTC 12M</button>' +
-                    '<button type="button" class="kr-viz-seg-btn" data-btcprice="m2" onclick="switchBtcPriceMode(\'m2\', this)">BTC vs 미 M2</button>' +
+                    '<button type="button" class="kr-viz-seg-btn active" data-btcprice="price" onclick="switchBtcPriceMode(\'price\', this)">$ USD</button>' +
+                    '<button type="button" class="kr-viz-seg-btn" data-btcprice="krw" onclick="switchBtcPriceMode(\'krw\', this)">₩ 원화</button>' +
+                    '<button type="button" class="kr-viz-seg-btn" data-btcprice="m2" onclick="switchBtcPriceMode(\'m2\', this)">vs 미 M2</button>' +
                   '</div>' +
                 '</div>' +
                 '<div class="kr-chart-box"><canvas id="chart-btc-price" aria-label="비트코인 12개월 가격 및 미 M2 유동성 차트"></canvas></div>' +
@@ -10798,8 +10891,11 @@
             '<div class="fx-guide-grid" aria-label="글로벌 경제 상황별 환율 전략 가이드">' + guideHtml + '</div>' +
             '<div class="asset-tool-card">' +
               '<div class="asset-tool-head">' +
-                '<h3 class="asset-tool-title">달러 분할 환전 · 환율 변동(±5%) 시뮬레이터</h3>' +
-                '<span class="asset-tool-pill">현재 ' + usdKrwNow.toFixed(1) + '원 기준 · 100% 로컬 계산</span>' +
+                '<h3 class="asset-tool-title" id="fx-sim-title">달러·엔화 분할 환전 · 환헤지(H/UH) 시뮬레이터</h3>' +
+                '<div class="kr-viz-seg" role="tablist" aria-label="분할 환전 통화 선택">' +
+                  '<button type="button" class="kr-viz-seg-btn' + (fxSimCurr === 'usd' ? ' active' : '') + '" data-fxcurr="usd" onclick="switchFxSimCurrency(\'usd\', this)">$ 달러(USD)</button>' +
+                  '<button type="button" class="kr-viz-seg-btn' + (fxSimCurr === 'jpy' ? ' active' : '') + '" data-fxcurr="jpy" onclick="switchFxSimCurrency(\'jpy\', this)">¥ 엔화(JPY)</button>' +
+                '</div>' +
               '</div>' +
               '<div class="asset-tool-grid">' +
                 '<div class="asset-tool-inputs">' +
@@ -10854,17 +10950,20 @@
       var genTax = Math.round(amt * 0.154 * 10) / 10;
       var isaTax = Math.round(Math.max(0, amt - free) * 0.099 * 10) / 10;
       var save = Math.max(0, Math.round((genTax - isaTax) * 10) / 10);
+      var isaNetMonth = Math.round(((amt - isaTax) / 12) * 10) / 10;
+      var save10y = Math.round(save * 10);
+      var needSeedUk = ((amt / 0.05) / 10000).toFixed(1);
       var sEl = document.getElementById('kr-out-save');
       var gEl = document.getElementById('kr-out-gen');
       var iEl = document.getElementById('kr-out-isa');
       var nEl = document.getElementById('kr-out-note');
-      if (sEl) sEl.textContent = '연 ' + fmt(save) + '만원 절세';
+      if (sEl) sEl.textContent = '연 ' + fmt(save) + '만원 절세 (세후 월 ' + isaNetMonth.toFixed(1) + '만)';
       if (gEl) gEl.textContent = fmt(genTax) + '만원';
       if (iEl) iEl.textContent = fmt(isaTax) + '만원';
       if (nEl) {
         nEl.textContent = amt > 2000
-          ? '⚠️ 일반계좌 금융소득이 연 2,000만원을 초과해 금융소득종합과세 대상이 될 수 있습니다. ISA 분리과세 활용 시 건보료·누진세 방어 효과가 큽니다.'
-          : '✓ 연 2,000만원 이하 분리과세 구간입니다. ISA 만기(3년) 유지 시 비과세 한도(' + free + '만원)까지 세금 0원으로 수령합니다.';
+          ? '⚠️ 일반계좌 금융소득 연 2,000만원 초과(종합과세·건보료 유의). ISA 활용 시 10년 누적 약 ' + fmt(save10y) + '만원 절세 · 연 5% 배당 가정 원금 약 ' + needSeedUk + '억 규모.'
+          : '✓ 분리과세 구간(비과세 ' + free + '만원). ISA 10년 유지 시 누적 약 ' + fmt(save10y) + '만원 절세 · 연 5% 배당 가정 시드 약 ' + needSeedUk + '억 기준 참고치입니다.';
       }
       updateKrIsaChart(genTax, isaTax, save);
     }
@@ -11082,23 +11181,44 @@
       });
     }
 
+    var usCurrMode = 'krw';
+
+    function switchUsCurrencyMode(mode, btn) {
+      usCurrMode = (mode === 'usd') ? 'usd' : 'krw';
+      document.querySelectorAll('.kr-viz-seg-btn[data-uscurr]').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-uscurr') === usCurrMode);
+      });
+      calcUsCapTax();
+    }
+
     function calcUsCapTax() {
       var gain = Math.max(0, Number((document.getElementById('us-gain-input') || {}).value) || 0);
+      var fxRate = Math.max(900, Number((document.getElementById('us-fx-input') || {}).value) || Number((macroData && macroData.snapshots && macroData.snapshots.usd_krw) || 1318.9));
       var taxable = Math.max(0, gain - 250);
       var tax = Math.round(taxable * 0.22 * 10) / 10;
       var net = Math.max(0, Math.round((gain - tax) * 10) / 10);
       var fxSwing = Math.round(gain * 0.05 * 10) / 10;
+      var taxUsd = Math.round((tax * 10000) / fxRate);
+      var netUsd = Math.round((net * 10000) / fxRate);
+      var fxSwingUsd = Math.round((fxSwing * 10000) / fxRate);
       var tEl = document.getElementById('us-out-tax');
       var nEl = document.getElementById('us-out-net');
       var fEl = document.getElementById('us-out-fx');
       var mEl = document.getElementById('us-out-note');
-      if (tEl) tEl.textContent = fmt(tax) + '만원';
-      if (nEl) nEl.textContent = fmt(net) + '만원';
-      if (fEl) fEl.textContent = '±' + fmt(fxSwing) + '만원';
+      if (usCurrMode === 'usd') {
+        if (tEl) tEl.textContent = '$' + taxUsd.toLocaleString('en-US') + ' (' + fmt(tax) + '만)';
+        if (nEl) nEl.textContent = '$' + netUsd.toLocaleString('en-US');
+        if (fEl) fEl.textContent = '±$' + fxSwingUsd.toLocaleString('en-US') + ' (환율 ' + Math.round(fxRate) + '원)';
+      } else {
+        if (tEl) tEl.textContent = fmt(tax) + '만원 ($' + taxUsd.toLocaleString('en-US') + ')';
+        if (nEl) nEl.textContent = fmt(net) + '만원 ($' + netUsd.toLocaleString('en-US') + ')';
+        if (fEl) fEl.textContent = '±' + fmt(fxSwing) + '만원 (환율 ' + Math.round(fxRate) + '원)';
+      }
       if (mEl) {
+        var splitYears = gain > 250 ? Math.min(4, Math.ceil(gain / 250)) : 1;
         mEl.textContent = gain <= 250
-          ? '✓ 연간 실현 순수익 250만원 이하 구간으로 납부할 해외주식 양도소득세가 0원입니다.'
-          : '과세표준 ' + fmt(taxable) + '만원 × 22% 적용 (매년 5월 종합소득세·양도세 신고 기간 납부). 손실 종목 손익통산으로 과표를 낮출 수 있습니다.';
+          ? '✓ 연간 실현 순수익 250만원(약 $' + Math.round(2500000 / fxRate).toLocaleString('en-US') + ') 이하 구간으로 해외주식 양도소득세 0원입니다.'
+          : '과세표준 ' + fmt(taxable) + '만원 × 22% (환율 ' + Math.round(fxRate) + '원 기준 약 $' + taxUsd.toLocaleString('en-US') + '). 손실 종목 손익통산 또는 ' + splitYears + '개 연도 분산 실현 시 매년 250만원 기본공제를 중복 활용할 수 있습니다.';
       }
       updateUsTaxChart(net, tax, Math.round((net + fxSwing) * 10) / 10, Math.max(0, Math.round((net - fxSwing) * 10) / 10));
     }
@@ -11312,23 +11432,30 @@
 
     function calcBtcKimchiDca() {
       var snap = (macroData && macroData.snapshots) ? macroData.snapshots : {};
+      var bv = (macroData && macroData.btc_visual) ? macroData.btc_visual : {};
+      var fngVal = (bv && bv.fng_value != null) ? Number(bv.fng_value) : 50;
       var globalMan = Math.max(1000, Math.round(Number(snap.btc_krw || 60500000) / 10000));
       var krMan = Math.max(1000, Number((document.getElementById('btc-kr-input') || {}).value) || globalMan);
       var dcaMan = Math.max(0, Number((document.getElementById('btc-dca-input') || {}).value) || 50);
       var kimp = ((krMan - globalMan) / globalMan) * 100;
       var sum12 = dcaMan * 12;
       var qty = krMan > 0 ? (sum12 / krMan) : 0;
+      // 심리 가중(Smart DCA) 참고 비율: 극단 공포(<=25) 1.3x, 공포(<=45) 1.1x, 중립 1.0x, 탐욕(>=75) 0.7x
+      var smartMult = fngVal <= 25 ? 1.3 : (fngVal <= 45 ? 1.1 : (fngVal >= 75 ? 0.7 : 1.0));
+      var smartMonthMan = Math.round(dcaMan * smartMult);
+      var smartQty = krMan > 0 ? ((smartMonthMan * 12) / krMan) : 0;
       var kEl = document.getElementById('btc-out-kimp');
       var sEl = document.getElementById('btc-out-sum');
       var qEl = document.getElementById('btc-out-qty');
       var nEl = document.getElementById('btc-out-note');
       if (kEl) kEl.textContent = (kimp >= 0 ? '+' : '') + kimp.toFixed(2) + '% (' + (kimp >= 0 ? '+' : '') + fmt(krMan - globalMan) + '만)';
-      if (sEl) sEl.textContent = fmt(sum12) + '만원';
-      if (qEl) qEl.textContent = qty.toFixed(4) + ' BTC';
+      if (sEl) sEl.textContent = fmt(sum12) + '만원 (심리가중 월 ' + fmt(smartMonthMan) + '만)';
+      if (qEl) qEl.textContent = qty.toFixed(4) + ' BTC (가중 ' + smartQty.toFixed(4) + ')';
       if (nEl) {
+        var smartNote = '현재 공포·탐욕 ' + fngVal + '점 기준 심리 가중(' + smartMult.toFixed(1) + 'x · 월 ' + fmt(smartMonthMan) + '만원) 대조 참고.';
         nEl.textContent = Math.abs(kimp) >= 5
-          ? '⚠️ 김치프리미엄 괴리가 5% 이상 확대된 구간입니다. 글로벌 시세와 환율 변동성을 함께 점검하세요.'
-          : '글로벌 환산가(' + fmt(globalMan) + '만원) 대비 정상 괴리 구간입니다. 적립식(DCA) 시뮬레이션은 참고용이며 가격 변동을 보장하지 않습니다.';
+          ? '⚠️ 김치프리미엄 괴리 5% 이상 확대 구간입니다. ' + smartNote + ' (매매 권유 아님)'
+          : '글로벌 환산가(' + fmt(globalMan) + '만원) 대비 정상 괴리 구간입니다. ' + smartNote + ' (참고 시뮬레이션)';
       }
       updateBtcDcaChart(sum12);
     }
@@ -11478,6 +11605,55 @@
       var btcVals = btcArr.map(function (x) { return Number(x.val || 0); });
       var ctx = canvas.getContext('2d');
 
+      if (mode === 'krw') {
+        if (titleEl) titleEl.textContent = '비트코인 12개월 원화 환산 추이 (만원)';
+        if (subEl) subEl.textContent = 'FRED BTC 달러 시세 × 월별 원/달러 환율 환산 흐름';
+        if (srcEl) srcEl.textContent = '출처: 미 세인트루이스 연준(FRED · CBBTCUSD × DEXKOUS)';
+        var fxSeries = (macroData && macroData.kr_equity_visual && Array.isArray(macroData.kr_equity_visual.fx_12m)) ? macroData.kr_equity_visual.fx_12m : [];
+        var fxMap = {};
+        fxSeries.forEach(function (x) { fxMap[x.ym] = Number(x.val || 0); });
+        var spotFx = Number((macroData && macroData.snapshots && macroData.snapshots.usd_krw) || 1318.9);
+        var btcKrwManVals = btcArr.map(function (x) {
+          var fx = fxMap[x.ym] || spotFx;
+          return Math.round((Number(x.val || 0) * fx) / 10000);
+        });
+        var gradKrw = ctx.createLinearGradient(0, 0, 0, 200);
+        gradKrw.addColorStop(0, 'rgba(49, 130, 246, 0.20)');
+        gradKrw.addColorStop(1, 'rgba(49, 130, 246, 0.01)');
+        btcPriceChartInst = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: labels,
+            datasets: [{
+              label: 'BTC 원화 환산 (만원)',
+              data: btcKrwManVals,
+              borderColor: '#3182f6',
+              backgroundColor: gradKrw,
+              borderWidth: 2.4,
+              fill: true,
+              tension: 0.3,
+              pointRadius: 2.8,
+              pointBackgroundColor: '#ffffff',
+              pointBorderColor: '#3182f6',
+              pointBorderWidth: 2
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: { callbacks: { label: function (c) { return ' 원화 환산: ' + Math.round(c.parsed.y).toLocaleString('ko-KR') + '만원'; } } }
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { font: { size: 10 }, color: '#8b95a1' } },
+              y: { grid: { color: '#f2f4f6' }, ticks: { font: { size: 10 }, color: '#6b7684', callback: function (v) { return Math.round(v).toLocaleString('ko-KR') + '만'; } } }
+            }
+          }
+        });
+        return;
+      }
+
       if (mode === 'm2') {
         if (titleEl) titleEl.textContent = '비트코인($) vs 미국 M2 유동성($조)';
         if (subEl) subEl.textContent = '글로벌 달러 유동성(M2) 확장과 비트코인 가격 동조화 비교';
@@ -11564,32 +11740,59 @@
     var fxJpyChartInst = null;
     var fxSplitChartInst = null;
     var fxSubMode = 'jpy';
+    var fxSimCurr = 'usd';
+
+    function switchFxSimCurrency(curr, btn) {
+      fxSimCurr = (curr === 'jpy') ? 'jpy' : 'usd';
+      document.querySelectorAll('.kr-viz-seg-btn[data-fxcurr]').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-fxcurr') === fxSimCurr);
+      });
+      calcFxSplitPlan();
+    }
 
     function calcFxSplitPlan() {
       var snap = (macroData && macroData.snapshots) ? macroData.snapshots : {};
-      var spot = Math.max(900, Number(snap.usd_krw || 1318.9));
+      var isJpy = (fxSimCurr === 'jpy');
+      var spot = isJpy
+        ? Math.max(600, Number(snap.jpy100_krw || 820.5))
+        : Math.max(900, Number(snap.usd_krw || 1318.9));
       var budgetMan = Math.max(100, Number((document.getElementById('fx-budget-input') || {}).value) || 1000);
       var splits = Number((document.getElementById('fx-splits-select') || {}).value) || 3;
       var steps = splits === 5 ? [0, -0.01, -0.02, -0.03, -0.04] : [0, -0.015, -0.03];
       var perSliceWon = (budgetMan * 10000) / steps.length;
-      var totalUsd = 0;
+      var totalForeign = 0;
       var targetRates = [];
       steps.forEach(function (delta) {
         var r = Math.round(spot * (1 + delta) * 10) / 10;
         targetRates.push(r.toFixed(0) + '원');
-        totalUsd += perSliceWon / r;
+        totalForeign += isJpy ? ((perSliceWon / r) * 100) : (perSliceWon / r);
       });
-      var avgRate = (budgetMan * 10000) / Math.max(1, totalUsd);
+      var avgRate = isJpy
+        ? ((budgetMan * 10000) / Math.max(1, totalForeign)) * 100
+        : ((budgetMan * 10000) / Math.max(1, totalForeign));
       var swingMan = Math.round(budgetMan * 0.05);
+      // 미국 투자 환헤지(H) vs 환노출(UH) 3년 손익분기 환율 (한·미 금리차 기반 연 헤지비용 추정)
+      var fedR = Number(snap.fed_funds || 3.88);
+      var krR = Number(snap.kr_base_rate || 2.50);
+      var hedgeAnnualPct = Math.max(0.5, Math.min(2.5, Math.abs(fedR - krR) + 0.15));
+      var breakeven3y = Math.round(spot * (1 - (hedgeAnnualPct * 3) / 100));
+
       var uEl = document.getElementById('fx-out-usd');
       var aEl = document.getElementById('fx-out-avg');
       var sEl = document.getElementById('fx-out-swing');
       var nEl = document.getElementById('fx-out-note');
-      if (uEl) uEl.textContent = '$' + Math.round(totalUsd).toLocaleString('en-US');
-      if (aEl) aEl.textContent = avgRate.toFixed(1) + '원/달러';
+      if (uEl) {
+        uEl.textContent = isJpy
+          ? ('¥' + Math.round(totalForeign).toLocaleString('en-US') + ' (약 ' + Math.round(totalForeign / 10000) + '만엔)')
+          : ('$' + Math.round(totalForeign).toLocaleString('en-US'));
+      }
+      if (aEl) aEl.textContent = avgRate.toFixed(1) + (isJpy ? '원 / 100엔' : '원 / 달러');
       if (sEl) sEl.textContent = '±' + fmt(swingMan) + '만원';
       if (nEl) {
-        nEl.textContent = splits + '회 분할 목표 구간(' + targetRates.join(' · ') + ') 적용 시 1회 일괄 환전 대비 평균 매입 단가를 약 ' + (spot - avgRate).toFixed(1) + '원 낮추는 효과(참고 시뮬레이션).';
+        var hedgeLine = isJpy
+          ? '100엔 기준 ' + splits + '회 분할(' + targetRates.join(' · ') + ') 시 일괄 환전 대비 평균 단가 약 ' + (spot - avgRate).toFixed(1) + '원 절감 참고.'
+          : splits + '회 분할(' + targetRates.join(' · ') + ') 시 단가 약 ' + (spot - avgRate).toFixed(1) + '원 절감 · 환헤지 비용 연 ~' + hedgeAnnualPct.toFixed(1) + '% 가정 시 3년 뒤 ' + breakeven3y.toLocaleString('ko-KR') + '원 이상이면 환노출(UH) 유리(참고 산식).';
+        nEl.textContent = hedgeLine;
       }
       updateFxSplitChart(budgetMan, Math.round(budgetMan * 0.95), Math.round(budgetMan * 1.05));
     }
