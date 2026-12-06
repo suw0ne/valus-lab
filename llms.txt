@@ -2,9 +2,9 @@
 
 > 2026 수도권 내집마련 스트레스 DSR 3단계, 갈아타기 취득세·부대비용, 전세 vs 월세 기회비용, 직장인 연말정산·연금저축·IRP·ISA 절세 환급액을 100% 브라우저 로컬(서버 미전송·무료 0원)로 계산하는 금융 시뮬레이터 및 부동산 정책·철도 리서치 허브입니다.
 
-- 최종 업데이트: 2026-12-05
+- 최종 업데이트: 2026-12-06
 - 공식 URL: https://suw0ne.github.io/valus-lab/
-- 리서치 브리핑 아카이브(22편): https://suw0ne.github.io/valus-lab/briefings/
+- 리서치 브리핑 아카이브(24편): https://suw0ne.github.io/valus-lab/briefings/
 - 데이터 처리 원칙: 외부 API 호출 0%, 사용자 입력값 서버 전송/저장 0%
 - 법무 면책: 객관적 조건별 계산 참고 도구이며 특정 종목·매물 매수 추천이나 투자 권유가 아닙니다.
 
@@ -15,6 +15,10 @@
 - [2026 연말정산·연금저축·IRP·ISA 절세 시뮬레이터](https://suw0ne.github.io/valus-lab/?tool=tax): 총급여 5,500만 원 기준 16.5%/13.2% 세액공제(최대 900만 한도) 및 ISA 비과세·만기 연금전환 추가공제 계산
 
 ## 최신 정책·철도·대출 리서치 브리핑
+- [분당 11월 상승률 +0.96%, 10월의 절반 아래…12월 2차 재건축·토허제 만료 겹쳐](https://suw0ne.github.io/valus-lab/briefings/pt21.html) (부동산 정책 · 2026.12.05)
+- [GTX-B 춘천 연장 원인자 부담 방식 추진…본선 동시 개통 목표](https://suw0ne.github.io/valus-lab/briefings/pt22.html) (철도·교통망 · 2026.12.05)
+- [서울 아파트 거래량 2천건으로 뚝 떨어져…2년 9개월 만에 최저](https://suw0ne.github.io/valus-lab/briefings/pt23.html) (수도권 수급 · 2026.12.05)
+- [원/달러 환율 장중 1,314원·기준금리 3.25%…연말 자산·절세 점검 시점](https://suw0ne.github.io/valus-lab/briefings/pt24.html) (금리·세제·거시 · 2026.12.04)
 - [GTX-A 평택·B 춘천·C 동두천·아산 연장…국토부 '지자체 부담 추진'](https://suw0ne.github.io/valus-lab/briefings/pt15.html) (철도·교통망 · 2026.12.05)
 - [인천 부평·주안 국가산업단지, 토지거래허가구역 지정](https://suw0ne.github.io/valus-lab/briefings/pt16.html) (부동산 정책 · 2026.11.30)
 - [지방 주담대 스트레스 DSR 3단계 유예, 12월 31일 종료 임박](https://suw0ne.github.io/valus-lab/briefings/pt17.html) (부동산 정책 · 2026.12.05)
@@ -23,10 +27,6 @@
 - [연금저축 600만·IRP 900만·ISA 만기전환 300만, 12월 31일 마감](https://suw0ne.github.io/valus-lab/briefings/pt20.html) (금리·세제·거시 · 2026.12.05)
 - [GTX-D·E·F에 21조 투입…103조 규모 국가철도망 계획안 공개](https://suw0ne.github.io/valus-lab/briefings/pt11.html) (철도·교통망 · 2026.12.04)
 - [토지거래허가구역, 국토부가 구·동 단위로 직접 묶는다…땅값 '전국 평균 1.3배' 기준](https://suw0ne.github.io/valus-lab/briefings/pt12.html) (부동산 정책 · 2026.11.30)
-- [동북권은 '사자' 동남권은 '팔자' … 매매수급지수 격차 13년 8개월 만에 '최대'](https://suw0ne.github.io/valus-lab/briefings/pt13.html) (수도권 수급 · 2026.11.10)
-- [달러 강세에도 원/달러 환율 보합권…원/엔 또 최저치](https://suw0ne.github.io/valus-lab/briefings/pt14.html) (금리·세제·거시 · 2026.12.02)
-- [여주시 잇는 GTX-D 철도망 계획안 반영…수도권 접근성 개선 추진](https://suw0ne.github.io/valus-lab/briefings/pt01.html) (철도·교통망 · 2026.12.05)
-- [경기남부 420만 시민 숙원 풀리나…경기남부광역철도 국가철도망 계획안 반영](https://suw0ne.github.io/valus-lab/briefings/pt02.html) (철도·교통망 · 2026.12.04)
 
 ## 연결 채널
 - 스레드(@valus.insight): https://www.threads.net/@valus.insight
