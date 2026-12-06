@@ -40,6 +40,7 @@
   function saveProfile(prof) {
     try {
       window.localStorage.setItem(PROFILE_KEY, JSON.stringify(prof));
+      window.dispatchEvent(new CustomEvent('valus:profile-changed', { detail: prof }));
     } catch (e) {}
   }
 

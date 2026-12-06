@@ -6650,6 +6650,143 @@
       .tr-report-shell { padding: 18px 16px; border-radius: 18px; }
       .tr-toc-grid { grid-template-columns: 1fr; }
     }
+    /* v19.0 토스형 부동산 슈퍼앱 ListRow 허브 · 내 예산 필터 · 관심 찜하기 */
+    .toss-re-list-card {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 22px;
+      padding: 6px 18px;
+      margin: 16px 0 22px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+      text-align: left;
+    }
+    .toss-re-list-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 2px 10px;
+      border-bottom: 1px solid #f2f4f6;
+    }
+    .toss-re-list-head h3 {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #191f28;
+    }
+    .toss-re-list-head span {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #3182f6;
+    }
+    .toss-re-row {
+      appearance: none;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 2px;
+      border: 0;
+      border-bottom: 1px solid #f2f4f6;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 120ms ease, transform 120ms ease;
+    }
+    .toss-re-row:last-child { border-bottom: 0; }
+    .toss-re-row:hover { background: #f9fafb; border-radius: 12px; padding-left: 8px; padding-right: 8px; }
+    .toss-re-row-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .toss-re-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+    .toss-re-row-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #191f28;
+      line-height: 1.3;
+    }
+    .toss-re-row-sub {
+      font-size: 0.78rem;
+      color: #6b7684;
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+    .toss-re-chev { color: #b0b8c1; font-size: 1.15rem; font-weight: 700; flex-shrink: 0; }
+    .md-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 10px 0 4px;
+    }
+    .md-fav-btn {
+      flex-shrink: 0;
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      background: #ffffff;
+      color: #4e5968;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 140ms ease, background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .md-fav-btn:hover { border-color: #f04452; color: #f04452; }
+    .md-fav-btn.is-fav {
+      background: #fff0f1;
+      border-color: rgba(240, 68, 82, 0.35);
+      color: #e11d48;
+      transform: scale(1.03);
+    }
+    .map-chip.budget-chip {
+      border-color: rgba(49, 130, 246, 0.32);
+      color: #1d4ed8;
+      background: #eef4ff;
+    }
+    .map-chip.budget-chip.active {
+      background: #3182f6;
+      border-color: #3182f6;
+      color: #ffffff;
+    }
+    .map-chip.fav-chip.active {
+      background: #e11d48;
+      border-color: #e11d48;
+      color: #ffffff;
+    }
+    .map-list-fav-dot {
+      color: #e11d48;
+      margin-right: 3px;
+      font-size: 0.78rem;
+    }
+    .map-list-ok-tag {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 1px 5px;
+      border-radius: 6px;
+      background: #e8f8ee;
+      color: #028a3f;
+      font-size: 0.66rem;
+      font-weight: 800;
+    }
     @media (max-width: 900px) {
       .home-asset-feed { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .asset-tool-grid { grid-template-columns: 1fr; }
@@ -6799,6 +6936,63 @@
             <span style="background:linear-gradient(180deg,#3b8bff 0%,#2572e8 100%); color:#ffffff; font-size:0.88rem; font-weight:800; padding:11px 18px; border-radius:12px; white-space:nowrap; box-shadow:0 6px 18px rgba(49,130,246,0.34);">급지역전 리포트 보기 ›</span>
           </div>
         </button>
+
+        <section class="toss-re-list-card" aria-label="부동산 핵심 기능 한눈에">
+          <div class="toss-re-list-head">
+            <h3>부동산 올인원 · 필요한 기능만 바로 열기</h3>
+            <span>호갱노노 · 아실 · 청약홈 핵심 통합</span>
+          </div>
+          <button type="button" class="toss-re-row" onclick="openMapLayerDirect('apt')">
+            <span class="toss-re-row-left">
+              <span class="toss-re-ico" style="background:#eef4ff;">🏢</span>
+              <span>
+                <span class="toss-re-row-title">실거래 · 대장 아파트 지도</span>
+                <span class="toss-re-row-sub">수도권 15대 랜드마크 실거래가 · 내 예산 필터 · 관심 찜하기</span>
+              </span>
+            </span>
+            <span class="toss-re-chev" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="toss-re-row" onclick="openMapLayerDirect('cheongyak')">
+            <span class="toss-re-row-left">
+              <span class="toss-re-ico" style="background:#e8f8ee;">🎯</span>
+              <span>
+                <span class="toss-re-row-title">청약 · LH 안전마진 지도</span>
+                <span class="toss-re-row-sub">공고 분양 총원가 vs 인근 실거래가 괴리 · 내 연봉 DSR 연동</span>
+              </span>
+            </span>
+            <span class="toss-re-chev" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="toss-re-row" onclick="openMapLayerDirect('school')">
+            <span class="toss-re-row-left">
+              <span class="toss-re-ico" style="background:#fef3c7;">🎓</span>
+              <span>
+                <span class="toss-re-row-title">수도권 12대 학군 · 학원가 지도</span>
+                <span class="toss-re-row-sub">대치·반포·목동·분당·중계·평촌 권역 폴리곤 · 배정 중학교</span>
+              </span>
+            </span>
+            <span class="toss-re-chev" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="toss-re-row" onclick="openMapLayerDirect('rail5')">
+            <span class="toss-re-row-left">
+              <span class="toss-re-ico" style="background:#f3e8ff;">🚇</span>
+              <span>
+                <span class="toss-re-row-title">운행 17노선 · 개통예정 점선 · 5차 철도망</span>
+                <span class="toss-re-row-sub">신안산·동북·월판·GTX-D/E/F 노선 및 역 도보거리 수혜도(%)</span>
+              </span>
+            </span>
+            <span class="toss-re-chev" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="toss-re-row" onclick="jumpToCategory('radar')">
+            <span class="toss-re-row-left">
+              <span class="toss-re-ico" style="background:#191f28; color:#f8d48b;">📑</span>
+              <span>
+                <span class="toss-re-row-title">급지역전 · 키맞추기 정밀 리포트 <span class="pro-mini-tag" data-pro-tag>PRO</span></span>
+                <span class="toss-re-row-sub">전고점 회복률 · 전세가율 · 2026~2028 입주물량 4대 케이스 해부</span>
+              </span>
+            </span>
+            <span class="toss-re-chev" aria-hidden="true">›</span>
+          </button>
+        </section>
 
         <div class="home-quick-label">자주 쓰는 무료 계산기</div>
         <div class="cover-deck" role="region" aria-label="6대 시뮬레이터 빠른 진입">
@@ -7034,6 +7228,14 @@
             <button type="button" class="map-chip" data-mfilter="청약홈" onclick="setValusMapFilter('청약홈', this)">청약홈</button>
             <button type="button" class="map-chip" data-mfilter="LH" onclick="setValusMapFilter('LH', this)">LH</button>
           </div>
+          <div class="map-chip-row" id="map-apt-controls" role="group" aria-label="대장 아파트 예산·가격 필터" style="display:none;">
+            <button type="button" class="map-chip active" data-aptfilter="all" onclick="setValusAptFilter('all', this)">전체 15곳</button>
+            <button type="button" class="map-chip" data-aptfilter="u15" onclick="setValusAptFilter('u15', this)">15억 이하</button>
+            <button type="button" class="map-chip" data-aptfilter="u25" onclick="setValusAptFilter('u25', this)">25억 이하</button>
+            <button type="button" class="map-chip" data-aptfilter="o30" onclick="setValusAptFilter('o30', this)">30억 이상</button>
+            <button type="button" class="map-chip budget-chip" data-aptfilter="budget" id="btn-apt-budget-filter" onclick="setValusAptFilter('budget', this)">✓ 내 예산 가능만</button>
+            <button type="button" class="map-chip fav-chip" data-aptfilter="fav" id="btn-apt-fav-filter" onclick="setValusAptFilter('fav', this)">♥ 관심만 (<span id="apt-fav-count">0</span>)</button>
+          </div>
         </div>
 
         <div class="map-stage-grid">
@@ -7097,7 +7299,10 @@
           <aside class="map-detail-card" id="map-detail-card" aria-live="polite">
             <div id="md-body-slot">
               <span class="portal-live-pill" id="md-platform">청약홈 · 전용 84㎡</span>
-              <h3 id="md-name" style="margin:10px 0 4px; font-size:1.18rem; color:#191f28;">단지를 선택해 주세요</h3>
+              <div class="md-title-row">
+                <h3 id="md-name" style="margin:0; font-size:1.16rem; color:#191f28; line-height:1.3;">단지를 선택해 주세요</h3>
+                <button type="button" class="md-fav-btn" id="md-fav-btn" onclick="toggleCurrentItemFavorite()" aria-pressed="false" title="관심 단지 찜하기">♡ 찜</button>
+              </div>
               <p id="md-region" style="margin:0 0 14px; font-size:0.84rem; color:#6b7684;">지도 위 가격 말풍선을 누르면 상세 수치가 바로 열려요.</p>
               <div class="map-detail-kpis">
                 <div class="map-kpi-cell"><div class="k" id="md-k1">공고 분양가</div><div class="v" id="md-sale">-</div></div>
@@ -12160,6 +12365,158 @@
     var valusAptMarkers = [];
     var valusAptVisible = false;
     var valusSelectedAptId = '';
+    var valusAptFilter = 'all';
+    var VALUS_FAV_LS = 'valus_fav_items_v1';
+
+    function loadValusFavs() {
+      try {
+        var arr = JSON.parse(localStorage.getItem(VALUS_FAV_LS) || '[]');
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    }
+
+    function saveValusFavs(arr) {
+      try { localStorage.setItem(VALUS_FAV_LS, JSON.stringify(arr || [])); } catch (e) {}
+    }
+
+    function getCurrentFavId() {
+      if (valusMapLayer === 'apt' && valusSelectedAptId) return valusSelectedAptId;
+      if (valusMapLayer === 'school' && valusSelectedSchoolId) return valusSelectedSchoolId;
+      if (valusMapLayer === 'rail5' && valusSelectedRail5Id) return valusSelectedRail5Id;
+      if (valusMapLayer === 'dev' && valusSelectedDevId) return valusSelectedDevId;
+      if (valusMapLayer === 'tier' && valusSelectedTierId) return valusSelectedTierId;
+      if (valusSelectedAptId) return valusSelectedAptId;
+      if (valusSelectedSchoolId) return valusSelectedSchoolId;
+      return valusMapSelectedSlug || '';
+    }
+
+    function syncFavButtonUi() {
+      var favs = loadValusFavs();
+      var curId = getCurrentFavId();
+      var isFav = Boolean(curId && favs.indexOf(curId) !== -1);
+      var btn = document.getElementById('md-fav-btn');
+      if (btn) {
+        btn.classList.toggle('is-fav', isFav);
+        btn.setAttribute('aria-pressed', isFav ? 'true' : 'false');
+        btn.textContent = isFav ? '♥ 찜됨' : '♡ 찜';
+      }
+      var aptFavCnt = favs.filter(function (id) { return String(id).indexOf('apt_') === 0; }).length;
+      var cntEl = document.getElementById('apt-fav-count');
+      if (cntEl) cntEl.textContent = String(aptFavCnt);
+    }
+
+    function toggleCurrentItemFavorite() {
+      var curId = getCurrentFavId();
+      if (!curId) return;
+      var favs = loadValusFavs();
+      var idx = favs.indexOf(curId);
+      if (idx !== -1) {
+        favs.splice(idx, 1);
+        saveValusFavs(favs);
+        if (typeof showValusToast === 'function') showValusToast('관심 찜 목록에서 해제했습니다.');
+      } else {
+        var maxFav = window.valusIsProUnlocked ? 99 : 3;
+        if (favs.length >= maxFav) {
+          if (typeof showValusToast === 'function') showValusToast('무료는 관심 3곳까지 찜할 수 있어요. PRO 해제 시 무제한 찜이 열립니다.');
+          if (typeof openValusPaywallModal === 'function') openValusPaywallModal('관심 단지 무제한 찜하기 · PRO 전체 해제');
+          return;
+        }
+        favs.push(curId);
+        saveValusFavs(favs);
+        if (typeof showValusToast === 'function') showValusToast('♥ 관심 목록에 저장했습니다 (' + favs.length + (maxFav < 99 ? '/3' : '') + ')');
+      }
+      syncFavButtonUi();
+      if (valusMapLayer === 'apt') {
+        renderLandmarkAptMarkers();
+        renderAptQuickList();
+      } else if (valusMapLayer === 'school') {
+        renderSchoolQuickList();
+      }
+    }
+
+    function getSavedBudgetProfile() {
+      try {
+        var raw = localStorage.getItem('valus_user_finance_profile_v1');
+        if (!raw) return null;
+        var p = JSON.parse(raw);
+        return (p && p.configured) ? p : null;
+      } catch (e) { return null; }
+    }
+
+    function isAptAffordableForUser(ap, prof) {
+      if (!ap || !prof) return false;
+      if (window.ValusCompanion && typeof window.ValusCompanion.evaluateAffordability === 'function') {
+        var ev = window.ValusCompanion.evaluateAffordability(Math.round(Number(ap.price_uk || 0) * 10000), prof);
+        return Boolean(ev && (ev.status === 'pass' || ev.status === 'tight' || (typeof ev.gapMan === 'number' && ev.gapMan >= 0)));
+      }
+      return false;
+    }
+
+    window.addEventListener('valus:profile-changed', function () {
+      if (valusMapLayer === 'apt') {
+        renderLandmarkAptMarkers();
+        renderAptQuickList();
+      }
+    });
+
+    function getFilteredLandmarkApts() {
+      var all = valusLandmarkApts || [];
+      if (valusAptFilter === 'u15') return all.filter(function (a) { return Number(a.price_uk) <= 15; });
+      if (valusAptFilter === 'u25') return all.filter(function (a) { return Number(a.price_uk) <= 25; });
+      if (valusAptFilter === 'o30') return all.filter(function (a) { return Number(a.price_uk) >= 30; });
+      if (valusAptFilter === 'fav') {
+        var favs = loadValusFavs();
+        return all.filter(function (a) { return favs.indexOf(a.id) !== -1; });
+      }
+      if (valusAptFilter === 'budget') {
+        var prof = getSavedBudgetProfile();
+        if (!prof) return all;
+        return all.filter(function (a) { return isAptAffordableForUser(a, prof); });
+      }
+      return all;
+    }
+
+    function setValusAptFilter(key, btn) {
+      if (key === 'budget') {
+        var prof = getSavedBudgetProfile();
+        if (!prof) {
+          if (typeof showValusToast === 'function') {
+            showValusToast('오른쪽 카드의 [내 자금 프로필 · 10초 설정]에 연봉·현금을 먼저 저장해 주세요!');
+          }
+          var openBtn = document.getElementById('vc-open-form-btn');
+          if (openBtn) {
+            openBtn.click();
+            openBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          return;
+        }
+      }
+      valusAptFilter = key || 'all';
+      document.querySelectorAll('#map-apt-controls [data-aptfilter]').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-aptfilter') === valusAptFilter);
+      });
+      renderLandmarkAptMarkers();
+      renderAptQuickList();
+      var list = getFilteredLandmarkApts();
+      if (list.length && !list.some(function (a) { return a.id === valusSelectedAptId; })) {
+        selectLandmarkApt(list[0].id, false);
+      }
+      if (key === 'budget') {
+        if (typeof showValusToast === 'function') {
+          showValusToast(list.length ? ('✓ 내 예산(DSR)으로 가능한 대장 아파트 ' + list.length + '곳을 표시했습니다.') : '현재 입력된 예산 기준 가능한 대장 아파트가 없어요. 조건을 조정해 보세요.');
+        }
+      }
+    }
+
+    (function bindFavNameObserver() {
+      if (typeof MutationObserver !== 'function') return;
+      window.addEventListener('DOMContentLoaded', function () {
+        var el = document.getElementById('md-name');
+        if (!el) return;
+        new MutationObserver(function () { syncFavButtonUi(); }).observe(el, { childList: true, characterData: true, subtree: true });
+        syncFavButtonUi();
+      });
+    })();
 
     function toggleLandmarkAptOverlay() {
       valusAptVisible = !valusAptVisible;
@@ -12172,7 +12529,8 @@
       valusAptMarkers = [];
       if (!valusAptVisible || !valusMapInst || typeof maplibregl === 'undefined') return;
 
-      valusLandmarkApts.forEach(function (ap) {
+      var aptSource = (valusMapLayer === 'apt') ? getFilteredLandmarkApts() : valusLandmarkApts;
+      aptSource.forEach(function (ap) {
         var tierCls = ap.price_uk >= 30 ? 'tier-top' : (ap.price_uk < 15 ? 'tier-mid' : '');
         if (ap.id === valusSelectedAptId) tierCls += ' apt-selected';
 
@@ -12804,16 +13162,26 @@
       var listEl = document.getElementById('map-quick-list');
       if (!listEl) return;
       var isPro = Boolean(valusMainProVault && valusMainProVault.map_pro_intel);
-      listEl.innerHTML = (valusLandmarkApts || []).map(function (ap) {
+      var favs = loadValusFavs();
+      var prof = getSavedBudgetProfile();
+      var items = getFilteredLandmarkApts();
+      if (!items.length) {
+        listEl.innerHTML = '<div style="grid-column:1/-1; padding:18px; text-align:center; background:#ffffff; border-radius:16px; border:1px solid rgba(15,23,42,0.08); font-size:0.84rem; color:#6b7684;">선택한 필터에 해당하는 단지가 아직 없어요. <button type="button" style="border:0;background:transparent;color:#3182f6;font-weight:800;cursor:pointer;text-decoration:underline;" onclick="setValusAptFilter(\'all\')">전체 15곳 보기</button></div>';
+        return;
+      }
+      listEl.innerHTML = items.map(function (ap) {
         var act = ap.id === valusSelectedAptId ? ' active' : '';
         var full = getLandmarkAptProData(ap);
+        var isFav = favs.indexOf(ap.id) !== -1;
+        var okTag = (prof && isAptAffordableForUser(ap, prof)) ? '<span class="map-list-ok-tag">✓ 가능</span>' : '';
+        var favDot = isFav ? '<span class="map-list-fav-dot" aria-label="찜함">♥</span>' : '';
         var badge = ap.is_free_sample
           ? '<span class="map-list-margin pos">무료 · ' + escapeHtml(Number(ap.price_uk).toFixed(1)) + '억</span>'
           : (isPro ? '<span class="map-list-margin pos">' + escapeHtml(Number(ap.price_uk).toFixed(1)) + '억</span>' : '<span class="map-list-margin pro-lock">🔒 PRO · ' + escapeHtml(Number(ap.price_uk).toFixed(1)) + '억</span>');
         var subText = full ? (escapeHtml(ap.region) + ' · ' + escapeHtml(ap.pyeong) + '평 · ' + fmt(full.units) + '세대') : (escapeHtml(ap.region) + ' · ' + escapeHtml(ap.pyeong) + '평 · PRO 상세');
         return '<button type="button" class="map-list-item' + act + '" onclick="selectLandmarkApt(\'' + escapeHtml(ap.id) + '\', true)">' +
-          '<div class="map-list-top"><span class="map-list-name">' + escapeHtml(ap.name) + '</span>' + badge + '</div>' +
-          '<div class="map-list-sub">' + subText + '</div>' +
+          '<div class="map-list-top"><span class="map-list-name">' + favDot + escapeHtml(ap.name) + '</span>' + badge + '</div>' +
+          '<div class="map-list-sub">' + okTag + (okTag ? ' ' : '') + subText + '</div>' +
         '</button>';
       }).join('');
     }
@@ -12845,9 +13213,11 @@
         b.setAttribute('aria-selected', act ? 'true' : 'false');
       });
       var cyCtrl = document.getElementById('map-cheongyak-controls');
+      var aptCtrl = document.getElementById('map-apt-controls');
       var mapTb = document.getElementById('map-toolbar');
       if (cyCtrl) cyCtrl.style.display = valusMapLayer === 'cheongyak' ? 'flex' : 'none';
-      if (mapTb) mapTb.style.display = valusMapLayer === 'cheongyak' ? 'flex' : 'none';
+      if (aptCtrl) aptCtrl.style.display = valusMapLayer === 'apt' ? 'flex' : 'none';
+      if (mapTb) mapTb.style.display = (valusMapLayer === 'cheongyak' || valusMapLayer === 'apt') ? 'flex' : 'none';
 
       // v15.0 목적별 탭 스마트 프리셋 — 탭 선택만으로 딱 필요한 레이어만 깔끔하게 자동 구성
       if (valusMapLayer === 'apt') {
