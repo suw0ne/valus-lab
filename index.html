@@ -12002,9 +12002,9 @@
       if (!listEl) return;
       listEl.innerHTML = (valusLandmarkApts || []).map(function (ap) {
         var act = ap.id === valusSelectedAptId ? ' active' : '';
-        return '<button type="button" class="map-qcard' + act + '" onclick="selectLandmarkApt(\'' + escapeHtml(ap.id) + '\', true)">' +
-          '<div class="map-qcard-top"><span class="map-qcard-name">' + escapeHtml(ap.name) + '</span><span class="map-qcard-val">' + escapeHtml(Number(ap.price_uk).toFixed(1)) + '억</span></div>' +
-          '<div class="map-qcard-sub">' + escapeHtml(ap.region) + ' · ' + escapeHtml(ap.pyeong) + '평 · ' + fmt(ap.units) + '세대</div>' +
+        return '<button type="button" class="map-list-item' + act + '" onclick="selectLandmarkApt(\'' + escapeHtml(ap.id) + '\', true)">' +
+          '<div class="map-list-top"><span class="map-list-name">' + escapeHtml(ap.name) + '</span><span class="map-list-margin pos">' + escapeHtml(Number(ap.price_uk).toFixed(1)) + '억</span></div>' +
+          '<div class="map-list-sub">' + escapeHtml(ap.region) + ' · ' + escapeHtml(ap.pyeong) + '평 · ' + fmt(ap.units) + '세대</div>' +
         '</button>';
       }).join('');
     }
@@ -12014,9 +12014,9 @@
       if (!listEl) return;
       listEl.innerHTML = (valusSchoolDistricts || []).map(function (s) {
         var act = s.id === valusSelectedSchoolId ? ' active' : '';
-        return '<button type="button" class="map-qcard' + act + '" onclick="selectSchoolDistrict(\'' + escapeHtml(s.id) + '\', true)">' +
-          '<div class="map-qcard-top"><span class="map-qcard-name">🎓 ' + escapeHtml(s.name) + '</span><span class="map-qcard-val">' + escapeHtml(s.grade) + '급</span></div>' +
-          '<div class="map-qcard-sub">' + escapeHtml(s.region) + ' · 기준 ' + escapeHtml(Number(s.benchmark_uk).toFixed(1)) + '억</div>' +
+        return '<button type="button" class="map-list-item' + act + '" onclick="selectSchoolDistrict(\'' + escapeHtml(s.id) + '\', true)">' +
+          '<div class="map-list-top"><span class="map-list-name">🎓 ' + escapeHtml(s.name) + '</span><span class="map-list-margin pos">' + escapeHtml(s.grade) + '급</span></div>' +
+          '<div class="map-list-sub">' + escapeHtml(s.region) + ' · 기준 ' + escapeHtml(Number(s.benchmark_uk).toFixed(1)) + '억</div>' +
         '</button>';
       }).join('');
     }
