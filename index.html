@@ -1918,6 +1918,287 @@
       }
       .xlsx-modal { transform: none; }
     }
+
+    /* 슬라이드 3: VALUS MACRO 글로벌 경제·비트코인·미국·한국·달러 전 분야 리서치 보드 */
+    .macro-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 960px) {
+      .macro-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .macro-kpi-grid { grid-template-columns: 1fr; }
+    }
+    .macro-kpi-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .macro-kpi-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--ink-on-dark-muted);
+    }
+    .macro-kpi-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .macro-kpi-sub {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      line-height: 1.45;
+    }
+    .macro-delta-up { color: #6ee7b7; font-weight: 700; }
+    .macro-delta-dn { color: #fca5a5; font-weight: 700; }
+
+    .macro-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .macro-tab-btn {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-dark);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--ink-on-dark-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+    }
+    .macro-tab-btn.active {
+      background: #ffffff;
+      border-color: #ffffff;
+      color: var(--bg-navy);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .macro-tab-btn:hover:not(.active) {
+        background: rgba(255, 255, 255, 0.14);
+        color: #ffffff;
+      }
+    }
+
+    .macro-overview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 860px) {
+      .macro-overview-grid { grid-template-columns: 1fr; }
+    }
+    .macro-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-dark);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .macro-card-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: #e7c888;
+      margin-bottom: 6px;
+    }
+    .macro-card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    .macro-card-stance {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(96, 165, 250, 0.14);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      color: #bfdbfe;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .macro-card p {
+      font-size: var(--text-sm);
+      color: var(--ink-on-dark-muted);
+      line-height: 1.62;
+    }
+    .macro-mini-scenarios {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-dark);
+    }
+    .macro-mini-row {
+      font-size: 0.8125rem;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+    .macro-badge-bull { color: #6ee7b7; font-weight: 800; }
+    .macro-badge-base { color: #93c5fd; font-weight: 800; }
+    .macro-badge-bear { color: #fca5a5; font-weight: 800; }
+    .macro-card-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-dark);
+    }
+    .macro-detail-btn {
+      appearance: none;
+      background: #ffffff;
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.8125rem;
+      font-weight: 800;
+      color: var(--bg-navy);
+      cursor: pointer;
+    }
+    .macro-tool-link {
+      appearance: none;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      cursor: pointer;
+    }
+
+    /* 개별 경제 분야 심층 뷰 (3대 시나리오 + 체크 지표 + 최신 뉴스) */
+    .macro-detail-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .macro-detail-hero {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-dark);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .macro-watch-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .macro-watch-chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+    .macro-scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 900px) {
+      .macro-scenario-grid { grid-template-columns: 1fr; }
+    }
+    .macro-scen-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-dark);
+      border-top-width: 3px;
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .macro-scen-card.bull { border-top-color: #10b981; }
+    .macro-scen-card.base { border-top-color: #60a5fa; }
+    .macro-scen-card.bear { border-top-color: #f87171; }
+    .macro-scen-card h4 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .macro-scen-trigger {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.45);
+      padding: 9px 11px;
+      border-radius: 8px;
+      line-height: 1.5;
+    }
+    .macro-scen-outlook {
+      font-size: var(--text-sm);
+      color: var(--ink-on-dark-muted);
+      line-height: 1.6;
+    }
+    .macro-news-panel {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-dark);
+      border-radius: 16px;
+      padding: 20px 22px;
+    }
+    .macro-news-panel h4 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+    .macro-news-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 780px) {
+      .macro-news-list { grid-template-columns: 1fr; }
+    }
+    .macro-news-item {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .macro-news-title {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.5;
+      margin-bottom: 4px;
+    }
+    .macro-news-meta {
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+    .macro-disclaimer {
+      margin-top: 22px;
+      font-size: 0.78rem;
+      color: #94a3b8;
+      line-height: 1.6;
+      border-top: 1px solid var(--border-dark);
+      padding-top: 14px;
+    }
   </style>
 </head>
 <body>
@@ -1941,6 +2222,7 @@
         <ul class="nav-links">
           <li><a href="#slide-cover" data-slide-link="slide-cover">소개</a></li>
           <li><a href="#slide-brief" data-slide-link="slide-brief">브리핑</a></li>
+          <li><a href="#slide-macro" data-slide-link="slide-macro">경제·거시</a></li>
           <li><a href="#slide-simulator" data-slide-link="slide-simulator">시뮬레이터</a></li>
           <li><a href="#slide-methodology" data-slide-link="slide-methodology">분석 기준</a></li>
           <li><a href="#slide-toolkits" data-slide-link="slide-toolkits">엑셀 툴킷</a></li>
@@ -2092,11 +2374,76 @@
       </div>
     </section>
 
-    <!-- 슬라이드 3: 6대 인터랙티브 금융·청약 시뮬레이터 -->
+    <!-- 슬라이드 3: VALUS MACRO 글로벌 경제 · 비트코인 · 미국 · 한국 · 달러 방향성 허브 -->
+    <section id="slide-macro" class="slide slide-navy" data-slide-title="경제·거시">
+      <div class="slide-inner">
+        <div class="slide-head reveal">
+          <div class="chapter-kicker">02 / VALUS MACRO · GLOBAL ECONOMY</div>
+          <h2>비트코인·미국·한국·달러 전 분야 거시 방향성 브리핑</h2>
+          <p>예언이나 매수 권유 없이 글로벌 유동성·금리·환율·물가 핵심 지표 기반 3대 시나리오(상방 · 중립 · 하방 리스크)와 최신 경제 뉴스를 한 화면에서 점검합니다.</p>
+        </div>
+
+        <div class="macro-kpi-grid reveal" id="macro-kpi-grid" aria-label="주요 거시 참고 지표">
+          <div class="macro-kpi-card">
+            <span class="macro-kpi-label">원 / 달러 환율 (USD/KRW)</span>
+            <span class="macro-kpi-val" id="mk-usdkrw">-</span>
+            <span class="macro-kpi-sub" id="mk-usdkrw-sub">공개 환율 피드 자동 동기화</span>
+          </div>
+          <div class="macro-kpi-card">
+            <span class="macro-kpi-label">비트코인 (BTC / USD)</span>
+            <span class="macro-kpi-val" id="mk-btcusd">-</span>
+            <span class="macro-kpi-sub" id="mk-btcusd-sub">CoinGecko 공개 시세 기준</span>
+          </div>
+          <div class="macro-kpi-card">
+            <span class="macro-kpi-label">엔 / 원 · 유로 / 원 참고</span>
+            <span class="macro-kpi-val" id="mk-jpykrw">-</span>
+            <span class="macro-kpi-sub" id="mk-jpykrw-sub">100엔 기준 · 주요 통화 점검</span>
+          </div>
+          <div class="macro-kpi-card">
+            <span class="macro-kpi-label">거시 리서치 커버리지</span>
+            <span class="macro-kpi-val">4대 경제 전 분야</span>
+            <span class="macro-kpi-sub" id="mk-updated">비트코인 · 미국 · 한국 · 달러/원자재</span>
+          </div>
+        </div>
+
+        <div class="macro-tabs reveal" role="tablist" aria-label="경제 분야 선택">
+          <button type="button" class="macro-tab-btn active" role="tab" aria-selected="true" data-sector="all" onclick="setMacroSector('all', this)">전체 경제 대시보드</button>
+          <button type="button" class="macro-tab-btn" role="tab" aria-selected="false" data-sector="btc" onclick="setMacroSector('btc', this)">비트코인 방향성</button>
+          <button type="button" class="macro-tab-btn" role="tab" aria-selected="false" data-sector="us" onclick="setMacroSector('us', this)">미국 경제·연준·증시</button>
+          <button type="button" class="macro-tab-btn" role="tab" aria-selected="false" data-sector="kr" onclick="setMacroSector('kr', this)">한국 경제·기준금리</button>
+          <button type="button" class="macro-tab-btn" role="tab" aria-selected="false" data-sector="fx" onclick="setMacroSector('fx', this)">달러·환율·금·원자재</button>
+        </div>
+
+        <div id="macro-stage" class="reveal" aria-live="polite">
+          <div class="macro-overview-grid">
+            <article class="macro-card">
+              <div>
+                <div class="macro-card-kicker">DIGITAL ASSET &amp; LIQUIDITY</div>
+                <h3>비트코인 · 디지털자산 방향성</h3>
+                <p>미국 현물 ETF 기관 순유입, 글로벌 M2 유동성, 달러인덱스(DXY) 연동 3대 시나리오를 로딩 중입니다.</p>
+              </div>
+            </article>
+            <article class="macro-card">
+              <div>
+                <div class="macro-card-kicker">US &amp; KOREA MACRO · FX</div>
+                <h3>미국·한국 경제 · 달러 · 금·원자재</h3>
+                <p>연준·한국은행 금리 경로, 원/달러 환율, 국제 금·유가 분기 지표를 로딩 중입니다.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <p class="macro-disclaimer" id="macro-disclaimer">
+          ※ 본 경제·거시 브리핑은 공개 지표와 보도 헤드라인 기반의 객관적 시나리오 정리이며, 특정 가상자산·주식·통화·금융상품의 매수·매도 권유나 수익 보장이 아닙니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- 슬라이드 4: 6대 인터랙티브 금융·청약 시뮬레이터 -->
     <section id="slide-simulator" class="slide slide-paper" data-slide-title="시뮬레이터">
       <div class="slide-inner">
         <div class="slide-head reveal">
-          <div class="chapter-kicker">02 / FINANCIAL SIMULATOR</div>
+          <div class="chapter-kicker">03 / FINANCIAL SIMULATOR</div>
           <h2>내 조건에 맞는 자금과 세금을 바로 시뮬레이션하세요</h2>
           <p>모든 입력값은 사용자 브라우저 내부에서만 계산되며 외부 서버로 전송하거나 저장하지 않습니다.</p>
         </div>
@@ -2672,7 +3019,7 @@
     <section id="slide-methodology" class="slide slide-stone" data-slide-title="분석 기준">
       <div class="slide-inner">
         <div class="slide-head reveal">
-          <div class="chapter-kicker">03 / METHODOLOGY</div>
+          <div class="chapter-kicker">04 / METHODOLOGY</div>
           <h2>2026년 제도 기준과 계산 공식을 투명하게 공개합니다</h2>
           <p>임장 전 예산 검토와 연말정산 점검에 바로 적용할 수 있도록 수도권 대출·세법 기준을 그대로 반영했습니다.</p>
         </div>
@@ -4155,6 +4502,141 @@
             const trustEl = document.getElementById('trust-brief-count');
             if (trustEl) trustEl.textContent = data.items.length + '편';
             renderBriefings();
+          }
+        })
+        .catch(function () {});
+    })();
+
+    // VALUS MACRO 글로벌 경제·비트코인·미국·한국·달러 방향성 허브 로더 (macro_pulse.json 연동)
+    let macroData = null;
+    let macroActiveSector = 'all';
+
+    function setMacroSector(sectorId, btn) {
+      macroActiveSector = sectorId || 'all';
+      document.querySelectorAll('.macro-tab-btn').forEach(function (b) {
+        const isAct = btn ? (b === btn) : (b.getAttribute('data-sector') === macroActiveSector);
+        b.classList.toggle('active', isAct);
+        b.setAttribute('aria-selected', isAct ? 'true' : 'false');
+      });
+      renderMacroStage();
+    }
+
+    function renderMacroSnapshots(snap, updatedAt) {
+      if (!snap) return;
+      const usdEl = document.getElementById('mk-usdkrw');
+      const usdSub = document.getElementById('mk-usdkrw-sub');
+      const btcEl = document.getElementById('mk-btcusd');
+      const btcSub = document.getElementById('mk-btcusd-sub');
+      const jpyEl = document.getElementById('mk-jpykrw');
+      const jpySub = document.getElementById('mk-jpykrw-sub');
+      const updEl = document.getElementById('mk-updated');
+
+      if (usdEl && snap.usd_krw) usdEl.textContent = Number(snap.usd_krw).toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '원';
+      if (usdSub && snap.eur_krw) usdSub.textContent = '유로/원 ' + Number(snap.eur_krw).toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '원 · ' + (snap.fx_source || '공개 환율');
+      if (btcEl && snap.btc_usd) btcEl.textContent = '$' + Number(snap.btc_usd).toLocaleString('ko-KR');
+      if (btcSub && snap.btc_krw) {
+        const ch = snap.btc_change_24h;
+        const chHtml = (typeof ch === 'number')
+          ? ' · 24h <span class="' + (ch >= 0 ? 'macro-delta-up' : 'macro-delta-dn') + '">' + (ch >= 0 ? '+' : '') + ch.toFixed(2) + '%</span>'
+          : '';
+        btcSub.innerHTML = '원화 약 ' + Math.round(snap.btc_krw / 10000).toLocaleString('ko-KR') + '만원' + chHtml;
+      }
+      if (jpyEl && snap.jpy100_krw) jpyEl.textContent = Number(snap.jpy100_krw).toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '원';
+      if (jpySub) jpySub.textContent = '100엔 기준 · 엔/원 및 달러 동시 추적';
+      if (updEl && updatedAt) updEl.textContent = '기준시각 ' + updatedAt + ' (정치·매수권유 0%)';
+    }
+
+    function renderMacroStage() {
+      const stage = document.getElementById('macro-stage');
+      if (!stage || !macroData || !Array.isArray(macroData.sectors)) return;
+      const sectors = macroData.sectors;
+
+      if (macroActiveSector === 'all') {
+        stage.innerHTML = '<div class="macro-overview-grid">' + sectors.map(function (sec) {
+          const s0 = sec.scenarios[0] || {};
+          const s2 = sec.scenarios[2] || {};
+          const toolId = resolveTabId(sec.related_tool) || 'dsr';
+          return '<article class="macro-card">' +
+            '<div>' +
+              '<div class="macro-card-kicker">' + escapeHtml(sec.kicker) + '</div>' +
+              '<h3>' + escapeHtml(sec.name) + '</h3>' +
+              '<div class="macro-card-stance">' + escapeHtml(sec.stance) + '</div>' +
+              '<p>' + escapeHtml(sec.summary) + '</p>' +
+              '<div class="macro-mini-scenarios">' +
+                '<div class="macro-mini-row"><span class="macro-badge-bull">▲ 상방 조건:</span> ' + escapeHtml(s0.trigger || '') + '</div>' +
+                '<div class="macro-mini-row"><span class="macro-badge-bear">▼ 하방 리스크:</span> ' + escapeHtml(s2.trigger || '') + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="macro-card-foot">' +
+              '<button type="button" class="macro-detail-btn" onclick="setMacroSector(\'' + escapeHtml(sec.id) + '\')">3대 시나리오·뉴스 상세 →</button>' +
+              '<button type="button" class="macro-tool-link" onclick="jumpToSimulator(\'' + toolId + '\')">' + escapeHtml(sec.related_tool_label || '시뮬레이터') + '</button>' +
+            '</div>' +
+          '</article>';
+        }).join('') + '</div>';
+        return;
+      }
+
+      const sec = sectors.find(function (x) { return x.id === macroActiveSector; }) || sectors[0];
+      if (!sec) return;
+      const toolId = resolveTabId(sec.related_tool) || 'dsr';
+      const chipsHtml = (sec.watch_metrics || []).map(function (m) {
+        return '<span class="macro-watch-chip">핵심 지표 · ' + escapeHtml(m) + '</span>';
+      }).join('');
+
+      const scenHtml = (sec.scenarios || []).map(function (sc) {
+        const cls = sc.type === 'bull' ? 'bull' : (sc.type === 'bear' ? 'bear' : 'base');
+        const tagCls = sc.type === 'bull' ? 'macro-badge-bull' : (sc.type === 'bear' ? 'macro-badge-bear' : 'macro-badge-base');
+        const arrow = sc.type === 'bull' ? '▲ ' : (sc.type === 'bear' ? '▼ ' : '◆ ');
+        return '<article class="macro-scen-card ' + cls + '">' +
+          '<h4><span class="' + tagCls + '">' + arrow + '</span>' + escapeHtml(sc.label) + '</h4>' +
+          '<div class="macro-scen-trigger"><strong>분기 트리거:</strong> ' + escapeHtml(sc.trigger) + '</div>' +
+          '<p class="macro-scen-outlook">' + escapeHtml(sc.outlook) + '</p>' +
+        '</article>';
+      }).join('');
+
+      const newsArr = sec.news || [];
+      const newsHtml = newsArr.length
+        ? '<ul class="macro-news-list">' + newsArr.map(function (n) {
+            return '<li class="macro-news-item">' +
+              '<div class="macro-news-title">' + escapeHtml(n.headline) + '</div>' +
+              '<div class="macro-news-meta">' + escapeHtml(n.source) + ' · ' + escapeHtml(n.date) + '</div>' +
+            '</li>';
+          }).join('') + '</ul>'
+        : '<p style="font-size:0.85rem;color:#94a3b8;">최신 헤드라인을 수집 중입니다.</p>';
+
+      stage.innerHTML =
+        '<div class="macro-detail-wrap">' +
+          '<div class="macro-detail-hero">' +
+            '<div class="macro-card-kicker">' + escapeHtml(sec.kicker) + '</div>' +
+            '<h3 style="font-size:1.35rem;font-weight:800;color:#ffffff;margin-bottom:8px;">' + escapeHtml(sec.name) + '</h3>' +
+            '<div class="macro-card-stance">' + escapeHtml(sec.stance) + '</div>' +
+            '<p style="font-size:0.95rem;color:#cbd5e1;line-height:1.65;">' + escapeHtml(sec.summary) + '</p>' +
+            '<div class="macro-watch-chips">' + chipsHtml + '</div>' +
+          '</div>' +
+          '<div class="macro-scenario-grid">' + scenHtml + '</div>' +
+          '<div class="macro-news-panel">' +
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">' +
+              '<h4 style="margin:0;">최신 ' + escapeHtml(sec.name) + ' 핵심 헤드라인 (정치 0%)</h4>' +
+              '<button type="button" class="macro-detail-btn" onclick="jumpToSimulator(\'' + toolId + '\')">' + escapeHtml(sec.related_tool_label || '시뮬레이터 검증') + ' →</button>' +
+            '</div>' +
+            newsHtml +
+          '</div>' +
+        '</div>';
+    }
+
+    (function loadMacroPulse() {
+      if (typeof fetch !== 'function') return;
+      fetch('./macro_pulse.json', { cache: 'no-cache' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (data && Array.isArray(data.sectors) && data.sectors.length) {
+            macroData = data;
+            renderMacroSnapshots(data.snapshots, data.updated_at);
+            if (data.disclaimer) {
+              const discEl = document.getElementById('macro-disclaimer');
+              if (discEl) discEl.textContent = '※ ' + data.disclaimer;
+            }
+            renderMacroStage();
           }
         })
         .catch(function () {});
