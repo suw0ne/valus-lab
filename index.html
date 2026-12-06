@@ -6336,12 +6336,546 @@
       }
     }
     @media (max-width: 640px) {
-      .slide-map-compact { padding-top: 60px !important; }
       .map-layer-slim { padding: 8px 10px !important; gap: 6px; }
       #slide-map .map-toolbar { margin-bottom: 8px !important; }
-      #slide-map .map-canvas-shell { height: 54vh !important; min-height: 360px !important; }
       .home-pro-slim-banner { padding: 12px 14px; }
       .hps-sub { font-size: 0.72rem; }
+    }
+    /* =========================================================================
+     * v30.0 호갱노노급 풀뷰포트 지도 스튜디오 (Edge-to-Edge Map + Left Sidebar + Right Dock)
+     * ========================================================================= */
+    #slide-map.slide-map-compact {
+      padding: 56px 0 0 !important;
+      min-height: 0 !important;
+      background: #e5e8eb !important;
+    }
+    #slide-map.slide-map-compact > .slide-inner {
+      width: 100% !important;
+      max-width: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .hgn-studio {
+      position: relative;
+      display: flex;
+      width: 100%;
+      height: calc(100dvh - 98px);
+      min-height: 580px;
+      background: #eef1f5;
+      overflow: hidden;
+    }
+    .hgn-sidebar {
+      position: relative;
+      z-index: 20;
+      width: 392px;
+      flex: 0 0 392px;
+      height: 100%;
+      background: #ffffff;
+      border-right: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 4px 0 24px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      transition: width 0.22s var(--ease-drawer), flex-basis 0.22s var(--ease-drawer), transform 0.24s var(--ease-drawer);
+    }
+    .hgn-studio.is-collapsed .hgn-sidebar {
+      width: 0;
+      flex-basis: 0;
+      overflow: hidden;
+      border-right: 0;
+      box-shadow: none;
+    }
+    .hgn-collapse-btn {
+      position: absolute;
+      top: 50%;
+      left: 392px;
+      transform: translateY(-50%);
+      z-index: 25;
+      width: 24px;
+      height: 54px;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      border-left: 0;
+      border-radius: 0 10px 10px 0;
+      background: #ffffff;
+      color: #4e5968;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 4px 0 12px rgba(15, 23, 42, 0.08);
+      transition: left 0.22s var(--ease-drawer), background 0.15s ease, color 0.15s ease;
+    }
+    .hgn-collapse-btn:hover { background: #f2f4f6; color: #191f28; }
+    .hgn-studio.is-collapsed .hgn-collapse-btn { left: 0; }
+    .hgn-sidebar-top {
+      flex: 0 0 auto;
+      padding: 12px 14px 10px;
+      border-bottom: 1px solid #f2f4f6;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .hgn-mobile-drawer-head {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 4px;
+    }
+    .hgn-mobile-back-btn {
+      appearance: none;
+      border: 0;
+      background: #f2f4f6;
+      color: #191f28;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .hgn-sidebar .map-search-row {
+      flex: none !important;
+      width: 100% !important;
+      gap: 6px;
+    }
+    .hgn-sidebar .map-search-input {
+      background: #f2f4f6 !important;
+      border: 1px solid transparent !important;
+      border-radius: 12px !important;
+      font-size: 0.84rem !important;
+      padding: 9px 12px 9px 34px !important;
+    }
+    .hgn-sidebar .map-search-input:focus {
+      background: #ffffff !important;
+      border-color: #3182f6 !important;
+      box-shadow: 0 0 0 3px rgba(49, 130, 246, 0.12) !important;
+    }
+    .hgn-sidebar .map-layer-tabs {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 4px !important;
+      padding: 3px !important;
+      background: #f2f4f6 !important;
+      border-radius: 12px !important;
+      overflow: visible !important;
+    }
+    .hgn-sidebar .map-layer-tab {
+      padding: 7px 4px !important;
+      font-size: 0.76rem !important;
+      font-weight: 700 !important;
+      border-radius: 9px !important;
+      text-align: center;
+      justify-content: center;
+    }
+    .hgn-sidebar .map-toolbar {
+      margin: 0 !important;
+      padding: 0 !important;
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+    .hgn-sidebar .map-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+    .hgn-sidebar .map-chip {
+      padding: 5px 9px !important;
+      font-size: 0.74rem !important;
+      min-height: 28px !important;
+    }
+    .hgn-pane-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 14px;
+      background: #f9fafb;
+      border-bottom: 1px solid #eef1f4;
+      flex: 0 0 auto;
+    }
+    .hgn-pane-seg {
+      display: inline-flex;
+      background: #e9edf2;
+      border-radius: 9px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .hgn-pane-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: #4e5968;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .hgn-pane-btn.active {
+      background: #ffffff;
+      color: #191f28;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+    }
+    .hgn-sort-select {
+      appearance: none;
+      border: 1px solid #d1d6db;
+      background: #ffffff;
+      color: #333d4b;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hgn-sidebar-scroll {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 12px 14px 24px;
+      background: #f9fafb;
+    }
+    .hgn-sidebar-scroll::-webkit-scrollbar { width: 5px; }
+    .hgn-sidebar-scroll::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.25); border-radius: 99px; }
+    .hgn-sidebar-scroll .map-quick-list {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 8px !important;
+      margin: 0 !important;
+      grid-template-columns: none !important;
+    }
+    .hgn-sidebar-scroll .map-detail-card {
+      position: static !important;
+      max-height: none !important;
+      overflow: visible !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      background: transparent !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    .hgn-detail-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 0;
+      background: transparent;
+      color: #3182f6;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0 0 10px;
+      cursor: pointer;
+    }
+    .hgn-detail-back:hover { text-decoration: underline; }
+    .hgn-map-stage {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 100%;
+    }
+    #slide-map .hgn-map-stage .map-canvas-shell {
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 100% !important;
+      border-radius: 0 !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+    #slide-map .hgn-map-stage #valus-leaflet-map {
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 100% !important;
+    }
+    #slide-map .hgn-map-stage .map-hud-bottom-left {
+      bottom: 48px !important;
+      left: 10px !important;
+    }
+    .hgn-top-float {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 64px;
+      z-index: 12;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .hgn-top-float > * { pointer-events: auto; }
+    .hgn-top-float .map-hud-top-left {
+      position: static !important;
+      max-width: 100% !important;
+      padding: 0 !important;
+    }
+    .hgn-price-seg {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      border-radius: 999px;
+      padding: 3px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
+      gap: 2px;
+    }
+    .hgn-price-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: #4e5968;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .hgn-price-btn.active {
+      background: #191f28;
+      color: #ffffff;
+    }
+    .hgn-price-btn[data-pmode="jeonse"].active { background: #0d9488; }
+    .hgn-price-btn[data-pmode="pyeong"].active { background: #4f46e5; }
+    /* 호갱노노 시그니처 우측 세로 도구 독 */
+    .hgn-right-dock {
+      position: absolute;
+      top: 108px;
+      right: 10px;
+      z-index: 14;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .hgn-dock-btn {
+      width: 46px;
+      min-height: 44px;
+      padding: 5px 2px;
+      border-radius: 12px;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      color: #333d4b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.1);
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+    .hgn-dock-btn:hover { background: #f2f4f6; }
+    .hgn-dock-btn.is-on {
+      background: #3182f6;
+      border-color: #1b64da;
+      color: #ffffff;
+    }
+    .hgn-dock-btn.is-measuring {
+      background: #f04452;
+      border-color: #d92d3a;
+      color: #ffffff;
+    }
+    .hgn-dock-ico { font-size: 0.92rem; line-height: 1; }
+    .hgn-dock-lbl { font-size: 0.62rem; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; }
+    /* 거리재기 플로팅 결과 HUD */
+    .hgn-measure-hud {
+      position: absolute;
+      bottom: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 16;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(25, 31, 40, 0.94);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.25);
+      max-width: calc(100% - 24px);
+      white-space: nowrap;
+    }
+    .hgn-measure-hud[hidden] { display: none !important; }
+    .hgn-measure-act {
+      border: 0;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+    .hgn-measure-act.done { background: #3182f6; }
+    /* 전세/평당가 마커 컬러 분기 */
+    .valus-apt-pin.mode-jeonse { border-color: #0d9488 !important; }
+    .valus-apt-pin.mode-jeonse .valus-apt-price { background: #0d9488 !important; }
+    .valus-apt-pin.mode-jeonse::after { border-top-color: #0d9488 !important; }
+    .valus-apt-pin.mode-pyeong { border-color: #4f46e5 !important; }
+    .valus-apt-pin.mode-pyeong .valus-apt-price { background: #4f46e5 !important; }
+    .valus-apt-pin.mode-pyeong::after { border-top-color: #4f46e5 !important; }
+    /* 모바일 전용 플로팅 상단바 (지도가 100% 풀화면 유지) */
+    .hgn-mobile-float-bar {
+      display: none;
+    }
+    .hgn-map-stage .map-subway-bar {
+      position: absolute;
+      left: 12px;
+      right: 68px;
+      bottom: 54px;
+      z-index: 15;
+      margin: 0 !important;
+      max-height: 112px;
+      overflow-y: auto;
+      background: rgba(255, 255, 255, 0.96) !important;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+    }
+    .hgn-map-stage .map-hud-bottom-right { display: none !important; }
+    .hgn-map-stage .map-layer-popover {
+      right: 64px !important;
+      bottom: 18px !important;
+    }
+    @media (max-width: 900px) {
+      #slide-map.slide-map-compact { padding: 52px 0 0 !important; }
+      .hgn-studio {
+        height: calc(100dvh - 158px);
+        min-height: 460px;
+      }
+      .hgn-collapse-btn { display: none !important; }
+      .hgn-sidebar {
+        position: fixed !important;
+        inset: 92px 0 60px 0;
+        width: 100% !important;
+        flex: none !important;
+        height: auto !important;
+        z-index: 55;
+        transform: translateY(104%);
+        border-right: 0;
+        box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.16);
+      }
+      .hgn-sidebar.is-mobile-open {
+        transform: translateY(0);
+      }
+      .hgn-mobile-drawer-head { display: flex; }
+      .hgn-mobile-float-bar {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        right: 8px;
+        z-index: 14;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        pointer-events: none;
+      }
+      .hgn-mobile-float-bar > * { pointer-events: auto; }
+      .hgn-mf-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .hgn-mf-search-btn {
+        flex: 1 1 auto;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 11px;
+        border-radius: 11px;
+        border: 1px solid rgba(15, 23, 42, 0.1);
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(10px);
+        color: #6b7684;
+        font-size: 0.78rem;
+        font-weight: 600;
+        text-align: left;
+        box-shadow: 0 3px 12px rgba(15, 23, 42, 0.1);
+        cursor: pointer;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .hgn-mf-list-btn {
+        flex: 0 0 auto;
+        padding: 8px 11px;
+        border-radius: 11px;
+        border: 0;
+        background: #191f28;
+        color: #ffffff;
+        font-size: 0.76rem;
+        font-weight: 800;
+        box-shadow: 0 3px 12px rgba(15, 23, 42, 0.16);
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .hgn-mf-chips {
+        display: flex;
+        gap: 4px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-bottom: 1px;
+      }
+      .hgn-mf-chips::-webkit-scrollbar { display: none; }
+      .hgn-mf-chip {
+        flex: 0 0 auto;
+        padding: 5px 9px;
+        border-radius: 999px;
+        border: 1px solid rgba(15, 23, 42, 0.1);
+        background: rgba(255, 255, 255, 0.95);
+        color: #333d4b;
+        font-size: 0.72rem;
+        font-weight: 800;
+        cursor: pointer;
+        white-space: nowrap;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+      }
+      .hgn-mf-chip.active {
+        background: #3182f6;
+        border-color: #1b64da;
+        color: #ffffff;
+      }
+      .hgn-top-float {
+        top: 78px;
+        left: 8px;
+        right: 54px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        gap: 5px;
+      }
+      .hgn-top-float::-webkit-scrollbar { display: none; }
+      .hgn-top-float .map-hud-pill {
+        padding: 4px 9px !important;
+        font-size: 0.7rem !important;
+      }
+      .hgn-price-seg { padding: 2px; flex: 0 0 auto; }
+      .hgn-price-btn { padding: 4px 8px; font-size: 0.68rem; }
+      .hgn-right-dock {
+        top: 112px;
+        right: 8px;
+        gap: 4px;
+      }
+      .hgn-dock-btn {
+        width: 38px;
+        min-height: 36px;
+        border-radius: 10px;
+      }
+      .hgn-dock-ico { font-size: 0.8rem; }
+      .hgn-dock-lbl { font-size: 0.54rem; }
+      .hgn-map-stage .map-layer-popover {
+        right: 8px !important;
+        left: 8px !important;
+        width: auto !important;
+        max-width: none !important;
+        bottom: 12px !important;
+      }
     }
     /* v23.0 5대 스킬 통합 최적화 (web-design-guidelines · animate · web-perf · cro · pricing) */
     :root {
@@ -7933,160 +8467,244 @@
       </div>
     </section>
 
-    <!-- 뷰 1.5: 호갱노노 스타일 인터랙티브 청약·안전마진·GTX 지도 워크스페이스 -->
+    <!-- 뷰 1.5: v30.0 호갱노노급 풀뷰포트 인터랙티브 부동산·철도·호재 지도 스튜디오 -->
     <section id="slide-map" class="slide slide-stone slide-map-compact" data-view="map" data-slide-title="지도">
       <div class="slide-inner">
-        <div class="map-layer-head map-layer-slim" aria-label="지도 종합 데이터 레이어 전환 · 빠른 검색 · 네프콘 구독자 인증">
-          <div class="map-layer-tabs" role="tablist" aria-label="지도 목적별 모드 탭">
-            <button type="button" class="map-layer-tab active" role="tab" aria-selected="true" data-mlayer="cheongyak" onclick="setValusMapLayer('cheongyak', this)">청약·분양가</button>
-            <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="apt" onclick="setValusMapLayer('apt', this)">실거래·대장</button>
-            <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="school" onclick="setValusMapLayer('school', this)">학군·학원가</button>
-            <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="rail5" onclick="setValusMapLayer('rail5', this)">철도·개통예정</button>
-            <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="dev" onclick="setValusMapLayer('dev', this)">개발예정지 <span class="pro-mini-tag" data-pro-tag>PRO</span></button>
-            <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="tier" onclick="setValusMapLayer('tier', this)">급지·시세 <span class="pro-mini-tag" data-pro-tag>PRO</span></button>
-          </div>
-          <div class="map-search-row">
-            <div class="map-search-wrap">
-              <svg class="map-search-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M11 11L14.2 14.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-              <input type="search" id="map-quick-search" class="map-search-input" placeholder="동네·학군·역·단지 검색 (예: 대치, 원베일리)" autocomplete="off" spellcheck="false" oninput="renderMapQuickSearch()" onfocus="renderMapQuickSearch()" />
-              <div class="map-search-results" id="map-search-results" hidden></div>
+        <div class="hgn-studio" id="hgn-studio">
+          <!-- 좌측 호갱노노형 고정 사이드바 (PC 392px 접기 가능 · 모바일 풀스크린 드로어) -->
+          <div class="hgn-sidebar" id="hgn-sidebar" aria-label="지도 탐색 및 단지 상세 패널">
+            <div class="hgn-sidebar-top">
+              <div class="hgn-mobile-drawer-head">
+                <button type="button" class="hgn-mobile-back-btn" onclick="closeHgnMobileDrawer()">← 지도 보기</button>
+                <span style="font-size:0.78rem; font-weight:800; color:#4e5968;">밸루스 부동산 탐색</span>
+              </div>
+              <div class="map-search-row">
+                <div class="map-search-wrap">
+                  <svg class="map-search-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M11 11L14.2 14.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  <input type="search" id="map-quick-search" class="map-search-input" placeholder="동네·학군·역·단지·호재 검색" autocomplete="off" spellcheck="false" oninput="renderMapQuickSearch()" onfocus="renderMapQuickSearch()" />
+                  <div class="map-search-results" id="map-search-results" hidden></div>
+                </div>
+                <div class="map-pro-auth-bar" id="map-pro-auth-bar">
+                  <button type="button" class="map-pro-auth-btn" id="map-pro-auth-btn" onclick="openValusPaywallModal('지도 개발예정지 · 급지 PRO 전체 해제')">PRO</button>
+                  <button type="button" class="map-pro-lock-btn" id="map-pro-lock-btn" hidden onclick="lockMainProVault()">잠금</button>
+                </div>
+              </div>
+              <div class="map-layer-tabs" role="tablist" aria-label="지도 목적별 모드 탭">
+                <button type="button" class="map-layer-tab active" role="tab" aria-selected="true" data-mlayer="cheongyak" onclick="setValusMapLayer('cheongyak', this)">청약·분양</button>
+                <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="apt" onclick="setValusMapLayer('apt', this)">실거래·대장</button>
+                <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="school" onclick="setValusMapLayer('school', this)">학군·학원</button>
+                <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="rail5" onclick="setValusMapLayer('rail5', this)">철도·예정</button>
+                <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="dev" onclick="setValusMapLayer('dev', this)">호재 <span class="pro-mini-tag" data-pro-tag>PRO</span></button>
+                <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="tier" onclick="setValusMapLayer('tier', this)">급지 <span class="pro-mini-tag" data-pro-tag>PRO</span></button>
+              </div>
+              <div class="map-toolbar" id="map-toolbar">
+                <div class="map-chip-row" id="map-cheongyak-controls" role="group" aria-label="단지 필터">
+                  <div class="map-mode-pill" role="group" aria-label="표시 수치 전환">
+                    <button type="button" class="map-mode-btn active" id="btn-mode-margin" onclick="setValusMapMode('margin')">안전마진</button>
+                    <button type="button" class="map-mode-btn" id="btn-mode-cost" onclick="setValusMapMode('cost')">분양원가</button>
+                  </div>
+                  <button type="button" class="map-chip active" data-mfilter="all" onclick="setValusMapFilter('all', this)">전체</button>
+                  <button type="button" class="map-chip" data-mfilter="hot" onclick="setValusMapFilter('hot', this)">+1억↑</button>
+                  <button type="button" class="map-chip" data-mfilter="청약홈" onclick="setValusMapFilter('청약홈', this)">청약홈</button>
+                  <button type="button" class="map-chip" data-mfilter="LH" onclick="setValusMapFilter('LH', this)">LH</button>
+                </div>
+                <div class="map-chip-row" id="map-apt-controls" role="group" aria-label="대장 아파트 예산·가격 필터" style="display:none;">
+                  <button type="button" class="map-chip active" data-aptfilter="all" onclick="setValusAptFilter('all', this)">전국 21곳</button>
+                  <button type="button" class="map-chip" data-aptfilter="u15" onclick="setValusAptFilter('u15', this)">15억↓</button>
+                  <button type="button" class="map-chip" data-aptfilter="u25" onclick="setValusAptFilter('u25', this)">25억↓</button>
+                  <button type="button" class="map-chip" data-aptfilter="o30" onclick="setValusAptFilter('o30', this)">30억↑</button>
+                  <button type="button" class="map-chip budget-chip" data-aptfilter="budget" id="btn-apt-budget-filter" onclick="setValusAptFilter('budget', this)">✓ 내 예산</button>
+                  <button type="button" class="map-chip fav-chip" data-aptfilter="fav" id="btn-apt-fav-filter" onclick="setValusAptFilter('fav', this)">♥ 찜 (<span id="apt-fav-count">0</span>)</button>
+                </div>
+              </div>
             </div>
-            <div class="map-pro-auth-bar" id="map-pro-auth-bar">
-              <button type="button" class="map-pro-auth-btn" id="map-pro-auth-btn" onclick="openValusPaywallModal('지도 개발예정지 · 급지 PRO 전체 해제')">
-                PRO 코드
-              </button>
-              <button type="button" class="map-pro-lock-btn" id="map-pro-lock-btn" hidden onclick="lockMainProVault()">잠금</button>
+
+            <div class="hgn-pane-bar" aria-label="목록 및 상세 전환 · 정렬">
+              <div class="hgn-pane-seg" role="tablist">
+                <button type="button" class="hgn-pane-btn active" id="hgn-pane-list-btn" onclick="setHgnSidebarPane('list')">📋 목록</button>
+                <button type="button" class="hgn-pane-btn" id="hgn-pane-detail-btn" onclick="setHgnSidebarPane('detail')">🔎 상세</button>
+              </div>
+              <select class="hgn-sort-select" id="hgn-sort-select" aria-label="단지 정렬 기준" onchange="setHgnAptSort(this.value)">
+                <option value="default">추천·급지순</option>
+                <option value="price_desc">가격 높은순</option>
+                <option value="price_asc">가격 낮은순</option>
+                <option value="pyeong_desc">평당가 높은순</option>
+                <option value="units_desc">세대수 많은순</option>
+              </select>
+            </div>
+
+            <div class="hgn-sidebar-scroll" id="hgn-sidebar-scroll">
+              <div class="map-quick-list" id="map-quick-list" aria-label="지도 표시 단지 빠른 선택 목록"></div>
+
+              <aside class="map-detail-card" id="map-detail-card" aria-live="polite" hidden>
+                <button type="button" class="hgn-detail-back" onclick="setHgnSidebarPane('list')">← 전체 목록으로 돌아가기</button>
+                <div id="md-body-slot">
+                  <span class="portal-live-pill" id="md-platform">청약홈 · 전용 84㎡</span>
+                  <div class="md-title-row">
+                    <h3 id="md-name" style="margin:0; font-size:1.12rem; color:#191f28; line-height:1.3;">단지를 선택해 주세요</h3>
+                    <button type="button" class="md-fav-btn" id="md-fav-btn" onclick="toggleCurrentItemFavorite()" aria-pressed="false" title="관심 단지 찜하기">♡ 찜</button>
+                  </div>
+                  <p id="md-region" style="margin:0 0 12px; font-size:0.82rem; color:#6b7684;">지도 위 가격 말풍선을 누르면 상세 수치가 바로 열려요.</p>
+                  <div class="map-detail-kpis">
+                    <div class="map-kpi-cell"><div class="k" id="md-k1">공고 분양가</div><div class="v" id="md-sale">-</div></div>
+                    <div class="map-kpi-cell"><div class="k" id="md-k2">실질 총원가(세·옵션)</div><div class="v" id="md-cost">-</div></div>
+                    <div class="map-kpi-cell"><div class="k" id="md-k3">인근 비교 실거래가</div><div class="v" id="md-comp">-</div></div>
+                    <div class="map-kpi-cell highlight" id="md-margin-box"><div class="k" id="md-k4">추정 안전마진</div><div class="v" id="md-margin">-</div></div>
+                  </div>
+                  <p id="md-note" style="margin:10px 0 0; font-size:0.79rem; color:#4e5968; line-height:1.55;"></p>
+                  <div id="md-extra-slot"></div>
+                  <div id="valus-intel-mount" style="margin-top:12px;"></div>
+                </div>
+                <div id="md-actions-slot" style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
+                  <button type="button" class="btn-result-primary" id="md-primary-btn" style="flex:none; width:100%; height:auto; padding:12px 14px;" onclick="openMapComplexInCalculator()">내 현금·연봉 대입 계산하기 →</button>
+                </div>
+              </aside>
+
+              <p style="margin:14px 0 0; font-size:0.72rem; color:#8b95a1; line-height:1.45;">
+                ※ 공공 청약홈·LH·국토부 실거래가·학교알리미 공시 및 OpenFreeMap 참고 도구이며, 특정 단지 청약·매수 권유가 아닙니다.
+              </p>
+              <aside class="ad-zone" data-ad-slot="valus-map-bottom" hidden aria-label="광고 영역"></aside>
+            </div>
+          </div>
+
+          <button type="button" class="hgn-collapse-btn" id="hgn-collapse-btn" onclick="toggleHgnSidebarCollapse()" aria-label="좌측 탐색 패널 접기/펼치기" title="좌측 패널 접기/펼치기">◀</button>
+
+          <!-- 우측 풀스크린 인터랙티브 벡터 지도 스테이지 -->
+          <div class="hgn-map-stage">
+            <div class="map-canvas-shell">
+              <div id="valus-leaflet-map" aria-label="청약 안전마진 · 개발예정지 · 급지 인터랙티브 벡터 지도"></div>
+
+              <!-- 모바일 전용 플로팅 상단 검색 + 레이어 바 -->
+              <div class="hgn-mobile-float-bar" aria-label="모바일 빠른 지도 탐색">
+                <div class="hgn-mf-row">
+                  <button type="button" class="hgn-mf-search-btn" onclick="openHgnMobileDrawer('list', true)">🔍 동네·학군·역·단지·호재 검색</button>
+                  <button type="button" class="hgn-mf-list-btn" onclick="openHgnMobileDrawer('list', false)">📋 목록</button>
+                </div>
+                <div class="hgn-mf-chips" id="hgn-mf-chips" role="tablist">
+                  <button type="button" class="hgn-mf-chip active" data-mlayer="cheongyak" onclick="setValusMapLayer('cheongyak')">청약·분양</button>
+                  <button type="button" class="hgn-mf-chip" data-mlayer="apt" onclick="setValusMapLayer('apt')">실거래·대장</button>
+                  <button type="button" class="hgn-mf-chip" data-mlayer="school" onclick="setValusMapLayer('school')">학군·학원</button>
+                  <button type="button" class="hgn-mf-chip" data-mlayer="rail5" onclick="setValusMapLayer('rail5')">철도·예정</button>
+                  <button type="button" class="hgn-mf-chip" data-mlayer="dev" onclick="setValusMapLayer('dev')">호재 22곳</button>
+                  <button type="button" class="hgn-mf-chip" data-mlayer="tier" onclick="setValusMapLayer('tier')">급지 19권</button>
+                </div>
+              </div>
+
+              <!-- 상단 플로팅: 전국 권역 퀵 점프 + 호갱노노식 매매/전세/평당가 전환 -->
+              <div class="hgn-top-float">
+                <div class="map-hud-top-left map-hud-scroll" role="group" aria-label="전국 권역 빠른 이동">
+                  <button type="button" class="map-hud-pill" data-region="korea" onclick="flyValusMapRegion('korea', this)">전국</button>
+                  <button type="button" class="map-hud-pill active" data-region="metro" onclick="flyValusMapRegion('metro', this)">수도권</button>
+                  <button type="button" class="map-hud-pill" data-region="busan" onclick="flyValusMapRegion('busan', this)">부산</button>
+                  <button type="button" class="map-hud-pill" data-region="daegu" onclick="flyValusMapRegion('daegu', this)">대구</button>
+                  <button type="button" class="map-hud-pill" data-region="daejeon" onclick="flyValusMapRegion('daejeon', this)">대전·세종</button>
+                  <button type="button" class="map-hud-pill" data-region="gwangju" onclick="flyValusMapRegion('gwangju', this)">광주</button>
+                  <button type="button" class="map-hud-pill" data-region="ulsan" onclick="flyValusMapRegion('ulsan', this)">울산</button>
+                </div>
+                <div class="hgn-price-seg" id="hgn-price-seg" role="group" aria-label="가격 표시 모드 (매매·전세·평당가)">
+                  <button type="button" class="hgn-price-btn active" data-pmode="sale" onclick="setHgnPriceMode('sale')">매매</button>
+                  <button type="button" class="hgn-price-btn" data-pmode="jeonse" onclick="setHgnPriceMode('jeonse')">전세</button>
+                  <button type="button" class="hgn-price-btn" data-pmode="pyeong" onclick="setHgnPriceMode('pyeong')">평당가</button>
+                </div>
+              </div>
+
+              <!-- 호갱노노 시그니처 우측 세로 도구 독 (철도·예정·GTX·학군·거리재기·3D·레이어) -->
+              <div class="hgn-right-dock" role="toolbar" aria-label="호갱노노식 지도 오버레이 및 측정 도구">
+                <button type="button" class="hgn-dock-btn is-on" id="hgn-dock-subway" onclick="toggleSubwayOverlay()" title="운행 지하철 34노선 켜기/끄기">
+                  <span class="hgn-dock-ico">🚇</span><span class="hgn-dock-lbl">철도</span>
+                </button>
+                <button type="button" class="hgn-dock-btn is-on" id="hgn-dock-planned" onclick="togglePlannedRailOverlay()" title="개통예정 29노선 켜기/끄기">
+                  <span class="hgn-dock-ico">🚧</span><span class="hgn-dock-lbl">예정</span>
+                </button>
+                <button type="button" class="hgn-dock-btn" id="hgn-dock-gtx" onclick="toggleGtxOverlay()" title="GTX A·B·C 광역철도 켜기/끄기">
+                  <span class="hgn-dock-ico">⚡</span><span class="hgn-dock-lbl">GTX</span>
+                </button>
+                <button type="button" class="hgn-dock-btn" id="hgn-dock-school" onclick="toggleSchoolOverlay()" title="전국 17대 학군지 겹쳐보기">
+                  <span class="hgn-dock-ico">🎓</span><span class="hgn-dock-lbl">학군</span>
+                </button>
+                <button type="button" class="hgn-dock-btn" id="hgn-dock-measure" onclick="toggleHgnMeasureMode()" title="두 지점 거리·도보시간 재기">
+                  <span class="hgn-dock-ico">📏</span><span class="hgn-dock-lbl">거리</span>
+                </button>
+                <button type="button" class="hgn-dock-btn" id="hgn-dock-3d" onclick="toggleMap3D()" title="3D 입체 건물 45도 보기">
+                  <span class="hgn-dock-ico">🏙️</span><span class="hgn-dock-lbl">3D</span>
+                </button>
+                <button type="button" class="hgn-dock-btn" id="btn-map-layers" aria-expanded="false" onclick="toggleMapLayerPopover(event)" title="전체 레이어 설정">
+                  <span class="hgn-dock-ico">⚙️</span><span class="hgn-dock-lbl">레이어</span>
+                </button>
+              </div>
+
+              <!-- 거리·도보시간 재기 실시간 HUD -->
+              <div class="hgn-measure-hud" id="hgn-measure-hud" hidden role="status" aria-live="polite">
+                <span id="hgn-measure-text">📏 지도의 두 지점을 클릭해 거리·도보시간을 재세요</span>
+                <button type="button" class="hgn-measure-act" onclick="clearHgnMeasure()">초기화</button>
+                <button type="button" class="hgn-measure-act done" onclick="toggleHgnMeasureMode(false)">종료</button>
+              </div>
+
+              <div class="map-hud-bottom-left" role="status" aria-live="polite">
+                <button type="button" class="map-loc-pill" id="map-loc-pill" onclick="stepOutAdminZoom()" title="클릭하면 상위 행정구역으로 한 단계 축소합니다">
+                  <span class="loc-dot" aria-hidden="true"></span>
+                  <span id="map-loc-label">서울 · 경기 수도권</span>
+                  <span class="loc-level" id="map-loc-level">자치구</span>
+                </button>
+              </div>
+              <div class="map-hud-bottom-right" role="group" aria-label="지도 겹쳐보기 설정">
+                <span class="hud-count-badge" id="hud-active-count">4</span>
+              </div>
+
+              <div class="map-layer-popover" id="map-layer-popover" role="dialog" aria-label="지도 레이어 설정" hidden>
+                <div class="ml-head">
+                  <span class="ml-title">지도 표시 레이어</span>
+                  <button type="button" class="ml-close" aria-label="닫기" onclick="closeMapLayerPopover()">✕</button>
+                </div>
+                <button type="button" class="ml-row is-on" id="ml-row-region" onclick="toggleAdminRegionOverlay()">
+                  <span class="ml-row-left"><i class="ml-row-dot" style="background:#3182f6;"></i><span><span class="ml-row-label">자치구·동 지역 표시 (줌 연동)</span><span class="ml-row-sub">확대·축소 시 시/도 → 구 → 동 자동 전환</span></span></span>
+                  <span class="ml-switch" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="ml-row is-on" id="ml-row-subway" onclick="toggleSubwayOverlay()">
+                  <span class="ml-row-left"><i class="ml-row-dot" style="background:#00A84D;"></i><span><span class="ml-row-label">운행 지하철 (실선)</span><span class="ml-row-sub">전국 34개 노선 · 165개 거점역</span></span></span>
+                  <span class="ml-switch" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="ml-row is-on" id="ml-row-planned" onclick="togglePlannedRailOverlay()">
+                  <span class="ml-row-left"><i class="ml-row-dot" style="background:transparent; border:2px dashed #F04938; box-sizing:border-box;"></i><span><span class="ml-row-label">개통 예정 노선 (점선)</span><span class="ml-row-sub">전국 29개 예정 노선 (수도권·5대 광역시)</span></span></span>
+                  <span class="ml-switch" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="ml-row is-on" id="ml-row-apt" onclick="toggleLandmarkAptOverlay()">
+                  <span class="ml-row-left"><i class="ml-row-dot" style="background:#3182f6;"></i><span><span class="ml-row-label">주요 대장 아파트</span><span class="ml-row-sub">전국 21곳 실거래가 (수도권+5대 광역시)</span></span></span>
+                  <span class="ml-switch" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="ml-row" id="ml-row-school" onclick="toggleSchoolOverlay()">
+                  <span class="ml-row-left"><i class="ml-row-dot" style="background:#d97706;"></i><span><span class="ml-row-label">핵심 학군지·학원가</span><span class="ml-row-sub">전국 17대 학군 권역·중학교</span></span></span>
+                  <span class="ml-switch" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="ml-row" id="ml-row-gtx" onclick="toggleGtxOverlay()">
+                  <span class="ml-row-left"><i class="ml-row-dot" style="background:#7c3aed;"></i><span><span class="ml-row-label">GTX A·B·C 광역철도</span><span class="ml-row-sub">착공·예정 광역급행 노선</span></span></span>
+                  <span class="ml-switch" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="ml-row" id="ml-row-3d" onclick="toggleMap3D()">
+                  <span class="ml-row-left"><i class="ml-row-dot" style="background:#191f28;"></i><span><span class="ml-row-label">3D 입체 건물</span><span class="ml-row-sub">확대 시 주변 건물 입체 보기</span></span></span>
+                  <span class="ml-switch" aria-hidden="true"></span>
+                </button>
+                <div class="ml-line-key" aria-label="노선 실선 점선 구분">
+                  <span><i class="ml-sw-solid"></i>운행 중 (실선)</span>
+                  <span><i class="ml-sw-dashed"></i>개통 예정 (점선)</span>
+                </div>
+                <button type="button" class="ml-sub-action" id="btn-toggle-subway-bar" onclick="toggleSubwayFilterBar()">🚇 지하철 노선별 필터 펼치기 ▾</button>
+                <div class="ml-footer">
+                  <button type="button" class="ml-foot-btn" onclick="resetCleanMapLayers()">깔끔하게 정리</button>
+                  <button type="button" class="ml-foot-btn" onclick="enableAllMapLayers()">전체 켜기</button>
+                </div>
+              </div>
+              <div class="map-gtx-legend" id="map-gtx-legend" style="display:none;">
+                <span><i class="gtx-line-sw" style="background:#9A6292;"></i>GTX-A</span>
+                <span><i class="gtx-line-sw" style="background:#0052A4;"></i>GTX-B</span>
+                <span><i class="gtx-line-sw" style="background:#8B572A;"></i>GTX-C</span>
+              </div>
+              <div class="map-subway-bar" id="map-subway-bar" role="group" aria-label="전국 운행 지하철 노선 필터" hidden>
+                <span class="map-subway-bar-label">🚇 운행 지하철 34개 노선</span>
+              </div>
             </div>
           </div>
         </div>
-
-        <div class="map-toolbar" id="map-toolbar">
-          <div class="map-chip-row" id="map-cheongyak-controls" role="group" aria-label="단지 필터">
-            <div class="map-mode-pill" role="group" aria-label="표시 수치 전환">
-              <button type="button" class="map-mode-btn active" id="btn-mode-margin" onclick="setValusMapMode('margin')">안전마진</button>
-              <button type="button" class="map-mode-btn" id="btn-mode-cost" onclick="setValusMapMode('cost')">분양원가</button>
-            </div>
-            <button type="button" class="map-chip active" data-mfilter="all" onclick="setValusMapFilter('all', this)">전체</button>
-            <button type="button" class="map-chip" data-mfilter="hot" onclick="setValusMapFilter('hot', this)">+1억↑</button>
-            <button type="button" class="map-chip" data-mfilter="청약홈" onclick="setValusMapFilter('청약홈', this)">청약홈</button>
-            <button type="button" class="map-chip" data-mfilter="LH" onclick="setValusMapFilter('LH', this)">LH</button>
-          </div>
-          <div class="map-chip-row" id="map-apt-controls" role="group" aria-label="대장 아파트 예산·가격 필터" style="display:none;">
-            <button type="button" class="map-chip active" data-aptfilter="all" onclick="setValusAptFilter('all', this)">전국 21곳</button>
-            <button type="button" class="map-chip" data-aptfilter="u15" onclick="setValusAptFilter('u15', this)">15억 이하</button>
-            <button type="button" class="map-chip" data-aptfilter="u25" onclick="setValusAptFilter('u25', this)">25억 이하</button>
-            <button type="button" class="map-chip" data-aptfilter="o30" onclick="setValusAptFilter('o30', this)">30억 이상</button>
-            <button type="button" class="map-chip budget-chip" data-aptfilter="budget" id="btn-apt-budget-filter" onclick="setValusAptFilter('budget', this)">✓ 내 예산 가능만</button>
-            <button type="button" class="map-chip fav-chip" data-aptfilter="fav" id="btn-apt-fav-filter" onclick="setValusAptFilter('fav', this)">♥ 관심만 (<span id="apt-fav-count">0</span>)</button>
-          </div>
-        </div>
-
-        <div class="map-stage-grid">
-          <div class="map-canvas-shell">
-            <div id="valus-leaflet-map" aria-label="청약 안전마진 · 개발예정지 · 급지 인터랙티브 벡터 지도"></div>
-            <div class="map-hud-top-left map-hud-scroll" role="group" aria-label="전국 권역 빠른 이동">
-              <button type="button" class="map-hud-pill" data-region="korea" onclick="flyValusMapRegion('korea', this)">전국</button>
-              <button type="button" class="map-hud-pill active" data-region="metro" onclick="flyValusMapRegion('metro', this)">수도권</button>
-              <button type="button" class="map-hud-pill" data-region="busan" onclick="flyValusMapRegion('busan', this)">부산</button>
-              <button type="button" class="map-hud-pill" data-region="daegu" onclick="flyValusMapRegion('daegu', this)">대구</button>
-              <button type="button" class="map-hud-pill" data-region="daejeon" onclick="flyValusMapRegion('daejeon', this)">대전·세종</button>
-              <button type="button" class="map-hud-pill" data-region="gwangju" onclick="flyValusMapRegion('gwangju', this)">광주</button>
-              <button type="button" class="map-hud-pill" data-region="ulsan" onclick="flyValusMapRegion('ulsan', this)">울산</button>
-            </div>
-            <div class="map-hud-bottom-left" role="status" aria-live="polite">
-              <button type="button" class="map-loc-pill" id="map-loc-pill" onclick="stepOutAdminZoom()" title="클릭하면 상위 행정구역으로 한 단계 축소합니다">
-                <span class="loc-dot" aria-hidden="true"></span>
-                <span id="map-loc-label">서울 · 경기 수도권</span>
-                <span class="loc-level" id="map-loc-level">자치구</span>
-              </button>
-            </div>
-            <div class="map-hud-bottom-right" role="group" aria-label="지도 겹쳐보기 설정">
-              <button type="button" class="map-hud-pill hud-layers-btn" id="btn-map-layers" aria-expanded="false" onclick="toggleMapLayerPopover(event)">겹쳐보기 <span class="hud-count-badge" id="hud-active-count">2</span> ▾</button>
-            </div>
-            <div class="map-layer-popover" id="map-layer-popover" role="dialog" aria-label="지도 레이어 설정" hidden>
-              <div class="ml-head">
-                <span class="ml-title">지도 표시 레이어</span>
-                <button type="button" class="ml-close" aria-label="닫기" onclick="closeMapLayerPopover()">✕</button>
-              </div>
-              <button type="button" class="ml-row is-on" id="ml-row-region" onclick="toggleAdminRegionOverlay()">
-                <span class="ml-row-left"><i class="ml-row-dot" style="background:#3182f6;"></i><span><span class="ml-row-label">자치구·동 지역 표시 (줌 연동)</span><span class="ml-row-sub">확대·축소 시 시/도 → 구 → 동 자동 전환</span></span></span>
-                <span class="ml-switch" aria-hidden="true"></span>
-              </button>
-              <button type="button" class="ml-row is-on" id="ml-row-subway" onclick="toggleSubwayOverlay()">
-                <span class="ml-row-left"><i class="ml-row-dot" style="background:#00A84D;"></i><span><span class="ml-row-label">운행 지하철 (실선)</span><span class="ml-row-sub">수도권 17개 노선 · 117개 환승역</span></span></span>
-                <span class="ml-switch" aria-hidden="true"></span>
-              </button>
-              <button type="button" class="ml-row is-on" id="ml-row-planned" onclick="togglePlannedRailOverlay()">
-                <span class="ml-row-left"><i class="ml-row-dot" style="background:transparent; border:2px dashed #F04938; box-sizing:border-box;"></i><span><span class="ml-row-label">개통 예정 노선 (점선)</span><span class="ml-row-sub">신안산·동북·월판·대장홍대 등 10개</span></span></span>
-                <span class="ml-switch" aria-hidden="true"></span>
-              </button>
-              <button type="button" class="ml-row is-on" id="ml-row-apt" onclick="toggleLandmarkAptOverlay()">
-                <span class="ml-row-left"><i class="ml-row-dot" style="background:#3182f6;"></i><span><span class="ml-row-label">주요 대장 아파트</span><span class="ml-row-sub">전국 21곳 실거래가 (수도권+5대 광역시)</span></span></span>
-                <span class="ml-switch" aria-hidden="true"></span>
-              </button>
-              <button type="button" class="ml-row" id="ml-row-school" onclick="toggleSchoolOverlay()">
-                <span class="ml-row-left"><i class="ml-row-dot" style="background:#d97706;"></i><span><span class="ml-row-label">핵심 학군지·학원가</span><span class="ml-row-sub">전국 17대 학군 권역·중학교</span></span></span>
-                <span class="ml-switch" aria-hidden="true"></span>
-              </button>
-              <button type="button" class="ml-row" id="ml-row-gtx" onclick="toggleGtxOverlay()">
-                <span class="ml-row-left"><i class="ml-row-dot" style="background:#7c3aed;"></i><span><span class="ml-row-label">GTX A·B·C 광역철도</span><span class="ml-row-sub">착공·예정 광역급행 노선</span></span></span>
-                <span class="ml-switch" aria-hidden="true"></span>
-              </button>
-              <button type="button" class="ml-row" id="ml-row-3d" onclick="toggleMap3D()">
-                <span class="ml-row-left"><i class="ml-row-dot" style="background:#191f28;"></i><span><span class="ml-row-label">3D 입체 건물</span><span class="ml-row-sub">확대 시 주변 건물 입체 보기</span></span></span>
-                <span class="ml-switch" aria-hidden="true"></span>
-              </button>
-              <div class="ml-line-key" aria-label="노선 실선 점선 구분">
-                <span><i class="ml-sw-solid"></i>운행 중 (실선)</span>
-                <span><i class="ml-sw-dashed"></i>개통 예정 (점선)</span>
-              </div>
-              <button type="button" class="ml-sub-action" id="btn-toggle-subway-bar" onclick="toggleSubwayFilterBar()">🚇 지하철 노선별 필터 펼치기 ▾</button>
-              <div class="ml-footer">
-                <button type="button" class="ml-foot-btn" onclick="resetCleanMapLayers()">깔끔하게 정리</button>
-                <button type="button" class="ml-foot-btn" onclick="enableAllMapLayers()">전체 켜기</button>
-              </div>
-            </div>
-            <div class="map-gtx-legend" id="map-gtx-legend" style="display:none;">
-              <span><i class="gtx-line-sw" style="background:#9A6292;"></i>GTX-A</span>
-              <span><i class="gtx-line-sw" style="background:#0052A4;"></i>GTX-B</span>
-              <span><i class="gtx-line-sw" style="background:#8B572A;"></i>GTX-C</span>
-            </div>
-          </div>
-
-          <aside class="map-detail-card" id="map-detail-card" aria-live="polite">
-            <div id="md-body-slot">
-              <span class="portal-live-pill" id="md-platform">청약홈 · 전용 84㎡</span>
-              <div class="md-title-row">
-                <h3 id="md-name" style="margin:0; font-size:1.16rem; color:#191f28; line-height:1.3;">단지를 선택해 주세요</h3>
-                <button type="button" class="md-fav-btn" id="md-fav-btn" onclick="toggleCurrentItemFavorite()" aria-pressed="false" title="관심 단지 찜하기">♡ 찜</button>
-              </div>
-              <p id="md-region" style="margin:0 0 14px; font-size:0.84rem; color:#6b7684;">지도 위 가격 말풍선을 누르면 상세 수치가 바로 열려요.</p>
-              <div class="map-detail-kpis">
-                <div class="map-kpi-cell"><div class="k" id="md-k1">공고 분양가</div><div class="v" id="md-sale">-</div></div>
-                <div class="map-kpi-cell"><div class="k" id="md-k2">실질 총원가(세·옵션)</div><div class="v" id="md-cost">-</div></div>
-                <div class="map-kpi-cell"><div class="k" id="md-k3">인근 비교 실거래가</div><div class="v" id="md-comp">-</div></div>
-                <div class="map-kpi-cell highlight" id="md-margin-box"><div class="k" id="md-k4">추정 안전마진</div><div class="v" id="md-margin">-</div></div>
-              </div>
-              <p id="md-note" style="margin:12px 0 0; font-size:0.8rem; color:#4e5968; line-height:1.55;"></p>
-              <div id="md-extra-slot"></div>
-              <div id="valus-intel-mount" style="margin-top:12px;"></div>
-            </div>
-            <div id="md-actions-slot" style="display:flex; flex-direction:column; gap:8px;">
-              <button type="button" class="btn-result-primary" id="md-primary-btn" style="flex:none; width:100%; height:auto; padding:13px 16px;" onclick="openMapComplexInCalculator()">내 현금·연봉 대입 계산하기 →</button>
-            </div>
-          </aside>
-        </div>
-
-        <div class="map-subway-bar" id="map-subway-bar" role="group" aria-label="현재 운행 수도권 지하철 노선 필터" hidden>
-          <span class="map-subway-bar-label">🚇 운행 지하철 17개 노선</span>
-        </div>
-
-        <div class="map-quick-list" id="map-quick-list" aria-label="지도 표시 단지 빠른 선택 목록"></div>
-
-        <p style="margin:14px 0 0; font-size:0.78rem; color:#6b7684; line-height:1.5;">
-          ※ 본 지도는 공공 청약홈·LH·국토부 실거래가·학교알리미 공시 및 OpenFreeMap 데이터를 바탕으로 정리한 참고 도구이며, 특정 단지 청약·매수 권유가 아닙니다.
-        </p>
-        <aside class="ad-zone" data-ad-slot="valus-map-bottom" hidden aria-label="광고 영역"></aside>
       </div>
     </section>
 
@@ -13973,6 +14591,19 @@
       if (rGtx) rGtx.classList.toggle('is-on', !!valusGtxVisible);
       if (r3d) r3d.classList.toggle('is-on', !!valusMap3DEnabled);
 
+      var dSub = document.getElementById('hgn-dock-subway');
+      var dPlan = document.getElementById('hgn-dock-planned');
+      var dGtx = document.getElementById('hgn-dock-gtx');
+      var dSch = document.getElementById('hgn-dock-school');
+      var d3d = document.getElementById('hgn-dock-3d');
+      var dMsr = document.getElementById('hgn-dock-measure');
+      if (dSub) dSub.classList.toggle('is-on', !!valusSubwayVisible);
+      if (dPlan) dPlan.classList.toggle('is-on', !!valusPlannedVisible);
+      if (dGtx) dGtx.classList.toggle('is-on', !!valusGtxVisible);
+      if (dSch) dSch.classList.toggle('is-on', !!valusSchoolVisible);
+      if (d3d) d3d.classList.toggle('is-on', !!valusMap3DEnabled);
+      if (dMsr) dMsr.classList.toggle('is-measuring', typeof hgnMeasureActive !== 'undefined' && !!hgnMeasureActive);
+
       var cnt = (valusAdminRegionVisible ? 1 : 0) + (valusSubwayVisible ? 1 : 0) + (valusPlannedVisible ? 1 : 0) + (valusAptVisible ? 1 : 0) + (valusSchoolVisible ? 1 : 0) + (valusGtxVisible ? 1 : 0) + (valusMap3DEnabled ? 1 : 0);
       var badge = document.getElementById('hud-active-count');
       if (badge) badge.textContent = String(cnt);
@@ -14832,19 +15463,22 @@
     });
 
     function getFilteredLandmarkApts() {
-      var all = valusLandmarkApts || [];
-      if (valusAptFilter === 'u15') return all.filter(function (a) { return Number(a.price_uk) <= 15; });
-      if (valusAptFilter === 'u25') return all.filter(function (a) { return Number(a.price_uk) <= 25; });
-      if (valusAptFilter === 'o30') return all.filter(function (a) { return Number(a.price_uk) >= 30; });
-      if (valusAptFilter === 'fav') {
+      var all = (valusLandmarkApts || []).slice();
+      if (valusAptFilter === 'u15') all = all.filter(function (a) { return Number(a.price_uk) <= 15; });
+      else if (valusAptFilter === 'u25') all = all.filter(function (a) { return Number(a.price_uk) <= 25; });
+      else if (valusAptFilter === 'o30') all = all.filter(function (a) { return Number(a.price_uk) >= 30; });
+      else if (valusAptFilter === 'fav') {
         var favs = loadValusFavs();
-        return all.filter(function (a) { return favs.indexOf(a.id) !== -1; });
-      }
-      if (valusAptFilter === 'budget') {
+        all = all.filter(function (a) { return favs.indexOf(a.id) !== -1; });
+      } else if (valusAptFilter === 'budget') {
         var prof = getSavedBudgetProfile();
-        if (!prof) return all;
-        return all.filter(function (a) { return isAptAffordableForUser(a, prof); });
+        if (prof) all = all.filter(function (a) { return isAptAffordableForUser(a, prof); });
       }
+      var sk = typeof hgnAptSort !== 'undefined' ? hgnAptSort : 'default';
+      if (sk === 'price_desc') all.sort(function (a, b) { return Number(b.price_uk || 0) - Number(a.price_uk || 0); });
+      else if (sk === 'price_asc') all.sort(function (a, b) { return Number(a.price_uk || 0) - Number(b.price_uk || 0); });
+      else if (sk === 'pyeong_desc') all.sort(function (a, b) { return (Number(b.price_uk || 0) / Math.max(1, Number(b.pyeong || 34))) - (Number(a.price_uk || 0) / Math.max(1, Number(a.pyeong || 34))); });
+      else if (sk === 'units_desc') all.sort(function (a, b) { return Number(b.units || 0) - Number(a.units || 0); });
       return all;
     }
 
@@ -14910,21 +15544,25 @@
       }
 
       var aptSource = (valusMapLayer === 'apt') ? getFilteredLandmarkApts() : valusLandmarkApts;
+      var pMode = typeof hgnPriceMode !== 'undefined' ? hgnPriceMode : 'sale';
       aptSource.forEach(function (ap) {
         var tierCls = ap.price_uk >= 30 ? 'tier-top' : (ap.price_uk < 15 ? 'tier-mid' : '');
+        if (pMode === 'jeonse') tierCls += ' mode-jeonse';
+        else if (pMode === 'pyeong') tierCls += ' mode-pyeong';
         if (ap.id === valusSelectedAptId) tierCls += ' apt-selected';
 
         var root = document.createElement('div');
         root.className = 'valus-marker-root';
         root.style.zIndex = ap.id === valusSelectedAptId ? '25' : '8';
 
+        var pInfo = typeof formatHgnAptPrice === 'function' ? formatHgnAptPrice(ap, pMode) : { main: Number(ap.price_uk).toFixed(1) + '억', top: ap.pyeong + '평 · ' + ap.short_name };
         var btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'valus-apt-pin ' + tierCls;
-        btn.setAttribute('aria-label', ap.name + ' 실거래가 ' + ap.price_uk + '억');
+        btn.setAttribute('aria-label', ap.name + ' ' + pInfo.main);
         btn.innerHTML =
-          '<span class="valus-apt-top">' + escapeHtml(ap.pyeong) + '평 · ' + escapeHtml(ap.short_name) + '</span>' +
-          '<span class="valus-apt-price">' + escapeHtml(Number(ap.price_uk).toFixed(1)) + '억</span>';
+          '<span class="valus-apt-top">' + escapeHtml(pInfo.top) + '</span>' +
+          '<span class="valus-apt-price">' + escapeHtml(pInfo.main) + '</span>';
         btn.addEventListener('click', function (ev) {
           ev.stopPropagation();
           selectLandmarkApt(ap.id, true);
@@ -15590,17 +16228,19 @@
         listEl.innerHTML = '<div style="grid-column:1/-1; padding:18px; text-align:center; background:#ffffff; border-radius:16px; border:1px solid rgba(15,23,42,0.08); font-size:0.84rem; color:#6b7684;">선택한 필터에 해당하는 단지가 아직 없어요. <button type="button" style="border:0;background:transparent;color:#3182f6;font-weight:800;cursor:pointer;text-decoration:underline;" onclick="setValusAptFilter(\'all\')">전체 15곳 보기</button></div>';
         return;
       }
+      var pModeList = typeof hgnPriceMode !== 'undefined' ? hgnPriceMode : 'sale';
       listEl.innerHTML = items.map(function (ap) {
         var act = ap.id === valusSelectedAptId ? ' active' : '';
         var full = getLandmarkAptProData(ap);
         var isFav = favs.indexOf(ap.id) !== -1;
         var okTag = (prof && isAptAffordableForUser(ap, prof)) ? '<span class="map-list-ok-tag">✓ 가능</span>' : '';
         var favDot = isFav ? '<span class="map-list-fav-dot" aria-label="찜함">♥</span>' : '';
+        var pShow = typeof formatHgnAptPrice === 'function' ? formatHgnAptPrice(ap, pModeList).main : (Number(ap.price_uk).toFixed(1) + '억');
         var badge = ap.is_free_sample
-          ? '<span class="map-list-margin pos">무료 · ' + escapeHtml(Number(ap.price_uk).toFixed(1)) + '억</span>'
-          : (isPro ? '<span class="map-list-margin pos">' + escapeHtml(Number(ap.price_uk).toFixed(1)) + '억</span>' : '<span class="map-list-margin pro-lock">🔒 PRO · ' + escapeHtml(Number(ap.price_uk).toFixed(1)) + '억</span>');
+          ? '<span class="map-list-margin pos">무료 · ' + escapeHtml(pShow) + '</span>'
+          : (isPro ? '<span class="map-list-margin pos">' + escapeHtml(pShow) + '</span>' : '<span class="map-list-margin pro-lock">🔒 PRO · ' + escapeHtml(pShow) + '</span>');
         var subText = full ? (escapeHtml(ap.region) + ' · ' + escapeHtml(ap.pyeong) + '평 · ' + fmt(full.units) + '세대') : (escapeHtml(ap.region) + ' · ' + escapeHtml(ap.pyeong) + '평 · PRO 상세');
-        return '<button type="button" class="map-list-item' + act + '" onclick="selectLandmarkApt(\'' + escapeHtml(ap.id) + '\', true)">' +
+        return '<button type="button" class="map-list-item' + act + '" onclick="selectLandmarkApt(\'' + escapeHtml(ap.id) + '\', true); setHgnSidebarPane(\'detail\');">' +
           '<div class="map-list-top"><span class="map-list-name">' + favDot + escapeHtml(ap.name) + '</span>' + badge + '</div>' +
           '<div class="map-list-sub">' + okTag + (okTag ? ' ' : '') + subText + '</div>' +
         '</button>';
@@ -15628,11 +16268,16 @@
     function setValusMapLayer(layerName, btn) {
       var allowed = ['cheongyak', 'apt', 'school', 'rail5', 'dev', 'tier'];
       valusMapLayer = allowed.indexOf(layerName) !== -1 ? layerName : 'cheongyak';
-      document.querySelectorAll('.map-layer-tab[data-mlayer]').forEach(function (b) {
+      document.querySelectorAll('.map-layer-tab[data-mlayer], .hgn-mf-chip[data-mlayer]').forEach(function (b) {
         var act = b.getAttribute('data-mlayer') === valusMapLayer;
         b.classList.toggle('active', act);
         b.setAttribute('aria-selected', act ? 'true' : 'false');
       });
+      var sortEl = document.getElementById('hgn-sort-select');
+      if (sortEl) sortEl.style.display = valusMapLayer === 'apt' ? '' : 'none';
+      var pSeg = document.getElementById('hgn-price-seg');
+      if (pSeg) pSeg.style.display = (valusMapLayer === 'apt' || valusAptVisible) ? 'inline-flex' : 'none';
+      if (typeof setHgnSidebarPane === 'function') setHgnSidebarPane('list');
       var cyCtrl = document.getElementById('map-cheongyak-controls');
       var aptCtrl = document.getElementById('map-apt-controls');
       var mapTb = document.getElementById('map-toolbar');
@@ -16610,9 +17255,242 @@
 
     function expandMobileMapSheetDetail() {
       closeMobileMapSheet();
+      if (typeof openHgnMobileDrawer === 'function') {
+        openHgnMobileDrawer('detail', false);
+        return;
+      }
       var card = document.getElementById('map-detail-card');
       if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+
+    // =========================================================================
+    // v30.0 호갱노노급 지도 스튜디오 컨트롤러 (사이드바·매매/전세/평당가·정렬·거리재기)
+    // =========================================================================
+    var hgnPriceMode = 'sale'; // 'sale' | 'jeonse' | 'pyeong'
+    var hgnAptSort = 'default';
+    var hgnSidebarPane = 'list'; // 'list' | 'detail'
+    var hgnMeasureActive = false;
+    var hgnMeasurePoints = [];
+    var hgnMeasureBound = false;
+
+    function estimateJeonseRatioForApt(ap) {
+      if (!ap) return 0.56;
+      var reg = String(ap.region || '');
+      if (reg.indexOf('부산') !== -1 || reg.indexOf('대구') !== -1 || reg.indexOf('대전') !== -1 || reg.indexOf('광주') !== -1 || reg.indexOf('울산') !== -1) return 0.65;
+      var t = Number(ap.tier || 2);
+      if (t <= 1) return 0.44;
+      if (t === 2) return 0.51;
+      if (t === 3) return 0.59;
+      return 0.64;
+    }
+
+    function formatHgnAptPrice(ap, mode) {
+      var m = mode || hgnPriceMode || 'sale';
+      var priceUk = Number(ap.price_uk || 0);
+      var py = Math.max(10, Number(ap.pyeong || 34));
+      if (m === 'jeonse') {
+        var r = estimateJeonseRatioForApt(ap);
+        var jUk = priceUk * r;
+        return {
+          top: '전세 ' + Math.round(r * 100) + '% · ' + ap.short_name,
+          main: jUk.toFixed(1) + '억'
+        };
+      }
+      if (m === 'pyeong') {
+        var perPyMan = Math.round((priceUk * 10000) / py);
+        var label = perPyMan >= 10000 ? ((perPyMan / 10000).toFixed(2) + '억/평') : (perPyMan.toLocaleString('ko-KR') + '만/평');
+        return {
+          top: py + '평 · ' + ap.short_name,
+          main: label
+        };
+      }
+      return {
+        top: py + '평 · ' + ap.short_name,
+        main: priceUk.toFixed(1) + '억'
+      };
+    }
+
+    function setHgnPriceMode(mode) {
+      hgnPriceMode = (mode === 'jeonse' || mode === 'pyeong') ? mode : 'sale';
+      document.querySelectorAll('#hgn-price-seg [data-pmode]').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-pmode') === hgnPriceMode);
+      });
+      if (!valusAptVisible) {
+        valusAptVisible = true;
+        if (typeof syncMapHudUi === 'function') syncMapHudUi();
+      }
+      if (typeof renderLandmarkAptMarkers === 'function') renderLandmarkAptMarkers();
+      if (valusMapLayer === 'apt' && typeof renderAptQuickList === 'function') renderAptQuickList();
+      if (typeof showValusToast === 'function') {
+        var lbl = hgnPriceMode === 'jeonse' ? '추정 전세가 모드로 전환되었습니다.' : (hgnPriceMode === 'pyeong' ? '평당가(만/평) 모드로 전환되었습니다.' : '매매 실거래가 모드로 전환되었습니다.');
+        showValusToast(lbl);
+      }
+    }
+
+    function setHgnAptSort(sortKey) {
+      hgnAptSort = sortKey || 'default';
+      if (valusMapLayer === 'apt' && typeof renderAptQuickList === 'function') {
+        renderAptQuickList();
+      }
+    }
+
+    function setHgnSidebarPane(pane) {
+      hgnSidebarPane = pane === 'detail' ? 'detail' : 'list';
+      var listEl = document.getElementById('map-quick-list');
+      var detailEl = document.getElementById('map-detail-card');
+      var listBtn = document.getElementById('hgn-pane-list-btn');
+      var detailBtn = document.getElementById('hgn-pane-detail-btn');
+      var scrollEl = document.getElementById('hgn-sidebar-scroll');
+      if (listEl) listEl.style.display = hgnSidebarPane === 'list' ? 'flex' : 'none';
+      if (detailEl) detailEl.hidden = hgnSidebarPane !== 'detail';
+      if (listBtn) listBtn.classList.toggle('active', hgnSidebarPane === 'list');
+      if (detailBtn) detailBtn.classList.toggle('active', hgnSidebarPane === 'detail');
+      if (scrollEl) scrollEl.scrollTop = 0;
+    }
+
+    function toggleHgnSidebarCollapse() {
+      var studio = document.getElementById('hgn-studio');
+      var btn = document.getElementById('hgn-collapse-btn');
+      if (!studio) return;
+      var collapsed = studio.classList.toggle('is-collapsed');
+      if (btn) btn.textContent = collapsed ? '▶' : '◀';
+      setTimeout(function () {
+        if (valusMapInst && typeof valusMapInst.resize === 'function') valusMapInst.resize();
+      }, 240);
+    }
+
+    function openHgnMobileDrawer(pane, focusSearch) {
+      var sb = document.getElementById('hgn-sidebar');
+      if (!sb) return;
+      if (pane) setHgnSidebarPane(pane);
+      sb.classList.add('is-mobile-open');
+      if (focusSearch) {
+        var inp = document.getElementById('map-quick-search');
+        if (inp) setTimeout(function () { inp.focus(); }, 180);
+      }
+    }
+
+    function closeHgnMobileDrawer() {
+      var sb = document.getElementById('hgn-sidebar');
+      if (sb) sb.classList.remove('is-mobile-open');
+    }
+
+    // 지도 내 핀 또는 목록 클릭 시 PC에서는 좌측 사이드바 상세 탭 자동 전환
+    (function hookHgnAutoDetailSwitch() {
+      var listEl = document.getElementById('map-quick-list');
+      if (listEl) {
+        listEl.addEventListener('click', function (ev) {
+          if (ev.target && ev.target.closest('.map-list-item')) {
+            setHgnSidebarPane('detail');
+          }
+        });
+      }
+      var mapWrap = document.getElementById('valus-leaflet-map');
+      if (mapWrap) {
+        mapWrap.addEventListener('click', function (ev) {
+          if (hgnMeasureActive) return;
+          if (window.innerWidth > 900 && ev.target && ev.target.closest('.valus-marker-root')) {
+            setTimeout(function () {
+              var studio = document.getElementById('hgn-studio');
+              if (studio && studio.classList.contains('is-collapsed')) toggleHgnSidebarCollapse();
+              setHgnSidebarPane('detail');
+            }, 30);
+          }
+        });
+      }
+    })();
+
+    // 호갱노노 거리 · 도보시간 측정기 (Haversine + MapLibre 벡터 라인)
+    function haversineMeters(a, b) {
+      var toRad = function (d) { return d * Math.PI / 180; };
+      var R = 6371000;
+      var dLat = toRad(b[1] - a[1]);
+      var dLng = toRad(b[0] - a[0]);
+      var s1 = Math.sin(dLat / 2);
+      var s2 = Math.sin(dLng / 2);
+      var h = s1 * s1 + Math.cos(toRad(a[1])) * Math.cos(toRad(b[1])) * s2 * s2;
+      return 2 * R * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+    }
+
+    function renderHgnMeasureLayer() {
+      if (!valusMapInst || !valusMapStyleReady) return;
+      var lineFeat = hgnMeasurePoints.length >= 2
+        ? [{ type: 'Feature', geometry: { type: 'LineString', coordinates: hgnMeasurePoints }, properties: {} }]
+        : [];
+      var ptFeats = hgnMeasurePoints.map(function (pt, idx) {
+        return { type: 'Feature', geometry: { type: 'Point', coordinates: pt }, properties: { idx: idx + 1 } };
+      });
+      var fc = { type: 'FeatureCollection', features: lineFeat.concat(ptFeats) };
+      if (!valusMapInst.getSource('hgn-measure-src')) {
+        valusMapInst.addSource('hgn-measure-src', { type: 'geojson', data: fc });
+        valusMapInst.addLayer({
+          id: 'hgn-measure-line',
+          type: 'line',
+          source: 'hgn-measure-src',
+          filter: ['==', '$type', 'LineString'],
+          paint: { 'line-color': '#3182f6', 'line-width': 3.5, 'line-dasharray': [2, 1.5] }
+        });
+        valusMapInst.addLayer({
+          id: 'hgn-measure-pts',
+          type: 'circle',
+          source: 'hgn-measure-src',
+          filter: ['==', '$type', 'Point'],
+          paint: { 'circle-radius': 6, 'circle-color': '#ffffff', 'circle-stroke-color': '#3182f6', 'circle-stroke-width': 3 }
+        });
+      } else {
+        valusMapInst.getSource('hgn-measure-src').setData(fc);
+      }
+
+      var textEl = document.getElementById('hgn-measure-text');
+      if (!textEl) return;
+      if (hgnMeasurePoints.length < 2) {
+        textEl.textContent = hgnMeasurePoints.length === 1
+          ? '📏 시작점 지정됨 · 도착 지점을 클릭하세요'
+          : '📏 지도의 두 지점을 클릭해 거리·도보시간을 재세요';
+        return;
+      }
+      var totalM = 0;
+      for (var i = 1; i < hgnMeasurePoints.length; i++) {
+        totalM += haversineMeters(hgnMeasurePoints[i - 1], hgnMeasurePoints[i]);
+      }
+      var distTxt = totalM >= 1000 ? ((totalM / 1000).toFixed(2) + 'km') : (Math.round(totalM) + 'm');
+      var walkMin = Math.max(1, Math.round((totalM * 1.18) / 67)); // 도보 실거리 보정 4km/h
+      var carMin = Math.max(1, Math.round((totalM * 1.25) / 450)); // 도심 차량 ~27km/h
+      textEl.textContent = '📏 직선 ' + distTxt + ' · 도보 약 ' + walkMin + '분 · 차량 약 ' + carMin + '분';
+    }
+
+    function clearHgnMeasure() {
+      hgnMeasurePoints = [];
+      renderHgnMeasureLayer();
+    }
+
+    function toggleHgnMeasureMode(forceState) {
+      hgnMeasureActive = typeof forceState === 'boolean' ? forceState : !hgnMeasureActive;
+      var hud = document.getElementById('hgn-measure-hud');
+      if (hud) hud.hidden = !hgnMeasureActive;
+      if (valusMapInst && typeof valusMapInst.getCanvas === 'function') {
+        valusMapInst.getCanvas().style.cursor = hgnMeasureActive ? 'crosshair' : '';
+      }
+      if (valusMapInst && !hgnMeasureBound) {
+        hgnMeasureBound = true;
+        valusMapInst.on('click', function (ev) {
+          if (!hgnMeasureActive || !ev || !ev.lngLat) return;
+          hgnMeasurePoints.push([ev.lngLat.lng, ev.lngLat.lat]);
+          renderHgnMeasureLayer();
+        });
+      }
+      if (!hgnMeasureActive) {
+        clearHgnMeasure();
+      } else {
+        hgnMeasurePoints = [];
+        renderHgnMeasureLayer();
+      }
+      if (typeof syncMapHudUi === 'function') syncMapHudUi();
+    }
+
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && hgnMeasureActive) toggleHgnMeasureMode(false);
+    });
 
     function toggleMobileSheetFav() {
       toggleCurrentItemFavorite();
