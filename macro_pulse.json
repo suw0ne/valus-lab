@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-07 16:54 KST",
+  "updated_at": "2026-12-07 16:59 KST",
   "disclaimer": "본 경제·거시 브리핑은 미 연준(FRED)·공개 환율 피드와 보도 헤드라인 기반의 객관적 시나리오 정리이며, 특정 부동산·가상자산·주식·통화·금융상품의 매수·매도 권유가 아닙니다.",
   "snapshots": {
     "usd_krw": 1317.6,
     "jpy100_krw": 819.8,
     "eur_krw": 1425.8,
-    "btc_usd": 47883,
-    "btc_krw": 62903119,
-    "btc_change_24h": 9.07,
+    "btc_usd": 47872,
+    "btc_krw": 62873091,
+    "btc_change_24h": 8.83,
     "us_10y": 5.08,
     "us_10y_date": "2026-12-03",
     "fed_funds": 3.88,
@@ -24,7 +24,7 @@
     "btc_fng": 6
   },
   "money_flow": {
-    "updated_at": "2026-12-07 16:54 KST",
+    "updated_at": "2026-12-07 16:59 KST",
     "regime_label": "유동성 확장 × 고금리 선별 유입",
     "regime_summary": "미국 M2 통화량은 늘고 있지만(+5.89%), 미 국채 10년물(5.08%) 부담 때문에 자금이 무차별 위험자산 대신 채권·달러 파킹·원화 강세 수급·핵심 실물로 깐깐하게 쏠리는 국면입니다.",
     "top_inflow": "채권·현금·달러 파킹",
@@ -115,7 +115,7 @@
     "disclaimer": "미 연준(FRED)·Open ER-API·Alternative.me 공식 수치를 조합한 객관적 자금 흐름 참고 지표이며, 특정 자산 매매 권유가 아닙니다."
   },
   "kr_realestate_transmission": {
-    "updated_at": "2026-12-07 16:54 KST",
+    "updated_at": "2026-12-07 16:59 KST",
     "source_label": "미 연준(FRED) 공식 통계 · Open ER-API 실시간 동기화",
     "summary_line": "실시간 글로벌 지표(미 10Y 국채 5.08% · 연준 금리 3.88% · 미 M2 +5.9% YoY · 원/달러 1,317.6원) 기준: 장기 국채금리 부담이 커 무리한 영끌보다 스트레스 DSR 방어와 실수요 안전마진 검증이 우선되는 국면입니다.",
     "cards": [
@@ -158,7 +158,7 @@
     ]
   },
   "kr_equity_visual": {
-    "updated_at": "2026-12-07 16:54 KST",
+    "updated_at": "2026-12-07 16:59 KST",
     "source_label": "미 세인트루이스 연준(FRED: DEXKOUS · DGS10 · FEDFUNDS) · KRX 업종 참고",
     "fx_regime": "환율 안정 구간 (외국인 수급 우호)",
     "fx_tone": "good",
@@ -391,7 +391,7 @@
     "disclaimer": "공식 거시 통계 및 업종 평균 참고 지표이며 특정 종목의 매수·매도 추천이나 목표주가 제시가 아닙니다."
   },
   "us_equity_visual": {
-    "updated_at": "2026-12-07 16:54 KST",
+    "updated_at": "2026-12-07 16:59 KST",
     "source_label": "미 세인트루이스 연준(FRED: DGS10 · FEDFUNDS · M2SL · CPIAUCSL · T10Y2Y)",
     "rate_regime": "고금리 할인율 경계 구간",
     "rate_tone": "warn",
@@ -708,7 +708,7 @@
     "disclaimer": "미 연준(FRED) 공식 거시 통계 기반 시각 자료이며 특정 미국 주식·ETF의 매수·매도 추천이 아닙니다."
   },
   "btc_visual": {
-    "updated_at": "2026-12-07 16:54 KST",
+    "updated_at": "2026-12-07 16:59 KST",
     "fng_value": 6,
     "fng_date": "2026-12-07",
     "fng_label": "극단적 공포 · 과매도 경계",
@@ -966,7 +966,7 @@
     "disclaimer": "공개 시장 심리·유동성 통계 기반 시각 자료이며 특정 디지털자산의 매수·매도 권유가 아닌 객관 참고 자료입니다."
   },
   "fx_visual": {
-    "updated_at": "2026-12-07 16:54 KST",
+    "updated_at": "2026-12-07 16:59 KST",
     "source_label": "미 세인트루이스 연준(FRED: DEXKOUS · DEXJPUS · DGS10 · FEDFUNDS) · Open ER-API",
     "usd_krw": 1317.6,
     "jpy100_krw": 819.8,
@@ -1294,8 +1294,8 @@
           "date": "2026.12.07"
         },
         {
-          "headline": "월가 \"비트코인, 과매도에 단기 반등 기대…6만달러가 고비\"",
-          "source": "KB Think",
+          "headline": "비트코인 급락에 관련 펀드 350억달러 평가손실",
+          "source": "뉴스핌",
           "date": "2026.12.07"
         }
       ]
@@ -1401,13 +1401,13 @@
           "date": "2026.12.07"
         },
         {
-          "headline": "\"美 금리 올려도 코스피 5500 간다\"…산타랠리 기대감 솔솔",
-          "source": "한국경제",
+          "headline": "코스피, 0.34% 내린 5,200대 마감…코스닥도 소폭 하락",
+          "source": "KBS 뉴스",
           "date": "2026.12.07"
         },
         {
-          "headline": "코스피, 외국인·기관 매도에 5300 회복 실패…삼전닉스 1%대 하락",
-          "source": "매일경제 마켓",
+          "headline": "\"美 금리 올려도 코스피 5500 간다\"…산타랠리 기대감 솔솔",
+          "source": "한국경제",
           "date": "2026.12.07"
         }
       ]

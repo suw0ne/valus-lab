@@ -164,19 +164,13 @@
     var countEl = document.getElementById('vhn-visible-count');
     var list = getFilteredApts();
 
-    // 호갱노노식 깔끔한 줌 전환: zoom >= 10.8이면 겹치는 자치구 버블 CSS 클래스로 영구 숨김 → 아파트 핀이 100% 주인공
+    // 구형 자치구 오버레이는 항상 숨기고 호갱노노·네이버부동산식 클린 클러스터/핀만 단독 노출
     if (document.body) {
-      document.body.classList.toggle('vhn-hide-region-bubbles', zoom >= 10.8);
-    }
-
-    if (zoom < 8.4) {
-      if (countEl) countEl.textContent = list.length + '단지';
-      renderSidebarAptList(list);
-      return;
+      document.body.classList.add('vhn-hide-region-bubbles');
     }
 
     var bounds = state.map.getBounds();
-    var pad = 0.02;
+    var pad = 0.03;
     var inView = list.filter(function (a) {
       return a.lat >= bounds.getSouth() - pad && a.lat <= bounds.getNorth() + pad &&
              a.lng >= bounds.getWest() - pad && a.lng <= bounds.getEast() + pad;
@@ -191,21 +185,86 @@
       return (b.units || 0) - (a.units || 0);
     });
 
-    renderSidebarAptList(inView);
+    renderSidebarAptList(inView.length ? inView : list);
 
-    var gridPx = zoom >= 12.8 ? 30 : (zoom >= 12.0 ? 58 : (zoom >= 11.0 ? 78 : 102));
-    var maxPins = zoom >= 12.4 ? 95 : (zoom >= 11.2 ? 48 : 22);
-    var occupied = {};
+    // 1. 광역 뷰 (zoom < 11.2): 네이버부동산·호갱노노식 깔끔한 시·구 평균 시세 클러스터 버블
+    if (zoom < 11.2) {
+      var groups = {};
+      (inView.length ? inView : list).forEach(function (a) {
+        var key = zoom < 9.5 ? (a.city || a.gu) : (a.gu || a.city);
+        if (!groups[key]) groups[key] = { name: key, sumPrice: 0, sumLat: 0, sumLng: 0, cnt: 0 };
+        groups[key].sumPrice += (Number(a.price_uk) || 0);
+        groups[key].sumLat += a.lat;
+        groups[key].sumLng += a.lng;
+        groups[key].cnt += 1;
+      });
+      var clusters = Object.keys(groups).map(function (k) {
+        var g = groups[k];
+        return {
+          name: g.name,
+          avg: g.sumPrice / g.cnt,
+          lat: g.sumLat / g.cnt,
+          lng: g.sumLng / g.cnt,
+          cnt: g.cnt
+        };
+      }).sort(function (a, b) { return b.cnt - a.cnt || b.avg - a.avg; });
+
+      var placedC = [];
+      var shownC = 0;
+      clusters.forEach(function (c) {
+        var pt = state.map.project([c.lng, c.lat]);
+        var hit = placedC.some(function (p) { return Math.abs(pt.x - p.x) < 92 && Math.abs(pt.y - p.y) < 48; });
+        if (hit) return;
+        placedC.push(pt);
+        shownC++;
+
+        var root = document.createElement('div');
+        root.className = 'vhn-pin-root';
+        root.style.zIndex = '16';
+
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'vhn-cluster';
+        btn.setAttribute('aria-label', c.name + ' 평균 ' + fmtUk(c.avg));
+        btn.innerHTML =
+          '<span class="vhn-cluster-name">' + esc(c.name) + '</span>' +
+          '<span class="vhn-cluster-price">' + esc(fmtUk(c.avg)) + '</span>';
+        btn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          state.map.flyTo({ center: [c.lng, c.lat], zoom: zoom < 9.5 ? 11.6 : 12.6, pitch: 0, bearing: 0, duration: 650 });
+        });
+
+        root.appendChild(btn);
+        var mk = new maplibregl.Marker({ element: root, anchor: 'center' })
+          .setLngLat([c.lng, c.lat])
+          .addTo(state.map);
+        state.markers.push(mk);
+      });
+      if (countEl) countEl.textContent = shownC + '권역 · ' + inView.length + '단지';
+      return;
+    }
+
+    // 2. 동네·단지 뷰 (zoom >= 11.2): 정밀 바운딩박스 충돌 회피(핀 겹침 0px 보장)
+    var minDx = zoom >= 13.4 ? 66 : (zoom >= 12.4 ? 78 : 92);
+    var minDy = zoom >= 13.4 ? 40 : (zoom >= 12.4 ? 46 : 54);
+    var maxPins = zoom >= 13.0 ? 80 : (zoom >= 12.0 ? 38 : 22);
+    var placedPts = [];
     var shown = [];
 
     for (var i = 0; i < inView.length && shown.length < maxPins; i++) {
       var ap = inView[i];
       var pt = state.map.project([ap.lng, ap.lat]);
-      var gx = Math.floor(pt.x / gridPx);
-      var gy = Math.floor(pt.y / Math.max(24, gridPx * 0.65));
-      var cell = gx + ':' + gy;
-      if (ap.id !== state.selectedId && occupied[cell]) continue;
-      occupied[cell] = true;
+      if (ap.id !== state.selectedId) {
+        var overlaps = false;
+        for (var j = 0; j < placedPts.length; j++) {
+          if (Math.abs(pt.x - placedPts[j].x) < minDx && Math.abs(pt.y - placedPts[j].y) < minDy) {
+            overlaps = true;
+            break;
+          }
+        }
+        if (overlaps) continue;
+      }
+      placedPts.push(pt);
       shown.push(ap);
     }
 
