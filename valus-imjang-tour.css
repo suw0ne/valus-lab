@@ -101,6 +101,82 @@
 }
 
 /* 3D 가상 임장 루트 컨트롤 */
+.vit-mode-seg {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  padding: 4px;
+  border-radius: 11px;
+  background: #f1f5f9;
+}
+.vit-mode-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #4e5968;
+  padding: 7px 6px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+.vit-mode-btn.active {
+  background: #ffffff;
+  color: #191f28;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+.vit-mode-btn.is-car.active { color: #1d4ed8; }
+.vit-mode-btn.is-walk.active { color: #047857; }
+.vit-navi-launch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+.vit-navi-go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid #d1d6db;
+  background: #ffffff;
+  color: #191f28;
+  font-family: inherit;
+  font-size: 0.73rem;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+}
+.vit-navi-go.is-google { background: #191f28; border-color: #191f28; color: #ffffff; grid-column: 1 / -1; }
+.vit-navi-go.is-google:hover { background: #2563eb; border-color: #2563eb; }
+.vit-navi-go.is-kakao { background: #fef08a; border-color: #facc15; color: #191f28; }
+.vit-navi-go.is-naver { background: #dcfce7; border-color: #4ade80; color: #065f46; }
+.vit-basket-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 9px;
+  border-radius: 9px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  font-size: 0.71rem;
+  font-weight: 700;
+  color: #1e3a8a;
+}
+.vit-basket-clear {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #2563eb;
+  font-size: 0.70rem;
+  font-weight: 800;
+  cursor: pointer;
+}
 .vit-tour-cta {
   display: flex;
   gap: 6px;

@@ -431,7 +431,30 @@
       '</tr>';
     }).join('');
 
+    var kakaoToUrl = (item.lat && item.lng)
+      ? 'https://map.kakao.com/link/to/' + encodeURIComponent(item.name || '목적지') + ',' + Number(item.lat).toFixed(6) + ',' + Number(item.lng).toFixed(6)
+      : 'https://map.kakao.com/?q=' + encodeURIComponent(item.name || '');
+    var naverToUrl = (item.lat && item.lng)
+      ? 'https://map.naver.com/v5/directions/-/' + Number(item.lng).toFixed(6) + ',' + Number(item.lat).toFixed(6) + ',' + encodeURIComponent(item.name || '목적지') + '/-/car'
+      : 'https://map.naver.com/p/search/' + encodeURIComponent(item.name || '');
+    var inBasket = (window.ValusImjangTour && typeof window.ValusImjangTour.isInBasket === 'function')
+      ? window.ValusImjangTour.isInBasket(item.id || item.name)
+      : false;
+
     hub.innerHTML =
+      '<div class="vp-card">' +
+        '<div class="vp-card-head">' +
+          '<span class="vp-card-title">🧭 바로 길찾기 · 임장 루트 만들기</span>' +
+          '<span style="font-size:0.68rem;font-weight:700;color:#2563eb;">자동차 · 도보 네비</span>' +
+        '</div>' +
+        '<div class="vp-navi-bar">' +
+          '<a class="vp-navi-btn is-kakao" href="' + kakaoToUrl + '" target="_blank" rel="noopener noreferrer">🚗 카카오내비 길찾기</a>' +
+          '<a class="vp-navi-btn is-naver" href="' + naverToUrl + '" target="_blank" rel="noopener noreferrer">🟢 네이버 길찾기</a>' +
+          '<button type="button" class="vp-navi-btn is-primary" id="vp-open-imjang-btn">🗺️ 자동차·도보 임장루트</button>' +
+          '<button type="button" class="vp-navi-btn' + (inBasket ? ' is-added' : '') + '" id="vp-basket-toggle-btn">' + (inBasket ? '✓ 임장코스에 담김' : '+ 임장코스에 담기') + '</button>' +
+        '</div>' +
+      '</div>' +
+
       '<div class="vp-card">' +
         '<div class="vp-card-head">' +
           '<span class="vp-card-title">📐 평형별 시세 · 전세가율 · 갭 자금</span>' +
@@ -491,6 +514,25 @@
         setCommuteHub(b.getAttribute('data-vp-hub'), true);
       };
     });
+    var imjangBtn = document.getElementById('vp-open-imjang-btn');
+    if (imjangBtn) {
+      imjangBtn.onclick = function () {
+        if (window.ValusImjangTour && typeof window.ValusImjangTour.openForItem === 'function') {
+          window.ValusImjangTour.openForItem(item);
+        } else if (typeof window.toggleImjangStudio === 'function') {
+          window.toggleImjangStudio(true);
+        }
+      };
+    }
+    var basketBtn = document.getElementById('vp-basket-toggle-btn');
+    if (basketBtn) {
+      basketBtn.onclick = function () {
+        if (window.ValusImjangTour && typeof window.ValusImjangTour.toggleBasketItem === 'function') {
+          window.ValusImjangTour.toggleBasketItem(item);
+          renderDetailHub();
+        }
+      };
+    }
   }
 
   // =========================================================================
