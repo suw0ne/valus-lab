@@ -32,6 +32,8 @@
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin />
+  <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin />
+  <link rel="preload" as="fetch" href="./macro_pulse.json" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <!-- 검증된 공식 GitHub 오픈소스 라이브러리 (MIT/ISC/BSD · 비차단 로드 · 미사용 번들 제거) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.min.css" media="print" onload="this.media='all'" />
@@ -48,21 +50,22 @@
     }
   </script>
 
-  <!-- Google AI Overviews / Gemini GEO 구조화 데이터 (화면 가시적 콘텐츠와 100% 일치) -->
+  <!-- web-perf 스킬 적용: 첫 화면(홈·지도) 핵심 CSS 동기 로드 + 보조 탭 CSS 9종 비차단(render-blocking 0) -->
   <link rel="stylesheet" href="./valus-user-companion.css?v=361" />
-  <link rel="stylesheet" href="./valus-intel-charts.css?v=150" />
   <link rel="stylesheet" href="./valus-proptech-pro.css?v=420" />
-  <link rel="stylesheet" href="./valus-ranking-board.css?v=370" />
-  <link rel="stylesheet" href="./valus-platform-hub.css?v=440" />
-  <link rel="stylesheet" href="./valus-jeonse-guard.css?v=440" />
-  <link rel="stylesheet" href="./valus-watchlist-hub.css?v=380" />
-  <link rel="stylesheet" href="./valus-imjang-tour.css?v=400" />
-  <link rel="stylesheet" href="./valus-toss-securities.css?v=420" />
   <link rel="stylesheet" href="./valus-visual-craft.css?v=430" />
   <link rel="stylesheet" href="./valus-superapp-leaders.css?v=451" />
-  <link rel="stylesheet" href="./valus-tax-report.css?v=450" />
   <link rel="stylesheet" href="./valus-hogangnono-all.css?v=491" />
-  <link rel="stylesheet" href="./valus-kimp-chart.css?v=480" />
+  <link rel="stylesheet" href="./valus-intel-charts.css?v=150" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="./valus-ranking-board.css?v=370" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="./valus-platform-hub.css?v=440" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="./valus-jeonse-guard.css?v=440" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="./valus-watchlist-hub.css?v=380" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="./valus-imjang-tour.css?v=400" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="./valus-toss-securities.css?v=420" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="./valus-tax-report.css?v=450" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="./valus-kimp-chart.css?v=480" media="print" onload="this.media='all'" />
+  <style>.slide:not(.view-active){content-visibility:auto;contain-intrinsic-size:0 700px;}</style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -9161,6 +9164,7 @@
             </div>
 
             <div class="hgn-sidebar-scroll" id="hgn-sidebar-scroll">
+              <aside class="ad-zone" data-ad-slot="valus-map-sidebar-top" hidden aria-label="분양·파트너 스폰서 영역" style="margin-bottom:10px;"></aside>
               <div class="map-quick-list" id="map-quick-list" aria-label="지도 표시 단지 빠른 선택 목록"></div>
               <div class="vp-rank-panel" id="hgn-pane-rank-panel" hidden aria-label="호갱노노식 인기 단지 TOP 랭킹"></div>
               <div id="hgn-region-rank-mount" hidden style="margin-top:12px;" aria-label="전국 23권역 TOP 랭킹 보드"></div>
@@ -18933,15 +18937,25 @@
       <p style="margin:0; font-size:0.84rem; color:#4e5968; line-height:1.55;">
         네이버 프리미엄콘텐츠(네프콘) 구독자에게만 제공되는 <strong>암호화 PRO 지도 레이어</strong>입니다. 네이버페이로 안전하게 구독하고 고정 공지의 코드만 입력하면 1초 만에 모든 잠금이 해제됩니다.
       </p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px;font-size:0.76rem;">
+        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:9px 10px;">
+          <strong style="display:block;color:#475569;margin-bottom:3px;">FREE · 무료 (0원)</strong>
+          <span style="color:#64748b;">전국 169+ 지도 · 임장 · 순자산 · 계산기 기본 기능</span>
+        </div>
+        <div style="background:#f1efff;border:1.5px solid #5344f5;border-radius:10px;padding:9px 10px;">
+          <strong style="display:block;color:#4b3be8;margin-bottom:3px;">VALUS PRO · BEST (월 5,900원)</strong>
+          <span style="color:#334155;">개발호재·급지·엑셀 4종·주간 리포트·광고 제거</span>
+        </div>
+      </div>
       <ul class="valus-pw-benefits">
         <li><strong>① 수도권 15대 대장 아파트 · 12대 학군지 전체 해제</strong> — 실거래 구간·배정 중학교·핵심 학원가·18개 권역 3년 입주물량·12개월 지수 차트 무제한 열람</li>
         <li><strong>② 5차 철도망 8대 거점역 · 8대 개발예정지 · 13대 권역 급지</strong> — 역별 수혜도(%)·공식 고시 타임라인·전고점 회복률·전세가율 히트맵 전체 개방</li>
-        <li><strong>③ 관심 단지 3곳 동시 비교 · 주식/비트코인 심층 시나리오 · 엑셀 4종</strong> — 하방 리스크 방어선 + 주간 위클리 리포트 + 4종 실무 엑셀 DB 포함</li>
+        <li><strong>③ 관심 단지 동시 비교 · 주식/비트코인 심층 시나리오 · 엑셀 4종 · 클린 모드</strong> — 하방 리스크 방어선 + 주간 위클리 리포트 + 4종 실무 엑셀 DB 포함</li>
       </ul>
       <a href="./pro/#pricing" class="btn-naver-solid" data-store-key="nepeucon" style="padding:13px 16px; font-size:0.9rem;">
-        N 네이버 프리미엄콘텐츠 구독하기 (월 ₩5,900 · 단건 ₩2,900~) →
+        N PRO 전체 리포트 · 엑셀 4종 지금 해제하기 (월 ₩5,900) →
       </a>
-      <p class="vpw-trust-note">네이버페이 안전결제 · 언제든 1클릭 해지(위약금 0원) · 무료 샘플은 계속 이용 가능</p>
+      <p class="vpw-trust-note">네이버페이 안전결제 · 언제든 1클릭 해지(위약금 0원) · 무료 기능은 계속 이용 가능 · <a href="./advertise.html" style="color:#4b3be8;font-weight:700;">분양광고·파트너 입점 안내</a></p>
 
       <div class="valus-pw-divider">
         <div style="font-size:0.82rem; font-weight:800; color:#191f28;">이미 네프콘 구독자신가요? 이달의 패스키 입력</div>
@@ -18986,7 +19000,7 @@
     </button>
   </nav>
 
-  <script src="./ads-config.js" defer></script>
+  <script src="./ads-config.js?v=500" defer></script>
   <script src="./valus-user-companion.js?v=361" defer></script>
   <script src="./valus-intel-charts.js?v=150" defer></script>
   <script src="./valus-proptech-pro.js?v=420" defer></script>

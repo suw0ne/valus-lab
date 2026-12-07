@@ -37,6 +37,16 @@
         minHeight: 104,
         label: 'ADVERTISEMENT'
       },
+      'valus-map-sidebar-top': {
+        preferred: 'direct',
+        slotId: '',
+        format: 'horizontal',
+        adfitUnitPc: '',
+        adfitUnitMobile: '',
+        direct: null,
+        minHeight: 74,
+        label: 'AD · 분양·파트너'
+      },
       'valus-map-bottom': {
         preferred: 'adsense',
         slotId: '',
@@ -243,14 +253,44 @@
     if (adfitMounted) ensureAdFitScript();
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
+  function renderPreviewAdZone(zone, key) {
+    zone.hidden = false;
+    var isPresale = key === 'valus-map-sidebar-top';
+    zone.style.minHeight = isPresale ? '74px' : '96px';
+    zone.innerHTML =
+      '<div class="ad-zone-label">' + (isPresale ? 'AD · 호갱노노식 분양 스폰서 미리보기' : 'SPONSORED · 네이버부동산식 배너 미리보기') + '</div>' +
+      '<a href="./advertise.html" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border-radius:11px;background:' + (isPresale ? 'linear-gradient(135deg,#f5f3ff,#ffffff)' : '#ffffff') + ';border:1px solid ' + (isPresale ? '#c7c0ff' : '#e2e8f0') + ';text-decoration:none;color:#191f28;">' +
+        '<div style="min-width:0;">' +
+          '<strong style="display:block;font-size:0.84rem;font-weight:900;color:' + (isPresale ? '#4b3be8' : '#191f28') + ';">' + (isPresale ? '🏗️ [AD] 수도권 신규 분양 현장 · 모델하우스 안내 슬롯' : '📢 [SPONSORED] 부동산·금융·인테리어 네이티브 배너 슬롯') + '</strong>' +
+          '<span style="font-size:0.74rem;color:#4e5968;">승인·계약 전 일반 방문자에겐 0px 비노출 · ?ad_preview=1 전용 미리보기</span>' +
+        '</div>' +
+        '<span style="padding:6px 10px;border-radius:8px;background:' + (isPresale ? '#5344f5' : '#191f28') + ';color:#fff;font-size:0.73rem;font-weight:800;white-space:nowrap;">입점 안내 →</span>' +
+      '</a>';
+  }
+
+  function bootAds() {
     var cfg = window.VALUS_ADS_CONFIG;
     if (!cfg) return;
+    // 운영자 전용 미리보기(?ad_preview=1): 일반 방문자에게는 0px 비노출 유지, 대표님 확인·광고주 제안용 즉시 시연
+    var isPreview = false;
+    try { isPreview = new URLSearchParams(window.location.search).get('ad_preview') === '1'; } catch (e) {}
+    if (isPreview) {
+      document.querySelectorAll('.ad-zone[data-ad-slot]').forEach(function (zone) {
+        renderPreviewAdZone(zone, zone.getAttribute('data-ad-slot'));
+      });
+      return;
+    }
     // AdSense 심사 대기/자동 광고 모드: adsenseClient가 등록되면 전 페이지에 공식 심사·자동광고 스크립트 즉시 로드
     if (cfg.adsenseClient && cfg.autoAds) {
       ensureAdSenseScript(cfg.adsenseClient);
     }
     if (!cfg.enabled) return;
     mountAllZones(cfg);
-  });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootAds);
+  } else {
+    bootAds();
+  }
 })();
