@@ -1,0 +1,478 @@
+/* ==========================================================================
+ * VALUS LAB v41.0 — 토스증권 완전 모방: 한국주식 · 미국주식 · 채권 탐색 & 상세 시트
+ * Toss-Minimal Light UI · 44px Tabular Rows · Red(#F04452)/Blue(#3182F6) Korean Stock Coding
+ * ========================================================================== */
+
+.vts-shell {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e5e8eb;
+  border-radius: 20px;
+  padding: 18px 20px;
+  margin: 16px 0 20px;
+  color: #191f28;
+  font-variant-numeric: tabular-nums;
+}
+.vts-shell *, .vts-shell *::before, .vts-shell *::after { box-sizing: border-box; }
+
+.vts-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.vts-title-group h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 900;
+  color: #191f28;
+  letter-spacing: -0.025em;
+}
+.vts-title-group p {
+  margin: 3px 0 0;
+  font-size: 0.78rem;
+  color: #6b7684;
+}
+.vts-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.vts-search {
+  height: 36px;
+  width: 210px;
+  max-width: 100%;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid #d1d6db;
+  background: #f9fafb;
+  font-family: inherit;
+  font-size: 0.80rem;
+  color: #191f28;
+  outline: none;
+}
+.vts-search:focus { border-color: #3182f6; background: #ffffff; }
+.vts-cur-btn {
+  appearance: none;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid #d1d6db;
+  background: #ffffff;
+  color: #333d4b;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.vts-cur-btn.is-krw { background: #eef4ff; border-color: #93c5fd; color: #1d4ed8; }
+
+.vts-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #eef2f6;
+}
+.vts-tabs::-webkit-scrollbar { display: none; }
+.vts-tab {
+  appearance: none;
+  border: 0;
+  background: #f2f4f6;
+  color: #4e5968;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.80rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 140ms ease, color 140ms ease;
+}
+.vts-tab.active {
+  background: #191f28;
+  color: #ffffff;
+}
+
+/* 토스증권 시그니처 44px+ 행 리스트 */
+.vts-list {
+  display: flex;
+  flex-direction: column;
+}
+.vts-row {
+  appearance: none;
+  width: 100%;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 10px;
+  border: 0;
+  border-bottom: 1px solid #f2f4f6;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: background 130ms ease;
+  font-family: inherit;
+}
+.vts-row:last-child { border-bottom: 0; }
+.vts-row:hover { background: #f8fafc; }
+
+.vts-row-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.vts-rank {
+  width: 20px;
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: #3182f6;
+  text-align: center;
+  flex-shrink: 0;
+}
+.vts-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  letter-spacing: -0.03em;
+}
+.vts-info { min-width: 0; }
+.vts-name-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.vts-name {
+  font-size: 0.89rem;
+  font-weight: 800;
+  color: #191f28;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vts-ticker {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #8b95a1;
+  flex-shrink: 0;
+}
+.vts-oneliner {
+  font-size: 0.73rem;
+  color: #6b7684;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vts-row-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.vts-spark {
+  width: 56px;
+  height: 24px;
+  flex-shrink: 0;
+}
+.vts-price-col {
+  text-align: right;
+  min-width: 82px;
+}
+.vts-price {
+  font-size: 0.90rem;
+  font-weight: 900;
+  color: #191f28;
+}
+.vts-chg {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+.vts-chg.up { color: #f04452; }
+.vts-chg.dn { color: #3182f6; }
+.vts-chg.flat { color: #6b7684; }
+
+.vts-foot {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #f2f4f6;
+  font-size: 0.70rem;
+  color: #8b95a1;
+  line-height: 1.45;
+}
+
+/* 토스증권 종목·채권 풀 상세 시트 모달 */
+.vts-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1280;
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.vts-backdrop[hidden] { display: none !important; }
+@media (min-width: 768px) {
+  .vts-backdrop { align-items: center; padding: 20px; }
+}
+.vts-sheet {
+  width: 100%;
+  max-width: 660px;
+  max-height: 90vh;
+  background: #ffffff;
+  border-radius: 22px 22px 0 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.30);
+  color: #191f28;
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 768px) { .vts-sheet { border-radius: 22px; max-height: 86vh; } }
+.vts-sheet *, .vts-sheet *::before, .vts-sheet *::after { box-sizing: border-box; }
+
+.vts-sh-head {
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid #eef2f6;
+}
+.vts-sh-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.vts-sh-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.vts-sh-name {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #191f28;
+}
+.vts-sh-sub {
+  font-size: 0.74rem;
+  color: #6b7684;
+  margin-top: 2px;
+}
+.vts-sh-price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.vts-sh-price {
+  font-size: 1.55rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: #191f28;
+}
+.vts-sh-badge {
+  font-size: 0.80rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-left: 8px;
+}
+.vts-sh-badge.up { background: #fff1f2; color: #f04452; }
+.vts-sh-badge.dn { background: #eff6ff; color: #3182f6; }
+
+.vts-sh-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 8px 16px;
+  background: #f8fafc;
+  border-bottom: 1px solid #eef2f6;
+}
+.vts-sh-tab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #4e5968;
+  padding: 8px 6px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.80rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.vts-sh-tab.active {
+  background: #ffffff;
+  color: #191f28;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+.vts-sh-body {
+  padding: 16px 20px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.vts-chart-box {
+  background: #f8fafc;
+  border: 1px solid #eef2f6;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.vts-period-row {
+  display: flex;
+  gap: 5px;
+  margin-top: 8px;
+  justify-content: center;
+}
+.vts-period-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #6b7684;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.vts-period-btn.active { background: #191f28; color: #ffffff; }
+
+.vts-52w-bar {
+  margin-top: 10px;
+  font-size: 0.73rem;
+}
+.vts-52w-track {
+  position: relative;
+  height: 7px;
+  border-radius: 999px;
+  background: #e5e8eb;
+  margin: 5px 0;
+}
+.vts-52w-dot {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #3182f6;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(49, 130, 246, 0.4);
+}
+.vts-52w-labels {
+  display: flex;
+  justify-content: space-between;
+  color: #6b7684;
+  font-weight: 700;
+  font-size: 0.70rem;
+}
+
+.vts-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.vts-m-card {
+  background: #f8fafc;
+  border: 1px solid #eef2f6;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.vts-m-k { font-size: 0.71rem; font-weight: 700; color: #6b7684; }
+.vts-m-v { font-size: 0.96rem; font-weight: 900; color: #191f28; margin-top: 2px; }
+.vts-m-help { font-size: 0.70rem; color: #4e5968; margin-top: 3px; line-height: 1.38; }
+
+.vts-plain-box {
+  border: 1px solid #e5e8eb;
+  border-radius: 14px;
+  padding: 13px 14px;
+  background: #ffffff;
+}
+.vts-plain-box h4 {
+  margin: 0 0 8px;
+  font-size: 0.86rem;
+  font-weight: 900;
+  color: #191f28;
+}
+.vts-plain-box ul {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 0.80rem;
+  color: #333d4b;
+  line-height: 1.58;
+}
+.vts-plain-box li { margin-bottom: 4px; }
+
+.vts-sim-box {
+  background: #f8fbff;
+  border: 1px solid #dbeafe;
+  border-radius: 14px;
+  padding: 14px;
+}
+.vts-sim-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.vts-sim-cell {
+  background: #ffffff;
+  border: 1px solid #e5e8eb;
+  border-radius: 11px;
+  padding: 10px 11px;
+}
+.vts-sim-cell span { display: block; font-size: 0.70rem; font-weight: 700; color: #6b7684; }
+.vts-sim-cell strong { display: block; font-size: 0.98rem; font-weight: 900; color: #1d4ed8; margin-top: 3px; }
+
+.vts-ext-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.vts-ext-btn {
+  flex: 1 1 140px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 11px;
+  border: 1px solid #d1d6db;
+  background: #ffffff;
+  color: #191f28;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+}
+.vts-ext-btn.primary { background: #3182f6; border-color: #3182f6; color: #ffffff; }
+
+@media (max-width: 640px) {
+  .vts-shell { padding: 14px 12px; border-radius: 16px; }
+  .vts-search { width: 100%; }
+  .vts-spark { display: none; }
+  .vts-sh-body { padding: 14px; }
+}

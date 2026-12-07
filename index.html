@@ -53,6 +53,7 @@
   <link rel="stylesheet" href="./valus-platform-hub.css?v=380" />
   <link rel="stylesheet" href="./valus-watchlist-hub.css?v=380" />
   <link rel="stylesheet" href="./valus-imjang-tour.css?v=400" />
+  <link rel="stylesheet" href="./valus-toss-securities.css?v=410" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -9448,6 +9449,7 @@
           </div>
         </div>
 
+        <div id="valus-toss-sec-mount" aria-label="토스증권형 한국주식·미국주식·채권 탐색 보드"></div>
         <div id="valus-watchlist-mount" style="margin:16px 0 20px;" aria-label="부동산·주식·코인·환율 통합 관심자산 워치리스트"></div>
 
         <!-- v16.0 자산별 0원 즉석 계산기 (한국주식 배당/ISA · 미국주식 양도세 22% · 비트코인 김프/적립식) -->
@@ -13448,6 +13450,9 @@
         const secId = key;
         const btn = document.querySelector('.macro-tab-btn[data-sector="' + secId + '"]');
         setMacroSector(secId, btn);
+        if (window.ValusTossSecurities && typeof window.ValusTossSecurities.syncTabWithSector === 'function') {
+          window.ValusTossSecurities.syncTabWithSector(secId);
+        }
       } else if (key === 'calc' || key === 'sim') {
         switchView('calc', 'calc');
         if (typeof scheduleVisibleChartsRedraw === 'function') {
@@ -18952,6 +18957,7 @@
   <script src="./valus-platform-hub.js?v=380" defer></script>
   <script src="./valus-watchlist-hub.js?v=380" defer></script>
   <script src="./valus-imjang-tour.js?v=400" defer></script>
+  <script src="./valus-toss-securities.js?v=410" defer></script>
   <script src="./app-shell.js?v=380" defer></script>
   <script>
     window.addEventListener('DOMContentLoaded', function () {

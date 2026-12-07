@@ -1,0 +1,593 @@
+/**
+ * VALUS LAB v41.0 — 토스증권 완전 모방: 한국주식 · 미국주식 · 채권 쉬운 정보 탐색 & 상세 시트
+ * - 단순 현재가 확인(네이버 금융)을 넘어, 초보자도 10초 만에 기업 구조·배당·채권 금리 민감도(듀레이션)·리스크를 이해하는 토스증권형 UI
+ * - 100% 0원 · 공식 FRED 금리/환율(macro_pulse.json) 연동 · 개별 종목 매수 권유 0%
+ */
+(function () {
+  'use strict';
+
+  if (window.ValusTossSecurities) return;
+
+  var ASSETS = [
+    // ======================== 한국 주식 · 대표 ETF ========================
+    {
+      id: 'kr_005930', cat: 'kr', ticker: '005930', name: '삼성전자', logo: '삼전', color: '#1428a0',
+      currency: 'KRW', price: 61500, chgPct: 1.48, low52: 49900, high52: 88800,
+      divPct: 2.35, per: '11.4배', pbr: '1.08배', roe: '9.2%', cap: '약 367조',
+      oneliner: '글로벌 메모리 반도체·스마트폰 1위 · HBM 경쟁력이 핵심 변수',
+      series: { '1M': [58200, 59100, 58800, 60200, 60900, 61500], '3M': [66000, 61000, 56500, 58900, 60400, 61500], '1Y': [74000, 81000, 86000, 72000, 57000, 61500] },
+      whatItDoes: [
+        '전 세계 D램·낸드플래시 메모리 반도체와 갤럭시 스마트폰·가전을 생산하는 대한민국 대표 시가총액 1위 기업입니다.',
+        '영업이익의 절반 이상이 반도체(DS) 부문에서 나오며, AI 서버용 고대역폭메모리(HBM) 납품 속도와 범용 메모리 판가가 주가를 좌우합니다.',
+        '분기 배당(연 4회)을 실시하며, PBR 1배 부근은 역사적 하방 경직성 구간으로 자주 비교됩니다.'
+      ],
+      risks: [
+        'AI 반도체 경쟁사 대비 HBM 세대 전환 지연 또는 범용 D램 재고 증가 시 실적 변동성이 커질 수 있습니다.',
+        '원/달러 환율 급락 시 수출 채산성 둔화 요인으로 작용할 수 있습니다.'
+      ],
+      extUrl: 'https://finance.naver.com/item/main.naver?code=005930',
+      dartUrl: 'https://dart.fss.or.kr/'
+    },
+    {
+      id: 'kr_000660', cat: 'kr', ticker: '000660', name: 'SK하이닉스', logo: '하이', color: '#ea002c',
+      currency: 'KRW', price: 184500, chgPct: 2.61, low52: 129000, high52: 248500,
+      divPct: 0.82, per: '7.6배', pbr: '1.92배', roe: '26.4%', cap: '약 134조',
+      oneliner: 'AI 서버용 HBM 글로벌 선도 · 엔비디아 밸류체인 핵심',
+      series: { '1M': [171000, 175500, 173000, 179000, 181200, 184500], '3M': [162000, 174000, 188000, 172000, 178500, 184500], '1Y': [141000, 182000, 236000, 174000, 179000, 184500] },
+      whatItDoes: [
+        'AI 가속기에 들어가는 고대역폭메모리(HBM3E·HBM4) 시장 점유율 1위를 유지 중인 메모리 전문 반도체 기업입니다.',
+        '고부가 HBM 비중이 높아 전통적인 반도체 업황 사이클 대비 높은 이익률(ROE)을 기록하고 있습니다.'
+      ],
+      risks: [
+        '미국 빅테크 기업들의 AI 데이터센터 설비투자(CapEx) 속도 조절 시 주가 변동폭이 큽니다.',
+        '메모리 가격 사이클 하락 전환 및 설비투자 부담을 주기적으로 확인해야 합니다.'
+      ],
+      extUrl: 'https://finance.naver.com/item/main.naver?code=000660',
+      dartUrl: 'https://dart.fss.or.kr/'
+    },
+    {
+      id: 'kr_105560', cat: 'kr', ticker: '105560', name: 'KB금융', logo: 'KB', color: '#b45309',
+      currency: 'KRW', price: 92800, chgPct: 0.98, low52: 52500, high52: 103900,
+      divPct: 3.45, per: '6.8배', pbr: '0.62배', roe: '9.4%', cap: '약 36조',
+      oneliner: '국내 1위 금융지주 · 분기배당·자사주 소각 밸류업 대표',
+      series: { '1M': [88400, 89500, 91200, 90600, 91900, 92800], '3M': [81500, 86000, 94500, 91000, 90200, 92800], '1Y': [55000, 72000, 84000, 89000, 93500, 92800] },
+      whatItDoes: [
+        '국민은행·KB증권·KB손해보험·KB국민카드를 보유한 국내 대표 종합금융그룹입니다.',
+        '보통주자본비율(CET1) 13% 초과 자본을 자사주 매입·소각과 분기 균등배당으로 환원하는 주주환원 정책이 핵심입니다.'
+      ],
+      risks: [
+        '기준금리 인하 속도가 빠를 경우 은행 순이자마진(NIM)이 축소될 수 있습니다.',
+        '부동산 PF·가계대출 연체율 상승 시 대손충당금 적립 부담이 커질 수 있습니다.'
+      ],
+      extUrl: 'https://finance.naver.com/item/main.naver?code=105560',
+      dartUrl: 'https://dart.fss.or.kr/'
+    },
+    {
+      id: 'kr_005380', cat: 'kr', ticker: '005380', name: '현대차', logo: '현대', color: '#0f172a',
+      currency: 'KRW', price: 224000, chgPct: -0.44, low52: 185000, high52: 299500,
+      divPct: 5.10, per: '4.7배', pbr: '0.58배', roe: '12.6%', cap: '약 47조',
+      oneliner: '글로벌 3위 완성차 · 하이브리드 호조·배당수익률 5%대',
+      series: { '1M': [231000, 228500, 225000, 226500, 225000, 224000], '3M': [248000, 238000, 229000, 221000, 226000, 224000], '1Y': [198000, 245000, 292000, 242000, 228000, 224000] },
+      whatItDoes: [
+        '북미·유럽·인도 시장에서 하이브리드(HEV)와 제네시스 SUV 판매 비중을 높이며 글로벌 3위권 완성차 수익성을 유지 중입니다.',
+        '배당성향 25% 이상 정책과 우선주·자사주 소각으로 높은 현금 배당 매력을 제공합니다.'
+      ],
+      risks: [
+        '미국 관세 정책 변화 및 전기차 보조금 축소 시 북미 판매 마진 변동 가능성이 있습니다.',
+        '글로벌 경기 둔화 시 할부금융 연체율 및 인센티브 비용 증가를 점검해야 합니다.'
+      ],
+      extUrl: 'https://finance.naver.com/item/main.naver?code=005380',
+      dartUrl: 'https://dart.fss.or.kr/'
+    },
+    {
+      id: 'kr_379800', cat: 'kr', ticker: '379800', name: 'KODEX 미국S&P500', logo: 'ETF', color: '#2563eb',
+      currency: 'KRW', price: 19450, chgPct: 0.72, low52: 14800, high52: 19980,
+      divPct: 1.35, per: '지수추종', pbr: 'ISA·연금', roe: '환노출', cap: '약 3.5조',
+      oneliner: '원화로 미국 500대 기업 분산투자 · ISA/연금저축 절세 1순위',
+      series: { '1M': [18820, 18950, 19120, 19050, 19310, 19450], '3M': [17600, 18100, 18550, 18900, 19200, 19450], '1Y': [15100, 16400, 17400, 18100, 18950, 19450] },
+      whatItDoes: [
+        '국내 계좌(ISA·연금저축·IRP)에서 원화로 미국 S&P500 지수에 초저수수료(연 0.0099%대)로 분산 투자하는 대표 ETF입니다.',
+        '환노출 구조라 원/달러 환율이 오르면 원화 기준 수익률이 함께 방어되는 특성이 있습니다.'
+      ],
+      risks: [
+        '미국 증시 조정과 원/달러 환율 하락이 동시에 발생하면 원화 기준 평가손실이 확대될 수 있습니다.'
+      ],
+      extUrl: 'https://finance.naver.com/item/main.naver?code=379800',
+      dartUrl: 'https://www.krx.co.kr/'
+    },
+
+    // ======================== 미국 주식 · 대표 ETF ========================
+    {
+      id: 'us_nvda', cat: 'us', ticker: 'NVDA', name: '엔비디아', logo: 'NVDA', color: '#16a34a',
+      currency: 'USD', price: 141.8, chgPct: 2.34, low52: 75.6, high52: 152.9,
+      divPct: 0.03, per: '46.2배', pbr: '42.1배', roe: '115%', cap: '$3.47조',
+      oneliner: '전 세계 AI GPU 시장 80%+ 독점 · CUDA 생태계 절대 강자',
+      series: { '1M': [132, 136, 134, 139, 138.5, 141.8], '3M': [116, 124, 135, 145, 137, 141.8], '1Y': [68, 92, 122, 118, 138, 141.8] },
+      whatItDoes: [
+        '생성형 AI 학습·추론에 필수적인 데이터센터 GPU(Hopper·Blackwell)와 소프트웨어 플랫폼(CUDA)을 독점 공급합니다.',
+        '빅테크(마이크로소프트·메타·구글·아마존)의 AI 인프라 투자가 곧 매출로 직결되는 구조입니다.'
+      ],
+      risks: [
+        '높은 밸류에이션으로 인해 분기 매출 성장률이 시장 기대치에 소폭만 못 미쳐도 급락 변동성이 발생합니다.',
+        '빅테크 자체 맞춤형 AI 칩(ASIC) 확대 및 대중국 수출 규제 변수를 점검해야 합니다.'
+      ],
+      extUrl: 'https://finance.yahoo.com/quote/NVDA',
+      dartUrl: 'https://www.sec.gov/edgar/searchedgar/companysearch'
+    },
+    {
+      id: 'us_aapl', cat: 'us', ticker: 'AAPL', name: '애플', logo: 'AAPL', color: '#191f28',
+      currency: 'USD', price: 234.5, chgPct: 0.65, low52: 164.1, high52: 242.8,
+      divPct: 0.44, per: '33.1배', pbr: '48.0배', roe: '147%', cap: '$3.55조',
+      oneliner: '전 세계 22억대 활성 기기 · 고마진 서비스 매출 & 막대한 자사주 소각',
+      series: { '1M': [225, 227, 229, 231, 233, 234.5], '3M': [219, 226, 224, 228, 231, 234.5], '1Y': [185, 172, 212, 225, 230, 234.5] },
+      whatItDoes: [
+        '아이폰·맥·아이패드 생태계 위에서 앱스토어·아이클라우드·애플페이 등 고마진 구독 서비스 매출을 매년 두 자릿수로 키우고 있습니다.',
+        '연간 약 1,000억 달러 규모의 자사주 매입·소각으로 주당순이익(EPS)을 꾸준히 방어합니다.'
+      ],
+      risks: [
+        '중국 스마트폰 시장 경쟁 심화와 반독점 규제(앱스토어 수수료 정책 변화)가 핵심 리스크입니다.'
+      ],
+      extUrl: 'https://finance.yahoo.com/quote/AAPL',
+      dartUrl: 'https://www.sec.gov/edgar/searchedgar/companysearch'
+    },
+    {
+      id: 'us_voo', cat: 'us', ticker: 'VOO', name: 'Vanguard S&P 500 ETF', logo: 'VOO', color: '#0f766e',
+      currency: 'USD', price: 548.2, chgPct: 0.58, low52: 432.0, high52: 556.4,
+      divPct: 1.28, per: '24.5배', pbr: '연0.03%', roe: '500기업', cap: '$560B+',
+      oneliner: '워런 버핏 추천 미국 500대 기업 정통 ETF · 초저비용 장기 복리',
+      series: { '1M': [532, 536, 540, 538, 545, 548.2], '3M': [505, 518, 526, 534, 541, 548.2], '1Y': [442, 474, 502, 516, 535, 548.2] },
+      whatItDoes: [
+        '미국 시가총액 상위 500개 우량 기업을 운용 수수료 연 0.03%로 한 번에 담는 글로벌 대표 인덱스 ETF입니다.',
+        '분기마다 부진한 기업을 탈락시키고 신규 성장 기업을 자동 편입해 장기 우상향 복리 구조를 유지합니다.'
+      ],
+      risks: [
+        '상위 빅테크 7개 종목 비중이 약 30% 수준으로 높아 금리 급등기에는 기술주 조정 영향을 받습니다.'
+      ],
+      extUrl: 'https://finance.yahoo.com/quote/VOO',
+      dartUrl: 'https://investor.vanguard.com/'
+    },
+    {
+      id: 'us_schd', cat: 'us', ticker: 'SCHD', name: '슈와브 미국 배당성장 ETF', logo: 'SCHD', color: '#0284c7',
+      currency: 'USD', price: 28.9, chgPct: 0.35, low52: 24.4, high52: 29.7,
+      divPct: 3.55, per: '16.8배', pbr: '연0.06%', roe: '배당성장', cap: '$64B+',
+      oneliner: '10년 연속 배당 지급 미국 우량 100종목 · 연 3.5%대 배당+성장',
+      series: { '1M': [28.1, 28.3, 28.4, 28.6, 28.8, 28.9], '3M': [26.8, 27.4, 28.0, 28.5, 28.7, 28.9], '1Y': [25.2, 26.0, 26.5, 27.6, 28.4, 28.9] },
+      whatItDoes: [
+        '현금흐름이 탄탄하고 10년 이상 꾸준히 배당을 늘려온 미국 우량 가치주 100개(금융·헬스케어·필수소비재 등)에 분산 투자합니다.',
+        '분기 배당금 자체가 연평균 8~10% 성장해 은퇴·현금흐름 포트폴리오의 핵심으로 활용됩니다.'
+      ],
+      risks: [
+        '빅테크 성장주 강세장에서는 S&P500·나스닥100 대비 수익률이 뒤처질 수 있습니다.'
+      ],
+      extUrl: 'https://finance.yahoo.com/quote/SCHD',
+      dartUrl: 'https://www.schwabassetmanagement.com/'
+    },
+
+    // ======================== 채권 · 금리 (토스 채권탭 완전 모방) ========================
+    {
+      id: 'bd_us10y', cat: 'bond', isBond: true, ticker: 'US10Y / IEF', name: '미국 국채 10년물 (중기채)', logo: '국채', color: '#1e3a8a',
+      currency: 'USD', price: 93.4, chgPct: 0.42, low52: 88.2, high52: 99.6,
+      divPct: 5.08, duration: 7.4, credit: 'AA+ (미 정부)', maturity: '7~10년',
+      per: '연 5.08%', pbr: '듀레이션 7.4', roe: '미 재무부', cap: '기준금리 벤치마크',
+      oneliner: '글로벌 모든 자산 가격의 기준 · 금리 1%p 하락 시 채권가 약 +7.4% 상승',
+      series: { '1M': [92.1, 92.5, 91.9, 92.8, 93.0, 93.4], '3M': [96.2, 95.0, 93.4, 92.1, 92.9, 93.4], '1Y': [94.8, 91.5, 93.2, 97.4, 92.6, 93.4] },
+      whatItDoes: [
+        '미국 정부가 원리금을 지급하는 전 세계 안전자산 벤치마크입니다. 실시간 수익률은 미 연준(FRED) 공식 통계와 자동 동기화됩니다.',
+        '채권은 금리와 가격이 반대로 움직입니다. 듀레이션 7.4년 기준 시장금리가 1%p 내리면 약 7.4% 자본차익이 발생하는 구조입니다.'
+      ],
+      risks: [
+        '인플레이션 재점화나 미 재정적자 확대로 국채금리가 추가 상승하면 만기 전 중도 매도 시 평가손실이 발생할 수 있습니다.'
+      ],
+      extUrl: 'https://fred.stlouisfed.org/series/DGS10',
+      dartUrl: 'https://home.treasury.gov/'
+    },
+    {
+      id: 'bd_sgov', cat: 'bond', isBond: true, ticker: 'SGOV', name: '미국 초단기 국채 (0~3개월)', logo: 'SGOV', color: '#059669',
+      currency: 'USD', price: 100.42, chgPct: 0.04, low52: 100.05, high52: 100.74,
+      divPct: 3.88, duration: 0.1, credit: 'AA+ (미 정부)', maturity: '0~3개월',
+      per: '연 3.88%', pbr: '월배당', roe: '변동성 극소', cap: '달러 파킹 1위',
+      oneliner: '달러 현금 파킹 최강자 · 매월 초 미 국채 이자 배당 지급',
+      series: { '1M': [100.12, 100.18, 100.24, 100.30, 100.36, 100.42], '3M': [100.10, 100.35, 100.12, 100.38, 100.22, 100.42], '1Y': [100.15, 100.40, 100.20, 100.45, 100.25, 100.42] },
+      whatItDoes: [
+        '만기 3개월 이내 미국 초단기 국채(T-Bill)에 투자해 금리 변동에 따른 가격 하락 위험이 거의 없는 달러 파킹용 ETF입니다.',
+        '매월 초 미국 연준 기준금리 수준의 이자를 달러 분배금으로 지급받아 투자 대기자금을 굴리는 용도로 널리 쓰입니다.'
+      ],
+      risks: [
+        '달러 자산이므로 원/달러 환율이 하락할 경우 원화 환산 수익률이 줄어들 수 있습니다.'
+      ],
+      extUrl: 'https://finance.yahoo.com/quote/SGOV',
+      dartUrl: 'https://www.ishares.com/'
+    },
+    {
+      id: 'bd_tlt', cat: 'bond', isBond: true, ticker: 'TLT', name: '미국 20년+ 초장기 국채 ETF', logo: 'TLT', color: '#7c3aed',
+      currency: 'USD', price: 89.6, chgPct: 0.78, low52: 84.5, high52: 101.6,
+      divPct: 4.45, duration: 16.5, credit: 'AA+ (미 정부)', maturity: '20년 이상',
+      per: '연 4.45%', pbr: '듀레이션 16.5', roe: '월배당', cap: '금리인하 레버리지',
+      oneliner: '금리 1%p 하락 시 약 +16.5% 가격 반등 · 경기침체 헤지 대표',
+      series: { '1M': [87.2, 88.0, 87.5, 88.6, 89.0, 89.6], '3M': [97.4, 94.2, 91.5, 88.4, 88.9, 89.6], '1Y': [93.2, 88.5, 91.8, 99.2, 88.2, 89.6] },
+      whatItDoes: [
+        '만기 20년 이상 미국 장기 국채만 담아 매월 이자 분배금을 지급하는 초장기채 ETF입니다.',
+        '듀레이션이 약 16.5년으로 길어 경기 침체나 금리 인하 국면에서 주식 하락을 방어하는 강한 자본차익 효과를 냅니다.'
+      ],
+      risks: [
+        '금리가 1%p 오를 경우 반대로 채권 가격이 약 -16% 하락할 수 있어 일반 주식 수준의 큰 변동성을 감안해야 합니다.'
+      ],
+      extUrl: 'https://finance.yahoo.com/quote/TLT',
+      dartUrl: 'https://www.ishares.com/'
+    },
+    {
+      id: 'bd_kr_cd', cat: 'bond', isBond: true, ticker: '459580', name: 'KODEX CD금리액티브 (원화 파킹)', logo: '원화', color: '#0f766e',
+      currency: 'KRW', price: 105420, chgPct: 0.01, low52: 101900, high52: 105420,
+      divPct: 3.15, duration: 0.05, credit: 'AAA (은행권)', maturity: '초단기 매일복리',
+      per: '연 3.15%', pbr: '원화 파킹', roe: 'ISA/연금 활용', cap: '약 9조+',
+      oneliner: '단 하루만 맡겨도 CD 91일물 금리가 매일 쌓이는 원화 파킹 ETF',
+      series: { '1M': [105160, 105210, 105260, 105310, 105360, 105420], '3M': [104600, 104760, 104920, 105080, 105250, 105420], '1Y': [102100, 102800, 103500, 104200, 104850, 105420] },
+      whatItDoes: [
+        '양도성예금증서(CD 91일물) 금리를 일할 계산해 매일 기준가에 반영하는 국내 대표 원화 파킹 ETF입니다.',
+        '중도 해지 손실 없이 언제든 매도해 청약 계약금·주식 매수 대기자금을 유연하게 보관할 수 있습니다.'
+      ],
+      risks: [
+        '한국은행 기준금리가 인하되면 향후 기대 이자 수익률도 함께 낮아집니다.'
+      ],
+      extUrl: 'https://finance.naver.com/item/main.naver?code=459580',
+      dartUrl: 'https://www.krx.co.kr/'
+    }
+  ];
+
+  var state = {
+    tab: 'kr', // 'kr' | 'us' | 'bond' | 'all'
+    query: '',
+    showKrwForUs: true,
+    usdKrw: 1320,
+    us10y: 5.08,
+    fedFunds: 3.88,
+    selected: null,
+    detailTab: 'info', // 'info' | 'sim' | 'links'
+    period: '3M',
+    simMan: 1000 // 투자금(만 원)
+  };
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function syncLiveMacroSnapshots() {
+    fetch('./macro_pulse.json?t=' + Math.floor(Date.now() / 60000))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data || !data.snapshots) return;
+        var s = data.snapshots;
+        if (s.usd_krw) state.usdKrw = Number(s.usd_krw);
+        if (s.us_10y) {
+          state.us10y = Number(s.us_10y);
+          var b10 = ASSETS.find(function (a) { return a.id === 'bd_us10y'; });
+          if (b10) { b10.divPct = state.us10y; b10.per = '연 ' + state.us10y.toFixed(2) + '%'; }
+        }
+        if (s.fed_funds) {
+          state.fedFunds = Number(s.fed_funds);
+          var bSg = ASSETS.find(function (a) { return a.id === 'bd_sgov'; });
+          if (bSg) { bSg.divPct = state.fedFunds; bSg.per = '연 ' + state.fedFunds.toFixed(2) + '%'; }
+        }
+        renderBoard();
+      })
+      .catch(function () {});
+  }
+
+  function formatAssetPrice(a) {
+    if (a.currency === 'KRW') return Math.round(a.price).toLocaleString('ko-KR') + '원';
+    if (state.showKrwForUs) {
+      return Math.round(a.price * state.usdKrw).toLocaleString('ko-KR') + '원';
+    }
+    return '$' + Number(a.price).toFixed(2);
+  }
+
+  function buildMiniSparkSvg(vals, isUp) {
+    if (!Array.isArray(vals) || vals.length < 2) return '';
+    var min = Math.min.apply(null, vals);
+    var max = Math.max.apply(null, vals);
+    var span = Math.max(0.0001, max - min);
+    var pts = vals.map(function (v, i) {
+      var x = (i / (vals.length - 1)) * 52 + 2;
+      var y = 21 - ((v - min) / span) * 17;
+      return x.toFixed(1) + ',' + y.toFixed(1);
+    }).join(' ');
+    var stroke = isUp ? '#f04452' : '#3182f6';
+    return '<svg class="vts-spark" viewBox="0 0 56 24" aria-hidden="true"><polyline fill="none" stroke="' + stroke + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="' + pts + '"/></svg>';
+  }
+
+  function buildDetailChartSvg(vals, isUp) {
+    if (!Array.isArray(vals) || vals.length < 2) return '';
+    var min = Math.min.apply(null, vals);
+    var max = Math.max.apply(null, vals);
+    var span = Math.max(0.0001, max - min);
+    var w = 560, h = 132;
+    var coords = vals.map(function (v, i) {
+      var x = 14 + (i / (vals.length - 1)) * (w - 28);
+      var y = 114 - ((v - min) / span) * 92;
+      return [x, y];
+    });
+    var linePts = coords.map(function (c) { return c[0].toFixed(1) + ',' + c[1].toFixed(1); }).join(' ');
+    var areaPts = '14,122 ' + linePts + ' ' + (w - 14) + ',122';
+    var stroke = isUp ? '#f04452' : '#3182f6';
+    var fill = isUp ? 'rgba(240,68,82,0.10)' : 'rgba(49,130,246,0.10)';
+    var last = coords[coords.length - 1];
+    return '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;height:126px;display:block;" aria-label="가격 추이 참고 차트">' +
+      '<polygon points="' + areaPts + '" fill="' + fill + '"/>' +
+      '<polyline fill="none" stroke="' + stroke + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="' + linePts + '"/>' +
+      '<circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="5" fill="' + stroke + '" stroke="#ffffff" stroke-width="2"/>' +
+    '</svg>';
+  }
+
+  function renderBoard() {
+    var mount = document.getElementById('valus-toss-sec-mount');
+    if (!mount) return;
+
+    var q = state.query.trim().toLowerCase();
+    var filtered = ASSETS.filter(function (a) {
+      if (state.tab !== 'all' && a.cat !== state.tab) return false;
+      if (!q) return true;
+      var hay = (a.name + ' ' + a.ticker + ' ' + a.oneliner).toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+
+    var tabs = [
+      { id: 'kr', label: '🇰🇷 한국주식·ETF' },
+      { id: 'us', label: '🇺🇸 미국주식·ETF' },
+      { id: 'bond', label: '🏛️ 채권·파킹금리' },
+      { id: 'all', label: '전체 (' + ASSETS.length + ')' }
+    ];
+
+    var rowsHtml = filtered.map(function (a, idx) {
+      var up = a.chgPct >= 0;
+      var chgTxt = (up ? '+' : '') + a.chgPct.toFixed(2) + '%';
+      var subMetric = a.isBond ? ('수익률 ' + a.divPct.toFixed(2) + '%') : chgTxt;
+      return '<button type="button" class="vts-row" data-vts-id="' + esc(a.id) + '">' +
+        '<div class="vts-row-left">' +
+          '<span class="vts-rank">' + (idx + 1) + '</span>' +
+          '<span class="vts-logo" style="background:' + esc(a.color) + ';">' + esc(a.logo) + '</span>' +
+          '<div class="vts-info">' +
+            '<div class="vts-name-line"><span class="vts-name">' + esc(a.name) + '</span><span class="vts-ticker">' + esc(a.ticker) + '</span></div>' +
+            '<div class="vts-oneliner">' + esc(a.oneliner) + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="vts-row-right">' +
+          buildMiniSparkSvg(a.series['1M'], up) +
+          '<div class="vts-price-col">' +
+            '<div class="vts-price">' + esc(formatAssetPrice(a)) + '</div>' +
+            '<span class="vts-chg ' + (up ? 'up' : 'dn') + '">' + esc(subMetric) + '</span>' +
+          '</div>' +
+        '</div>' +
+      '</button>';
+    }).join('');
+
+    mount.innerHTML =
+      '<section class="vts-shell" aria-label="토스증권형 주식·ETF·채권 쉬운 탐색 보드">' +
+        '<div class="vts-head">' +
+          '<div class="vts-title-group">' +
+            '<h3>📈 토스형 주식 · ETF · 채권 쉽게 보기</h3>' +
+            '<p>종목이나 채권을 누르면 쉬운 기업 설명 · 세후 배당/이자 · 채권 금리 민감도까지 한눈에 열립니다.</p>' +
+          '</div>' +
+          '<div class="vts-controls">' +
+            '<input type="search" class="vts-search" id="vts-search-inp" placeholder="종목·채권 검색 (예: 삼성, NVDA, 국채)" value="' + esc(state.query) + '" />' +
+            '<button type="button" class="vts-cur-btn' + (state.showKrwForUs ? ' is-krw' : '') + '" id="vts-cur-toggle">' + (state.showKrwForUs ? '₩ 원화 보기' : '$ 달러 보기') + '</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="vts-tabs" role="tablist">' +
+          tabs.map(function (t) {
+            return '<button type="button" class="vts-tab' + (state.tab === t.id ? ' active' : '') + '" data-vts-tab="' + t.id + '">' + esc(t.label) + '</button>';
+          }).join('') +
+        '</div>' +
+        '<div class="vts-list">' + (rowsHtml || '<div style="padding:20px;text-align:center;font-size:0.82rem;color:#6b7684;">검색 결과가 없습니다.</div>') + '</div>' +
+        '<div class="vts-foot">※ 미 국채 10년물(' + state.us10y.toFixed(2) + '%)·연준 금리(' + state.fedFunds.toFixed(2) + '%)·환율(' + Math.round(state.usdKrw).toLocaleString('ko-KR') + '원)은 공식 피드 연동이며, 개별 주가는 참고 구간 기준입니다. 특정 종목 매수·매도 권유가 아닙니다.</div>' +
+      '</section>';
+
+    var inp = document.getElementById('vts-search-inp');
+    if (inp) {
+      inp.oninput = function () { state.query = inp.value; renderBoard(); };
+    }
+    var curBtn = document.getElementById('vts-cur-toggle');
+    if (curBtn) {
+      curBtn.onclick = function () {
+        state.showKrwForUs = !state.showKrwForUs;
+        renderBoard();
+        if (state.selected) renderDetailModal();
+      };
+    }
+    mount.querySelectorAll('[data-vts-tab]').forEach(function (b) {
+      b.onclick = function () { state.tab = b.getAttribute('data-vts-tab'); renderBoard(); };
+    });
+    mount.querySelectorAll('[data-vts-id]').forEach(function (b) {
+      b.onclick = function () {
+        var found = ASSETS.find(function (x) { return x.id === b.getAttribute('data-vts-id'); });
+        if (found) openDetailModal(found);
+      };
+    });
+  }
+
+  function openDetailModal(asset) {
+    state.selected = asset;
+    state.detailTab = 'info';
+    state.period = '3M';
+    renderDetailModal();
+  }
+
+  function renderDetailModal() {
+    var a = state.selected;
+    var bd = document.getElementById('vts-detail-backdrop');
+    if (!a) {
+      if (bd) bd.hidden = true;
+      return;
+    }
+    if (!bd) {
+      bd = document.createElement('div');
+      bd.id = 'vts-detail-backdrop';
+      bd.className = 'vts-backdrop';
+      bd.setAttribute('role', 'dialog');
+      bd.setAttribute('aria-modal', 'true');
+      bd.setAttribute('aria-label', '종목 및 채권 상세 정보');
+      bd.addEventListener('click', function (ev) {
+        if (ev.target === bd) { state.selected = null; bd.hidden = true; }
+      });
+      document.body.appendChild(bd);
+    }
+    bd.hidden = false;
+
+    var up = a.chgPct >= 0;
+    var chgTxt = (up ? '+' : '') + a.chgPct.toFixed(2) + '%';
+    var pos52 = Math.max(4, Math.min(96, Math.round(((a.price - a.low52) / Math.max(0.0001, a.high52 - a.low52)) * 100)));
+    var series = a.series[state.period] || a.series['3M'];
+    var secPriceTxt = a.currency === 'USD'
+      ? (state.showKrwForUs ? ('$' + a.price.toFixed(2) + ' 기준') : (Math.round(a.price * state.usdKrw).toLocaleString('ko-KR') + '원 환산'))
+      : 'KRX 원화 기준';
+
+    var bodyHtml = '';
+    if (state.detailTab === 'info') {
+      var m1Help = a.isBond ? '만기 보유 시 기대되는 연간 이자율 기준' : '1년 순이익 대비 주가 수준 (낮을수록 저평가 경향)';
+      var m2Help = a.isBond ? '금리 1%p 하락 시 예상되는 채권 가격 상승폭(%)' : '순자산 대비 주가 수준 또는 연간 총수수료';
+      var m3Help = a.isBond ? '발행 주체 신용등급 및 지급 구조' : '자기자본으로 1년간 이익을 내는 효율성';
+      var m4Help = a.isBond ? '만기 구간 및 자금 활용 성격' : '매년 주주에게 현금으로 돌려주는 배당 비율';
+
+      bodyHtml =
+        '<div class="vts-chart-box">' +
+          buildDetailChartSvg(series, up) +
+          '<div class="vts-period-row">' +
+            ['1M', '3M', '1Y'].map(function (p) {
+              var lbl = p === '1M' ? '1달' : (p === '3M' ? '3달' : '1년');
+              return '<button type="button" class="vts-period-btn' + (state.period === p ? ' active' : '') + '" data-vts-per="' + p + '">' + lbl + '</button>';
+            }).join('') +
+          '</div>' +
+          '<div class="vts-52w-bar">' +
+            '<div style="display:flex;justify-content:space-between;font-weight:800;color:#333d4b;"><span>52주 가격 위치</span><span style="color:#2563eb;">하단 대비 ' + pos52 + '% 구간</span></div>' +
+            '<div class="vts-52w-track"><span class="vts-52w-dot" style="left:' + pos52 + '%;"></span></div>' +
+            '<div class="vts-52w-labels"><span>52주 최저 ' + (a.currency === 'USD' ? ('$' + a.low52) : (a.low52.toLocaleString('ko-KR') + '원')) + '</span><span>52주 최고 ' + (a.currency === 'USD' ? ('$' + a.high52) : (a.high52.toLocaleString('ko-KR') + '원')) + '</span></div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="vts-metric-grid">' +
+          '<div class="vts-m-card"><div class="vts-m-k">' + (a.isBond ? '연 수익률 (금리)' : 'PER (주가수익비율)') + '</div><div class="vts-m-v">' + esc(a.per) + '</div><div class="vts-m-help">' + m1Help + '</div></div>' +
+          '<div class="vts-m-card"><div class="vts-m-k">' + (a.isBond ? '듀레이션 (금리 민감도)' : 'PBR / 운용수수료') + '</div><div class="vts-m-v">' + esc(a.pbr) + '</div><div class="vts-m-help">' + m2Help + '</div></div>' +
+          '<div class="vts-m-card"><div class="vts-m-k">' + (a.isBond ? '신용등급 / 발행처' : 'ROE / 구조') + '</div><div class="vts-m-v">' + esc(a.isBond ? a.credit : a.roe) + '</div><div class="vts-m-help">' + m3Help + '</div></div>' +
+          '<div class="vts-m-card"><div class="vts-m-k">' + (a.isBond ? '만기 구간' : '배당수익률 (연)') + '</div><div class="vts-m-v">' + esc(a.isBond ? a.maturity : (a.divPct.toFixed(2) + '%')) + '</div><div class="vts-m-help">' + m4Help + '</div></div>' +
+        '</div>' +
+
+        '<div class="vts-plain-box">' +
+          '<h4>💡 초보자도 10초 만에 이해하는 핵심 구조</h4>' +
+          '<ul>' + a.whatItDoes.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+        '</div>' +
+        '<div class="vts-plain-box">' +
+          '<h4>⚠️ 투자 전 반드시 체크할 리스크</h4>' +
+          '<ul>' + a.risks.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+        '</div>';
+    } else if (state.detailTab === 'sim') {
+      var amtMan = state.simMan;
+      var netRate = (a.divPct / 100) * 0.846; // 배당·이자소득세 15.4% 차감
+      var annualNetMan = Math.round(amtMan * netRate);
+      var monthlyNetMan = (amtMan * netRate / 12).toFixed(1);
+      var dur = Number(a.duration || 0);
+      var cutGainMan = Math.round(amtMan * (dur / 100)); // 금리 -1%p 시 채권가 상승분
+      var yr5CompMan = Math.round(amtMan * Math.pow(1 + Math.max(0.03, (a.divPct / 100) + (a.isBond ? 0 : 0.045)), 5));
+
+      bodyHtml =
+        '<div class="vts-sim-box">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;font-size:0.82rem;font-weight:800;">' +
+            '<span>💰 내 돈 대입 시뮬레이터</span>' +
+            '<strong style="color:#1d4ed8;font-size:1.0rem;">' + amtMan.toLocaleString('ko-KR') + '만 원 (' + (amtMan / 10000).toFixed(2).replace(/\.00$/, '') + '억)</strong>' +
+          '</div>' +
+          '<input type="range" id="vts-sim-range" min="100" max="30000" step="100" value="' + amtMan + '" style="width:100%;margin-top:8px;accent-color:#3182f6;" />' +
+          '<div class="vts-sim-grid">' +
+            '<div class="vts-sim-cell"><span>예상 세후 연 ' + (a.isBond ? '이자' : '배당금') + ' (15.4% 차감)</span><strong>약 ' + annualNetMan.toLocaleString('ko-KR') + '만 원/년</strong></div>' +
+            '<div class="vts-sim-cell"><span>월 환산 현금흐름</span><strong>약 ' + monthlyNetMan + '만 원/월</strong></div>' +
+            (a.isBond
+              ? '<div class="vts-sim-cell"><span>금리 -1%p 인하 시 가격 효과</span><strong style="color:#f04452;">약 +' + cutGainMan.toLocaleString('ko-KR') + '만 원 (+' + dur.toFixed(1) + '%)</strong></div>' +
+                '<div class="vts-sim-cell"><span>금리 +1%p 상승 시 가격 효과</span><strong style="color:#3182f6;">약 -' + cutGainMan.toLocaleString('ko-KR') + '만 원 (-' + dur.toFixed(1) + '%)</strong></div>'
+              : '<div class="vts-sim-cell"><span>5년 장기 복리 참고 평가액</span><strong>약 ' + yr5CompMan.toLocaleString('ko-KR') + '만 원</strong></div>' +
+                '<div class="vts-sim-cell"><span>ISA 절세 계좌 활용 시</span><strong style="color:#047857;">비과세 200~400만 + 9.9% 분리과세</strong></div>'
+            ) +
+          '</div>' +
+          '<p style="margin:10px 0 0;font-size:0.70rem;color:#6b7684;line-height:1.45;">※ 과거 수익률·현재 배당률·듀레이션 기반 단순 수학 참고치이며 미래 수익을 보장하지 않습니다.</p>' +
+        '</div>';
+    } else {
+      bodyHtml =
+        '<div class="vts-plain-box">' +
+          '<h4>🔗 공식 시세 · 공시 · 원클릭 연동</h4>' +
+          '<p style="margin:0 0 12px;font-size:0.79rem;color:#4e5968;line-height:1.5;">실제 매매 전 공식 실시간 호가와 전자공시(DART/SEC/FRED) 원문을 1클릭으로 교차 확인하세요.</p>' +
+          '<div class="vts-ext-row">' +
+            '<a class="vts-ext-btn primary" href="' + esc(a.extUrl) + '" target="_blank" rel="noopener noreferrer">📊 공식 실시간 시세 열기 →</a>' +
+            '<a class="vts-ext-btn" href="' + esc(a.dartUrl) + '" target="_blank" rel="noopener noreferrer">🏛️ 공식 공시·통계 원문 →</a>' +
+          '</div>' +
+        '</div>';
+    }
+
+    bd.innerHTML =
+      '<div class="vts-sheet">' +
+        '<div class="vts-sh-head">' +
+          '<div class="vts-sh-top">' +
+            '<div class="vts-sh-title">' +
+              '<span class="vts-logo" style="background:' + esc(a.color) + ';">' + esc(a.logo) + '</span>' +
+              '<div><h3 class="vts-sh-name">' + esc(a.name) + ' <span class="vts-ticker">' + esc(a.ticker) + '</span></h3><div class="vts-sh-sub">' + esc(a.oneliner) + '</div></div>' +
+            '</div>' +
+            '<button type="button" class="vts-cur-btn" id="vts-sh-close" aria-label="닫기">✕</button>' +
+          '</div>' +
+          '<div class="vts-sh-price-row">' +
+            '<div><span class="vts-sh-price">' + esc(formatAssetPrice(a)) + '</span><span class="vts-sh-badge ' + (up ? 'up' : 'dn') + '">' + (a.isBond ? ('연 ' + a.divPct.toFixed(2) + '%') : chgTxt) + '</span></div>' +
+            '<span style="font-size:0.74rem;color:#6b7684;font-weight:700;">' + esc(secPriceTxt) + ' · ' + esc(a.cap) + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="vts-sh-tabs" role="tablist">' +
+          '<button type="button" class="vts-sh-tab' + (state.detailTab === 'info' ? ' active' : '') + '" data-vts-dtab="info">📊 쉬운 종목·채권 정보</button>' +
+          '<button type="button" class="vts-sh-tab' + (state.detailTab === 'sim' ? ' active' : '') + '" data-vts-dtab="sim">💰 배당·이자·금리 계산</button>' +
+          '<button type="button" class="vts-sh-tab' + (state.detailTab === 'links' ? ' active' : '') + '" data-vts-dtab="links">🏛️ 공식 시세·공시</button>' +
+        '</div>' +
+        '<div class="vts-sh-body">' + bodyHtml + '</div>' +
+      '</div>';
+
+    document.getElementById('vts-sh-close').onclick = function () { state.selected = null; bd.hidden = true; };
+    bd.querySelectorAll('[data-vts-dtab]').forEach(function (b) {
+      b.onclick = function () { state.detailTab = b.getAttribute('data-vts-dtab'); renderDetailModal(); };
+    });
+    bd.querySelectorAll('[data-vts-per]').forEach(function (b) {
+      b.onclick = function () { state.period = b.getAttribute('data-vts-per'); renderDetailModal(); };
+    });
+    var simRng = document.getElementById('vts-sim-range');
+    if (simRng) {
+      simRng.oninput = function () { state.simMan = Number(simRng.value) || 1000; renderDetailModal(); };
+    }
+  }
+
+  function syncTabWithSector(secKey) {
+    if (secKey === 'kr') state.tab = 'kr';
+    else if (secKey === 'us') state.tab = 'us';
+    else if (secKey === 'fx' || secKey === 'macro') state.tab = 'bond';
+    renderBoard();
+  }
+
+  function init() {
+    renderBoard();
+    syncLiveMacroSnapshots();
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && state.selected) {
+        state.selected = null;
+        renderDetailModal();
+      }
+    });
+  }
+
+  window.ValusTossSecurities = {
+    init: init,
+    syncTabWithSector: syncTabWithSector,
+    openById: function (id) {
+      var found = ASSETS.find(function (x) { return x.id === id; });
+      if (found) openDetailModal(found);
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
