@@ -1379,3 +1379,27 @@ body.vhn-hide-region-bubbles .valus-region-bubble {
     font-size: 0.73rem;
   }
 }
+
+/* ── v62.0 전국 균형 급지 배지 (지방 1·2급지 / 수도권 1~4급지) ── */
+.vhn-tier-chip {
+  display: inline-block;
+  font-size: 0.63rem;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: #f1efff;
+  color: #4b3be8;
+  vertical-align: middle;
+  margin-left: 2px;
+}
+
+.vhn-tier-chip.local {
+  background: #e6f7f5;
+  color: #007d73;
+}
+
+.vhn-tag.tier {
+  background: rgba(255, 255, 255, 0.28) !important;
+  color: #ffffff !important;
+  font-weight: 900;
+}

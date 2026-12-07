@@ -26,10 +26,11 @@
   ];
 
   var FILTERS = [
-    { id: 'all', label: '전체' },
+    { id: 'all', label: '전국 전체' },
+    { id: 'metro', label: '지방 광역시' },
+    { id: 'capital', label: '수도권' },
     { id: 'under15', label: '15억 이하' },
     { id: 'jr60', label: '전세가율 60%+' },
-    { id: 'gbd30', label: '강남 30분 내' },
   ];
 
   /** HTML 특수문자 이스케이프 */
@@ -102,6 +103,9 @@
     if (!ds || !Array.isArray(ds.regions)) return [];
 
     var rows = ds.regions.filter(function (r) {
+      var isCapital = r.group === '서울' || r.group === '경기' || r.group === '인천';
+      if (filterId === 'metro') return !isCapital;
+      if (filterId === 'capital') return isCapital;
       if (filterId === 'under15') return Number(r.avg_84_uk) <= 15.0;
       if (filterId === 'jr60') return Number(r.jeonse_ratio_pct) >= 60.0;
       if (filterId === 'gbd30') return r.gbd_min != null && Number(r.gbd_min) <= 30;

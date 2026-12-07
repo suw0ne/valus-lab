@@ -351,7 +351,7 @@
           return;
         }
         // 전국 169개 아파트 매칭 검색 → 즉시 지도 비행 + 올인원 상세 오픈
-        fetch('./apartments_kr.json?v=590')
+        fetch('./apartments_kr.json?v=620')
           .then(function (r) { return r.ok ? r.json() : null; })
           .then(function (d) {
             var hit = d && Array.isArray(d.apartments) && d.apartments.find(function (a) {

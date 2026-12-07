@@ -34,9 +34,10 @@
     acadMarkers: [],
     mode: 'sale', // sale | jeonse | pyeong | gap | chg
     priceRange: 'all', // all | u10 | 10_20 | 20_30 | o30
+    regionJump: '서울',
     filter: 'all',
     activeLayer: 'apt', // apt | cheongyak | school | dev
-    openPop: '', // mode | price | cond | ''
+    openPop: '', // region | mode | price | cond | ''
     acadVisible: false,
     selectedId: '',
     detailTab: 'price', // price | budget | deal | info | story
@@ -147,11 +148,12 @@
       '</div>' +
       slice.map(function (a) {
         var fire = (a.tags && a.tags.indexOf('신고가') !== -1) ? '<span style="color:#f04452;font-size:0.68rem;">🔥신고가</span>' : '';
+        var tb = a.tier_badge ? '<span class="vhn-tier-chip' + (a.tier_badge.indexOf('지방') === 0 ? ' local' : '') + '">' + esc(a.tier_badge) + '</span>' : '';
         var act = a.id === state.selectedId ? ' is-active' : '';
         return (
           '<button type="button" class="vhn-side-row' + act + '" data-side-apt="' + esc(a.id) + '">' +
             '<div style="min-width:0;">' +
-              '<div class="vhn-side-name">' + esc(a.name) + ' ' + fire + '</div>' +
+              '<div class="vhn-side-name">' + esc(a.name) + ' ' + tb + ' ' + fire + '</div>' +
               '<div class="vhn-side-meta">' + esc(a.gu + ' ' + a.dong) + ' · ' + a.units.toLocaleString('ko-KR') + '세대 · ' + a.year + '년</div>' +
             '</div>' +
             '<div class="vhn-side-price">' +
@@ -472,7 +474,8 @@
     var naverDir = 'https://map.naver.com/p/search/' + encName;
     var ytImjang = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(ap.name + ' 아파트 임장');
 
-    var tagHtml = (ap.tags || []).map(function (t) {
+    var tierTag = ap.tier_badge ? '<span class="vhn-tag tier">' + esc(ap.tier_badge) + '</span>' : '';
+    var tagHtml = tierTag + (ap.tags || []).map(function (t) {
       return '<span class="vhn-tag ' + (t === '신고가' ? 'hot' : '') + '">' + esc(t) + '</span>';
     }).join('') + '<span class="vhn-tag">⛰️ ' + esc(ap.slope) + '</span>';
 
@@ -848,12 +851,26 @@
 
     var MODE_LABELS = { sale: '매매', jeonse: '전세', pyeong: '평당가', gap: '갭', chg: '변동률' };
     var PRICE_LABELS = { all: '가격 전체', u10: '10억 이하', '10_20': '10~20억', '20_30': '20~30억', o30: '30억 이상' };
+    var REGION_PRESETS = [
+      { key: '전국', label: '전국 전체', lng: 127.78, lat: 36.22, zoom: 7.2 },
+      { key: '서울', label: '서울', lng: 127.02, lat: 37.515, zoom: 12.1 },
+      { key: '경기·인천', label: '경기·인천', lng: 127.01, lat: 37.38, zoom: 10.6 },
+      { key: '부산', label: '부산 (지방 1·2급지)', lng: 129.115, lat: 35.165, zoom: 12.0 },
+      { key: '대구', label: '대구 (수성·중구)', lng: 128.620, lat: 35.856, zoom: 12.2 },
+      { key: '대전', label: '대전 (둔산·유성)', lng: 127.365, lat: 36.352, zoom: 12.2 },
+      { key: '세종', label: '세종 (새롬·도담)', lng: 127.262, lat: 36.498, zoom: 12.4 },
+      { key: '광주', label: '광주 (봉선·상무)', lng: 126.895, lat: 35.148, zoom: 12.2 },
+      { key: '울산', label: '울산 (옥동·신정)', lng: 129.312, lat: 35.538, zoom: 12.4 },
+      { key: '창원', label: '창원 (성산·의창)', lng: 128.665, lat: 35.238, zoom: 12.3 },
+      { key: '충청·전라', label: '청주·천안·전주', lng: 127.28, lat: 36.42, zoom: 9.2 }
+    ];
 
     var hud = document.createElement('div');
     hud.id = 'vhn-hud';
     hud.className = 'vhn-hud';
     hud.innerHTML =
-      '<div class="vhn-hud-row vhn-cond-row" aria-label="호갱노노·네이버부동산 통합 조건 및 겹쳐보기">' +
+      '<div class="vhn-hud-row vhn-cond-row" aria-label="호갱노노·네이버부동산 통합 조건 및 전국 광역시 이동">' +
+        '<button type="button" class="vhn-cond-btn" id="vhn-dd-region">📍 서울 ▾</button>' +
         '<button type="button" class="vhn-cond-btn is-active" id="vhn-dd-mode">매매 ▾</button>' +
         '<button type="button" class="vhn-cond-btn" id="vhn-dd-price">가격 전체 ▾</button>' +
         '<button type="button" class="vhn-cond-btn" id="vhn-dd-cond">조건 ▾</button>' +
@@ -862,7 +879,16 @@
         '<button type="button" class="vhn-ov-pill" data-ov-layer="school">학군</button>' +
         '<button type="button" class="vhn-ov-pill" data-ov-layer="dev">호재</button>' +
         '<button type="button" class="vhn-cond-reset" id="vhn-cond-reset" hidden>초기화</button>' +
-        '<span class="vhn-count-badge" id="vhn-visible-count">252</span>' +
+        '<span class="vhn-count-badge" id="vhn-visible-count">304</span>' +
+      '</div>' +
+
+      '<div class="vhn-cond-pop" id="vhn-pop-region" hidden>' +
+        '<div class="vhn-cond-title">전국 광역시 · 권역 빠른 이동 (지방 급지 포함)</div>' +
+        '<div class="vhn-cond-grid">' +
+          REGION_PRESETS.map(function (rg) {
+            return '<button type="button" class="vhn-cond-item' + (rg.key === state.regionJump ? ' is-on' : '') + '" data-vhn-region="' + esc(rg.key) + '">' + esc(rg.label) + '</button>';
+          }).join('') +
+        '</div>' +
       '</div>' +
 
       '<div class="vhn-cond-pop" id="vhn-pop-mode" hidden>' +
@@ -929,16 +955,19 @@
     stage.appendChild(hotPop);
 
     var popMap = {
+      region: hud.querySelector('#vhn-pop-region'),
       mode: hud.querySelector('#vhn-pop-mode'),
       price: hud.querySelector('#vhn-pop-price'),
       cond: hud.querySelector('#vhn-pop-cond')
     };
+    var btnRegion = hud.querySelector('#vhn-dd-region');
     var btnMode = hud.querySelector('#vhn-dd-mode');
     var btnPrice = hud.querySelector('#vhn-dd-price');
     var btnCond = hud.querySelector('#vhn-dd-cond');
     var btnReset = hud.querySelector('#vhn-cond-reset');
 
     function syncCondBar() {
+      if (btnRegion) btnRegion.textContent = '📍 ' + state.regionJump + ' ▾';
       btnMode.textContent = (MODE_LABELS[state.mode] || '매매') + ' ▾';
       btnMode.classList.toggle('is-active', true);
 
@@ -964,9 +993,26 @@
       syncCondBar();
     }
 
+    if (btnRegion) btnRegion.addEventListener('click', function (ev) { togglePop('region', ev); });
     btnMode.addEventListener('click', function (ev) { togglePop('mode', ev); });
     btnPrice.addEventListener('click', function (ev) { togglePop('price', ev); });
     btnCond.addEventListener('click', function (ev) { togglePop('cond', ev); });
+
+    hud.querySelectorAll('[data-vhn-region]').forEach(function (btn) {
+      btn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        var key = btn.dataset.vhnRegion;
+        var target = REGION_PRESETS.find(function (r) { return r.key === key; });
+        if (!target) return;
+        state.regionJump = target.key;
+        state.openPop = '';
+        hud.querySelectorAll('[data-vhn-region]').forEach(function (b) { b.classList.toggle('is-on', b === btn); });
+        syncCondBar();
+        if (state.map) {
+          state.map.flyTo({ center: [target.lng, target.lat], zoom: target.zoom, pitch: 0, bearing: 0, duration: 750 });
+        }
+      });
+    });
 
     btnReset.addEventListener('click', function (ev) {
       ev.stopPropagation();
@@ -1118,7 +1164,7 @@
     state.favIds = loadLocal(FAV_KEY, []);
     state.stories = loadLocal(STORY_KEY, {});
 
-    fetch('./apartments_kr.json?v=590')
+    fetch('./apartments_kr.json?v=620')
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (!data || !Array.isArray(data.apartments)) return;
