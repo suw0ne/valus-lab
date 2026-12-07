@@ -50,6 +50,8 @@
   <link rel="stylesheet" href="./valus-intel-charts.css?v=150" />
   <link rel="stylesheet" href="./valus-proptech-pro.css?v=370" />
   <link rel="stylesheet" href="./valus-ranking-board.css?v=370" />
+  <link rel="stylesheet" href="./valus-platform-hub.css?v=380" />
+  <link rel="stylesheet" href="./valus-watchlist-hub.css?v=380" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -8786,6 +8788,7 @@
       <button type="button" class="re-subtab" data-resub="radar" onclick="jumpToCategory('radar')">급지역전 리포트 <span class="pro-mini-tag" data-pro-tag style="margin-left:3px;">PRO</span></button>
       <button type="button" class="re-subtab" data-resub="calc" onclick="jumpToCategory('calc')">DSR·청약 계산기</button>
       <button type="button" class="re-subtab" data-resub="realestate" onclick="jumpToCategory('realestate')">부동산 리서치</button>
+      <button type="button" class="re-subtab" data-resub="platform" onclick="jumpToCategory('platform')">🤝 중개·매도 플랫폼</button>
     </div>
   </nav>
 
@@ -9331,6 +9334,12 @@
     </section>
 
     <!-- 뷰 2: 부동산·청약 전용 워크스페이스 -->
+    <section id="slide-platform" class="slide slide-stone" data-view="platform" data-slide-title="중개·매도 플랫폼">
+      <div class="slide-inner">
+        <div id="valus-platform-mount" aria-live="polite"></div>
+      </div>
+    </section>
+
     <section id="slide-brief" class="slide slide-stone" data-view="realestate" data-slide-title="부동산·청약">
       <div class="slide-inner">
         <div class="slide-head reveal">
@@ -9434,6 +9443,8 @@
             <span class="macro-kpi-sub" id="mk-updated">공식 데이터 기준 업데이트</span>
           </div>
         </div>
+
+        <div id="valus-watchlist-mount" style="margin:16px 0 20px;" aria-label="부동산·주식·코인·환율 통합 관심자산 워치리스트"></div>
 
         <!-- v16.0 자산별 0원 즉석 계산기 (한국주식 배당/ISA · 미국주식 양도세 22% · 비트코인 김프/적립식) -->
         <div id="asset-tool-stage" aria-live="polite"></div>
@@ -13339,6 +13350,7 @@
         home: 'home',
         radar: 'realestate', tier: 'realestate',
         map: 'realestate', gtx: 'realestate',
+        platform: 'realestate', agent: 'realestate', seller: 'realestate',
         realestate: 'realestate', property: 'realestate', cheongyak: 'realestate', lh: 'realestate',
         calc: 'realestate', sim: 'realestate',
         kr: 'kr', macro: 'kr', fx: 'kr',
@@ -13351,9 +13363,9 @@
         el.classList.toggle('active', el.getAttribute('data-cat') === target);
       });
 
-      // 부동산 카테고리 진입 시 토스형 스티키 서브탭(지도·급지역전·계산기·리서치) 자동 표시
+      // 부동산 카테고리 진입 시 토스형 스티키 서브탭(지도·급지역전·계산기·리서치·3자 플랫폼) 자동 표시
       const reSub = document.getElementById('realestate-subnav');
-      const isReView = (activeViewName === 'map' || activeViewName === 'radar' || activeViewName === 'calc' || activeViewName === 'realestate');
+      const isReView = (activeViewName === 'map' || activeViewName === 'radar' || activeViewName === 'calc' || activeViewName === 'realestate' || activeViewName === 'platform');
       if (reSub) {
         reSub.classList.toggle('is-open', isReView);
         reSub.querySelectorAll('.re-subtab[data-resub]').forEach(function (b) {
@@ -13406,6 +13418,18 @@
             valusMapInst.resize();
           }
         }, 90);
+      } else if (key === 'platform' || key === 'agent' || key === 'seller') {
+        switchView('platform', 'platform');
+        var initRole = (key === 'agent' || key === 'seller') ? key : 'buyer';
+        if (window.ValusPlatformHub && typeof window.ValusPlatformHub.mount === 'function') {
+          window.ValusPlatformHub.mount(initRole);
+        } else {
+          setTimeout(function () {
+            if (window.ValusPlatformHub && typeof window.ValusPlatformHub.mount === 'function') {
+              window.ValusPlatformHub.mount(initRole);
+            }
+          }, 180);
+        }
       } else if (key === 'realestate' || key === 'property') {
         switchView('realestate', 'realestate');
         const btn = document.querySelector('.brief-filter-btn[data-lane="all"]');
@@ -18921,7 +18945,9 @@
   <script src="./valus-intel-charts.js?v=150" defer></script>
   <script src="./valus-proptech-pro.js?v=370" defer></script>
   <script src="./valus-ranking-board.js?v=370" defer></script>
-  <script src="./app-shell.js?v=362" defer></script>
+  <script src="./valus-platform-hub.js?v=380" defer></script>
+  <script src="./valus-watchlist-hub.js?v=380" defer></script>
+  <script src="./app-shell.js?v=380" defer></script>
   <script>
     window.addEventListener('DOMContentLoaded', function () {
       if (window.ValusIntelCharts && typeof window.ValusIntelCharts.attachAutoObserver === 'function') {
@@ -18929,6 +18955,13 @@
       }
       if (typeof mountValusRegionRankingBoard === 'function') {
         mountValusRegionRankingBoard('radar-ranking-board-mount');
+      }
+      var vwhMount = document.getElementById('valus-watchlist-mount');
+      if (vwhMount && window.ValusWatchlistHub && typeof window.ValusWatchlistHub.mount === 'function') {
+        window.ValusWatchlistHub.mount(vwhMount, {
+          onJump: function (t) { if (t && t.cat && typeof jumpToCategory === 'function') jumpToCategory(t.cat); },
+          macroUrl: './macro_pulse.json'
+        });
       }
     });
   </script>

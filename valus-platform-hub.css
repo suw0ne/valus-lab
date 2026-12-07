@@ -1,0 +1,467 @@
+/* ==========================================================================
+ * VALUS LAB v38.0 — 차세대 3자 부동산 플랫폼 허브 (매수자 · 매도자 · 공인중개사)
+ * Toss-Minimal Light UI · Hairline Anti-Slop · Tabular Numbers · 0px Mobile Overflow
+ * ========================================================================== */
+
+.vph-shell {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  font-variant-numeric: tabular-nums;
+  color: #191f28;
+}
+.vph-shell *, .vph-shell *::before, .vph-shell *::after {
+  box-sizing: border-box;
+}
+
+.vph-hero {
+  background: #ffffff;
+  border: 1px solid #e5e8eb;
+  border-radius: 20px;
+  padding: 22px 24px;
+  margin-bottom: 16px;
+}
+.vph-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+.vph-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #1b64da;
+  background: #eef4ff;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.vph-hero h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: #191f28;
+  line-height: 1.28;
+}
+.vph-hero-sub {
+  margin: 6px 0 0;
+  font-size: 0.87rem;
+  color: #4e5968;
+  line-height: 1.55;
+  max-width: 680px;
+}
+.vph-stat-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.vph-stat-pill {
+  background: #f8fafc;
+  border: 1px solid #e5e8eb;
+  border-radius: 12px;
+  padding: 8px 12px;
+  min-width: 106px;
+}
+.vph-stat-k {
+  display: block;
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: #6b7684;
+}
+.vph-stat-v {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.95rem;
+  font-weight: 900;
+  color: #191f28;
+}
+
+/* 3자 참여자 역할 전환 세그먼트 */
+.vph-role-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+  padding: 5px;
+  background: #f2f4f6;
+  border-radius: 14px;
+}
+.vph-role-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #4e5968;
+  padding: 11px 12px;
+  border-radius: 11px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: background 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+.vph-role-btn small {
+  font-size: 0.70rem;
+  font-weight: 600;
+  opacity: 0.78;
+}
+.vph-role-btn.active {
+  background: #ffffff;
+  color: #191f28;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+}
+.vph-role-btn.active small {
+  color: #3182f6;
+  opacity: 1;
+}
+
+/* 2컬럼 워크스페이스 */
+.vph-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 16px;
+  align-items: start;
+}
+.vph-card {
+  background: #ffffff;
+  border: 1px solid #e5e8eb;
+  border-radius: 18px;
+  padding: 18px 20px;
+}
+.vph-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.vph-card-title {
+  margin: 0;
+  font-size: 1.0rem;
+  font-weight: 900;
+  color: #191f28;
+  letter-spacing: -0.02em;
+}
+.vph-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.70rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #eef4ff;
+  color: #1b64da;
+}
+.vph-badge.is-green { background: #ecfdf5; color: #047857; }
+.vph-badge.is-amber { background: #fffbeb; color: #b45309; }
+.vph-badge.is-dark { background: #191f28; color: #ffffff; }
+
+/* 폼 필드 */
+.vph-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.vph-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.vph-field.full { grid-column: 1 / -1; }
+.vph-field label {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #333d4b;
+}
+.vph-field input,
+.vph-field select,
+.vph-field textarea {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 11px;
+  border-radius: 11px;
+  border: 1px solid #d1d6db;
+  background: #f9fafb;
+  color: #191f28;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  outline: none;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+.vph-field textarea {
+  min-height: 68px;
+  resize: vertical;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.vph-field input:focus,
+.vph-field select:focus,
+.vph-field textarea:focus {
+  border-color: #3182f6;
+  background: #ffffff;
+}
+
+/* 실시간 자동 계산 KPI 박스 */
+.vph-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 14px 0;
+}
+.vph-kpi {
+  background: #f8fafc;
+  border: 1px solid #e5e8eb;
+  border-radius: 13px;
+  padding: 11px 12px;
+}
+.vph-kpi.is-accent {
+  background: #eef4ff;
+  border-color: #bfdbfe;
+}
+.vph-kpi-k {
+  display: block;
+  font-size: 0.71rem;
+  font-weight: 700;
+  color: #4e5968;
+}
+.vph-kpi-v {
+  display: block;
+  margin-top: 3px;
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #191f28;
+  letter-spacing: -0.025em;
+}
+.vph-kpi.is-accent .vph-kpi-v { color: #1d4ed8; }
+.vph-kpi-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.69rem;
+  color: #6b7684;
+  font-weight: 600;
+}
+
+/* 액션 버튼 행 */
+.vph-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.vph-btn-primary {
+  flex: 1 1 180px;
+  appearance: none;
+  border: 0;
+  background: #3182f6;
+  color: #ffffff;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 140ms ease, transform 140ms ease;
+}
+.vph-btn-primary:hover { background: #1b64da; }
+.vph-btn-primary:active { transform: scale(0.985); }
+.vph-btn-ghost {
+  flex: 1 1 130px;
+  appearance: none;
+  border: 1px solid #d1d6db;
+  background: #ffffff;
+  color: #191f28;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.vph-btn-ghost:hover {
+  border-color: #3182f6;
+  color: #1b64da;
+  background: #f8fbff;
+}
+
+/* 매물 · 의뢰 보드 */
+.vph-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.vph-filter-chip {
+  appearance: none;
+  border: 1px solid #e5e8eb;
+  background: #f9fafb;
+  color: #4e5968;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.vph-filter-chip.active {
+  background: #191f28;
+  border-color: #191f28;
+  color: #ffffff;
+}
+
+.vph-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.vph-item {
+  border: 1px solid #e5e8eb;
+  border-radius: 15px;
+  padding: 14px 15px;
+  background: #ffffff;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+.vph-item:hover {
+  border-color: #93c5fd;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+.vph-item-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.vph-item-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.vph-item-name {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 900;
+  color: #191f28;
+}
+.vph-item-price {
+  font-size: 1.02rem;
+  font-weight: 900;
+  color: #2563eb;
+}
+.vph-item-meta {
+  font-size: 0.77rem;
+  color: #4e5968;
+  line-height: 1.48;
+  margin: 4px 0 8px;
+}
+.vph-item-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.vph-im-cell {
+  background: #f8fafc;
+  border-radius: 9px;
+  padding: 6px 8px;
+  font-size: 0.72rem;
+}
+.vph-im-cell span { display: block; color: #6b7684; font-weight: 600; font-size: 0.67rem; }
+.vph-im-cell strong { display: block; color: #191f28; font-weight: 800; margin-top: 1px; }
+
+.vph-item-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.vph-mini-btn {
+  appearance: none;
+  border: 1px solid #d1d6db;
+  background: #ffffff;
+  color: #333d4b;
+  padding: 6px 10px;
+  border-radius: 9px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.vph-mini-btn:hover { border-color: #3182f6; color: #1b64da; background: #eff6ff; }
+.vph-mini-btn.primary { background: #191f28; border-color: #191f28; color: #ffffff; }
+.vph-mini-btn.danger { color: #dc2626; border-color: #fecaca; }
+
+/* 고객 1장 브리핑 시트 모달 (중개사·매도자용) */
+.vph-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1250;
+  background: rgba(15, 23, 42, 0.54);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.vph-sheet-backdrop[hidden] { display: none !important; }
+.vph-sheet-box {
+  width: 100%;
+  max-width: 680px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 22px 24px;
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.28);
+}
+.vph-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #191f28;
+  margin-bottom: 14px;
+}
+.vph-sheet-pre {
+  background: #f8fafc;
+  border: 1px solid #e5e8eb;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: #191f28;
+  white-space: pre-wrap;
+  word-break: keep-all;
+}
+
+.vph-legal {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e5e8eb;
+  font-size: 0.73rem;
+  color: #6b7684;
+  line-height: 1.55;
+}
+
+@media (max-width: 860px) {
+  .vph-grid { grid-template-columns: 1fr; }
+  .vph-hero { padding: 16px; }
+  .vph-card { padding: 15px; }
+  .vph-role-btn { font-size: 0.78rem; padding: 9px 6px; }
+  .vph-role-btn small { font-size: 0.64rem; }
+  .vph-form-grid { grid-template-columns: 1fr; }
+  .vph-item-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

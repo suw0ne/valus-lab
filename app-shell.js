@@ -24,7 +24,8 @@
         { id: 'map', icon: '🗺️', name: '전국 부동산·철도 지도', desc: '실거래·철도 63노선·학군지·위성', url: './?cat=map', keys: '지도 부동산 실거래 철도 지하철 학군지 위성 호갱노노 ㅈㄷ ㅂㄷㅅ' },
         { id: 'radar', icon: '📡', name: '수도권 급지·회복률 레이더', desc: '19권역 급지·전세가율 비교', url: './?cat=radar', keys: '급지 레이더 회복률 전세가율 수도권 ㄱㅈ ㄹㅇㄷ' },
         { id: 'margin', icon: '🏗️', name: '청약 안전마진 분석기', desc: '분양가+옵션+취득세 vs 실거래', url: './?tool=margin', keys: '청약 안전마진 분양가 LH 청약홈 ㅊㅇ ㅁㅈ' },
-        { id: 'cheongyak', icon: '🎯', name: '청약 가점 계산기', desc: '무주택·부양가족·통장 84점 만점', url: './?tool=cheongyak', keys: '청약 가점 무주택 부양가족 ㄱㅈ' }
+        { id: 'cheongyak', icon: '🎯', name: '청약 가점 계산기', desc: '무주택·부양가족·통장 84점 만점', url: './?tool=cheongyak', keys: '청약 가점 무주택 부양가족 ㄱㅈ' },
+        { id: 'platform', icon: '🤝', name: '중개사·매도자 3자 플랫폼', desc: '0원 매물등록·고객 1장 브리핑·매도 정산', url: './?cat=platform', keys: '공인중개사 중개사 매도자 매물 플랫폼 브리핑 ㅈㄱㅅ ㅁㄷ ㅁㅁ' }
       ]
     },
     {
