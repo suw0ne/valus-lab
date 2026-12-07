@@ -498,6 +498,9 @@
             '<div><dt>최대 주담대</dt><dd>' + escapeHtml(ev ? fmtUk(ev.maxLoan) : '-') + '</dd></div>' +
             '<div><dt>예상 월상환</dt><dd>' + escapeHtml(ev ? ev.monthlyPmtMan.toLocaleString('ko-KR') + '만 원' : '-') + '</dd></div>' +
           '</dl>' +
+          (it.priceMan > 0
+            ? '<button type="button" class="vc-pipe-btn" data-cmp-dsr="' + idx + '" style="width:100%;margin-top:8px;">🧮 이 단지 DSR 정밀계산 →</button>'
+            : '') +
         '</article>'
       );
     }).join('');
@@ -506,7 +509,10 @@
       '<div class="vc-modal-sheet">' +
         '<div class="vc-modal-head">' +
           '<h3>관심 단지 최대 3곳 나란히 비교</h3>' +
-          '<button type="button" class="vc-modal-close" id="vc-modal-close-btn" aria-label="닫기">×</button>' +
+          '<div style="display:flex;align-items:center;gap:6px;">' +
+            '<button type="button" class="vc-btn-ghost" id="vc-copy-compare-btn">📋 비교표 요약 복사</button>' +
+            '<button type="button" class="vc-modal-close" id="vc-modal-close-btn" aria-label="닫기">×</button>' +
+          '</div>' +
         '</div>' +
         '<div class="vc-compare-grid">' + cols + '</div>' +
         '<p class="vc-modal-foot">' +
@@ -516,6 +522,44 @@
           ' · 금리 ' + escapeHtml(Number(state.profile.ratePct).toFixed(1)) + '% (스트레스 DSR 3단계 +1.5%p 참고 산식 · 매수/청약 권유 아님 · 서버 저장 0%)' +
         '</p>' +
       '</div>';
+
+    var copyCmpBtn = document.getElementById('vc-copy-compare-btn');
+    if (copyCmpBtn) {
+      copyCmpBtn.onclick = function () {
+        var lines = ['[밸루스 랩 관심 단지 비교 요약]'];
+        state.compare.forEach(function (it, i) {
+          var ev = evalList[i];
+          var star = (i === bestIdx && ev) ? ' ★예산 여유 1위' : '';
+          var dsrTxt = ev ? (ev.gapMan >= 0 ? '가능(' + fmtUk(ev.gapMan) + ' 여유)' : '부족(' + fmtUk(ev.gapMan) + ')') : '-';
+          var pmtTxt = ev ? (ev.monthlyPmtMan.toLocaleString('ko-KR') + '만원/월') : '-';
+          lines.push((i + 1) + '. ' + it.name + star + ' | ' + (it.saleText || '-') + ' | DSR: ' + dsrTxt + ' | 월상환 ' + pmtTxt);
+        });
+        lines.push('※ 적용 조건: 연봉 ' + fmtUk(state.profile.annualIncomeMan) + ' · 현금 ' + fmtUk(state.profile.cashMan) + ' · 금리 ' + Number(state.profile.ratePct).toFixed(1) + '%');
+        var text = lines.join('\n');
+        var done = function () {
+          copyCmpBtn.textContent = '✓ 복사 완료';
+          if (typeof window.showValusToast === 'function') window.showValusToast('관심 단지 비교 요약이 복사되었습니다.');
+          setTimeout(function () { copyCmpBtn.textContent = '📋 비교표 요약 복사'; }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function () { window.prompt('비교 요약을 복사해 주세요:', text); });
+        } else {
+          window.prompt('비교 요약을 복사해 주세요:', text);
+        }
+      };
+    }
+
+    modal.querySelectorAll('[data-cmp-dsr]').forEach(function (btn) {
+      btn.onclick = function () {
+        var i = Number(btn.getAttribute('data-cmp-dsr'));
+        var target = state.compare[i];
+        state.modalOpen = false;
+        renderModal();
+        if (target && typeof window.pipeApartmentToCalc === 'function') {
+          window.pipeApartmentToCalc('dsr', target, state.profile);
+        }
+      };
+    });
 
     document.getElementById('vc-modal-close-btn').onclick = function () {
       state.modalOpen = false;
