@@ -1668,42 +1668,30 @@
         <span class="brand-pill">PRO</span>
       </a>
 
-      <nav aria-label="PRO 섹션 이동">
-        <ul class="nav-links">
-          <li><a href="#pricing" onclick="switchProView('pricing', event)">무료 vs PRO</a></li>
-          <li><a href="#screener" onclick="switchProView('screener', event)">전 단지 스크리너</a></li>
-          <li><a href="#vault" onclick="switchProView('vault', event)">청약 볼트</a></li>
-          <li><a href="#playbooks" onclick="switchProView('playbooks', event)">실전 특약집</a></li>
-          <li><a href="#weekly" onclick="switchProView('bundle', event)">위클리·엑셀 4종</a></li>
-        </ul>
-      </nav>
-
       <div class="header-actions">
-        <a href="../" class="btn-ghost-dark">무료 홈</a>
-        <button type="button" class="btn-naver-header" onclick="openStoreOrGuide('nepeucon', 'VALUS PRO 네이버 프리미엄콘텐츠 구독')"><span class="naver-n-chip" aria-hidden="true">N</span>네프콘 구독</button>
+        <a href="../" class="btn-ghost-dark">← 무료 홈</a>
         <button type="button" class="btn-pro-key" id="header-pro-btn" onclick="focusPasskeyInput()">구독자 열기</button>
       </div>
     </div>
   </header>
 
   <main id="main-content">
-    <!-- 마스트헤드 (PC 2단 분할 · 모바일 1단 · 첫 화면 요금제 시인성 극대화) -->
+    <!-- 마스트헤드 (v64.0 초심플 1목적: 3초 이해 · 1메인 CTA) -->
     <section class="masthead">
       <div class="container">
         <div class="masthead-split">
           <div class="masthead-copy">
             <div class="eyebrow">
               <span class="live-dot" aria-hidden="true"></span>
-              <span id="meta-updated">공공 공고·실거래가 검증 리서치 · 네이버 프리미엄콘텐츠 공식 발행</span>
+              <span id="meta-updated">네이버 프리미엄콘텐츠 공식 발행 · 월 ₩5,900</span>
             </div>
-            <h1>공고 분양가 너머, 숨은 취득원가와 잔금 DSR까지 검증합니다</h1>
+            <h1>청약 안전마진과 잔금 한도, 한눈에 검증하세요</h1>
             <p class="masthead-sub">
-              한국부동산원 청약홈·LH청약플러스 모집공고와 국토부 실거래가를 대조해 중도금 후불이자, 하락(-10%) 세후 순자산, 연봉별 DSR 통과 여부를 객관적 수치로 제공합니다.
+              공공 청약공고와 국토부 실거래가를 대조해 숨은 취득원가·잔금 DSR·하락장 방어선을 매주 정리해 드립니다.
             </p>
             <div class="masthead-cta">
               <button type="button" class="btn-naver-pay" onclick="openStoreOrGuide('nepeucon', 'VALUS PRO 네이버 프리미엄콘텐츠 구독')"><span class="naver-n-chip" aria-hidden="true">N</span>네이버 프리미엄콘텐츠 구독 · 월 ₩5,900 →</button>
-              <a href="../?cat=map" class="btn-gold" style="text-decoration:none;">개발예정지 · 급지 PRO 지도</a>
-              <button type="button" class="btn-ghost-dark" id="btn-open-sample" onclick="openFreeSample()">검증 샘플 1편</button>
+              <button type="button" class="btn-ghost-dark" id="btn-open-sample" onclick="openFreeSample()">무료 샘플 먼저 보기</button>
             </div>
           </div>
 
@@ -1729,32 +1717,12 @@
       </div>
     </section>
 
-    <!-- 공식 공공 데이터 검증 출처 바 (기관급 E-E-A-T) -->
-    <div class="pro-trust-strip" aria-label="공식 데이터 출처 및 결제 안전성">
-      <div class="container pro-trust-inner">
-        <span class="pro-trust-title">
-          <span class="pro-trust-dot" aria-hidden="true"></span>
-          공공 데이터 교차 검증 · 매수 권유 0% · 네이버페이 공식 결제
-        </span>
-        <div class="pro-trust-orgs">
-          <span class="pro-trust-org">미 연준(FRED) 글로벌 지표</span>
-          <span class="pro-trust-org">국토부 실거래가</span>
-          <span class="pro-trust-org">한국부동산원 청약홈</span>
-          <span class="pro-trust-org">LH청약플러스</span>
-          <span class="pro-trust-org">금융위 DSR 3단계</span>
-          <span class="pro-trust-org">국세청 2026 세법</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- PRO 5대 집중 워크스페이스 전환 바 -->
+    <!-- v64.0 PRO 초심플 3탭 전환 바 (중복 헤더 메뉴·기관 알약띠 제거) -->
     <div class="pro-view-bar" role="tablist" aria-label="VALUS PRO 메뉴 전환">
       <div class="container">
         <div class="pro-view-tabs">
-          <button type="button" class="pro-vtab active" role="tab" aria-selected="true" data-pv="pricing" onclick="switchProView('pricing')">리서치 개요 · 비교</button>
-          <button type="button" class="pro-vtab" role="tab" aria-selected="false" data-pv="screener" onclick="switchProView('screener')">전 단지 DSR 스크리너</button>
-          <button type="button" class="pro-vtab" role="tab" aria-selected="false" data-pv="vault" onclick="switchProView('vault')">청약 심층 볼트</button>
-          <button type="button" class="pro-vtab" role="tab" aria-selected="false" data-pv="playbooks" onclick="switchProView('playbooks')">계약 특약 · 플레이북</button>
+          <button type="button" class="pro-vtab active" role="tab" aria-selected="true" data-pv="pricing" onclick="switchProView('pricing')">구독 혜택 · 비교</button>
+          <button type="button" class="pro-vtab" role="tab" aria-selected="false" data-pv="vault" onclick="switchProView('vault')">청약 · 단지 볼트</button>
           <button type="button" class="pro-vtab" role="tab" aria-selected="false" data-pv="bundle" onclick="switchProView('bundle')">위클리 · 엑셀 4종</button>
         </div>
       </div>
@@ -1981,7 +1949,7 @@
     </section>
 
     <!-- 뷰 B: PRO 독점 — 내 현금·연봉 1회 입력 전 청약 단지 1초 자동 스크리너 -->
-    <section id="screener" class="block block-stone" data-pro-view="screener">
+    <section id="screener" class="block block-stone" data-pro-view="vault">
       <div class="container">
         <div class="screener-panel">
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
@@ -2079,7 +2047,7 @@
     </section>
 
     <!-- 뷰 D: PRO 독점 — 실전 계약 특약 · 청약 함정 방어 · 절세 플레이북 3종 -->
-    <section id="playbooks" class="block" data-pro-view="playbooks">
+    <section id="playbooks" class="block" data-pro-view="bundle">
       <div class="container">
         <div class="section-head">
           <div>
@@ -2945,9 +2913,9 @@
       if (event) event.preventDefault();
       const map = {
         pricing: 'pricing',
-        screener: 'screener',
+        screener: 'vault',
         vault: 'vault',
-        playbooks: 'playbooks',
+        playbooks: 'bundle',
         weekly: 'bundle',
         toolkits: 'bundle',
         bundle: 'bundle'

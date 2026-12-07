@@ -1,7 +1,7 @@
 {
   "schema": "valus-region-rankings-v1",
   "version": "37.0",
-  "updated_at_kst": "2026-12-07 17:44 KST",
+  "updated_at_kst": "2026-12-07 17:49 KST",
   "region_count": 33,
   "preset_count": 10,
   "source_note": "국토부·한국부동산원·청약홈·LH청약플러스 공개 공고 및 자체 집계 참고 데이터 (개별 단지 매수·청약 권유 아님)",

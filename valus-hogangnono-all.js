@@ -901,15 +901,11 @@
     hud.id = 'vhn-hud';
     hud.className = 'vhn-hud';
     hud.innerHTML =
-      '<div class="vhn-hud-row vhn-cond-row" aria-label="호갱노노·네이버부동산 통합 조건 및 전국 광역시 이동">' +
+      '<div class="vhn-hud-row vhn-cond-row" aria-label="호갱노노·네이버부동산 최소 조건 선택">' +
         '<button type="button" class="vhn-cond-btn" id="vhn-dd-region">📍 서울 ▾</button>' +
         '<button type="button" class="vhn-cond-btn is-active" id="vhn-dd-mode">매매 ▾</button>' +
         '<button type="button" class="vhn-cond-btn" id="vhn-dd-price">가격 전체 ▾</button>' +
         '<button type="button" class="vhn-cond-btn" id="vhn-dd-cond">조건 ▾</button>' +
-        '<span class="vhn-divider"></span>' +
-        '<button type="button" class="vhn-ov-pill" data-ov-layer="cheongyak">청약</button>' +
-        '<button type="button" class="vhn-ov-pill" data-ov-layer="school">학군</button>' +
-        '<button type="button" class="vhn-ov-pill" data-ov-layer="dev">호재</button>' +
         '<button type="button" class="vhn-cond-reset" id="vhn-cond-reset" hidden>초기화</button>' +
         '<span class="vhn-count-badge" id="vhn-visible-count">304</span>' +
       '</div>' +

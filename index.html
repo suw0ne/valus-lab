@@ -8780,18 +8780,17 @@
       <nav aria-label="4대 핵심 워크스페이스 이동">
         <ul class="nav-links">
           <li><a href="?cat=home" class="active" data-cat="home" onclick="jumpToCategory('home', event)">홈</a></li>
-          <li><a href="?cat=map" data-cat="realestate" onclick="jumpToCategory('map', event)">부동산 올인원</a></li>
+          <li><a href="?cat=map" data-cat="realestate" onclick="jumpToCategory('map', event)">부동산</a></li>
           <li><a href="?cat=kr" data-cat="kr" onclick="jumpToCategory('kr', event)">주식·채권</a></li>
-          <li><a href="?cat=btc" data-cat="btc" onclick="jumpToCategory('btc', event)">김프·코인</a></li>
+          <li><a href="?cat=btc" data-cat="btc" onclick="jumpToCategory('btc', event)">코인·김프</a></li>
         </ul>
       </nav>
       <div class="header-tools">
-        <button type="button" class="cmd-trigger-btn" onclick="openCmdPalette()" title="카테고리·계산기·리서치 빠른 검색 (/ 또는 Ctrl+K)">
+        <button type="button" class="cmd-trigger-btn" onclick="openCmdPalette()" title="빠른 검색 (/ 또는 Ctrl+K)">
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M11 11L14.2 14.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          <span>빠른 검색</span>
-          <span class="cmd-kbd">/</span>
+          <span>검색</span>
         </button>
-        <button type="button" class="font-toggle-btn" id="font-toggle-btn" aria-pressed="false" title="본문 글자 크기 크게 보기 전환" onclick="toggleFontSize()">가+ 크게</button>
+        <button type="button" class="font-toggle-btn" id="font-toggle-btn" aria-pressed="false" hidden title="본문 글자 크기 크게 보기 전환" onclick="toggleFontSize()">가+ 크게</button>
         <a href="./pro/#pricing" class="header-action" style="background:#03c75a; color:#ffffff; border-color:#03c75a; font-weight:800;">
           N 네프콘
         </a>
@@ -19116,12 +19115,12 @@
   <script src="./valus-superapp-leaders.js?v=460" defer></script>
   <script src="./valus-tax-report.js?v=450" defer></script>
   <script src="./valus-proptech-parity.js?v=630" defer></script>
-  <script src="./valus-hogangnono-all.js?v=630" defer></script>
+  <script src="./valus-hogangnono-all.js?v=640" defer></script>
   <script src="./valus-kimp-chart.js?v=480" defer></script>
   <script src="./valus-toss-ux.js?v=550" defer></script>
   <script src="./valus-visitor-stats.js?v=560" defer></script>
   <script src="./valus-calc-studio.js?v=540" defer></script>
-  <script src="./app-shell.js?v=480" defer></script>
+  <script src="./app-shell.js?v=640" defer></script>
   <script>
     window.addEventListener('DOMContentLoaded', function () {
       if (window.ValusIntelCharts && typeof window.ValusIntelCharts.attachAutoObserver === 'function') {

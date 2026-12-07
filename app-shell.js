@@ -90,7 +90,7 @@
   function injectStyles() {
     if (document.getElementById('valus-app-shell-css')) return;
     var css = [
-      '.vapp-fab{position:fixed;right:16px;bottom:84px;z-index:880;display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 14px;border-radius:999px;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.95);backdrop-filter:blur(12px);color:#191f28;font-family:inherit;font-size:.82rem;font-weight:800;letter-spacing:-.02em;box-shadow:0 6px 20px rgba(15,23,42,.12);cursor:pointer;transition:transform 160ms cubic-bezier(.22,1,.36,1),box-shadow 160ms ease;touch-action:manipulation;}',
+      '.vapp-fab{display:none !important;}',
       '@media (min-width:901px){.vapp-fab{bottom:22px;right:22px;}}',
       '@media (hover:hover){.vapp-fab:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(15,23,42,.16);}}',
       '.vapp-fab:active{transform:scale(.97);}',
