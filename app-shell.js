@@ -18,14 +18,26 @@
   // 토스형 '전체' 슈퍼앱 서비스 디렉터리 (부동산 · 계산기 · 거시/자산 · 리서치)
   var SUPERAPP_GROUPS = [
     {
-      title: '부동산 · 지도 탐색',
-      badge: '호갱노노·네이버부동산급',
+      title: '분야별 1위 슈퍼앱 올인원 허브',
+      badge: '토스·더리치·핀다·인베스팅·아실 통합',
       items: [
-        { id: 'map', icon: '🗺️', name: '전국 부동산·철도 지도', desc: '실거래·철도 63노선·학군지·위성', url: './?cat=map', keys: '지도 부동산 실거래 철도 지하철 학군지 위성 호갱노노 ㅈㄷ ㅂㄷㅅ' },
+        { id: 'vsl-networth', icon: '💎', name: '내 순자산 · 현금흐름', desc: '토스·뱅크샐러드급 순자산·10년 복리', url: './?cat=home#vsl=networth', keys: '순자산 자산 부채 토스 뱅크샐러드 현금흐름 ㅅㅈㅅ ㅈㅅ' },
+        { id: 'vsl-dividend', icon: '📅', name: '월별 배당·현금 캘린더', desc: '더리치급 1~12월 배당·이자·월세', url: './?cat=home#vsl=dividend', keys: '배당 캘린더 더리치 월배당 현금흐름 SCHD JEPI ㅂㄷ' },
+        { id: 'vsl-loan', icon: '🏦', name: '주담대·전세 대출 갈아타기', desc: '핀다·카카오페이급 금리비교·손익분기점', url: './?cat=home#vsl=loan', keys: '대출 갈아타기 주담대 금리비교 핀다 카카오페이 ㄷㅊ ㄱㅇㅌㄱ' },
+        { id: 'vsl-calendar', icon: '🌐', name: '글로벌·국내 경제 캘린더', desc: '인베스팅닷컴급 FOMC·CPI·금통위 D-Day', url: './?cat=home#vsl=calendar', keys: '경제 캘린더 FOMC CPI 금통위 인베스팅 ㄱㅈ ㅋㄹㄷ' },
+        { id: 'vsl-supply', icon: '🏗️', name: '입주물량 · 월 실질 주거비', desc: '아실 3년 공급량 + 직방·다방 주거비', url: './?cat=home#vsl=supply', keys: '입주물량 공급 아실 직방 다방 월세 관리비 ㅇㅈㅁㄹ' },
+        { id: 'vtr-tax', icon: '📄', name: '부동산 3대 세금 A4 PDF', desc: '취득·보유·양도세 통합 + PDF 인쇄', url: './?cat=calc#valus-tax-report-mount', keys: '취득세 보유세 양도세 종부세 PDF 리포트 세금 ㅅㄱ' }
+      ]
+    },
+    {
+      title: '부동산 · 지도 · 3D 역경매',
+      badge: '호갱노노·네이버부동산·3D 경매',
+      items: [
+        { id: 'map', icon: '🗺️', name: '전국 부동산·철도 지도', desc: '실거래·철도 63노선·학군지·위성·임장루트', url: './?cat=map', keys: '지도 부동산 실거래 철도 지하철 학군지 위성 호갱노노 임장 로드뷰 ㅈㄷ ㅂㄷㅅ' },
+        { id: 'platform', icon: '🔨', name: '3D 집 직등록 · 수수료 역경매', desc: '매도자 영상→3D·중개사/법무사 경쟁 입찰', url: './?cat=platform', keys: '공인중개사 중개사 법무사 매도자 매물 플랫폼 경매 역경매 3D 전세사기 ㅈㄱㅅ ㅁㄷ ㅂㅁㅅ' },
         { id: 'radar', icon: '📡', name: '수도권 급지·회복률 레이더', desc: '19권역 급지·전세가율 비교', url: './?cat=radar', keys: '급지 레이더 회복률 전세가율 수도권 ㄱㅈ ㄹㅇㄷ' },
         { id: 'margin', icon: '🏗️', name: '청약 안전마진 분석기', desc: '분양가+옵션+취득세 vs 실거래', url: './?tool=margin', keys: '청약 안전마진 분양가 LH 청약홈 ㅊㅇ ㅁㅈ' },
-        { id: 'cheongyak', icon: '🎯', name: '청약 가점 계산기', desc: '무주택·부양가족·통장 84점 만점', url: './?tool=cheongyak', keys: '청약 가점 무주택 부양가족 ㄱㅈ' },
-        { id: 'platform', icon: '🤝', name: '중개사·매도자 3자 플랫폼', desc: '0원 매물등록·고객 1장 브리핑·매도 정산', url: './?cat=platform', keys: '공인중개사 중개사 매도자 매물 플랫폼 브리핑 ㅈㄱㅅ ㅁㄷ ㅁㅁ' }
+        { id: 'cheongyak', icon: '🎯', name: '청약 가점 계산기', desc: '무주택·부양가족·통장 84점 만점', url: './?tool=cheongyak', keys: '청약 가점 무주택 부양가족 ㄱㅈ' }
       ]
     },
     {

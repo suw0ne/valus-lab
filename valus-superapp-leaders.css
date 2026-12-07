@@ -1,0 +1,782 @@
+/* ==========================================================================
+   VALUS LAB v45.0 — 분야별 1위 앱 통합 모방 슈퍼앱 허브 (valus-superapp-leaders.css)
+   토스·뱅크샐러드(순자산) · 더리치(배당 캘린더) · 핀다/카카오페이(대출 갈아타기)
+   인베스팅닷컴(경제 캘린더) · 아실/직방(입주물량·실질 주거비)
+   ========================================================================== */
+
+#valus-superapp-leaders-mount {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  display: block;
+}
+
+.vsl-wrap {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 22px 0 18px;
+  background: #ffffff;
+  border: 1px solid #e5e8eb;
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04), 0 14px 34px rgba(15, 23, 42, 0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+.vsl-wrap *,
+.vsl-wrap *::before,
+.vsl-wrap *::after {
+  box-sizing: border-box;
+}
+
+.vsl-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin-bottom: 14px;
+}
+
+.vsl-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #1b64da;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
+}
+
+.vsl-title {
+  margin: 0;
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: #191f28;
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+}
+
+.vsl-sub {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: #4e5968;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.vsl-tabs {
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  gap: 6px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 4px;
+  background: #f2f4f6;
+  border-radius: 14px;
+  margin-bottom: 16px;
+}
+
+.vsl-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.vsl-tab {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 0 13px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #4e5968;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.vsl-tab:hover {
+  color: #191f28;
+}
+
+.vsl-tab.active {
+  background: #ffffff;
+  color: #191f28;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+.vsl-tab-tag {
+  font-size: 0.66rem;
+  font-weight: 800;
+  color: #3182f6;
+  background: #eef4ff;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.vsl-panel {
+  display: none;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.vsl-panel.active {
+  display: block;
+}
+
+/* 공통 KPI 스트립 */
+.vsl-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.vsl-kpi {
+  background: #f9fafb;
+  border: 1px solid #eceff3;
+  border-radius: 14px;
+  padding: 13px 14px;
+}
+
+.vsl-kpi.primary {
+  background: linear-gradient(135deg, #1b64da 0%, #3182f6 100%);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.vsl-kpi-lbl {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #6b7684;
+  margin-bottom: 4px;
+}
+
+.vsl-kpi.primary .vsl-kpi-lbl {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.vsl-kpi-val {
+  font-size: 1.24rem;
+  font-weight: 800;
+  color: #191f28;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.vsl-kpi.primary .vsl-kpi-val {
+  color: #ffffff;
+}
+
+.vsl-kpi-val.up {
+  color: #f04452;
+}
+
+.vsl-kpi-val.good {
+  color: #027a48;
+}
+
+.vsl-kpi-sub {
+  margin-top: 4px;
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: #6b7684;
+  font-variant-numeric: tabular-nums;
+}
+
+.vsl-kpi.primary .vsl-kpi-sub {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+/* 비중 막대 */
+.vsl-bar-track {
+  height: 12px;
+  border-radius: 999px;
+  background: #eef1f5;
+  overflow: hidden;
+  display: flex;
+  margin-bottom: 10px;
+}
+
+.vsl-bar-seg {
+  height: 100%;
+  transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vsl-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #4e5968;
+  margin-bottom: 14px;
+}
+
+.vsl-legend-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+/* 2열 분할 레이아웃 */
+.vsl-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.vsl-box {
+  background: #f9fafb;
+  border: 1px solid #e8ecf1;
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.vsl-box-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.vsl-box-title {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #191f28;
+  letter-spacing: -0.02em;
+}
+
+.vsl-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.vsl-chip {
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid #d7dde5;
+  background: #ffffff;
+  color: #333d4b;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+
+.vsl-chip:hover,
+.vsl-chip.active {
+  background: #191f28;
+  border-color: #191f28;
+  color: #ffffff;
+}
+
+.vsl-row-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vsl-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid #e8ecf1;
+  border-radius: 12px;
+  padding: 9px 11px;
+}
+
+.vsl-item-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.vsl-item-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 0.92rem;
+  flex-shrink: 0;
+  background: #f2f4f6;
+}
+
+.vsl-item-name {
+  font-size: 0.83rem;
+  font-weight: 800;
+  color: #191f28;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vsl-item-meta {
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: #6b7684;
+}
+
+.vsl-item-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.vsl-num-input {
+  width: 92px;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid #d1d6db;
+  border-radius: 8px;
+  background: #f9fafb;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #191f28;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.vsl-num-input:focus {
+  outline: none;
+  border-color: #3182f6;
+  background: #ffffff;
+}
+
+.vsl-unit {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #6b7684;
+}
+
+.vsl-del-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  border: 1px solid #e5e8eb;
+  background: #ffffff;
+  color: #8b95a1;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.vsl-del-btn:hover {
+  color: #f04452;
+  border-color: #fecaca;
+  background: #fff5f5;
+}
+
+.vsl-add-form {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) 88px 66px;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.vsl-select,
+.vsl-text-input {
+  height: 34px;
+  padding: 0 9px;
+  border-radius: 9px;
+  border: 1px solid #d1d6db;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #191f28;
+}
+
+.vsl-btn {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: none;
+  background: #3182f6;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.vsl-btn:hover {
+  background: #1b64da;
+}
+
+/* 12개월 막대 차트 (더리치 모방) */
+.vsl-month-chart {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 6px;
+  align-items: end;
+  height: 158px;
+  padding: 14px 6px 4px;
+  background: #ffffff;
+  border: 1px solid #e8ecf1;
+  border-radius: 14px;
+  margin-bottom: 12px;
+}
+
+.vsl-mcol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  gap: 4px;
+}
+
+.vsl-mval {
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: #4e5968;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.vsl-mbar {
+  width: 100%;
+  max-width: 28px;
+  min-height: 6px;
+  border-radius: 7px 7px 3px 3px;
+  background: linear-gradient(180deg, #60a5fa 0%, #3182f6 100%);
+  transition: height 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vsl-mbar.peak {
+  background: linear-gradient(180deg, #1d4ed8 0%, #0f172a 100%);
+}
+
+.vsl-mlbl {
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: #6b7684;
+}
+
+/* 목표 게이지 */
+.vsl-goal-card {
+  background: #ffffff;
+  border: 1px solid #e8ecf1;
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+
+.vsl-goal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #191f28;
+}
+
+.vsl-goal-track {
+  height: 10px;
+  border-radius: 999px;
+  background: #eef1f5;
+  overflow: hidden;
+}
+
+.vsl-goal-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #3182f6, #10b981);
+  transition: width 260ms ease;
+}
+
+/* 대출 비교 & 캘린더 테이블 */
+.vsl-input-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.vsl-field {
+  background: #f9fafb;
+  border: 1px solid #e8ecf1;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.vsl-field label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #4e5968;
+  margin-bottom: 6px;
+}
+
+.vsl-field input {
+  width: 100%;
+  height: 34px;
+  padding: 0 9px;
+  border: 1px solid #d1d6db;
+  border-radius: 8px;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #191f28;
+  font-variant-numeric: tabular-nums;
+}
+
+.vsl-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e8ecf1;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.vsl-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.vsl-table th {
+  text-align: left;
+  padding: 10px 12px;
+  background: #f8fafc;
+  color: #4e5968;
+  font-size: 0.72rem;
+  font-weight: 800;
+  border-bottom: 1px solid #e8ecf1;
+  white-space: nowrap;
+}
+
+.vsl-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #191f28;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.vsl-table tr:last-child td {
+  border-bottom: none;
+}
+
+.vsl-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.vsl-pill.good {
+  background: #ecfdf3;
+  color: #027a48;
+}
+
+.vsl-pill.warn {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.vsl-pill.hot {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.vsl-pill.blue {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+/* 경제 캘린더 */
+.vsl-cal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vsl-cal-row {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #e8ecf1;
+  border-radius: 13px;
+  padding: 11px 13px;
+}
+
+.vsl-dday {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: #f2f4f6;
+  color: #191f28;
+  font-weight: 800;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.vsl-dday.soon {
+  background: #eef4ff;
+  color: #1b64da;
+}
+
+.vsl-dday small {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #6b7684;
+}
+
+.vsl-cal-name {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #191f28;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.vsl-stars {
+  color: #f59e0b;
+  font-size: 0.74rem;
+  letter-spacing: -1px;
+}
+
+.vsl-cal-impact {
+  font-size: 0.76rem;
+  color: #4e5968;
+  line-height: 1.4;
+}
+
+/* 입주물량 막대 (아실 모방) */
+.vsl-supply-row {
+  background: #ffffff;
+  border: 1px solid #e8ecf1;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+
+.vsl-supply-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #191f28;
+}
+
+.vsl-supply-bar-bg {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: #eef1f5;
+  overflow: visible;
+}
+
+.vsl-supply-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.vsl-supply-bench {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: #0f172a;
+}
+
+.vsl-disclaimer {
+  margin-top: 12px;
+  font-size: 0.72rem;
+  color: #6b7684;
+  line-height: 1.45;
+  padding-top: 10px;
+  border-top: 1px dashed #e5e8eb;
+}
+
+@media (max-width: 900px) {
+  .vsl-wrap {
+    padding: 16px 14px;
+    border-radius: 18px;
+  }
+  .vsl-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .vsl-split {
+    grid-template-columns: 1fr;
+  }
+  .vsl-input-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .vsl-cal-row {
+    grid-template-columns: 68px minmax(0, 1fr);
+  }
+  .vsl-cal-impact {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .vsl-add-form {
+    grid-template-columns: 1fr 1fr;
+  }
+  .vsl-month-chart {
+    gap: 3px;
+    padding: 10px 4px 4px;
+  }
+  .vsl-mval {
+    font-size: 0.58rem;
+  }
+  .vsl-num-input {
+    width: 78px;
+  }
+}

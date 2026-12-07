@@ -56,6 +56,8 @@
   <link rel="stylesheet" href="./valus-imjang-tour.css?v=400" />
   <link rel="stylesheet" href="./valus-toss-securities.css?v=420" />
   <link rel="stylesheet" href="./valus-visual-craft.css?v=430" />
+  <link rel="stylesheet" href="./valus-superapp-leaders.css?v=451" />
+  <link rel="stylesheet" href="./valus-tax-report.css?v=450" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -8964,6 +8966,8 @@
           </button>
         </div>
 
+        <div id="valus-superapp-leaders-mount"></div>
+
         <aside class="ad-zone" data-ad-slot="valus-home-mid" hidden aria-label="광고 영역"></aside>
 
         <a href="./pro/#pricing" class="home-pro-slim-banner" aria-label="네이버 프리미엄콘텐츠 VALUS PRO 안내">
@@ -10110,6 +10114,8 @@
             </div>
           </div>
         </div>
+
+        <div id="valus-tax-report-mount" style="margin-top:26px;"></div>
 
         <!-- 향후 Google AdSense / Kakao AdFit 심사 승인 후 활성화 전용 골든존 슬롯 (승인 전 0px 비노출) -->
         <aside class="ad-zone" data-ad-slot="valus-sim-bottom" hidden aria-label="스폰서 영역"></aside>
@@ -18980,7 +18986,9 @@
   <script src="./valus-imjang-tour.js?v=400" defer></script>
   <script src="./valus-toss-securities.js?v=420" defer></script>
   <script src="./valus-visual-craft.js?v=430" defer></script>
-  <script src="./app-shell.js?v=380" defer></script>
+  <script src="./valus-superapp-leaders.js?v=450" defer></script>
+  <script src="./valus-tax-report.js?v=450" defer></script>
+  <script src="./app-shell.js?v=450" defer></script>
   <script>
     window.addEventListener('DOMContentLoaded', function () {
       if (window.ValusIntelCharts && typeof window.ValusIntelCharts.attachAutoObserver === 'function') {
@@ -18999,6 +19007,20 @@
       var vjgMount = document.getElementById('valus-jeonse-guard-mount');
       if (vjgMount && window.ValusJeonseGuard && typeof window.ValusJeonseGuard.mount === 'function') {
         window.ValusJeonseGuard.mount(vjgMount);
+      }
+      var vslMount = document.getElementById('valus-superapp-leaders-mount');
+      if (vslMount && window.ValusSuperappLeaders && typeof window.ValusSuperappLeaders.mount === 'function') {
+        var initVsl = (location.hash || '').indexOf('#vsl=') === 0 ? location.hash.slice(5) : 'networth';
+        window.ValusSuperappLeaders.mount(vslMount, { initialTab: initVsl });
+        window.addEventListener('hashchange', function () {
+          if ((location.hash || '').indexOf('#vsl=') === 0) {
+            window.ValusSuperappLeaders.openTab(location.hash.slice(5));
+          }
+        });
+      }
+      var vtrMount = document.getElementById('valus-tax-report-mount');
+      if (vtrMount && window.ValusTaxReport && typeof window.ValusTaxReport.mount === 'function') {
+        window.ValusTaxReport.mount(vtrMount);
       }
     });
   </script>
