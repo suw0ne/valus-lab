@@ -1,0 +1,369 @@
+/* ==========================================================================
+   VALUS LAB v56.0 — 0원 쿠키리스 실시간 접속자 통계 (valus-visitor-stats.css)
+   - 홈 2열 보드 아래 초슬림 1줄 라이브 스트립 + 클릭 시 토스 스타일 상세 모달
+   ========================================================================== */
+
+.vstat-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 16px;
+  border: 1px solid rgba(15, 23, 42, 0.05);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
+}
+
+.vstat-bar:hover {
+  background: #f9fafb;
+  border-color: rgba(49, 130, 246, 0.25);
+}
+
+.vstat-bar:active {
+  transform: scale(0.99);
+}
+
+.vstat-bar-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  min-width: 0;
+}
+
+.vstat-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #027a48;
+  background: #ecfdf5;
+  padding: 3px 9px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.vstat-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+.vstat-metrics {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 0.82rem;
+  color: #4e5968;
+}
+
+.vstat-metric {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.vstat-metric strong {
+  font-size: 0.88rem;
+  font-weight: 900;
+  color: #191f28;
+  font-variant-numeric: tabular-nums;
+}
+
+.vstat-metric.accent strong {
+  color: #3182f6;
+}
+
+.vstat-bar-more {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #3182f6;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ── 상세 통계 모달 ── */
+.vstat-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10150;
+  background: rgba(15, 23, 42, 0.48);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.vstat-backdrop.open {
+  display: flex;
+}
+
+.vstat-modal {
+  width: 100%;
+  max-width: 460px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 26px;
+  padding: 22px 20px 18px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.24);
+  font-family: inherit;
+  color: #191f28;
+}
+
+.vstat-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.vstat-modal-title {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #191f28;
+}
+
+.vstat-modal-sub {
+  margin: 3px 0 0;
+  font-size: 0.76rem;
+  color: #6b7684;
+}
+
+.vstat-x {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 10px;
+  background: #f2f4f6;
+  color: #4e5968;
+  font-size: 0.96rem;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.vstat-x:hover {
+  background: #e5e8eb;
+}
+
+.vstat-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.vstat-kpi {
+  background: #f9fafb;
+  border-radius: 16px;
+  padding: 12px 10px;
+  text-align: center;
+}
+
+.vstat-kpi-lbl {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #6b7684;
+  margin-bottom: 4px;
+}
+
+.vstat-kpi-val {
+  display: block;
+  font-size: 1.08rem;
+  font-weight: 900;
+  color: #191f28;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.vstat-kpi.primary {
+  background: #eef4ff;
+}
+
+.vstat-kpi.primary .vstat-kpi-val {
+  color: #3182f6;
+}
+
+.vstat-sec-title {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #4e5968;
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.vstat-sec-note {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #8b95a1;
+}
+
+.vstat-feat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.vstat-feat-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vstat-feat-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #333d4b;
+}
+
+.vstat-feat-top strong {
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.vstat-feat-track {
+  height: 7px;
+  border-radius: 999px;
+  background: #f2f4f6;
+  overflow: hidden;
+}
+
+.vstat-feat-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #3182f6;
+  transition: width 260ms ease;
+}
+
+.vstat-chart-box {
+  background: #f9fafb;
+  border-radius: 16px;
+  padding: 12px 12px 10px;
+  margin-bottom: 14px;
+}
+
+.vstat-chart-bars {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  align-items: end;
+  height: 78px;
+}
+
+.vstat-day-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  height: 100%;
+}
+
+.vstat-day-num {
+  font-size: 0.66rem;
+  font-weight: 800;
+  color: #4e5968;
+  font-variant-numeric: tabular-nums;
+}
+
+.vstat-day-bar {
+  width: 100%;
+  max-width: 24px;
+  min-height: 4px;
+  border-radius: 6px 6px 2px 2px;
+  background: #cbd5e1;
+}
+
+.vstat-day-col.today .vstat-day-bar {
+  background: #3182f6;
+}
+
+.vstat-day-col.today .vstat-day-num,
+.vstat-day-col.today .vstat-day-lbl {
+  color: #3182f6;
+  font-weight: 900;
+}
+
+.vstat-day-lbl {
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: #8b95a1;
+}
+
+.vstat-foot-note {
+  font-size: 0.72rem;
+  color: #8b95a1;
+  line-height: 1.45;
+  margin: 0 0 12px;
+  text-align: center;
+}
+
+.vstat-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.vstat-btn-sec {
+  height: 44px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 13px;
+  background: #f2f4f6;
+  color: #4e5968;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.vstat-btn-pri {
+  flex: 1;
+  height: 44px;
+  border: none;
+  border-radius: 13px;
+  background: #3182f6;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .vstat-bar {
+    padding: 9px 12px;
+    gap: 8px;
+  }
+  .vstat-metrics {
+    gap: 4px 10px;
+    font-size: 0.76rem;
+  }
+  .vstat-metric strong {
+    font-size: 0.82rem;
+  }
+  .vstat-bar-more {
+    font-size: 0.74rem;
+  }
+}

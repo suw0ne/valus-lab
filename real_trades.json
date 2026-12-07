@@ -1,7 +1,7 @@
 {
   "schema": "valus-molit-real-trades-v1",
   "mode": "awaiting_key",
-  "updated_at": "2026-12-07 16:53 KST",
+  "updated_at": "2026-12-07 16:54 KST",
   "deal_ymd": "202612",
   "source_name": "국토교통부 아파트 매매 실거래가 상세 자료 (공공데이터포털 Open API)",
   "official_lookup_url": "https://rt.molit.go.kr/",
