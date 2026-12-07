@@ -1,0 +1,559 @@
+/* VALUS LAB v48.0 — 업비트 김치프리미엄 + 트레이딩뷰형 캔들·이평선·볼린저·RSI SVG 차트
+ * DESIGN.md OKLCH/HEX 토큰 · Pretendard tabular-nums · Card-in-Card 중첩 금지 · 모바일 390px 0px 오버플로
+ */
+
+.vkc-root {
+  --vkc-bg: #ffffff;
+  --vkc-tint: #f6f8fa;
+  --vkc-tint-2: #f2f4f7;
+  --vkc-border: rgba(15, 23, 42, 0.085);
+  --vkc-ink: #191f28;
+  --vkc-sub: #4e5968;
+  --vkc-muted: #6b7684;
+  --vkc-accent: #3182f6;
+  --vkc-accent-soft: #eef5ff;
+  --vkc-up: #f04452;
+  --vkc-up-soft: #ffeeef;
+  --vkc-dn: #3182f6;
+  --vkc-dn-soft: #eef5ff;
+  --vkc-good: #028a3f;
+  --vkc-good-soft: #e8f8ee;
+  --vkc-warn: #b45309;
+  --vkc-warn-soft: #fef3c7;
+  --vkc-ma5: #f59e0b;
+  --vkc-ma20: #8b5cf6;
+  --vkc-ma60: #06b6d4;
+  font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  color: var(--vkc-ink);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.vkc-root *,
+.vkc-root *::before,
+.vkc-root *::after {
+  box-sizing: border-box;
+}
+
+.vkc-card {
+  background: var(--vkc-bg);
+  border: 1px solid var(--vkc-border);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+  width: 100%;
+  overflow: hidden;
+}
+
+.vkc-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 상단 헤더 & 종목 스위처 */
+.vkc-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.vkc-title-wrap {
+  min-width: 0;
+  flex: 1 1 240px;
+}
+
+.vkc-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--vkc-accent);
+  background: var(--vkc-accent-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+
+.vkc-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.32;
+  color: var(--vkc-ink);
+  word-break: keep-all;
+}
+
+.vkc-subline {
+  margin: 4px 0 0;
+  font-size: 0.78rem;
+  color: var(--vkc-muted);
+  line-height: 1.45;
+}
+
+.vkc-asset-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--vkc-tint-2);
+  padding: 4px;
+  border-radius: 12px;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.vkc-asset-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.vkc-asset-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--vkc-sub);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 9px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vkc-asset-btn:hover {
+  color: var(--vkc-ink);
+}
+
+.vkc-asset-btn.is-active {
+  background: #ffffff;
+  color: var(--vkc-ink);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+}
+
+/* 김치프리미엄 핵심 KPI 4칸 (중첩 그림자 금지 · 소프트 틴트) */
+.vkc-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.vkc-kpi {
+  background: var(--vkc-tint);
+  border: 1px solid rgba(15, 23, 42, 0.05);
+  border-radius: 14px;
+  padding: 12px 14px;
+  min-width: 0;
+}
+
+.vkc-kpi-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--vkc-muted);
+  margin-bottom: 6px;
+}
+
+.vkc-kpi-val {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--vkc-ink);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vkc-kpi-sub {
+  margin-top: 4px;
+  font-size: 0.72rem;
+  color: var(--vkc-sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vkc-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.vkc-badge.is-hot {
+  background: var(--vkc-up-soft);
+  color: #c81e2d;
+}
+
+.vkc-badge.is-cool {
+  background: var(--vkc-good-soft);
+  color: var(--vkc-good);
+}
+
+.vkc-badge.is-mid {
+  background: var(--vkc-tint-2);
+  color: var(--vkc-sub);
+}
+
+.vkc-badge.is-warn {
+  background: var(--vkc-warn-soft);
+  color: var(--vkc-warn);
+}
+
+/* 김프 온도 게이지 */
+.vkc-gauge-wrap {
+  background: var(--vkc-tint);
+  border: 1px solid rgba(15, 23, 42, 0.05);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+.vkc-gauge-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: var(--vkc-sub);
+}
+
+.vkc-gauge-track {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #03c75a 0%, #38bdf8 32%, #cbd5e1 44%, #fbbf24 68%, #f04452 100%);
+  margin: 6px 0 8px;
+}
+
+.vkc-gauge-zero {
+  position: absolute;
+  left: 33.33%;
+  top: -2px;
+  width: 2px;
+  height: 14px;
+  background: rgba(15, 23, 42, 0.45);
+  border-radius: 2px;
+}
+
+.vkc-gauge-pin {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 3px solid var(--vkc-ink);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.24);
+  transition: left 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vkc-gauge-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  color: var(--vkc-muted);
+  font-weight: 600;
+}
+
+.vkc-gauge-note {
+  margin: 8px 0 0;
+  font-size: 0.76rem;
+  color: var(--vkc-sub);
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+/* 직접 호가·환율 보정 시뮬레이터 (접기/열기) */
+.vkc-sim-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.vkc-sim-toggle {
+  appearance: none;
+  border: 1px solid var(--vkc-border);
+  background: #ffffff;
+  color: var(--vkc-ink);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.vkc-sim-toggle:hover {
+  background: var(--vkc-tint);
+  border-color: rgba(15, 23, 42, 0.18);
+}
+
+.vkc-sim-panel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  background: var(--vkc-tint);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+.vkc-sim-panel[hidden] {
+  display: none;
+}
+
+.vkc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.vkc-field label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--vkc-sub);
+}
+
+.vkc-field input {
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: #ffffff;
+  color: var(--vkc-ink);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.vkc-field input:focus {
+  outline: 2px solid var(--vkc-accent);
+  border-color: var(--vkc-accent);
+}
+
+/* 트레이딩뷰형 차트 툴바 */
+.vkc-tv-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 0 8px;
+  border-top: 1px solid var(--vkc-border);
+}
+
+.vkc-btn-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.vkc-chip {
+  appearance: none;
+  border: 1px solid var(--vkc-border);
+  background: #ffffff;
+  color: var(--vkc-sub);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.vkc-chip:hover {
+  background: var(--vkc-tint);
+  color: var(--vkc-ink);
+}
+
+.vkc-chip.is-active {
+  background: var(--vkc-ink);
+  border-color: var(--vkc-ink);
+  color: #ffffff;
+}
+
+.vkc-chip.is-ind-active {
+  background: var(--vkc-accent-soft);
+  border-color: rgba(49, 130, 246, 0.35);
+  color: #1d4ed8;
+}
+
+.vkc-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+/* OHLCV 라이브 크로스헤어 HUD */
+.vkc-ohlc-hud {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--vkc-sub);
+  background: var(--vkc-tint);
+  border-radius: 10px;
+  padding: 7px 11px;
+  margin-bottom: 8px;
+  min-height: 32px;
+}
+
+.vkc-ohlc-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.vkc-ohlc-item strong {
+  color: var(--vkc-ink);
+}
+
+.vkc-ohlc-item.is-up strong {
+  color: var(--vkc-up);
+}
+
+.vkc-ohlc-item.is-dn strong {
+  color: var(--vkc-dn);
+}
+
+/* SVG 차트 컨테이너 */
+.vkc-chart-box {
+  position: relative;
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid var(--vkc-border);
+  border-radius: 14px;
+  padding: 8px 6px 4px;
+  touch-action: pan-y;
+}
+
+.vkc-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 하단 공식 시세 링크 & 면책 */
+.vkc-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--vkc-border);
+}
+
+.vkc-ext-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.vkc-ext-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--vkc-sub);
+  background: var(--vkc-tint);
+  border: 1px solid var(--vkc-border);
+  border-radius: 8px;
+  padding: 5px 10px;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.vkc-ext-link:hover {
+  background: var(--vkc-accent-soft);
+  color: #1d4ed8;
+}
+
+.vkc-disclaimer {
+  margin: 8px 0 0;
+  font-size: 0.71rem;
+  color: var(--vkc-muted);
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+/* 모바일(<= 640px) 반응형 — 가로 오버플로 0px 보장 */
+@media (max-width: 640px) {
+  .vkc-card {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .vkc-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .vkc-kpi {
+    padding: 10px 11px;
+  }
+
+  .vkc-kpi-val {
+    font-size: 1rem;
+  }
+
+  .vkc-sim-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .vkc-ohlc-hud {
+    gap: 6px 8px;
+    font-size: 0.70rem;
+    padding: 6px 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vkc-asset-btn,
+  .vkc-gauge-pin,
+  .vkc-sim-toggle,
+  .vkc-chip,
+  .vkc-ext-link {
+    transition: none !important;
+  }
+}

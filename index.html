@@ -62,6 +62,7 @@
   <link rel="stylesheet" href="./valus-superapp-leaders.css?v=451" />
   <link rel="stylesheet" href="./valus-tax-report.css?v=450" />
   <link rel="stylesheet" href="./valus-hogangnono-all.css?v=471" />
+  <link rel="stylesheet" href="./valus-kimp-chart.css?v=480" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -9477,6 +9478,7 @@
         </div>
 
         <div id="valus-toss-sec-mount" aria-label="토스증권형 한국주식·미국주식·채권 탐색 보드"></div>
+        <div id="valus-kimp-chart-root" style="margin:16px 0 20px;" aria-label="업비트 김치프리미엄 및 트레이딩뷰형 캔들 차트"></div>
         <div id="valus-watchlist-mount" style="margin:16px 0 20px;" aria-label="부동산·주식·코인·환율 통합 관심자산 워치리스트"></div>
 
         <!-- v16.0 자산별 0원 즉석 계산기 (한국주식 배당/ISA · 미국주식 양도세 22% · 비트코인 김프/적립식) -->
@@ -18997,7 +18999,8 @@
   <script src="./valus-superapp-leaders.js?v=460" defer></script>
   <script src="./valus-tax-report.js?v=450" defer></script>
   <script src="./valus-hogangnono-all.js?v=470" defer></script>
-  <script src="./app-shell.js?v=460" defer></script>
+  <script src="./valus-kimp-chart.js?v=480" defer></script>
+  <script src="./app-shell.js?v=480" defer></script>
   <script>
     window.addEventListener('DOMContentLoaded', function () {
       if (window.ValusIntelCharts && typeof window.ValusIntelCharts.attachAutoObserver === 'function') {

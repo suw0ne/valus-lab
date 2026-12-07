@@ -57,7 +57,7 @@
         { id: 'macro', icon: '🌊', name: '돈의 흐름 · 거시 레이더', desc: '금리·M2 유동성·FOMC·청약 캘린더', url: './?cat=macro', keys: '거시 유동성 M2 금리 FOMC 캘린더 돈의흐름 ㄱㅅ' },
         { id: 'kr', icon: '📈', name: '한국 주식 · 배당 절세', desc: '코스피·세후 월배당·10년 복리', url: './?cat=kr', keys: '한국주식 코스피 배당 국내주식 ㄱㄴㅈㅅ ㅎㄱㅈㅅ' },
         { id: 'us', icon: '🇺🇸', name: '미국 주식 · ₩/$ 전환', desc: 'S&P500·나스닥·환율 연동', url: './?cat=us', keys: '미국주식 나스닥 S&P500 미장 ㅁㅈ ㅁㄱㅈㅅ' },
-        { id: 'btc', icon: '₿', name: '비트코인 · 심리 가중 DCA', desc: '공포탐욕지수·M2 10주 시차', url: './?cat=btc', keys: '비트코인 크립토 코인 공포탐욕 ㅂㅌㅋ' },
+        { id: 'btc', icon: '₿', name: '업비트 김프 · 트레이딩뷰 차트', desc: 'BTC/ETH/SOL/XRP 김치프리미엄·캔들·RSI', url: './?cat=btc', keys: '비트코인 크립토 코인 업비트 김프 김치프리미엄 트레이딩뷰 차트 RSI ㅂㅌㅋ ㄱㅍ' },
         { id: 'fx', icon: '💱', name: '달러·엔화 분할환전', desc: 'USD/JPY·환헤지 손익분기', url: './?cat=fx', keys: '환율 달러 엔화 환전 USD JPY ㅎㅇ' }
       ]
     },
