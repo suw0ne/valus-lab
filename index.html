@@ -61,7 +61,7 @@
   <link rel="stylesheet" href="./valus-visual-craft.css?v=430" />
   <link rel="stylesheet" href="./valus-superapp-leaders.css?v=451" />
   <link rel="stylesheet" href="./valus-tax-report.css?v=450" />
-  <link rel="stylesheet" href="./valus-hogangnono-all.css?v=471" />
+  <link rel="stylesheet" href="./valus-hogangnono-all.css?v=491" />
   <link rel="stylesheet" href="./valus-kimp-chart.css?v=480" />
   <script type="application/ld+json">
   {
@@ -9096,8 +9096,8 @@
                 </div>
               </div>
               <div class="map-layer-tabs" role="tablist" aria-label="지도 목적별 모드 탭">
-                <button type="button" class="map-layer-tab active" role="tab" aria-selected="true" data-mlayer="cheongyak" onclick="setValusMapLayer('cheongyak', this)">청약·분양</button>
-                <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="apt" onclick="setValusMapLayer('apt', this)">실거래·대장</button>
+                <button type="button" class="map-layer-tab active" role="tab" aria-selected="true" data-mlayer="apt" onclick="setValusMapLayer('apt', this)">아파트·실거래</button>
+                <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="cheongyak" onclick="setValusMapLayer('cheongyak', this)">청약·분양</button>
                 <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="school" onclick="setValusMapLayer('school', this)">학군·학원</button>
                 <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="rail5" onclick="setValusMapLayer('rail5', this)">철도·예정</button>
                 <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="dev" onclick="setValusMapLayer('dev', this)">호재 <span class="pro-mini-tag" data-pro-tag>PRO</span></button>
@@ -16422,6 +16422,7 @@
       valusAptMarkers.forEach(function (mk) { mk.remove(); });
       valusAptMarkers = [];
       if (!valusAptVisible || !valusMapInst || typeof maplibregl === 'undefined') return;
+      if (window.ValusHogangnonoAll && typeof window.ValusHogangnonoAll.getCount === 'function' && window.ValusHogangnonoAll.getCount() > 0) return;
 
       // v20.0 호갱노노식 줌 클러스터링: 실거래·대장 기본(전체 15곳) 상태에서 광역 축소(zoom < 11.1) 시
       // 개별 아파트 핀 대신 시/도·자치구 시세 버블을 깔끔하게 표시하고, 확대하거나 구를 클릭하면 개별 핀 등장
@@ -16933,7 +16934,7 @@
     // =========================================================================
     var VALUS_PASSKEY_LS = 'valus_pro_passkey_v1';
     var VALUS_PASSKEY_SS = 'valus_pro_passkey_session';
-    var valusMapLayer = 'cheongyak'; // 'cheongyak' | 'dev' | 'tier'
+    var valusMapLayer = 'apt'; // 'apt' | 'cheongyak' | 'dev' | 'tier'
     var valusDevZones = [];
     var valusTierRegions = [];
     var valusSelectedDevId = '';
@@ -18998,7 +18999,7 @@
   <script src="./valus-visual-craft.js?v=430" defer></script>
   <script src="./valus-superapp-leaders.js?v=460" defer></script>
   <script src="./valus-tax-report.js?v=450" defer></script>
-  <script src="./valus-hogangnono-all.js?v=470" defer></script>
+  <script src="./valus-hogangnono-all.js?v=491" defer></script>
   <script src="./valus-kimp-chart.js?v=480" defer></script>
   <script src="./app-shell.js?v=480" defer></script>
   <script>

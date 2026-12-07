@@ -1,11 +1,10 @@
 /**
- * VALUS LAB v47.0 — 호갱노노(Hogangnono) 풀스펙 지도 엔진 (valus-hogangnono-all.js)
- * - 전국 169개 주요 아파트 단지를 MapLibre 지도 위에 2단 시그니처 가격 말풍선으로 60fps 동적 렌더링
- * - 5대 시세 모드: 매매 / 전세 / 평당가 / 갭(전세끼고) / 변동률 히트맵
- * - 6대 필터: 전체 / 신고가 / 신축 / 대단지 / 역세권 / 초품아 / 재건축
- * - 전국 10대 학원가 밀집 히트맵 오버레이 + 실시간 인기 아파트 TOP 10 + 1:1 단지 비교함
- * - 단지 풀스펙 상세: 평형(59/84/114㎡) 전환 · 5년 매매/전세 동시 SVG 차트 · 주차/용적률/경사도/초품아 ·
- *   카카오내비/네이버길찾기/카카오로드뷰/유튜브 임장기 · 단지 이야기(임장 메모 · XSS/PII 완전 방어)
+ * VALUS LAB v49.0 — 호갱노노(Hogangnono) 1:1 UI/UX 완벽 재현 엔진 (valus-hogangnono-all.js)
+ * - 전국 169개 아파트 2단 꼬리 말풍선(▼) 가격 핀 · 60fps 뷰포트 동적 렌더링
+ * - 상단 단일 슬림 필터 바(매매/전세/평당가/갭/변동률 · 조건 필터 드로어 · 학원가 · 인기TOP10)
+ * - 좌측 392px 호갱노노 로얄 퍼플 헤더 · 급상승 인기 티커 · 실시간 뷰포트 아파트 목록 동기화
+ * - PC 좌측 패널(지도 무가림) / 모바일 82vh 바텀시트: 보라 히어로 + 4탭(시세·차트 | 단지정보 | 학군·교통 | 이야기)
+ * - 보안: escHtml + ValusSecurity.stripPII + rel="noopener noreferrer" 100% 준수
  */
 (function () {
   'use strict';
@@ -34,14 +33,17 @@
     markers: [],
     acadMarkers: [],
     mode: 'sale', // sale | jeonse | pyeong | gap | chg
-    filter: 'all', // all | 신고가 | 신축 | 대단지 | 역세권 | 초품아 | 재건축
+    filter: 'all',
+    filterOpen: false,
     acadVisible: false,
     selectedId: '',
-    areaScale: 1.0, // 0.76 (59㎡), 1.0 (84㎡), 1.32 (114㎡)
+    detailTab: 'price', // price | info | school | story
+    areaScale: 1.0,
     compareIds: [],
     favIds: [],
     stories: {},
     renderTimer: null,
+    tickerIdx: 0,
     mounted: false
   };
 
@@ -72,8 +74,7 @@
   }
 
   function fmtUk(v) {
-    var n = Number(v) || 0;
-    return n.toFixed(1) + '억';
+    return (Number(v) || 0).toFixed(1) + '억';
   }
 
   function getFilteredApts() {
@@ -109,6 +110,52 @@
     state.markers = [];
   }
 
+  // 좌측 호갱노노 사이드바에 현재 지도 화면 아파트 목록 실시간 동기화
+  function renderSidebarAptList(inView) {
+    var quickList = document.getElementById('map-quick-list');
+    if (!quickList) return;
+    var box = document.getElementById('vhn-side-list');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'vhn-side-list';
+      box.className = 'vhn-side-list';
+      quickList.insertBefore(box, quickList.firstChild);
+    }
+    var slice = inView.slice(0, 18);
+    if (!slice.length) {
+      box.innerHTML = '<div class="vhn-side-head"><span>이 지역 아파트 0건</span><span>지도를 이동해 보세요</span></div>';
+      return;
+    }
+    box.innerHTML =
+      '<div class="vhn-side-head">' +
+        '<span>💜 현재 지도 아파트 (' + inView.length + '곳)</span>' +
+        '<span>84㎡ 참고 실거래</span>' +
+      '</div>' +
+      slice.map(function (a) {
+        var fire = (a.tags && a.tags.indexOf('신고가') !== -1) ? '<span style="color:#f04452;font-size:0.68rem;">🔥신고가</span>' : '';
+        var act = a.id === state.selectedId ? ' is-active' : '';
+        return (
+          '<button type="button" class="vhn-side-row' + act + '" data-side-apt="' + esc(a.id) + '">' +
+            '<div style="min-width:0;">' +
+              '<div class="vhn-side-name">' + esc(a.name) + ' ' + fire + '</div>' +
+              '<div class="vhn-side-meta">' + esc(a.gu + ' ' + a.dong) + ' · ' + a.units.toLocaleString('ko-KR') + '세대 · ' + a.year + '년</div>' +
+            '</div>' +
+            '<div class="vhn-side-price">' +
+              '<strong>' + fmtUk(a.price_uk) + '</strong>' +
+              '<small>전세 ' + fmtUk(a.jeonse_uk) + ' (' + a.j_ratio + '%)</small>' +
+            '</div>' +
+          '</button>'
+        );
+      }).join('');
+
+    box.querySelectorAll('[data-side-apt]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (typeof window.closeHgnMobileDrawer === 'function') window.closeHgnMobileDrawer();
+        openAptDetail(btn.dataset.sideApt, true);
+      });
+    });
+  }
+
   function renderViewportMarkers() {
     if (!state.map || typeof maplibregl === 'undefined' || !state.apts.length) return;
     clearMarkers();
@@ -117,9 +164,14 @@
     var countEl = document.getElementById('vhn-visible-count');
     var list = getFilteredApts();
 
-    // 전국 초광역 축소(zoom < 8.4)에서는 시/도 버블 시야를 보호하고, 8.4 이상부터 전국 호갱노노 가격 핀 자동 전개
+    // 호갱노노식 깔끔한 줌 전환: zoom >= 10.8이면 겹치는 자치구 버블 CSS 클래스로 영구 숨김 → 아파트 핀이 100% 주인공
+    if (document.body) {
+      document.body.classList.toggle('vhn-hide-region-bubbles', zoom >= 10.8);
+    }
+
     if (zoom < 8.4) {
-      if (countEl) countEl.textContent = '확대 시 ' + list.length + '단지 표시';
+      if (countEl) countEl.textContent = list.length + '단지';
+      renderSidebarAptList(list);
       return;
     }
 
@@ -130,7 +182,6 @@
              a.lng >= bounds.getWest() - pad && a.lng <= bounds.getEast() + pad;
     });
 
-    // 우선순위 정렬: 선택 단지 > 신고가 > 대단지/고가 순
     inView.sort(function (a, b) {
       if (a.id === state.selectedId) return -1;
       if (b.id === state.selectedId) return 1;
@@ -140,9 +191,10 @@
       return (b.units || 0) - (a.units || 0);
     });
 
-    // 줌별 겹침 방지 픽셀 그리드 (zoom >= 12.6에서는 화면 내 전 단지 밀집 표시)
-    var gridPx = zoom >= 12.8 ? 28 : (zoom >= 12.0 ? 54 : (zoom >= 11.0 ? 74 : 98));
-    var maxPins = zoom >= 12.4 ? 95 : (zoom >= 11.2 ? 52 : 24);
+    renderSidebarAptList(inView);
+
+    var gridPx = zoom >= 12.8 ? 30 : (zoom >= 12.0 ? 58 : (zoom >= 11.0 ? 78 : 102));
+    var maxPins = zoom >= 12.4 ? 95 : (zoom >= 11.2 ? 48 : 22);
     var occupied = {};
     var shown = [];
 
@@ -150,22 +202,20 @@
       var ap = inView[i];
       var pt = state.map.project([ap.lng, ap.lat]);
       var gx = Math.floor(pt.x / gridPx);
-      var gy = Math.floor(pt.y / Math.max(22, gridPx * 0.62));
+      var gy = Math.floor(pt.y / Math.max(24, gridPx * 0.65));
       var cell = gx + ':' + gy;
       if (ap.id !== state.selectedId && occupied[cell]) continue;
       occupied[cell] = true;
       shown.push(ap);
     }
 
-    if (countEl) {
-      countEl.textContent = '화면 ' + shown.length + '/' + inView.length + '단지';
-    }
+    if (countEl) countEl.textContent = shown.length + '/' + inView.length;
 
     shown.forEach(function (ap) {
       var info = formatPinText(ap, state.mode);
       var root = document.createElement('div');
       root.className = 'vhn-pin-root';
-      root.style.zIndex = ap.id === state.selectedId ? '35' : '11';
+      root.style.zIndex = ap.id === state.selectedId ? '40' : '12';
 
       var btn = document.createElement('button');
       btn.type = 'button';
@@ -218,43 +268,47 @@
     });
   }
 
-  // 5년 매매·전세 동시 추이 SVG 라인 차트 (호갱노노 시그니처)
+  // 호갱노노 스타일 보라 면적 그라데이션 + 매매·전세 5년 동시 추이 SVG 차트
   function build5YearChartSvg(ap, scale) {
     var years = ['22', '23', '24', '25', '26'];
     var sales = (ap.sale_5y || [ap.price_uk]).map(function (v) { return Math.round(v * scale * 10) / 10; });
     var jeons = (ap.jeonse_5y || [ap.jeonse_uk]).map(function (v) { return Math.round(v * scale * 10) / 10; });
     var allVals = sales.concat(jeons);
     var minV = Math.min.apply(null, allVals) * 0.88;
-    var maxV = Math.max.apply(null, allVals) * 1.08;
+    var maxV = Math.max.apply(null, allVals) * 1.09;
     var span = Math.max(0.5, maxV - minV);
-    var W = 360, H = 136, padL = 24, padR = 24, padT = 18, padB = 24;
+    var W = 340, H = 148, padL = 22, padR = 22, padT = 22, padB = 24;
 
     function ptX(i) { return padL + (i / (years.length - 1)) * (W - padL - padR); }
     function ptY(v) { return padT + (1 - (v - minV) / span) * (H - padT - padB); }
 
     var sPts = sales.map(function (v, i) { return ptX(i).toFixed(1) + ',' + ptY(v).toFixed(1); }).join(' ');
     var jPts = jeons.map(function (v, i) { return ptX(i).toFixed(1) + ',' + ptY(v).toFixed(1); }).join(' ');
+    var areaPts = ptX(0).toFixed(1) + ',' + (H - padB) + ' ' + sPts + ' ' + ptX(years.length - 1).toFixed(1) + ',' + (H - padB);
 
     var dots = sales.map(function (v, i) {
       var x = ptX(i), y = ptY(v), jy = ptY(jeons[i]);
       return (
-        '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.5" fill="#5b46f6"/>' +
-        '<text x="' + x.toFixed(1) + '" y="' + (y - 7).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#4338ca">' + v.toFixed(1) + '</text>' +
-        '<circle cx="' + x.toFixed(1) + '" cy="' + jy.toFixed(1) + '" r="3" fill="#0d9488"/>' +
-        '<text x="' + x.toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">\'' + years[i] + '</text>'
+        '<line x1="' + x.toFixed(1) + '" y1="' + padT + '" x2="' + x.toFixed(1) + '" y2="' + (H - padB) + '" stroke="#e8ecf1" stroke-dasharray="2 2"/>' +
+        '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.8" fill="#ffffff" stroke="#5344f5" stroke-width="2.2"/>' +
+        '<text x="' + x.toFixed(1) + '" y="' + (y - 8).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#4b3be8">' + v.toFixed(1) + '</text>' +
+        '<circle cx="' + x.toFixed(1) + '" cy="' + jy.toFixed(1) + '" r="3" fill="#00a99d"/>' +
+        '<text x="' + x.toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">20' + years[i] + '</text>'
       );
     }).join('');
 
     return (
-      '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block;background:#f8fafc;border-radius:12px;border:1px solid #eef1f5;" role="img" aria-label="5년 매매 전세 시세 추이">' +
-        '<polyline fill="none" stroke="#5b46f6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="' + sPts + '"/>' +
-        '<polyline fill="none" stroke="#0d9488" stroke-width="2.2" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round" points="' + jPts + '"/>' +
+      '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block;background:#fafaff;border-radius:11px;border:1px solid #ece9ff;" role="img" aria-label="호갱노노식 5년 매매 전세 시세 추이">' +
+        '<defs><linearGradient id="vhnAreaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5344f5" stop-opacity="0.22"/><stop offset="100%" stop-color="#5344f5" stop-opacity="0.01"/></linearGradient></defs>' +
+        '<polygon fill="url(#vhnAreaGrad)" points="' + areaPts + '"/>' +
+        '<polyline fill="none" stroke="#5344f5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="' + sPts + '"/>' +
+        '<polyline fill="none" stroke="#00a99d" stroke-width="2.1" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round" points="' + jPts + '"/>' +
         dots +
       '</svg>' +
-      '<div style="display:flex;gap:14px;margin-top:6px;font-size:0.71rem;font-weight:700;color:#4e5968;">' +
-        '<span><i style="display:inline-block;width:10px;height:3px;background:#5b46f6;vertical-align:middle;margin-right:4px;"></i>매매 (억)</span>' +
-        '<span><i style="display:inline-block;width:10px;height:3px;background:#0d9488;vertical-align:middle;margin-right:4px;"></i>전세 (억)</span>' +
-        '<span style="margin-left:auto;color:#64748b;">공개 실거래 참고 곡선</span>' +
+      '<div style="display:flex;gap:14px;margin-top:7px;font-size:0.71rem;font-weight:700;color:#4e5968;">' +
+        '<span><i style="display:inline-block;width:10px;height:3px;background:#5344f5;vertical-align:middle;margin-right:4px;"></i>매매(억)</span>' +
+        '<span><i style="display:inline-block;width:10px;height:3px;background:#00a99d;vertical-align:middle;margin-right:4px;"></i>전세(억)</span>' +
+        '<span style="margin-left:auto;color:#8b95a1;">공개 실거래 참고</span>' +
       '</div>'
     );
   }
@@ -266,7 +320,7 @@
     bd.id = 'vhn-sheet-backdrop';
     bd.className = 'vhn-sheet-backdrop';
     bd.setAttribute('role', 'dialog');
-    bd.setAttribute('aria-modal', 'true');
+    bd.setAttribute('aria-modal', 'false');
     bd.innerHTML = '<div class="vhn-sheet" id="vhn-sheet"></div>';
     bd.addEventListener('click', function (e) {
       if (e.target === bd) closeAptDetail();
@@ -278,6 +332,8 @@
   function closeAptDetail() {
     var bd = document.getElementById('vhn-sheet-backdrop');
     if (bd) bd.classList.remove('open');
+    state.selectedId = '';
+    scheduleRender();
   }
 
   function renderAptDetail(ap) {
@@ -289,11 +345,12 @@
     var pUk = Math.round(ap.price_uk * sc * 10) / 10;
     var jUk = Math.round(ap.jeonse_uk * sc * 10) / 10;
     var gUk = Math.max(0.1, Math.round((pUk - jUk) * 10) / 10);
-    var pyMan = ap.py_man;
+    var pyLabel = sc === 0.76 ? '25평(59㎡)' : (sc === 1.32 ? '45평(114㎡)' : '34평(84㎡)');
     var age = Math.max(1, 2026 - (ap.year || 2015));
     var isFav = state.favIds.indexOf(ap.id) !== -1;
     var isCmp = state.compareIds.indexOf(ap.id) !== -1;
     var stories = state.stories[ap.id] || [];
+    var dtab = state.detailTab || 'price';
 
     var encName = encodeURIComponent(ap.gu + ' ' + ap.name);
     var kakaoNav = 'https://map.kakao.com/link/to/' + encodeURIComponent(ap.name) + ',' + ap.lat + ',' + ap.lng;
@@ -302,29 +359,14 @@
     var ytImjang = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(ap.name + ' 아파트 임장');
 
     var tagHtml = (ap.tags || []).map(function (t) {
-      var cls = t === '신고가' ? 'hot' : (t === '초품아' || t === '역세권' ? 'green' : (t === '재건축' ? 'amber' : ''));
-      return '<span class="vhn-tag ' + cls + '">' + esc(t) + '</span>';
+      return '<span class="vhn-tag ' + (t === '신고가' ? 'hot' : '') + '">' + esc(t) + '</span>';
     }).join('') + '<span class="vhn-tag">⛰️ ' + esc(ap.slope) + '</span>';
 
-    sheet.innerHTML =
-      '<div class="vhn-sheet-head">' +
-        '<div class="vhn-sheet-top">' +
-          '<div>' +
-            '<h3 class="vhn-sheet-title">' + esc(ap.name) + '</h3>' +
-            '<div class="vhn-sheet-loc">' + esc(ap.gu + ' ' + ap.dong) + ' · ' + ap.units.toLocaleString('ko-KR') + '세대 · ' + ap.year + '년 (' + age + '년차)</div>' +
-          '</div>' +
-          '<button type="button" class="vhn-sheet-close" id="vhn-close-btn" aria-label="상세 닫기">✕</button>' +
-        '</div>' +
-        '<div class="vhn-tag-row">' + tagHtml + '</div>' +
-        '<div style="display:flex;gap:6px;margin-top:10px;">' +
-          '<button type="button" class="vhn-link-btn" id="vhn-fav-btn" style="flex:1;height:32px;">' + (isFav ? '⭐ 관심 저장됨' : '☆ 관심 단지') + '</button>' +
-          '<button type="button" class="vhn-link-btn ' + (isCmp ? 'primary' : '') + '" id="vhn-cmp-btn" style="flex:1;height:32px;">' + (isCmp ? '✓ 비교함 담김 (' + state.compareIds.length + ')' : '⚖️ 1:1 비교 담기') + '</button>' +
-          (state.compareIds.length >= 2 ? '<button type="button" class="vhn-link-btn primary" id="vhn-open-cmp" style="height:32px;">비교표 (' + state.compareIds.length + ')</button>' : '') +
-        '</div>' +
-      '</div>' +
-      '<div class="vhn-sheet-body">' +
+    var bodyHtml = '';
+    if (dtab === 'price') {
+      bodyHtml =
         '<div class="vhn-card">' +
-          '<div class="vhn-card-title"><span>평형별 실거래 참고 시세</span><span style="font-size:0.72rem;color:#dc2626;font-weight:800;">최근 ' + (ap.chg_pct >= 0 ? '+' : '') + ap.chg_pct.toFixed(1) + '%</span></div>' +
+          '<div class="vhn-card-title"><span>평형 선택 · 최근 시세</span><span style="color:#f04452;font-size:0.72rem;font-weight:800;">' + (ap.chg_pct >= 0 ? '+' : '') + ap.chg_pct.toFixed(1) + '%</span></div>' +
           '<div class="vhn-area-tabs">' +
             '<button type="button" class="vhn-area-btn ' + (sc === 0.76 ? 'active' : '') + '" data-sc="0.76">59㎡ (25평)</button>' +
             '<button type="button" class="vhn-area-btn ' + (sc === 1.0 ? 'active' : '') + '" data-sc="1.0">84㎡ (34평)</button>' +
@@ -332,51 +374,113 @@
           '</div>' +
           '<div class="vhn-price-grid">' +
             '<div class="vhn-pbox"><div class="vhn-pbox-lbl">매매 참고가</div><div class="vhn-pbox-val purple">' + fmtUk(pUk) + '</div></div>' +
-            '<div class="vhn-pbox"><div class="vhn-pbox-lbl">전세 (전세가율 ' + ap.j_ratio + '%)</div><div class="vhn-pbox-val teal">' + fmtUk(jUk) + '</div></div>' +
+            '<div class="vhn-pbox"><div class="vhn-pbox-lbl">전세 (' + ap.j_ratio + '%)</div><div class="vhn-pbox-val teal">' + fmtUk(jUk) + '</div></div>' +
             '<div class="vhn-pbox"><div class="vhn-pbox-lbl">전세끼고 갭</div><div class="vhn-pbox-val">' + fmtUk(gUk) + '</div></div>' +
-            '<div class="vhn-pbox"><div class="vhn-pbox-lbl">3.3㎡ 평당가</div><div class="vhn-pbox-val">' + pyMan.toLocaleString('ko-KR') + '만</div></div>' +
+            '<div class="vhn-pbox"><div class="vhn-pbox-lbl">3.3㎡ 평당가</div><div class="vhn-pbox-val">' + ap.py_man.toLocaleString('ko-KR') + '만</div></div>' +
           '</div>' +
         '</div>' +
         '<div class="vhn-card">' +
-          '<div class="vhn-card-title"><span>📊 5년 매매 · 전세 동시 추이</span></div>' +
+          '<div class="vhn-card-title"><span>📊 5년 매매 · 전세 추이 (' + pyLabel + ')</span></div>' +
           build5YearChartSvg(ap, sc) +
         '</div>' +
         '<div class="vhn-card">' +
-          '<div class="vhn-card-title"><span>🏢 단지 핵심 입지 · 스펙</span></div>' +
+          '<div class="vhn-card-title"><span>최근 실거래 참고 구간</span></div>' +
+          '<table class="vhn-cmp-table">' +
+            '<thead><tr><th>구분</th><th>전용</th><th>참고가</th><th>비고</th></tr></thead>' +
+            '<tbody>' +
+              '<tr><td>매매</td><td>' + pyLabel + '</td><td style="color:#5344f5;font-weight:900;">' + fmtUk(pUk) + '</td><td>중층 기준</td></tr>' +
+              '<tr><td>매매</td><td>' + pyLabel + '</td><td>' + fmtUk(pUk * 0.97) + '</td><td>저층/직전</td></tr>' +
+              '<tr><td>전세</td><td>' + pyLabel + '</td><td style="color:#00a99d;font-weight:900;">' + fmtUk(jUk) + '</td><td>전세가율 ' + ap.j_ratio + '%</td></tr>' +
+            '</tbody>' +
+          '</table>' +
+        '</div>';
+    } else if (dtab === 'info') {
+      bodyHtml =
+        '<div class="vhn-card">' +
+          '<div class="vhn-card-title"><span>🏢 단지 핵심 건축 스펙</span></div>' +
           '<div class="vhn-spec-grid">' +
+            '<div class="vhn-spec-item">총 세대수<strong>' + ap.units.toLocaleString('ko-KR') + '세대</strong></div>' +
+            '<div class="vhn-spec-item">준공·연차<strong>' + ap.year + '년(' + age + '년차)</strong></div>' +
             '<div class="vhn-spec-item">세대당 주차<strong>' + ap.park + '대</strong></div>' +
             '<div class="vhn-spec-item">용적률<strong>' + ap.far + '%</strong></div>' +
-            '<div class="vhn-spec-item">지형·경사도<strong>' + esc(ap.slope) + '</strong></div>' +
-            '<div class="vhn-spec-item">최단 지하철<strong>' + esc(ap.station) + ' ' + ap.walk_m + '분</strong></div>' +
-            '<div class="vhn-spec-item" style="grid-column:span 2;">배정 학군(초·중)<strong>🏫 ' + esc(ap.school) + '</strong></div>' +
+            '<div class="vhn-spec-item">지형·경사도<strong>⛰️ ' + esc(ap.slope) + '</strong></div>' +
+            '<div class="vhn-spec-item">3.3㎡ 평당가<strong>' + ap.py_man.toLocaleString('ko-KR') + '만</strong></div>' +
           '</div>' +
         '</div>' +
         '<div class="vhn-card">' +
-          '<div class="vhn-card-title"><span>🧭 임장 · 로드뷰 · 유튜브 바로가기</span></div>' +
+          '<div class="vhn-card-title"><span>🧭 임장 · 로드뷰 · 매물 바로가기</span></div>' +
           '<div class="vhn-action-row">' +
-            '<a class="vhn-link-btn primary" href="' + kakaoNav + '" target="_blank" rel="noopener noreferrer">🚗 카카오내비 길찾기</a>' +
+            '<a class="vhn-link-btn primary" href="' + kakaoNav + '" target="_blank" rel="noopener noreferrer">🚗 카카오내비</a>' +
             '<a class="vhn-link-btn" href="' + kakaoRv + '" target="_blank" rel="noopener noreferrer">👁️ 카카오 로드뷰</a>' +
-            '<a class="vhn-link-btn" href="' + naverDir + '" target="_blank" rel="noopener noreferrer">🟢 네이버 지도·매물</a>' +
+            '<a class="vhn-link-btn" href="' + naverDir + '" target="_blank" rel="noopener noreferrer">🟢 네이버 매물</a>' +
             '<a class="vhn-link-btn" href="' + ytImjang + '" target="_blank" rel="noopener noreferrer">▶️ 유튜브 임장기</a>' +
           '</div>' +
+        '</div>';
+    } else if (dtab === 'school') {
+      bodyHtml =
+        '<div class="vhn-card">' +
+          '<div class="vhn-card-title"><span>🏫 배정 학군 · 통학 환경</span></div>' +
+          '<div class="vhn-pbox" style="margin-bottom:8px;"><div class="vhn-pbox-lbl">배정 초·중학교</div><div class="vhn-pbox-val" style="font-size:0.94rem;">' + esc(ap.school) + '</div></div>' +
+          '<div class="vhn-pbox"><div class="vhn-pbox-lbl">최단 지하철 · 도보 시간</div><div class="vhn-pbox-val purple" style="font-size:0.94rem;">🚇 ' + esc(ap.station) + ' 도보 약 ' + ap.walk_m + '분</div></div>' +
         '</div>' +
         '<div class="vhn-card">' +
-          '<div class="vhn-card-title"><span>💬 단지 이야기 · 내 임장 노트</span><span style="font-size:0.68rem;color:#64748b;">기기 로컬 저장</span></div>' +
+          '<div class="vhn-card-title"><span>🧭 현장 길찾기 · 로드뷰</span></div>' +
+          '<div class="vhn-action-row">' +
+            '<a class="vhn-link-btn primary" href="' + kakaoNav + '" target="_blank" rel="noopener noreferrer">🚗 카카오내비</a>' +
+            '<a class="vhn-link-btn" href="' + kakaoRv + '" target="_blank" rel="noopener noreferrer">👁️ 카카오 로드뷰</a>' +
+          '</div>' +
+        '</div>';
+    } else {
+      bodyHtml =
+        '<div class="vhn-card">' +
+          '<div class="vhn-card-title"><span>💬 단지 이야기 · 임장 노트</span><span style="font-size:0.68rem;color:#8b95a1;">100% 기기 로컬 저장</span></div>' +
           '<div class="vhn-story-form">' +
-            '<input type="text" id="vhn-story-input" class="vhn-story-input" maxlength="120" placeholder="주차·채광·소음·분위기 임장 메모 남기기" />' +
+            '<input type="text" id="vhn-story-input" class="vhn-story-input" maxlength="120" placeholder="주차·채광·동간거리·분위기 현장 메모 남기기" />' +
             '<button type="button" class="vhn-link-btn primary" id="vhn-story-add" style="height:36px;">등록</button>' +
           '</div>' +
           '<div id="vhn-story-list">' +
             (stories.length ? stories.map(function (st) {
               return '<div class="vhn-story-item">' + esc(st.text) + '<div class="vhn-story-meta">' + esc(st.at) + '</div></div>';
-            }).join('') : '<div class="vhn-story-item" style="color:#64748b;">아직 작성한 임장 메모가 없습니다. 방문 후 채광·주차·동간거리를 기록해 보세요.</div>') +
+            }).join('') : '<div class="vhn-story-item" style="color:#6b7684;">아직 작성한 임장 메모가 없습니다. 방문 후 채광·주차·소음 등을 기록해 보세요.</div>') +
+          '</div>' +
+        '</div>';
+    }
+
+    sheet.innerHTML =
+      '<div class="vhn-hero">' +
+        '<div class="vhn-hero-nav">' +
+          '<button type="button" class="vhn-hero-btn" id="vhn-close-btn">← 목록</button>' +
+          '<div style="display:flex;gap:5px;">' +
+            '<button type="button" class="vhn-hero-btn" id="vhn-fav-btn">' + (isFav ? '⭐ 관심됨' : '☆ 관심') + '</button>' +
+            '<button type="button" class="vhn-hero-btn" id="vhn-cmp-btn">' + (isCmp ? '✓ 비교(' + state.compareIds.length + ')' : '⚖️ 비교') + '</button>' +
+            (state.compareIds.length >= 2 ? '<button type="button" class="vhn-hero-btn" id="vhn-open-cmp" style="background:#ffffff;color:#4b3be8;">비교표</button>' : '') +
           '</div>' +
         '</div>' +
-      '</div>';
+        '<h3 class="vhn-sheet-title">' + esc(ap.name) + '</h3>' +
+        '<div class="vhn-sheet-loc">' + esc(ap.gu + ' ' + ap.dong) + ' · ' + ap.units.toLocaleString('ko-KR') + '세대 · ' + ap.year + '년(' + age + '년차)</div>' +
+        '<div class="vhn-tag-row">' + tagHtml + '</div>' +
+        '<div class="vhn-hero-price-row">' +
+          '<div><div style="font-size:0.69rem;opacity:0.84;margin-bottom:2px;">' + pyLabel + ' 최근 실거래 참고</div><div class="vhn-hero-main-price">' + fmtUk(pUk) + '</div></div>' +
+          '<div class="vhn-hero-sub-price">전세 <strong>' + fmtUk(jUk) + '</strong> (' + ap.j_ratio + '%)<br/>갭 <strong>' + fmtUk(gUk) + '</strong></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="vhn-dtabs" role="tablist">' +
+        '<button type="button" class="vhn-dtab ' + (dtab === 'price' ? 'active' : '') + '" data-dtab="price">시세·차트</button>' +
+        '<button type="button" class="vhn-dtab ' + (dtab === 'info' ? 'active' : '') + '" data-dtab="info">단지정보</button>' +
+        '<button type="button" class="vhn-dtab ' + (dtab === 'school' ? 'active' : '') + '" data-dtab="school">학군·교통</button>' +
+        '<button type="button" class="vhn-dtab ' + (dtab === 'story' ? 'active' : '') + '" data-dtab="story">이야기(' + stories.length + ')</button>' +
+      '</div>' +
+      '<div class="vhn-sheet-body">' + bodyHtml + '</div>';
 
     bd.classList.add('open');
 
     sheet.querySelector('#vhn-close-btn').onclick = closeAptDetail;
+    sheet.querySelectorAll('[data-dtab]').forEach(function (b) {
+      b.onclick = function () {
+        state.detailTab = b.dataset.dtab;
+        renderAptDetail(ap);
+      };
+    });
     sheet.querySelectorAll('[data-sc]').forEach(function (b) {
       b.onclick = function () {
         state.areaScale = Number(b.dataset.sc) || 1.0;
@@ -403,19 +507,22 @@
     var openCmp = sheet.querySelector('#vhn-open-cmp');
     if (openCmp) openCmp.onclick = openCompareView;
 
-    sheet.querySelector('#vhn-story-add').onclick = function () {
-      var inp = sheet.querySelector('#vhn-story-input');
-      var txt = (inp && inp.value || '').trim().slice(0, 120);
-      if (!txt) return;
-      if (window.ValusSecurity && window.ValusSecurity.stripPII) {
-        txt = window.ValusSecurity.stripPII(txt);
-      }
-      if (!state.stories[ap.id]) state.stories[ap.id] = [];
-      state.stories[ap.id].unshift({ text: txt, at: new Date().toLocaleString('ko-KR') });
-      state.stories[ap.id] = state.stories[ap.id].slice(0, 15);
-      saveLocal(STORY_KEY, state.stories);
-      renderAptDetail(ap);
-    };
+    var storyAdd = sheet.querySelector('#vhn-story-add');
+    if (storyAdd) {
+      storyAdd.onclick = function () {
+        var inp = sheet.querySelector('#vhn-story-input');
+        var txt = (inp && inp.value || '').trim().slice(0, 120);
+        if (!txt) return;
+        if (window.ValusSecurity && window.ValusSecurity.stripPII) {
+          txt = window.ValusSecurity.stripPII(txt);
+        }
+        if (!state.stories[ap.id]) state.stories[ap.id] = [];
+        state.stories[ap.id].unshift({ text: txt, at: new Date().toLocaleString('ko-KR') });
+        state.stories[ap.id] = state.stories[ap.id].slice(0, 15);
+        saveLocal(STORY_KEY, state.stories);
+        renderAptDetail(ap);
+      };
+    }
   }
 
   function openCompareView() {
@@ -442,11 +549,10 @@
     ];
 
     sheet.innerHTML =
-      '<div class="vhn-sheet-head">' +
-        '<div class="vhn-sheet-top">' +
-          '<div><h3 class="vhn-sheet-title">⚖️ 호갱노노식 1:1 단지 정밀 비교</h3><div class="vhn-sheet-loc">선택한 ' + picked.length + '개 단지 핵심 지표 나란히 비교</div></div>' +
-          '<button type="button" class="vhn-sheet-close" id="vhn-cmp-close">✕</button>' +
-        '</div>' +
+      '<div class="vhn-hero">' +
+        '<div class="vhn-hero-nav"><button type="button" class="vhn-hero-btn" id="vhn-cmp-close">← 닫기</button></div>' +
+        '<h3 class="vhn-sheet-title">⚖️ 1:1 단지 정밀 비교</h3>' +
+        '<div class="vhn-sheet-loc">선택한 ' + picked.length + '개 단지 핵심 지표 나란히 비교</div>' +
       '</div>' +
       '<div class="vhn-sheet-body">' +
         '<div class="vhn-card" style="overflow-x:auto;">' +
@@ -469,11 +575,42 @@
     if (!ap) return;
     state.selectedId = ap.id;
     state.areaScale = 1.0;
+    state.detailTab = 'price';
     if (shouldFly && state.map) {
       state.map.flyTo({ center: [ap.lng, ap.lat], zoom: Math.max(13.4, state.map.getZoom()), duration: 650 });
     }
     renderAptDetail(ap);
     scheduleRender();
+  }
+
+  // 좌측 보라 헤더에 호갱노노 실시간 급상승 인기 티커 장착
+  function mountSidebarTicker() {
+    var topBar = document.querySelector('#slide-map .hgn-sidebar-top');
+    if (!topBar || document.getElementById('vhn-live-ticker') || !state.apts.length) return;
+    var top5 = state.apts.slice().sort(function (a, b) { return b.chg_pct - a.chg_pct; }).slice(0, 5);
+    var el = document.createElement('button');
+    el.type = 'button';
+    el.id = 'vhn-live-ticker';
+    el.className = 'vhn-live-ticker';
+    function paint() {
+      var cur = top5[state.tickerIdx % top5.length];
+      el.dataset.aptId = cur.id;
+      el.innerHTML =
+        '<span style="display:flex;align-items:center;gap:6px;min-width:0;">' +
+          '<span class="vhn-ticker-badge">인기 ' + ((state.tickerIdx % top5.length) + 1) + '위</span>' +
+          '<strong style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(cur.name) + '</strong>' +
+        '</span>' +
+        '<span style="font-weight:800;flex-shrink:0;">' + fmtUk(cur.price_uk) + '</span>';
+    }
+    paint();
+    el.addEventListener('click', function () {
+      if (el.dataset.aptId) openAptDetail(el.dataset.aptId, true);
+    });
+    topBar.appendChild(el);
+    setInterval(function () {
+      state.tickerIdx = (state.tickerIdx + 1) % top5.length;
+      paint();
+    }, 4500);
   }
 
   function buildMapHud() {
@@ -489,13 +626,14 @@
         '<button type="button" class="vhn-chip" data-vhn-mode="jeonse">전세</button>' +
         '<button type="button" class="vhn-chip" data-vhn-mode="pyeong">평당가</button>' +
         '<button type="button" class="vhn-chip" data-vhn-mode="gap">갭</button>' +
-        '<button type="button" class="vhn-chip" data-vhn-mode="chg">📈변동률</button>' +
+        '<button type="button" class="vhn-chip" data-vhn-mode="chg">변동률</button>' +
         '<span class="vhn-divider"></span>' +
+        '<button type="button" class="vhn-chip" id="vhn-btn-filter">필터 ▾</button>' +
         '<button type="button" class="vhn-chip" id="vhn-btn-acad">🏫학원가</button>' +
-        '<button type="button" class="vhn-chip" id="vhn-btn-hot">🔥인기TOP10</button>' +
-        '<span class="vhn-count-badge" id="vhn-visible-count">169단지 로드</span>' +
+        '<button type="button" class="vhn-chip" id="vhn-btn-hot">🔥인기</button>' +
+        '<span class="vhn-count-badge" id="vhn-visible-count">169</span>' +
       '</div>' +
-      '<div class="vhn-hud-row" aria-label="호갱노노 단지 조건 필터">' +
+      '<div class="vhn-hud-row vhn-filter-drawer" id="vhn-filter-drawer" aria-label="호갱노노 단지 조건 필터">' +
         '<button type="button" class="vhn-chip is-filter-on" data-vhn-filter="all">전체</button>' +
         '<button type="button" class="vhn-chip" data-vhn-filter="신고가">🔥신고가</button>' +
         '<button type="button" class="vhn-chip" data-vhn-filter="신축">✨신축</button>' +
@@ -510,7 +648,7 @@
     hotPop.className = 'vhn-hot-pop';
     var top10 = state.apts.slice().sort(function (a, b) { return b.chg_pct - a.chg_pct; }).slice(0, 10);
     hotPop.innerHTML =
-      '<div class="vhn-hot-head"><span>🔥 실시간 인기 · 상승 TOP 10</span><button type="button" class="vhn-sheet-close" id="vhn-hot-close" style="width:26px;height:26px;">✕</button></div>' +
+      '<div class="vhn-hot-head"><span>🔥 호갱노노식 실시간 인기 TOP 10</span><button type="button" class="vhn-hero-btn" id="vhn-hot-close" style="height:24px;padding:0 7px;">✕</button></div>' +
       '<div class="vhn-hot-list">' +
         top10.map(function (a, idx) {
           return (
@@ -519,7 +657,7 @@
                 '<span class="vhn-hot-rank">' + (idx + 1) + '</span>' +
                 '<span style="min-width:0;"><strong style="display:block;font-size:0.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(a.name) + '</strong><small style="color:#6b7684;font-size:0.7rem;">' + esc(a.gu + ' ' + a.dong) + '</small></span>' +
               '</span>' +
-              '<span style="text-align:right;flex-shrink:0;"><strong style="display:block;font-size:0.8rem;color:#5b46f6;">' + fmtUk(a.price_uk) + '</strong><small style="color:#dc2626;font-weight:800;font-size:0.69rem;">+' + a.chg_pct.toFixed(1) + '%</small></span>' +
+              '<span style="text-align:right;flex-shrink:0;"><strong style="display:block;font-size:0.8rem;color:#5344f5;">' + fmtUk(a.price_uk) + '</strong><small style="color:#f04452;font-weight:800;font-size:0.69rem;">+' + a.chg_pct.toFixed(1) + '%</small></span>' +
             '</button>'
           );
         }).join('') +
@@ -536,10 +674,20 @@
       });
     });
 
+    var filterDrawer = hud.querySelector('#vhn-filter-drawer');
+    var filterBtn = hud.querySelector('#vhn-btn-filter');
+    filterBtn.addEventListener('click', function () {
+      state.filterOpen = !state.filterOpen;
+      filterDrawer.classList.toggle('open', state.filterOpen);
+      filterBtn.classList.toggle('is-filter-on', state.filterOpen || state.filter !== 'all');
+    });
+
     hud.querySelectorAll('[data-vhn-filter]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         state.filter = btn.dataset.vhnFilter;
         hud.querySelectorAll('[data-vhn-filter]').forEach(function (b) { b.classList.toggle('is-filter-on', b === btn); });
+        filterBtn.textContent = state.filter === 'all' ? '필터 ▾' : state.filter + ' ▾';
+        filterBtn.classList.toggle('is-filter-on', state.filter !== 'all');
         renderViewportMarkers();
       });
     });
@@ -565,7 +713,7 @@
   }
 
   function hookSearchBar() {
-    var inp = document.getElementById('map-search-input');
+    var inp = document.getElementById('map-quick-search');
     if (!inp || inp.dataset.vhnBound === '1') return;
     inp.dataset.vhnBound = '1';
     inp.addEventListener('keydown', function (e) {
@@ -579,6 +727,7 @@
       });
       if (hit) {
         e.preventDefault();
+        if (typeof window.closeHgnMobileDrawer === 'function') window.closeHgnMobileDrawer();
         openAptDetail(hit.id, true);
       }
     });
@@ -591,11 +740,12 @@
     state.favIds = loadLocal(FAV_KEY, []);
     state.stories = loadLocal(STORY_KEY, {});
 
-    fetch('./apartments_kr.json?v=470')
+    fetch('./apartments_kr.json?v=490')
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (!data || !Array.isArray(data.apartments)) return;
         state.apts = data.apartments;
+        mountSidebarTicker();
         buildMapHud();
         hookSearchBar();
         renderViewportMarkers();
@@ -605,7 +755,6 @@
       .catch(function () {});
   }
 
-  // index.html의 valusMapInst 초기화를 자동 감지하여 무충돌 자동 부착
   function autoAttach() {
     var tries = 0;
     var timer = setInterval(function () {
@@ -624,6 +773,7 @@
   window.ValusHogangnonoAll = {
     attach: attachToMap,
     openApt: openAptDetail,
+    closeApt: closeAptDetail,
     setMode: function (m) { state.mode = m; renderViewportMarkers(); },
     toggleAcademy: toggleAcademyOverlay,
     getCount: function () { return state.apts.length; }

@@ -1,65 +1,396 @@
 /* ==========================================================================
-   VALUS LAB v47.0 — 호갱노노(Hogangnono) 풀스펙 지도 엔진 (valus-hogangnono-all.css)
-   - 전국 169개 아파트 2단 시그니처 가격 핀 (매매·전세·평당가·갭·변동률)
-   - 상단 슬림 모드/필터/학원가/인기 TOP10 HUD (모바일 0px 겹침)
-   - 5년 매매·전세 동시 추이 SVG 차트 · 평형 탭 · 스펙 · 로드뷰/내비/유튜브 · 단지 이야기 · 1:1 비교함
+   VALUS LAB v49.0 — 호갱노노(Hogangnono) 1:1 UI 디자인 완벽 재현 (valus-hogangnono-all.css)
+   - 시그니처 로얄 퍼플(#5344f5) 좌측 탐색 헤더 · 순백색 검색창 · 급상승 인기 티커
+   - 뾰족한 하단 꼬리(▼) 2단 가격 말풍선 핀 + 선택 시 화이트/보라 반전
+   - 중복 HUD 제거 · 상단 단일 슬림 화이트 필터 바 · 순백색 우측 도구 독
+   - 호갱노노 보라 히어로 + 4탭(시세·차트 | 단지정보 | 학군·교통 | 이야기) 좌측 패널 상세 뷰
    ========================================================================== */
 
-/* 호갱노노 시그니처 2단 가격 말풍선 핀 (주의: MapLibre .maplibregl-marker position:absolute 보존 필수) */
+:root {
+  --hgn-purple: #5344f5;
+  --hgn-purple-deep: #3f31d6;
+  --hgn-purple-soft: #f1efff;
+  --hgn-teal: #00a99d;
+  --hgn-amber: #e67e22;
+  --hgn-red: #f04452;
+}
+
+/* ── 1. 좌측 호갱노노 사이드바 로얄 퍼플 헤더 리스킨 ── */
+#slide-map .hgn-sidebar {
+  background: #ffffff;
+  border-right: 1px solid #e5e8eb;
+}
+
+#slide-map .hgn-sidebar-top {
+  background: linear-gradient(135deg, #4b3be8 0%, #5b46f6 100%) !important;
+  color: #ffffff;
+  padding: 12px 14px 10px !important;
+  border-bottom: none !important;
+}
+
+#slide-map .hgn-mobile-drawer-head {
+  color: #ffffff !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+
+#slide-map .hgn-mobile-drawer-head span {
+  color: #ffffff !important;
+}
+
+#slide-map .hgn-mobile-back-btn {
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+}
+
+#slide-map .map-search-wrap {
+  background: #ffffff !important;
+  border: none !important;
+  border-radius: 10px !important;
+  box-shadow: 0 4px 12px rgba(25, 19, 98, 0.18);
+}
+
+#slide-map .map-search-input {
+  background: transparent !important;
+  color: #191f28 !important;
+  font-weight: 600;
+}
+
+#slide-map .map-search-icon {
+  color: #5344f5 !important;
+}
+
+#slide-map .map-pro-auth-btn {
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.34) !important;
+}
+
+#slide-map .map-layer-tabs {
+  margin-top: 9px;
+  gap: 4px;
+  background: rgba(15, 11, 66, 0.24) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  padding: 3px !important;
+  border-radius: 10px !important;
+}
+
+#slide-map .map-layer-tab {
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid transparent !important;
+  font-size: 0.74rem !important;
+  padding: 5px 9px !important;
+  border-radius: 7px !important;
+}
+
+#slide-map .map-layer-tab:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+}
+
+#slide-map .map-layer-tab.active {
+  background: #ffffff !important;
+  color: #4b3be8 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+}
+
+/* 호갱노노식 깔끔한 줌 전환: 동네 확대(zoom >= 10.8) 시 자치구 버블 자동 숨김 → 보라 아파트 핀만 깔끔히 표시 */
+body.vhn-hide-region-bubbles .valus-region-bubble {
+  display: none !important;
+}
+
+#slide-map .hgn-sidebar-top .map-toolbar {
+  display: none !important;
+}
+
+/* 좌측 상단 호갱노노 급상승 인기 아파트 티커 */
+.vhn-live-ticker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(15, 11, 66, 0.22);
+  color: #ffffff;
+  font-size: 0.74rem;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.vhn-live-ticker:hover {
+  background: rgba(15, 11, 66, 0.34);
+}
+
+.vhn-ticker-badge {
+  background: #f04452;
+  color: #ffffff;
+  font-size: 0.63rem;
+  font-weight: 900;
+  padding: 1px 6px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+/* ── 2. 지도 위 중복 UI 정리 (Subtract-Before-Add · 호갱노노 순수 지도 시야) ── */
+#slide-map .hgn-top-float {
+  display: none !important;
+}
+
+/* 호갱노노 시그니처 우측 순백색 슬림 도구 바 */
+#slide-map .hgn-right-dock {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  padding: 4px !important;
+  gap: 2px !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12) !important;
+}
+
+#slide-map .hgn-dock-btn {
+  background: transparent !important;
+  border: none !important;
+  color: #4e5968 !important;
+  border-radius: 8px !important;
+}
+
+#slide-map .hgn-dock-btn:hover {
+  background: #f5f6f8 !important;
+  color: #191f28 !important;
+}
+
+#slide-map .hgn-dock-btn.is-on {
+  background: #f1efff !important;
+  color: #5344f5 !important;
+  box-shadow: none !important;
+}
+
+/* ── 3. 모바일 상단 보라색 호갱노노 검색 헤더 ── */
+@media (max-width: 900px) {
+  #slide-map .hgn-mobile-float-bar {
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    padding: 8px 10px 7px !important;
+    background: linear-gradient(135deg, #4b3be8 0%, #5b46f6 100%) !important;
+    border-radius: 0 !important;
+    box-shadow: 0 4px 14px rgba(34, 24, 128, 0.22);
+  }
+  #slide-map .hgn-mf-search-btn {
+    background: #ffffff !important;
+    color: #4e5968 !important;
+    border: none !important;
+    border-radius: 9px !important;
+    height: 36px !important;
+    font-size: 0.78rem !important;
+  }
+  #slide-map .hgn-mf-list-btn {
+    background: rgba(255, 255, 255, 0.18) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    border-radius: 9px !important;
+    height: 36px !important;
+  }
+  #slide-map .hgn-mf-chips {
+    display: none !important;
+  }
+}
+
+/* ── 4. 호갱노노 시그니처 상단 단일 슬림 필터 바 (지도 좌상단 1줄) ── */
+.vhn-hud {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 22;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: calc(100% - 76px);
+  pointer-events: none;
+}
+
+.vhn-hud-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  pointer-events: auto;
+  padding: 4px 5px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.12);
+}
+
+.vhn-hud-row::-webkit-scrollbar { display: none; }
+
+.vhn-filter-drawer {
+  display: none;
+}
+
+.vhn-filter-drawer.open {
+  display: flex;
+}
+
+.vhn-chip {
+  flex: 0 0 auto;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #333d4b;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.vhn-chip:hover {
+  background: #f3f4f6;
+}
+
+.vhn-chip.is-on {
+  background: #5344f5;
+  color: #ffffff;
+}
+
+.vhn-chip.is-filter-on {
+  background: #f1efff;
+  color: #5344f5;
+  border-color: #c7c0ff;
+}
+
+.vhn-chip.is-acad-on {
+  background: #fef3c7;
+  color: #b45309;
+  border-color: #fcd34d;
+}
+
+.vhn-divider {
+  width: 1px;
+  height: 15px;
+  background: #e2e8f0;
+  flex-shrink: 0;
+}
+
+.vhn-count-badge {
+  font-size: 0.69rem;
+  font-weight: 800;
+  color: #5344f5;
+  background: #f1efff;
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+/* ── 5. 호갱노노 시그니처 2단 꼬리 말풍선(▼) 아파트 핀 ──
+   주의: .vhn-pin-root에 절대 position:relative 금지 (MapLibre absolute 좌표 보존) */
 .vhn-pin-root {
   pointer-events: auto;
   will-change: transform;
 }
 
 .vhn-pin {
+  position: relative;
   display: inline-flex;
   flex-direction: column;
   align-items: stretch;
-  min-width: 66px;
-  max-width: 112px;
+  min-width: 60px;
+  max-width: 108px;
   padding: 0;
-  border: 1.5px solid rgba(255, 255, 255, 0.92);
-  border-radius: 9px;
-  background: #5b46f6;
+  margin-bottom: 6px;
+  border: 1.5px solid #ffffff;
+  border-radius: 8px;
+  background: #5344f5;
   color: #ffffff;
   font-family: inherit;
   cursor: pointer;
-  overflow: hidden;
-  box-shadow: 0 3px 10px rgba(30, 27, 75, 0.28);
-  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms ease;
-  position: relative;
+  box-shadow: 0 3px 10px rgba(34, 24, 128, 0.30);
+  transition: transform 130ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 130ms ease;
 }
 
-.vhn-pin:hover,
-.vhn-pin.is-active {
+/* 호갱노노 상징: 하단 중앙 뾰족한 말풍선 꼬리(▼) */
+.vhn-pin::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid #5344f5;
+}
+
+.vhn-pin:hover {
   transform: translateY(-2px) scale(1.06);
-  box-shadow: 0 8px 20px rgba(67, 56, 202, 0.42);
-  z-index: 40;
+  box-shadow: 0 8px 18px rgba(34, 24, 128, 0.42);
 }
 
-.vhn-pin.is-active {
-  border-color: #fde047;
-  box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.45), 0 8px 22px rgba(30, 27, 75, 0.45);
-}
+.vhn-pin.mode-sale.tier-high { background: #4334d9; }
+.vhn-pin.mode-sale.tier-high::after { border-top-color: #4334d9; }
+.vhn-pin.mode-sale.tier-mid { background: #5344f5; }
+.vhn-pin.mode-sale.tier-mid::after { border-top-color: #5344f5; }
+.vhn-pin.mode-sale.tier-low { background: #6558f7; }
+.vhn-pin.mode-sale.tier-low::after { border-top-color: #6558f7; }
 
-.vhn-pin.mode-sale.tier-high { background: #4338ca; }
-.vhn-pin.mode-sale.tier-mid { background: #5b46f6; }
-.vhn-pin.mode-sale.tier-low { background: #2563eb; }
-.vhn-pin.mode-jeonse { background: #0d9488; }
-.vhn-pin.mode-pyeong { background: #1e3a8a; }
-.vhn-pin.mode-gap { background: #d97706; }
-.vhn-pin.mode-chg-up { background: #dc2626; }
+.vhn-pin.mode-jeonse { background: #00a99d; }
+.vhn-pin.mode-jeonse::after { border-top-color: #00a99d; }
+
+.vhn-pin.mode-pyeong { background: #2c3e8c; }
+.vhn-pin.mode-pyeong::after { border-top-color: #2c3e8c; }
+
+.vhn-pin.mode-gap { background: #e67e22; }
+.vhn-pin.mode-gap::after { border-top-color: #e67e22; }
+
+.vhn-pin.mode-chg-up { background: #e11d48; }
+.vhn-pin.mode-chg-up::after { border-top-color: #e11d48; }
 .vhn-pin.mode-chg-flat { background: #475569; }
+.vhn-pin.mode-chg-flat::after { border-top-color: #475569; }
 .vhn-pin.mode-chg-down { background: #2563eb; }
+.vhn-pin.mode-chg-down::after { border-top-color: #2563eb; }
+
+/* 호갱노노 선택 핀: 순백색 반전 + 로얄 퍼플 2px 테두리 */
+.vhn-pin.is-active {
+  background: #ffffff !important;
+  color: #5344f5 !important;
+  border: 2px solid #5344f5 !important;
+  transform: translateY(-3px) scale(1.09);
+  box-shadow: 0 8px 22px rgba(83, 68, 245, 0.38);
+}
+
+.vhn-pin.is-active::after {
+  border-top-color: #5344f5 !important;
+}
+
+.vhn-pin.is-active .vhn-pin-top {
+  background: #f1efff;
+  color: #5344f5;
+}
 
 .vhn-pin-top {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 2px;
-  padding: 2px 5px;
-  background: rgba(15, 23, 42, 0.22);
-  font-size: 0.62rem;
+  padding: 2px 5px 1px;
+  border-radius: 6px 6px 0 0;
+  background: rgba(15, 11, 66, 0.22);
+  font-size: 0.6rem;
   font-weight: 700;
   line-height: 1.15;
   white-space: nowrap;
@@ -69,7 +400,7 @@
 
 .vhn-pin-main {
   padding: 2px 6px 3px;
-  font-size: 0.76rem;
+  font-size: 0.77rem;
   font-weight: 900;
   letter-spacing: -0.03em;
   line-height: 1.15;
@@ -78,14 +409,14 @@
   white-space: nowrap;
 }
 
-/* 학원가 밀집 마커 */
+/* 학원가 밀집 핀 */
 .vhn-acad-pin {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   padding: 4px 9px;
   border-radius: 999px;
-  background: rgba(217, 119, 6, 0.94);
+  background: #d97706;
   border: 1.5px solid #ffffff;
   color: #ffffff;
   font-size: 0.7rem;
@@ -96,106 +427,100 @@
   cursor: pointer;
 }
 
-/* 지도 좌하단/상단 호갱노노 컨트롤 바 (모바일 지도 시야 보호 · 0px 겹침) */
-.vhn-hud {
-  position: absolute;
-  left: 12px;
-  bottom: 46px;
-  z-index: 22;
+/* ── 6. 좌측 사이드바 호갱노노 아파트 리스트 카드 ── */
+.vhn-side-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  max-width: calc(100% - 90px);
-  pointer-events: none;
+  gap: 1px;
+  background: #eef1f5;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e5e8eb;
+  margin-bottom: 12px;
 }
 
-.vhn-hud-row {
+.vhn-side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: #faf9ff;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #4b3be8;
+}
+
+.vhn-side-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 12px;
+  border: none;
+  background: #ffffff;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+
+.vhn-side-row:hover {
+  background: #f8f7ff;
+}
+
+.vhn-side-row.is-active {
+  background: #f1efff;
+}
+
+.vhn-side-name {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #191f28;
   display: flex;
   align-items: center;
   gap: 5px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  pointer-events: auto;
-  padding: 4px;
-  border-radius: 13px;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(15, 23, 42, 0.1);
-  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
 }
 
-.vhn-hud-row::-webkit-scrollbar { display: none; }
-
-.vhn-chip {
-  flex: 0 0 auto;
-  height: 28px;
-  padding: 0 10px;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  background: transparent;
-  color: #333d4b;
-  font-family: inherit;
-  font-size: 0.73rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  transition: all 130ms ease;
+.vhn-side-meta {
+  margin-top: 2px;
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: #6b7684;
 }
 
-.vhn-chip:hover {
-  background: #f2f4f6;
-}
-
-.vhn-chip.is-on {
-  background: #5b46f6;
-  color: #ffffff;
-  box-shadow: 0 2px 8px rgba(91, 70, 246, 0.3);
-}
-
-.vhn-chip.is-filter-on {
-  background: #191f28;
-  color: #ffffff;
-}
-
-.vhn-chip.is-acad-on {
-  background: #d97706;
-  color: #ffffff;
-}
-
-.vhn-divider {
-  width: 1px;
-  height: 16px;
-  background: #e2e8f0;
+.vhn-side-price {
+  text-align: right;
   flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
 }
 
-.vhn-count-badge {
-  font-size: 0.68rem;
-  font-weight: 800;
-  color: #5b46f6;
-  background: #eef2ff;
-  padding: 2px 7px;
-  border-radius: 999px;
-  white-space: nowrap;
+.vhn-side-price strong {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 900;
+  color: #5344f5;
 }
 
-/* 인기 TOP 10 팝오버 */
+.vhn-side-price small {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #00a99d;
+}
+
+/* ── 7. 인기 TOP 10 팝오버 ── */
 .vhn-hot-pop {
   position: absolute;
+  top: 52px;
   left: 12px;
-  bottom: 128px;
   z-index: 32;
   width: 310px;
   max-width: calc(100% - 24px);
   max-height: 360px;
   background: #ffffff;
   border: 1px solid #e5e8eb;
-  border-radius: 16px;
-  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.24);
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.22);
   overflow: hidden;
   display: none;
   flex-direction: column;
@@ -208,10 +533,10 @@
   align-items: center;
   justify-content: space-between;
   padding: 11px 14px;
-  border-bottom: 1px solid #eef1f5;
-  font-size: 0.84rem;
+  background: #5344f5;
+  color: #ffffff;
+  font-size: 0.83rem;
   font-weight: 800;
-  color: #191f28;
 }
 
 .vhn-hot-list {
@@ -219,7 +544,7 @@
   padding: 6px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
 .vhn-hot-item {
@@ -229,21 +554,21 @@
   gap: 8px;
   padding: 8px 10px;
   border: none;
-  border-radius: 10px;
-  background: #f9fafb;
+  border-radius: 9px;
+  background: #ffffff;
   color: #191f28;
   font-family: inherit;
   text-align: left;
   cursor: pointer;
 }
 
-.vhn-hot-item:hover { background: #eef2ff; }
+.vhn-hot-item:hover { background: #f1efff; }
 
 .vhn-hot-rank {
   width: 20px;
   height: 20px;
   border-radius: 6px;
-  background: #5b46f6;
+  background: #5344f5;
   color: #ffffff;
   font-size: 0.7rem;
   font-weight: 900;
@@ -252,112 +577,171 @@
   flex-shrink: 0;
 }
 
-/* 호갱노노 풀스펙 단지 상세 모달/사이드시트 */
+/* ── 8. 호갱노노 시그니처 좌측 패널 상세 뷰 (PC: 지도 전혀 안 가림 / 모바일: 82vh 바텀시트) ── */
 .vhn-sheet-backdrop {
   position: fixed;
-  inset: 0;
-  z-index: 1220;
-  background: rgba(15, 23, 42, 0.42);
-  backdrop-filter: blur(3px);
+  top: 56px;
+  left: 0;
+  bottom: 0;
+  width: 396px;
+  z-index: 1040;
+  pointer-events: none;
   display: none;
-  align-items: flex-end;
-  justify-content: flex-end;
 }
 
-.vhn-sheet-backdrop.open { display: flex; }
+.vhn-sheet-backdrop.open {
+  display: block;
+}
 
 .vhn-sheet {
-  width: 440px;
-  max-width: 100%;
+  width: 100%;
   height: 100%;
-  background: #f6f8fa;
-  box-shadow: -12px 0 42px rgba(15, 23, 42, 0.25);
+  background: #f5f6f8;
+  border-right: 1px solid #dfe3e8;
+  box-shadow: 8px 0 32px rgba(15, 23, 42, 0.18);
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  pointer-events: auto;
   text-align: left;
 }
 
 .vhn-sheet * { box-sizing: border-box; }
 
-.vhn-sheet-head {
-  background: #ffffff;
-  padding: 16px 18px 14px;
-  border-bottom: 1px solid #e5e8eb;
+/* 호갱노노 보라 히어로 헤더 */
+.vhn-hero {
+  background: linear-gradient(135deg, #4b3be8 0%, #6150fa 100%);
+  color: #ffffff;
+  padding: 14px 16px 16px;
 }
 
-.vhn-sheet-top {
+.vhn-hero-nav {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.vhn-hero-btn {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.73rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.vhn-hero-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
 }
 
 .vhn-sheet-title {
   margin: 0;
-  font-size: 1.12rem;
+  font-size: 1.18rem;
   font-weight: 900;
-  color: #191f28;
+  color: #ffffff;
   letter-spacing: -0.03em;
 }
 
 .vhn-sheet-loc {
   margin-top: 3px;
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  color: #6b7684;
+  color: rgba(255, 255, 255, 0.84);
 }
 
-.vhn-sheet-close {
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
-  border: 1px solid #e5e8eb;
-  background: #f9fafb;
-  color: #4e5968;
-  font-weight: 800;
-  cursor: pointer;
-  flex-shrink: 0;
+.vhn-hero-price-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.vhn-hero-main-price {
+  font-size: 1.62rem;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.vhn-hero-sub-price {
+  text-align: right;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.9);
+  font-variant-numeric: tabular-nums;
 }
 
 .vhn-tag-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
-  margin-top: 10px;
+  gap: 4px;
+  margin-top: 9px;
 }
 
 .vhn-tag {
-  font-size: 0.69rem;
+  font-size: 0.67rem;
   font-weight: 800;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: #eef2ff;
-  color: #4338ca;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
 }
 
-.vhn-tag.hot { background: #fef2f2; color: #dc2626; }
-.vhn-tag.green { background: #ecfdf5; color: #047857; }
-.vhn-tag.amber { background: #fffbeb; color: #b45309; }
+.vhn-tag.hot { background: #f04452; }
+
+/* 호갱노노 시그니처 4탭 보라 밑줄 바 */
+.vhn-dtabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #ffffff;
+  border-bottom: 1px solid #e5e8eb;
+}
+
+.vhn-dtab {
+  height: 42px;
+  border: none;
+  border-bottom: 2.5px solid transparent;
+  background: transparent;
+  color: #6b7684;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.vhn-dtab.active {
+  color: #5344f5;
+  border-bottom-color: #5344f5;
+}
 
 .vhn-sheet-body {
-  padding: 14px 16px 24px;
+  padding: 12px 14px 24px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .vhn-card {
   background: #ffffff;
-  border: 1px solid #e5e8eb;
-  border-radius: 16px;
-  padding: 14px;
+  border: 1px solid #e8ecf1;
+  border-radius: 14px;
+  padding: 13px;
 }
 
 .vhn-card-title {
   margin: 0 0 10px;
-  font-size: 0.85rem;
+  font-size: 0.83rem;
   font-weight: 800;
   color: #191f28;
   display: flex;
@@ -367,26 +751,26 @@
 
 .vhn-area-tabs {
   display: flex;
-  gap: 6px;
+  gap: 5px;
   margin-bottom: 10px;
 }
 
 .vhn-area-btn {
   flex: 1;
-  height: 32px;
-  border-radius: 9px;
-  border: 1px solid #d1d6db;
+  height: 31px;
+  border-radius: 8px;
+  border: 1px solid #d7dde5;
   background: #f9fafb;
   color: #4e5968;
   font-family: inherit;
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 800;
   cursor: pointer;
 }
 
 .vhn-area-btn.active {
-  background: #5b46f6;
-  border-color: #5b46f6;
+  background: #5344f5;
+  border-color: #5344f5;
   color: #ffffff;
 }
 
@@ -397,47 +781,47 @@
 }
 
 .vhn-pbox {
-  background: #f8fafc;
+  background: #f8f9fc;
   border: 1px solid #edf1f6;
-  border-radius: 11px;
-  padding: 10px 11px;
+  border-radius: 10px;
+  padding: 9px 10px;
 }
 
 .vhn-pbox-lbl {
-  font-size: 0.7rem;
+  font-size: 0.69rem;
   font-weight: 700;
   color: #6b7684;
 }
 
 .vhn-pbox-val {
-  margin-top: 3px;
-  font-size: 1.06rem;
+  margin-top: 2px;
+  font-size: 1.02rem;
   font-weight: 900;
   color: #191f28;
   font-variant-numeric: tabular-nums;
 }
 
-.vhn-pbox-val.purple { color: #5b46f6; }
-.vhn-pbox-val.teal { color: #0d9488; }
+.vhn-pbox-val.purple { color: #5344f5; }
+.vhn-pbox-val.teal { color: #00a99d; }
 
 .vhn-spec-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: 7px;
 }
 
 .vhn-spec-item {
-  background: #f9fafb;
-  border-radius: 10px;
-  padding: 8px 9px;
-  font-size: 0.71rem;
+  background: #f8f9fc;
+  border-radius: 9px;
+  padding: 9px 8px;
+  font-size: 0.7rem;
   color: #6b7684;
   font-weight: 600;
 }
 
 .vhn-spec-item strong {
   display: block;
-  margin-top: 2px;
+  margin-top: 3px;
   font-size: 0.8rem;
   font-weight: 800;
   color: #191f28;
@@ -456,8 +840,8 @@
   gap: 5px;
   height: 36px;
   padding: 0 10px;
-  border-radius: 10px;
-  border: 1px solid #d1d6db;
+  border-radius: 9px;
+  border: 1px solid #d7dde5;
   background: #ffffff;
   color: #191f28;
   text-decoration: none;
@@ -467,8 +851,8 @@
   cursor: pointer;
 }
 
-.vhn-link-btn:hover { background: #f2f4f6; }
-.vhn-link-btn.primary { background: #5b46f6; border-color: #5b46f6; color: #ffffff; }
+.vhn-link-btn:hover { background: #f5f6f8; }
+.vhn-link-btn.primary { background: #5344f5; border-color: #5344f5; color: #ffffff; }
 
 .vhn-story-form {
   display: flex;
@@ -480,17 +864,17 @@
   flex: 1;
   height: 36px;
   padding: 0 10px;
-  border-radius: 9px;
+  border-radius: 8px;
   border: 1px solid #d1d6db;
   font-family: inherit;
   font-size: 0.78rem;
 }
 
 .vhn-story-item {
-  background: #f8fafc;
+  background: #f8f9fc;
   border: 1px solid #edf1f6;
-  border-radius: 10px;
-  padding: 8px 10px;
+  border-radius: 9px;
+  padding: 9px 10px;
   margin-bottom: 6px;
   font-size: 0.77rem;
   color: #334155;
@@ -503,7 +887,6 @@
   margin-top: 3px;
 }
 
-/* 1:1 단지 비교 모달 */
 .vhn-cmp-table {
   width: 100%;
   border-collapse: collapse;
@@ -512,7 +895,7 @@
 
 .vhn-cmp-table th,
 .vhn-cmp-table td {
-  padding: 8px 7px;
+  padding: 8px 6px;
   border-bottom: 1px solid #eef1f5;
   text-align: center;
   font-variant-numeric: tabular-nums;
@@ -526,30 +909,47 @@
   background: #f8fafc;
 }
 
+/* ── 9. 모바일 호갱노노 풀스크린 최적화 (지도 80%+ 순수 개방 · 겹침 0px) ── */
 @media (max-width: 900px) {
   .vhn-hud {
+    top: 56px;
     left: 8px;
-    bottom: 104px;
-    gap: 4px;
-    max-width: calc(100% - 62px);
+    right: 8px;
+    max-width: calc(100% - 16px);
   }
   .vhn-hud-row {
-    padding: 3px;
-    border-radius: 10px;
+    padding: 3px 4px;
+    border-radius: 9px;
   }
   .vhn-chip {
-    height: 24px;
+    height: 26px;
     padding: 0 8px;
-    font-size: 0.68rem;
+    font-size: 0.7rem;
   }
   .vhn-hot-pop {
+    top: 96px;
     left: 8px;
-    bottom: 170px;
     width: calc(100% - 16px);
+  }
+  .vhn-sheet-backdrop {
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    background: rgba(15, 23, 42, 0.44);
+    backdrop-filter: blur(2px);
+    z-index: 1220;
+    pointer-events: auto;
+  }
+  .vhn-sheet-backdrop.open {
+    display: flex;
+    align-items: flex-end;
   }
   .vhn-sheet {
     width: 100%;
-    height: 86vh;
+    height: 82vh;
+    border-right: none;
     border-radius: 20px 20px 0 0;
   }
 }
