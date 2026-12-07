@@ -7393,6 +7393,92 @@
       font-variant-numeric: tabular-nums;
       margin-top: 4px;
     }
+    /* v35.0 지도 내 5초 예산 빠른 설정 & 실시간 필터 요약 바 */
+    .hgn-budget-bar {
+      margin-top: 6px;
+      padding: 10px 11px;
+      border-radius: 12px;
+      background: #f5f9ff;
+      border: 1px solid rgba(49, 130, 246, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .hgn-budget-bar[hidden] { display: none !important; }
+    .hgn-budget-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #1d4ed8;
+    }
+    .hgn-budget-presets {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .hgn-budget-preset {
+      border: 1px solid #bfdbfe;
+      background: #ffffff;
+      color: #1e40af;
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hgn-budget-preset:hover { background: #eff6ff; }
+    .hgn-budget-inputs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .hgn-budget-field label {
+      display: block;
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: #4e5968;
+      margin-bottom: 2px;
+    }
+    .hgn-budget-field input {
+      width: 100%;
+      min-width: 0;
+      padding: 5px 6px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #191f28;
+    }
+    .hgn-budget-apply {
+      border: 0;
+      border-radius: 9px;
+      background: #3182f6;
+      color: #ffffff;
+      padding: 7px 10px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .hgn-budget-apply:hover { background: #1b64da; }
+    .hgn-list-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 11px;
+      background: var(--v-tint, #f2f4f7);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--v-ink-2, #4e5968);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 2px;
+    }
+    .hgn-list-summary strong { color: var(--v-ink, #191f28); font-weight: 800; }
     @media (prefers-reduced-motion: reduce) {
       .mobile-map-sheet {
         transform: none !important;
@@ -8989,8 +9075,26 @@
                   <button type="button" class="map-chip" data-aptfilter="u25" onclick="setValusAptFilter('u25', this)">25억↓</button>
                   <button type="button" class="map-chip" data-aptfilter="o30" onclick="setValusAptFilter('o30', this)">30억↑</button>
                   <button type="button" class="map-chip budget-chip" data-aptfilter="budget" id="btn-apt-budget-filter" onclick="setValusAptFilter('budget', this)">✓ 내 예산</button>
+                  <button type="button" class="map-chip" id="btn-hgn-budget-edit" onclick="toggleHgnBudgetBar()" title="연봉·현금 빠른 설정">⚙ 예산설정</button>
                   <button type="button" class="map-chip fav-chip" data-aptfilter="fav" id="btn-apt-fav-filter" onclick="setValusAptFilter('fav', this)">♥ 찜 (<span id="apt-fav-count">0</span>)</button>
                 </div>
+              </div>
+              <div class="hgn-budget-bar" id="hgn-budget-bar" hidden aria-label="내 예산 5초 빠른 설정">
+                <div class="hgn-budget-head">
+                  <span>✓ 내 예산 빠른 필터 (DSR 3단계 자동 판정)</span>
+                  <button type="button" style="border:0;background:transparent;color:#64748b;font-weight:800;cursor:pointer;" onclick="toggleHgnBudgetBar(false)">닫기 ✕</button>
+                </div>
+                <div class="hgn-budget-presets">
+                  <button type="button" class="hgn-budget-preset" onclick="applyHgnBudgetPreset(7000,15000,4.2)">연7천·현금1.5억</button>
+                  <button type="button" class="hgn-budget-preset" onclick="applyHgnBudgetPreset(12000,30000,4.2)">연1.2억·현금3억</button>
+                  <button type="button" class="hgn-budget-preset" onclick="applyHgnBudgetPreset(16000,60000,4.2)">연1.6억·현금6억</button>
+                </div>
+                <div class="hgn-budget-inputs">
+                  <div class="hgn-budget-field"><label for="hgn-b-inc">연봉(만원)</label><input id="hgn-b-inc" type="number" value="12000" step="500" min="1000" inputmode="numeric" /></div>
+                  <div class="hgn-budget-field"><label for="hgn-b-cash">현금(만원)</label><input id="hgn-b-cash" type="number" value="30000" step="1000" min="0" inputmode="numeric" /></div>
+                  <div class="hgn-budget-field"><label for="hgn-b-rate">금리(%)</label><input id="hgn-b-rate" type="number" value="4.2" step="0.1" min="2" max="9" inputmode="decimal" /></div>
+                </div>
+                <button type="button" class="hgn-budget-apply" onclick="applyHgnQuickBudget()">저장하고 내 예산 가능 단지만 보기 →</button>
               </div>
             </div>
 
@@ -15999,15 +16103,10 @@
       if (key === 'budget') {
         var prof = getSavedBudgetProfile();
         if (!prof) {
-          if (typeof showValusToast === 'function') {
-            showValusToast('오른쪽 카드의 [내 자금 프로필 · 10초 설정]에 연봉·현금을 먼저 저장해 주세요!');
+          if (typeof toggleHgnBudgetBar === 'function') {
+            toggleHgnBudgetBar(true);
+            return;
           }
-          var openBtn = document.getElementById('vc-open-form-btn');
-          if (openBtn) {
-            openBtn.click();
-            openBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }
-          return;
         }
       }
       valusAptFilter = key || 'all';
@@ -16801,7 +16900,10 @@
         return;
       }
       var pModeList = typeof hgnPriceMode !== 'undefined' ? hgnPriceMode : 'sale';
-      listEl.innerHTML = items.map(function (ap) {
+      var avgUk = items.reduce(function (s, a) { return s + Number(a.price_uk || 0); }, 0) / Math.max(1, items.length);
+      var avgPyMan = Math.round(items.reduce(function (s, a) { return s + ((Number(a.price_uk || 0) * 10000) / Math.max(10, Number(a.pyeong || 34))); }, 0) / Math.max(1, items.length));
+      var summaryRow = '<div class="hgn-list-summary" id="hgn-list-summary"><span>표시 <strong>' + items.length + '곳</strong> · 평균 <strong>' + avgUk.toFixed(1) + '억</strong></span><span>평균 <strong>' + avgPyMan.toLocaleString('ko-KR') + '만/평</strong></span></div>';
+      listEl.innerHTML = summaryRow + items.map(function (ap) {
         var act = ap.id === valusSelectedAptId ? ' active' : '';
         var full = getLandmarkAptProData(ap);
         var isFav = favs.indexOf(ap.id) !== -1;
@@ -16849,6 +16951,7 @@
       if (sortEl) sortEl.style.display = valusMapLayer === 'apt' ? '' : 'none';
       var pSeg = document.getElementById('hgn-price-seg');
       if (pSeg) pSeg.style.display = (valusMapLayer === 'apt' || valusAptVisible) ? 'inline-flex' : 'none';
+      if (valusMapLayer !== 'apt' && typeof toggleHgnBudgetBar === 'function') toggleHgnBudgetBar(false);
       if (typeof setHgnSidebarPane === 'function') setHgnSidebarPane('list');
       var cyCtrl = document.getElementById('map-cheongyak-controls');
       var aptCtrl = document.getElementById('map-apt-controls');
@@ -17903,6 +18006,50 @@
       hgnAptSort = sortKey || 'default';
       if (valusMapLayer === 'apt' && typeof renderAptQuickList === 'function') {
         renderAptQuickList();
+      }
+    }
+
+    function toggleHgnBudgetBar(forceOpen) {
+      var bar = document.getElementById('hgn-budget-bar');
+      if (!bar) return;
+      var willOpen = typeof forceOpen === 'boolean' ? forceOpen : bar.hidden;
+      bar.hidden = !willOpen;
+      if (willOpen) {
+        try {
+          var raw = window.localStorage.getItem('valus_user_finance_profile_v1');
+          var prof = raw ? JSON.parse(raw) : null;
+          if (prof) {
+            if (document.getElementById('hgn-b-inc') && prof.annualIncomeMan) document.getElementById('hgn-b-inc').value = String(prof.annualIncomeMan);
+            if (document.getElementById('hgn-b-cash') && prof.cashMan != null) document.getElementById('hgn-b-cash').value = String(prof.cashMan);
+            if (document.getElementById('hgn-b-rate') && prof.ratePct) document.getElementById('hgn-b-rate').value = String(prof.ratePct);
+          }
+        } catch (e) {}
+      }
+    }
+
+    function applyHgnBudgetPreset(inc, cash, rate) {
+      if (document.getElementById('hgn-b-inc')) document.getElementById('hgn-b-inc').value = String(inc);
+      if (document.getElementById('hgn-b-cash')) document.getElementById('hgn-b-cash').value = String(cash);
+      if (document.getElementById('hgn-b-rate')) document.getElementById('hgn-b-rate').value = String(rate);
+      applyHgnQuickBudget();
+    }
+
+    function applyHgnQuickBudget() {
+      var inc = Math.max(1000, Number((document.getElementById('hgn-b-inc') || {}).value) || 12000);
+      var cash = Math.max(0, Number((document.getElementById('hgn-b-cash') || {}).value) || 30000);
+      var rate = Math.max(2.0, Math.min(9.0, Number((document.getElementById('hgn-b-rate') || {}).value) || 4.2));
+      var prof = { annualIncomeMan: inc, cashMan: cash, existingDebtMan: 0, ratePct: rate, configured: true };
+      try {
+        window.localStorage.setItem('valus_user_finance_profile_v1', JSON.stringify(prof));
+        window.dispatchEvent(new CustomEvent('valus:profile-changed', { detail: prof }));
+      } catch (e) {}
+      toggleHgnBudgetBar(false);
+      var bBtn = document.getElementById('btn-apt-budget-filter');
+      setValusAptFilter('budget', bBtn);
+      if (window.ValusCompanion && typeof window.ValusCompanion.refresh === 'function') window.ValusCompanion.refresh();
+      var cnt = getFilteredLandmarkApts().length;
+      if (typeof showValusToast === 'function') {
+        showValusToast('내 예산(연 ' + (inc / 10000).toFixed(1) + '억 · 현금 ' + (cash / 10000).toFixed(1) + '억) 가능 단지 ' + cnt + '곳을 표시합니다.');
       }
     }
 

@@ -5,7 +5,7 @@
 - 최종 업데이트: 2026-12-07
 - 공식 URL: https://suw0ne.github.io/valus-lab/
 - VALUS PRO 구독 포털(청약 안전마진 볼트·위클리 브리핑·마스터 엑셀 DB): https://suw0ne.github.io/valus-lab/pro/
-- 리서치 브리핑 아카이브(53편): https://suw0ne.github.io/valus-lab/briefings/
+- 리서치 브리핑 아카이브(56편): https://suw0ne.github.io/valus-lab/briefings/
 - 데이터 처리 원칙: 외부 API 호출 0%, 사용자 입력값 서버 전송/저장 0%
 - 법무 면책: 객관적 조건별 계산 참고 도구이며 특정 종목·매물 매수 추천이나 투자 권유가 아닙니다.
 
@@ -17,6 +17,9 @@
 - [2026 아파트 청약 가점 계산기](https://suw0ne.github.io/valus-lab/?tool=cheongyak): 무주택 기간(32점)·부양가족(35점)·본인 및 배우자 통장 합산(최대 3점, 상한 17점) 84점 만점 즉시 계산
 
 ## 최신 정책·철도·대출 리서치 브리핑
+- [“전기·수도·카드 내역까지”…경기도, 토지거래허가구역 아파트 실거주 전수 점검](https://suw0ne.github.io/valus-lab/briefings/pt54.html) (부동산 정책 · 2026.12.06)
+- [분양가상한제도 못 막은 분양가 상승…택지지구 후속 단지 평균 3,589만 원 올라](https://suw0ne.github.io/valus-lab/briefings/pt55.html) (청약·LH 안전마진 · 2026.12.07)
+- [서울 강서구 관통 GTX-E·F 등 3개 철도노선, 제5차 국가철도망 계획안 반영](https://suw0ne.github.io/valus-lab/briefings/pt56.html) (철도·교통망 · 2026.12.06)
 - [12/4 제5차 국가철도망 공청회: 부천 대장 GTX-D·E·F·대장홍대 4중 환승 허브와 7~10년 시차 점검](https://suw0ne.github.io/valus-lab/briefings/pt49.html) (철도·교통망 · 2026.12.06)
 - [경기남부광역철도(잠실~판교~수지~광교~봉담) 5차 철도망 반영, 역 도보거리별 체감 차이 3가지](https://suw0ne.github.io/valus-lab/briefings/pt50.html) (철도·교통망 · 2026.12.06)
 - [잠실 엘스 31.5억·헬리오 30억·올파포 29억대…수도권 대장 아파트 15곳 실거래 키맞추기 기준](https://suw0ne.github.io/valus-lab/briefings/pt51.html) (수도권 수급 · 2026.12.06)
@@ -26,9 +29,6 @@
 - [용인 반도체클러스터 동일하이빌 파크밸리 2단지(12/9 1순위), 84A 5.68억 원가 분석](https://suw0ne.github.io/valus-lab/briefings/pt47.html) (청약·LH 안전마진 · 2026.12.06)
 - [디에이치 반포124(12/17 공고 예정), 평당 9,768만·84㎡ 33억 vs 현금 장벽 분석](https://suw0ne.github.io/valus-lab/briefings/pt48.html) (청약·LH 안전마진 · 2026.12.06)
 - [LH 화성 병점복합타운 주복1(12/7 접수), 84A 6.92억 실질원가·안전마진 분석](https://suw0ne.github.io/valus-lab/briefings/pt43.html) (청약·LH 안전마진 · 2026.12.06)
-- [LH 의정부법조타운 S1블록(12/15 접수), 84A 6.15억·거주의무 없음 원가 분석](https://suw0ne.github.io/valus-lab/briefings/pt44.html) (청약·LH 안전마진 · 2026.12.06)
-- [세종스마트시티 엘 수자인 L8(12/8 1순위), 84A 6.63억·전매 1년·전국 청약 분석](https://suw0ne.github.io/valus-lab/briefings/pt45.html) (청약·LH 안전마진 · 2026.12.06)
-- [계양 카이브 유보라 366가구 무순위(12/9), 84㎡ 8.26억 실질원가·안전마진 계산](https://suw0ne.github.io/valus-lab/briefings/pt39.html) (청약·LH 안전마진 · 2026.12.05)
 
 ## 연결 채널
 - 스레드(@valus.insight): https://www.threads.net/@valus.insight
