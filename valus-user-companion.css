@@ -273,12 +273,18 @@
   border: 1px solid #a7f3d0;
   vertical-align: middle;
 }
+.vc-best-badge.is-neutral {
+  background: #f1f5f9;
+  color: #334155;
+  border-color: #cbd5e1;
+}
 
-/* 5. 좌하단 플로팅 비교 트레이 (우하단 기존 플로팅 독과 충돌 0%) */
+/* 5. 지도 하단 중앙 플로팅 비교 트레이 (좌측 리스트·위치뱃지·우측 독과 충돌 0%) */
 .vc-compare-tray {
   position: fixed;
-  left: 18px;
-  bottom: 20px;
+  left: calc(392px + (100vw - 392px) / 2);
+  transform: translateX(-50%);
+  bottom: 16px;
   z-index: 48;
   display: flex;
   align-items: center;
@@ -288,7 +294,7 @@
   background: #191f28;
   color: #ffffff;
   box-shadow: 0 10px 28px rgba(15, 23, 42, 0.24);
-  max-width: calc(100vw - 36px);
+  max-width: calc(100vw - 440px);
 }
 .vc-compare-tray[hidden] { display: none !important; }
 .vc-tray-chips {
@@ -462,12 +468,14 @@
   word-break: keep-all;
 }
 
-/* 모바일(<=768px): 하단 5탭 바 위 안전 배치 · 가로 오버플로우 0px */
-@media (max-width: 768px) {
+/* 모바일(<=900px): 하단 5탭 바 위 안전 배치 · 좌측 위치 뱃지와 분리 · 가로 오버플로우 0px */
+@media (max-width: 900px) {
   .vc-compare-tray {
     left: 12px;
     right: 12px;
+    transform: none;
     bottom: 72px;
+    max-width: calc(100vw - 24px);
     justify-content: space-between;
     padding: 8px 10px;
   }

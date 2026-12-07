@@ -1,11 +1,33 @@
-// VALUS LAB 경량 PWA 서비스 워커 (네트워크 우선 + 오프라인 캐시 폴백)
-const CACHE_NAME = 'valus-lab-v2';
-const CORE_ASSETS = ['./', './index.html', './briefings.json', './manifest.webmanifest'];
+// VALUS 슈퍼앱 PWA 서비스 워커 v4 (0.1초 즉시 실행 Stale-While-Revalidate + 오프라인 데이터 폴백)
+const SHELL_CACHE = 'valus-shell-v4';
+const DATA_CACHE = 'valus-data-v4';
+
+const CORE_SHELL_ASSETS = [
+  './',
+  './index.html',
+  './app-shell.js',
+  './ads-config.js',
+  './manifest.webmanifest',
+  './icon-192.png',
+  './icon-512.png'
+];
+
+const DATA_JSON_FILES = [
+  'briefings.json',
+  'macro_pulse.json',
+  'real_trades.json',
+  'subway_lines.json',
+  'catalog.json'
+];
 
 self.addEventListener('install', function (event) {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(function (cache) {
-      return cache.addAll(CORE_ASSETS).catch(function () {});
+    caches.open(SHELL_CACHE).then(function (cache) {
+      return Promise.all(
+        CORE_SHELL_ASSETS.map(function (asset) {
+          return cache.add(asset).catch(function () {});
+        })
+      );
     })
   );
   self.skipWaiting();
@@ -15,28 +37,80 @@ self.addEventListener('activate', function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(
-        keys.filter(function (k) { return k !== CACHE_NAME; }).map(function (k) { return caches.delete(k); })
+        keys
+          .filter(function (k) { return k !== SHELL_CACHE && k !== DATA_CACHE; })
+          .map(function (k) { return caches.delete(k); })
       );
     })
   );
   self.clients.claim();
 });
 
+function isDataJsonRequest(url) {
+  return DATA_JSON_FILES.some(function (name) {
+    return url.pathname.endsWith('/' + name) || url.pathname === '/' + name;
+  });
+}
+
 self.addEventListener('fetch', function (event) {
   if (event.request.method !== 'GET') return;
+
+  var url;
+  try {
+    url = new URL(event.request.url);
+  } catch (e) {
+    return;
+  }
+
+  // 타 도메인 요청(지도 타일/CDN/폰트)은 브라우저 기본 캐시에 위임
+  if (url.origin !== self.location.origin) return;
+
+  // JSON 데이터: Stale-While-Revalidate (즉시 캐시 반환 + 백그라운드 최신화 -> 토스급 0.1초 체감 속도)
+  if (isDataJsonRequest(url)) {
+    event.respondWith(
+      caches.open(DATA_CACHE).then(function (cache) {
+        return cache.match(event.request).then(function (cached) {
+          var networkFetch = fetch(event.request)
+            .then(function (resp) {
+              if (resp && resp.status === 200) {
+                cache.put(event.request, resp.clone());
+              }
+              return resp;
+            })
+            .catch(function () { return cached; });
+          return cached || networkFetch;
+        });
+      })
+    );
+    return;
+  }
+
+  // HTML / JS / 정적 에셋: 네트워크 우선 + 오프라인 캐시 폴백
   event.respondWith(
     fetch(event.request)
       .then(function (resp) {
         if (resp && resp.status === 200 && resp.type === 'basic') {
-          const clone = resp.clone();
-          caches.open(CACHE_NAME).then(function (cache) { cache.put(event.request, clone); });
+          var clone = resp.clone();
+          caches.open(SHELL_CACHE).then(function (cache) {
+            cache.put(event.request, clone);
+          });
         }
         return resp;
       })
       .catch(function () {
         return caches.match(event.request).then(function (cached) {
-          return cached || caches.match('./index.html');
+          if (cached) return cached;
+          if (event.request.mode === 'navigate') {
+            return caches.match('./index.html');
+          }
+          return new Response('오프라인 상태입니다.', { status: 503, statusText: 'Offline' });
         });
       })
   );
+});
+
+self.addEventListener('message', function (event) {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });

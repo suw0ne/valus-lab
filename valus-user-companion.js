@@ -419,10 +419,17 @@
     }
   }
 
+  function isMapViewActive() {
+    var bodyView = document.body ? document.body.getAttribute('data-active-view') : '';
+    if (bodyView) return bodyView === 'map';
+    var mapSec = document.getElementById('slide-map');
+    return !!(mapSec && mapSec.classList.contains('view-active'));
+  }
+
   function renderTray() {
     var els = ensureTrayAndModal();
     var tray = els.tray;
-    if (!state.compare.length) {
+    if (!state.compare.length || !isMapViewActive()) {
       tray.hidden = true;
       return;
     }
@@ -477,9 +484,12 @@
       var dsrColor = ev
         ? (ev.gapMan >= 0 ? '#065f46' : '#991b1b')
         : '#4e5968';
-      var bestBadge = (idx === bestIdx && ev)
-        ? '<span class="vc-best-badge">✓ 예산 여유 1위</span>'
-        : '';
+      var bestBadge = '';
+      if (idx === bestIdx && ev) {
+        bestBadge = bestGap >= 0
+          ? '<span class="vc-best-badge">✓ 예산 여유 1위</span>'
+          : '<span class="vc-best-badge is-neutral">현금 부담 최소</span>';
+      }
 
       return (
         '<article class="vc-compare-col">' +
@@ -529,7 +539,7 @@
         var lines = ['[밸루스 랩 관심 단지 비교 요약]'];
         state.compare.forEach(function (it, i) {
           var ev = evalList[i];
-          var star = (i === bestIdx && ev) ? ' ★예산 여유 1위' : '';
+          var star = (i === bestIdx && ev) ? (bestGap >= 0 ? ' ★예산 여유 1위' : ' ★현금 부담 최소') : '';
           var dsrTxt = ev ? (ev.gapMan >= 0 ? '가능(' + fmtUk(ev.gapMan) + ' 여유)' : '부족(' + fmtUk(ev.gapMan) + ')') : '-';
           var pmtTxt = ev ? (ev.monthlyPmtMan.toLocaleString('ko-KR') + '만원/월') : '-';
           lines.push((i + 1) + '. ' + it.name + star + ' | ' + (it.saleText || '-') + ' | DSR: ' + dsrTxt + ' | 월상환 ' + pmtTxt);
@@ -619,6 +629,9 @@
 
   window.addEventListener('valus:pro-changed', function () {
     renderAll();
+  });
+  window.addEventListener('valus:view-changed', function () {
+    renderTray();
   });
 
   if (document.readyState === 'loading') {

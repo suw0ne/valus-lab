@@ -1,27 +1,73 @@
 {
-  "name": "VALUS 밸루스 랩 — 부동산·철도·자산 브리핑 & 시뮬레이터",
+  "id": "./",
+  "name": "VALUS 밸루스 — 부동산·지도·금융 올인원 슈퍼앱",
   "short_name": "VALUS",
-  "description": "부동산 정책·철도/GTX 개발 브리핑과 스트레스 DSR·취득세·전월세·연말정산 절세 시뮬레이터를 브라우저 로컬에서 무료로 제공합니다.",
-  "start_url": "./",
+  "description": "전국 부동산 실거래·철도 63노선·학군지·개발호재 지도부터 스트레스 DSR·갈아타기·절세·청약 안전마진·거시 자산 흐름까지 한 번에 확인하는 무료 올인원 금융·부동산 앱.",
+  "start_url": "./?source=pwa",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
   "orientation": "portrait-primary",
   "lang": "ko-KR",
-  "background_color": "#0b1324",
+  "dir": "ltr",
+  "background_color": "#ffffff",
   "theme_color": "#ffffff",
-  "categories": ["finance", "news", "utilities"],
+  "categories": ["finance", "lifestyle", "news", "utilities"],
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "부동산·철도 지도",
+      "short_name": "지도",
+      "description": "전국 실거래·철도 63노선·학군지·개발호재 풀뷰포트 지도",
+      "url": "./?cat=map&source=shortcut",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "스트레스 DSR 계산기",
+      "short_name": "DSR 계산",
+      "description": "내 연봉·마통 기준 주담대 한도 10초 시뮬레이션",
+      "url": "./?tool=dsr&source=shortcut",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "청약 안전마진 분석",
+      "short_name": "청약 마진",
+      "description": "분양가+옵션+취득세 실질 원가와 주변 실거래 비교",
+      "url": "./?tool=margin&source=shortcut",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "돈의 흐름·거시 레이더",
+      "short_name": "거시·자산",
+      "description": "금리·환율·M2 유동성·5대 자산 자금 흐름 대시보드",
+      "url": "./?cat=macro&source=shortcut",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

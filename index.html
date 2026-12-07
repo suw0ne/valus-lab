@@ -46,7 +46,7 @@
   </script>
 
   <!-- Google AI Overviews / Gemini GEO 구조화 데이터 (화면 가시적 콘텐츠와 100% 일치) -->
-  <link rel="stylesheet" href="./valus-user-companion.css?v=150" />
+  <link rel="stylesheet" href="./valus-user-companion.css?v=361" />
   <link rel="stylesheet" href="./valus-intel-charts.css?v=150" />
   <script type="application/ld+json">
   {
@@ -3126,6 +3126,11 @@
       display: block;
       animation: viewFadeIn 240ms var(--ease-out) both;
     }
+    section[data-view="map"].view-active {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
     section[data-view].view-active:not(#slide-cover) {
       padding-top: calc(var(--header-h) + 42px);
       padding-bottom: 64px;
@@ -3574,7 +3579,8 @@
         left: 0;
         right: 0;
         bottom: 0;
-        z-index: 1050;
+        z-index: 1080;
+        pointer-events: auto;
         height: 66px;
         padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
         background: rgba(255, 255, 255, 0.94);
@@ -6765,17 +6771,21 @@
       .hgn-collapse-btn { display: none !important; }
       .hgn-sidebar {
         position: fixed !important;
-        inset: 92px 0 60px 0;
+        inset: 92px 0 66px 0;
         width: 100% !important;
         flex: none !important;
         height: auto !important;
-        z-index: 55;
+        z-index: 60;
         transform: translateY(104%);
         border-right: 0;
         box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.16);
       }
       .hgn-sidebar.is-mobile-open {
         transform: translateY(0);
+      }
+      .hgn-studio.is-mobile-drawer-open .hgn-mobile-float-bar {
+        opacity: 0 !important;
+        pointer-events: none !important;
       }
       .hgn-mobile-drawer-head { display: flex; }
       .hgn-mobile-float-bar {
@@ -8679,9 +8689,9 @@
       transform: scale(1.03);
     }
     .map-chip.budget-chip {
-      border-color: rgba(49, 130, 246, 0.32);
+      border-color: rgba(49, 130, 246, 0.28);
       color: #1d4ed8;
-      background: #eef4ff;
+      background: #ffffff;
     }
     .map-chip.budget-chip.active {
       background: #3182f6;
@@ -13343,17 +13353,25 @@
     function switchView(viewName, navKey) {
       const targetView = viewName || 'home';
       activeViewName = targetView;
+      if (document.body) document.body.setAttribute('data-active-view', targetView);
       document.querySelectorAll('section[data-view]').forEach(function (sec) {
         const isMatch = sec.getAttribute('data-view') === targetView;
         sec.classList.toggle('view-active', isMatch);
         if (isMatch) revealSlideImmediately(sec);
       });
       markActiveCategory(navKey || targetView);
-      if (targetView !== 'map' && typeof closeMobileMapSheet === 'function') closeMobileMapSheet();
+      if (targetView !== 'map') {
+        if (typeof closeMobileMapSheet === 'function') closeMobileMapSheet();
+        if (typeof closeHgnMobileDrawer === 'function') closeHgnMobileDrawer();
+        if (typeof closeMapLayerPopover === 'function') closeMapLayerPopover();
+      }
       if (typeof window.scrollTo === 'function') {
         window.scrollTo({ top: 0, behavior: 'instant' });
       }
       if (typeof updateAllRangeTracks === 'function') updateAllRangeTracks();
+      try {
+        window.dispatchEvent(new CustomEvent('valus:view-changed', { detail: { view: targetView } }));
+      } catch (e) {}
     }
 
     function jumpToCategory(cat, event, skipHistory) {
@@ -13368,6 +13386,11 @@
       } else if (key === 'map' || key === 'gtx') {
         switchView('map', 'map');
         if (typeof initValusMap === 'function') initValusMap();
+        setTimeout(function () {
+          if (typeof valusMapInst !== 'undefined' && valusMapInst && typeof valusMapInst.resize === 'function') {
+            valusMapInst.resize();
+          }
+        }, 90);
       } else if (key === 'realestate' || key === 'property') {
         switchView('realestate', 'realestate');
         const btn = document.querySelector('.brief-filter-btn[data-lane="all"]');
@@ -13437,8 +13460,8 @@
     }
     loadMacroPulseNow();
 
-    // URL ?cat=... 및 #slide-... 딥링크 자동 뷰 오픈 (100% 하위 호환)
-    (function applyCategoryDeepLink() {
+    // URL ?cat=... 및 #slide-... 딥링크 자동 뷰 오픈 (v36.1: 전 변수·defer 맵 스크립트 준비 후 실행해 직링크 빈 화면 0%)
+    function runCategoryDeepLink() {
       try {
         const params = new URLSearchParams(window.location.search);
         const cat = params.get('cat');
@@ -13455,7 +13478,12 @@
           else if (h === '#slide-methodology' || h === '#slide-toolkits' || h === '#slide-faq') jumpToCategory('guide', null, true);
         }
       } catch (e) {}
-    })();
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', runCategoryDeepLink);
+    } else {
+      setTimeout(runCategoryDeepLink, 0);
+    }
 
     // 가독성 글자 크기 토글 (표준 / 크게, 브라우저 로컬 저장 및 아티클 페이지 동기화)
     function applyFontSizePref(isLarge) {
@@ -16264,8 +16292,11 @@
         }
       }
       valusAptFilter = key || 'all';
-      document.querySelectorAll('#map-apt-controls [data-aptfilter]').forEach(function (b) {
-        b.classList.toggle('active', b.getAttribute('data-aptfilter') === valusAptFilter);
+      document.querySelectorAll('#map-apt-controls .map-chip').forEach(function (b) {
+        b.classList.remove('active');
+        if (b.getAttribute('data-aptfilter') === valusAptFilter) {
+          b.classList.add('active');
+        }
       });
       renderLandmarkAptMarkers();
       renderAptQuickList();
@@ -18234,9 +18265,11 @@
 
     function openHgnMobileDrawer(pane, focusSearch) {
       var sb = document.getElementById('hgn-sidebar');
+      var st = document.getElementById('hgn-studio');
       if (!sb) return;
       if (pane) setHgnSidebarPane(pane);
       sb.classList.add('is-mobile-open');
+      if (st) st.classList.add('is-mobile-drawer-open');
       if (focusSearch) {
         var inp = document.getElementById('map-quick-search');
         if (inp) setTimeout(function () { inp.focus(); }, 180);
@@ -18245,7 +18278,9 @@
 
     function closeHgnMobileDrawer() {
       var sb = document.getElementById('hgn-sidebar');
+      var st = document.getElementById('hgn-studio');
       if (sb) sb.classList.remove('is-mobile-open');
+      if (st) st.classList.remove('is-mobile-drawer-open');
     }
 
     // 지도 내 핀 또는 목록 클릭 시 PC에서는 좌측 사이드바 상세 탭 자동 전환
@@ -18799,7 +18834,7 @@
   </nav>
 
   <script src="./ads-config.js" defer></script>
-  <script src="./valus-user-companion.js?v=150" defer></script>
+  <script src="./valus-user-companion.js?v=361" defer></script>
   <script src="./valus-intel-charts.js?v=150" defer></script>
   <script>
     window.addEventListener('DOMContentLoaded', function () {
