@@ -996,3 +996,121 @@ body.vhn-hide-region-bubbles .valus-region-bubble {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+
+/* ── v58.0 호갱노노·네이버부동산 1:1 조건선택탭 최소화 · 우측 도구 4개 다이어트 ── */
+.vhn-cond-row {
+  gap: 5px !important;
+  padding: 4px 6px !important;
+  border-radius: 12px !important;
+}
+
+.vhn-cond-btn {
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid #e5e8eb;
+  background: #ffffff;
+  color: #333d4b;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.vhn-cond-btn:hover {
+  background: #f5f6ff;
+  border-color: #c7c2ff;
+}
+
+.vhn-cond-btn.is-active {
+  background: #5344f5;
+  border-color: #5344f5;
+  color: #ffffff;
+}
+
+.vhn-cond-reset {
+  height: 32px;
+  padding: 0 9px;
+  border-radius: 8px;
+  border: none;
+  background: #f2f4f6;
+  color: #6b7684;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vhn-cond-reset:hover {
+  background: #e5e8eb;
+  color: #191f28;
+}
+
+.vhn-cond-pop {
+  pointer-events: auto;
+  position: relative;
+  z-index: 30;
+  margin-top: 6px;
+  width: 288px;
+  max-width: calc(100vw - 24px);
+  padding: 12px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);
+}
+
+.vhn-cond-title {
+  font-size: 0.73rem;
+  font-weight: 800;
+  color: #6b7684;
+  margin-bottom: 7px;
+}
+
+.vhn-cond-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.vhn-cond-item {
+  height: 31px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid #e5e8eb;
+  background: #f9fafb;
+  color: #333d4b;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vhn-cond-item:hover {
+  border-color: #b7b0ff;
+  background: #f4f3ff;
+}
+
+.vhn-cond-item.is-on {
+  background: #5344f5;
+  border-color: #5344f5;
+  color: #ffffff;
+}
+
+/* 우측 도구 독 10개 → 핵심 4개(위성·학군·GTX·도구)만 유지, 지하철·예정선은 기본 자동 제공 */
+#slide-map #hgn-dock-subway,
+#slide-map #hgn-dock-planned,
+#slide-map #hgn-dock-measure,
+#slide-map #hgn-dock-commute,
+#slide-map #hgn-dock-imjang,
+#slide-map #hgn-dock-3d {
+  display: none !important;
+}
+
+/* 좌측 사이드바 중복 중간 탭(목록·상세·랭킹) 및 우하단 중복 배지 숨김 */
+#slide-map .hgn-pane-bar,
+#slide-map .map-hud-bottom-right {
+  display: none !important;
+}

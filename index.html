@@ -55,7 +55,7 @@
   <link rel="stylesheet" href="./valus-proptech-pro.css?v=420" />
   <link rel="stylesheet" href="./valus-visual-craft.css?v=430" />
   <link rel="stylesheet" href="./valus-superapp-leaders.css?v=451" />
-  <link rel="stylesheet" href="./valus-hogangnono-all.css?v=570" />
+  <link rel="stylesheet" href="./valus-hogangnono-all.css?v=581" />
   <link rel="stylesheet" href="./valus-toss-ux.css?v=551" />
   <link rel="stylesheet" href="./valus-visitor-stats.css?v=560" />
   <link rel="stylesheet" href="./valus-intel-charts.css?v=150" media="print" onload="this.media='all'" />
@@ -9267,8 +9267,8 @@
                 <button type="button" class="hgn-dock-btn" id="hgn-dock-3d" onclick="toggleMap3D()" title="3D 입체 건물 45도 보기">
                   <span class="hgn-dock-ico">🏙️</span><span class="hgn-dock-lbl">3D</span>
                 </button>
-                <button type="button" class="hgn-dock-btn" id="btn-map-layers" aria-expanded="false" onclick="toggleMapLayerPopover(event)" title="전체 레이어 설정">
-                  <span class="hgn-dock-ico">⚙️</span><span class="hgn-dock-lbl">레이어</span>
+                <button type="button" class="hgn-dock-btn" id="btn-map-layers" aria-expanded="false" onclick="toggleMapLayerPopover(event)" title="추가 지도 도구 및 레이어 설정">
+                  <span class="hgn-dock-ico">⚙️</span><span class="hgn-dock-lbl">도구</span>
                 </button>
               </div>
 
@@ -9326,6 +9326,15 @@
                 <button type="button" class="ml-row" id="ml-row-3d" onclick="toggleMap3D()">
                   <span class="ml-row-left"><i class="ml-row-dot" style="background:#191f28;"></i><span><span class="ml-row-label">3D 입체 건물</span><span class="ml-row-sub">확대 시 주변 건물 입체 보기</span></span></span>
                   <span class="ml-switch" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="ml-row" onclick="closeMapLayerPopover();toggleHgnMeasureMode()">
+                  <span class="ml-row-left"><i class="ml-row-dot" style="background:#5344f5;"></i><span><span class="ml-row-label">📏 거리 · 도보시간 재기</span><span class="ml-row-sub">두 지점 클릭으로 직선거리·도보시간 측정</span></span></span>
+                </button>
+                <button type="button" class="ml-row" onclick="closeMapLayerPopover();toggleCommuteOverlay()">
+                  <span class="ml-row-left"><i class="ml-row-dot" style="background:#059669;"></i><span><span class="ml-row-label">⏱️ 강남·여의도 출근권역</span><span class="ml-row-sub">30·45·60분 핵심 업무지구 접근성</span></span></span>
+                </button>
+                <button type="button" class="ml-row" onclick="closeMapLayerPopover();toggleImjangStudio()">
+                  <span class="ml-row-left"><i class="ml-row-dot" style="background:#ea580c;"></i><span><span class="ml-row-label">🚶 가상 임장 스튜디오</span><span class="ml-row-sub">로드뷰·일조량·임장 체크리스트</span></span></span>
                 </button>
                 <div class="ml-line-key" aria-label="노선 실선 점선 구분">
                   <span><i class="ml-sw-solid"></i>운행 중 (실선)</span>
@@ -19055,7 +19064,7 @@
   <script src="./valus-visual-craft.js?v=430" defer></script>
   <script src="./valus-superapp-leaders.js?v=460" defer></script>
   <script src="./valus-tax-report.js?v=450" defer></script>
-  <script src="./valus-hogangnono-all.js?v=570" defer></script>
+  <script src="./valus-hogangnono-all.js?v=580" defer></script>
   <script src="./valus-kimp-chart.js?v=480" defer></script>
   <script src="./valus-toss-ux.js?v=550" defer></script>
   <script src="./valus-visitor-stats.js?v=560" defer></script>

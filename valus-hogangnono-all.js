@@ -33,8 +33,9 @@
     markers: [],
     acadMarkers: [],
     mode: 'sale', // sale | jeonse | pyeong | gap | chg
+    priceRange: 'all', // all | u10 | 10_20 | 20_30 | o30
     filter: 'all',
-    filterOpen: false,
+    openPop: '', // mode | price | cond | ''
     acadVisible: false,
     selectedId: '',
     detailTab: 'price', // price | info | school | story
@@ -78,9 +79,16 @@
   }
 
   function getFilteredApts() {
-    if (state.filter === 'all') return state.apts;
     return state.apts.filter(function (a) {
-      return Array.isArray(a.tags) && a.tags.indexOf(state.filter) !== -1;
+      if (state.filter !== 'all') {
+        if (!Array.isArray(a.tags) || a.tags.indexOf(state.filter) === -1) return false;
+      }
+      var p = Number(a.price_uk) || 0;
+      if (state.priceRange === 'u10' && p > 10) return false;
+      if (state.priceRange === '10_20' && (p <= 10 || p > 20)) return false;
+      if (state.priceRange === '20_30' && (p <= 20 || p > 30)) return false;
+      if (state.priceRange === 'o30' && p < 30) return false;
+      return true;
     });
   }
 
@@ -728,30 +736,59 @@
     var stage = document.querySelector('.hgn-map-stage') || (state.map && state.map.getContainer().parentElement);
     if (!stage || document.getElementById('vhn-hud')) return;
 
+    var MODE_LABELS = { sale: '매매', jeonse: '전세', pyeong: '평당가', gap: '갭', chg: '변동률' };
+    var PRICE_LABELS = { all: '가격 전체', u10: '10억 이하', '10_20': '10~20억', '20_30': '20~30억', o30: '30억 이상' };
+
     var hud = document.createElement('div');
     hud.id = 'vhn-hud';
     hud.className = 'vhn-hud';
     hud.innerHTML =
-      '<div class="vhn-hud-row" aria-label="호갱노노 시세 모드">' +
-        '<button type="button" class="vhn-chip is-on" data-vhn-mode="sale">매매</button>' +
-        '<button type="button" class="vhn-chip" data-vhn-mode="jeonse">전세</button>' +
-        '<button type="button" class="vhn-chip" data-vhn-mode="pyeong">평당가</button>' +
-        '<button type="button" class="vhn-chip" data-vhn-mode="gap">갭</button>' +
-        '<button type="button" class="vhn-chip" data-vhn-mode="chg">변동률</button>' +
-        '<span class="vhn-divider"></span>' +
-        '<button type="button" class="vhn-chip" id="vhn-btn-filter">필터 ▾</button>' +
-        '<button type="button" class="vhn-chip" id="vhn-btn-acad">🏫학원가</button>' +
-        '<button type="button" class="vhn-chip" id="vhn-btn-hot">🔥인기</button>' +
+      '<div class="vhn-hud-row vhn-cond-row" aria-label="호갱노노·네이버부동산 조건 선택">' +
+        '<button type="button" class="vhn-cond-btn is-active" id="vhn-dd-mode">매매 ▾</button>' +
+        '<button type="button" class="vhn-cond-btn" id="vhn-dd-price">가격 전체 ▾</button>' +
+        '<button type="button" class="vhn-cond-btn" id="vhn-dd-cond">조건 ▾</button>' +
+        '<button type="button" class="vhn-cond-reset" id="vhn-cond-reset" hidden>초기화</button>' +
         '<span class="vhn-count-badge" id="vhn-visible-count">169</span>' +
       '</div>' +
-      '<div class="vhn-hud-row vhn-filter-drawer" id="vhn-filter-drawer" aria-label="호갱노노 단지 조건 필터">' +
-        '<button type="button" class="vhn-chip is-filter-on" data-vhn-filter="all">전체</button>' +
-        '<button type="button" class="vhn-chip" data-vhn-filter="신고가">🔥신고가</button>' +
-        '<button type="button" class="vhn-chip" data-vhn-filter="신축">✨신축</button>' +
-        '<button type="button" class="vhn-chip" data-vhn-filter="대단지">🏢대단지</button>' +
-        '<button type="button" class="vhn-chip" data-vhn-filter="역세권">🚇역세권</button>' +
-        '<button type="button" class="vhn-chip" data-vhn-filter="초품아">🏫초품아</button>' +
-        '<button type="button" class="vhn-chip" data-vhn-filter="재건축">🏗️재건축</button>' +
+
+      '<div class="vhn-cond-pop" id="vhn-pop-mode" hidden>' +
+        '<div class="vhn-cond-title">거래 · 시세 기준</div>' +
+        '<div class="vhn-cond-grid">' +
+          '<button type="button" class="vhn-cond-item is-on" data-vhn-mode="sale">매매</button>' +
+          '<button type="button" class="vhn-cond-item" data-vhn-mode="jeonse">전세</button>' +
+          '<button type="button" class="vhn-cond-item" data-vhn-mode="pyeong">평당가</button>' +
+          '<button type="button" class="vhn-cond-item" data-vhn-mode="gap">갭투자</button>' +
+          '<button type="button" class="vhn-cond-item" data-vhn-mode="chg">변동률</button>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="vhn-cond-pop" id="vhn-pop-price" hidden>' +
+        '<div class="vhn-cond-title">매매가 구간 (84㎡ 기준)</div>' +
+        '<div class="vhn-cond-grid">' +
+          '<button type="button" class="vhn-cond-item is-on" data-vhn-price="all">가격 전체</button>' +
+          '<button type="button" class="vhn-cond-item" data-vhn-price="u10">10억 이하</button>' +
+          '<button type="button" class="vhn-cond-item" data-vhn-price="10_20">10~20억</button>' +
+          '<button type="button" class="vhn-cond-item" data-vhn-price="20_30">20~30억</button>' +
+          '<button type="button" class="vhn-cond-item" data-vhn-price="o30">30억 이상</button>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="vhn-cond-pop" id="vhn-pop-cond" hidden>' +
+        '<div class="vhn-cond-title">단지 조건</div>' +
+        '<div class="vhn-cond-grid">' +
+          '<button type="button" class="vhn-cond-item is-on" data-vhn-filter="all">전체</button>' +
+          '<button type="button" class="vhn-cond-item" data-vhn-filter="신고가">🔥 신고가</button>' +
+          '<button type="button" class="vhn-cond-item" data-vhn-filter="신축">✨ 신축</button>' +
+          '<button type="button" class="vhn-cond-item" data-vhn-filter="대단지">🏢 대단지</button>' +
+          '<button type="button" class="vhn-cond-item" data-vhn-filter="역세권">🚇 역세권</button>' +
+          '<button type="button" class="vhn-cond-item" data-vhn-filter="초품아">🏫 초품아</button>' +
+          '<button type="button" class="vhn-cond-item" data-vhn-filter="재건축">🏗️ 재건축</button>' +
+        '</div>' +
+        '<div class="vhn-cond-title" style="margin-top:10px;">부가 보기</div>' +
+        '<div class="vhn-cond-grid">' +
+          '<button type="button" class="vhn-cond-item" id="vhn-btn-acad">🏫 학원가 표시</button>' +
+          '<button type="button" class="vhn-cond-item" id="vhn-btn-hot">🔥 인기 TOP 10</button>' +
+        '</div>' +
       '</div>';
 
     var hotPop = document.createElement('div');
@@ -759,7 +796,7 @@
     hotPop.className = 'vhn-hot-pop';
     var top10 = state.apts.slice().sort(function (a, b) { return b.chg_pct - a.chg_pct; }).slice(0, 10);
     hotPop.innerHTML =
-      '<div class="vhn-hot-head"><span>🔥 호갱노노식 실시간 인기 TOP 10</span><button type="button" class="vhn-hero-btn" id="vhn-hot-close" style="height:24px;padding:0 7px;">✕</button></div>' +
+      '<div class="vhn-hot-head"><span>🔥 실시간 인기 단지 TOP 10</span><button type="button" class="vhn-hero-btn" id="vhn-hot-close" style="height:24px;padding:0 7px;">✕</button></div>' +
       '<div class="vhn-hot-list">' +
         top10.map(function (a, idx) {
           return (
@@ -777,37 +814,105 @@
     stage.appendChild(hud);
     stage.appendChild(hotPop);
 
+    var popMap = {
+      mode: hud.querySelector('#vhn-pop-mode'),
+      price: hud.querySelector('#vhn-pop-price'),
+      cond: hud.querySelector('#vhn-pop-cond')
+    };
+    var btnMode = hud.querySelector('#vhn-dd-mode');
+    var btnPrice = hud.querySelector('#vhn-dd-price');
+    var btnCond = hud.querySelector('#vhn-dd-cond');
+    var btnReset = hud.querySelector('#vhn-cond-reset');
+
+    function syncCondBar() {
+      btnMode.textContent = (MODE_LABELS[state.mode] || '매매') + ' ▾';
+      btnMode.classList.toggle('is-active', true);
+
+      btnPrice.textContent = (PRICE_LABELS[state.priceRange] || '가격 전체') + ' ▾';
+      btnPrice.classList.toggle('is-active', state.priceRange !== 'all');
+
+      var condLabel = state.filter !== 'all' ? state.filter : (state.acadVisible ? '학원가' : '조건');
+      btnCond.textContent = condLabel + ' ▾';
+      btnCond.classList.toggle('is-active', state.filter !== 'all' || state.acadVisible);
+
+      var hasCustom = state.mode !== 'sale' || state.priceRange !== 'all' || state.filter !== 'all' || state.acadVisible;
+      btnReset.hidden = !hasCustom;
+
+      Object.keys(popMap).forEach(function (k) {
+        if (popMap[k]) popMap[k].hidden = (state.openPop !== k);
+      });
+    }
+
+    function togglePop(name, ev) {
+      if (ev) ev.stopPropagation();
+      hotPop.classList.remove('open');
+      state.openPop = state.openPop === name ? '' : name;
+      syncCondBar();
+    }
+
+    btnMode.addEventListener('click', function (ev) { togglePop('mode', ev); });
+    btnPrice.addEventListener('click', function (ev) { togglePop('price', ev); });
+    btnCond.addEventListener('click', function (ev) { togglePop('cond', ev); });
+
+    btnReset.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      state.mode = 'sale';
+      state.priceRange = 'all';
+      state.filter = 'all';
+      state.openPop = '';
+      if (state.acadVisible) toggleAcademyOverlay(false);
+      hud.querySelectorAll('[data-vhn-mode]').forEach(function (b) { b.classList.toggle('is-on', b.dataset.vhnMode === 'sale'); });
+      hud.querySelectorAll('[data-vhn-price]').forEach(function (b) { b.classList.toggle('is-on', b.dataset.vhnPrice === 'all'); });
+      hud.querySelectorAll('[data-vhn-filter]').forEach(function (b) { b.classList.toggle('is-on', b.dataset.vhnFilter === 'all'); });
+      syncCondBar();
+      renderViewportMarkers();
+    });
+
     hud.querySelectorAll('[data-vhn-mode]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
+      btn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
         state.mode = btn.dataset.vhnMode;
+        state.openPop = '';
         hud.querySelectorAll('[data-vhn-mode]').forEach(function (b) { b.classList.toggle('is-on', b === btn); });
+        syncCondBar();
         renderViewportMarkers();
       });
     });
 
-    var filterDrawer = hud.querySelector('#vhn-filter-drawer');
-    var filterBtn = hud.querySelector('#vhn-btn-filter');
-    filterBtn.addEventListener('click', function () {
-      state.filterOpen = !state.filterOpen;
-      filterDrawer.classList.toggle('open', state.filterOpen);
-      filterBtn.classList.toggle('is-filter-on', state.filterOpen || state.filter !== 'all');
+    hud.querySelectorAll('[data-vhn-price]').forEach(function (btn) {
+      btn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        state.priceRange = btn.dataset.vhnPrice;
+        state.openPop = '';
+        hud.querySelectorAll('[data-vhn-price]').forEach(function (b) { b.classList.toggle('is-on', b === btn); });
+        syncCondBar();
+        renderViewportMarkers();
+      });
     });
 
     hud.querySelectorAll('[data-vhn-filter]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
+      btn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
         state.filter = btn.dataset.vhnFilter;
-        hud.querySelectorAll('[data-vhn-filter]').forEach(function (b) { b.classList.toggle('is-filter-on', b === btn); });
-        filterBtn.textContent = state.filter === 'all' ? '필터 ▾' : state.filter + ' ▾';
-        filterBtn.classList.toggle('is-filter-on', state.filter !== 'all');
+        state.openPop = '';
+        hud.querySelectorAll('[data-vhn-filter]').forEach(function (b) { b.classList.toggle('is-on', b === btn); });
+        syncCondBar();
         renderViewportMarkers();
       });
     });
 
-    hud.querySelector('#vhn-btn-acad').addEventListener('click', function () {
+    hud.querySelector('#vhn-btn-acad').addEventListener('click', function (ev) {
+      ev.stopPropagation();
       toggleAcademyOverlay();
+      hud.querySelector('#vhn-btn-acad').classList.toggle('is-on', state.acadVisible);
+      state.openPop = '';
+      syncCondBar();
     });
 
-    hud.querySelector('#vhn-btn-hot').addEventListener('click', function () {
+    hud.querySelector('#vhn-btn-hot').addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      state.openPop = '';
+      syncCondBar();
       hotPop.classList.toggle('open');
     });
 
@@ -821,6 +926,15 @@
         openAptDetail(b.dataset.hotId, true);
       });
     });
+
+    document.addEventListener('click', function (ev) {
+      if (state.openPop && !hud.contains(ev.target)) {
+        state.openPop = '';
+        syncCondBar();
+      }
+    });
+
+    syncCondBar();
   }
 
   function hookSearchBar() {
