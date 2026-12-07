@@ -13353,7 +13353,10 @@
     function switchView(viewName, navKey) {
       const targetView = viewName || 'home';
       activeViewName = targetView;
-      if (document.body) document.body.setAttribute('data-active-view', targetView);
+      if (document.body) {
+        document.body.setAttribute('data-active-view', targetView);
+        document.body.classList.toggle('map-studio-mode', targetView === 'map');
+      }
       document.querySelectorAll('section[data-view]').forEach(function (sec) {
         const isMatch = sec.getAttribute('data-view') === targetView;
         sec.classList.toggle('view-active', isMatch);
@@ -18836,6 +18839,7 @@
   <script src="./ads-config.js" defer></script>
   <script src="./valus-user-companion.js?v=361" defer></script>
   <script src="./valus-intel-charts.js?v=150" defer></script>
+  <script src="./app-shell.js?v=362" defer></script>
   <script>
     window.addEventListener('DOMContentLoaded', function () {
       if (window.ValusIntelCharts && typeof window.ValusIntelCharts.attachAutoObserver === 'function') {
