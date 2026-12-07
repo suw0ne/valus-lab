@@ -55,8 +55,8 @@
   <link rel="stylesheet" href="./valus-proptech-pro.css?v=420" />
   <link rel="stylesheet" href="./valus-visual-craft.css?v=430" />
   <link rel="stylesheet" href="./valus-superapp-leaders.css?v=451" />
-  <link rel="stylesheet" href="./valus-hogangnono-all.css?v=630" />
-  <link rel="stylesheet" href="./valus-proptech-parity.css?v=630" />
+  <link rel="stylesheet" href="./valus-hogangnono-all.css?v=660" />
+  <link rel="stylesheet" href="./valus-proptech-parity.css?v=660" />
   <link rel="stylesheet" href="./valus-toss-ux.css?v=551" />
   <link rel="stylesheet" href="./valus-visitor-stats.css?v=560" />
   <link rel="stylesheet" href="./valus-intel-charts.css?v=150" media="print" onload="this.media='all'" />
@@ -8769,7 +8769,7 @@
 
   <header class="site-header" id="site-header">
     <div class="header-inner">
-      <a href="?cat=home" class="brand-link" translate="no" onclick="jumpToCategory('home', event)">
+      <a href="?cat=map" class="brand-link" translate="no" onclick="jumpToCategory('map', event)">
         <span class="brand-mark" aria-hidden="true">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
             <path d="M2.5 3.2L8 13.2L13.5 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
@@ -8779,8 +8779,8 @@
       </a>
       <nav aria-label="4대 핵심 워크스페이스 이동">
         <ul class="nav-links">
-          <li><a href="?cat=home" class="active" data-cat="home" onclick="jumpToCategory('home', event)">홈</a></li>
-          <li><a href="?cat=map" data-cat="realestate" onclick="jumpToCategory('map', event)">부동산</a></li>
+          <li><a href="?cat=map" class="active" data-cat="realestate" onclick="jumpToCategory('map', event)">부동산 지도</a></li>
+          <li><a href="?cat=home" data-cat="home" onclick="jumpToCategory('home', event)">홈·브리핑</a></li>
           <li><a href="?cat=kr" data-cat="kr" onclick="jumpToCategory('kr', event)">주식·채권</a></li>
           <li><a href="?cat=btc" data-cat="btc" onclick="jumpToCategory('btc', event)">코인·김프</a></li>
         </ul>
@@ -13570,6 +13570,11 @@
           else if (h === '#slide-macro') jumpToCategory('macro', null, true);
           else if (h === '#slide-simulator') jumpToCategory('calc', null, true);
           else if (h === '#slide-methodology' || h === '#slide-toolkits' || h === '#slide-faq') jumpToCategory('guide', null, true);
+          return;
+        }
+        // v66.0 호갱노노×네이버부동산 지도-퍼스트: 루트 접속 시 0.1초 만에 풀스크린 부동산 지도 직행
+        if (!cat && !hasTool) {
+          jumpToCategory('map', null, true);
         }
       } catch (e) {}
     }
@@ -19114,8 +19119,8 @@
   <script src="./valus-visual-craft.js?v=430" defer></script>
   <script src="./valus-superapp-leaders.js?v=460" defer></script>
   <script src="./valus-tax-report.js?v=450" defer></script>
-  <script src="./valus-proptech-parity.js?v=630" defer></script>
-  <script src="./valus-hogangnono-all.js?v=640" defer></script>
+  <script src="./valus-proptech-parity.js?v=660" defer></script>
+  <script src="./valus-hogangnono-all.js?v=660" defer></script>
   <script src="./valus-kimp-chart.js?v=480" defer></script>
   <script src="./valus-toss-ux.js?v=550" defer></script>
   <script src="./valus-visitor-stats.js?v=560" defer></script>
