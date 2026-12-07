@@ -18,6 +18,7 @@ const DATA_JSON_FILES = [
   'macro_pulse.json',
   'real_trades.json',
   'subway_lines.json',
+  'apartments_kr.json',
   'catalog.json'
 ];
 

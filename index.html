@@ -61,6 +61,7 @@
   <link rel="stylesheet" href="./valus-visual-craft.css?v=430" />
   <link rel="stylesheet" href="./valus-superapp-leaders.css?v=451" />
   <link rel="stylesheet" href="./valus-tax-report.css?v=450" />
+  <link rel="stylesheet" href="./valus-hogangnono-all.css?v=470" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -15599,14 +15600,17 @@
         valusMapInst = new maplibregl.Map({
           container: mapEl,
           style: 'https://tiles.openfreemap.org/styles/liberty',
-          center: [127.01, 37.45],
-          zoom: 9.6,
+          center: [127.02, 37.515],
+          zoom: 11.4,
           pitch: 24,
           bearing: -4,
           maxZoom: 17,
           minZoom: 6.5,
           attributionControl: true
         });
+        if (window.ValusHogangnonoAll && typeof window.ValusHogangnonoAll.attach === 'function') {
+          window.ValusHogangnonoAll.attach(valusMapInst);
+        }
         valusMapInst.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
         valusMapInst.on('style.load', function () {
           valusMapStyleReady = true;
@@ -18991,6 +18995,7 @@
   <script src="./valus-visual-craft.js?v=430" defer></script>
   <script src="./valus-superapp-leaders.js?v=460" defer></script>
   <script src="./valus-tax-report.js?v=450" defer></script>
+  <script src="./valus-hogangnono-all.js?v=470" defer></script>
   <script src="./app-shell.js?v=460" defer></script>
   <script>
     window.addEventListener('DOMContentLoaded', function () {
