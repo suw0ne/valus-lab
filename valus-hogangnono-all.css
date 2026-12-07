@@ -5,9 +5,8 @@
    - 5년 매매·전세 동시 추이 SVG 차트 · 평형 탭 · 스펙 · 로드뷰/내비/유튜브 · 단지 이야기 · 1:1 비교함
    ========================================================================== */
 
-/* 호갱노노 시그니처 2단 가격 말풍선 핀 */
+/* 호갱노노 시그니처 2단 가격 말풍선 핀 (주의: MapLibre .maplibregl-marker position:absolute 보존 필수) */
 .vhn-pin-root {
-  position: relative;
   pointer-events: auto;
   will-change: transform;
 }
@@ -530,7 +529,8 @@
 @media (max-width: 900px) {
   .vhn-hud {
     left: 8px;
-    bottom: 164px;
+    bottom: 104px;
+    gap: 4px;
     max-width: calc(100% - 62px);
   }
   .vhn-hud-row {
@@ -538,13 +538,13 @@
     border-radius: 10px;
   }
   .vhn-chip {
-    height: 26px;
+    height: 24px;
     padding: 0 8px;
-    font-size: 0.69rem;
+    font-size: 0.68rem;
   }
   .vhn-hot-pop {
     left: 8px;
-    bottom: 226px;
+    bottom: 170px;
     width: calc(100% - 16px);
   }
   .vhn-sheet {
