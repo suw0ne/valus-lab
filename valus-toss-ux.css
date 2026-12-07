@@ -168,6 +168,78 @@
   gap: 12px;
 }
 
+/* 부동산 올인원 단일 통합 대형 히어로 카드 (1클릭 진입) */
+.vtoss-re-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  width: 100%;
+  padding: 22px 24px;
+  border-radius: 24px;
+  border: none;
+  background: linear-gradient(135deg, #4334d9 0%, #5344f5 52%, #1d4ed8 100%);
+  color: #ffffff;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(83, 68, 245, 0.24);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms ease;
+}
+
+.vtoss-re-hero:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(83, 68, 245, 0.32);
+}
+
+.vtoss-re-hero:active {
+  transform: scale(0.985);
+}
+
+.vtoss-re-hero-main {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.vtoss-re-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 0.72rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.vtoss-re-hero-title {
+  margin: 0;
+  font-size: 1.42rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+
+.vtoss-re-hero-desc {
+  margin: 6px 0 12px;
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.45;
+}
+
+.vtoss-re-hero-cta {
+  padding: 13px 20px;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #4334d9;
+  font-size: 0.9rem;
+  font-weight: 900;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+}
+
 .vtoss-bento-card {
   position: relative;
   display: flex;
@@ -498,6 +570,20 @@
   .vtoss-bento-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
+  }
+  .vtoss-bento-grid .vtoss-bento-card:last-child {
+    grid-column: 1 / -1;
+  }
+  .vtoss-re-hero {
+    padding: 18px 16px;
+    border-radius: 20px;
+  }
+  .vtoss-re-hero-title {
+    font-size: 1.18rem;
+  }
+  .vtoss-re-hero-cta {
+    width: 100%;
+    text-align: center;
   }
   .vtoss-live-pill {
     display: none;

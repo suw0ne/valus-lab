@@ -285,82 +285,53 @@
         '</div>' +
       '</div>' +
 
-      '<div class="vtoss-bento-head">' +
-        '<h2 class="vtoss-bento-title">핵심 기능 바로 열기 (로그인 없음 · 100% 무료)</h2>' +
-        '<span class="vtoss-bento-sub">12대 1위 앱 올인원 통합</span>' +
-      '</div>' +
-
-      '<div class="vtoss-bento-grid" role="navigation" aria-label="VALUS 6대 핵심 기능 쇼케이스">' +
-        '<button type="button" class="vtoss-bento-card is-purple" data-act="map">' +
-          '<div>' +
-            '<div class="vtoss-bc-top"><span class="vtoss-bc-ico">🗺️</span><span class="vtoss-bc-badge">호갱노노 1:1</span></div>' +
-            '<h3 class="vtoss-bc-title" style="margin-top:10px;">전국 169+ 아파트 지도</h3>' +
-            '<p class="vtoss-bc-desc">보라 꼬리 가격핀 · 5년 차트 · 학원가 · 로드뷰 · 자동차/도보 임장루트</p>' +
-          '</div>' +
+      '<button type="button" class="vtoss-re-hero" data-act="map">' +
+        '<div class="vtoss-re-hero-main">' +
+          '<span class="vtoss-re-hero-kicker">🏢 부동산 올인원 · 1클릭 단일 워크스페이스</span>' +
+          '<h2 class="vtoss-re-hero-title">전국 169+ 아파트 지도 · 3D 역경매 · 세금·DSR을 한 번에</h2>' +
+          '<p class="vtoss-re-hero-desc">호갱노노 1:1 가격핀 · 임장 로드뷰 · 매도자 3D 직등록·중개사/법무사 수수료 역경매 · 전세사기 10초 진단 · 3대 세금 PDF가 한 화면에 통합되어 있습니다.</p>' +
           '<div class="vtoss-bc-chips">' +
-            '<span class="vtoss-bc-chip">🔥 원베일리 46.5억</span>' +
-            '<span class="vtoss-bc-chip">잠실엘스 28.4억</span>' +
+            '<span class="vtoss-bc-chip" style="background:rgba(255,255,255,0.18);color:#fff;">🔥 원베일리 46.5억</span>' +
+            '<span class="vtoss-bc-chip" style="background:rgba(255,255,255,0.18);color:#fff;">🔨 중개비 -848만 절감</span>' +
+            '<span class="vtoss-bc-chip" style="background:rgba(255,255,255,0.18);color:#fff;">🛡️ 전세안전 10초</span>' +
+            '<span class="vtoss-bc-chip" style="background:rgba(255,255,255,0.18);color:#fff;">📄 3대세금 A4 PDF</span>' +
           '</div>' +
-          '<div class="vtoss-bc-cta"><span>아파트 지도 열기</span><span>→</span></div>' +
-        '</button>' +
+        '</div>' +
+        '<span class="vtoss-re-hero-cta">부동산 올인원 열기 →</span>' +
+      '</button>' +
 
-        '<button type="button" class="vtoss-bento-card is-navy" data-act="platform">' +
-          '<div>' +
-            '<div class="vtoss-bc-top"><span class="vtoss-bc-ico">🔨</span><span class="vtoss-bc-badge">4자 역경매</span></div>' +
-            '<h3 class="vtoss-bc-title" style="margin-top:10px;">3D 집 직등록 · 수수료 역경매</h3>' +
-            '<p class="vtoss-bc-desc">매도자 영상→3D 투어 · 중개사/법무사 경쟁 입찰 · 전세사기 10초 진단</p>' +
-          '</div>' +
-          '<div class="vtoss-bc-chips">' +
-            '<span class="vtoss-bc-chip">중개비 -848만 절감</span>' +
-            '<span class="vtoss-bc-chip">🛡️ 전세안전</span>' +
-          '</div>' +
-          '<div class="vtoss-bc-cta"><span>3D · 역경매장 열기</span><span>→</span></div>' +
-        '</button>' +
-
-        '<button type="button" class="vtoss-bento-card is-blue" data-act="calc">' +
-          '<div>' +
-            '<div class="vtoss-bc-top"><span class="vtoss-bc-ico">📄</span><span class="vtoss-bc-badge">A4 PDF 출력</span></div>' +
-            '<h3 class="vtoss-bc-title" style="margin-top:10px;">DSR · 청약 · 3대 세금 PDF</h3>' +
-            '<p class="vtoss-bc-desc">스트레스 DSR 한도 · 청약 안전마진 · 취득/보유/양도세 통합 리포트</p>' +
-          '</div>' +
-          '<div class="vtoss-bc-chips">' +
-            '<span class="vtoss-bc-chip">연말정산 148.5만</span>' +
-            '<span class="vtoss-bc-chip">세금 A4 인쇄</span>' +
-          '</div>' +
-          '<div class="vtoss-bc-cta"><span>계산기 · 세금 열기</span><span>→</span></div>' +
-        '</button>' +
-
+      '<div class="vtoss-bento-grid" role="navigation" aria-label="투자·자산 핵심 워크스페이스">' +
         '<button type="button" class="vtoss-bento-card" data-act="kr">' +
           '<div>' +
             '<div class="vtoss-bc-top"><span class="vtoss-bc-ico" style="background:#fff1f2;">📈</span><span class="vtoss-bc-badge" style="background:#fff1f2;color:#e11d48;">토스증권 1:1</span></div>' +
-            '<h3 class="vtoss-bc-title" style="margin-top:10px;">한국·미국 주식 · 채권 보드</h3>' +
-            '<p class="vtoss-bc-desc">₩/$ 실시간 전환 · 연준 FRED 연동 · 채권 금리 ±1%p 민감도 계산</p>' +
+            '<h3 class="vtoss-bc-title" style="margin-top:10px;">한국·미국 주식 · 채권</h3>' +
+            '<p class="vtoss-bc-desc">₩/$ 실시간 전환 · 연준 FRED · 채권 금리 ±1%p 민감도</p>' +
           '</div>' +
           '<div class="vtoss-bc-chips">' +
             '<span class="vtoss-bc-chip">삼성전자 +1.5%</span>' +
             '<span class="vtoss-bc-chip">미10Y ' + esc(us10Txt) + '</span>' +
           '</div>' +
-          '<div class="vtoss-bc-cta"><span>주식·채권 보드 열기</span><span>→</span></div>' +
+          '<div class="vtoss-bc-cta"><span>주식·채권 열기</span><span>→</span></div>' +
         '</button>' +
 
         '<button type="button" class="vtoss-bento-card" data-act="btc">' +
           '<div>' +
             '<div class="vtoss-bc-top"><span class="vtoss-bc-ico" style="background:#fef3c7;">₿</span><span class="vtoss-bc-badge" style="background:#fef3c7;color:#b45309;">업비트 · 차트</span></div>' +
             '<h3 class="vtoss-bc-title" style="margin-top:10px;">김치프리미엄 · 캔들 차트</h3>' +
-            '<p class="vtoss-bc-desc">BTC/ETH/SOL/XRP 김프 온도 게이지 · 볼린저밴드 · 이평선 · RSI</p>' +
+            '<p class="vtoss-bc-desc">BTC/ETH/SOL/XRP 김프 게이지 · 볼린저 · 이평선 · RSI</p>' +
           '</div>' +
           '<div class="vtoss-bc-chips">' +
             '<span class="vtoss-bc-chip">BTC ' + esc(btcTxt) + '</span>' +
             '<span class="vtoss-bc-chip">' + esc(btcChg) + ' · 김프 역산</span>' +
           '</div>' +
-          '<div class="vtoss-bc-cta"><span>김프·캔들 차트 열기</span><span>→</span></div>' +
+          '<div class="vtoss-bc-cta"><span>김프·차트 열기</span><span>→</span></div>' +
         '</button>' +
 
         '<button type="button" class="vtoss-bento-card" data-act="vsl-div">' +
           '<div>' +
             '<div class="vtoss-bc-top"><span class="vtoss-bc-ico" style="background:#ecfdf5;">💎</span><span class="vtoss-bc-badge" style="background:#ecfdf5;color:#027a48;">5대 앱 통합</span></div>' +
-            '<h3 class="vtoss-bc-title" style="margin-top:10px;">배당 · 대출갈아타기 · 입주물량</h3>' +
-            '<p class="vtoss-bc-desc">더리치 12월 배당 · 핀다 대출 손익분기점 · 인베스팅 FOMC · 아실 공급량</p>' +
+            '<h3 class="vtoss-bc-title" style="margin-top:10px;">배당 · 대출 · 경제 · 입주물량</h3>' +
+            '<p class="vtoss-bc-desc">더리치 12월 배당 · 핀다 대출 비교 · FOMC · 아실 공급량</p>' +
           '</div>' +
           '<div class="vtoss-bc-chips">' +
             '<span class="vtoss-bc-chip">월배당 ' + esc(maskMoney(pf.monthlyDiv.toFixed(0) + '만')) + '</span>' +

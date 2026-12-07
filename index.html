@@ -56,7 +56,7 @@
   <link rel="stylesheet" href="./valus-visual-craft.css?v=430" />
   <link rel="stylesheet" href="./valus-superapp-leaders.css?v=451" />
   <link rel="stylesheet" href="./valus-hogangnono-all.css?v=491" />
-  <link rel="stylesheet" href="./valus-toss-ux.css?v=520" />
+  <link rel="stylesheet" href="./valus-toss-ux.css?v=530" />
   <link rel="stylesheet" href="./valus-intel-charts.css?v=150" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="./valus-ranking-board.css?v=370" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="./valus-platform-hub.css?v=440" media="print" onload="this.media='all'" />
@@ -8774,14 +8774,12 @@
         </span>
         <span>VALUS</span>
       </a>
-      <nav aria-label="핵심 워크스페이스 1클릭 이동">
+      <nav aria-label="4대 핵심 워크스페이스 이동">
         <ul class="nav-links">
           <li><a href="?cat=home" class="active" data-cat="home" onclick="jumpToCategory('home', event)">홈</a></li>
-          <li><a href="?cat=map" data-cat="realestate" onclick="jumpToCategory('map', event)">아파트 지도</a></li>
-          <li><a href="?cat=platform" data-cat="platform" onclick="jumpToCategory('platform', event)">3D·역경매</a></li>
+          <li><a href="?cat=map" data-cat="realestate" onclick="jumpToCategory('map', event)">부동산 올인원</a></li>
           <li><a href="?cat=kr" data-cat="kr" onclick="jumpToCategory('kr', event)">주식·채권</a></li>
           <li><a href="?cat=btc" data-cat="btc" onclick="jumpToCategory('btc', event)">김프·코인</a></li>
-          <li><a href="?cat=calc" data-cat="calc" onclick="jumpToCategory('calc', event)">계산기·세금</a></li>
         </ul>
       </nav>
       <div class="header-tools">
@@ -8798,14 +8796,12 @@
     </div>
   </header>
 
-  <!-- v16.0 부동산 카테고리 전용 토스형 스티키 서브탭 (지도 · 급지역전 · 계산기 · 리서치) -->
-  <nav class="re-subnav" id="realestate-subnav" aria-label="부동산 세부 메뉴">
+  <!-- v53.0 부동산 올인원 단일 통합 3탭 전환 바 (통합 지도 · 3D역경매/전세 · 한도/세금PDF) -->
+  <nav class="re-subnav" id="realestate-subnav" aria-label="부동산 올인원 통합 모드">
     <div class="re-subnav-inner">
-      <button type="button" class="re-subtab active" data-resub="map" onclick="jumpToCategory('map')">종합 지도</button>
-      <button type="button" class="re-subtab" data-resub="radar" onclick="jumpToCategory('radar')">급지역전 리포트 <span class="pro-mini-tag" data-pro-tag style="margin-left:3px;">PRO</span></button>
-      <button type="button" class="re-subtab" data-resub="calc" onclick="jumpToCategory('calc')">DSR·청약 계산기</button>
-      <button type="button" class="re-subtab" data-resub="realestate" onclick="jumpToCategory('realestate')">부동산 리서치</button>
-      <button type="button" class="re-subtab" data-resub="platform" onclick="jumpToCategory('platform')">🔨 3D·수수료 역경매</button>
+      <button type="button" class="re-subtab active" data-resub="map" onclick="jumpToCategory('map')">🗺️ 통합 지도</button>
+      <button type="button" class="re-subtab" data-resub="platform" onclick="jumpToCategory('platform')">🔨 3D·역경매·전세</button>
+      <button type="button" class="re-subtab" data-resub="calc" onclick="jumpToCategory('calc')">🧮 한도·세금 PDF</button>
     </div>
   </nav>
 
@@ -9100,13 +9096,10 @@
                   <button type="button" class="map-pro-lock-btn" id="map-pro-lock-btn" hidden onclick="lockMainProVault()">잠금</button>
                 </div>
               </div>
-              <div class="map-layer-tabs" role="tablist" aria-label="지도 목적별 모드 탭">
-                <button type="button" class="map-layer-tab active" role="tab" aria-selected="true" data-mlayer="apt" onclick="setValusMapLayer('apt', this)">아파트·실거래</button>
+              <div class="map-layer-tabs" role="tablist" aria-label="지도 표시 유형">
+                <button type="button" class="map-layer-tab active" role="tab" aria-selected="true" data-mlayer="apt" onclick="setValusMapLayer('apt', this)">아파트 169</button>
                 <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="cheongyak" onclick="setValusMapLayer('cheongyak', this)">청약·분양</button>
-                <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="school" onclick="setValusMapLayer('school', this)">학군·학원</button>
-                <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="rail5" onclick="setValusMapLayer('rail5', this)">철도·예정</button>
-                <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="dev" onclick="setValusMapLayer('dev', this)">호재 <span class="pro-mini-tag" data-pro-tag>PRO</span></button>
-                <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="tier" onclick="setValusMapLayer('tier', this)">급지 <span class="pro-mini-tag" data-pro-tag>PRO</span></button>
+                <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="dev" onclick="setValusMapLayer('dev', this)">호재·급지 <span class="pro-mini-tag" data-pro-tag>PRO</span></button>
               </div>
               <div class="map-toolbar" id="map-toolbar">
                 <div class="map-chip-row" id="map-cheongyak-controls" role="group" aria-label="단지 필터">
@@ -18978,27 +18971,23 @@
   <!-- 하단 스프링 토스트 알림 -->
   <div class="valus-toast" id="valus-toast" role="status" aria-live="polite"></div>
 
-  <!-- 토스식 모바일 하단 고정 5탭 바 (<= 768px · 홈 · 지도 · 3D경매 · 주식·김프 · 계산기) -->
-  <nav class="toss-bottom-nav" aria-label="모바일 하단 5대 핵심 메뉴">
+  <!-- 토스식 모바일 하단 고정 4탭 바 (<= 768px · 홈 · 부동산 올인원 · 주식·채권 · 김프·코인) -->
+  <nav class="toss-bottom-nav" aria-label="모바일 하단 4대 핵심 메뉴" style="grid-template-columns:repeat(4,1fr);">
     <button type="button" class="toss-bottom-item active" data-cat="home" onclick="jumpToCategory('home')">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
       <span>홈</span>
     </button>
     <button type="button" class="toss-bottom-item" data-cat="realestate" onclick="jumpToCategory('map')">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 21V7l8-4 8 4v14M9 21v-5h6v5M9 10h.01M15 10h.01M9 13h.01M15 13h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>지도</span>
+      <span>부동산</span>
     </button>
-    <button type="button" class="toss-bottom-item" data-cat="platform" onclick="jumpToCategory('platform')">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM12 12l8-4.5M12 12v9M12 12L4 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>3D경매</span>
+    <button type="button" class="toss-bottom-item" data-cat="kr" onclick="jumpToCategory('kr')">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17l5.5-5.5 4 3.5L21 6.5M15 6.5h6v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>주식·채권</span>
     </button>
     <button type="button" class="toss-bottom-item" data-cat="btc" onclick="jumpToCategory('btc')">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17l5.5-5.5 4 3.5L21 6.5M15 6.5h6v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>주식·김프</span>
-    </button>
-    <button type="button" class="toss-bottom-item" data-cat="calc" onclick="jumpToCategory('calc')">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <span>계산기</span>
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M9.5 8h3.5a2 2 0 1 1 0 4H9.5m0-4v8m0-4h4a2 2 0 1 1 0 4H9.5M11 6.5V8m2-1.5V8m-2 8v1.5m2-1.5v1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>김프·코인</span>
     </button>
   </nav>
 
@@ -19017,7 +19006,7 @@
   <script src="./valus-tax-report.js?v=450" defer></script>
   <script src="./valus-hogangnono-all.js?v=491" defer></script>
   <script src="./valus-kimp-chart.js?v=480" defer></script>
-  <script src="./valus-toss-ux.js?v=520" defer></script>
+  <script src="./valus-toss-ux.js?v=530" defer></script>
   <script src="./app-shell.js?v=480" defer></script>
   <script>
     window.addEventListener('DOMContentLoaded', function () {
