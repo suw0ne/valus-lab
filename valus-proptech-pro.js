@@ -211,43 +211,16 @@
   }
 
   // =========================================================================
-  // 2. 단지 클릭 시 지도 위 500m 역세권 · 1km 생활권 반경 링 자동 표시
+  // 2. v61.0 호갱노노·네이버부동산 1:1 클린 지도 유지 (기본 동심원 점선 제거)
   // =========================================================================
-  function renderFocusRadiusRings(lng, lat) {
+  function renderFocusRadiusRings() {
     var map = getMap();
-    if (!isStyleReady(map) || !lng || !lat) return;
-    var fc = {
-      type: 'FeatureCollection',
-      features: [
-        { type: 'Feature', properties: { r: 1000 }, geometry: { type: 'Polygon', coordinates: makeCircleCoords(lng, lat, 1.0, 48) } },
-        { type: 'Feature', properties: { r: 500 }, geometry: { type: 'Polygon', coordinates: makeCircleCoords(lng, lat, 0.5, 40) } }
-      ]
-    };
-    var beforeId = map.getLayer('subway-line-casing') ? 'subway-line-casing' : undefined;
-    if (!map.getSource('vp-focus-radius')) {
-      map.addSource('vp-focus-radius', { type: 'geojson', data: fc });
-      map.addLayer({
-        id: 'vp-focus-radius-fill',
-        type: 'fill',
-        source: 'vp-focus-radius',
-        paint: {
-          'fill-color': ['case', ['==', ['get', 'r'], 500], '#3182f6', '#0f766e'],
-          'fill-opacity': ['case', ['==', ['get', 'r'], 500], 0.14, 0.06]
-        }
-      }, beforeId);
-      map.addLayer({
-        id: 'vp-focus-radius-line',
-        type: 'line',
-        source: 'vp-focus-radius',
-        paint: {
-          'line-color': ['case', ['==', ['get', 'r'], 500], '#2563eb', '#0f766e'],
-          'line-width': ['case', ['==', ['get', 'r'], 500], 2.0, 1.4],
-          'line-dasharray': [2.5, 2]
-        }
-      }, beforeId);
-    } else {
-      map.getSource('vp-focus-radius').setData(fc);
-    }
+    if (!map) return;
+    try {
+      ['vp-focus-radius-fill', 'vp-focus-radius-line'].forEach(function (id) {
+        if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', 'none');
+      });
+    } catch (e) {}
   }
 
   // =========================================================================

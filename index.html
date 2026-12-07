@@ -9304,12 +9304,12 @@
                   <span class="ml-row-left"><i class="ml-row-dot" style="background:#3182f6;"></i><span><span class="ml-row-label">자치구·동 지역 표시 (줌 연동)</span><span class="ml-row-sub">확대·축소 시 시/도 → 구 → 동 자동 전환</span></span></span>
                   <span class="ml-switch" aria-hidden="true"></span>
                 </button>
-                <button type="button" class="ml-row is-on" id="ml-row-subway" onclick="toggleSubwayOverlay()">
-                  <span class="ml-row-left"><i class="ml-row-dot" style="background:#00A84D;"></i><span><span class="ml-row-label">운행 지하철 (실선)</span><span class="ml-row-sub">전국 34개 노선 · 165개 거점역</span></span></span>
+                <button type="button" class="ml-row" id="ml-row-subway" onclick="toggleSubwayOverlay()">
+                  <span class="ml-row-left"><i class="ml-row-dot" style="background:#00A84D;"></i><span><span class="ml-row-label">운행 지하철 노선도</span><span class="ml-row-sub">전국 34개 노선 곡선 오버레이</span></span></span>
                   <span class="ml-switch" aria-hidden="true"></span>
                 </button>
-                <button type="button" class="ml-row is-on" id="ml-row-planned" onclick="togglePlannedRailOverlay()">
-                  <span class="ml-row-left"><i class="ml-row-dot" style="background:transparent; border:2px dashed #F04938; box-sizing:border-box;"></i><span><span class="ml-row-label">개통 예정 노선 (점선)</span><span class="ml-row-sub">전국 29개 예정 노선 (수도권·5대 광역시)</span></span></span>
+                <button type="button" class="ml-row" id="ml-row-planned" onclick="togglePlannedRailOverlay()">
+                  <span class="ml-row-left"><i class="ml-row-dot" style="background:transparent; border:2px dashed #F04938; box-sizing:border-box;"></i><span><span class="ml-row-label">개통 예정 노선 (점선)</span><span class="ml-row-sub">수도권·광역시 개통 예정 철도</span></span></span>
                   <span class="ml-switch" aria-hidden="true"></span>
                 </button>
                 <button type="button" class="ml-row is-on" id="ml-row-apt" onclick="toggleLandmarkAptOverlay()">
@@ -14966,9 +14966,9 @@
               return;
             }
 
-            // 지하철/교통역 라벨만 고배율(zoom 13.4+)에서 은은하게 표시
+            // 지하철/교통역 라벨은 호갱노노·네이버부동산처럼 zoom 12.2+에서 깔끔하게 표시
             if (id === 'poi_transit') {
-              map.setLayerZoomRange(layer.id, 13.4, 24);
+              map.setLayerZoomRange(layer.id, 12.2, 24);
             }
 
             // 2. 저채도 파스텔 클린 부동산 캔버스 팔레트 (호갱노노·네이버부동산 톤)
@@ -15100,8 +15100,9 @@
     // v13.6 현재 운행 수도권 지하철 노선도 벡터 레이어 (17개 노선 · 117개 환승/거점역)
     // =========================================================================
     var valusSubwayData = null;
-    var valusSubwayVisible = true;
-    var valusPlannedVisible = true;
+    // v61.0 호갱노노·네이버부동산 1:1 클린 지도: 기본 화면에서는 거미줄 직선 노선 OFF (실제 벡터 철로·역명만 깔끔히 표시, 호재/도구에서 선택 시 곡선 ON)
+    var valusSubwayVisible = false;
+    var valusPlannedVisible = false;
     var valusSubwayBarExpanded = false;
     var valusSubwayFilter = 'ALL';
     var valusSubwayEventsBound = false;
@@ -15163,6 +15164,44 @@
       bar.style.display = (valusSubwayVisible && valusSubwayBarExpanded) ? 'flex' : 'none';
     }
 
+    // v61.0 각진 직선 노선을 부드러운 Catmull-Rom 곡선으로 보간
+    function smoothLineCoords(coords) {
+      if (!Array.isArray(coords) || coords.length < 3) return coords;
+      var out = [coords[0]];
+      for (var i = 0; i < coords.length - 1; i++) {
+        var p0 = coords[Math.max(0, i - 1)];
+        var p1 = coords[i];
+        var p2 = coords[i + 1];
+        var p3 = coords[Math.min(coords.length - 1, i + 2)];
+        var steps = 6;
+        for (var s = 1; s <= steps; s++) {
+          var t = s / steps;
+          var t2 = t * t, t3 = t2 * t;
+          var x = 0.5 * ((2 * p1[0]) + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3);
+          var y = 0.5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3);
+          out.push([x, y]);
+        }
+      }
+      return out;
+    }
+
+    function smoothGeojsonLines(fc) {
+      if (!fc || !Array.isArray(fc.features)) return fc;
+      return {
+        type: 'FeatureCollection',
+        features: fc.features.map(function (f) {
+          if (!f || !f.geometry) return f;
+          if (f.geometry.type === 'LineString') {
+            return { type: 'Feature', properties: f.properties, geometry: { type: 'LineString', coordinates: smoothLineCoords(f.geometry.coordinates) } };
+          }
+          if (f.geometry.type === 'MultiLineString') {
+            return { type: 'Feature', properties: f.properties, geometry: { type: 'MultiLineString', coordinates: f.geometry.coordinates.map(smoothLineCoords) } };
+          }
+          return f;
+        })
+      };
+    }
+
     function mountSubwayVectorLayers(map) {
       if (!map || !valusSubwayData) return;
       if (!valusMapStyleReady && !(typeof map.isStyleLoaded === 'function' && map.isStyleLoaded())) return;
@@ -15172,7 +15211,7 @@
       if (!map.getSource('valus-subway-lines')) {
         map.addSource('valus-subway-lines', {
           type: 'geojson',
-          data: valusSubwayData.lines_geojson
+          data: smoothGeojsonLines(valusSubwayData.lines_geojson)
         });
         map.addLayer({
           id: 'subway-line-casing',
@@ -15181,8 +15220,8 @@
           layout: { 'line-join': 'round', 'line-cap': 'round', 'visibility': valusSubwayVisible ? 'visible' : 'none' },
           paint: {
             'line-color': '#ffffff',
-            'line-width': ['interpolate', ['linear'], ['zoom'], 9, 4.0, 12, 5.8, 14, 7.8],
-            'line-opacity': ['interpolate', ['linear'], ['zoom'], 9, 0.84, 12.5, 0.95]
+            'line-width': ['interpolate', ['linear'], ['zoom'], 9, 2.8, 12, 3.8, 14, 4.8],
+            'line-opacity': 0.72
           }
         }, beforeId);
         map.addLayer({
@@ -15192,8 +15231,8 @@
           layout: { 'line-join': 'round', 'line-cap': 'round', 'visibility': valusSubwayVisible ? 'visible' : 'none' },
           paint: {
             'line-color': ['get', 'color'],
-            'line-width': ['interpolate', ['linear'], ['zoom'], 9, 2.3, 12, 3.4, 14, 4.8],
-            'line-opacity': ['interpolate', ['linear'], ['zoom'], 9, 0.88, 12.5, 0.96]
+            'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.5, 12, 2.2, 14, 2.8],
+            'line-opacity': 0.70
           }
         }, beforeId);
       }
@@ -15239,11 +15278,11 @@
         }, beforeId);
       }
 
-      // v14.1 개통 예정(착공·공사 중) 10대 철도 노선 점선 레이어 (호갱노노·네이버지도형 실선/점선 구분)
+      // v61.0 개통 예정 철도 노선 (부드러운 곡선 + 얇은 점선, 호재 탭/도구 선택 시에만 표시)
       if (valusSubwayData.planned_lines_geojson && !map.getSource('valus-planned-lines')) {
         map.addSource('valus-planned-lines', {
           type: 'geojson',
-          data: valusSubwayData.planned_lines_geojson
+          data: smoothGeojsonLines(valusSubwayData.planned_lines_geojson)
         });
         map.addLayer({
           id: 'planned-line-casing',
@@ -15252,8 +15291,8 @@
           layout: { 'line-join': 'round', 'line-cap': 'butt', 'visibility': valusPlannedVisible ? 'visible' : 'none' },
           paint: {
             'line-color': '#ffffff',
-            'line-width': ['interpolate', ['linear'], ['zoom'], 9, 4.4, 12, 6.2, 14, 8.2],
-            'line-opacity': ['interpolate', ['linear'], ['zoom'], 9, 0.86, 12.5, 0.96]
+            'line-width': ['interpolate', ['linear'], ['zoom'], 9, 3.0, 12, 4.0, 14, 5.0],
+            'line-opacity': 0.72
           }
         }, beforeId);
         map.addLayer({
@@ -15263,9 +15302,9 @@
           layout: { 'line-join': 'round', 'line-cap': 'butt', 'visibility': valusPlannedVisible ? 'visible' : 'none' },
           paint: {
             'line-color': ['get', 'color'],
-            'line-width': ['interpolate', ['linear'], ['zoom'], 9, 2.5, 12, 3.6, 14, 5.0],
-            'line-dasharray': [2.2, 1.5],
-            'line-opacity': ['interpolate', ['linear'], ['zoom'], 9, 0.90, 12.5, 0.98]
+            'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.6, 12, 2.2, 14, 2.8],
+            'line-dasharray': [2.4, 1.8],
+            'line-opacity': 0.74
           }
         }, beforeId);
       }
@@ -17306,19 +17345,19 @@
       if (aptCtrl) aptCtrl.style.display = valusMapLayer === 'apt' ? 'flex' : 'none';
       if (mapTb) mapTb.style.display = (valusMapLayer === 'cheongyak' || valusMapLayer === 'apt') ? 'flex' : 'none';
 
-      // v15.0 목적별 탭 스마트 프리셋 — 탭 선택만으로 딱 필요한 레이어만 깔끔하게 자동 구성
+      // v61.0 호갱노노·네이버부동산 1:1 스마트 프리셋 — 기본 실거래/청약/학군에서는 직선 거미줄 노선 OFF, 호재 탭에서만 예정선·GTX 곡선 ON
       if (valusMapLayer === 'apt') {
         valusAptVisible = true;
         valusSchoolVisible = false;
-        valusSubwayVisible = true;
-        valusPlannedVisible = true;
+        valusSubwayVisible = false;
+        valusPlannedVisible = false;
         valusGtxVisible = false;
         valusSubwayBarExpanded = false;
       } else if (valusMapLayer === 'school') {
         valusSchoolVisible = true;
         valusAptVisible = false;
-        valusSubwayVisible = true;
-        valusPlannedVisible = true;
+        valusSubwayVisible = false;
+        valusPlannedVisible = false;
         valusGtxVisible = false;
         valusSubwayBarExpanded = false;
       } else if (valusMapLayer === 'rail5') {
@@ -17329,22 +17368,22 @@
         valusSchoolVisible = false;
         valusSubwayBarExpanded = true;
       } else if (valusMapLayer === 'dev') {
-        valusSubwayVisible = true;
+        valusSubwayVisible = false;
         valusPlannedVisible = true;
         valusGtxVisible = true;
         valusAptVisible = false;
         valusSchoolVisible = false;
         valusSubwayBarExpanded = false;
       } else if (valusMapLayer === 'tier') {
-        valusSubwayVisible = true;
+        valusSubwayVisible = false;
         valusPlannedVisible = false;
         valusGtxVisible = false;
         valusAptVisible = false;
         valusSchoolVisible = false;
         valusSubwayBarExpanded = false;
       } else {
-        valusSubwayVisible = true;
-        valusPlannedVisible = true;
+        valusSubwayVisible = false;
+        valusPlannedVisible = false;
         valusAptVisible = false;
         valusSchoolVisible = false;
         valusGtxVisible = false;
@@ -19065,7 +19104,7 @@
   <script src="./ads-config.js?v=500" defer></script>
   <script src="./valus-user-companion.js?v=361" defer></script>
   <script src="./valus-intel-charts.js?v=150" defer></script>
-  <script src="./valus-proptech-pro.js?v=420" defer></script>
+  <script src="./valus-proptech-pro.js?v=610" defer></script>
   <script src="./valus-ranking-board.js?v=370" defer></script>
   <script src="./valus-platform-hub.js?v=440" defer></script>
   <script src="./valus-jeonse-guard.js?v=440" defer></script>
