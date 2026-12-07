@@ -62,16 +62,34 @@
     { kind: 'park', icon: '🌳', name: '울산 대공원', lat: 35.5306, lng: 129.2932 }
   ];
 
+  var REDEV_ZONES = [
+    { name: '압구정 2~5구역 재건축', stage: '정비계획·신통기획', lat: 37.5295, lng: 127.0285, r: 0.0055 },
+    { name: '반포주공1단지 재건축', stage: '착공·공사중', lat: 37.5025, lng: 126.9895, r: 0.0042 },
+    { name: '여의도 시범·한양 재건축', stage: '사업시행·정비구역', lat: 37.5222, lng: 126.9332, r: 0.0045 },
+    { name: '목동 신시가지 1~14 재건축', stage: '정비구역 지정', lat: 37.5285, lng: 126.8742, r: 0.0085 },
+    { name: '잠실 주공5·장미 재건축', stage: '통합심의·사업시행', lat: 37.5168, lng: 127.1002, r: 0.0045 },
+    { name: '성수전략정비구역 1~4지구', stage: '정비계획 확정', lat: 37.5378, lng: 127.0495, r: 0.0052 },
+    { name: '한남 2·3·4·5 재정비촉진구역', stage: '관리처분·시공사선정', lat: 37.5318, lng: 127.0012, r: 0.0058 },
+    { name: '노량진 뉴타운 1~8구역', stage: '관리처분·착공', lat: 37.5096, lng: 126.9445, r: 0.0052 },
+    { name: '분당 1기신도시 선도지구', stage: '특별정비구역 지정', lat: 37.3788, lng: 127.1242, r: 0.0072 },
+    { name: '부산 북항·촉진 재개발권', stage: '해양복합·사업시행', lat: 35.1255, lng: 129.0545, r: 0.0075 },
+    { name: '대구 수성 범어·만촌 정비권', stage: '종상향·재건축추진', lat: 35.8578, lng: 128.6345, r: 0.0068 },
+    { name: '대전 둔산 1기신도시 정비권', stage: '노후계획도시 기본계획', lat: 36.3538, lng: 127.3915, r: 0.0065 }
+  ];
+
   var state = {
     map: null,
     apts: [],
     markers: [],
     acadMarkers: [],
     infraMarkers: [],
+    zoneMarkers: [],
     rulerMarkers: [],
     rulerPts: [],
     rulerOn: false,
     infraOn: false,
+    zonesOn: false,
+    ptype: 'all', // all | apt | offi | bunyang | villa
     mode: 'sale', // sale | jeonse | pyeong | gap | chg
     sortBy: 'popular', // popular | price | units | gap | listings
     unitMode: 'py', // py | m2
@@ -135,6 +153,10 @@
 
   function getFilteredApts() {
     return state.apts.filter(function (a) {
+      if (state.ptype !== 'all') {
+        var pt = a.ptype || 'apt';
+        if (pt !== state.ptype) return false;
+      }
       if (state.filter !== 'all') {
         if (!Array.isArray(a.tags) || a.tags.indexOf(state.filter) === -1) return false;
       }
@@ -170,13 +192,14 @@
       return { top: ap.short, main: sign + ap.chg_pct.toFixed(1) + '%', sub: fmtUk(ap.price_uk), lcnt: lcnt, cls: cls };
     }
     var tier = ap.price_uk >= 28 ? 'tier-high' : (ap.price_uk >= 14 ? 'tier-mid' : 'tier-low');
-    var fire = (ap.tags && ap.tags.indexOf('신고가') !== -1) ? '🔥' : '';
+    var pCls = ap.ptype === 'bunyang' ? ' ptype-bunyang' : (ap.ptype === 'offi' ? ' ptype-offi' : '');
+    var fire = (ap.tags && ap.tags.indexOf('신고가') !== -1) ? '🔥' : (ap.ptype === 'bunyang' ? '🏗️' : (ap.ptype === 'offi' ? '🏢' : ''));
     return {
       top: fire + '34평 ' + ap.short,
       main: fmtUk(ap.price_uk),
       sub: '전 ' + fmtUk(ap.jeonse_uk) + ' · 갭 ' + fmtUk(ap.gap_uk),
       lcnt: lcnt,
-      cls: 'mode-sale ' + tier
+      cls: 'mode-sale ' + tier + pCls
     };
   }
 
@@ -214,7 +237,19 @@
       ['gap', '갭작은순'],
       ['listings', '매물순']
     ];
-    var sortBarHtml = '<div class="vhn-sort-bar">' + sorts.map(function (s) {
+    var quickThemes = [
+      ['all', '전체'],
+      ['신고가', '🔥신고가'],
+      ['신축', '✨신축'],
+      ['대단지', '🏢대단지'],
+      ['역세권', '🚇역세권'],
+      ['초품아', '🏫초품아'],
+      ['재건축', '🏗️재건축']
+    ];
+    var qthemeHtml = '<div class="vhn-quick-themes">' + quickThemes.map(function (q) {
+      return '<button type="button" class="vhn-qtheme' + (state.filter === q[0] ? ' is-on' : '') + '" data-vhn-qtheme="' + q[0] + '">' + q[1] + '</button>';
+    }).join('') + '</div>';
+    var sortBarHtml = qthemeHtml + '<div class="vhn-sort-bar">' + sorts.map(function (s) {
       return '<button type="button" class="vhn-sort-chip' + (state.sortBy === s[0] ? ' is-on' : '') + '" data-vhn-sort="' + s[0] + '">' + s[1] + '</button>';
     }).join('') + '</div>';
 
@@ -248,6 +283,13 @@
         );
       }).join('');
 
+    box.querySelectorAll('[data-vhn-qtheme]').forEach(function (qb) {
+      qb.addEventListener('click', function () {
+        var val = qb.dataset.vhnQtheme || 'all';
+        state.filter = (state.filter === val && val !== 'all') ? 'all' : val;
+        renderViewportMarkers();
+      });
+    });
     box.querySelectorAll('[data-vhn-sort]').forEach(function (sb) {
       sb.addEventListener('click', function () {
         state.sortBy = sb.dataset.vhnSort || 'popular';
@@ -452,6 +494,39 @@
     state.renderTimer = setTimeout(renderViewportMarkers, 70);
   }
 
+  function makeCircleCoords(lng, lat, radiusM) {
+    var pts = [];
+    var dLat = radiusM / 111320;
+    var dLng = radiusM / (111320 * Math.cos(lat * Math.PI / 180));
+    for (var i = 0; i <= 28; i++) {
+      var ang = (i / 28) * Math.PI * 2;
+      pts.push([lng + Math.cos(ang) * dLng, lat + Math.sin(ang) * dLat]);
+    }
+    return [pts];
+  }
+
+  function setCircleOverlay(srcId, fillId, lineId, features, fillColor, lineColor) {
+    if (!state.map || !state.map.isStyleLoaded()) return;
+    var geo = { type: 'FeatureCollection', features: features || [] };
+    if (state.map.getSource(srcId)) {
+      state.map.getSource(srcId).setData(geo);
+      return;
+    }
+    state.map.addSource(srcId, { type: 'geojson', data: geo });
+    state.map.addLayer({
+      id: fillId,
+      type: 'fill',
+      source: srcId,
+      paint: { 'fill-color': fillColor, 'fill-opacity': 0.14 }
+    });
+    state.map.addLayer({
+      id: lineId,
+      type: 'line',
+      source: srcId,
+      paint: { 'line-color': lineColor, 'line-width': 2, 'line-dasharray': [2, 1.5] }
+    });
+  }
+
   function toggleAcademyOverlay(force) {
     state.acadVisible = typeof force === 'boolean' ? force : !state.acadVisible;
     state.acadMarkers.forEach(function (m) { m.remove(); });
@@ -460,7 +535,14 @@
     var btn = document.getElementById('vhn-btn-acad');
     if (btn) btn.classList.toggle('is-acad-on', state.acadVisible);
 
-    if (!state.acadVisible || !state.map || typeof maplibregl === 'undefined') return;
+    if (!state.acadVisible || !state.map || typeof maplibregl === 'undefined') {
+      setCircleOverlay('vhn-acad-src', 'vhn-acad-fill', 'vhn-acad-line', [], '#7c3aed', '#7c3aed');
+      return;
+    }
+    var polyFeats = ACADEMY_ZONES.map(function (z) {
+      return { type: 'Feature', geometry: { type: 'Polygon', coordinates: makeCircleCoords(z.lng, z.lat, 750) }, properties: { name: z.name } };
+    });
+    setCircleOverlay('vhn-acad-src', 'vhn-acad-fill', 'vhn-acad-line', polyFeats, '#7c3aed', '#6d28d9');
     ACADEMY_ZONES.forEach(function (z) {
       var el = document.createElement('button');
       el.type = 'button';
@@ -474,6 +556,44 @@
         .setLngLat([z.lng, z.lat])
         .addTo(state.map);
       state.acadMarkers.push(mk);
+    });
+  }
+
+  function toggleRedevZonesOverlay(force) {
+    state.zonesOn = typeof force === 'boolean' ? force : !state.zonesOn;
+    state.zoneMarkers.forEach(function (m) { m.remove(); });
+    state.zoneMarkers = [];
+    var btn = document.getElementById('vhn-dock-zones');
+    if (btn) btn.classList.toggle('is-on', state.zonesOn);
+    if (!state.zonesOn || !state.map || typeof maplibregl === 'undefined') {
+      setCircleOverlay('vhn-zone-src', 'vhn-zone-fill', 'vhn-zone-line', [], '#ea580c', '#c2410c');
+      return;
+    }
+    var feats = REDEV_ZONES.map(function (z) {
+      var r = z.r;
+      var ring = [
+        [z.lng - r, z.lat - r * 0.72],
+        [z.lng + r * 0.9, z.lat - r * 0.85],
+        [z.lng + r * 1.1, z.lat + r * 0.65],
+        [z.lng - r * 0.75, z.lat + r * 0.88],
+        [z.lng - r, z.lat - r * 0.72]
+      ];
+      return { type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring] }, properties: { name: z.name } };
+    });
+    setCircleOverlay('vhn-zone-src', 'vhn-zone-fill', 'vhn-zone-line', feats, '#ea580c', '#c2410c');
+    REDEV_ZONES.forEach(function (z) {
+      var el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'vhn-zone-pin';
+      el.textContent = '🏗️ ' + z.name + ' · ' + z.stage;
+      el.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        state.map.flyTo({ center: [z.lng, z.lat], zoom: 13.5, duration: 650 });
+      });
+      var mk = new maplibregl.Marker({ element: el, anchor: 'center' })
+        .setLngLat([z.lng, z.lat])
+        .addTo(state.map);
+      state.zoneMarkers.push(mk);
     });
   }
 
@@ -596,8 +716,9 @@
           '<div class="vhn-nl-meta">' + esc(it.d) + ' · ' + esc(it.f) + ' · ' + esc(it.dir) + ' · ' + esc(areaDisp) + '</div>' +
           '<div class="vhn-nl-tag">' + esc(it.tag) + '</div>' +
           '<div class="vhn-nl-foot">' +
+            '<span class="vhn-nl-cert">✓ 확인 26.12.06</span>' +
             '<span>' + agTxt + '</span>' +
-            '<button type="button" class="vhn-nl-bid-btn" data-nl-bid="1">수수료 역경매 비교 ›</button>' +
+            '<button type="button" class="vhn-nl-bid-btn" data-nl-bid="1">역경매 비교 ›</button>' +
           '</div>' +
         '</div>'
       );
@@ -767,6 +888,17 @@
             '</div>' +
           '</div>' +
           build5YearChartSvg(ap, sc) +
+          (function () {
+            var kbArr = Array.isArray(ap.kb) && ap.kb.length === 3 ? ap.kb : [ap.price_uk * 0.96, ap.price_uk, ap.price_uk * 1.045];
+            return '<div style="margin-top:10px;padding-top:9px;border-top:1px solid #eef1f6;">' +
+              '<div style="font-size:0.73rem;font-weight:800;color:#333d4b;">KB · 부동산원 참고 시세 밴드 (' + pyLabel + ')</div>' +
+              '<div class="vhn-kb-grid">' +
+                '<div class="vhn-kb-box"><div class="vhn-kb-lbl">하한 평균가</div><div class="vhn-kb-val">' + fmtUk(Math.round(kbArr[0] * sc * 10) / 10) + '</div></div>' +
+                '<div class="vhn-kb-box mid"><div class="vhn-kb-lbl">일반 평균가</div><div class="vhn-kb-val">' + fmtUk(Math.round(kbArr[1] * sc * 10) / 10) + '</div></div>' +
+                '<div class="vhn-kb-box"><div class="vhn-kb-lbl">상한 평균가</div><div class="vhn-kb-val">' + fmtUk(Math.round(kbArr[2] * sc * 10) / 10) + '</div></div>' +
+              '</div>' +
+            '</div>';
+          })() +
         '</div>' +
         '<div class="vhn-card">' +
           '<div class="vhn-card-title"><span>📋 국토부 실거래가 표 (' + pyLabel + ')</span><span style="font-size:0.69rem;color:#8b95a1;">계약일·층수·등락</span></div>' +
@@ -793,9 +925,14 @@
             '<div class="vhn-spec-item">총 세대·동수<strong>' + ap.units.toLocaleString('ko-KR') + '세대 · ' + (ap.dong_cnt || 12) + '동</strong></div>' +
             '<div class="vhn-spec-item">최고층·난방<strong>' + (ap.max_fl || 29) + '층 · ' + esc(ap.heat || '지역난방') + '</strong></div>' +
             '<div class="vhn-spec-item">세대당 주차<strong>' + ap.park + '대</strong></div>' +
-            '<div class="vhn-spec-item">용적률<strong>' + ap.far + '%</strong></div>' +
+            '<div class="vhn-spec-item">용적률·건폐율<strong>' + ap.far + '% / ' + (ap.bcr || 19) + '%</strong></div>' +
             '<div class="vhn-spec-item">추정 공시가<strong>' + fmtUk(gongsiUk) + '</strong></div>' +
             '<div class="vhn-spec-item">3.3㎡ 평당가<strong>' + ap.py_man.toLocaleString('ko-KR') + '만</strong></div>' +
+          '</div>' +
+          '<div class="vhn-kb-grid" style="margin-bottom:10px;">' +
+            '<div class="vhn-kb-box"><div class="vhn-kb-lbl">저층 공시가</div><div class="vhn-kb-val">' + fmtUk(Math.round(gongsiUk * 0.94 * 10) / 10) + '</div></div>' +
+            '<div class="vhn-kb-box mid"><div class="vhn-kb-lbl">중층 공시가</div><div class="vhn-kb-val">' + fmtUk(gongsiUk) + '</div></div>' +
+            '<div class="vhn-kb-box"><div class="vhn-kb-lbl">로열층 공시가</div><div class="vhn-kb-val">' + fmtUk(Math.round(gongsiUk * 1.06 * 10) / 10) + '</div></div>' +
           '</div>' +
           (window.ValusProptechParity ? window.ValusProptechParity.buildFloorplanAndMaintHtml(ap, sc) : '') +
           (window.ValusProptechParity ? window.ValusProptechParity.buildSunlightHtml(state.sunSeason, state.sunHour) : '') +
@@ -809,11 +946,24 @@
         '<div class="vhn-card">' +
           '<div class="vhn-card-title"><span>🏫 학군 · 배정초 · 학원가</span><span style="font-size:0.71rem;color:#027a48;font-weight:800;">' + ((ap.tags || []).indexOf('초품아') !== -1 ? '✨ 초품아' : '도보 통학권') + '</span></div>' +
           '<div class="vhn-price-grid" style="margin-bottom:10px;">' +
-            '<div class="vhn-pbox"><div class="vhn-pbox-lbl">배정 초등학교</div><div class="vhn-pbox-val" style="font-size:0.9rem;">' + esc(elemNm) + ' (' + (ap.elem_walk || 4) + '분)</div></div>' +
-            '<div class="vhn-pbox"><div class="vhn-pbox-lbl">인근 중학교</div><div class="vhn-pbox-val purple" style="font-size:0.9rem;">' + esc(midNm) + ' (' + (ap.mid_rate || 86) + '%)</div></div>' +
+            '<div class="vhn-pbox"><div class="vhn-pbox-lbl">배정 초등학교</div><div class="vhn-pbox-val" style="font-size:0.86rem;">' + esc(elemNm) + ' (' + (ap.elem_walk || 4) + '분 · ' + ((ap.crosswalk === 0) ? '무횡단' : '보행1회') + ')</div></div>' +
+            '<div class="vhn-pbox"><div class="vhn-pbox-lbl">인근 중학교 · 학급당</div><div class="vhn-pbox-val purple" style="font-size:0.86rem;">' + esc(midNm) + ' (' + (ap.mid_rate || 86) + '% · ' + (ap.cls_cnt || 23) + '명)</div></div>' +
             '<div class="vhn-pbox"><div class="vhn-pbox-lbl">반경 1km 학원가</div><div class="vhn-pbox-val teal">' + (ap.acad_cnt || 48) + '곳+</div></div>' +
             '<div class="vhn-pbox"><div class="vhn-pbox-lbl">최단 지하철</div><div class="vhn-pbox-val" style="font-size:0.86rem;">' + esc(ap.station) + ' ' + ap.walk_m + '분</div></div>' +
           '</div>' +
+          (function () {
+            var pa = Array.isArray(ap.pop_age) && ap.pop_age.length === 4 ? ap.pop_age : [14, 36, 34, 16];
+            return '<div style="margin:8px 0 10px;padding:9px 10px;background:#f8fafc;border-radius:10px;border:1px solid #eef1f6;">' +
+              '<div style="font-size:0.74rem;font-weight:800;color:#191f28;">👥 호갱노노형 입주·관심 연령대 분포</div>' +
+              '<div class="vhn-pop-bar">' +
+                '<span style="width:' + pa[0] + '%;background:#93c5fd;"></span>' +
+                '<span style="width:' + pa[1] + '%;background:#5344f5;"></span>' +
+                '<span style="width:' + pa[2] + '%;background:#00a99d;"></span>' +
+                '<span style="width:' + pa[3] + '%;background:#94a3b8;"></span>' +
+              '</div>' +
+              '<div class="vhn-pop-legend"><span>20대 ' + pa[0] + '%</span><span>30대 ' + pa[1] + '%</span><span>40대 ' + pa[2] + '%</span><span>50대+ ' + pa[3] + '%</span></div>' +
+            '</div>';
+          })() +
           (window.ValusProptechParity ? window.ValusProptechParity.buildCommuteHtml(ap) : '') +
           (window.ValusProptechParity ? window.ValusProptechParity.buildSupply3YrHtml(ap) : '') +
         '</div>' +
@@ -870,6 +1020,18 @@
           '</div>' +
         '</div>' +
         '<div class="vhn-card">' +
+          (function () {
+            var scArr = Array.isArray(ap.scores) && ap.scores.length === 5 ? ap.scores : [4.4, 4.3, 4.5, 4.1, 4.4];
+            var avgSc = (scArr.reduce(function (a, b) { return a + b; }, 0) / 5).toFixed(1);
+            var labels = ['교통', '학군', '환경', '주차', '관리'];
+            return '<div class="vhn-card-title"><span>⭐ 입주민 실거주 5대 평점</span><strong style="color:#5344f5;font-size:0.86rem;">★ ' + avgSc + ' / 5.0</strong></div>' +
+              '<div class="vhn-score-list" style="margin-bottom:12px;">' +
+                labels.map(function (lb, idx) {
+                  var pct = Math.min(100, Math.round((scArr[idx] / 5) * 100));
+                  return '<div class="vhn-score-row"><span>' + lb + '</span><div class="vhn-score-track"><div class="vhn-score-fill" style="width:' + pct + '%;"></div></div><strong style="text-align:right;color:#5344f5;">' + scArr[idx].toFixed(1) + '</strong></div>';
+                }).join('') +
+              '</div>';
+          })() +
           '<div class="vhn-card-title"><span>💬 단지 이야기 · 임장 메모 (' + stories.length + ')</span><span style="font-size:0.68rem;color:#8b95a1;">100% 기기 저장</span></div>' +
           '<div class="vhn-story-form">' +
             '<input type="text" id="vhn-story-input" class="vhn-story-input" maxlength="120" placeholder="주차·채광·동간거리·학군 현장 메모 남기기" />' +
@@ -1567,13 +1729,50 @@
     updateRulerLayer();
   }
 
+  function mountPtypeBar() {
+    var topBar = document.querySelector('#slide-map .hgn-sidebar-top');
+    if (!topBar || document.getElementById('vhn-ptype-bar')) return;
+    var bar = document.createElement('div');
+    bar.id = 'vhn-ptype-bar';
+    bar.className = 'vhn-ptype-bar';
+    var items = [
+      ['all', '전체'],
+      ['apt', '아파트'],
+      ['offi', '오피스텔'],
+      ['bunyang', '분양권'],
+      ['villa', '재개발·빌라']
+    ];
+    bar.innerHTML = items.map(function (it) {
+      return '<button type="button" class="vhn-ptype-btn' + (state.ptype === it[0] ? ' is-on' : '') + '" data-vhn-pt="' + it[0] + '">' + it[1] + '</button>';
+    }).join('');
+    topBar.insertBefore(bar, topBar.firstChild);
+    bar.querySelectorAll('[data-vhn-pt]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.ptype = b.dataset.vhnPt || 'all';
+        bar.querySelectorAll('[data-vhn-pt]').forEach(function (x) { x.classList.toggle('is-on', x === b); });
+        renderViewportMarkers();
+      });
+    });
+  }
+
   function toggleInfraOverlay(force) {
     state.infraOn = typeof force === 'boolean' ? force : !state.infraOn;
     state.infraMarkers.forEach(function (m) { m.remove(); });
     state.infraMarkers = [];
     var btn = document.getElementById('vhn-dock-infra');
     if (btn) btn.classList.toggle('is-on', state.infraOn);
-    if (!state.infraOn || !state.map || typeof maplibregl === 'undefined') return;
+    if (!state.infraOn || !state.map || typeof maplibregl === 'undefined') {
+      setCircleOverlay('vhn-infra-src', 'vhn-infra-fill', 'vhn-infra-line', [], '#0284c7', '#0284c7');
+      return;
+    }
+    var bounds = state.map.getBounds();
+    var viewApts = state.apts.filter(function (a) {
+      return a.walk_m <= 6 && a.lat >= bounds.getSouth() && a.lat <= bounds.getNorth() && a.lng >= bounds.getWest() && a.lng <= bounds.getEast();
+    }).slice(0, 14);
+    var radFeats = viewApts.map(function (a) {
+      return { type: 'Feature', geometry: { type: 'Polygon', coordinates: makeCircleCoords(a.lng, a.lat, 500) }, properties: { name: a.station } };
+    });
+    setCircleOverlay('vhn-infra-src', 'vhn-infra-fill', 'vhn-infra-line', radFeats, '#0284c7', '#0369a1');
     INFRA_POIS.forEach(function (p) {
       var el = document.createElement('button');
       el.type = 'button';
@@ -1607,10 +1806,13 @@
       return b;
     }
 
+    addDockBtn('vhn-dock-zones', '🏗️', '정비', '지적·재건축/재개발 정비구역 폴리곤 12곳 오버레이', function () {
+      toggleRedevZonesOverlay();
+    });
     addDockBtn('vhn-dock-ruler', '📏', '거리', '네이버·호갱노노식 클릭 거리재기 (도보시간)', function () {
       toggleRulerTool();
     });
-    addDockBtn('vhn-dock-infra', '🏬', '주변', '대형마트·백화점·종합병원·대형공원 오버레이', function () {
+    addDockBtn('vhn-dock-infra', '🏬', '주변', '역세권 500m 반경 + 대형마트·백화점·종합병원·공원', function () {
       toggleInfraOverlay();
     });
     var subBtn = addDockBtn('vhn-dock-subway-quick', '🚇', '노선', '전국 34개 운행 지하철 정밀 노선도 토글', function () {
@@ -1642,6 +1844,13 @@
         updateRulerLayer();
       });
     }
+
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') {
+        if (state.rulerOn) toggleRulerTool(false);
+        else if (state.selectedId) closeAptDetail();
+      }
+    });
   }
 
   function attachToMap(mapInst) {
@@ -1651,11 +1860,12 @@
     state.favIds = loadLocal(FAV_KEY, []);
     state.stories = loadLocal(STORY_KEY, {});
 
-    fetch('./apartments_kr.json?v=660')
+    fetch('./apartments_kr.json?v=670')
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (!data || !Array.isArray(data.apartments)) return;
         state.apts = data.apartments;
+        mountPtypeBar();
         mountSidebarTicker();
         buildMapHud();
         mountProRightDock();

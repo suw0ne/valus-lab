@@ -1832,3 +1832,257 @@ body.vhn-hide-region-bubbles .valus-region-bubble {
 .vhn-infra-pin.kind-hosp { border-color: #e11d48; color: #9f1239; }
 .vhn-infra-pin.kind-park { border-color: #059669; color: #065f46; }
 .hgn-map-stage.is-ruler-mode canvas { cursor: crosshair !important; }
+
+/* ==========================================================================
+   VALUS LAB v67.0 — 호갱노노 × 네이버부동산 100% 싱크로 마스터 디자인 시스템
+   ========================================================================== */
+
+/* 1. 호갱노노 100% 시그니처 2톤 분리 헤더 집 모양 핀 (순백색 상단 띠 + 진한 컬러 가격 바디 + ▼ 꼬리) */
+.vhn-pin {
+  border-radius: 9px !important;
+  border: 1.5px solid #5344f5 !important;
+  background: #5344f5 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(45, 34, 155, 0.28) !important;
+  overflow: visible !important;
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms ease;
+}
+.vhn-pin:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 7px 18px rgba(45, 34, 155, 0.36) !important;
+}
+.vhn-pin-top {
+  background: #ffffff !important;
+  color: #3f31d6 !important;
+  border-radius: 7px 7px 0 0 !important;
+  font-size: 0.63rem !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+  padding: 2px 7px !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  white-space: nowrap;
+}
+.vhn-pin-list-cnt {
+  background: #f1efff !important;
+  color: #5344f5 !important;
+  padding: 0 4px !important;
+  border-radius: 3px !important;
+  font-size: 0.58rem !important;
+  font-weight: 900 !important;
+}
+.vhn-pin-main {
+  color: #ffffff !important;
+  font-size: 0.84rem !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.03em;
+  padding: 3px 8px 2px !important;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.vhn-pin-sub {
+  color: rgba(255, 255, 255, 0.92) !important;
+  text-align: center;
+  padding: 0 7px 4px !important;
+}
+.vhn-pin.mode-jeonse {
+  border-color: #009688 !important;
+  background: #009688 !important;
+}
+.vhn-pin.mode-jeonse .vhn-pin-top { color: #00796b !important; }
+.vhn-pin.mode-pyeong {
+  border-color: #2563eb !important;
+  background: #2563eb !important;
+}
+.vhn-pin.mode-pyeong .vhn-pin-top { color: #1d4ed8 !important; }
+.vhn-pin.mode-gap {
+  border-color: #d97706 !important;
+  background: #d97706 !important;
+}
+.vhn-pin.mode-gap .vhn-pin-top { color: #b45309 !important; }
+.vhn-pin.ptype-bunyang {
+  border-color: #f97316 !important;
+  background: #f97316 !important;
+}
+.vhn-pin.ptype-bunyang .vhn-pin-top { color: #c2410c !important; }
+.vhn-pin.ptype-offi {
+  border-color: #0284c7 !important;
+  background: #0284c7 !important;
+}
+.vhn-pin.ptype-offi .vhn-pin-top { color: #0369a1 !important; }
+.vhn-pin.is-active {
+  background: #191f28 !important;
+  border-color: #191f28 !important;
+  transform: scale(1.08);
+  box-shadow: 0 8px 22px rgba(25, 31, 40, 0.36) !important;
+}
+.vhn-pin.is-active .vhn-pin-top {
+  background: #ffea00 !important;
+  color: #191f28 !important;
+}
+
+/* 2. 좌측 보라 헤더 매물군 토글 (전체·아파트·오피스텔·분양권·빌라) + 8대 퀵 테마 칩 */
+.vhn-ptype-bar {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3px;
+  margin-bottom: 8px;
+  background: rgba(15, 11, 66, 0.24);
+  padding: 2px;
+  border-radius: 8px;
+}
+.vhn-ptype-btn {
+  height: 25px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.86);
+  font-family: inherit;
+  font-size: 0.69rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.vhn-ptype-btn.is-on {
+  background: #ffffff;
+  color: #4b3be8;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.16);
+}
+
+.vhn-quick-themes {
+  display: flex;
+  gap: 4px;
+  padding: 6px 10px 4px;
+  background: #fafbff;
+  border-bottom: 1px solid #eef1f6;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.vhn-quick-themes::-webkit-scrollbar { display: none; }
+.vhn-qtheme {
+  flex: 0 0 auto;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid #e2e6ef;
+  background: #ffffff;
+  color: #333d4b;
+  font-family: inherit;
+  font-size: 0.68rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.vhn-qtheme.is-on {
+  background: #f1efff;
+  border-color: #5344f5;
+  color: #5344f5;
+}
+
+/* 3. 네이버페이 부동산 2단 좌측 확인매물 그린 포인트 + 인증 뱃지 */
+@media (min-width: 1120px) {
+  .vhn-sheet-backdrop.is-dual { width: 828px; }
+  .vhn-sheet.is-dual { grid-template-columns: 348px 480px; }
+}
+.vhn-dual-listings {
+  border-top: 3px solid #03c75a;
+}
+.vhn-nl-cert {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.64rem;
+  font-weight: 800;
+  color: #027a48;
+  background: #ecfdf3;
+  border: 1px solid #bbf7d0;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+/* 4. KB/부동산원 3단 참고 시세 표 & 실거주 5대 평점 바 & 연령대 수요 바 */
+.vhn-kb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 6px;
+}
+.vhn-kb-box {
+  background: #f8fafc;
+  border: 1px solid #e6e9ef;
+  border-radius: 9px;
+  padding: 8px 6px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.vhn-kb-box.mid {
+  background: #f4f2ff;
+  border-color: #cfc8ff;
+}
+.vhn-kb-lbl {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #6b7684;
+}
+.vhn-kb-val {
+  margin-top: 2px;
+  font-size: 0.92rem;
+  font-weight: 900;
+  color: #191f28;
+}
+.vhn-kb-box.mid .vhn-kb-val { color: #5344f5; }
+
+.vhn-score-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+.vhn-score-row {
+  display: grid;
+  grid-template-columns: 52px 1fr 34px;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #333d4b;
+}
+.vhn-score-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #eef1f6;
+  overflow: hidden;
+}
+.vhn-score-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5344f5, #00a99d);
+}
+.vhn-pop-bar {
+  display: flex;
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 8px 0 6px;
+}
+.vhn-pop-legend {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: #4e5968;
+  font-variant-numeric: tabular-nums;
+}
+.vhn-zone-pin {
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: rgba(234, 88, 12, 0.94);
+  color: #ffffff;
+  border: 1.5px solid #ffffff;
+  font-size: 0.69rem;
+  font-weight: 900;
+  box-shadow: 0 3px 10px rgba(234, 88, 12, 0.34);
+  white-space: nowrap;
+  cursor: pointer;
+}
