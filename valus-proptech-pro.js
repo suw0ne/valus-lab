@@ -494,6 +494,19 @@
           '<thead><tr><th>시기</th><th>층수</th><th>면적</th><th>참고 시세 구간</th></tr></thead>' +
           '<tbody>' + dealsHtml + '</tbody>' +
         '</table>' +
+      '</div>' +
+
+      '<div class="vp-card">' +
+        '<div class="vp-card-head">' +
+          '<span class="vp-card-title">📺 유튜브 임장 · 단지 분석 영상 바로보기</span>' +
+          '<span style="font-size:0.67rem;font-weight:700;color:#dc2626;">YouTube 연동</span>' +
+        '</div>' +
+        '<div class="vp-yt-grid">' +
+          '<a class="vp-yt-chip" href="https://www.youtube.com/results?search_query=' + encodeURIComponent((item.name || '') + ' 아파트 임장') + '" target="_blank" rel="noopener noreferrer"><span class="vp-yt-play">▶</span><span>단지 현장 임장기</span></a>' +
+          '<a class="vp-yt-chip" href="https://www.youtube.com/results?search_query=' + encodeURIComponent((item.name || '') + ' 84 내부 평면 투어') + '" target="_blank" rel="noopener noreferrer"><span class="vp-yt-play">▶</span><span>내부·평면 투어</span></a>' +
+          '<a class="vp-yt-chip" href="https://www.youtube.com/results?search_query=' + encodeURIComponent((item.region || '') + ' ' + (item.name || '') + ' 입지 학군 분석') + '" target="_blank" rel="noopener noreferrer"><span class="vp-yt-play">▶</span><span>입지·학군·호재</span></a>' +
+          '<a class="vp-yt-chip" href="https://www.youtube.com/results?search_query=' + encodeURIComponent((item.name || '') + ' 아파트 shorts') + '" target="_blank" rel="noopener noreferrer"><span class="vp-yt-play">▶</span><span>1분 쇼츠 요약</span></a>' +
+        '</div>' +
       '</div>';
 
     var unitBtn = document.getElementById('vp-unit-toggle-btn');

@@ -518,6 +518,7 @@
           '<div class="vts-ext-row">' +
             '<a class="vts-ext-btn primary" href="' + esc(a.extUrl) + '" target="_blank" rel="noopener noreferrer">📊 공식 실시간 시세 열기 →</a>' +
             '<a class="vts-ext-btn" href="' + esc(a.dartUrl) + '" target="_blank" rel="noopener noreferrer">🏛️ 공식 공시·통계 원문 →</a>' +
+            '<a class="vts-ext-btn" style="border-color:#fecaca;background:#fff5f5;color:#b91c1c;" href="https://www.youtube.com/results?search_query=' + encodeURIComponent(a.name + ' ' + (a.isBond ? '채권 금리 분석' : '실적 분석 전망')) + '" target="_blank" rel="noopener noreferrer">▶ 유튜브 심층 분석 영상 →</a>' +
           '</div>' +
         '</div>';
     }
