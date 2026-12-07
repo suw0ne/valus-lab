@@ -50,7 +50,8 @@
   <link rel="stylesheet" href="./valus-intel-charts.css?v=150" />
   <link rel="stylesheet" href="./valus-proptech-pro.css?v=420" />
   <link rel="stylesheet" href="./valus-ranking-board.css?v=370" />
-  <link rel="stylesheet" href="./valus-platform-hub.css?v=380" />
+  <link rel="stylesheet" href="./valus-platform-hub.css?v=440" />
+  <link rel="stylesheet" href="./valus-jeonse-guard.css?v=440" />
   <link rel="stylesheet" href="./valus-watchlist-hub.css?v=380" />
   <link rel="stylesheet" href="./valus-imjang-tour.css?v=400" />
   <link rel="stylesheet" href="./valus-toss-securities.css?v=420" />
@@ -8791,7 +8792,7 @@
       <button type="button" class="re-subtab" data-resub="radar" onclick="jumpToCategory('radar')">급지역전 리포트 <span class="pro-mini-tag" data-pro-tag style="margin-left:3px;">PRO</span></button>
       <button type="button" class="re-subtab" data-resub="calc" onclick="jumpToCategory('calc')">DSR·청약 계산기</button>
       <button type="button" class="re-subtab" data-resub="realestate" onclick="jumpToCategory('realestate')">부동산 리서치</button>
-      <button type="button" class="re-subtab" data-resub="platform" onclick="jumpToCategory('platform')">🤝 중개·매도 플랫폼</button>
+      <button type="button" class="re-subtab" data-resub="platform" onclick="jumpToCategory('platform')">🔨 3D·수수료 역경매</button>
     </div>
   </nav>
 
@@ -9343,6 +9344,7 @@
     <section id="slide-platform" class="slide slide-stone" data-view="platform" data-slide-title="중개·매도 플랫폼">
       <div class="slide-inner">
         <div id="valus-platform-mount" aria-live="polite"></div>
+        <div id="valus-jeonse-guard-mount" style="margin-top:22px;" aria-label="전세사기 예방 10초 안전 진단기 및 등기부 체크리스트"></div>
       </div>
     </section>
 
@@ -18972,7 +18974,8 @@
   <script src="./valus-intel-charts.js?v=150" defer></script>
   <script src="./valus-proptech-pro.js?v=420" defer></script>
   <script src="./valus-ranking-board.js?v=370" defer></script>
-  <script src="./valus-platform-hub.js?v=380" defer></script>
+  <script src="./valus-platform-hub.js?v=440" defer></script>
+  <script src="./valus-jeonse-guard.js?v=440" defer></script>
   <script src="./valus-watchlist-hub.js?v=380" defer></script>
   <script src="./valus-imjang-tour.js?v=400" defer></script>
   <script src="./valus-toss-securities.js?v=420" defer></script>
@@ -18992,6 +18995,10 @@
           onJump: function (t) { if (t && t.cat && typeof jumpToCategory === 'function') jumpToCategory(t.cat); },
           macroUrl: './macro_pulse.json'
         });
+      }
+      var vjgMount = document.getElementById('valus-jeonse-guard-mount');
+      if (vjgMount && window.ValusJeonseGuard && typeof window.ValusJeonseGuard.mount === 'function') {
+        window.ValusJeonseGuard.mount(vjgMount);
       }
     });
   </script>

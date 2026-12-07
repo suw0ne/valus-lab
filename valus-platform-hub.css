@@ -81,11 +81,11 @@
   color: #191f28;
 }
 
-/* 3자 참여자 역할 전환 세그먼트 */
+/* 4자 참여자 역할 전환 세그먼트 (매도자·역경매장·공인중개사·법무사) */
 .vph-role-bar {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
   margin-top: 16px;
   padding: 5px;
   background: #f2f4f6;
@@ -456,10 +456,173 @@
   line-height: 1.55;
 }
 
+/* v44.0 3D 디지털 트윈 집 뷰어 (인터랙티브 아이소메트릭 3D 평면 + 영상 프리뷰) */
+.vph-3d-stage {
+  position: relative;
+  height: 270px;
+  border-radius: 16px;
+  background: radial-gradient(circle at 50% 35%, #1e293b 0%, #0f172a 100%);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  user-select: none;
+  margin-bottom: 10px;
+  perspective: 960px;
+}
+.vph-3d-stage:active { cursor: grabbing; }
+.vph-3d-hud {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  pointer-events: none;
+  z-index: 5;
+}
+.vph-3d-pill {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #e2e8f0;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 4px 9px;
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+}
+.vph-3d-house {
+  position: relative;
+  width: 240px;
+  height: 170px;
+  transform-style: preserve-3d;
+  transition: transform 90ms linear;
+}
+.vph-3d-floor {
+  position: absolute;
+  inset: 0;
+  background: #f8fafc;
+  border: 3px solid #cbd5e1;
+  border-radius: 8px;
+  box-shadow: 0 26px 46px rgba(0, 0, 0, 0.55);
+  transform-style: preserve-3d;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 0.85fr;
+  grid-template-rows: 1.15fr 0.85fr;
+  gap: 3px;
+  padding: 4px;
+}
+.vph-3d-room {
+  position: relative;
+  border-radius: 5px;
+  border: 1.5px solid rgba(30, 58, 138, 0.22);
+  background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 900;
+  color: #1e293b;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: background 150ms ease, transform 150ms ease;
+}
+.vph-3d-room::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  border: 2px solid rgba(59, 130, 246, 0.35);
+  transform: translateZ(26px);
+  pointer-events: none;
+  background: rgba(59, 130, 246, 0.05);
+}
+.vph-3d-room.is-active {
+  background: linear-gradient(135deg, #3182f6 0%, #1d4ed8 100%);
+  color: #ffffff;
+}
+.vph-3d-room small {
+  font-size: 0.58rem;
+  font-weight: 700;
+  opacity: 0.82;
+}
+.vph-video-drop {
+  border: 1.5px dashed #93c5fd;
+  border-radius: 13px;
+  background: #f8fbff;
+  padding: 11px 13px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.vph-video-preview {
+  width: 100%;
+  max-height: 210px;
+  border-radius: 12px;
+  background: #0f172a;
+  margin-bottom: 10px;
+}
+
+/* 역경매 입찰 카드 */
+.vph-bid-section {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.vph-bid-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  font-weight: 900;
+  color: #191f28;
+}
+.vph-bid-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  border: 1px solid #e5e8eb;
+  background: #f8fafc;
+}
+.vph-bid-row.is-picked {
+  background: #ecfdf5;
+  border-color: #34d399;
+}
+.vph-bid-info { min-width: 0; flex: 1 1 190px; }
+.vph-bid-name { font-size: 0.81rem; font-weight: 800; color: #191f28; }
+.vph-bid-sub { font-size: 0.71rem; color: #4e5968; margin-top: 2px; }
+.vph-bid-price-box { text-align: right; flex-shrink: 0; }
+.vph-bid-fee { font-size: 0.90rem; font-weight: 900; color: #2563eb; }
+.vph-bid-save {
+  display: inline-block;
+  font-size: 0.67rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #fff1f2;
+  color: #e11d48;
+  margin-left: 4px;
+}
+
 @media (max-width: 860px) {
   .vph-grid { grid-template-columns: 1fr; }
   .vph-hero { padding: 16px; }
   .vph-card { padding: 15px; }
+  .vph-role-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .vph-role-btn { font-size: 0.78rem; padding: 9px 6px; }
   .vph-role-btn small { font-size: 0.64rem; }
   .vph-form-grid { grid-template-columns: 1fr; }
