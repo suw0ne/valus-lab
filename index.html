@@ -48,6 +48,8 @@
   <!-- Google AI Overviews / Gemini GEO 구조화 데이터 (화면 가시적 콘텐츠와 100% 일치) -->
   <link rel="stylesheet" href="./valus-user-companion.css?v=361" />
   <link rel="stylesheet" href="./valus-intel-charts.css?v=150" />
+  <link rel="stylesheet" href="./valus-proptech-pro.css?v=370" />
+  <link rel="stylesheet" href="./valus-ranking-board.css?v=370" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -9041,6 +9043,8 @@
           <div class="tier-chart-wrap"><canvas id="chart-tier-ladder"></canvas></div>
         </div>
 
+        <div id="radar-ranking-board-mount" style="margin-top:20px;" aria-label="전국 핵심 권역 TOP 랭킹 및 청약 프리셋"></div>
+
         <div id="tier-report-stage" aria-live="polite">
           <!-- v17.5 급지역전 유료 PRO 에디토리얼 리포트 렌더링 슬롯 (무료 티저 + AES-256-GCM 복호화 전문) -->
         </div>
@@ -9100,9 +9104,11 @@
                   <button type="button" class="map-chip" data-aptfilter="o30" onclick="setValusAptFilter('o30', this)">30억↑</button>
                   <button type="button" class="map-chip budget-chip" data-aptfilter="budget" id="btn-apt-budget-filter" onclick="setValusAptFilter('budget', this)">✓ 내 예산</button>
                   <button type="button" class="map-chip" id="btn-hgn-budget-edit" onclick="toggleHgnBudgetBar()" title="연봉·현금 빠른 설정">⚙ 예산설정</button>
+                  <button type="button" class="map-chip" id="btn-vp-adv-filter" onclick="toggleVpAdvFilter()" title="가격·세대수·강남출근·전세가율 복합 필터">🎛️ 맞춤필터</button>
                   <button type="button" class="map-chip fav-chip" data-aptfilter="fav" id="btn-apt-fav-filter" onclick="setValusAptFilter('fav', this)">♥ 찜 (<span id="apt-fav-count">0</span>)</button>
                 </div>
               </div>
+              <div class="vp-adv-filter" id="vp-adv-filter" hidden aria-label="맞춤 복합 필터"></div>
               <div class="hgn-budget-bar" id="hgn-budget-bar" hidden aria-label="내 예산 5초 빠른 설정">
                 <div class="hgn-budget-head">
                   <span>✓ 내 예산 빠른 필터 (DSR 3단계 자동 판정)</span>
@@ -9122,10 +9128,11 @@
               </div>
             </div>
 
-            <div class="hgn-pane-bar" aria-label="목록 및 상세 전환 · 정렬">
+            <div class="hgn-pane-bar" aria-label="목록·상세·랭킹 전환 · 정렬">
               <div class="hgn-pane-seg" role="tablist">
                 <button type="button" class="hgn-pane-btn active" id="hgn-pane-list-btn" onclick="setHgnSidebarPane('list')">📋 목록</button>
                 <button type="button" class="hgn-pane-btn" id="hgn-pane-detail-btn" onclick="setHgnSidebarPane('detail')">🔎 상세</button>
+                <button type="button" class="hgn-pane-btn" id="hgn-pane-rank-btn" onclick="setHgnSidebarPane('rank')">🔥 랭킹</button>
               </div>
               <select class="hgn-sort-select" id="hgn-sort-select" aria-label="단지 정렬 기준" onchange="setHgnAptSort(this.value)">
                 <option value="default">추천·급지순</option>
@@ -9138,6 +9145,8 @@
 
             <div class="hgn-sidebar-scroll" id="hgn-sidebar-scroll">
               <div class="map-quick-list" id="map-quick-list" aria-label="지도 표시 단지 빠른 선택 목록"></div>
+              <div class="vp-rank-panel" id="hgn-pane-rank-panel" hidden aria-label="호갱노노식 인기 단지 TOP 랭킹"></div>
+              <div id="hgn-region-rank-mount" hidden style="margin-top:12px;" aria-label="전국 23권역 TOP 랭킹 보드"></div>
 
               <aside class="map-detail-card" id="map-detail-card" aria-live="polite" hidden>
                 <button type="button" class="hgn-detail-back" onclick="setHgnSidebarPane('list')">← 전체 목록으로 돌아가기</button>
@@ -9227,6 +9236,9 @@
                 </button>
                 <button type="button" class="hgn-dock-btn" id="hgn-dock-measure" onclick="toggleHgnMeasureMode()" title="두 지점 거리·도보시간 재기">
                   <span class="hgn-dock-ico">📏</span><span class="hgn-dock-lbl">거리</span>
+                </button>
+                <button type="button" class="hgn-dock-btn" id="hgn-dock-commute" onclick="toggleCommuteOverlay()" title="강남·여의도·광화문·판교 30·45·60분 출근권역">
+                  <span class="hgn-dock-ico">⏱️</span><span class="hgn-dock-lbl">출근</span>
                 </button>
                 <button type="button" class="hgn-dock-btn" id="hgn-dock-sat" onclick="toggleSatelliteOverlay()" title="위성 사진(항공뷰) 켜기/끄기">
                   <span class="hgn-dock-ico">🛰️</span><span class="hgn-dock-lbl">위성</span>
@@ -15544,6 +15556,9 @@
           mountGtxVectorLayers(valusMapInst);
           mountRail5VectorLayers(valusMapInst);
           mountDevZonePolygons();
+          if (window.ValusProptechPro && typeof window.ValusProptechPro.mountCommuteIsochrones === 'function') {
+            window.ValusProptechPro.mountCommuteIsochrones();
+          }
         });
         valusMapInst.on('load', function () {
           valusMapStyleReady = true;
@@ -16276,6 +16291,9 @@
         var prof = getSavedBudgetProfile();
         if (prof) all = all.filter(function (a) { return isAptAffordableForUser(a, prof); });
       }
+      if (window.ValusProptechPro && typeof window.ValusProptechPro.matchesAdvFilter === 'function') {
+        all = all.filter(window.ValusProptechPro.matchesAdvFilter);
+      }
       var sk = typeof hgnAptSort !== 'undefined' ? hgnAptSort : 'default';
       if (sk === 'price_desc') all.sort(function (a, b) { return Number(b.price_uk || 0) - Number(a.price_uk || 0); });
       else if (sk === 'price_asc') all.sort(function (a, b) { return Number(a.price_uk || 0) - Number(b.price_uk || 0); });
@@ -16533,6 +16551,9 @@
         });
       }
       renderLandmarkAptMarkers();
+      if (window.ValusProptechPro && typeof window.ValusProptechPro.onSelectItem === 'function') {
+        window.ValusProptechPro.onSelectItem(Object.assign({}, ap, full || {}));
+      }
       if (valusMapLayer === 'apt') renderAptQuickList();
       if (typeof syncCurrentFavButton === 'function') syncCurrentFavButton();
     }
@@ -17879,6 +17900,19 @@
         valusMapInst.flyTo({ center: [item._coord[1], item._coord[0]], zoom: 11.8, speed: 1.4 });
       }
       renderValusMapMarkers();
+      if (window.ValusProptechPro && typeof window.ValusProptechPro.onSelectItem === 'function') {
+        window.ValusProptechPro.onSelectItem({
+          id: item.slug,
+          name: item.complex_name,
+          region: item.region,
+          price_uk: Number(item.comp_price_man || item.sale_price_man || 0) / 10000,
+          sale_price_man: item.sale_price_man,
+          lat: item._coord ? item._coord[0] : null,
+          lng: item._coord ? item._coord[1] : null,
+          tier: 2,
+          units: 1000
+        });
+      }
     }
 
     function filterNepeuconFeed(cat, btn) {
@@ -18241,17 +18275,63 @@
       }
     }
 
+    function mountValusRegionRankingBoard(targetId) {
+      var mountEl = document.getElementById(targetId || 'hgn-region-rank-mount');
+      if (!mountEl || mountEl.dataset.vrkbMounted === '1') return;
+      if (window.ValusRankingBoard && typeof window.ValusRankingBoard.mount === 'function') {
+        mountEl.dataset.vrkbMounted = '1';
+        window.ValusRankingBoard.mount(mountEl, {
+          onSelectRegion: function (reg) {
+            jumpToCategory('map');
+            if (typeof closeHgnMobileDrawer === 'function') closeHgnMobileDrawer();
+            setTimeout(function () {
+              if (valusMapInst && reg && reg.lng && reg.lat) {
+                valusMapInst.flyTo({ center: [Number(reg.lng), Number(reg.lat)], zoom: Number(reg.zoom || 12.2), speed: 1.35 });
+                if (typeof scheduleAdminRegionUpdate === 'function') setTimeout(scheduleAdminRegionUpdate, 950);
+              }
+              if (typeof showValusToast === 'function' && reg && reg.name) {
+                showValusToast('🗺️ ' + reg.name + ' 권역으로 이동했습니다.');
+              }
+            }, 140);
+          },
+          onApplyPreset: function (p) {
+            if (!p) return;
+            var setV = function (id, val) { var el = document.getElementById(id); if (el && val != null) el.value = val; };
+            setV('mg-name', p.complex_name || p.name || '');
+            if (p.sale_price_man) { setV('mg-price', p.sale_price_man); setV('mg-price-range', p.sale_price_man); }
+            if (p.comp_price_man) { setV('mg-comp', p.comp_price_man); setV('mg-comp-range', p.comp_price_man); }
+            if (p.option_est_man != null) setV('mg-opt', p.option_est_man);
+            jumpToSimulator('margin');
+            if (typeof calcMargin === 'function') calcMargin();
+            if (typeof showValusToast === 'function') showValusToast('📐 ' + (p.complex_name || p.name || '청약 단지') + ' 조건을 안전마진 계산기에 대입했습니다.');
+          }
+        });
+      }
+    }
+
     function setHgnSidebarPane(pane) {
-      hgnSidebarPane = pane === 'detail' ? 'detail' : 'list';
+      hgnSidebarPane = (pane === 'detail' || pane === 'rank') ? pane : 'list';
       var listEl = document.getElementById('map-quick-list');
       var detailEl = document.getElementById('map-detail-card');
+      var rankEl = document.getElementById('hgn-pane-rank-panel');
+      var regRankEl = document.getElementById('hgn-region-rank-mount');
       var listBtn = document.getElementById('hgn-pane-list-btn');
       var detailBtn = document.getElementById('hgn-pane-detail-btn');
+      var rankBtn = document.getElementById('hgn-pane-rank-btn');
       var scrollEl = document.getElementById('hgn-sidebar-scroll');
       if (listEl) listEl.style.display = hgnSidebarPane === 'list' ? 'flex' : 'none';
       if (detailEl) detailEl.hidden = hgnSidebarPane !== 'detail';
+      if (rankEl) rankEl.hidden = hgnSidebarPane !== 'rank';
+      if (regRankEl) regRankEl.hidden = hgnSidebarPane !== 'rank';
       if (listBtn) listBtn.classList.toggle('active', hgnSidebarPane === 'list');
       if (detailBtn) detailBtn.classList.toggle('active', hgnSidebarPane === 'detail');
+      if (rankBtn) rankBtn.classList.toggle('active', hgnSidebarPane === 'rank');
+      if (hgnSidebarPane === 'rank') {
+        if (window.ValusProptechPro && typeof window.ValusProptechPro.renderRankingPanel === 'function') {
+          window.ValusProptechPro.renderRankingPanel();
+        }
+        mountValusRegionRankingBoard('hgn-region-rank-mount');
+      }
       if (scrollEl) scrollEl.scrollTop = 0;
     }
 
@@ -18839,11 +18919,16 @@
   <script src="./ads-config.js" defer></script>
   <script src="./valus-user-companion.js?v=361" defer></script>
   <script src="./valus-intel-charts.js?v=150" defer></script>
+  <script src="./valus-proptech-pro.js?v=370" defer></script>
+  <script src="./valus-ranking-board.js?v=370" defer></script>
   <script src="./app-shell.js?v=362" defer></script>
   <script>
     window.addEventListener('DOMContentLoaded', function () {
       if (window.ValusIntelCharts && typeof window.ValusIntelCharts.attachAutoObserver === 'function') {
         window.ValusIntelCharts.attachAutoObserver({ regionSelector: '#md-region', nameSelector: '#md-name', containerSelector: '#valus-intel-mount' });
+      }
+      if (typeof mountValusRegionRankingBoard === 'function') {
+        mountValusRegionRankingBoard('radar-ranking-board-mount');
       }
     });
   </script>
