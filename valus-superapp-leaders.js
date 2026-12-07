@@ -137,9 +137,10 @@
   }
 
   function saveJSON(key, val) {
-    try {
-      localStorage.setItem(key, JSON.stringify(val));
-    } catch (e) {}
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    if (window.ValusTossUX && typeof window.ValusTossUX.refresh === 'function') {
+      window.ValusTossUX.refresh();
+    }
   }
 
   function calcDDay(dateStr) {
