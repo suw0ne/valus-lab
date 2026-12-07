@@ -6774,7 +6774,7 @@
     .hgn-map-stage .map-hud-bottom-right { display: none !important; }
     .hgn-map-stage .map-layer-popover {
       right: 64px !important;
-      bottom: 18px !important;
+      bottom: 72px !important;
     }
     @media (max-width: 900px) {
       #slide-map.slide-map-compact { padding: 52px 0 0 !important; }
@@ -6783,13 +6783,14 @@
         min-height: 460px;
       }
       .hgn-collapse-btn { display: none !important; }
+      .hgn-map-stage .maplibregl-ctrl-top-right { display: none !important; }
       .hgn-sidebar {
         position: fixed !important;
-        inset: 92px 0 66px 0;
+        inset: 102px 0 66px 0;
         width: 100% !important;
         flex: none !important;
         height: auto !important;
-        z-index: 60;
+        z-index: 95;
         transform: translateY(104%);
         border-right: 0;
         box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.16);

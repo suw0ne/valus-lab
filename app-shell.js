@@ -65,7 +65,7 @@
       title: '리서치 · 앱 설정',
       badge: '오프라인 지원',
       items: [
-        { id: 'brief', icon: '📰', name: '정책·철도·청약 브리핑 48선', desc: '지갑 숫자로 번역한 리서치 아카이브', url: './briefings/', keys: '브리핑 아카이브 뉴스 리서치 정책 ㅂㄹㅍ' },
+        { id: 'brief', icon: '📰', name: '정책·철도·청약 브리핑 56편', desc: '지갑 숫자로 번역한 리서치 아카이브', url: './briefings/', keys: '브리핑 아카이브 뉴스 리서치 정책 ㅂㄹㅍ' },
         { id: 'pro', icon: '💎', name: 'VALUS PRO 리서치 볼트', desc: '심층 청약 리포트 · 마스터 엑셀 DB', url: './pro/', keys: 'PRO 프로 볼트 리포트 엑셀 네프콘 ㅍㄹ' }
       ]
     }
