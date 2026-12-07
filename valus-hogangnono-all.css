@@ -1292,3 +1292,90 @@ body.vhn-hide-region-bubbles .valus-region-bubble {
 .vhn-molit-foot a:hover {
   text-decoration: underline;
 }
+
+/* ── v60.0 호갱노노·네이버부동산 1:1 통합 화면 구성 (풀스크린 + 4대 통합 탭 + 겹쳐보기 + 우측 2버튼) ── */
+#slide-map .map-layer-tabs {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+
+#slide-map .map-layer-tab {
+  text-align: center;
+  padding: 6px 4px !important;
+  white-space: nowrap;
+}
+
+/* 지도 상단 겹쳐보기 원클릭 알약 (청약·학군·호재) */
+.vhn-ov-pill {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid #e5e8eb;
+  background: #f9fafb;
+  color: #4e5968;
+  font-family: inherit;
+  font-size: 0.77rem;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.vhn-ov-pill:hover {
+  background: #f3f1ff;
+  border-color: #c7c2ff;
+  color: #5344f5;
+}
+
+.vhn-ov-pill.is-on {
+  background: #191f28;
+  border-color: #191f28;
+  color: #ffffff;
+}
+
+/* 우측 도구 독 극강 미니멀화: 학군·GTX는 상단 통합 바 + 좌측 4탭으로 일원화 → 우측엔 위성·도구 딱 2개! */
+#slide-map #hgn-dock-gtx,
+#slide-map #hgn-dock-school {
+  display: none !important;
+}
+
+/* 좌측 사이드바 하단 부가 도구 빠른 이동 2버튼 (서브네비 제거 대체) */
+.vhn-side-foot-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #eef1f6;
+}
+
+.vhn-sf-btn {
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid #e5e8eb;
+  background: #f9fafb;
+  color: #333d4b;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.vhn-sf-btn:hover {
+  background: #f1efff;
+  border-color: #c7c2ff;
+  color: #5344f5;
+}
+
+/* 지도 풀뷰포트 100% 확보 (2차 서브네비 제거) */
+#slide-map.slide-map-compact .hgn-studio {
+  height: calc(100vh - 56px) !important;
+  min-height: 620px;
+}
+
+@media (max-width: 760px) {
+  .vhn-ov-pill {
+    padding: 0 8px;
+    font-size: 0.73rem;
+  }
+}

@@ -35,6 +35,7 @@
     mode: 'sale', // sale | jeonse | pyeong | gap | chg
     priceRange: 'all', // all | u10 | 10_20 | 20_30 | o30
     filter: 'all',
+    activeLayer: 'apt', // apt | cheongyak | school | dev
     openPop: '', // mode | price | cond | ''
     acadVisible: false,
     selectedId: '',
@@ -131,6 +132,9 @@
       box.className = 'vhn-side-list';
       quickList.insertBefore(box, quickList.firstChild);
     }
+    // 청약·학군·호재 탭 선택 시에는 해당 전용 목록이 좌측 맨 위에 바로 보이도록 아파트 목록 숨김
+    box.style.display = state.activeLayer === 'apt' ? '' : 'none';
+    if (state.activeLayer !== 'apt') return;
     var slice = inView.slice(0, 18);
     if (!slice.length) {
       box.innerHTML = '<div class="vhn-side-head"><span>이 지역 아파트 0건</span><span>지도를 이동해 보세요</span></div>';
@@ -849,12 +853,16 @@
     hud.id = 'vhn-hud';
     hud.className = 'vhn-hud';
     hud.innerHTML =
-      '<div class="vhn-hud-row vhn-cond-row" aria-label="호갱노노·네이버부동산 조건 선택">' +
+      '<div class="vhn-hud-row vhn-cond-row" aria-label="호갱노노·네이버부동산 통합 조건 및 겹쳐보기">' +
         '<button type="button" class="vhn-cond-btn is-active" id="vhn-dd-mode">매매 ▾</button>' +
         '<button type="button" class="vhn-cond-btn" id="vhn-dd-price">가격 전체 ▾</button>' +
         '<button type="button" class="vhn-cond-btn" id="vhn-dd-cond">조건 ▾</button>' +
+        '<span class="vhn-divider"></span>' +
+        '<button type="button" class="vhn-ov-pill" data-ov-layer="cheongyak">청약</button>' +
+        '<button type="button" class="vhn-ov-pill" data-ov-layer="school">학군</button>' +
+        '<button type="button" class="vhn-ov-pill" data-ov-layer="dev">호재</button>' +
         '<button type="button" class="vhn-cond-reset" id="vhn-cond-reset" hidden>초기화</button>' +
-        '<span class="vhn-count-badge" id="vhn-visible-count">169</span>' +
+        '<span class="vhn-count-badge" id="vhn-visible-count">252</span>' +
       '</div>' +
 
       '<div class="vhn-cond-pop" id="vhn-pop-mode" hidden>' +
@@ -1033,6 +1041,19 @@
       });
     });
 
+    hud.querySelectorAll('[data-ov-layer]').forEach(function (btn) {
+      btn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        var target = btn.dataset.ovLayer;
+        var nextLayer = state.activeLayer === target ? 'apt' : target;
+        if (typeof window.setValusMapLayer === 'function') {
+          window.setValusMapLayer(nextLayer);
+        } else {
+          syncLayerState(nextLayer);
+        }
+      });
+    });
+
     document.addEventListener('click', function (ev) {
       if (state.openPop && !hud.contains(ev.target)) {
         state.openPop = '';
@@ -1041,6 +1062,32 @@
     });
 
     syncCondBar();
+  }
+
+  function syncLayerState(layerName) {
+    state.activeLayer = layerName || 'apt';
+    var hud = document.getElementById('vhn-hud');
+    if (hud) {
+      hud.querySelectorAll('[data-ov-layer]').forEach(function (b) {
+        b.classList.toggle('is-on', b.dataset.ovLayer === state.activeLayer);
+      });
+    }
+    // 학군 탭 선택 시 10대 학원가 오버레이도 함께 자동 ON, 실거래 복귀 시 정리
+    if (state.activeLayer === 'school' && !state.acadVisible) {
+      toggleAcademyOverlay(true);
+    } else if (state.activeLayer === 'apt' && state.acadVisible) {
+      toggleAcademyOverlay(false);
+    }
+    var sideList = document.getElementById('vhn-side-list');
+    if (sideList) {
+      sideList.style.display = state.activeLayer === 'apt' ? '' : 'none';
+    }
+    if (state.activeLayer === 'apt') {
+      renderViewportMarkers();
+      setTimeout(function () {
+        if (state.activeLayer === 'apt') renderViewportMarkers();
+      }, 80);
+    }
   }
 
   function hookSearchBar() {
@@ -1076,8 +1123,6 @@
       .then(function (data) {
         if (!data || !Array.isArray(data.apartments)) return;
         state.apts = data.apartments;
-        var aptTab = document.querySelector('.map-layer-tab[data-mlayer="apt"]');
-        if (aptTab) aptTab.textContent = '아파트 ' + state.apts.length;
         mountSidebarTicker();
         buildMapHud();
         hookSearchBar();
@@ -1124,6 +1169,7 @@
     attach: attachToMap,
     openApt: openAptDetail,
     closeApt: closeAptDetail,
+    syncLayer: syncLayerState,
     setMode: function (m) { state.mode = m; renderViewportMarkers(); },
     toggleAcademy: toggleAcademyOverlay,
     getCount: function () { return state.apts.length; }

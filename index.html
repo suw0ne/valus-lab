@@ -55,7 +55,7 @@
   <link rel="stylesheet" href="./valus-proptech-pro.css?v=420" />
   <link rel="stylesheet" href="./valus-visual-craft.css?v=430" />
   <link rel="stylesheet" href="./valus-superapp-leaders.css?v=451" />
-  <link rel="stylesheet" href="./valus-hogangnono-all.css?v=590" />
+  <link rel="stylesheet" href="./valus-hogangnono-all.css?v=600" />
   <link rel="stylesheet" href="./valus-toss-ux.css?v=551" />
   <link rel="stylesheet" href="./valus-visitor-stats.css?v=560" />
   <link rel="stylesheet" href="./valus-intel-charts.css?v=150" media="print" onload="this.media='all'" />
@@ -9098,10 +9098,11 @@
                   <button type="button" class="map-pro-lock-btn" id="map-pro-lock-btn" hidden onclick="lockMainProVault()">잠금</button>
                 </div>
               </div>
-              <div class="map-layer-tabs" role="tablist" aria-label="지도 표시 유형">
-                <button type="button" class="map-layer-tab active" role="tab" aria-selected="true" data-mlayer="apt" onclick="setValusMapLayer('apt', this)">아파트 252</button>
+              <div class="map-layer-tabs" role="tablist" aria-label="지도 통합 탐색 유형">
+                <button type="button" class="map-layer-tab active" role="tab" aria-selected="true" data-mlayer="apt" onclick="setValusMapLayer('apt', this)">실거래</button>
                 <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="cheongyak" onclick="setValusMapLayer('cheongyak', this)">청약·분양</button>
-                <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="dev" onclick="setValusMapLayer('dev', this)">호재·급지 <span class="pro-mini-tag" data-pro-tag>PRO</span></button>
+                <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="school" onclick="setValusMapLayer('school', this)">학군</button>
+                <button type="button" class="map-layer-tab" role="tab" aria-selected="false" data-mlayer="dev" onclick="setValusMapLayer('dev', this)">호재</button>
               </div>
               <div class="map-toolbar" id="map-toolbar">
                 <div class="map-chip-row" id="map-cheongyak-controls" role="group" aria-label="단지 필터">
@@ -9190,7 +9191,11 @@
                 </div>
               </aside>
 
-              <p style="margin:14px 0 0; font-size:0.72rem; color:#8b95a1; line-height:1.45;">
+              <div class="vhn-side-foot-bar" aria-label="부동산 부가 도구 빠른 이동">
+                <button type="button" class="vhn-sf-btn" onclick="jumpToCategory('platform')">🔨 3D·역경매·전세</button>
+                <button type="button" class="vhn-sf-btn" onclick="jumpToCategory('calc')">📄 3대세금 PDF</button>
+              </div>
+              <p style="margin:12px 0 0; font-size:0.72rem; color:#8b95a1; line-height:1.45;">
                 ※ 공공 청약홈·LH·국토부 실거래가·학교알리미 공시 및 OpenFreeMap 참고 도구이며, 특정 단지 청약·매수 권유가 아닙니다.
               </p>
               <aside class="ad-zone" data-ad-slot="valus-map-bottom" hidden aria-label="광고 영역"></aside>
@@ -13410,9 +13415,9 @@
         el.classList.toggle('active', el.getAttribute('data-cat') === target);
       });
 
-      // 부동산 카테고리 진입 시 토스형 스티키 서브탭(지도·급지역전·계산기·리서치·3자 플랫폼) 자동 표시
+      // v60.0 지도(map) 진입 시에는 2차 서브네비를 숨겨 호갱노노·네이버부동산처럼 100% 풀스크린 확보
       const reSub = document.getElementById('realestate-subnav');
-      const isReView = (activeViewName === 'map' || activeViewName === 'radar' || activeViewName === 'calc' || activeViewName === 'realestate' || activeViewName === 'platform');
+      const isReView = (activeViewName === 'radar' || activeViewName === 'calc' || activeViewName === 'realestate' || activeViewName === 'platform');
       if (reSub) {
         reSub.classList.toggle('is-open', isReView);
         reSub.querySelectorAll('.re-subtab[data-resub]').forEach(function (b) {
@@ -15484,6 +15489,9 @@
       renderLandmarkAptMarkers();
       renderSchoolDistrictMarkers();
       renderSubwayLegendBar();
+      if (window.ValusHogangnonoAll && typeof window.ValusHogangnonoAll.syncLayer === 'function') {
+        window.ValusHogangnonoAll.syncLayer(valusMapLayer);
+      }
       scheduleAdminRegionUpdate();
       syncMapHudUi();
     }
@@ -17350,6 +17358,9 @@
       renderLandmarkAptMarkers();
       renderSchoolDistrictMarkers();
       renderSubwayLegendBar();
+      if (window.ValusHogangnonoAll && typeof window.ValusHogangnonoAll.syncLayer === 'function') {
+        window.ValusHogangnonoAll.syncLayer(valusMapLayer);
+      }
 
       var leg = document.getElementById('map-gtx-legend');
       if (leg) {
@@ -19064,7 +19075,7 @@
   <script src="./valus-visual-craft.js?v=430" defer></script>
   <script src="./valus-superapp-leaders.js?v=460" defer></script>
   <script src="./valus-tax-report.js?v=450" defer></script>
-  <script src="./valus-hogangnono-all.js?v=590" defer></script>
+  <script src="./valus-hogangnono-all.js?v=601" defer></script>
   <script src="./valus-kimp-chart.js?v=480" defer></script>
   <script src="./valus-toss-ux.js?v=550" defer></script>
   <script src="./valus-visitor-stats.js?v=560" defer></script>
