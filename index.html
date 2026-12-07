@@ -5898,88 +5898,102 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-width: 66px;
+      min-width: 68px;
       padding: 6px 11px;
-      border-radius: 14px;
-      border: 1.5px solid rgba(49, 130, 246, 0.22);
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      color: #191f28;
-      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
+      border-radius: 13px;
+      border: 1.5px solid #ffffff;
+      background: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.24), 0 1px 2px rgba(15, 23, 42, 0.16);
       cursor: pointer;
-      transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms ease, background-color 150ms ease;
+      transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms ease, filter 150ms ease;
       white-space: nowrap;
       user-select: none;
     }
     .valus-region-bubble:hover {
-      transform: translateY(-2px) scale(1.04);
-      box-shadow: 0 12px 26px rgba(49, 130, 246, 0.22);
-      border-color: #3182f6;
+      transform: translateY(-2px) scale(1.06);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.32);
+      filter: brightness(1.06);
     }
     .valus-region-bubble.lvl-sido {
-      min-width: 78px;
+      min-width: 82px;
       padding: 8px 14px;
-      border-radius: 18px;
-      background: #191f28;
-      border-color: rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      background: #0f172a;
+      border: 2px solid #ffffff;
       color: #ffffff;
-      box-shadow: 0 10px 26px rgba(25, 31, 40, 0.28);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.34);
     }
-    .valus-region-bubble.lvl-sido .vrb-name { color: #e5e8eb; font-size: 0.72rem; }
-    .valus-region-bubble.lvl-sido .vrb-price { color: #ffffff; font-size: 0.88rem; }
-    .valus-region-bubble.lvl-gu.tier-prime {
-      background: #3182f6;
-      border-color: rgba(255, 255, 255, 0.26);
-      color: #ffffff;
-      box-shadow: 0 8px 22px rgba(49, 130, 246, 0.28);
+    .valus-region-bubble.lvl-sido .vrb-name { color: #cbd5e1; font-size: 0.72rem; }
+    .valus-region-bubble.lvl-sido .vrb-price { color: #ffffff; font-size: 0.90rem; }
+    /* v36.0 호갱노노·아실형 가격대별 4단계 고대비 컬러 가격 버블 */
+    .valus-region-bubble.vrb-tier-s {
+      background: #1e3a8a;
+      border-color: #ffffff;
+      box-shadow: 0 6px 16px rgba(30, 58, 138, 0.34);
     }
+    .valus-region-bubble.vrb-tier-a {
+      background: #2563eb;
+      border-color: #ffffff;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.30);
+    }
+    .valus-region-bubble.vrb-tier-b {
+      background: #0f766e;
+      border-color: #ffffff;
+      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.28);
+    }
+    .valus-region-bubble.vrb-tier-c {
+      background: #334155;
+      border-color: #ffffff;
+      box-shadow: 0 5px 14px rgba(51, 65, 85, 0.26);
+    }
+    .valus-region-bubble.vrb-tier-s .vrb-name,
+    .valus-region-bubble.vrb-tier-a .vrb-name,
+    .valus-region-bubble.vrb-tier-b .vrb-name,
+    .valus-region-bubble.vrb-tier-c .vrb-name,
     .valus-region-bubble.lvl-gu.tier-prime .vrb-name { color: rgba(255, 255, 255, 0.88); }
+    .valus-region-bubble.vrb-tier-s .vrb-price,
+    .valus-region-bubble.vrb-tier-a .vrb-price,
+    .valus-region-bubble.vrb-tier-b .vrb-price,
+    .valus-region-bubble.vrb-tier-c .vrb-price,
     .valus-region-bubble.lvl-gu.tier-prime .vrb-price { color: #ffffff; }
+    .valus-region-bubble.lvl-gu.tier-prime {
+      border-width: 2px;
+      border-color: #ffffff;
+      color: #ffffff;
+    }
     .valus-region-bubble .vrb-name {
-      font-size: 0.69rem;
+      font-size: 0.68rem;
       font-weight: 800;
-      color: #4e5968;
+      color: rgba(255, 255, 255, 0.90);
       line-height: 1.15;
       letter-spacing: -0.02em;
     }
     .valus-region-bubble .vrb-price {
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       font-weight: 900;
-      color: #191f28;
+      color: #ffffff;
       line-height: 1.2;
       margin-top: 1px;
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.02em;
     }
     .valus-region-bubble.is-subtle {
-      min-width: auto;
-      flex-direction: row;
-      gap: 4px;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.86);
-      border: 1px solid rgba(15, 23, 42, 0.10);
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
-    }
-    .valus-region-bubble.is-subtle .vrb-name {
-      font-size: 0.71rem;
-      font-weight: 800;
-      color: #333d4b;
-    }
-    .valus-region-bubble.is-subtle .vrb-price {
-      display: none;
+      min-width: 64px;
+      padding: 5px 10px;
+      border-radius: 12px;
+      opacity: 0.94;
     }
     .valus-region-bubble.lvl-dong {
       min-width: auto;
-      padding: 3px 8px;
+      padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(25, 31, 40, 0.76);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.16);
+      background: rgba(15, 23, 42, 0.86);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.24);
     }
     .valus-region-bubble.lvl-dong .vrb-name {
-      font-size: 0.67rem;
+      font-size: 0.69rem;
       font-weight: 800;
       color: #ffffff;
     }
@@ -9204,6 +9218,9 @@
                 <button type="button" class="hgn-dock-btn" id="hgn-dock-measure" onclick="toggleHgnMeasureMode()" title="두 지점 거리·도보시간 재기">
                   <span class="hgn-dock-ico">📏</span><span class="hgn-dock-lbl">거리</span>
                 </button>
+                <button type="button" class="hgn-dock-btn" id="hgn-dock-sat" onclick="toggleSatelliteOverlay()" title="위성 사진(항공뷰) 켜기/끄기">
+                  <span class="hgn-dock-ico">🛰️</span><span class="hgn-dock-lbl">위성</span>
+                </button>
                 <button type="button" class="hgn-dock-btn" id="hgn-dock-3d" onclick="toggleMap3D()" title="3D 입체 건물 45도 보기">
                   <span class="hgn-dock-ico">🏙️</span><span class="hgn-dock-lbl">3D</span>
                 </button>
@@ -9257,6 +9274,10 @@
                 </button>
                 <button type="button" class="ml-row" id="ml-row-gtx" onclick="toggleGtxOverlay()">
                   <span class="ml-row-left"><i class="ml-row-dot" style="background:#7c3aed;"></i><span><span class="ml-row-label">GTX A·B·C 광역철도</span><span class="ml-row-sub">착공·예정 광역급행 노선</span></span></span>
+                  <span class="ml-switch" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="ml-row" id="ml-row-sat" onclick="toggleSatelliteOverlay()">
+                  <span class="ml-row-left"><i class="ml-row-dot" style="background:#0284c7;"></i><span><span class="ml-row-label">위성 사진 (항공뷰)</span><span class="ml-row-sub">실제 지형·단지 배치 위성 오버레이</span></span></span>
                   <span class="ml-switch" aria-hidden="true"></span>
                 </button>
                 <button type="button" class="ml-row" id="ml-row-3d" onclick="toggleMap3D()">
@@ -14790,6 +14811,121 @@
     }
 
     // =========================================================================
+    // v36.0 네이버·호갱노노급 고대비 선명 베이스맵 튜너 + 무료 Esri 위성사진 오버레이
+    // =========================================================================
+    var valusSatelliteVisible = false;
+
+    function enhanceProptechBasemap(map) {
+      if (!map) return;
+      try {
+        var style = map.getStyle();
+        if (!style || !Array.isArray(style.layers)) return;
+        style.layers.forEach(function (layer) {
+          var id = String(layer.id || '').toLowerCase();
+          if (id.indexOf('valus-') === 0 || id.indexOf('subway-') === 0 || id.indexOf('planned-') === 0 || id.indexOf('gtx-') === 0 || id.indexOf('rail5-') === 0 || id.indexOf('school-') === 0) return;
+          try {
+            if (layer.type === 'background') {
+              map.setPaintProperty(layer.id, 'background-color', '#f3f5f8');
+            } else if (layer.type === 'fill') {
+              if (id.indexOf('water') !== -1) {
+                map.setPaintProperty(layer.id, 'fill-color', '#9fd2ff');
+              } else if (id.indexOf('park') !== -1 || id.indexOf('wood') !== -1 || id.indexOf('grass') !== -1 || id.indexOf('forest') !== -1 || id.indexOf('green') !== -1 || id.indexOf('landcover') !== -1) {
+                map.setPaintProperty(layer.id, 'fill-color', '#cceec2');
+              } else if (id.indexOf('building') !== -1) {
+                map.setPaintProperty(layer.id, 'fill-color', '#dfe6ef');
+                map.setPaintProperty(layer.id, 'fill-outline-color', '#c6d1df');
+              }
+            } else if (layer.type === 'line') {
+              if (id.indexOf('waterway') !== -1) {
+                map.setPaintProperty(layer.id, 'line-color', '#86c5ff');
+              } else if (id.indexOf('motorway') !== -1 && id.indexOf('casing') === -1) {
+                map.setPaintProperty(layer.id, 'line-color', '#f59e0b');
+              } else if (id.indexOf('trunk') !== -1 && id.indexOf('casing') === -1) {
+                map.setPaintProperty(layer.id, 'line-color', '#fcd34d');
+              } else if (id.indexOf('primary') !== -1 && id.indexOf('casing') === -1) {
+                map.setPaintProperty(layer.id, 'line-color', '#fef3c7');
+              } else if (id.indexOf('boundary') !== -1 || id.indexOf('admin') !== -1) {
+                map.setPaintProperty(layer.id, 'line-color', '#94a3b8');
+              }
+            } else if (layer.type === 'symbol') {
+              map.setPaintProperty(layer.id, 'text-color', valusSatelliteVisible ? '#ffffff' : '#191f28');
+              map.setPaintProperty(layer.id, 'text-halo-color', valusSatelliteVisible ? 'rgba(15, 23, 42, 0.90)' : '#ffffff');
+              map.setPaintProperty(layer.id, 'text-halo-width', valusSatelliteVisible ? 2.2 : 1.9);
+            }
+          } catch (innerErr) {}
+        });
+      } catch (e) {}
+    }
+
+    function applySatelliteLabelContrast(map, isSat) {
+      if (!map) return;
+      try {
+        var style = map.getStyle();
+        if (!style || !Array.isArray(style.layers)) return;
+        style.layers.forEach(function (layer) {
+          var id = String(layer.id || '');
+          if (layer.type !== 'symbol') return;
+          if (id.indexOf('subway-') === 0 || id.indexOf('planned-') === 0 || id.indexOf('gtx-') === 0 || id.indexOf('rail5-') === 0) return;
+          try {
+            map.setPaintProperty(id, 'text-color', isSat ? '#ffffff' : '#191f28');
+            map.setPaintProperty(id, 'text-halo-color', isSat ? 'rgba(15, 23, 42, 0.92)' : '#ffffff');
+            map.setPaintProperty(id, 'text-halo-width', isSat ? 2.2 : 1.9);
+          } catch (e2) {}
+        });
+      } catch (e) {}
+    }
+
+    function mountSatelliteRasterLayer(map) {
+      if (!map) return;
+      if (!valusMapStyleReady && !(typeof map.isStyleLoaded === 'function' && map.isStyleLoaded())) return;
+      try {
+        if (!map.getSource('valus-esri-sat')) {
+          map.addSource('valus-esri-sat', {
+            type: 'raster',
+            tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+            tileSize: 256,
+            maxzoom: 18,
+            attribution: '© Esri World Imagery'
+          });
+        }
+        if (!map.getLayer('valus-satellite-raster')) {
+          // 지명 한글 라벨과 지하철·개발예정지·학군지 아래에 삽입해 위성 위에서도 도로명·노선·가격이 쨍하게 유지
+          var beforeId = undefined;
+          var style = map.getStyle();
+          if (style && Array.isArray(style.layers)) {
+            for (var i = 0; i < style.layers.length; i++) {
+              var lyr = style.layers[i];
+              if (lyr.type === 'symbol' || lyr.id === 'school-zones-fill' || lyr.id === 'subway-line-casing') {
+                beforeId = lyr.id;
+                break;
+              }
+            }
+          }
+          map.addLayer({
+            id: 'valus-satellite-raster',
+            type: 'raster',
+            source: 'valus-esri-sat',
+            layout: { visibility: valusSatelliteVisible ? 'visible' : 'none' },
+            paint: { 'raster-opacity': 0.94, 'raster-contrast': 0.08, 'raster-saturation': 0.12 }
+          }, beforeId);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSatelliteOverlay(forceVal) {
+      valusSatelliteVisible = typeof forceVal === 'boolean' ? forceVal : !valusSatelliteVisible;
+      if (valusMapInst && valusMapStyleReady) {
+        mountSatelliteRasterLayer(valusMapInst);
+        if (valusMapInst.getLayer('valus-satellite-raster')) {
+          valusMapInst.setLayoutProperty('valus-satellite-raster', 'visibility', valusSatelliteVisible ? 'visible' : 'none');
+        }
+        applySatelliteLabelContrast(valusMapInst, valusSatelliteVisible);
+        if (typeof valusMapInst.triggerRepaint === 'function') valusMapInst.triggerRepaint();
+      }
+      syncMapHudUi();
+    }
+
+    // =========================================================================
     // v13.6 현재 운행 수도권 지하철 노선도 벡터 레이어 (17개 노선 · 117개 환승/거점역)
     // =========================================================================
     var valusSubwayData = null;
@@ -14874,8 +15010,8 @@
           layout: { 'line-join': 'round', 'line-cap': 'round', 'visibility': valusSubwayVisible ? 'visible' : 'none' },
           paint: {
             'line-color': '#ffffff',
-            'line-width': ['interpolate', ['linear'], ['zoom'], 9, 2.4, 12, 3.8, 14, 5.4],
-            'line-opacity': ['interpolate', ['linear'], ['zoom'], 9, 0.45, 12.5, 0.78]
+            'line-width': ['interpolate', ['linear'], ['zoom'], 9, 4.0, 12, 5.8, 14, 7.8],
+            'line-opacity': ['interpolate', ['linear'], ['zoom'], 9, 0.84, 12.5, 0.95]
           }
         }, beforeId);
         map.addLayer({
@@ -14885,8 +15021,8 @@
           layout: { 'line-join': 'round', 'line-cap': 'round', 'visibility': valusSubwayVisible ? 'visible' : 'none' },
           paint: {
             'line-color': ['get', 'color'],
-            'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.3, 12, 2.2, 14, 3.4],
-            'line-opacity': ['interpolate', ['linear'], ['zoom'], 9, 0.48, 12.5, 0.80]
+            'line-width': ['interpolate', ['linear'], ['zoom'], 9, 2.3, 12, 3.4, 14, 4.8],
+            'line-opacity': ['interpolate', ['linear'], ['zoom'], 9, 0.88, 12.5, 0.96]
           }
         }, beforeId);
       }
@@ -14900,34 +15036,34 @@
           id: 'subway-station-dots',
           type: 'circle',
           source: 'valus-subway-stations',
-          minzoom: 11.2,
+          minzoom: 10.8,
           layout: { 'visibility': valusSubwayVisible ? 'visible' : 'none' },
           paint: {
-            'circle-radius': ['interpolate', ['linear'], ['zoom'], 11.2, 2.4, 13.5, 4.0],
+            'circle-radius': ['interpolate', ['linear'], ['zoom'], 10.8, 3.0, 13.5, 5.0],
             'circle-color': '#ffffff',
             'circle-stroke-color': ['get', 'color'],
-            'circle-stroke-width': ['case', ['==', ['get', 'transfer'], 1], 2.0, 1.4],
-            'circle-opacity': 0.90
+            'circle-stroke-width': ['case', ['==', ['get', 'transfer'], 1], 2.4, 1.8],
+            'circle-opacity': 0.96
           }
         }, beforeId);
         map.addLayer({
           id: 'subway-station-labels',
           type: 'symbol',
           source: 'valus-subway-stations',
-          minzoom: 12.0,
+          minzoom: 11.6,
           layout: {
             'visibility': valusSubwayVisible ? 'visible' : 'none',
             'text-field': ['get', 'name'],
             'text-font': ['Noto Sans Bold'],
-            'text-size': ['case', ['==', ['get', 'transfer'], 1], 10.5, 9.5],
+            'text-size': ['case', ['==', ['get', 'transfer'], 1], 11.2, 10.0],
             'text-offset': [0, 0.95],
             'text-anchor': 'top',
             'text-optional': true
           },
           paint: {
-            'text-color': '#333d4b',
+            'text-color': '#111827',
             'text-halo-color': '#ffffff',
-            'text-halo-width': 1.8
+            'text-halo-width': 2.2
           }
         }, beforeId);
       }
@@ -14945,8 +15081,8 @@
           layout: { 'line-join': 'round', 'line-cap': 'butt', 'visibility': valusPlannedVisible ? 'visible' : 'none' },
           paint: {
             'line-color': '#ffffff',
-            'line-width': ['interpolate', ['linear'], ['zoom'], 9, 3.0, 12, 4.4, 14, 6.0],
-            'line-opacity': ['interpolate', ['linear'], ['zoom'], 9, 0.55, 12.5, 0.85]
+            'line-width': ['interpolate', ['linear'], ['zoom'], 9, 4.4, 12, 6.2, 14, 8.2],
+            'line-opacity': ['interpolate', ['linear'], ['zoom'], 9, 0.86, 12.5, 0.96]
           }
         }, beforeId);
         map.addLayer({
@@ -14956,9 +15092,9 @@
           layout: { 'line-join': 'round', 'line-cap': 'butt', 'visibility': valusPlannedVisible ? 'visible' : 'none' },
           paint: {
             'line-color': ['get', 'color'],
-            'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.8, 12, 2.7, 14, 3.9],
-            'line-dasharray': [2.4, 1.8],
-            'line-opacity': ['interpolate', ['linear'], ['zoom'], 9, 0.62, 12.5, 0.90]
+            'line-width': ['interpolate', ['linear'], ['zoom'], 9, 2.5, 12, 3.6, 14, 5.0],
+            'line-dasharray': [2.2, 1.5],
+            'line-opacity': ['interpolate', ['linear'], ['zoom'], 9, 0.90, 12.5, 0.98]
           }
         }, beforeId);
       }
@@ -14972,36 +15108,36 @@
           id: 'planned-station-dots',
           type: 'circle',
           source: 'valus-planned-stations',
-          minzoom: 11.2,
+          minzoom: 10.8,
           filter: ['==', ['get', 'is_new'], 1],
           layout: { 'visibility': valusPlannedVisible ? 'visible' : 'none' },
           paint: {
-            'circle-radius': ['interpolate', ['linear'], ['zoom'], 11.2, 2.5, 13.5, 4.0],
+            'circle-radius': ['interpolate', ['linear'], ['zoom'], 10.8, 3.2, 13.5, 5.0],
             'circle-color': '#ffffff',
             'circle-stroke-color': ['get', 'color'],
-            'circle-stroke-width': 2.0,
-            'circle-opacity': 0.94
+            'circle-stroke-width': 2.4,
+            'circle-opacity': 0.96
           }
         }, beforeId);
         map.addLayer({
           id: 'planned-station-labels',
           type: 'symbol',
           source: 'valus-planned-stations',
-          minzoom: 12.0,
+          minzoom: 11.6,
           filter: ['==', ['get', 'is_new'], 1],
           layout: {
             'visibility': valusPlannedVisible ? 'visible' : 'none',
             'text-field': ['get', 'label'],
             'text-font': ['Noto Sans Bold'],
-            'text-size': 9.5,
+            'text-size': 10.0,
             'text-offset': [0, 0.95],
             'text-anchor': 'top',
             'text-optional': true
           },
           paint: {
-            'text-color': '#6b7684',
+            'text-color': '#1e293b',
             'text-halo-color': '#ffffff',
-            'text-halo-width': 1.8
+            'text-halo-width': 2.2
           }
         }, beforeId);
       }
@@ -15063,10 +15199,10 @@
     function applySubwayStyleFilter() {
       if (!valusMapInst || !valusMapStyleReady || !valusMapInst.getLayer('subway-line-core')) return;
       if (valusSubwayFilter === 'ALL') {
-        valusMapInst.setPaintProperty('subway-line-core', 'line-opacity', ['interpolate', ['linear'], ['zoom'], 9, 0.48, 12.5, 0.80]);
-        valusMapInst.setPaintProperty('subway-line-casing', 'line-opacity', ['interpolate', ['linear'], ['zoom'], 9, 0.45, 12.5, 0.78]);
-        valusMapInst.setPaintProperty('subway-line-core', 'line-width', ['interpolate', ['linear'], ['zoom'], 9, 1.3, 12, 2.2, 14, 3.4]);
-        valusMapInst.setPaintProperty('subway-line-casing', 'line-width', ['interpolate', ['linear'], ['zoom'], 9, 2.4, 12, 3.8, 14, 5.4]);
+        valusMapInst.setPaintProperty('subway-line-core', 'line-opacity', ['interpolate', ['linear'], ['zoom'], 9, 0.88, 12.5, 0.96]);
+        valusMapInst.setPaintProperty('subway-line-casing', 'line-opacity', ['interpolate', ['linear'], ['zoom'], 9, 0.84, 12.5, 0.95]);
+        valusMapInst.setPaintProperty('subway-line-core', 'line-width', ['interpolate', ['linear'], ['zoom'], 9, 2.3, 12, 3.4, 14, 4.8]);
+        valusMapInst.setPaintProperty('subway-line-casing', 'line-width', ['interpolate', ['linear'], ['zoom'], 9, 4.0, 12, 5.8, 14, 7.8]);
       } else {
         // MapLibre GL 규격: ["zoom"]은 반드시 최상위 interpolate 표현식 내부에 배치
         valusMapInst.setPaintProperty('subway-line-core', 'line-opacity', ['case', ['==', ['get', 'line'], valusSubwayFilter], 0.98, 0.14]);
@@ -15162,6 +15298,7 @@
     function resetCleanMapLayers() {
       valusSubwayFilter = 'ALL';
       if (valusMap3DEnabled) toggleMap3D();
+      if (valusSatelliteVisible) toggleSatelliteOverlay(false);
       setValusMapLayer(valusMapLayer || 'cheongyak');
       applySubwayStyleFilter();
       closeMapLayerPopover();
@@ -15199,6 +15336,7 @@
       var rApt = document.getElementById('ml-row-apt');
       var rSch = document.getElementById('ml-row-school');
       var rGtx = document.getElementById('ml-row-gtx');
+      var rSat = document.getElementById('ml-row-sat');
       var r3d = document.getElementById('ml-row-3d');
       if (rReg) rReg.classList.toggle('is-on', !!valusAdminRegionVisible);
       if (rSub) rSub.classList.toggle('is-on', !!valusSubwayVisible);
@@ -15206,22 +15344,25 @@
       if (rApt) rApt.classList.toggle('is-on', !!valusAptVisible);
       if (rSch) rSch.classList.toggle('is-on', !!valusSchoolVisible);
       if (rGtx) rGtx.classList.toggle('is-on', !!valusGtxVisible);
+      if (rSat) rSat.classList.toggle('is-on', !!valusSatelliteVisible);
       if (r3d) r3d.classList.toggle('is-on', !!valusMap3DEnabled);
 
       var dSub = document.getElementById('hgn-dock-subway');
       var dPlan = document.getElementById('hgn-dock-planned');
       var dGtx = document.getElementById('hgn-dock-gtx');
       var dSch = document.getElementById('hgn-dock-school');
+      var dSat = document.getElementById('hgn-dock-sat');
       var d3d = document.getElementById('hgn-dock-3d');
       var dMsr = document.getElementById('hgn-dock-measure');
       if (dSub) dSub.classList.toggle('is-on', !!valusSubwayVisible);
       if (dPlan) dPlan.classList.toggle('is-on', !!valusPlannedVisible);
       if (dGtx) dGtx.classList.toggle('is-on', !!valusGtxVisible);
       if (dSch) dSch.classList.toggle('is-on', !!valusSchoolVisible);
+      if (dSat) dSat.classList.toggle('is-on', !!valusSatelliteVisible);
       if (d3d) d3d.classList.toggle('is-on', !!valusMap3DEnabled);
       if (dMsr) dMsr.classList.toggle('is-measuring', typeof hgnMeasureActive !== 'undefined' && !!hgnMeasureActive);
 
-      var cnt = (valusAdminRegionVisible ? 1 : 0) + (valusSubwayVisible ? 1 : 0) + (valusPlannedVisible ? 1 : 0) + (valusAptVisible ? 1 : 0) + (valusSchoolVisible ? 1 : 0) + (valusGtxVisible ? 1 : 0) + (valusMap3DEnabled ? 1 : 0);
+      var cnt = (valusAdminRegionVisible ? 1 : 0) + (valusSubwayVisible ? 1 : 0) + (valusPlannedVisible ? 1 : 0) + (valusAptVisible ? 1 : 0) + (valusSchoolVisible ? 1 : 0) + (valusGtxVisible ? 1 : 0) + (valusSatelliteVisible ? 1 : 0) + (valusMap3DEnabled ? 1 : 0);
       var badge = document.getElementById('hud-active-count');
       if (badge) badge.textContent = String(cnt);
 
@@ -15354,7 +15495,7 @@
       if (!valusMapInst) {
         valusMapInst = new maplibregl.Map({
           container: mapEl,
-          style: 'https://tiles.openfreemap.org/styles/positron',
+          style: 'https://tiles.openfreemap.org/styles/liberty',
           center: [127.01, 37.45],
           zoom: 9.6,
           maxZoom: 17,
@@ -15365,6 +15506,8 @@
         valusMapInst.on('style.load', function () {
           valusMapStyleReady = true;
           applyKoreanVectorLabels(valusMapInst);
+          enhanceProptechBasemap(valusMapInst);
+          mountSatelliteRasterLayer(valusMapInst);
           mountSchoolDistrictPolygons(valusMapInst);
           mountSubwayVectorLayers(valusMapInst);
           mountGtxVectorLayers(valusMapInst);
@@ -15373,6 +15516,8 @@
         });
         valusMapInst.on('load', function () {
           valusMapStyleReady = true;
+          enhanceProptechBasemap(valusMapInst);
+          mountSatelliteRasterLayer(valusMapInst);
           mountSchoolDistrictPolygons(valusMapInst);
           mountSubwayVectorLayers(valusMapInst);
           scheduleAdminRegionUpdate();
@@ -15649,21 +15794,23 @@
       // 기존 활성 마커 좌표는 충돌 회피 대상으로 미리 등록해 지역 라벨이 가격 핀을 가리지 않도록 방지
       var occupied = [];
       var avoidLists = [valusAptMarkers, valusMapMarkers, valusSchoolMarkers];
-      avoidLists.forEach(function (arr) {
+      avoidLists.forEach(function (arr, listIdx) {
         if (!Array.isArray(arr)) return;
+        var padRx = listIdx === 1 ? (isMobile ? 76 : 92) : (isMobile ? 58 : 68);
+        var padRy = listIdx === 1 ? 40 : 32;
         arr.forEach(function (mk) {
           try {
             var ll = mk.getLngLat();
             var pt = valusMapInst.project(ll);
             if (pt && pt.x >= -20 && pt.x <= w + 20 && pt.y >= -20 && pt.y <= h + 20) {
-              occupied.push({ x: pt.x, y: pt.y - 16, rx: isMobile ? 54 : 62, ry: 30 });
+              occupied.push({ x: pt.x, y: pt.y - 16, rx: padRx, ry: padRy });
             }
           } catch (e) {}
         });
       });
 
-      var minDx = level === 'sido' ? (isMobile ? 76 : 92) : (level === 'gu' ? (isAptCluster ? (isMobile ? 64 : 74) : (isMobile ? 58 : 66)) : (isMobile ? 56 : 64));
-      var minDy = level === 'sido' ? 44 : (level === 'gu' ? (isAptCluster ? 40 : 28) : 26);
+      var minDx = level === 'sido' ? (isMobile ? 76 : 92) : (level === 'gu' ? (isMobile ? 64 : 74) : (isMobile ? 56 : 64));
+      var minDy = level === 'sido' ? 44 : (level === 'gu' ? 38 : 28);
 
       pool.forEach(function (r) {
         var pt = valusMapInst.project([r.lng, r.lat]);
@@ -15680,18 +15827,25 @@
 
         var root = document.createElement('div');
         root.className = 'valus-marker-root';
-        root.style.zIndex = isAptCluster ? '12' : '4';
+        root.style.zIndex = (level === 'gu' || level === 'sido') ? '12' : '6';
 
         var btn = document.createElement('button');
         btn.type = 'button';
         var cls = 'valus-region-bubble lvl-' + level;
-        if (level === 'gu' && r.prime && isAptCluster) cls += ' tier-prime';
-        if (level === 'gu' && !isAptCluster) cls += ' is-subtle';
+        var pNum = r.price ? parseFloat(String(r.price).replace(/[^0-9.]/g, '')) : 0;
+        if (level === 'gu') {
+          if (pNum >= 25) cls += ' vrb-tier-s';
+          else if (pNum >= 15) cls += ' vrb-tier-a';
+          else if (pNum >= 10) cls += ' vrb-tier-b';
+          else cls += ' vrb-tier-c';
+          if (r.prime) cls += ' tier-prime';
+          if (!isAptCluster) cls += ' is-subtle';
+        }
         btn.className = cls;
         btn.setAttribute('data-region-level', level);
         btn.setAttribute('aria-label', r.name + (r.price ? (' 대표 시세 ' + r.price) : ''));
 
-        if (level === 'sido' || (level === 'gu' && isAptCluster)) {
+        if ((level === 'sido' || level === 'gu') && r.price) {
           btn.innerHTML =
             '<span class="vrb-name">' + escapeHtml(r.name) + '</span>' +
             '<span class="vrb-price">' + escapeHtml(r.price) + '</span>';
@@ -16860,8 +17014,8 @@
           type: 'fill',
           source: 'valus-dev-zones',
           paint: {
-            'fill-color': ['case', ['==', ['get', 'free'], 1], '#03c75a', '#3182f6'],
-            'fill-opacity': 0.16
+            'fill-color': ['case', ['==', ['get', 'free'], 1], '#03c75a', '#2563eb'],
+            'fill-opacity': 0.24
           }
         });
         valusMapInst.addLayer({
@@ -16870,8 +17024,8 @@
           source: 'valus-dev-zones',
           paint: {
             'line-color': ['case', ['==', ['get', 'free'], 1], '#028a3f', '#1d4ed8'],
-            'line-width': 2,
-            'line-dasharray': [2, 2]
+            'line-width': 2.6,
+            'line-dasharray': [2.2, 1.6]
           }
         });
       } else {
