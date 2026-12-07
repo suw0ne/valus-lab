@@ -38,7 +38,9 @@
     openPop: '', // mode | price | cond | ''
     acadVisible: false,
     selectedId: '',
-    detailTab: 'price', // price | info | school | story
+    detailTab: 'price', // price | budget | deal | info | story
+    tradeType: 'S', // S(매매) | J(전세) | W(월세)
+    molitMap: {},
     areaScale: 1.0,
     compareIds: [],
     favIds: [],
@@ -252,10 +254,10 @@
       return;
     }
 
-    // 2. 동네·단지 뷰 (zoom >= 11.2): 정밀 바운딩박스 충돌 회피(핀 겹침 0px 보장)
-    var minDx = zoom >= 13.4 ? 66 : (zoom >= 12.4 ? 78 : 92);
-    var minDy = zoom >= 13.4 ? 40 : (zoom >= 12.4 ? 46 : 54);
-    var maxPins = zoom >= 13.0 ? 80 : (zoom >= 12.0 ? 38 : 22);
+    // 2. 동네·단지 뷰 (zoom >= 11.2): 확대 시 화면 내 모든 아파트 실거래 핀 노출 + 광역/중간 줌 0px 충돌 회피
+    var minDx = zoom >= 13.8 ? 42 : (zoom >= 13.0 ? 58 : (zoom >= 12.4 ? 76 : 90));
+    var minDy = zoom >= 13.8 ? 26 : (zoom >= 13.0 ? 36 : (zoom >= 12.4 ? 46 : 54));
+    var maxPins = zoom >= 13.8 ? 220 : (zoom >= 12.8 ? 95 : (zoom >= 12.0 ? 44 : 24));
     var placedPts = [];
     var shown = [];
 
@@ -294,8 +296,13 @@
 
       btn.addEventListener('click', function (ev) {
         ev.stopPropagation();
+        hideHoverTip();
         openAptDetail(ap.id, true);
       });
+      btn.addEventListener('mouseenter', function () {
+        showHoverTip(ap, btn);
+      });
+      btn.addEventListener('mouseleave', hideHoverTip);
 
       root.appendChild(btn);
       var mk = new maplibregl.Marker({ element: root, anchor: 'bottom' })
@@ -303,6 +310,42 @@
         .addTo(state.map);
       state.markers.push(mk);
     });
+  }
+
+  function showHoverTip(ap, anchorEl) {
+    if (!ap || !anchorEl || window.innerWidth < 768) return;
+    var stage = document.querySelector('.hgn-map-stage');
+    if (!stage) return;
+    var tip = document.getElementById('vhn-hover-tip');
+    if (!tip) {
+      tip = document.createElement('div');
+      tip.id = 'vhn-hover-tip';
+      tip.className = 'vhn-hover-tip';
+      stage.appendChild(tip);
+    }
+    var hiTag = (ap.high_pct >= 100 || (ap.tags && ap.tags.indexOf('신고가') !== -1))
+      ? '<span class="vhn-ht-badge">🔥신고가</span>' : '';
+    var wStr = ap.wolse_dep ? ('월세 ' + ap.wolse_dep.toFixed(1) + '억/' + ap.wolse_man + '만') : '';
+    tip.innerHTML =
+      '<div class="vhn-ht-top"><strong>' + esc(ap.name) + '</strong>' + hiTag + '</div>' +
+      '<div class="vhn-ht-meta">' + esc(ap.gu + ' ' + ap.dong) + ' · ' + (ap.units || 0).toLocaleString('ko-KR') + '세대 · ' + (ap.year || '') + '년</div>' +
+      '<div class="vhn-ht-row"><span>최근 실거래 (' + esc(ap.last_date || '26.11') + ' · ' + (ap.last_floor || 12) + '층)</span><strong class="purple">' + fmtUk(ap.price_uk) + '</strong></div>' +
+      '<div class="vhn-ht-row"><span>전세 (' + ap.j_ratio + '%)</span><strong class="teal">' + fmtUk(ap.jeonse_uk) + '</strong></div>' +
+      (wStr ? '<div class="vhn-ht-row"><span>월세 참고</span><strong>' + esc(wStr) + '</strong></div>' : '');
+
+    var sRect = stage.getBoundingClientRect();
+    var aRect = anchorEl.getBoundingClientRect();
+    var left = Math.min(Math.max(12, aRect.left - sRect.left - 70), Math.max(12, sRect.width - 252));
+    var top = aRect.top - sRect.top - 118;
+    if (top < 56) top = aRect.bottom - sRect.top + 8;
+    tip.style.left = left + 'px';
+    tip.style.top = top + 'px';
+    tip.classList.add('open');
+  }
+
+  function hideHoverTip() {
+    var tip = document.getElementById('vhn-hover-tip');
+    if (tip) tip.classList.remove('open');
   }
 
   function scheduleRender() {
@@ -431,35 +474,92 @@
 
     var bodyHtml = '';
     if (dtab === 'price') {
+      var ttype = state.tradeType || 'S';
+      var hiUk = Math.round((ap.high_uk || ap.price_uk) * sc * 10) / 10;
+      var hiPct = hiUk > 0 ? Math.min(100, Math.round((pUk / hiUk) * 100)) : 100;
+      var wDep = Math.round((ap.wolse_dep || Math.max(0.5, ap.jeonse_uk * 0.18)) * sc * 10) / 10;
+      var wMan = Math.max(50, Math.round((ap.wolse_man || 180) * sc / 5) * 5);
+
+      // 국토부 실시간 API 매칭 거래(있을 경우 최상단 우선 오버레이) + 단지별 실거래 이력 조합
+      var liveMolit = (state.molitMap && state.molitMap[ap.name]) || [];
+      var rawList = (Array.isArray(ap.trades) ? ap.trades : []).filter(function (tr) { return tr.t === ttype; });
+      var rowsHtml = '';
+
+      if (ttype === 'S' && liveMolit.length) {
+        rowsHtml += liveMolit.slice(0, 4).map(function (m) {
+          return '<tr class="is-molit">' +
+            '<td><span class="vhn-molit-tag">국토부</span> ' + esc(m.deal_date || '') + '</td>' +
+            '<td>' + esc(m.floor || '-') + '층</td>' +
+            '<td class="p-sale">' + fmtUk(m.price_uk) + '</td>' +
+            '<td><span class="vhn-diff flat">공식</span></td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      rowsHtml += rawList.map(function (tr) {
+        var valStr = '';
+        var pCls = ttype === 'J' ? 'p-jeonse' : (ttype === 'W' ? 'p-wolse' : 'p-sale');
+        if (ttype === 'W') {
+          var wd = Math.round(tr.p * sc * 10) / 10;
+          var wm = Math.max(45, Math.round((tr.w || 150) * sc / 5) * 5);
+          valStr = wd.toFixed(1) + '억/' + wm + '만';
+        } else {
+          var scaledP = Math.round(tr.p * sc * 10) / 10;
+          valStr = fmtUk(scaledP);
+        }
+        var diffVal = Math.round((Number(tr.diff) || 0) * sc * 10) / 10;
+        var diffBadge = ttype === 'W'
+          ? '<span class="vhn-diff flat">월세</span>'
+          : (tr.hi ? '<span class="vhn-diff hi">🔥신고가</span>'
+            : (diffVal > 0 ? '<span class="vhn-diff up">+' + diffVal.toFixed(1) + '억 ▲</span>'
+              : (diffVal < 0 ? '<span class="vhn-diff dn">' + diffVal.toFixed(1) + '억 ▼</span>'
+                : '<span class="vhn-diff flat">보합</span>')));
+        return '<tr>' +
+          '<td>' + esc(tr.d) + '</td>' +
+          '<td>' + esc(tr.f) + '층</td>' +
+          '<td class="' + pCls + '">' + esc(valStr) + '</td>' +
+          '<td>' + diffBadge + '</td>' +
+        '</tr>';
+      }).join('');
+
       bodyHtml =
         '<div class="vhn-card">' +
-          '<div class="vhn-card-title"><span>평형 선택 · 최근 시세</span><span style="color:#f04452;font-size:0.72rem;font-weight:800;">' + (ap.chg_pct >= 0 ? '+' : '') + ap.chg_pct.toFixed(1) + '%</span></div>' +
+          '<div class="vhn-card-title"><span>평형 선택 · 최근 실거래</span><span style="color:#f04452;font-size:0.72rem;font-weight:800;">' + (ap.chg_pct >= 0 ? '+' : '') + ap.chg_pct.toFixed(1) + '%</span></div>' +
           '<div class="vhn-area-tabs">' +
             '<button type="button" class="vhn-area-btn ' + (sc === 0.76 ? 'active' : '') + '" data-sc="0.76">59㎡ (25평)</button>' +
             '<button type="button" class="vhn-area-btn ' + (sc === 1.0 ? 'active' : '') + '" data-sc="1.0">84㎡ (34평)</button>' +
             '<button type="button" class="vhn-area-btn ' + (sc === 1.32 ? 'active' : '') + '" data-sc="1.32">114㎡ (45평)</button>' +
           '</div>' +
           '<div class="vhn-price-grid">' +
-            '<div class="vhn-pbox"><div class="vhn-pbox-lbl">매매 참고가</div><div class="vhn-pbox-val purple">' + fmtUk(pUk) + '</div></div>' +
+            '<div class="vhn-pbox"><div class="vhn-pbox-lbl">최근 매매 (' + esc((ap.last_date || '26.11').slice(0, 5)) + ')</div><div class="vhn-pbox-val purple">' + fmtUk(pUk) + '</div></div>' +
             '<div class="vhn-pbox"><div class="vhn-pbox-lbl">전세 (' + ap.j_ratio + '%)</div><div class="vhn-pbox-val teal">' + fmtUk(jUk) + '</div></div>' +
             '<div class="vhn-pbox"><div class="vhn-pbox-lbl">전세끼고 갭</div><div class="vhn-pbox-val">' + fmtUk(gUk) + '</div></div>' +
-            '<div class="vhn-pbox"><div class="vhn-pbox-lbl">3.3㎡ 평당가</div><div class="vhn-pbox-val">' + ap.py_man.toLocaleString('ko-KR') + '만</div></div>' +
+            '<div class="vhn-pbox"><div class="vhn-pbox-lbl">월세 참고</div><div class="vhn-pbox-val" style="font-size:0.9rem;">' + wDep.toFixed(1) + '억/' + wMan + '만</div></div>' +
+          '</div>' +
+          '<div class="vhn-high-box">' +
+            '<div class="vhn-high-head"><span>역대 최고가 <strong>' + fmtUk(hiUk) + '</strong> 대비</span><strong style="color:' + (hiPct >= 100 ? '#f04452' : '#5344f5') + ';">' + (hiPct >= 100 ? '🔥 100% 신고가' : hiPct + '% 수준') + '</strong></div>' +
+            '<div class="vhn-high-track"><div class="vhn-high-fill" style="width:' + hiPct + '%;"></div></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="vhn-card">' +
+          '<div class="vhn-card-title"><span>📋 실거래가 타임라인 (' + pyLabel + ')</span><span style="font-size:0.69rem;color:#8b95a1;">계약일·층수·등락</span></div>' +
+          '<div class="vhn-ttype-tabs" role="tablist">' +
+            '<button type="button" class="vhn-ttype-btn ' + (ttype === 'S' ? 'active' : '') + '" data-ttype="S">매매</button>' +
+            '<button type="button" class="vhn-ttype-btn ' + (ttype === 'J' ? 'active' : '') + '" data-ttype="J">전세</button>' +
+            '<button type="button" class="vhn-ttype-btn ' + (ttype === 'W' ? 'active' : '') + '" data-ttype="W">월세</button>' +
+          '</div>' +
+          '<table class="vhn-cmp-table vhn-trade-tbl">' +
+            '<thead><tr><th>계약일</th><th>층</th><th>실거래가</th><th>직전 대비</th></tr></thead>' +
+            '<tbody>' + (rowsHtml || '<tr><td colspan="4" style="text-align:center;color:#8b95a1;">거래 내역 없음</td></tr>') + '</tbody>' +
+          '</table>' +
+          '<div class="vhn-molit-foot">' +
+            '<span>국토부 실거래가 공개시스템 Open API 자동 연동 지원</span>' +
+            '<a href="https://rt.molit.go.kr/" target="_blank" rel="noopener noreferrer">🏛️ 국토부 원문 조회 ›</a>' +
           '</div>' +
         '</div>' +
         '<div class="vhn-card">' +
           '<div class="vhn-card-title"><span>📊 5년 매매 · 전세 추이 (' + pyLabel + ')</span></div>' +
           build5YearChartSvg(ap, sc) +
-        '</div>' +
-        '<div class="vhn-card">' +
-          '<div class="vhn-card-title"><span>최근 실거래 참고 구간</span></div>' +
-          '<table class="vhn-cmp-table">' +
-            '<thead><tr><th>구분</th><th>전용</th><th>참고가</th><th>비고</th></tr></thead>' +
-            '<tbody>' +
-              '<tr><td>매매</td><td>' + pyLabel + '</td><td style="color:#5344f5;font-weight:900;">' + fmtUk(pUk) + '</td><td>중층 기준</td></tr>' +
-              '<tr><td>매매</td><td>' + pyLabel + '</td><td>' + fmtUk(pUk * 0.97) + '</td><td>저층/직전</td></tr>' +
-              '<tr><td>전세</td><td>' + pyLabel + '</td><td style="color:#00a99d;font-weight:900;">' + fmtUk(jUk) + '</td><td>전세가율 ' + ap.j_ratio + '%</td></tr>' +
-            '</tbody>' +
-          '</table>' +
         '</div>';
     } else if (dtab === 'budget') {
       // 이 단지 가격 자동 대입: 취득세 · 보유세 · 주담대 월 원리금 원스톱 계산
@@ -587,6 +687,12 @@
     sheet.querySelectorAll('[data-sc]').forEach(function (b) {
       b.onclick = function () {
         state.areaScale = Number(b.dataset.sc) || 1.0;
+        renderAptDetail(ap);
+      };
+    });
+    sheet.querySelectorAll('[data-ttype]').forEach(function (b) {
+      b.onclick = function () {
+        state.tradeType = b.dataset.ttype || 'S';
         renderAptDetail(ap);
       };
     });
@@ -965,17 +1071,36 @@
     state.favIds = loadLocal(FAV_KEY, []);
     state.stories = loadLocal(STORY_KEY, {});
 
-    fetch('./apartments_kr.json?v=490')
+    fetch('./apartments_kr.json?v=590')
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (!data || !Array.isArray(data.apartments)) return;
         state.apts = data.apartments;
+        var aptTab = document.querySelector('.map-layer-tab[data-mlayer="apt"]');
+        if (aptTab) aptTab.textContent = '아파트 ' + state.apts.length;
         mountSidebarTicker();
         buildMapHud();
         hookSearchBar();
         renderViewportMarkers();
         state.map.on('moveend', scheduleRender);
         state.map.on('zoomend', scheduleRender);
+      })
+      .catch(function () {});
+
+    // 국토부 실시간 공식 실거래가(real_trades.json) 자동 병합 (API 키 활성 시 즉시 반영)
+    fetch('./real_trades.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || d.mode !== 'live' || !Array.isArray(d.districts)) return;
+        var mapObj = {};
+        d.districts.forEach(function (dist) {
+          (dist.trades || []).forEach(function (t) {
+            if (!t || !t.apt_name) return;
+            if (!mapObj[t.apt_name]) mapObj[t.apt_name] = [];
+            mapObj[t.apt_name].push(t);
+          });
+        });
+        state.molitMap = mapObj;
       })
       .catch(function () {});
   }
