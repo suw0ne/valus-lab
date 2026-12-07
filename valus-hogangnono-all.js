@@ -34,11 +34,15 @@
     acadMarkers: [],
     mode: 'sale', // sale | jeonse | pyeong | gap | chg
     priceRange: 'all', // all | u10 | 10_20 | 20_30 | o30
+    minUnits: 0, // 0 | 500 | 1000 | 2000
+    ageMode: 'all', // all | y5 | y10 | y20p
     regionJump: '서울',
     filter: 'all',
     activeLayer: 'apt', // apt | cheongyak | school | dev
     openPop: '', // region | mode | price | cond | ''
     acadVisible: false,
+    sunSeason: 'equinox',
+    sunHour: 13,
     selectedId: '',
     detailTab: 'price', // price | budget | deal | info | story
     tradeType: 'S', // S(매매) | J(전세) | W(월세)
@@ -92,6 +96,11 @@
       if (state.priceRange === '10_20' && (p <= 10 || p > 20)) return false;
       if (state.priceRange === '20_30' && (p <= 20 || p > 30)) return false;
       if (state.priceRange === 'o30' && p < 30) return false;
+      if (state.minUnits > 0 && (Number(a.units) || 0) < state.minUnits) return false;
+      var age = Math.max(0, 2026 - (Number(a.year) || 2015));
+      if (state.ageMode === 'y5' && age > 5) return false;
+      if (state.ageMode === 'y10' && age > 10) return false;
+      if (state.ageMode === 'y20p' && age < 20) return false;
       return true;
     });
   }
@@ -567,6 +576,8 @@
         '<div class="vhn-card">' +
           '<div class="vhn-card-title"><span>📊 5년 매매 · 전세 추이 (' + pyLabel + ')</span></div>' +
           build5YearChartSvg(ap, sc) +
+          (window.ValusProptechParity ? window.ValusProptechParity.buildFloorplanAndMaintHtml(ap, sc) : '') +
+          (window.ValusProptechParity ? window.ValusProptechParity.buildPriceAlertHtml(ap, pUk) : '') +
         '</div>';
     } else if (dtab === 'budget') {
       // 이 단지 가격 자동 대입: 취득세 · 보유세 · 주담대 월 원리금 원스톱 계산
@@ -602,6 +613,7 @@
       var saveMan = Math.max(0, capMan - bidMan);
       var safeJeonse = ap.j_ratio <= 65;
       bodyHtml =
+        (window.ValusProptechParity ? window.ValusProptechParity.buildAskingVsTradeHtml(ap, pUk) : '') +
         '<div class="vhn-card">' +
           '<div class="vhn-card-title"><span>🔨 이 집 수수료 역경매 절감 시뮬레이션</span><span style="color:#027a48;font-size:0.72rem;font-weight:800;">-' + saveMan.toLocaleString('ko-KR') + '만 절감</span></div>' +
           '<div class="vhn-price-grid" style="margin-bottom:10px;">' +
@@ -629,6 +641,9 @@
           '</div>' +
           '<div class="vhn-pbox" style="margin-bottom:7px;"><div class="vhn-pbox-lbl">배정 초·중학교</div><div class="vhn-pbox-val" style="font-size:0.9rem;">🏫 ' + esc(ap.school) + '</div></div>' +
           '<div class="vhn-pbox"><div class="vhn-pbox-lbl">최단 지하철 · 도보</div><div class="vhn-pbox-val purple" style="font-size:0.9rem;">🚇 ' + esc(ap.station) + ' 도보 약 ' + ap.walk_m + '분</div></div>' +
+          (window.ValusProptechParity ? window.ValusProptechParity.buildSunlightHtml(state.sunSeason, state.sunHour) : '') +
+          (window.ValusProptechParity ? window.ValusProptechParity.buildCommuteHtml(ap) : '') +
+          (window.ValusProptechParity ? window.ValusProptechParity.buildSupply3YrHtml(ap) : '') +
         '</div>' +
         '<div class="vhn-card">' +
           '<div class="vhn-card-title"><span>🧭 임장 · 로드뷰 · 매물 · 유튜브 바로가기</span></div>' +
@@ -719,9 +734,14 @@
         state.compareIds.splice(idx, 1);
       }
       renderAptDetail(ap);
+      refreshCompareBar();
     };
     var openCmp = sheet.querySelector('#vhn-open-cmp');
     if (openCmp) openCmp.onclick = openCompareView;
+    if (window.ValusProptechParity && window.ValusProptechParity.bindDetailWidgets) {
+      window.ValusProptechParity.bindDetailWidgets(sheet, ap, state);
+    }
+    refreshCompareBar();
 
     var cashRng = sheet.querySelector('#vhn-cash-range');
     if (cashRng) {
@@ -755,6 +775,18 @@
         renderAptDetail(ap);
       };
     }
+  }
+
+  function refreshCompareBar() {
+    if (!window.ValusProptechParity || !window.ValusProptechParity.syncCompareBar) return;
+    window.ValusProptechParity.syncCompareBar(state.apts, state.compareIds, openCompareView, function () {
+      state.compareIds = [];
+      refreshCompareBar();
+      if (state.selectedId) {
+        var cur = state.apts.find(function (a) { return a.id === state.selectedId; });
+        if (cur) renderAptDetail(cur);
+      }
+    });
   }
 
   function openCompareView() {
@@ -913,8 +945,8 @@
         '</div>' +
       '</div>' +
 
-      '<div class="vhn-cond-pop" id="vhn-pop-cond" hidden>' +
-        '<div class="vhn-cond-title">단지 조건</div>' +
+      '<div class="vhn-cond-pop wide" id="vhn-pop-cond" hidden>' +
+        '<div class="vhn-cond-title">단지 특성</div>' +
         '<div class="vhn-cond-grid">' +
           '<button type="button" class="vhn-cond-item is-on" data-vhn-filter="all">전체</button>' +
           '<button type="button" class="vhn-cond-item" data-vhn-filter="신고가">🔥 신고가</button>' +
@@ -923,6 +955,20 @@
           '<button type="button" class="vhn-cond-item" data-vhn-filter="역세권">🚇 역세권</button>' +
           '<button type="button" class="vhn-cond-item" data-vhn-filter="초품아">🏫 초품아</button>' +
           '<button type="button" class="vhn-cond-item" data-vhn-filter="재건축">🏗️ 재건축</button>' +
+        '</div>' +
+        '<div class="vhn-cond-title" style="margin-top:10px;">세대수 (네이버부동산 조건)</div>' +
+        '<div class="vhn-cond-grid">' +
+          '<button type="button" class="vhn-cond-item is-on" data-vhn-units="0">전체</button>' +
+          '<button type="button" class="vhn-cond-item" data-vhn-units="500">500세대+</button>' +
+          '<button type="button" class="vhn-cond-item" data-vhn-units="1000">1,000세대+</button>' +
+          '<button type="button" class="vhn-cond-item" data-vhn-units="2000">2,000세대+</button>' +
+        '</div>' +
+        '<div class="vhn-cond-title" style="margin-top:10px;">준공연식</div>' +
+        '<div class="vhn-cond-grid">' +
+          '<button type="button" class="vhn-cond-item is-on" data-vhn-age="all">전체</button>' +
+          '<button type="button" class="vhn-cond-item" data-vhn-age="y5">5년 이내</button>' +
+          '<button type="button" class="vhn-cond-item" data-vhn-age="y10">10년 이내</button>' +
+          '<button type="button" class="vhn-cond-item" data-vhn-age="y20p">20년+ (정비)</button>' +
         '</div>' +
         '<div class="vhn-cond-title" style="margin-top:10px;">부가 보기</div>' +
         '<div class="vhn-cond-grid">' +
@@ -974,11 +1020,12 @@
       btnPrice.textContent = (PRICE_LABELS[state.priceRange] || '가격 전체') + ' ▾';
       btnPrice.classList.toggle('is-active', state.priceRange !== 'all');
 
-      var condLabel = state.filter !== 'all' ? state.filter : (state.acadVisible ? '학원가' : '조건');
+      var condCnt = (state.filter !== 'all' ? 1 : 0) + (state.minUnits > 0 ? 1 : 0) + (state.ageMode !== 'all' ? 1 : 0) + (state.acadVisible ? 1 : 0);
+      var condLabel = condCnt > 0 ? ('조건 (' + condCnt + ')') : '조건';
       btnCond.textContent = condLabel + ' ▾';
-      btnCond.classList.toggle('is-active', state.filter !== 'all' || state.acadVisible);
+      btnCond.classList.toggle('is-active', condCnt > 0);
 
-      var hasCustom = state.mode !== 'sale' || state.priceRange !== 'all' || state.filter !== 'all' || state.acadVisible;
+      var hasCustom = state.mode !== 'sale' || state.priceRange !== 'all' || condCnt > 0;
       btnReset.hidden = !hasCustom;
 
       Object.keys(popMap).forEach(function (k) {
@@ -1018,12 +1065,16 @@
       ev.stopPropagation();
       state.mode = 'sale';
       state.priceRange = 'all';
+      state.minUnits = 0;
+      state.ageMode = 'all';
       state.filter = 'all';
       state.openPop = '';
       if (state.acadVisible) toggleAcademyOverlay(false);
       hud.querySelectorAll('[data-vhn-mode]').forEach(function (b) { b.classList.toggle('is-on', b.dataset.vhnMode === 'sale'); });
       hud.querySelectorAll('[data-vhn-price]').forEach(function (b) { b.classList.toggle('is-on', b.dataset.vhnPrice === 'all'); });
       hud.querySelectorAll('[data-vhn-filter]').forEach(function (b) { b.classList.toggle('is-on', b.dataset.vhnFilter === 'all'); });
+      hud.querySelectorAll('[data-vhn-units]').forEach(function (b) { b.classList.toggle('is-on', b.dataset.vhnUnits === '0'); });
+      hud.querySelectorAll('[data-vhn-age]').forEach(function (b) { b.classList.toggle('is-on', b.dataset.vhnAge === 'all'); });
       syncCondBar();
       renderViewportMarkers();
     });
@@ -1056,6 +1107,26 @@
         state.filter = btn.dataset.vhnFilter;
         state.openPop = '';
         hud.querySelectorAll('[data-vhn-filter]').forEach(function (b) { b.classList.toggle('is-on', b === btn); });
+        syncCondBar();
+        renderViewportMarkers();
+      });
+    });
+
+    hud.querySelectorAll('[data-vhn-units]').forEach(function (btn) {
+      btn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        state.minUnits = parseInt(btn.dataset.vhnUnits, 10) || 0;
+        hud.querySelectorAll('[data-vhn-units]').forEach(function (b) { b.classList.toggle('is-on', b === btn); });
+        syncCondBar();
+        renderViewportMarkers();
+      });
+    });
+
+    hud.querySelectorAll('[data-vhn-age]').forEach(function (btn) {
+      btn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        state.ageMode = btn.dataset.vhnAge || 'all';
+        hud.querySelectorAll('[data-vhn-age]').forEach(function (b) { b.classList.toggle('is-on', b === btn); });
         syncCondBar();
         renderViewportMarkers();
       });

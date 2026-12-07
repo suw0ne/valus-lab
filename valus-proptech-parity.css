@@ -1,0 +1,361 @@
+/* ==========================================================================
+   VALUS LAB v63.0 — 호갱노노·네이버부동산 100% 기능 패리티 UI (valus-proptech-parity.css)
+   - 일조량 시뮬레이터(SVG) · 4Bay/3Bay 평면도(SVG)+관리비 · 3년 입주물량 · 통근시간 · 목표가 알림 · 하단 비교함 바
+   ========================================================================== */
+
+.vpp-box {
+  background: #f9fafb;
+  border: 1px solid #eef1f6;
+  border-radius: 12px;
+  padding: 11px 12px;
+  margin-top: 10px;
+}
+
+.vpp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: #191f28;
+}
+
+.vpp-sub {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #6b7684;
+}
+
+/* ── 1. 네이버부동산식 평면도 + 관리비 ── */
+.vpp-fp-wrap {
+  display: grid;
+  grid-template-columns: 146px 1fr;
+  gap: 10px;
+  align-items: center;
+}
+
+.vpp-fp-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #ffffff;
+  border: 1px solid #e5e8eb;
+  border-radius: 10px;
+}
+
+.vpp-fp-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.73rem;
+  color: #4e5968;
+}
+
+.vpp-fp-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.vpp-fp-row strong {
+  color: #191f28;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.vpp-maint-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.vpp-maint-cell {
+  background: #ffffff;
+  border: 1px solid #eef1f6;
+  border-radius: 8px;
+  padding: 6px 4px;
+  text-align: center;
+}
+
+.vpp-maint-cell span {
+  display: block;
+  font-size: 0.64rem;
+  color: #8b95a1;
+  font-weight: 700;
+}
+
+.vpp-maint-cell strong {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 900;
+  color: #191f28;
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
+
+/* ── 2. 호갱노노식 일조량 시뮬레이터 ── */
+.vpp-sun-seasons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.vpp-sun-btn {
+  height: 27px;
+  border-radius: 7px;
+  border: 1px solid #e5e8eb;
+  background: #ffffff;
+  color: #4e5968;
+  font-family: inherit;
+  font-size: 0.71rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.vpp-sun-btn.active {
+  background: #f59e0b;
+  border-color: #f59e0b;
+  color: #ffffff;
+}
+
+.vpp-sun-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  border: 1px solid #fde68a;
+  background: linear-gradient(180deg, #fffbeb 0%, #f8fafc 100%);
+}
+
+.vpp-sun-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 7px;
+  font-size: 0.73rem;
+  font-weight: 800;
+  color: #333d4b;
+}
+
+.vpp-sun-ctrl input[type="range"] {
+  flex: 1;
+  accent-color: #f59e0b;
+}
+
+/* ── 3. 핵심 업무지구 통근 시간 ── */
+.vpp-commute-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.vpp-com-card {
+  background: #ffffff;
+  border: 1px solid #eef1f6;
+  border-radius: 9px;
+  padding: 8px 6px;
+  text-align: center;
+}
+
+.vpp-com-hub {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #6b7684;
+}
+
+.vpp-com-min {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 900;
+  color: #5344f5;
+  margin: 2px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.vpp-com-km {
+  display: block;
+  font-size: 0.64rem;
+  color: #8b95a1;
+}
+
+/* ── 4. 향후 3년 입주물량 막대 차트 ── */
+.vpp-sup-bars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  align-items: end;
+  height: 76px;
+  padding-top: 10px;
+}
+
+.vpp-sup-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  height: 100%;
+}
+
+.vpp-sup-val {
+  font-size: 0.68rem;
+  font-weight: 900;
+  color: #333d4b;
+  font-variant-numeric: tabular-nums;
+}
+
+.vpp-sup-bar {
+  width: 34px;
+  min-height: 6px;
+  border-radius: 6px 6px 2px 2px;
+  background: #5344f5;
+}
+
+.vpp-sup-bar.low { background: #10b981; }
+.vpp-sup-bar.high { background: #f04452; }
+
+.vpp-sup-yr {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #6b7684;
+}
+
+/* ── 5. 목표가 알림 + 네이버식 호가 vs 실거래 비교 ── */
+.vpp-alert-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.vpp-alert-inp {
+  width: 82px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid #d1d6db;
+  padding: 0 8px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #191f28;
+  text-align: right;
+}
+
+.vpp-alert-btn {
+  flex: 1;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: #5344f5;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.vpp-alert-btn.is-set {
+  background: #027a48;
+}
+
+.vpp-ask-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vpp-ask-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid #eef1f6;
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-size: 0.75rem;
+}
+
+.vpp-ask-tag {
+  display: inline-block;
+  font-size: 0.64rem;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 5px;
+  margin-right: 4px;
+}
+
+.vpp-ask-tag.low { background: #ecfdf5; color: #027a48; }
+.vpp-ask-tag.mid { background: #f1efff; color: #5344f5; }
+.vpp-ask-tag.high { background: #fff1f2; color: #e11d48; }
+
+/* ── 6. 지도 하단 호갱노노식 단지 비교함 플로팅 바 ── */
+.vpp-cmp-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 42;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #191f28;
+  color: #ffffff;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.28);
+  max-width: calc(100% - 28px);
+}
+
+.vpp-cmp-bar.open {
+  display: inline-flex;
+}
+
+.vpp-cmp-names {
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 260px;
+}
+
+.vpp-cmp-go {
+  height: 28px;
+  padding: 0 11px;
+  border: none;
+  border-radius: 999px;
+  background: #5344f5;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.vpp-cmp-go:disabled {
+  background: #4e5968;
+  cursor: default;
+}
+
+.vpp-cmp-clr {
+  height: 26px;
+  padding: 0 7px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+/* ── 7. 조건 팝오버 확장 (세대수·연식) ── */
+.vhn-cond-pop.wide {
+  width: 320px;
+}
