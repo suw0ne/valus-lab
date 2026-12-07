@@ -1,0 +1,286 @@
+/* ==========================================================================
+   VALUS LAB v54.0 — 토스급 한도·세금·청약 통합 스튜디오 (valus-calc-studio.css)
+   - 구형 6탭 저퀄 폼 전면 숨김 → 토스 TDS 쿨그레이(#f2f4f6) + 24px 순백색 카드 3탭 스튜디오
+   - ① 부동산 3대 세금·A4 PDF (기본) ② DSR 한도·청약 안전마진 ③ 연말정산·청약가점 84점
+   ========================================================================== */
+
+#slide-simulator.slide-paper {
+  background: #f2f4f6 !important;
+  padding-top: 22px !important;
+}
+
+/* 구형 저퀄 6탭 계산기 UI 숨김 (비파괴 — 레거시 JS 함수는 유지하되 저퀄 폼 노출 차단) */
+#slide-simulator .slide-head,
+#slide-simulator .seg-tabs-wrap,
+#slide-simulator .panel {
+  display: none !important;
+}
+
+.vcs-wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.vcs-wrap *,
+.vcs-wrap *::before,
+.vcs-wrap *::after {
+  box-sizing: border-box;
+}
+
+.vcs-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.vcs-kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #3182f6;
+  background: #e8f3ff;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+
+.vcs-title {
+  margin: 0;
+  font-size: 1.38rem;
+  font-weight: 900;
+  color: #191f28;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+
+.vcs-sub {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  color: #6b7684;
+  font-weight: 500;
+}
+
+/* 토스 시그니처 3탭 세그먼트 바 */
+.vcs-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 5px;
+  border-radius: 16px;
+  background: #e5e8eb;
+  margin-bottom: 16px;
+}
+
+.vcs-tab {
+  min-height: 44px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: #4e5968;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+
+.vcs-tab.active {
+  background: #ffffff;
+  color: #191f28;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+}
+
+.vcs-pane {
+  display: none;
+}
+
+.vcs-pane.active {
+  display: block;
+}
+
+/* 토스 24px 카드 2열 스튜디오 */
+.vcs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.vcs-card {
+  background: #ffffff;
+  border: none;
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+}
+
+.vcs-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.vcs-card-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 900;
+  color: #191f28;
+  letter-spacing: -0.02em;
+}
+
+.vcs-result-hero {
+  background: linear-gradient(135deg, #1b64da 0%, #3182f6 100%);
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+
+.vcs-result-hero.green {
+  background: linear-gradient(135deg, #047857 0%, #10b981 100%);
+}
+
+.vcs-result-hero.purple {
+  background: linear-gradient(135deg, #4b3be8 0%, #6354fa 100%);
+}
+
+.vcs-rh-lbl {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.86);
+  margin-bottom: 4px;
+}
+
+.vcs-rh-val {
+  font-size: 1.72rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.vcs-rh-sub {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-variant-numeric: tabular-nums;
+}
+
+.vcs-field {
+  margin-bottom: 14px;
+}
+
+.vcs-field-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #4e5968;
+  margin-bottom: 6px;
+}
+
+.vcs-field-top strong {
+  color: #191f28;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.vcs-range {
+  width: 100%;
+  accent-color: #3182f6;
+  cursor: pointer;
+}
+
+.vcs-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.vcs-chip {
+  height: 28px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 8px;
+  background: #f2f4f6;
+  color: #333d4b;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.vcs-chip:hover,
+.vcs-chip.active {
+  background: #3182f6;
+  color: #ffffff;
+}
+
+.vcs-kv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #f9fafb;
+  border-radius: 14px;
+  padding: 13px 14px;
+  font-size: 0.82rem;
+}
+
+.vcs-kv {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #4e5968;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.vcs-kv strong {
+  color: #191f28;
+  font-weight: 800;
+}
+
+.vcs-btn-primary {
+  width: 100%;
+  height: 46px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 13px;
+  background: #3182f6;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.vcs-btn-primary:hover { background: #1b64da; }
+
+/* 3대 세금 리포트 마운트 여백 보정 */
+#valus-tax-report-mount {
+  margin-top: 0 !important;
+}
+
+@media (max-width: 860px) {
+  .vcs-grid {
+    grid-template-columns: 1fr;
+  }
+  .vcs-tabs {
+    grid-template-columns: 1fr;
+  }
+  .vcs-card {
+    padding: 18px 16px;
+    border-radius: 20px;
+  }
+}
