@@ -1,30 +1,32 @@
 /* ==========================================================================
-   VALUS LAB v51.0 — 토스(Toss) 1:1 사용자 편의 & TDS 디자인 시스템 (valus-toss-ux.css)
-   - 시그니처 쿨그레이(#f2f4f6) 캔버스 + 무테두리 24px 순백색 카드 피드
-   - 내 자산 1초 요약 + 👁️ 지하철 금액 숨기기 + 토스형 ListRow 미니 액션 버튼
-   - 1화면 1질문 30초 내집마련 마법사(금액 알약 추가 버튼) + 오늘 챙길 돈 알림
-   - 48px+ 터치 타깃 · 쫀득한 TDS 스프링 탭 피드백(scale 0.975)
+   VALUS LAB v52.0 — 한눈에 보이는 6대 킬러 쇼케이스 벤토 & 토스 TDS 홈 (valus-toss-ux.css)
+   - 중복 구형 홈 섹션 5종 전면 정리(Subtract-Before-Add · 스크롤 1/3 다이어트)
+   - 첫 화면(Above-the-Fold) 1초 스캔: 슬림 내 자산 바 + 6대 핵심 기능 클릭 유도 벤토(PC 3×2 / 모바일 2×3)
+   - 토스 시그니처 1화면 1질문 30초 내집마련 한도 마법사 + 🙈 지하철 금액 숨기기
    ========================================================================== */
 
-/* 홈 화면 토스 TDS 캔버스 리스킨 */
 #slide-cover.slide-cover {
   background: #f2f4f6 !important;
 }
 
 #slide-cover .cover-stage {
-  max-width: 780px !important;
+  max-width: 1080px !important;
   text-align: left !important;
-  padding-top: 16px !important;
+  padding-top: 14px !important;
 }
 
-/* 중복 구형 히어로·구형 4카드 숨김 → 토스 네이티브 홈 피드로 일원화 (Subtract-Before-Add) */
+/* 중복 구형 홈 섹션 5종 완전 숨김 → 6대 킬러 벤토 + 5대 1위 앱 워크벤치로 2단 압축 */
 #slide-cover .cover-title,
 #slide-cover .cover-sub,
-#slide-cover .home-asset-feed {
+#slide-cover .home-asset-feed,
+#slide-cover #home-money-flow-card,
+#slide-cover .toss-re-list-card,
+#slide-cover #valus-recent-strip,
+#slide-cover .home-quick-label,
+#slide-cover .cover-deck {
   display: none !important;
 }
 
-/* 토스형 홈 피드 컨테이너 */
 .vtoss-feed {
   display: flex;
   flex-direction: column;
@@ -42,312 +44,296 @@
   box-sizing: border-box;
 }
 
-/* 토스 상단 통합 검색 알약 바 */
-.vtoss-search-trigger {
+/* ── 1. 상단 1줄 슬림 토스 자산 · 시세 · 30초 한도 바 ── */
+.vtoss-top-strip {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  width: 100%;
-  height: 48px;
-  padding: 0 16px;
-  border: none;
-  border-radius: 16px;
+  gap: 10px 14px;
+  padding: 13px 18px;
+  border-radius: 20px;
   background: #ffffff;
-  color: #8b95a1;
-  font-family: inherit;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
   box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
-  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), background 140ms ease;
 }
 
-.vtoss-search-trigger:active {
-  transform: scale(0.985);
-  background: #f9fafb;
+.vtoss-strip-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
 }
 
-.vtoss-search-kbd {
-  font-size: 0.72rem;
+.vtoss-strip-lbl {
+  font-size: 0.78rem;
   font-weight: 700;
   color: #6b7684;
-  background: #f2f4f6;
-  padding: 3px 8px;
-  border-radius: 7px;
 }
 
-/* 토스 시그니처 24px 순백색 카드 */
-.vtoss-card {
-  background: #ffffff;
-  border: none;
-  border-radius: 24px;
-  padding: 20px 20px 18px;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.035);
-}
-
-.vtoss-card-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 14px;
-}
-
-.vtoss-card-title {
-  margin: 0;
-  font-size: 1.02rem;
-  font-weight: 800;
+.vtoss-strip-amt {
+  font-size: 1.28rem;
+  font-weight: 900;
   color: #191f28;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.vtoss-strip-right {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 7px;
+}
+
+.vtoss-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #f2f4f6;
+  color: #333d4b;
+  font-size: 0.73rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .vtoss-ghost-btn {
   height: 30px;
   padding: 0 10px;
   border: none;
-  border-radius: 8px;
+  border-radius: 9px;
   background: #f2f4f6;
   color: #4e5968;
   font-family: inherit;
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 700;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  transition: background 130ms ease, transform 130ms ease;
+  transition: background 120ms ease, transform 120ms ease;
 }
 
-.vtoss-ghost-btn:hover {
-  background: #e5e8eb;
+.vtoss-ghost-btn:hover { background: #e5e8eb; }
+.vtoss-ghost-btn:active { transform: scale(0.96); }
+
+.vtoss-cta-pill {
+  height: 34px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 10px;
+  background: #3182f6;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 4px 12px rgba(49, 130, 246, 0.25);
+  transition: transform 130ms ease, background 130ms ease;
 }
 
-.vtoss-ghost-btn:active {
-  transform: scale(0.96);
-}
+.vtoss-cta-pill:hover { background: #1b64da; }
+.vtoss-cta-pill:active { transform: scale(0.96); }
 
-/* 카드 1: 내 자산 최상단 숫자 */
-.vtoss-nw-top {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding-bottom: 14px;
-  margin-bottom: 10px;
-  border-bottom: 1px solid #f2f4f6;
-}
-
-.vtoss-nw-amount {
-  font-size: 1.78rem;
-  font-weight: 900;
-  color: #191f28;
-  letter-spacing: -0.035em;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.15;
-}
-
-.vtoss-nw-sub {
-  font-size: 0.79rem;
-  font-weight: 700;
-  color: #3182f6;
-}
-
-/* 토스 시그니처 ListRow */
-.vtoss-list {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.vtoss-row {
+/* ── 2. 6대 핵심 킬러 기능 클릭 유도 벤토 쇼케이스 (PC 3×2 · 모바일 2×3) ── */
+.vtoss-bento-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding: 0 4px;
+}
+
+.vtoss-bento-title {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #333d4b;
+  letter-spacing: -0.02em;
+}
+
+.vtoss-bento-sub {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #6b7684;
+}
+
+.vtoss-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
-  min-height: 58px;
-  padding: 8px 6px;
-  border: none;
-  border-radius: 14px;
-  background: transparent;
-  width: 100%;
+}
+
+.vtoss-bento-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 18px 16px;
+  border-radius: 22px;
+  border: 1px solid rgba(15, 23, 42, 0.05);
+  background: #ffffff;
+  color: #191f28;
   text-align: left;
   font-family: inherit;
   cursor: pointer;
-  transition: background 130ms ease, transform 130ms cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms ease, border-color 160ms ease;
+  overflow: hidden;
 }
 
-.vtoss-row:hover {
-  background: #f9fafb;
+.vtoss-bento-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.10);
+  border-color: rgba(49, 130, 246, 0.35);
 }
 
-.vtoss-row:active {
-  transform: scale(0.985);
-  background: #f2f4f6;
+.vtoss-bento-card:active {
+  transform: scale(0.98);
 }
 
-.vtoss-row-left {
+/* 핵심 2대 킬러 카드 컬러 시그니처 하이라이트 (클릭 시선 1순위) */
+.vtoss-bento-card.is-purple {
+  background: linear-gradient(145deg, #4b3be8 0%, #6354fa 100%);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 10px 26px rgba(83, 68, 245, 0.24);
+}
+
+.vtoss-bento-card.is-navy {
+  background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22);
+}
+
+.vtoss-bento-card.is-blue {
+  background: linear-gradient(145deg, #1b64da 0%, #3182f6 100%);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 10px 26px rgba(49, 130, 246, 0.22);
+}
+
+.vtoss-bc-top {
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-width: 0;
+  justify-content: space-between;
+  gap: 8px;
 }
 
-.vtoss-ico {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
+.vtoss-bc-ico {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
   display: grid;
   place-items: center;
   font-size: 1.15rem;
-  flex-shrink: 0;
   background: #f2f4f6;
+  flex-shrink: 0;
 }
 
-.vtoss-row-lbl {
-  display: block;
-  font-size: 0.77rem;
-  font-weight: 600;
-  color: #6b7684;
-  line-height: 1.25;
+.vtoss-bento-card.is-purple .vtoss-bc-ico,
+.vtoss-bento-card.is-navy .vtoss-bc-ico,
+.vtoss-bento-card.is-blue .vtoss-bc-ico {
+  background: rgba(255, 255, 255, 0.16);
 }
 
-.vtoss-row-val {
-  display: block;
-  margin-top: 2px;
-  font-size: 1rem;
+.vtoss-bc-badge {
+  font-size: 0.67rem;
   font-weight: 800;
-  color: #191f28;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
-}
-
-.vtoss-mini-cta {
-  height: 32px;
-  padding: 0 12px;
-  border-radius: 9px;
-  background: #f2f4f6;
-  color: #333d4b;
-  font-size: 0.76rem;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  flex-shrink: 0;
-}
-
-.vtoss-mini-cta.blue {
-  background: #e8f3ff;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #eef4ff;
   color: #1b64da;
+  white-space: nowrap;
 }
 
-.vtoss-mini-cta.red {
-  background: #ffeeef;
-  color: #e11d48;
+.vtoss-bento-card.is-purple .vtoss-bc-badge,
+.vtoss-bento-card.is-navy .vtoss-bc-badge,
+.vtoss-bento-card.is-blue .vtoss-bc-badge {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
 }
 
-/* 카드 2: 토스 1초 빠른 실행 4버튼 그리드 */
-.vtoss-quick-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+.vtoss-bc-title {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 1.28;
 }
 
-.vtoss-quick-btn {
+.vtoss-bc-desc {
+  margin: 4px 0 0;
+  font-size: 0.77rem;
+  font-weight: 500;
+  color: #6b7684;
+  line-height: 1.4;
+}
+
+.vtoss-bento-card.is-purple .vtoss-bc-desc,
+.vtoss-bento-card.is-navy .vtoss-bc-desc,
+.vtoss-bento-card.is-blue .vtoss-bc-desc {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+/* 미니 라이브 숫자 칩 (클릭 호기심 유도 핵심) */
+.vtoss-bc-chips {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 14px 6px;
-  border: none;
-  border-radius: 18px;
-  background: #ffffff;
-  color: #191f28;
-  font-family: inherit;
-  cursor: pointer;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.035);
-  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), background 140ms ease;
+  flex-wrap: wrap;
+  gap: 5px;
 }
 
-.vtoss-quick-btn:hover {
-  background: #f9fafb;
-}
-
-.vtoss-quick-btn:active {
-  transform: scale(0.95);
-}
-
-.vtoss-quick-ico {
-  width: 42px;
-  height: 42px;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
-  font-size: 1.2rem;
-}
-
-.vtoss-quick-txt {
-  font-size: 0.78rem;
+.vtoss-bc-chip {
+  font-size: 0.7rem;
   font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: #f2f4f6;
   color: #333d4b;
-  letter-spacing: -0.02em;
-  text-align: center;
-  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
 }
 
-/* 카드 3: 토스 시그니처 '30초 내집마련 마법사' 배너 카드 */
-.vtoss-wizard-banner {
+.vtoss-bento-card.is-purple .vtoss-bc-chip,
+.vtoss-bento-card.is-navy .vtoss-bc-chip,
+.vtoss-bento-card.is-blue .vtoss-bc-chip {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.vtoss-bc-cta {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  width: 100%;
-  padding: 18px 20px;
-  border: none;
-  border-radius: 22px;
-  background: linear-gradient(135deg, #3182f6 0%, #1b64da 100%);
-  color: #ffffff;
-  text-align: left;
-  font-family: inherit;
-  cursor: pointer;
-  box-shadow: 0 10px 26px rgba(49, 130, 246, 0.24);
-  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.vtoss-wizard-banner:active {
-  transform: scale(0.985);
-}
-
-.vtoss-wb-kicker {
-  font-size: 0.72rem;
-  font-weight: 800;
-  color: rgba(255, 255, 255, 0.85);
-  margin-bottom: 4px;
-}
-
-.vtoss-wb-title {
-  font-size: 1.06rem;
-  font-weight: 900;
-  letter-spacing: -0.025em;
-  line-height: 1.3;
-}
-
-.vtoss-wb-cta {
-  padding: 9px 14px;
+  padding: 9px 12px;
   border-radius: 11px;
+  background: #f2f4f6;
+  color: #191f28;
+  font-size: 0.79rem;
+  font-weight: 800;
+}
+
+.vtoss-bento-card.is-purple .vtoss-bc-cta {
+  background: #ffffff;
+  color: #4b3be8;
+}
+
+.vtoss-bento-card.is-navy .vtoss-bc-cta {
+  background: #facc15;
+  color: #0f172a;
+}
+
+.vtoss-bento-card.is-blue .vtoss-bc-cta {
   background: #ffffff;
   color: #1b64da;
-  font-size: 0.8rem;
-  font-weight: 800;
-  white-space: nowrap;
-  flex-shrink: 0;
 }
 
-/* 토스식 1화면 1질문 마법사 바텀시트 모달 */
+/* ── 3. 토스식 1화면 1질문 마법사 바텀시트 모달 ── */
 .vtoss-modal-bd {
   position: fixed;
   inset: 0;
@@ -359,9 +345,7 @@
   justify-content: center;
 }
 
-.vtoss-modal-bd.open {
-  display: flex;
-}
+.vtoss-modal-bd.open { display: flex; }
 
 @media (min-width: 768px) {
   .vtoss-modal-bd {
@@ -381,9 +365,7 @@
 }
 
 @media (min-width: 768px) {
-  .vtoss-modal {
-    border-radius: 26px;
-  }
+  .vtoss-modal { border-radius: 26px; }
 }
 
 .vtoss-modal * { box-sizing: border-box; }
@@ -469,13 +451,8 @@
   cursor: pointer;
 }
 
-.vtoss-pill-add:hover {
-  background: #e5e8eb;
-}
-
-.vtoss-pill-add:active {
-  transform: scale(0.96);
-}
+.vtoss-pill-add:hover { background: #e5e8eb; }
+.vtoss-pill-add:active { transform: scale(0.96); }
 
 .vtoss-modal-actions {
   display: flex;
@@ -493,11 +470,9 @@
   font-size: 0.96rem;
   font-weight: 800;
   cursor: pointer;
-  transition: transform 130ms ease, background 130ms ease;
 }
 
 .vtoss-btn-primary:hover { background: #1b64da; }
-.vtoss-btn-primary:active { transform: scale(0.98); }
 
 .vtoss-btn-sub {
   height: 52px;
@@ -512,34 +487,54 @@
   cursor: pointer;
 }
 
-/* 홈 내 기존 카드들도 토스 24px 화이트 스타일로 자연 통일 */
-#slide-cover .home-mf-card,
-#slide-cover .toss-re-list-card,
-#slide-cover .valus-recent-strip,
 #slide-cover .vsl-wrap {
   border-radius: 24px !important;
   border: none !important;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.035) !important;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04) !important;
+  margin-top: 4px !important;
+}
+
+@media (max-width: 900px) {
+  .vtoss-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .vtoss-live-pill {
+    display: none;
+  }
 }
 
 @media (max-width: 520px) {
-  .vtoss-search-kbd { display: none; }
-  .vtoss-search-trigger { font-size: 0.84rem; justify-content: flex-start; }
-  .vtoss-card {
-    padding: 18px 16px 16px;
-    border-radius: 22px;
+  .vtoss-top-strip {
+    padding: 12px 14px;
+    border-radius: 18px;
   }
-  .vtoss-nw-amount {
-    font-size: 1.54rem;
+  .vtoss-strip-amt {
+    font-size: 1.15rem;
   }
-  .vtoss-quick-grid {
-    gap: 8px;
+  .vtoss-bento-card {
+    padding: 13px 12px 12px;
+    border-radius: 18px;
+    gap: 9px;
   }
-  .vtoss-quick-btn {
-    padding: 12px 4px;
-    border-radius: 16px;
+  .vtoss-bc-ico {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    font-size: 1rem;
   }
-  .vtoss-wizard-banner {
-    padding: 16px;
+  .vtoss-bc-title {
+    font-size: 0.88rem;
+  }
+  .vtoss-bc-desc {
+    font-size: 0.71rem;
+  }
+  .vtoss-bc-chip {
+    font-size: 0.64rem;
+    padding: 2px 6px;
+  }
+  .vtoss-bc-cta {
+    padding: 7px 9px;
+    font-size: 0.72rem;
   }
 }

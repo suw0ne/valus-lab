@@ -1,10 +1,8 @@
 /**
- * VALUS LAB v51.0 — 토스(Toss) 1:1 사용자 편의 · TDS 홈 피드 엔진 (valus-toss-ux.js)
- * 1. 토스 홈 최상단 "내 자산" 카드 + 👁️ 지하철 금액 숨기기(프라이버시 모드) + 1탭 미니 버튼
- * 2. 토스 1초 빠른 실행 4버튼 (호갱노노 지도 · 30초 DSR · 3D 역경매 · 3대 세금 PDF)
- * 3. 토스 시그니처 "1화면 1질문" 30초 내집마련 한도 마법사 (+1천만/+5천만/+1억 원터치 알약)
- * 4. 토스 "오늘 챙길 돈 되는 알림" (연말정산 마감 · 주담대 갈아타기 · 전세안전 진단 · FOMC 일정)
- * 5. 실시간 시장 시세 1줄 스캔 (원/달러 · 미국 10년물 · 비트코인 · 김치프리미엄)
+ * VALUS LAB v52.0 — 첫 화면 6대 킬러 쇼케이스 벤토 & 토스 30초 마법사 (valus-toss-ux.js)
+ * - 중복 구형 섹션을 없애고 첫 화면에 6대 핵심 기능(호갱노노 지도·3D 수수료 역경매·30초 한도/3대세금·
+ *   토스증권 주식/채권·업비트 김프/캔들차트·5대 1위 앱 워크벤치)을 라이브 수치 미리보기와 함께 배치
+ * - 1줄 슬림 내 자산 바(🙈 숨기기 토글) + 토스식 1화면 1질문 30초 내집마련 한도 마법사
  */
 (function () {
   'use strict';
@@ -19,9 +17,9 @@
     hideMoney: false,
     macro: null,
     wizStep: 1,
-    wizIncome: 9000,   // 연봉(만원)
-    wizCash: 25000,    // 현금(만원)
-    wizDebt: 0         // 기존 대출(만원)
+    wizIncome: 9000,
+    wizCash: 25000,
+    wizDebt: 0
   };
 
   function esc(v) {
@@ -96,24 +94,19 @@
     return {
       net: net,
       gross: gross,
-      estate: sums.estate,
-      invest: sums.stock + sums.crypto,
-      cash: sums.cash,
-      debt: sums.debt,
       monthlyDiv: Math.round((annualDiv / 12) * 10) / 10
     };
   }
 
-  // 스트레스 DSR 3단계(+1.50%p) 기반 최대 주담대 역산 (30년 원리금균등)
   function calcSafeBuyPower(incomeMan, cashMan, existingDebtMan) {
     var stressRate = (4.2 + 1.5) / 100 / 12;
     var n = 360;
-    var existingAnnual = existingDebtMan * 0.068; // 기존 대출 연 원리금 추정
+    var existingAnnual = existingDebtMan * 0.068;
     var maxAnnualPmt = Math.max(0, incomeMan * 0.40 - existingAnnual);
     var maxMonthly = maxAnnualPmt / 12;
     var factor = (stressRate * Math.pow(1 + stressRate, n)) / (Math.pow(1 + stressRate, n) - 1);
     var maxLoan = Math.round(maxMonthly / factor);
-    var safeMaxPrice = Math.round((cashMan + maxLoan) * 0.96); // 취득세·복비 약 4% 예비
+    var safeMaxPrice = Math.round((cashMan + maxLoan) * 0.96);
     return { maxLoan: maxLoan, safeMaxPrice: safeMaxPrice };
   }
 
@@ -226,16 +219,10 @@
 
     var inp = box.querySelector('#vt-wiz-inp');
     box.querySelectorAll('[data-add]').forEach(function (b) {
-      b.onclick = function () {
-        if (!inp) return;
-        inp.value = Math.max(0, (Number(inp.value) || 0) + Number(b.dataset.add));
-      };
+      b.onclick = function () { if (inp) inp.value = Math.max(0, (Number(inp.value) || 0) + Number(b.dataset.add)); };
     });
     box.querySelectorAll('[data-set]').forEach(function (b) {
-      b.onclick = function () {
-        if (!inp) return;
-        inp.value = Number(b.dataset.set);
-      };
+      b.onclick = function () { if (inp) inp.value = Number(b.dataset.set); };
     });
 
     var closeBtn = box.querySelector('#vt-wiz-close');
@@ -259,7 +246,6 @@
     if (goMapBtn) {
       goMapBtn.onclick = function () {
         closeWizard();
-        // DSR 계산기 입력값도 자동 동기화
         var cEl = document.getElementById('dsr-cash');
         var iEl = document.getElementById('dsr-income');
         if (cEl) cEl.value = state.wizCash;
@@ -280,91 +266,110 @@
     var m = state.macro && state.macro.snapshots ? state.macro.snapshots : null;
     var usdTxt = m && m.usd_krw ? Number(m.usd_krw).toLocaleString('ko-KR') + '원' : '1,318원';
     var us10Txt = m && m.us_10y ? m.us_10y + '%' : '5.08%';
-    var btcTxt = m && m.btc_krw ? Math.round(m.btc_krw / 10000).toLocaleString('ko-KR') + '만원' : '6,318만원';
-    var btcChg = m && m.btc_change_24h != null ? (m.btc_change_24h >= 0 ? '+' : '') + Number(m.btc_change_24h).toFixed(1) + '%' : '+9.5%';
+    var btcTxt = m && m.btc_krw ? Math.round(m.btc_krw / 10000).toLocaleString('ko-KR') + '만' : '6,338만';
+    var btcChg = m && m.btc_change_24h != null ? (m.btc_change_24h >= 0 ? '+' : '') + Number(m.btc_change_24h).toFixed(1) + '%' : '+10.3%';
 
     host.innerHTML =
-      '<button type="button" class="vtoss-search-trigger" id="vtoss-search-btn">' +
-        '<span>🔍 아파트·주식·청약·계산기 무엇이든 찾아보세요</span>' +
-        '<span class="vtoss-search-kbd">Ctrl K</span>' +
-      '</button>' +
-
-      '<section class="vtoss-card" aria-label="내 자산 한눈에">' +
-        '<div class="vtoss-card-head">' +
-          '<h2 class="vtoss-card-title">내 자산 <span style="font-size:0.71rem;font-weight:700;color:#6b7684;">로컬 보호</span></h2>' +
-          '<div style="display:flex;gap:6px;">' +
-            '<button type="button" class="vtoss-ghost-btn" id="vtoss-privacy-btn">' + (state.hideMoney ? '👁️ 금액 보기' : '🙈 숨기기') + '</button>' +
-            '<button type="button" class="vtoss-ghost-btn" id="vtoss-edit-nw">편집</button>' +
-          '</div>' +
+      '<div class="vtoss-top-strip">' +
+        '<div class="vtoss-strip-left">' +
+          '<span class="vtoss-strip-lbl">내 순자산</span>' +
+          '<strong class="vtoss-strip-amt">' + esc(maskMoney(fmtMan(pf.net) + '원')) + '</strong>' +
+          '<button type="button" class="vtoss-ghost-btn" id="vtoss-privacy-btn">' + (state.hideMoney ? '👁️ 보기' : '🙈 숨기기') + '</button>' +
+          '<button type="button" class="vtoss-ghost-btn" id="vtoss-edit-nw">편집</button>' +
         '</div>' +
-        '<div class="vtoss-nw-top">' +
-          '<div class="vtoss-nw-amount">' + esc(maskMoney(fmtMan(pf.net) + '원')) + '</div>' +
-          '<div class="vtoss-nw-sub">순자산 (총자산 ' + esc(maskMoney(fmtMan(pf.gross))) + ')</div>' +
+        '<div class="vtoss-strip-right">' +
+          '<span class="vtoss-live-pill">💵 환율 ' + esc(usdTxt) + '</span>' +
+          '<span class="vtoss-live-pill">🇺🇸 미10Y ' + esc(us10Txt) + '</span>' +
+          '<span class="vtoss-live-pill">₿ ' + esc(btcTxt) + ' (' + esc(btcChg) + ')</span>' +
+          '<button type="button" class="vtoss-cta-pill" id="vtoss-wizard-open">⚡ 30초 내 한도</button>' +
         '</div>' +
-        '<div class="vtoss-list">' +
-          '<button type="button" class="vtoss-row" data-act="map">' +
-            '<span class="vtoss-row-left"><span class="vtoss-ico" style="background:#f1efff;">🏢</span><span><span class="vtoss-row-lbl">부동산 · 내 집 시세</span><span class="vtoss-row-val">' + esc(maskMoney(fmtMan(pf.estate) + '원')) + '</span></span></span>' +
-            '<span class="vtoss-mini-cta blue">지도 보기</span>' +
-          '</button>' +
-          '<button type="button" class="vtoss-row" data-act="kr">' +
-            '<span class="vtoss-row-left"><span class="vtoss-ico" style="background:#ecfdf5;">📈</span><span><span class="vtoss-row-lbl">주식 · ETF · 크립토</span><span class="vtoss-row-val">' + esc(maskMoney(fmtMan(pf.invest) + '원')) + '</span></span></span>' +
-            '<span class="vtoss-mini-cta">시세</span>' +
-          '</button>' +
-          '<button type="button" class="vtoss-row" data-act="vsl-div">' +
-            '<span class="vtoss-row-left"><span class="vtoss-ico" style="background:#eff6ff;">💰</span><span><span class="vtoss-row-lbl">매달 들어오는 배당·현금</span><span class="vtoss-row-val">' + esc(maskMoney('월 ' + pf.monthlyDiv.toFixed(1) + '만원')) + '</span></span></span>' +
-            '<span class="vtoss-mini-cta">캘린더</span>' +
-          '</button>' +
-          '<button type="button" class="vtoss-row" data-act="vsl-loan">' +
-            '<span class="vtoss-row-left"><span class="vtoss-ico" style="background:#fff1f2;">🏦</span><span><span class="vtoss-row-lbl">보유 대출 · 갈아타기 점검</span><span class="vtoss-row-val">' + esc(maskMoney(fmtMan(pf.debt) + '원')) + '</span></span></span>' +
-            '<span class="vtoss-mini-cta red">금리 낮추기</span>' +
-          '</button>' +
-        '</div>' +
-      '</section>' +
-
-      '<div class="vtoss-quick-grid" role="navigation" aria-label="1초 빠른 실행">' +
-        '<button type="button" class="vtoss-quick-btn" data-act="map"><span class="vtoss-quick-ico" style="background:#f1efff;">🗺️</span><span class="vtoss-quick-txt">호갱노노 지도</span></button>' +
-        '<button type="button" class="vtoss-quick-btn" data-act="wizard"><span class="vtoss-quick-ico" style="background:#e8f3ff;">⚡</span><span class="vtoss-quick-txt">30초 내 한도</span></button>' +
-        '<button type="button" class="vtoss-quick-btn" data-act="platform"><span class="vtoss-quick-ico" style="background:#fff7ed;">🔨</span><span class="vtoss-quick-txt">3D·수수료 경매</span></button>' +
-        '<button type="button" class="vtoss-quick-btn" data-act="calc"><span class="vtoss-quick-ico" style="background:#ecfdf5;">📄</span><span class="vtoss-quick-txt">3대 세금 PDF</span></button>' +
       '</div>' +
 
-      '<button type="button" class="vtoss-wizard-banner" id="vtoss-wizard-open">' +
-        '<div>' +
-          '<div class="vtoss-wb-kicker">질문 3개 · 30초 끝 · 로그인 없음</div>' +
-          '<div class="vtoss-wb-title">내 연봉·현금으로 얼마짜리 집까지 살 수 있을까?</div>' +
-        '</div>' +
-        '<span class="vtoss-wb-cta">바로 계산 ›</span>' +
-      '</button>' +
+      '<div class="vtoss-bento-head">' +
+        '<h2 class="vtoss-bento-title">핵심 기능 바로 열기 (로그인 없음 · 100% 무료)</h2>' +
+        '<span class="vtoss-bento-sub">12대 1위 앱 올인원 통합</span>' +
+      '</div>' +
 
-      '<section class="vtoss-card" aria-label="오늘 챙겨야 할 돈 되는 알림">' +
-        '<div class="vtoss-card-head">' +
-          '<h2 class="vtoss-card-title">오늘 챙기면 이득이에요</h2>' +
-          '<span style="font-size:0.74rem;font-weight:700;color:#3182f6;">4가지 체크</span>' +
-        '</div>' +
-        '<div class="vtoss-list">' +
-          '<button type="button" class="vtoss-row" data-act="tax">' +
-            '<span class="vtoss-row-left"><span class="vtoss-ico" style="background:#fffbeb;">🧾</span><span><span class="vtoss-row-lbl">12월 31일 마감 · 연금·IRP 900만 한도</span><span class="vtoss-row-val" style="font-size:0.9rem;">최대 148.5만원 환급액 확인하기</span></span></span>' +
-            '<span class="vtoss-mini-cta blue">확인</span>' +
-          '</button>' +
-          '<button type="button" class="vtoss-row" data-act="platform">' +
-            '<span class="vtoss-row-left"><span class="vtoss-ico" style="background:#fef2f2;">🛡️</span><span><span class="vtoss-row-lbl">전세 계약 전 필수 · HUG 126% 룰</span><span class="vtoss-row-val" style="font-size:0.9rem;">내 전셋집 안전도 10초 진단하기</span></span></span>' +
-            '<span class="vtoss-mini-cta">진단</span>' +
-          '</button>' +
-          '<button type="button" class="vtoss-row" data-act="vsl-cal">' +
-            '<span class="vtoss-row-left"><span class="vtoss-ico" style="background:#eff6ff;">🌐</span><span><span class="vtoss-row-lbl">미국 FOMC · CPI · 한국은행 금통위</span><span class="vtoss-row-val" style="font-size:0.9rem;">이번 달 핵심 경제 캘린더 D-Day</span></span></span>' +
-            '<span class="vtoss-mini-cta">일정</span>' +
-          '</button>' +
-          '<button type="button" class="vtoss-row" data-act="btc">' +
-            '<span class="vtoss-row-left"><span class="vtoss-ico" style="background:#f3e8ff;">₿</span><span><span class="vtoss-row-lbl">원/달러 ' + esc(usdTxt) + ' · 미10년 ' + esc(us10Txt) + ' · BTC ' + esc(btcChg) + '</span><span class="vtoss-row-val" style="font-size:0.9rem;">실시간 비트코인 ' + esc(btcTxt) + ' · 김프 차트</span></span></span>' +
-            '<span class="vtoss-mini-cta">차트</span>' +
-          '</button>' +
-        '</div>' +
-      '</section>';
+      '<div class="vtoss-bento-grid" role="navigation" aria-label="VALUS 6대 핵심 기능 쇼케이스">' +
+        '<button type="button" class="vtoss-bento-card is-purple" data-act="map">' +
+          '<div>' +
+            '<div class="vtoss-bc-top"><span class="vtoss-bc-ico">🗺️</span><span class="vtoss-bc-badge">호갱노노 1:1</span></div>' +
+            '<h3 class="vtoss-bc-title" style="margin-top:10px;">전국 169+ 아파트 지도</h3>' +
+            '<p class="vtoss-bc-desc">보라 꼬리 가격핀 · 5년 차트 · 학원가 · 로드뷰 · 자동차/도보 임장루트</p>' +
+          '</div>' +
+          '<div class="vtoss-bc-chips">' +
+            '<span class="vtoss-bc-chip">🔥 원베일리 46.5억</span>' +
+            '<span class="vtoss-bc-chip">잠실엘스 28.4억</span>' +
+          '</div>' +
+          '<div class="vtoss-bc-cta"><span>아파트 지도 열기</span><span>→</span></div>' +
+        '</button>' +
 
-    host.querySelector('#vtoss-search-btn').onclick = function () {
-      if (typeof window.openCmdPalette === 'function') window.openCmdPalette();
-      else if (window.valusSuperApp && window.valusSuperApp.open) window.valusSuperApp.open();
-    };
+        '<button type="button" class="vtoss-bento-card is-navy" data-act="platform">' +
+          '<div>' +
+            '<div class="vtoss-bc-top"><span class="vtoss-bc-ico">🔨</span><span class="vtoss-bc-badge">4자 역경매</span></div>' +
+            '<h3 class="vtoss-bc-title" style="margin-top:10px;">3D 집 직등록 · 수수료 역경매</h3>' +
+            '<p class="vtoss-bc-desc">매도자 영상→3D 투어 · 중개사/법무사 경쟁 입찰 · 전세사기 10초 진단</p>' +
+          '</div>' +
+          '<div class="vtoss-bc-chips">' +
+            '<span class="vtoss-bc-chip">중개비 -848만 절감</span>' +
+            '<span class="vtoss-bc-chip">🛡️ 전세안전</span>' +
+          '</div>' +
+          '<div class="vtoss-bc-cta"><span>3D · 역경매장 열기</span><span>→</span></div>' +
+        '</button>' +
+
+        '<button type="button" class="vtoss-bento-card is-blue" data-act="calc">' +
+          '<div>' +
+            '<div class="vtoss-bc-top"><span class="vtoss-bc-ico">📄</span><span class="vtoss-bc-badge">A4 PDF 출력</span></div>' +
+            '<h3 class="vtoss-bc-title" style="margin-top:10px;">DSR · 청약 · 3대 세금 PDF</h3>' +
+            '<p class="vtoss-bc-desc">스트레스 DSR 한도 · 청약 안전마진 · 취득/보유/양도세 통합 리포트</p>' +
+          '</div>' +
+          '<div class="vtoss-bc-chips">' +
+            '<span class="vtoss-bc-chip">연말정산 148.5만</span>' +
+            '<span class="vtoss-bc-chip">세금 A4 인쇄</span>' +
+          '</div>' +
+          '<div class="vtoss-bc-cta"><span>계산기 · 세금 열기</span><span>→</span></div>' +
+        '</button>' +
+
+        '<button type="button" class="vtoss-bento-card" data-act="kr">' +
+          '<div>' +
+            '<div class="vtoss-bc-top"><span class="vtoss-bc-ico" style="background:#fff1f2;">📈</span><span class="vtoss-bc-badge" style="background:#fff1f2;color:#e11d48;">토스증권 1:1</span></div>' +
+            '<h3 class="vtoss-bc-title" style="margin-top:10px;">한국·미국 주식 · 채권 보드</h3>' +
+            '<p class="vtoss-bc-desc">₩/$ 실시간 전환 · 연준 FRED 연동 · 채권 금리 ±1%p 민감도 계산</p>' +
+          '</div>' +
+          '<div class="vtoss-bc-chips">' +
+            '<span class="vtoss-bc-chip">삼성전자 +1.5%</span>' +
+            '<span class="vtoss-bc-chip">미10Y ' + esc(us10Txt) + '</span>' +
+          '</div>' +
+          '<div class="vtoss-bc-cta"><span>주식·채권 보드 열기</span><span>→</span></div>' +
+        '</button>' +
+
+        '<button type="button" class="vtoss-bento-card" data-act="btc">' +
+          '<div>' +
+            '<div class="vtoss-bc-top"><span class="vtoss-bc-ico" style="background:#fef3c7;">₿</span><span class="vtoss-bc-badge" style="background:#fef3c7;color:#b45309;">업비트 · 차트</span></div>' +
+            '<h3 class="vtoss-bc-title" style="margin-top:10px;">김치프리미엄 · 캔들 차트</h3>' +
+            '<p class="vtoss-bc-desc">BTC/ETH/SOL/XRP 김프 온도 게이지 · 볼린저밴드 · 이평선 · RSI</p>' +
+          '</div>' +
+          '<div class="vtoss-bc-chips">' +
+            '<span class="vtoss-bc-chip">BTC ' + esc(btcTxt) + '</span>' +
+            '<span class="vtoss-bc-chip">' + esc(btcChg) + ' · 김프 역산</span>' +
+          '</div>' +
+          '<div class="vtoss-bc-cta"><span>김프·캔들 차트 열기</span><span>→</span></div>' +
+        '</button>' +
+
+        '<button type="button" class="vtoss-bento-card" data-act="vsl-div">' +
+          '<div>' +
+            '<div class="vtoss-bc-top"><span class="vtoss-bc-ico" style="background:#ecfdf5;">💎</span><span class="vtoss-bc-badge" style="background:#ecfdf5;color:#027a48;">5대 앱 통합</span></div>' +
+            '<h3 class="vtoss-bc-title" style="margin-top:10px;">배당 · 대출갈아타기 · 입주물량</h3>' +
+            '<p class="vtoss-bc-desc">더리치 12월 배당 · 핀다 대출 손익분기점 · 인베스팅 FOMC · 아실 공급량</p>' +
+          '</div>' +
+          '<div class="vtoss-bc-chips">' +
+            '<span class="vtoss-bc-chip">월배당 ' + esc(maskMoney(pf.monthlyDiv.toFixed(0) + '만')) + '</span>' +
+            '<span class="vtoss-bc-chip">대출 +223만 절감</span>' +
+          '</div>' +
+          '<div class="vtoss-bc-cta"><span>아래 5대 도구 펼치기</span><span>↓</span></div>' +
+        '</button>' +
+      '</div>';
+
     host.querySelector('#vtoss-privacy-btn').onclick = function () {
       state.hideMoney = !state.hideMoney;
       try { localStorage.setItem(PRIVACY_KEY, state.hideMoney ? '1' : '0'); } catch (e) {}
@@ -382,9 +387,6 @@
         var act = btn.dataset.act;
         if (act === 'wizard') openWizard();
         else if (act === 'vsl-div' && window.ValusSuperappLeaders) window.ValusSuperappLeaders.openTab('dividend');
-        else if (act === 'vsl-loan' && window.ValusSuperappLeaders) window.ValusSuperappLeaders.openTab('loan');
-        else if (act === 'vsl-cal' && window.ValusSuperappLeaders) window.ValusSuperappLeaders.openTab('calendar');
-        else if (act === 'tax' && typeof window.jumpToSimulator === 'function') window.jumpToSimulator('tax');
         else if (typeof window.jumpToCategory === 'function') window.jumpToCategory(act);
       };
     });
@@ -412,7 +414,6 @@
       })
       .catch(function () {});
 
-    // 내 순자산 편집 시 홈 카드도 실시간 동기화
     window.addEventListener('storage', function () { renderFeed(host); });
   }
 
