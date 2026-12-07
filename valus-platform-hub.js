@@ -438,10 +438,15 @@
     document.getElementById('vph-sheet-close').onclick = function () { modal.hidden = true; };
     document.getElementById('vph-sheet-copy').onclick = function () { copyText(txt, '1장 브리핑 시트를 복사했습니다.'); };
     document.getElementById('vph-sheet-print').onclick = function () {
-      var w = window.open('', '_blank', 'width=760,height=900');
-      if (!w) { window.print(); return; }
-      w.document.write('<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>' + esc(item.complex) + '</title><style>body{font-family:"Malgun Gothic",sans-serif;padding:30px;}pre{white-space:pre-wrap;font-family:inherit;line-height:1.7;background:#f8fafc;padding:20px;border:1px solid #cbd5e1;border-radius:12px;}</style></head><body><pre>' + esc(txt) + '</pre></body></html>');
-      w.document.close(); setTimeout(function () { w.print(); }, 200);
+      var htmlDoc = '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\';"><title>' + esc(item.complex) + '</title><style>body{font-family:"Malgun Gothic",sans-serif;padding:30px;}pre{white-space:pre-wrap;font-family:inherit;line-height:1.7;background:#f8fafc;padding:20px;border:1px solid #cbd5e1;border-radius:12px;}</style></head><body><pre>' + esc(txt) + '</pre></body></html>';
+      try {
+        var blobUrl = URL.createObjectURL(new Blob([htmlDoc], { type: 'text/html;charset=utf-8' }));
+        var w = window.open(blobUrl, '_blank', 'noopener,noreferrer,width=760,height=900');
+        if (!w) { URL.revokeObjectURL(blobUrl); window.print(); return; }
+        setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 15000);
+      } catch (e) {
+        window.print();
+      }
     };
   }
 

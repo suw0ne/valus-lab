@@ -1,10 +1,11 @@
-// VALUS 슈퍼앱 PWA 서비스 워커 v4 (0.1초 즉시 실행 Stale-While-Revalidate + 오프라인 데이터 폴백)
-const SHELL_CACHE = 'valus-shell-v4';
-const DATA_CACHE = 'valus-data-v4';
+// VALUS 슈퍼앱 PWA 서비스 워커 v5 (보안 하드닝: 민감 경로·암호화 볼트·외부 오리진 캐시 원천 차단)
+const SHELL_CACHE = 'valus-shell-v5';
+const DATA_CACHE = 'valus-data-v5';
 
 const CORE_SHELL_ASSETS = [
   './',
   './index.html',
+  './valus-security-shield.js',
   './app-shell.js',
   './ads-config.js',
   './manifest.webmanifest',
@@ -64,6 +65,11 @@ self.addEventListener('fetch', function (event) {
 
   // 타 도메인 요청(지도 타일/CDN/폰트)은 브라우저 기본 캐시에 위임
   if (url.origin !== self.location.origin) return;
+
+  // 보안 하드닝: 암호화 볼트·인증 파라미터(?unlock=/?key=/?token=) 포함 요청은 절대 캐시하지 않음
+  if (url.pathname.indexOf('vault.enc') !== -1 || url.searchParams.has('unlock') || url.searchParams.has('key') || url.searchParams.has('token')) {
+    return;
+  }
 
   // JSON 데이터: Stale-While-Revalidate (즉시 캐시 반환 + 백그라운드 최신화 -> 토스급 0.1초 체감 속도)
   if (isDataJsonRequest(url)) {

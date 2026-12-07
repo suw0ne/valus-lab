@@ -112,10 +112,26 @@
     return (p * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
   }
 
+  function escHtml(v) {
+    if (window.ValusSecurity && typeof window.ValusSecurity.escHtml === 'function') {
+      return window.ValusSecurity.escHtml(v);
+    }
+    return String(v == null ? '' : v).replace(/[&<>"'`]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '`': '&#96;' }[c];
+    });
+  }
+
   function loadJSON(key, fallback) {
     try {
       var raw = localStorage.getItem(key);
-      if (raw) return JSON.parse(raw);
+      if (raw) {
+        if (window.ValusSecurity && typeof window.ValusSecurity.safeJsonParse === 'function') {
+          var clean = window.ValusSecurity.safeJsonParse(raw, null);
+          if (clean) return clean;
+        } else {
+          return JSON.parse(raw);
+        }
+      }
     } catch (e) {}
     return JSON.parse(JSON.stringify(fallback));
   }
@@ -238,17 +254,18 @@
 
       var rowsHtml = items.map(function (it, idx) {
         var m = catMeta(it.cat);
+        var safeName = escHtml(it.name);
         return (
           '<div class="vsl-item-row">' +
             '<div class="vsl-item-left">' +
               '<span class="vsl-item-badge" aria-hidden="true">' + m.icon + '</span>' +
               '<div>' +
-                '<div class="vsl-item-name">' + it.name + '</div>' +
+                '<div class="vsl-item-name">' + safeName + '</div>' +
                 '<div class="vsl-item-meta">' + m.label + '</div>' +
               '</div>' +
             '</div>' +
             '<div class="vsl-item-right">' +
-              '<input type="number" class="vsl-num-input" data-nw-idx="' + idx + '" value="' + it.amt + '" step="100" min="0" aria-label="' + it.name + ' 금액(만원)" />' +
+              '<input type="number" class="vsl-num-input" data-nw-idx="' + idx + '" value="' + (Number(it.amt) || 0) + '" step="100" min="0" aria-label="' + safeName + ' 금액(만원)" />' +
               '<span class="vsl-unit">만원</span>' +
               '<button type="button" class="vsl-del-btn" data-nw-del="' + idx + '" aria-label="항목 삭제">×</button>' +
             '</div>' +
@@ -362,7 +379,11 @@
       if (addBtn) {
         addBtn.addEventListener('click', function () {
           var cat = panel.querySelector('#vsl-nw-cat').value;
-          var name = (panel.querySelector('#vsl-nw-name').value || '').trim() || catMeta(cat).label;
+          var rawName = (panel.querySelector('#vsl-nw-name').value || '').trim().slice(0, 48);
+          if (window.ValusSecurity && typeof window.ValusSecurity.stripPII === 'function') {
+            rawName = window.ValusSecurity.stripPII(rawName);
+          }
+          var name = rawName || catMeta(cat).label;
           var amt = Math.max(0, Number(panel.querySelector('#vsl-nw-amt').value) || 0);
           if (amt <= 0) return;
           state.nw.items.push({ id: 'u_' + Date.now(), cat: cat, name: name, amt: amt });

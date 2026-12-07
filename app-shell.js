@@ -161,30 +161,76 @@
     }, 2600);
   }
 
-  function exportLocalData() {
+  function collectLocalValusData() {
     var data = {};
     for (var i = 0; i < localStorage.length; i++) {
       var k = localStorage.key(i);
-      if (k && k.indexOf('valus') !== -1) {
+      if (k && /^valus[_-][a-zA-Z0-9_-]{1,60}$/i.test(k)) {
         data[k] = localStorage.getItem(k);
       }
     }
-    var payload = {
-      app: 'VALUS SuperApp',
-      version: 1,
-      exported_at: new Date().toISOString(),
-      items: data
-    };
+    return data;
+  }
+
+  function downloadJsonFile(payload, filename) {
     var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
     a.href = url;
-    a.download = 'valus-my-data-backup.json';
+    a.download = filename;
     document.body.appendChild(a);
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
-    showToast('내 관심단지·예산 설정을 기기에 백업했습니다 (' + Object.keys(data).length + '건)');
+  }
+
+  function exportLocalData() {
+    var data = collectLocalValusData();
+    var payload = {
+      app: 'VALUS SuperApp',
+      version: 2,
+      exported_at: new Date().toISOString(),
+      items: data
+    };
+    downloadJsonFile(payload, 'valus-my-data-backup.json');
+    showToast('내 관심단지·자산 설정을 기기에 백업했습니다 (' + Object.keys(data).length + '건)');
+  }
+
+  function exportEncryptedBackup() {
+    if (!window.ValusSecurity || typeof window.ValusSecurity.encryptBackup !== 'function') {
+      exportLocalData();
+      return;
+    }
+    var pw = window.prompt('백업 파일을 잠글 비밀번호(6자 이상)를 입력하세요.\n※ 비밀번호는 서버에 저장되지 않으므로 반드시 기억해 주세요.');
+    if (!pw) return;
+    if (pw.length < 6) {
+      showToast('보안을 위해 비밀번호는 6자 이상으로 입력해 주세요');
+      return;
+    }
+    var data = collectLocalValusData();
+    var payload = { app: 'VALUS SuperApp', version: 2, exported_at: new Date().toISOString(), items: data };
+    window.ValusSecurity.encryptBackup(payload, pw).then(function (enc) {
+      downloadJsonFile(enc, 'valus-encrypted-backup.json');
+      showToast('AES-256-GCM 암호화 백업을 완료했습니다 (' + Object.keys(data).length + '건)');
+    }).catch(function () {
+      showToast('암호화 백업 중 오류가 발생했습니다 (HTTPS 환경 확인)');
+    });
+  }
+
+  function applySafeBackupItems(items) {
+    if (!items || typeof items !== 'object') return 0;
+    var count = 0;
+    var keys = Object.keys(items).slice(0, 50);
+    keys.forEach(function (k) {
+      if (!/^valus[_-][a-zA-Z0-9_-]{1,60}$/i.test(k)) return;
+      if (k === '__proto__' || k === 'constructor' || k === 'prototype') return;
+      var val = items[k];
+      if (typeof val !== 'string' || val.length > 102400) return;
+      if (/<script[\s>]|javascript:|onerror\s*=|onload\s*=/i.test(val)) return;
+      localStorage.setItem(k, val);
+      count++;
+    });
+    return count;
   }
 
   function importLocalData() {
@@ -194,27 +240,52 @@
     input.onchange = function (e) {
       var file = e.target.files && e.target.files[0];
       if (!file) return;
+      if (file.size > 524288) {
+        showToast('보안상 512KB 이하의 VALUS 백업 파일만 복원할 수 있습니다');
+        return;
+      }
       var reader = new FileReader();
       reader.onload = function () {
-        try {
-          var parsed = JSON.parse(String(reader.result || '{}'));
-          var items = parsed.items || {};
-          var count = 0;
-          Object.keys(items).forEach(function (k) {
-            if (k.indexOf('valus') !== -1 && typeof items[k] === 'string') {
-              localStorage.setItem(k, items[k]);
-              count++;
-            }
-          });
-          showToast('백업 데이터 ' + count + '건을 복원했습니다. 새로고침합니다');
-          setTimeout(function () { location.reload(); }, 900);
-        } catch (err) {
-          showToast('올바른 백업 JSON 파일이 아닙니다');
+        var raw = String(reader.result || '{}');
+        var parsed = (window.ValusSecurity && window.ValusSecurity.safeJsonParse)
+          ? window.ValusSecurity.safeJsonParse(raw, null)
+          : null;
+        if (!parsed || parsed.app !== 'VALUS SuperApp') {
+          showToast('올바른 VALUS 백업 JSON 파일이 아닙니다');
+          return;
         }
+        if (parsed.encrypted === true && window.ValusSecurity && window.ValusSecurity.decryptBackup) {
+          var pw = window.prompt('AES-256 암호화된 백업 파일입니다. 복호화 비밀번호를 입력하세요.');
+          if (!pw) return;
+          window.ValusSecurity.decryptBackup(parsed, pw).then(function (plain) {
+            if (!plain || plain.app !== 'VALUS SuperApp') {
+              showToast('복호화 데이터 형식이 올바르지 않습니다');
+              return;
+            }
+            var c = applySafeBackupItems(plain.items);
+            showToast('암호화 백업 ' + c + '건을 안전하게 복원했습니다. 새로고침합니다');
+            setTimeout(function () { location.reload(); }, 900);
+          }).catch(function () {
+            showToast('비밀번호가 일치하지 않거나 손상된 암호화 파일입니다');
+          });
+          return;
+        }
+        var count = applySafeBackupItems(parsed.items);
+        showToast('백업 데이터 ' + count + '건을 안전하게 복원했습니다. 새로고침합니다');
+        setTimeout(function () { location.reload(); }, 900);
       };
       reader.readAsText(file);
     };
     input.click();
+  }
+
+  function wipeDeviceDataWithConfirm() {
+    if (!window.confirm('이 기기에 저장된 모든 VALUS 자산·관심단지·계산 설정 및 캐시를 즉시 완전 삭제할까요?\n(삭제 전 암호화 백업을 권장합니다)')) return;
+    var removed = (window.ValusSecurity && window.ValusSecurity.wipeAllDeviceData)
+      ? window.ValusSecurity.wipeAllDeviceData()
+      : 0;
+    showToast('기기 저장 데이터 ' + removed + '건 및 캐시를 완전 삭제했습니다');
+    setTimeout(function () { location.reload(); }, 900);
   }
 
   function triggerAppInstall() {
@@ -287,27 +358,37 @@
       container.appendChild(empty);
     }
 
-    // 앱 관리 · 로컬 백업 유틸리티 카드
+    // 앱 관리 · 보안 · 로컬 백업 유틸리티 카드
     if (!q) {
+      var sec = (window.ValusSecurity && window.ValusSecurity.getSecurityStatus)
+        ? window.ValusSecurity.getSecurityStatus()
+        : { cspActive: true, webCryptoAes256: false };
       var util = document.createElement('section');
       util.className = 'vapp-card';
       util.innerHTML =
         '<div class="vapp-card-head">' +
-          '<span class="vapp-card-title">앱 설치 · 내 데이터 안전 관리</span>' +
-          '<span class="vapp-card-sub">100% 브라우저 로컬 저장 · 서버 전송 0%</span>' +
+          '<span class="vapp-card-title">🛡️ 보안 센터 · 내 데이터 안전 관리</span>' +
+          '<span class="vapp-card-sub">서버 전송 0% · CSP·XSS·프로토타입 차단</span>' +
+        '</div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;font-size:.71rem;font-weight:700;color:#027a48;">' +
+          '<span style="background:#ecfdf3;padding:3px 8px;border-radius:999px;">✓ ' + (sec.cspActive ? 'CSP 보안정책 활성' : '기본 방어') + '</span>' +
+          '<span style="background:#ecfdf3;padding:3px 8px;border-radius:999px;">✓ 외부 링크 noopener 보호</span>' +
+          '<span style="background:#ecfdf3;padding:3px 8px;border-radius:999px;">✓ ' + (sec.webCryptoAes256 ? 'AES-256-GCM 지원' : '로컬 전용 저장') + '</span>' +
         '</div>' +
         '<div class="vapp-util-row">' +
           '<button type="button" class="vapp-btn primary" id="vapp-btn-install">' +
             (isStandaloneApp() ? '✅ 앱 모드 실행 중' : '📲 홈 화면에 앱 설치') +
           '</button>' +
-          '<button type="button" class="vapp-btn" id="vapp-btn-export">💾 내 설정 백업</button>' +
+          '<button type="button" class="vapp-btn" id="vapp-btn-enc-export">🔐 암호화 백업</button>' +
           '<button type="button" class="vapp-btn" id="vapp-btn-import">📂 백업 복원</button>' +
+          '<button type="button" class="vapp-btn" id="vapp-btn-wipe" style="color:#dc2626;border-color:#fecaca;background:#fff5f5;">🧹 기기 데이터 삭제</button>' +
         '</div>';
       container.appendChild(util);
 
       util.querySelector('#vapp-btn-install').onclick = triggerAppInstall;
-      util.querySelector('#vapp-btn-export').onclick = exportLocalData;
+      util.querySelector('#vapp-btn-enc-export').onclick = exportEncryptedBackup;
       util.querySelector('#vapp-btn-import').onclick = importLocalData;
+      util.querySelector('#vapp-btn-wipe').onclick = wipeDeviceDataWithConfirm;
     }
   }
 
