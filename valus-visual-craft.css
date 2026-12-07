@@ -1,0 +1,251 @@
+/* ==========================================================================
+ * VALUS LAB v43.0 — 프리미엄 입체감 · 생동감 모션 레이어 (Toss · Apple Depth Craft)
+ * - GPU 합성 속성(transform/opacity) 전용 · CLS 0 · prefers-reduced-motion 100% 준수
+ * 1) 홈 살아 숨 쉬는 앰비언트 메쉬 글로우
+ * 2) 2단 레이어드 입체 그림자 + 상단 스페큘러 하이라이트
+ * 3) 마우스 연동 3D 틸트 & 글래스 반사광(--vvc-mx / --vvc-my)
+ * 4) 라이브 펄스 도트 · 돈의 흐름 플로우 쉬머 · 지도 3D 핀 부상·펄스
+ * ========================================================================== */
+
+:root {
+  --vvc-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --vvc-shadow-elev-1: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px -6px rgba(15, 23, 42, 0.09);
+  --vvc-shadow-elev-2: 0 4px 10px rgba(15, 23, 42, 0.06), 0 18px 38px -10px rgba(37, 99, 235, 0.16);
+  --vvc-shadow-elev-3: 0 8px 20px rgba(15, 23, 42, 0.14), 0 24px 48px -12px rgba(15, 23, 42, 0.20);
+}
+
+/* 1. 홈 커버 살아 숨 쉬는 앰비언트 메쉬 (절제된 프리미엄 생동감) */
+#slide-cover.slide-cover {
+  position: relative;
+  overflow: hidden;
+}
+#slide-cover.slide-cover::before {
+  content: '';
+  position: absolute;
+  top: -180px;
+  left: 50%;
+  width: min(1100px, 140vw);
+  height: 520px;
+  transform: translateX(-50%);
+  background:
+    radial-gradient(ellipse 46% 52% at 28% 42%, rgba(49, 130, 246, 0.14) 0%, rgba(49, 130, 246, 0) 72%),
+    radial-gradient(ellipse 42% 48% at 74% 38%, rgba(16, 185, 129, 0.11) 0%, rgba(16, 185, 129, 0) 70%),
+    radial-gradient(ellipse 36% 40% at 52% 65%, rgba(99, 102, 241, 0.09) 0%, rgba(99, 102, 241, 0) 72%);
+  pointer-events: none;
+  z-index: 0;
+  animation: vvcAmbientFloat 14s ease-in-out infinite alternate;
+}
+#slide-cover .slide-inner {
+  position: relative;
+  z-index: 1;
+}
+@keyframes vvcAmbientFloat {
+  0% { transform: translateX(-50%) translateY(0px) scale(1); opacity: 0.92; }
+  50% { transform: translateX(-48%) translateY(14px) scale(1.04); opacity: 1; }
+  100% { transform: translateX(-52%) translateY(-8px) scale(1.02); opacity: 0.94; }
+}
+
+/* 2. 입체 카드 깊이감 + 3D 틸트 & 마우스 스페큘러 글래스 하이라이트 */
+.home-asset-card,
+.home-mf-card,
+.macro-kpi-card,
+.vph-card,
+.vph-hero,
+.vts-shell,
+.tier-card,
+.brief-card,
+.vp-card {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), var(--vvc-shadow-elev-1) !important;
+  transition: transform 240ms var(--vvc-ease-spring), box-shadow 240ms var(--vvc-ease-spring), border-color 200ms ease !important;
+}
+
+.vvc-tilt-card {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.vvc-tilt-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+  background: radial-gradient(
+    260px circle at var(--vvc-mx, 50%) var(--vvc-my, 50%),
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(49, 130, 246, 0.08) 38%,
+    rgba(255, 255, 255, 0) 70%
+  );
+}
+@media (hover: hover) {
+  .vvc-tilt-card:hover {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), var(--vvc-shadow-elev-2) !important;
+    border-color: rgba(49, 130, 246, 0.34) !important;
+  }
+  .vvc-tilt-card:hover::after {
+    opacity: 1;
+  }
+  .vts-row:hover {
+    transform: translateX(3px);
+  }
+  .map-list-item:hover,
+  .vp-rank-row:hover,
+  .vph-item:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--vvc-shadow-elev-2) !important;
+  }
+}
+
+/* 촉각 프레스 피드백 (모바일·PC 공통) */
+.home-asset-card:active,
+.vph-btn-primary:active,
+.vit-btn-play:active,
+.hgn-dock-btn:active,
+.vts-row:active,
+.vp-navi-btn:active {
+  transform: scale(0.97) !important;
+}
+
+/* 3. 홈 4대 자산 카드 상단 시그니처 입체 컬러 액센트 바 */
+.home-asset-card {
+  border-top: 3px solid rgba(49, 130, 246, 0.18) !important;
+}
+.home-asset-card:nth-child(1) { border-top-color: #2563eb !important; }
+.home-asset-card:nth-child(2) { border-top-color: #f04452 !important; }
+.home-asset-card:nth-child(3) { border-top-color: #0f766e !important; }
+.home-asset-card:nth-child(4) { border-top-color: #f59e0b !important; }
+
+/* 4. 살아 숨 쉬는 라이브 펄스 도트 & 돈의 흐름 쉬머 게이지 */
+.vvc-live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  margin-right: 6px;
+  vertical-align: middle;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+  animation: vvcLivePulse 2.1s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+@keyframes vvcLivePulse {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+  70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.vp-gauge-fill,
+.vp-score-fill,
+.home-mf-bar-fill,
+.mf-bar-fill {
+  position: relative;
+  overflow: hidden;
+}
+.vp-gauge-fill::after,
+.vp-score-fill::after,
+.home-mf-bar-fill::after,
+.mf-bar-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.42) 50%, rgba(255,255,255,0) 100%);
+  transform: translateX(-100%);
+  animation: vvcBarShimmer 3.2s ease-in-out infinite;
+}
+@keyframes vvcBarShimmer {
+  0% { transform: translateX(-100%); }
+  55%, 100% { transform: translateX(130%); }
+}
+
+/* 5. 지도 3D 입체 가격 버블 & 핀 생동감 */
+.valus-region-bubble {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 3px 0 rgba(15, 23, 42, 0.16),
+    0 10px 22px rgba(15, 23, 42, 0.24) !important;
+  animation: vvcPinPop 320ms var(--vvc-ease-spring) both;
+}
+.valus-region-bubble:hover {
+  transform: translateY(-4px) scale(1.07) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 5px 0 rgba(15, 23, 42, 0.18),
+    0 16px 30px rgba(37, 99, 235, 0.34) !important;
+}
+.valus-apt-pin,
+.valus-pin {
+  box-shadow:
+    0 4px 0 rgba(15, 23, 42, 0.15),
+    0 10px 24px rgba(15, 23, 42, 0.24) !important;
+  transition: transform 180ms var(--vvc-ease-spring), box-shadow 180ms ease !important;
+}
+.valus-apt-pin:hover,
+.valus-pin:hover {
+  transform: translateY(-4px) scale(1.06) !important;
+  z-index: 40 !important;
+}
+.valus-apt-pin.apt-selected {
+  animation: vvcSelectedBeacon 2.2s ease-in-out infinite;
+}
+@keyframes vvcPinPop {
+  from { opacity: 0; transform: translateY(6px) scale(0.92); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes vvcSelectedBeacon {
+  0%, 100% { box-shadow: 0 4px 0 rgba(15,23,42,0.16), 0 0 0 0 rgba(49,130,246,0.45), 0 12px 26px rgba(37,99,235,0.34); }
+  50% { box-shadow: 0 4px 0 rgba(15,23,42,0.16), 0 0 0 10px rgba(49,130,246,0), 0 14px 30px rgba(37,99,235,0.44); }
+}
+
+/* 우측 도구 독 입체 글래스 */
+.hgn-right-dock .hgn-dock-btn {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 12px rgba(15, 23, 42, 0.12) !important;
+  transition: transform 160ms var(--vvc-ease-spring), box-shadow 160ms ease, background 160ms ease !important;
+}
+@media (hover: hover) {
+  .hgn-right-dock .hgn-dock-btn:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.22) !important;
+  }
+}
+
+/* 6. 시트/모달 스프링 팝인 */
+.vts-sheet,
+.vph-sheet-box,
+.vit-panel {
+  animation: vvcSheetRise 260ms var(--vvc-ease-spring) both;
+}
+@keyframes vvcSheetRise {
+  from { opacity: 0; transform: translateY(18px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* 7. 스태거드 등장 (뷰 전환 시 카드가 순차적으로 살아나듯 등장) */
+.vvc-stagger {
+  animation: vvcCardRise 360ms var(--vvc-ease-spring) both;
+  animation-delay: var(--vvc-delay, 0ms);
+}
+@keyframes vvcCardRise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #slide-cover.slide-cover::before,
+  .vvc-live-dot,
+  .vp-gauge-fill::after,
+  .vp-score-fill::after,
+  .home-mf-bar-fill::after,
+  .mf-bar-fill::after,
+  .valus-region-bubble,
+  .valus-apt-pin.apt-selected,
+  .vts-sheet,
+  .vph-sheet-box,
+  .vit-panel,
+  .vvc-stagger {
+    animation: none !important;
+    transition: none !important;
+  }
+  .vvc-tilt-card { transform: none !important; }
+}
