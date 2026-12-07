@@ -699,23 +699,25 @@ body.vhn-hide-region-bubbles .valus-region-bubble {
 
 .vhn-tag.hot { background: #f04452; }
 
-/* 호갱노노 시그니처 4탭 보라 밑줄 바 */
+/* 호갱노노 시그니처 5탭 올인원 보라 밑줄 바 (시세·예산세금·3D수수료·입지임장·이야기) */
 .vhn-dtabs {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   background: #ffffff;
   border-bottom: 1px solid #e5e8eb;
 }
 
 .vhn-dtab {
   height: 42px;
+  padding: 0 2px;
   border: none;
   border-bottom: 2.5px solid transparent;
   background: transparent;
   color: #6b7684;
   font-family: inherit;
-  font-size: 0.8rem;
+  font-size: 0.74rem;
   font-weight: 800;
+  white-space: nowrap;
   cursor: pointer;
 }
 

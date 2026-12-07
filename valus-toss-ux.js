@@ -1,8 +1,8 @@
 /**
- * VALUS LAB v52.0 — 첫 화면 6대 킬러 쇼케이스 벤토 & 토스 30초 마법사 (valus-toss-ux.js)
- * - 중복 구형 섹션을 없애고 첫 화면에 6대 핵심 기능(호갱노노 지도·3D 수수료 역경매·30초 한도/3대세금·
- *   토스증권 주식/채권·업비트 김프/캔들차트·5대 1위 앱 워크벤치)을 라이브 수치 미리보기와 함께 배치
- * - 1줄 슬림 내 자산 바(🙈 숨기기 토글) + 토스식 1화면 1질문 30초 내집마련 한도 마법사
+ * VALUS LAB v55.0 — 진짜 올인원: 홍보문구 0줄 · 0.3초 실시간 라이브 홈 (valus-toss-ux.js)
+ * - 최상단 즉시 검색창(아파트 입력 엔터 → 지도 비행 + 올인원 상세 바로 오픈!) + ⚡ 30초 내 한도
+ * - 좌측 실시간 인기 아파트 5곳(클릭 시 지도+시세+세금+DSR+수수료+전세안전 올인원 즉시 오픈)
+ * - 우측 실시간 주식·비트코인·환율·내 순자산(🙈 숨기기 토글)
  */
 (function () {
   'use strict';
@@ -11,7 +11,14 @@
 
   var PRIVACY_KEY = 'valus_toss_hide_money_v1';
   var NW_KEY = 'valus_vsl_networth_v1';
-  var DIV_KEY = 'valus_vsl_dividend_v1';
+
+  var TOP_APTS_PREVIEW = [
+    { id: 'gn_onebailey_ref', name: '래미안 원베일리', loc: '서초 반포 · 2,990세대', price: '46.5억', chg: '+5.4%' },
+    { id: 'gn_dh_firstier', name: '디에이치 퍼스티어 아이파크', loc: '강남 개포 · 6,702세대', price: '36.2억', chg: '+4.7%' },
+    { id: 'gn_jamsil_elss', name: '잠실 엘스', loc: '송파 잠실 · 5,678세대', price: '28.4억', chg: '+3.4%' },
+    { id: 'gn_olympic_f', name: '올림픽파크포레온', loc: '강동 둔촌 · 12,032세대', price: '24.8억', chg: '+4.3%' },
+    { id: 'mp_maraepu', name: '마포 래미안 푸르지오', loc: '마포 아현 · 3,885세대', price: '21.8억', chg: '+3.3%' }
+  ];
 
   var state = {
     hideMoney: false,
@@ -60,7 +67,7 @@
     return state.hideMoney ? '금액 숨김' : txt;
   }
 
-  function getPortfolioSummary() {
+  function getNetWorthMan() {
     var nw = readJson(NW_KEY, {
       items: [
         { cat: 'estate', amt: 95000 },
@@ -70,32 +77,13 @@
         { cat: 'debt', amt: 44500 }
       ]
     });
-    var sums = { estate: 0, stock: 0, cash: 0, crypto: 0, debt: 0 };
+    var gross = 0, debt = 0;
     (nw.items || []).forEach(function (it) {
-      if (sums[it.cat] !== undefined) sums[it.cat] += Math.max(0, Number(it.amt) || 0);
+      var a = Math.max(0, Number(it.amt) || 0);
+      if (it.cat === 'debt') debt += a;
+      else gross += a;
     });
-    var gross = sums.estate + sums.stock + sums.cash + sums.crypto;
-    var net = gross - sums.debt;
-
-    var div = readJson(DIV_KEY, {
-      items: [
-        { amt: 4000, yieldPct: 3.5 },
-        { amt: 2500, yieldPct: 7.2 },
-        { amt: 2000, yieldPct: 5.5 },
-        { amt: 3000, yieldPct: 4.3 },
-        { amt: 2000, yieldPct: 4.0 },
-        { amt: 5000, yieldPct: 4.8 }
-      ]
-    });
-    var annualDiv = 0;
-    (div.items || []).forEach(function (it) {
-      annualDiv += (Number(it.amt) || 0) * ((Number(it.yieldPct) || 0) / 100) * 0.846;
-    });
-    return {
-      net: net,
-      gross: gross,
-      monthlyDiv: Math.round((annualDiv / 12) * 10) / 10
-    };
+    return gross - debt;
   }
 
   function calcSafeBuyPower(incomeMan, cashMan, existingDebtMan) {
@@ -120,9 +108,7 @@
     bd.setAttribute('aria-modal', 'true');
     bd.setAttribute('aria-label', '30초 내집마련 한도 마법사');
     bd.innerHTML = '<div class="vtoss-modal" id="vtoss-modal"></div>';
-    bd.addEventListener('click', function (e) {
-      if (e.target === bd) closeWizard();
-    });
+    bd.addEventListener('click', function (e) { if (e.target === bd) closeWizard(); });
     document.body.appendChild(bd);
     return bd;
   }
@@ -216,7 +202,6 @@
     }
 
     bd.classList.add('open');
-
     var inp = box.querySelector('#vt-wiz-inp');
     box.querySelectorAll('[data-add]').forEach(function (b) {
       b.onclick = function () { if (inp) inp.value = Math.max(0, (Number(inp.value) || 0) + Number(b.dataset.add)); };
@@ -224,7 +209,6 @@
     box.querySelectorAll('[data-set]').forEach(function (b) {
       b.onclick = function () { if (inp) inp.value = Number(b.dataset.set); };
     });
-
     var closeBtn = box.querySelector('#vt-wiz-close');
     if (closeBtn) closeBtn.onclick = closeWizard;
     var prevBtn = box.querySelector('#vt-wiz-prev');
@@ -246,11 +230,6 @@
     if (goMapBtn) {
       goMapBtn.onclick = function () {
         closeWizard();
-        var cEl = document.getElementById('dsr-cash');
-        var iEl = document.getElementById('dsr-income');
-        if (cEl) cEl.value = state.wizCash;
-        if (iEl) iEl.value = state.wizIncome;
-        if (typeof window.calcDSR === 'function') window.calcDSR();
         if (typeof window.jumpToCategory === 'function') window.jumpToCategory('map');
       };
     }
@@ -261,103 +240,147 @@
     renderWizard();
   }
 
+  function jumpToAptOnMap(aptId) {
+    if (typeof window.jumpToCategory === 'function') window.jumpToCategory('map');
+    var tries = 0;
+    var t = setInterval(function () {
+      tries++;
+      if (window.ValusHogangnonoAll && window.ValusHogangnonoAll.getCount && window.ValusHogangnonoAll.getCount() > 0) {
+        clearInterval(t);
+        window.ValusHogangnonoAll.openApt(aptId, true);
+      } else if (tries > 25) {
+        clearInterval(t);
+      }
+    }, 180);
+  }
+
   function renderFeed(host) {
-    var pf = getPortfolioSummary();
+    var netMan = getNetWorthMan();
     var m = state.macro && state.macro.snapshots ? state.macro.snapshots : null;
-    var usdTxt = m && m.usd_krw ? Number(m.usd_krw).toLocaleString('ko-KR') + '원' : '1,318원';
-    var us10Txt = m && m.us_10y ? m.us_10y + '%' : '5.08%';
-    var btcTxt = m && m.btc_krw ? Math.round(m.btc_krw / 10000).toLocaleString('ko-KR') + '만' : '6,338만';
-    var btcChg = m && m.btc_change_24h != null ? (m.btc_change_24h >= 0 ? '+' : '') + Number(m.btc_change_24h).toFixed(1) + '%' : '+10.3%';
+    var usdTxt = m && m.usd_krw ? Number(m.usd_krw).toLocaleString('ko-KR') + '원' : '1,317.6원';
+    var us10Txt = m && m.us_10y ? '미10년 ' + m.us_10y + '%' : '미10년 5.08%';
+    var btcTxt = m && m.btc_krw ? Math.round(m.btc_krw / 10000).toLocaleString('ko-KR') + '만원' : '6,325만원';
+    var btcChg = m && m.btc_change_24h != null ? (m.btc_change_24h >= 0 ? '+' : '') + Number(m.btc_change_24h).toFixed(1) + '%' : '+9.9%';
 
     host.innerHTML =
-      '<div class="vtoss-top-strip">' +
-        '<div class="vtoss-strip-left">' +
-          '<span class="vtoss-strip-lbl">내 순자산</span>' +
-          '<strong class="vtoss-strip-amt">' + esc(maskMoney(fmtMan(pf.net) + '원')) + '</strong>' +
-          '<button type="button" class="vtoss-ghost-btn" id="vtoss-privacy-btn">' + (state.hideMoney ? '👁️ 보기' : '🙈 숨기기') + '</button>' +
-          '<button type="button" class="vtoss-ghost-btn" id="vtoss-edit-nw">편집</button>' +
+      '<div class="vtoss-cmd-bar">' +
+        '<div class="vtoss-search-box">' +
+          '<span aria-hidden="true">🔍</span>' +
+          '<input type="search" id="vtoss-home-search" class="vtoss-search-input" placeholder="아파트명 입력 (예: 원베일리, 잠실엘스, 마래푸) → 지도·세금·수수료 바로 열기" autocomplete="off" />' +
         '</div>' +
-        '<div class="vtoss-strip-right">' +
-          '<span class="vtoss-live-pill">💵 환율 ' + esc(usdTxt) + '</span>' +
-          '<span class="vtoss-live-pill">🇺🇸 미10Y ' + esc(us10Txt) + '</span>' +
-          '<span class="vtoss-live-pill">₿ ' + esc(btcTxt) + ' (' + esc(btcChg) + ')</span>' +
-          '<button type="button" class="vtoss-cta-pill" id="vtoss-wizard-open">⚡ 30초 내 한도</button>' +
-        '</div>' +
+        '<button type="button" class="vtoss-cta-pill" id="vtoss-wizard-open">⚡ 30초 내 한도</button>' +
       '</div>' +
 
-      '<button type="button" class="vtoss-re-hero" data-act="map">' +
-        '<div class="vtoss-re-hero-main">' +
-          '<span class="vtoss-re-hero-kicker">🏢 부동산 올인원 · 1클릭 단일 워크스페이스</span>' +
-          '<h2 class="vtoss-re-hero-title">전국 169+ 아파트 지도 · 3D 역경매 · 세금·DSR을 한 번에</h2>' +
-          '<p class="vtoss-re-hero-desc">호갱노노 1:1 가격핀 · 임장 로드뷰 · 매도자 3D 직등록·중개사/법무사 수수료 역경매 · 전세사기 10초 진단 · 3대 세금 PDF가 한 화면에 통합되어 있습니다.</p>' +
-          '<div class="vtoss-bc-chips">' +
-            '<span class="vtoss-bc-chip" style="background:rgba(255,255,255,0.18);color:#fff;">🔥 원베일리 46.5억</span>' +
-            '<span class="vtoss-bc-chip" style="background:rgba(255,255,255,0.18);color:#fff;">🔨 중개비 -848만 절감</span>' +
-            '<span class="vtoss-bc-chip" style="background:rgba(255,255,255,0.18);color:#fff;">🛡️ 전세안전 10초</span>' +
-            '<span class="vtoss-bc-chip" style="background:rgba(255,255,255,0.18);color:#fff;">📄 3대세금 A4 PDF</span>' +
+      '<div class="vtoss-live-grid">' +
+        '<section class="vtoss-panel" aria-label="실시간 인기 아파트">' +
+          '<div class="vtoss-panel-head">' +
+            '<h2 class="vtoss-panel-title"><span class="vtoss-live-dot" aria-hidden="true"></span> 인기 아파트 실거래</h2>' +
+            '<button type="button" class="vtoss-more-btn" data-act="map">지도 전체보기 ›</button>' +
           '</div>' +
-        '</div>' +
-        '<span class="vtoss-re-hero-cta">부동산 올인원 열기 →</span>' +
-      '</button>' +
+          '<div class="vtoss-rows">' +
+            TOP_APTS_PREVIEW.map(function (ap, idx) {
+              return (
+                '<button type="button" class="vtoss-row" data-apt-id="' + esc(ap.id) + '">' +
+                  '<span class="vtoss-row-left">' +
+                    '<span class="vtoss-rank">' + (idx + 1) + '</span>' +
+                    '<span style="min-width:0;"><span class="vtoss-name">' + esc(ap.name) + '</span><span class="vtoss-sub">' + esc(ap.loc) + '</span></span>' +
+                  '</span>' +
+                  '<span class="vtoss-right">' +
+                    '<span class="vtoss-price purple">' + esc(ap.price) + '</span>' +
+                    '<span class="vtoss-chg">' + esc(ap.chg) + '</span>' +
+                  '</span>' +
+                '</button>'
+              );
+            }).join('') +
+          '</div>' +
+          '<div class="vtoss-foot-actions">' +
+            '<button type="button" class="vtoss-foot-btn purple" data-act="map">🗺️ 전국 지도</button>' +
+            '<button type="button" class="vtoss-foot-btn" data-act="platform">🔨 3D·역경매</button>' +
+            '<button type="button" class="vtoss-foot-btn" data-act="calc">📄 3대세금 PDF</button>' +
+          '</div>' +
+        '</section>' +
 
-      '<div class="vtoss-bento-grid" role="navigation" aria-label="투자·자산 핵심 워크스페이스">' +
-        '<button type="button" class="vtoss-bento-card" data-act="kr">' +
-          '<div>' +
-            '<div class="vtoss-bc-top"><span class="vtoss-bc-ico" style="background:#fff1f2;">📈</span><span class="vtoss-bc-badge" style="background:#fff1f2;color:#e11d48;">토스증권 1:1</span></div>' +
-            '<h3 class="vtoss-bc-title" style="margin-top:10px;">한국·미국 주식 · 채권</h3>' +
-            '<p class="vtoss-bc-desc">₩/$ 실시간 전환 · 연준 FRED · 채권 금리 ±1%p 민감도</p>' +
+        '<section class="vtoss-panel" aria-label="실시간 시장과 내 자산">' +
+          '<div class="vtoss-panel-head">' +
+            '<h2 class="vtoss-panel-title">실시간 시세 · 내 자산</h2>' +
+            '<button type="button" class="vtoss-ghost-btn" id="vtoss-privacy-btn">' + (state.hideMoney ? '👁️ 보기' : '🙈 금액 숨김') + '</button>' +
           '</div>' +
-          '<div class="vtoss-bc-chips">' +
-            '<span class="vtoss-bc-chip">삼성전자 +1.5%</span>' +
-            '<span class="vtoss-bc-chip">미10Y ' + esc(us10Txt) + '</span>' +
+          '<div class="vtoss-rows">' +
+            '<button type="button" class="vtoss-row" data-act="vsl-nw">' +
+              '<span class="vtoss-row-left"><span class="vtoss-ico" style="background:#eef4ff;">💎</span><span><span class="vtoss-name">내 순자산</span><span class="vtoss-sub">부동산·주식·현금 - 대출 (로컬 저장)</span></span></span>' +
+              '<span class="vtoss-right"><span class="vtoss-price">' + esc(maskMoney(fmtMan(netMan) + '원')) + '</span><span class="vtoss-chg blue">편집 ›</span></span>' +
+            '</button>' +
+            '<button type="button" class="vtoss-row" data-act="kr">' +
+              '<span class="vtoss-row-left"><span class="vtoss-ico" style="background:#fff1f2;">📈</span><span><span class="vtoss-name">삼성전자 · SK하이닉스</span><span class="vtoss-sub">토스증권 한·미 주식·채권 보드</span></span></span>' +
+              '<span class="vtoss-right"><span class="vtoss-price">61,500원</span><span class="vtoss-chg">+1.5%</span></span>' +
+            '</button>' +
+            '<button type="button" class="vtoss-row" data-act="btc">' +
+              '<span class="vtoss-row-left"><span class="vtoss-ico" style="background:#fef3c7;">₿</span><span><span class="vtoss-name">비트코인 (BTC)</span><span class="vtoss-sub">업비트 김프 · 캔들·볼린저·RSI</span></span></span>' +
+              '<span class="vtoss-right"><span class="vtoss-price">' + esc(btcTxt) + '</span><span class="vtoss-chg">' + esc(btcChg) + '</span></span>' +
+            '</button>' +
+            '<button type="button" class="vtoss-row" data-act="kr">' +
+              '<span class="vtoss-row-left"><span class="vtoss-ico" style="background:#ecfdf5;">💵</span><span><span class="vtoss-name">원/달러 환율 · 미국 금리</span><span class="vtoss-sub">' + esc(us10Txt) + ' · 연준 FRED 연동</span></span></span>' +
+              '<span class="vtoss-right"><span class="vtoss-price">' + esc(usdTxt) + '</span><span class="vtoss-chg muted">실시간</span></span>' +
+            '</button>' +
+            '<button type="button" class="vtoss-row" data-act="vsl-loan">' +
+              '<span class="vtoss-row-left"><span class="vtoss-ico" style="background:#f3e8ff;">🏦</span><span><span class="vtoss-name">주담대 갈아타기 · 배당 캘린더</span><span class="vtoss-sub">3년 이자 절감 · 월별 현금흐름</span></span></span>' +
+              '<span class="vtoss-right"><span class="vtoss-price" style="color:#027a48;">+223만 절감</span><span class="vtoss-chg blue">비교 ›</span></span>' +
+            '</button>' +
           '</div>' +
-          '<div class="vtoss-bc-cta"><span>주식·채권 열기</span><span>→</span></div>' +
-        '</button>' +
-
-        '<button type="button" class="vtoss-bento-card" data-act="btc">' +
-          '<div>' +
-            '<div class="vtoss-bc-top"><span class="vtoss-bc-ico" style="background:#fef3c7;">₿</span><span class="vtoss-bc-badge" style="background:#fef3c7;color:#b45309;">업비트 · 차트</span></div>' +
-            '<h3 class="vtoss-bc-title" style="margin-top:10px;">김치프리미엄 · 캔들 차트</h3>' +
-            '<p class="vtoss-bc-desc">BTC/ETH/SOL/XRP 김프 게이지 · 볼린저 · 이평선 · RSI</p>' +
+          '<div class="vtoss-foot-actions">' +
+            '<button type="button" class="vtoss-foot-btn blue" data-act="kr">📈 주식·채권</button>' +
+            '<button type="button" class="vtoss-foot-btn" data-act="btc">₿ 김프·차트</button>' +
+            '<button type="button" class="vtoss-foot-btn" data-act="vsl-div">📅 배당·입주</button>' +
           '</div>' +
-          '<div class="vtoss-bc-chips">' +
-            '<span class="vtoss-bc-chip">BTC ' + esc(btcTxt) + '</span>' +
-            '<span class="vtoss-bc-chip">' + esc(btcChg) + ' · 김프 역산</span>' +
-          '</div>' +
-          '<div class="vtoss-bc-cta"><span>김프·차트 열기</span><span>→</span></div>' +
-        '</button>' +
-
-        '<button type="button" class="vtoss-bento-card" data-act="vsl-div">' +
-          '<div>' +
-            '<div class="vtoss-bc-top"><span class="vtoss-bc-ico" style="background:#ecfdf5;">💎</span><span class="vtoss-bc-badge" style="background:#ecfdf5;color:#027a48;">5대 앱 통합</span></div>' +
-            '<h3 class="vtoss-bc-title" style="margin-top:10px;">배당 · 대출 · 경제 · 입주물량</h3>' +
-            '<p class="vtoss-bc-desc">더리치 12월 배당 · 핀다 대출 비교 · FOMC · 아실 공급량</p>' +
-          '</div>' +
-          '<div class="vtoss-bc-chips">' +
-            '<span class="vtoss-bc-chip">월배당 ' + esc(maskMoney(pf.monthlyDiv.toFixed(0) + '만')) + '</span>' +
-            '<span class="vtoss-bc-chip">대출 +223만 절감</span>' +
-          '</div>' +
-          '<div class="vtoss-bc-cta"><span>아래 5대 도구 펼치기</span><span>↓</span></div>' +
-        '</button>' +
+        '</section>' +
       '</div>';
+
+    var searchInp = host.querySelector('#vtoss-home-search');
+    if (searchInp) {
+      searchInp.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter') return;
+        var q = (searchInp.value || '').trim().toLowerCase();
+        if (!q) return;
+        e.preventDefault();
+        if (q.indexOf('삼성') !== -1 || q.indexOf('하이닉스') !== -1 || q.indexOf('주식') !== -1 || q.indexOf('채권') !== -1) {
+          if (typeof window.jumpToCategory === 'function') window.jumpToCategory('kr');
+          return;
+        }
+        if (q.indexOf('비트') !== -1 || q.indexOf('코인') !== -1 || q.indexOf('김프') !== -1) {
+          if (typeof window.jumpToCategory === 'function') window.jumpToCategory('btc');
+          return;
+        }
+        // 전국 169개 아파트 매칭 검색 → 즉시 지도 비행 + 올인원 상세 오픈
+        fetch('./apartments_kr.json?v=490')
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            var hit = d && Array.isArray(d.apartments) && d.apartments.find(function (a) {
+              return a.name.toLowerCase().indexOf(q) !== -1 || a.short.toLowerCase().indexOf(q) !== -1 || (a.gu + ' ' + a.dong).toLowerCase().indexOf(q) !== -1;
+            });
+            if (hit) jumpToAptOnMap(hit.id);
+            else if (typeof window.openCmdPalette === 'function') window.openCmdPalette();
+          })
+          .catch(function () { if (typeof window.jumpToCategory === 'function') window.jumpToCategory('map'); });
+      });
+    }
 
     host.querySelector('#vtoss-privacy-btn').onclick = function () {
       state.hideMoney = !state.hideMoney;
       try { localStorage.setItem(PRIVACY_KEY, state.hideMoney ? '1' : '0'); } catch (e) {}
       renderFeed(host);
     };
-    host.querySelector('#vtoss-edit-nw').onclick = function () {
-      if (window.ValusSuperappLeaders && window.ValusSuperappLeaders.openTab) {
-        window.ValusSuperappLeaders.openTab('networth');
-      }
-    };
     host.querySelector('#vtoss-wizard-open').onclick = openWizard;
+
+    host.querySelectorAll('[data-apt-id]').forEach(function (btn) {
+      btn.onclick = function () { jumpToAptOnMap(btn.dataset.aptId); };
+    });
 
     host.querySelectorAll('[data-act]').forEach(function (btn) {
       btn.onclick = function () {
         var act = btn.dataset.act;
-        if (act === 'wizard') openWizard();
+        if (act === 'vsl-nw' && window.ValusSuperappLeaders) window.ValusSuperappLeaders.openTab('networth');
         else if (act === 'vsl-div' && window.ValusSuperappLeaders) window.ValusSuperappLeaders.openTab('dividend');
+        else if (act === 'vsl-loan' && window.ValusSuperappLeaders) window.ValusSuperappLeaders.openTab('loan');
         else if (typeof window.jumpToCategory === 'function') window.jumpToCategory(act);
       };
     });
@@ -396,6 +419,7 @@
 
   window.ValusTossUX = {
     openWizard: openWizard,
+    jumpToApt: jumpToAptOnMap,
     refresh: function () {
       var host = document.getElementById('vtoss-home-feed');
       if (host) renderFeed(host);

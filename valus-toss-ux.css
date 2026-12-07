@@ -1,8 +1,7 @@
 /* ==========================================================================
-   VALUS LAB v52.0 — 한눈에 보이는 6대 킬러 쇼케이스 벤토 & 토스 TDS 홈 (valus-toss-ux.css)
-   - 중복 구형 홈 섹션 5종 전면 정리(Subtract-Before-Add · 스크롤 1/3 다이어트)
-   - 첫 화면(Above-the-Fold) 1초 스캔: 슬림 내 자산 바 + 6대 핵심 기능 클릭 유도 벤토(PC 3×2 / 모바일 2×3)
-   - 토스 시그니처 1화면 1질문 30초 내집마련 한도 마법사 + 🙈 지하철 금액 숨기기
+   VALUS LAB v55.0 — 진짜 올인원: 설명 0줄 · 0.3초 실시간 라이브 홈 (valus-toss-ux.css)
+   - 홍보 문구·대형 배너 전면 삭제 → 1줄 통합 검색 + 2열 실시간 실거래/시장 리스트
+   - 아무 아파트나 클릭 1번 → 지도 비행 + 시세·세금·DSR·수수료·전세안전·임장 올인원 즉시 오픈
    ========================================================================== */
 
 #slide-cover.slide-cover {
@@ -15,7 +14,7 @@
   padding-top: 14px !important;
 }
 
-/* 중복 구형 홈 섹션 5종 완전 숨김 → 6대 킬러 벤토 + 5대 1위 앱 워크벤치로 2단 압축 */
+/* 중복 구형 홈 섹션 완전 숨김 */
 #slide-cover .cover-title,
 #slide-cover .cover-sub,
 #slide-cover .home-asset-feed,
@@ -30,8 +29,8 @@
 .vtoss-feed {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin-bottom: 18px;
+  gap: 12px;
+  margin-bottom: 16px;
   width: 100%;
   max-width: 100%;
   min-width: 0;
@@ -44,365 +43,274 @@
   box-sizing: border-box;
 }
 
-/* ── 1. 상단 1줄 슬림 토스 자산 · 시세 · 30초 한도 바 ── */
-.vtoss-top-strip {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px 14px;
-  padding: 13px 18px;
-  border-radius: 20px;
-  background: #ffffff;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
-}
-
-.vtoss-strip-left {
+/* ── 1. 최상단 1줄 통합 검색 + 30초 내 한도 바 ── */
+.vtoss-cmd-bar {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 12px;
-}
-
-.vtoss-strip-lbl {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #6b7684;
-}
-
-.vtoss-strip-amt {
-  font-size: 1.28rem;
-  font-weight: 900;
-  color: #191f28;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-}
-
-.vtoss-strip-right {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
-.vtoss-live-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 30px;
-  padding: 0 10px;
-  border-radius: 999px;
-  background: #f2f4f6;
-  color: #333d4b;
-  font-size: 0.73rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.vtoss-ghost-btn {
-  height: 30px;
-  padding: 0 10px;
-  border: none;
-  border-radius: 9px;
-  background: #f2f4f6;
-  color: #4e5968;
-  font-family: inherit;
-  font-size: 0.74rem;
-  font-weight: 700;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  transition: background 120ms ease, transform 120ms ease;
-}
-
-.vtoss-ghost-btn:hover { background: #e5e8eb; }
-.vtoss-ghost-btn:active { transform: scale(0.96); }
-
-.vtoss-cta-pill {
-  height: 34px;
-  padding: 0 14px;
-  border: none;
-  border-radius: 10px;
-  background: #3182f6;
-  color: #ffffff;
-  font-family: inherit;
-  font-size: 0.78rem;
-  font-weight: 800;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  box-shadow: 0 4px 12px rgba(49, 130, 246, 0.25);
-  transition: transform 130ms ease, background 130ms ease;
-}
-
-.vtoss-cta-pill:hover { background: #1b64da; }
-.vtoss-cta-pill:active { transform: scale(0.96); }
-
-/* ── 2. 6대 핵심 킬러 기능 클릭 유도 벤토 쇼케이스 (PC 3×2 · 모바일 2×3) ── */
-.vtoss-bento-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 4px;
-}
-
-.vtoss-bento-title {
-  margin: 0;
-  font-size: 0.94rem;
-  font-weight: 800;
-  color: #333d4b;
-  letter-spacing: -0.02em;
-}
-
-.vtoss-bento-sub {
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: #6b7684;
-}
-
-.vtoss-bento-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-
-/* 부동산 올인원 단일 통합 대형 히어로 카드 (1클릭 진입) */
-.vtoss-re-hero {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
+  gap: 10px;
   width: 100%;
-  padding: 22px 24px;
-  border-radius: 24px;
-  border: none;
-  background: linear-gradient(135deg, #4334d9 0%, #5344f5 52%, #1d4ed8 100%);
-  color: #ffffff;
-  text-align: left;
-  font-family: inherit;
-  cursor: pointer;
-  box-shadow: 0 12px 30px rgba(83, 68, 245, 0.24);
-  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms ease;
-}
-
-.vtoss-re-hero:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 16px 36px rgba(83, 68, 245, 0.32);
-}
-
-.vtoss-re-hero:active {
-  transform: scale(0.985);
-}
-
-.vtoss-re-hero-main {
-  flex: 1 1 320px;
+  max-width: 100%;
   min-width: 0;
 }
 
-.vtoss-re-hero-kicker {
-  display: inline-flex;
+.vtoss-search-box {
+  flex: 1 1 0%;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
-  font-size: 0.72rem;
-  font-weight: 800;
-  margin-bottom: 8px;
-}
-
-.vtoss-re-hero-title {
-  margin: 0;
-  font-size: 1.42rem;
-  font-weight: 900;
-  letter-spacing: -0.03em;
-  line-height: 1.25;
-}
-
-.vtoss-re-hero-desc {
-  margin: 6px 0 12px;
-  font-size: 0.84rem;
-  color: rgba(255, 255, 255, 0.88);
-  line-height: 1.45;
-}
-
-.vtoss-re-hero-cta {
-  padding: 13px 20px;
-  border-radius: 14px;
+  gap: 10px;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 16px;
   background: #ffffff;
-  color: #4334d9;
-  font-size: 0.9rem;
-  font-weight: 900;
-  white-space: nowrap;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+  border: 1.5px solid transparent;
+  transition: border-color 140ms ease;
 }
 
-.vtoss-bento-card {
-  position: relative;
+.vtoss-search-box:focus-within {
+  border-color: #3182f6;
+}
+
+.vtoss-search-input {
+  flex: 1 1 0%;
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #191f28;
+}
+
+.vtoss-search-input::placeholder {
+  color: #8b95a1;
+  font-weight: 500;
+}
+
+.vtoss-cta-pill {
+  height: 48px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 16px;
+  background: #3182f6;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(49, 130, 246, 0.22);
+  transition: transform 120ms ease, background 120ms ease;
+}
+
+.vtoss-cta-pill:hover { background: #1b64da; }
+.vtoss-cta-pill:active { transform: scale(0.97); }
+
+/* ── 2. 0.3초 스캔 2열 실시간 라이브 보드 (좌: 인기 아파트 / 우: 시장·자산) ── */
+.vtoss-live-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.vtoss-panel {
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 18px 18px 14px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 18px 18px 16px;
-  border-radius: 22px;
-  border: 1px solid rgba(15, 23, 42, 0.05);
-  background: #ffffff;
-  color: #191f28;
-  text-align: left;
-  font-family: inherit;
-  cursor: pointer;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms ease, border-color 160ms ease;
-  overflow: hidden;
 }
 
-.vtoss-bento-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.10);
-  border-color: rgba(49, 130, 246, 0.35);
-}
-
-.vtoss-bento-card:active {
-  transform: scale(0.98);
-}
-
-/* 핵심 2대 킬러 카드 컬러 시그니처 하이라이트 (클릭 시선 1순위) */
-.vtoss-bento-card.is-purple {
-  background: linear-gradient(145deg, #4b3be8 0%, #6354fa 100%);
-  color: #ffffff;
-  border-color: transparent;
-  box-shadow: 0 10px 26px rgba(83, 68, 245, 0.24);
-}
-
-.vtoss-bento-card.is-navy {
-  background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
-  color: #ffffff;
-  border-color: transparent;
-  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22);
-}
-
-.vtoss-bento-card.is-blue {
-  background: linear-gradient(145deg, #1b64da 0%, #3182f6 100%);
-  color: #ffffff;
-  border-color: transparent;
-  box-shadow: 0 10px 26px rgba(49, 130, 246, 0.22);
-}
-
-.vtoss-bc-top {
+.vtoss-panel-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  margin-bottom: 10px;
 }
 
-.vtoss-bc-ico {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  font-size: 1.15rem;
-  background: #f2f4f6;
-  flex-shrink: 0;
-}
-
-.vtoss-bento-card.is-purple .vtoss-bc-ico,
-.vtoss-bento-card.is-navy .vtoss-bc-ico,
-.vtoss-bento-card.is-blue .vtoss-bc-ico {
-  background: rgba(255, 255, 255, 0.16);
-}
-
-.vtoss-bc-badge {
-  font-size: 0.67rem;
-  font-weight: 800;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: #eef4ff;
-  color: #1b64da;
-  white-space: nowrap;
-}
-
-.vtoss-bento-card.is-purple .vtoss-bc-badge,
-.vtoss-bento-card.is-navy .vtoss-bc-badge,
-.vtoss-bento-card.is-blue .vtoss-bc-badge {
-  background: rgba(255, 255, 255, 0.2);
-  color: #ffffff;
-}
-
-.vtoss-bc-title {
+.vtoss-panel-title {
   margin: 0;
-  font-size: 1.04rem;
+  font-size: 1rem;
   font-weight: 900;
+  color: #191f28;
   letter-spacing: -0.025em;
-  line-height: 1.28;
-}
-
-.vtoss-bc-desc {
-  margin: 4px 0 0;
-  font-size: 0.77rem;
-  font-weight: 500;
-  color: #6b7684;
-  line-height: 1.4;
-}
-
-.vtoss-bento-card.is-purple .vtoss-bc-desc,
-.vtoss-bento-card.is-navy .vtoss-bc-desc,
-.vtoss-bento-card.is-blue .vtoss-bc-desc {
-  color: rgba(255, 255, 255, 0.86);
-}
-
-/* 미니 라이브 숫자 칩 (클릭 호기심 유도 핵심) */
-.vtoss-bc-chips {
   display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
+  align-items: center;
+  gap: 6px;
 }
 
-.vtoss-bc-chip {
-  font-size: 0.7rem;
+.vtoss-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ef4444;
+  display: inline-block;
+}
+
+.vtoss-more-btn {
+  border: none;
+  background: transparent;
+  color: #3182f6;
+  font-family: inherit;
+  font-size: 0.78rem;
   font-weight: 800;
-  padding: 3px 8px;
+  cursor: pointer;
+  padding: 4px 6px;
   border-radius: 7px;
-  background: #f2f4f6;
-  color: #333d4b;
-  font-variant-numeric: tabular-nums;
 }
 
-.vtoss-bento-card.is-purple .vtoss-bc-chip,
-.vtoss-bento-card.is-navy .vtoss-bc-chip,
-.vtoss-bento-card.is-blue .vtoss-bc-chip {
-  background: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
+.vtoss-more-btn:hover { background: #eef4ff; }
+
+.vtoss-rows {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
-.vtoss-bc-cta {
+.vtoss-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 9px 12px;
-  border-radius: 11px;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 8px;
+  border: none;
+  border-bottom: 1px solid #f2f4f6;
+  background: transparent;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: background 120ms ease;
+}
+
+.vtoss-row:last-child { border-bottom: none; }
+.vtoss-row:hover { background: #f8fafc; }
+.vtoss-row:active { background: #f2f4f6; }
+
+.vtoss-row-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.vtoss-rank {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: #f1efff;
+  color: #5344f5;
+  font-size: 0.74rem;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.vtoss-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
   background: #f2f4f6;
-  color: #191f28;
-  font-size: 0.79rem;
+  display: grid;
+  place-items: center;
+  font-size: 0.96rem;
+  flex-shrink: 0;
+}
+
+.vtoss-name {
+  display: block;
+  font-size: 0.89rem;
   font-weight: 800;
+  color: #191f28;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.vtoss-bento-card.is-purple .vtoss-bc-cta {
-  background: #ffffff;
-  color: #4b3be8;
+.vtoss-sub {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #8b95a1;
+  margin-top: 1px;
 }
 
-.vtoss-bento-card.is-navy .vtoss-bc-cta {
-  background: #facc15;
-  color: #0f172a;
+.vtoss-right {
+  text-align: right;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
 }
 
-.vtoss-bento-card.is-blue .vtoss-bc-cta {
-  background: #ffffff;
-  color: #1b64da;
+.vtoss-price {
+  display: block;
+  font-size: 0.93rem;
+  font-weight: 900;
+  color: #191f28;
+}
+
+.vtoss-price.purple { color: #5344f5; }
+
+.vtoss-chg {
+  display: block;
+  font-size: 0.71rem;
+  font-weight: 800;
+  color: #f04452;
+  margin-top: 1px;
+}
+
+.vtoss-chg.blue { color: #3182f6; }
+.vtoss-chg.muted { color: #6b7684; }
+
+/* 카드 하단 3개 1줄 원터치 액션 바 */
+.vtoss-foot-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #f2f4f6;
+}
+
+.vtoss-foot-btn {
+  height: 36px;
+  padding: 0 6px;
+  border: none;
+  border-radius: 10px;
+  background: #f2f4f6;
+  color: #333d4b;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.vtoss-foot-btn:hover { background: #e5e8eb; }
+.vtoss-foot-btn.purple { background: #5344f5; color: #ffffff; }
+.vtoss-foot-btn.purple:hover { background: #4334d9; }
+.vtoss-foot-btn.blue { background: #e8f3ff; color: #1b64da; }
+
+.vtoss-ghost-btn {
+  height: 26px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 7px;
+  background: #f2f4f6;
+  color: #4e5968;
+  font-family: inherit;
+  font-size: 0.71rem;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 /* ── 3. 토스식 1화면 1질문 마법사 바텀시트 모달 ── */
@@ -524,7 +432,6 @@
 }
 
 .vtoss-pill-add:hover { background: #e5e8eb; }
-.vtoss-pill-add:active { transform: scale(0.96); }
 
 .vtoss-modal-actions {
   display: flex;
@@ -560,67 +467,43 @@
 }
 
 #slide-cover .vsl-wrap {
-  border-radius: 24px !important;
+  border-radius: 22px !important;
   border: none !important;
   box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04) !important;
-  margin-top: 4px !important;
+  margin-top: 2px !important;
 }
 
-@media (max-width: 900px) {
-  .vtoss-bento-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+@media (max-width: 860px) {
+  #slide-cover .cover-stage {
+    padding-bottom: 110px !important;
   }
-  .vtoss-bento-grid .vtoss-bento-card:last-child {
-    grid-column: 1 / -1;
+  .vtoss-live-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
-  .vtoss-re-hero {
-    padding: 18px 16px;
+  .vtoss-cmd-bar {
+    gap: 6px;
+  }
+  .vtoss-search-box {
+    height: 44px;
+    padding: 0 11px;
+    gap: 6px;
+    border-radius: 14px;
+  }
+  .vtoss-search-input {
+    font-size: 0.84rem;
+  }
+  .vtoss-cta-pill {
+    height: 44px;
+    padding: 0 11px;
+    border-radius: 14px;
+    font-size: 0.76rem;
+  }
+  .vtoss-panel {
+    padding: 15px 14px 12px;
     border-radius: 20px;
   }
-  .vtoss-re-hero-title {
-    font-size: 1.18rem;
-  }
-  .vtoss-re-hero-cta {
-    width: 100%;
-    text-align: center;
-  }
-  .vtoss-live-pill {
-    display: none;
-  }
-}
-
-@media (max-width: 520px) {
-  .vtoss-top-strip {
-    padding: 12px 14px;
-    border-radius: 18px;
-  }
-  .vtoss-strip-amt {
-    font-size: 1.15rem;
-  }
-  .vtoss-bento-card {
-    padding: 13px 12px 12px;
-    border-radius: 18px;
-    gap: 9px;
-  }
-  .vtoss-bc-ico {
-    width: 32px;
-    height: 32px;
-    border-radius: 10px;
-    font-size: 1rem;
-  }
-  .vtoss-bc-title {
-    font-size: 0.88rem;
-  }
-  .vtoss-bc-desc {
-    font-size: 0.71rem;
-  }
-  .vtoss-bc-chip {
-    font-size: 0.64rem;
-    padding: 2px 6px;
-  }
-  .vtoss-bc-cta {
-    padding: 7px 9px;
+  .vtoss-foot-btn {
     font-size: 0.72rem;
   }
 }

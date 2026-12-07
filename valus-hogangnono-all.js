@@ -394,11 +394,58 @@
             '</tbody>' +
           '</table>' +
         '</div>';
+    } else if (dtab === 'budget') {
+      // 이 단지 가격 자동 대입: 취득세 · 보유세 · 주담대 월 원리금 원스톱 계산
+      var priceMan = Math.round(pUk * 10000);
+      var taxRate = priceMan <= 60000 ? 0.011 : (priceMan > 90000 ? 0.033 : ((pUk * 2 / 3 - 3) / 100) * 1.1);
+      var acqTaxMan = Math.round(priceMan * taxRate);
+      var holdTaxMan = Math.round(priceMan * 0.0022);
+      var myCashMan = state.myCashMan || Math.round(priceMan * 0.45);
+      var needLoanMan = Math.max(0, priceMan + acqTaxMan - myCashMan);
+      var r = 0.042 / 12, n = 360;
+      var monthlyPmt = needLoanMan > 0 ? Math.round(needLoanMan * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1)) : 0;
+      bodyHtml =
+        '<div class="vhn-card">' +
+          '<div class="vhn-card-title"><span>💰 이 집 살 때 필요한 돈 · 세금 자동 계산</span><span style="color:#5344f5;font-size:0.72rem;font-weight:800;">' + fmtUk(pUk) + ' 기준</span></div>' +
+          '<div class="vhn-price-grid" style="margin-bottom:10px;">' +
+            '<div class="vhn-pbox"><div class="vhn-pbox-lbl">추정 취득세 (지방교육세)</div><div class="vhn-pbox-val purple">' + acqTaxMan.toLocaleString('ko-KR') + '만</div></div>' +
+            '<div class="vhn-pbox"><div class="vhn-pbox-lbl">연간 보유세 추정</div><div class="vhn-pbox-val">' + holdTaxMan.toLocaleString('ko-KR') + '만/년</div></div>' +
+            '<div class="vhn-pbox"><div class="vhn-pbox-lbl">필요 주담대</div><div class="vhn-pbox-val">' + fmtUk(needLoanMan / 10000) + '</div></div>' +
+            '<div class="vhn-pbox"><div class="vhn-pbox-lbl">예상 월 원리금 (연 4.2%)</div><div class="vhn-pbox-val teal">' + monthlyPmt.toLocaleString('ko-KR') + '만/월</div></div>' +
+          '</div>' +
+          '<div style="font-size:0.76rem;font-weight:700;color:#4e5968;display:flex;justify-content:space-between;margin-bottom:4px;"><span>내 투입 현금 조절</span><strong style="color:#5344f5;">' + fmtUk(myCashMan / 10000) + '</strong></div>' +
+          '<input type="range" id="vhn-cash-range" min="10000" max="' + Math.max(priceMan, 50000) + '" step="5000" value="' + myCashMan + '" style="width:100%;accent-color:#5344f5;margin-bottom:10px;" />' +
+          '<div class="vhn-action-row">' +
+            '<button type="button" class="vhn-link-btn primary" id="vhn-go-taxpdf">📄 3대 세금 A4 PDF</button>' +
+            '<button type="button" class="vhn-link-btn" id="vhn-go-wiz">⚡ 30초 DSR 한도</button>' +
+          '</div>' +
+        '</div>';
+    } else if (dtab === 'auction') {
+      // 이 단지 가격·전세가 자동 대입: 수수료 역경매 절감 + 전세안전 즉시 판정
+      var capRate = pUk >= 15 ? 0.007 : (pUk >= 12 ? 0.006 : (pUk >= 9 ? 0.005 : 0.004));
+      var capMan = Math.round(pUk * 10000 * capRate);
+      var bidMan = Math.round(pUk * 10000 * 0.0028);
+      var saveMan = Math.max(0, capMan - bidMan);
+      var safeJeonse = ap.j_ratio <= 65;
+      bodyHtml =
+        '<div class="vhn-card">' +
+          '<div class="vhn-card-title"><span>🔨 이 집 수수료 역경매 절감 시뮬레이션</span><span style="color:#027a48;font-size:0.72rem;font-weight:800;">-' + saveMan.toLocaleString('ko-KR') + '만 절감</span></div>' +
+          '<div class="vhn-price-grid" style="margin-bottom:10px;">' +
+            '<div class="vhn-pbox"><div class="vhn-pbox-lbl">법정 중개 상한 (' + (capRate * 100).toFixed(1) + '%)</div><div class="vhn-pbox-val">' + capMan.toLocaleString('ko-KR') + '만</div></div>' +
+            '<div class="vhn-pbox"><div class="vhn-pbox-lbl">역경매 최저 입찰 (0.28%)</div><div class="vhn-pbox-val purple">' + bidMan.toLocaleString('ko-KR') + '만</div></div>' +
+            '<div class="vhn-pbox"><div class="vhn-pbox-lbl">법무사 등기 대행 최저</div><div class="vhn-pbox-val teal">29만원~</div></div>' +
+            '<div class="vhn-pbox"><div class="vhn-pbox-lbl">전세가율 안전 판정</div><div class="vhn-pbox-val" style="color:' + (safeJeonse ? '#027a48' : '#d97706') + ';">' + (safeJeonse ? '🛡️ 안전 (' + ap.j_ratio + '%)' : '⚠️ 점검 (' + ap.j_ratio + '%)') + '</div></div>' +
+          '</div>' +
+          '<div class="vhn-action-row">' +
+            '<button type="button" class="vhn-link-btn primary" id="vhn-go-auction">🔨 중개사·법무사 입찰 보기</button>' +
+            '<button type="button" class="vhn-link-btn" id="vhn-go-jeonse">🛡️ 전세사기 10초 진단</button>' +
+          '</div>' +
+        '</div>';
     } else if (dtab === 'info') {
       bodyHtml =
         '<div class="vhn-card">' +
-          '<div class="vhn-card-title"><span>🏢 단지 핵심 건축 스펙</span></div>' +
-          '<div class="vhn-spec-grid">' +
+          '<div class="vhn-card-title"><span>🏢 단지 핵심 스펙 · 입지</span></div>' +
+          '<div class="vhn-spec-grid" style="margin-bottom:10px;">' +
             '<div class="vhn-spec-item">총 세대수<strong>' + ap.units.toLocaleString('ko-KR') + '세대</strong></div>' +
             '<div class="vhn-spec-item">준공·연차<strong>' + ap.year + '년(' + age + '년차)</strong></div>' +
             '<div class="vhn-spec-item">세대당 주차<strong>' + ap.park + '대</strong></div>' +
@@ -406,28 +453,16 @@
             '<div class="vhn-spec-item">지형·경사도<strong>⛰️ ' + esc(ap.slope) + '</strong></div>' +
             '<div class="vhn-spec-item">3.3㎡ 평당가<strong>' + ap.py_man.toLocaleString('ko-KR') + '만</strong></div>' +
           '</div>' +
+          '<div class="vhn-pbox" style="margin-bottom:7px;"><div class="vhn-pbox-lbl">배정 초·중학교</div><div class="vhn-pbox-val" style="font-size:0.9rem;">🏫 ' + esc(ap.school) + '</div></div>' +
+          '<div class="vhn-pbox"><div class="vhn-pbox-lbl">최단 지하철 · 도보</div><div class="vhn-pbox-val purple" style="font-size:0.9rem;">🚇 ' + esc(ap.station) + ' 도보 약 ' + ap.walk_m + '분</div></div>' +
         '</div>' +
         '<div class="vhn-card">' +
-          '<div class="vhn-card-title"><span>🧭 임장 · 로드뷰 · 매물 바로가기</span></div>' +
+          '<div class="vhn-card-title"><span>🧭 임장 · 로드뷰 · 매물 · 유튜브 바로가기</span></div>' +
           '<div class="vhn-action-row">' +
             '<a class="vhn-link-btn primary" href="' + kakaoNav + '" target="_blank" rel="noopener noreferrer">🚗 카카오내비</a>' +
             '<a class="vhn-link-btn" href="' + kakaoRv + '" target="_blank" rel="noopener noreferrer">👁️ 카카오 로드뷰</a>' +
             '<a class="vhn-link-btn" href="' + naverDir + '" target="_blank" rel="noopener noreferrer">🟢 네이버 매물</a>' +
             '<a class="vhn-link-btn" href="' + ytImjang + '" target="_blank" rel="noopener noreferrer">▶️ 유튜브 임장기</a>' +
-          '</div>' +
-        '</div>';
-    } else if (dtab === 'school') {
-      bodyHtml =
-        '<div class="vhn-card">' +
-          '<div class="vhn-card-title"><span>🏫 배정 학군 · 통학 환경</span></div>' +
-          '<div class="vhn-pbox" style="margin-bottom:8px;"><div class="vhn-pbox-lbl">배정 초·중학교</div><div class="vhn-pbox-val" style="font-size:0.94rem;">' + esc(ap.school) + '</div></div>' +
-          '<div class="vhn-pbox"><div class="vhn-pbox-lbl">최단 지하철 · 도보 시간</div><div class="vhn-pbox-val purple" style="font-size:0.94rem;">🚇 ' + esc(ap.station) + ' 도보 약 ' + ap.walk_m + '분</div></div>' +
-        '</div>' +
-        '<div class="vhn-card">' +
-          '<div class="vhn-card-title"><span>🧭 현장 길찾기 · 로드뷰</span></div>' +
-          '<div class="vhn-action-row">' +
-            '<a class="vhn-link-btn primary" href="' + kakaoNav + '" target="_blank" rel="noopener noreferrer">🚗 카카오내비</a>' +
-            '<a class="vhn-link-btn" href="' + kakaoRv + '" target="_blank" rel="noopener noreferrer">👁️ 카카오 로드뷰</a>' +
           '</div>' +
         '</div>';
     } else {
@@ -466,8 +501,9 @@
       '</div>' +
       '<div class="vhn-dtabs" role="tablist">' +
         '<button type="button" class="vhn-dtab ' + (dtab === 'price' ? 'active' : '') + '" data-dtab="price">시세·차트</button>' +
-        '<button type="button" class="vhn-dtab ' + (dtab === 'info' ? 'active' : '') + '" data-dtab="info">단지정보</button>' +
-        '<button type="button" class="vhn-dtab ' + (dtab === 'school' ? 'active' : '') + '" data-dtab="school">학군·교통</button>' +
+        '<button type="button" class="vhn-dtab ' + (dtab === 'budget' ? 'active' : '') + '" data-dtab="budget">예산·세금</button>' +
+        '<button type="button" class="vhn-dtab ' + (dtab === 'auction' ? 'active' : '') + '" data-dtab="auction">3D·수수료</button>' +
+        '<button type="button" class="vhn-dtab ' + (dtab === 'info' ? 'active' : '') + '" data-dtab="info">입지·임장</button>' +
         '<button type="button" class="vhn-dtab ' + (dtab === 'story' ? 'active' : '') + '" data-dtab="story">이야기(' + stories.length + ')</button>' +
       '</div>' +
       '<div class="vhn-sheet-body">' + bodyHtml + '</div>';
@@ -506,6 +542,22 @@
     };
     var openCmp = sheet.querySelector('#vhn-open-cmp');
     if (openCmp) openCmp.onclick = openCompareView;
+
+    var cashRng = sheet.querySelector('#vhn-cash-range');
+    if (cashRng) {
+      cashRng.oninput = function () {
+        state.myCashMan = parseInt(cashRng.value, 10) || 30000;
+        renderAptDetail(ap);
+      };
+    }
+    var goTax = sheet.querySelector('#vhn-go-taxpdf');
+    if (goTax) goTax.onclick = function () { closeAptDetail(); if (typeof window.jumpToCategory === 'function') window.jumpToCategory('calc'); };
+    var goWiz = sheet.querySelector('#vhn-go-wiz');
+    if (goWiz) goWiz.onclick = function () { if (window.ValusTossUX && window.ValusTossUX.openWizard) window.ValusTossUX.openWizard(); };
+    var goAuc = sheet.querySelector('#vhn-go-auction');
+    if (goAuc) goAuc.onclick = function () { closeAptDetail(); if (typeof window.jumpToCategory === 'function') window.jumpToCategory('platform'); };
+    var goJeon = sheet.querySelector('#vhn-go-jeonse');
+    if (goJeon) goJeon.onclick = function () { closeAptDetail(); if (typeof window.jumpToCategory === 'function') window.jumpToCategory('platform'); };
 
     var storyAdd = sheet.querySelector('#vhn-story-add');
     if (storyAdd) {
