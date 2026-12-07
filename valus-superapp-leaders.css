@@ -17,6 +17,7 @@
   max-width: 100%;
   min-width: 0;
   box-sizing: border-box;
+  text-align: left;
   margin: 22px 0 18px;
   background: #ffffff;
   border: 1px solid #e5e8eb;
@@ -290,6 +291,7 @@
   font-family: inherit;
   font-size: 0.74rem;
   font-weight: 700;
+  white-space: nowrap;
   cursor: pointer;
   transition: all 140ms ease;
 }
@@ -500,6 +502,7 @@
 
 .vsl-goal-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
