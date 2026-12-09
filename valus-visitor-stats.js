@@ -178,8 +178,9 @@
   }
 
   function renderBar() {
-    var feed = document.getElementById('vtoss-home-feed');
-    if (!feed) return;
+    // v68.0: 메인 첫 화면 품격 보존 — 방문자 통계 바는 푸터 메타 상단에 단정히 배치
+    var host = document.querySelector('.footer-meta') || document.getElementById('vtoss-home-feed');
+    if (!host) return;
 
     var bar = document.getElementById('valus-stats-bar');
     if (!bar) {
@@ -187,9 +188,10 @@
       bar.type = 'button';
       bar.id = 'valus-stats-bar';
       bar.className = 'vstat-bar';
+      bar.style.marginBottom = '10px';
       bar.setAttribute('aria-label', '실시간 접속 통계 상세 보기');
       bar.onclick = openModal;
-      feed.appendChild(bar);
+      host.insertBefore(bar, host.firstChild);
     }
 
     var badgeTxt = state.liveOk ? 'LIVE 접속' : (state.loading ? '집계 중' : '내 기기');

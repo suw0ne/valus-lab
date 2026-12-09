@@ -2,10 +2,10 @@
 
 > 2026 수도권 내집마련 스트레스 DSR 3단계, 갈아타기 취득세·부대비용, 전세 vs 월세 기회비용, 직장인 연말정산·연금저축·IRP·ISA 절세 환급액을 100% 브라우저 로컬(서버 미전송·무료 0원)로 계산하는 금융 시뮬레이터 및 부동산 정책·철도 리서치 허브입니다.
 
-- 최종 업데이트: 2026-12-07
+- 최종 업데이트: 2026-12-09
 - 공식 URL: https://suw0ne.github.io/valus-lab/
 - VALUS PRO 구독 포털(청약 안전마진 볼트·위클리 브리핑·마스터 엑셀 DB): https://suw0ne.github.io/valus-lab/pro/
-- 리서치 브리핑 아카이브(56편): https://suw0ne.github.io/valus-lab/briefings/
+- 리서치 브리핑 아카이브(59편): https://suw0ne.github.io/valus-lab/briefings/
 - 데이터 처리 원칙: 외부 API 호출 0%, 사용자 입력값 서버 전송/저장 0%
 - 법무 면책: 객관적 조건별 계산 참고 도구이며 특정 종목·매물 매수 추천이나 투자 권유가 아닙니다.
 
@@ -17,6 +17,9 @@
 - [2026 아파트 청약 가점 계산기](https://suw0ne.github.io/valus-lab/?tool=cheongyak): 무주택 기간(32점)·부양가족(35점)·본인 및 배우자 통장 합산(최대 3점, 상한 17점) 84점 만점 즉시 계산
 
 ## 최신 정책·철도·대출 리서치 브리핑
+- [제5차 철도산업발전기본계획 확정, 수도권 GTX 적기 추진과 철도지하화 실수요 점검](https://suw0ne.github.io/valus-lab/briefings/pt57.html) (철도·교통망 · 2026.12.09)
+- [서울 아파트 거래량 2천건대 둔화와 전셋값 상승 교차, 갈아타기 자금 점검 기준](https://suw0ne.github.io/valus-lab/briefings/pt58.html) (수도권 수급 · 2026.12.08)
+- [미 FOMC 경계 속 원·달러 환율 1,320원대 강보합, 대출 금리와 환전 분할 체크](https://suw0ne.github.io/valus-lab/briefings/pt59.html) (금리·세제·거시 · 2026.12.09)
 - [“전기·수도·카드 내역까지”…경기도, 토지거래허가구역 아파트 실거주 전수 점검](https://suw0ne.github.io/valus-lab/briefings/pt54.html) (부동산 정책 · 2026.12.06)
 - [분양가상한제도 못 막은 분양가 상승…택지지구 후속 단지 평균 3,589만 원 올라](https://suw0ne.github.io/valus-lab/briefings/pt55.html) (청약·LH 안전마진 · 2026.12.07)
 - [서울 강서구 관통 GTX-E·F 등 3개 철도노선, 제5차 국가철도망 계획안 반영](https://suw0ne.github.io/valus-lab/briefings/pt56.html) (철도·교통망 · 2026.12.06)
@@ -26,9 +29,6 @@
 - [대치·반포·목동 등 수도권 12대 학군지, 하락장에도 전세·매매 하방 경직성이 강한 3가지 구조](https://suw0ne.github.io/valus-lab/briefings/pt52.html) (부동산 정책 · 2026.12.06)
 - [10년 뒤 GTX 계획안 vs 지금 타는 수도권 17개 지하철 환승역, 실거주 선택 3단 기준](https://suw0ne.github.io/valus-lab/briefings/pt53.html) (철도·교통망 · 2026.12.06)
 - [계양 카이브 유보라 무순위 366세대(12/9 접수), 84A 8.26억 실질원가·안전마진 검증](https://suw0ne.github.io/valus-lab/briefings/pt46.html) (청약·LH 안전마진 · 2026.12.06)
-- [용인 반도체클러스터 동일하이빌 파크밸리 2단지(12/9 1순위), 84A 5.68억 원가 분석](https://suw0ne.github.io/valus-lab/briefings/pt47.html) (청약·LH 안전마진 · 2026.12.06)
-- [디에이치 반포124(12/17 공고 예정), 평당 9,768만·84㎡ 33억 vs 현금 장벽 분석](https://suw0ne.github.io/valus-lab/briefings/pt48.html) (청약·LH 안전마진 · 2026.12.06)
-- [LH 화성 병점복합타운 주복1(12/7 접수), 84A 6.92억 실질원가·안전마진 분석](https://suw0ne.github.io/valus-lab/briefings/pt43.html) (청약·LH 안전마진 · 2026.12.06)
 
 ## 연결 채널
 - 스레드(@valus.insight): https://www.threads.net/@valus.insight

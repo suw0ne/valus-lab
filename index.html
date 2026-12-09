@@ -55,10 +55,10 @@
   <link rel="stylesheet" href="./valus-proptech-pro.css?v=420" />
   <link rel="stylesheet" href="./valus-visual-craft.css?v=430" />
   <link rel="stylesheet" href="./valus-superapp-leaders.css?v=451" />
-  <link rel="stylesheet" href="./valus-hogangnono-all.css?v=670" />
-  <link rel="stylesheet" href="./valus-proptech-parity.css?v=670" />
-  <link rel="stylesheet" href="./valus-toss-ux.css?v=551" />
-  <link rel="stylesheet" href="./valus-visitor-stats.css?v=560" />
+  <link rel="stylesheet" href="./valus-hogangnono-all.css?v=680" />
+  <link rel="stylesheet" href="./valus-proptech-parity.css?v=680" />
+  <link rel="stylesheet" href="./valus-toss-ux.css?v=680" />
+  <link rel="stylesheet" href="./valus-visitor-stats.css?v=680" />
   <link rel="stylesheet" href="./valus-intel-charts.css?v=150" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="./valus-ranking-board.css?v=370" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="./valus-platform-hub.css?v=440" media="print" onload="this.media='all'" />
@@ -99,7 +99,7 @@
         "operatingSystem": "Web Browser",
         "inLanguage": "ko-KR",
         "isAccessibleForFree": true,
-        "dateModified": "2026-12-07",
+        "dateModified": "2026-12-09",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
         "publisher": { "@id": "https://suw0ne.github.io/valus-lab/#org" },
         "featureList": [
@@ -8769,7 +8769,7 @@
 
   <header class="site-header" id="site-header">
     <div class="header-inner">
-      <a href="?cat=map" class="brand-link" translate="no" onclick="jumpToCategory('map', event)">
+      <a href="?cat=home" class="brand-link" translate="no" onclick="jumpToCategory('home', event)">
         <span class="brand-mark" aria-hidden="true">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
             <path d="M2.5 3.2L8 13.2L13.5 3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
@@ -8779,8 +8779,8 @@
       </a>
       <nav aria-label="4대 핵심 워크스페이스 이동">
         <ul class="nav-links">
-          <li><a href="?cat=map" class="active" data-cat="realestate" onclick="jumpToCategory('map', event)">부동산 지도</a></li>
-          <li><a href="?cat=home" data-cat="home" onclick="jumpToCategory('home', event)">홈·브리핑</a></li>
+          <li><a href="?cat=home" class="active" data-cat="home" onclick="jumpToCategory('home', event)">홈</a></li>
+          <li><a href="?cat=map" data-cat="realestate" onclick="jumpToCategory('map', event)">부동산</a></li>
           <li><a href="?cat=kr" data-cat="kr" onclick="jumpToCategory('kr', event)">주식·채권</a></li>
           <li><a href="?cat=btc" data-cat="btc" onclick="jumpToCategory('btc', event)">코인·김프</a></li>
         </ul>
@@ -8975,7 +8975,7 @@
           </button>
         </div>
 
-        <div id="valus-superapp-leaders-mount"></div>
+        <div id="valus-superapp-leaders-mount" hidden></div>
 
         <aside class="ad-zone" data-ad-slot="valus-home-mid" hidden aria-label="광고 영역"></aside>
 
@@ -9492,9 +9492,9 @@
           </div>
         </div>
 
-        <div id="valus-toss-sec-mount" aria-label="토스증권형 한국주식·미국주식·채권 탐색 보드"></div>
-        <div id="valus-kimp-chart-root" style="margin:16px 0 20px;" aria-label="업비트 김치프리미엄 및 트레이딩뷰형 캔들 차트"></div>
-        <div id="valus-watchlist-mount" style="margin:16px 0 20px;" aria-label="부동산·주식·코인·환율 통합 관심자산 워치리스트"></div>
+        <div id="valus-toss-sec-mount" aria-label="한국주식·미국주식·채권 보드"></div>
+        <div id="valus-kimp-chart-root" style="margin:16px 0 20px;" hidden aria-label="업비트 김치프리미엄 및 캔들 차트"></div>
+        <div id="valus-watchlist-mount" hidden style="margin:16px 0 20px;" aria-label="통합 관심자산"></div>
 
         <!-- v16.0 자산별 0원 즉석 계산기 (한국주식 배당/ISA · 미국주식 양도세 22% · 비트코인 김프/적립식) -->
         <div id="asset-tool-stage" aria-live="polite"></div>
@@ -10187,7 +10187,7 @@
         <div class="reveal" id="geo-faq-summary">
           <div class="summary-table-head">
             <h3>2026 핵심 계산 기준 한눈에 보기</h3>
-            <span>최종 업데이트: <time id="geo-lastmod" datetime="2026-12-07">2026-12-07</time></span>
+            <span>최종 업데이트: <time id="geo-lastmod" datetime="2026-12-09">2026-12-09</time></span>
           </div>
           <div class="table-scroll">
             <table class="data-table">
@@ -10390,12 +10390,6 @@
                   <a href="https://suw0ne.github.io/valus-solo-calc/" data-hub-path="/valus-solo-calc/" target="_blank" rel="noopener noreferrer">
                     <strong translate="no">VALUS SOLO CALC</strong>
                     <span>영문 프리랜서 수익 계산기 →</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="https://suw0ne.github.io/valus-arcade/" data-hub-path="/valus-arcade/" target="_blank" rel="noopener noreferrer">
-                    <strong>밸루스 아케이드</strong>
-                    <span>무료 브라우저 미니게임 8종 →</span>
                   </a>
                 </li>
               </ul>
@@ -11745,6 +11739,14 @@
         b.classList.toggle('active', isAct);
         b.setAttribute('aria-selected', isAct ? 'true' : 'false');
       });
+      // v68.0 경제 분야별 스코프 완벽 격리 (주식 탭엔 주식만, 코인 탭엔 코인·김프만)
+      const secEl = document.getElementById('valus-toss-sec-mount');
+      const kimpEl = document.getElementById('valus-kimp-chart-root');
+      const wlEl = document.getElementById('valus-watchlist-mount');
+      if (wlEl) wlEl.hidden = true;
+      const isCryptoScope = (macroActiveSector === 'btc' || macroActiveSector === 'fx');
+      if (secEl) secEl.hidden = isCryptoScope;
+      if (kimpEl) kimpEl.hidden = !isCryptoScope;
       renderMacroStage();
     }
 
@@ -11779,24 +11781,7 @@
 
     function animateMacroKpi(el, target, decimals, prefix, suffix) {
       if (!el) return;
-      const formatVal = function (v) {
-        return (prefix || '') + Number(v).toLocaleString('ko-KR', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + (suffix || '');
-      };
-      if (PREFERS_REDUCED_MOTION) {
-        el.textContent = formatVal(target);
-        return;
-      }
-      const start = target * 0.88;
-      const dur = 520;
-      const t0 = performance.now();
-      function frame(now) {
-        const p = Math.min(1, (now - t0) / dur);
-        const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = formatVal(start + (target - start) * eased);
-        if (p < 1) requestAnimationFrame(frame);
-        else el.textContent = formatVal(target);
-      }
-      requestAnimationFrame(frame);
+      el.textContent = (prefix || '') + Number(target).toLocaleString('ko-KR', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + (suffix || '');
     }
 
     function syncLiveTicker(snap) {
@@ -13572,10 +13557,7 @@
           else if (h === '#slide-methodology' || h === '#slide-toolkits' || h === '#slide-faq') jumpToCategory('guide', null, true);
           return;
         }
-        // v66.0 호갱노노×네이버부동산 지도-퍼스트: 루트 접속 시 0.1초 만에 풀스크린 부동산 지도 직행
-        if (!cat && !hasTool) {
-          jumpToCategory('map', null, true);
-        }
+        // v68.0: 루트(/) 진입은 각 경제분야 기본기 통합 홈(부동산·주식·채권·코인·거시) 유지
       } catch (e) {}
     }
     if (document.readyState === 'loading') {
@@ -19119,11 +19101,11 @@
   <script src="./valus-visual-craft.js?v=430" defer></script>
   <script src="./valus-superapp-leaders.js?v=460" defer></script>
   <script src="./valus-tax-report.js?v=450" defer></script>
-  <script src="./valus-proptech-parity.js?v=670" defer></script>
-  <script src="./valus-hogangnono-all.js?v=670" defer></script>
+  <script src="./valus-proptech-parity.js?v=680" defer></script>
+  <script src="./valus-hogangnono-all.js?v=680" defer></script>
   <script src="./valus-kimp-chart.js?v=480" defer></script>
-  <script src="./valus-toss-ux.js?v=550" defer></script>
-  <script src="./valus-visitor-stats.js?v=560" defer></script>
+  <script src="./valus-toss-ux.js?v=680" defer></script>
+  <script src="./valus-visitor-stats.js?v=680" defer></script>
   <script src="./valus-calc-studio.js?v=540" defer></script>
   <script src="./app-shell.js?v=640" defer></script>
   <script>
@@ -19134,26 +19116,10 @@
       if (typeof mountValusRegionRankingBoard === 'function') {
         mountValusRegionRankingBoard('radar-ranking-board-mount');
       }
-      var vwhMount = document.getElementById('valus-watchlist-mount');
-      if (vwhMount && window.ValusWatchlistHub && typeof window.ValusWatchlistHub.mount === 'function') {
-        window.ValusWatchlistHub.mount(vwhMount, {
-          onJump: function (t) { if (t && t.cat && typeof jumpToCategory === 'function') jumpToCategory(t.cat); },
-          macroUrl: './macro_pulse.json'
-        });
-      }
+      // v68.0: 홈·매크로 중복/내부 홍보 위젯 비마운트 (각 경제분야 본질·기본기 집중)
       var vjgMount = document.getElementById('valus-jeonse-guard-mount');
       if (vjgMount && window.ValusJeonseGuard && typeof window.ValusJeonseGuard.mount === 'function') {
         window.ValusJeonseGuard.mount(vjgMount);
-      }
-      var vslMount = document.getElementById('valus-superapp-leaders-mount');
-      if (vslMount && window.ValusSuperappLeaders && typeof window.ValusSuperappLeaders.mount === 'function') {
-        var initVsl = (location.hash || '').indexOf('#vsl=') === 0 ? location.hash.slice(5) : 'networth';
-        window.ValusSuperappLeaders.mount(vslMount, { initialTab: initVsl });
-        window.addEventListener('hashchange', function () {
-          if ((location.hash || '').indexOf('#vsl=') === 0) {
-            window.ValusSuperappLeaders.openTab(location.hash.slice(5));
-          }
-        });
       }
       var vtrMount = document.getElementById('valus-tax-report-mount');
       if (vtrMount && window.ValusTaxReport && typeof window.ValusTaxReport.mount === 'function') {

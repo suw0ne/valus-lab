@@ -2086,3 +2086,285 @@ body.vhn-hide-region-bubbles .valus-region-bubble {
   white-space: nowrap;
   cursor: pointer;
 }
+
+/* ==========================================================================
+   VALUS LAB v68.0 — 호갱노노 & 네이버페이 부동산 실측 채증 토큰 1:1 정제 오버라이드
+   - 실측 기준: 호갱노노(#584de4 · 375px · #f3f4fc 테마칩 · 52~74px 콤팩트 핀)
+               × 네이버페이 부동산(순백 #fff · 1px #e5e8eb 헤어라인 · 4열 공식표 · 연핑크 확인매물 · 42px 수직 툴바)
+   ========================================================================== */
+
+/* 1. 호갱노노 실측 단색 프라이머리(#584de4) & 순백 헤어라인 좌측 사이드바 (375px) */
+#slide-map .hgn-sidebar {
+  background: #ffffff !important;
+  border-right: 1px solid #e5e8eb !important;
+}
+#slide-map .hgn-sidebar-top {
+  background: #584de4 !important;
+  padding: 11px 12px 10px !important;
+}
+.vhn-ptype-bar {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-radius: 999px !important;
+  padding: 2px !important;
+}
+.vhn-ptype-btn {
+  border-radius: 999px !important;
+  font-size: 0.7rem !important;
+}
+.vhn-ptype-btn.is-on {
+  background: #ffffff !important;
+  color: #584de4 !important;
+}
+.vhn-quick-themes {
+  background: #ffffff !important;
+  padding: 7px 10px !important;
+  gap: 5px !important;
+}
+.vhn-qtheme {
+  border-radius: 6px !important;
+  background: #f3f4fc !important;
+  border: 1px solid transparent !important;
+  color: #584de4 !important;
+  font-size: 0.71rem !important;
+  font-weight: 700 !important;
+  height: 26px !important;
+}
+.vhn-qtheme.is-on {
+  background: #584de4 !important;
+  color: #ffffff !important;
+}
+.vhn-side-row {
+  padding: 12px 14px !important;
+  border-bottom: 1px solid #eef1f6 !important;
+}
+.vhn-side-name {
+  color: #111827 !important;
+  font-size: 0.88rem !important;
+  font-weight: 800 !important;
+}
+.vhn-side-meta {
+  color: #4b5563 !important;
+  font-size: 0.72rem !important;
+}
+.vhn-side-price strong {
+  color: #111827 !important;
+  font-size: 0.96rem !important;
+  font-weight: 900 !important;
+}
+.vhn-side-price small {
+  color: #4b5563 !important;
+  font-weight: 600 !important;
+}
+
+/* 2. 네이버×호갱노노 실측 콤팩트 2단 사각 말풍선 핀 (~74×48px, 각진 5px 라운드) */
+.vhn-pin {
+  min-width: 66px !important;
+  max-width: 114px !important;
+  border-radius: 5px !important;
+  border: 1.5px solid #584de4 !important;
+  background: #584de4 !important;
+  box-shadow: 0 2px 8px rgba(17, 24, 39, 0.2) !important;
+}
+.vhn-pin-top {
+  border-radius: 3.5px 3.5px 0 0 !important;
+  padding: 1.5px 5px !important;
+  font-size: 0.6rem !important;
+  color: #584de4 !important;
+}
+.vhn-pin-main {
+  font-size: 0.8rem !important;
+  padding: 2px 6px 3px !important;
+  line-height: 1.15 !important;
+}
+.vhn-pin-sub {
+  display: none !important;
+}
+
+/* 3. 네이버페이 부동산 실측 우측 통합 42px 수직 툴바 */
+#slide-map .hgn-right-dock {
+  top: 84px !important;
+  background: #ffffff !important;
+  border: 1px solid #d9dfe6 !important;
+  border-radius: 4px !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1) !important;
+  overflow: hidden;
+}
+#slide-map .hgn-right-dock .hgn-dock-btn {
+  width: 44px !important;
+  min-height: 44px !important;
+  border-radius: 0 !important;
+  border: none !important;
+  border-bottom: 1px solid #eef1f6 !important;
+  background: #ffffff !important;
+  color: #333d4b !important;
+  box-shadow: none !important;
+  padding: 4px 2px !important;
+}
+#slide-map .hgn-right-dock .hgn-dock-btn:last-child {
+  border-bottom: none !important;
+}
+#slide-map .hgn-right-dock .hgn-dock-btn:hover {
+  background: #f7f8fa !important;
+}
+#slide-map .hgn-right-dock .hgn-dock-btn.is-on {
+  background: #584de4 !important;
+  color: #ffffff !important;
+}
+#slide-map .hgn-right-dock .hgn-dock-btn.is-on .hgn-dock-lbl {
+  color: #ffffff !important;
+}
+
+/* 4. 네이버페이 부동산 실측 2단 분할 상세 패널 (순백 + 1px 헤어라인 + 레드 실거래 + 블루 호가 + 연핑크 확인매물 + 그린 언더라인 탭) */
+@media (min-width: 1120px) {
+  .vhn-sheet-backdrop.is-dual {
+    width: 860px !important;
+  }
+  .vhn-sheet.is-dual {
+    grid-template-columns: 364px 490px !important;
+    column-gap: 6px !important;
+    background: transparent !important;
+    border-right: none !important;
+    box-shadow: none !important;
+  }
+  .vhn-dual-listings,
+  .vhn-dual-detail {
+    background: #ffffff !important;
+    border: 1px solid #dfe3e8 !important;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.14) !important;
+  }
+}
+.vhn-dual-listings {
+  border-top: 2px solid #03c75a !important;
+}
+.vhn-nl-price {
+  color: #2563eb !important;
+  font-size: 0.98rem !important;
+}
+.vhn-nl-cert {
+  background: #fff1f2 !important;
+  color: #e11d48 !important;
+  border: 1px solid #fecdd3 !important;
+  font-weight: 800 !important;
+}
+.vhn-nl-card {
+  border-radius: 6px !important;
+  border: 1px solid #e5e8eb !important;
+  box-shadow: none !important;
+}
+
+/* 중앙 2단 상세: 과잉 보라 그라데이션 제거 → 네이버페이 부동산 순백 정제 헤더 + 그린 언더라인 탭 */
+.vhn-dual-detail .vhn-hero {
+  background: #ffffff !important;
+  color: #111827 !important;
+  border-bottom: 1px solid #e5e8eb !important;
+  padding: 14px 18px 12px !important;
+}
+.vhn-dual-detail .vhn-hero-btn {
+  background: #f7f8fa !important;
+  color: #333d4b !important;
+  border: 1px solid #dfe3e8 !important;
+  border-radius: 5px !important;
+}
+.vhn-dual-detail .vhn-hero-btn:hover {
+  background: #eef1f6 !important;
+}
+.vhn-dual-detail .vhn-sheet-title {
+  color: #111827 !important;
+  font-size: 1.15rem !important;
+}
+.vhn-dual-detail .vhn-sheet-loc {
+  color: #4b5563 !important;
+}
+.vhn-dual-detail .vhn-viewers-pill {
+  background: #f3f4fc !important;
+  color: #584de4 !important;
+}
+.vhn-dual-detail .vhn-tag {
+  background: #f4f6f8 !important;
+  color: #4b5563 !important;
+  border: 1px solid #e5e8eb !important;
+}
+.vhn-dual-detail .vhn-tag.tier {
+  background: #f3f4fc !important;
+  color: #584de4 !important;
+  border-color: #dcd8ff !important;
+}
+.vhn-dual-detail .vhn-tag.hot {
+  background: #fff1f2 !important;
+  color: #e11d48 !important;
+  border-color: #fecdd3 !important;
+}
+.vhn-dual-detail .vhn-hero-price-row {
+  border-top: 1px solid #eef1f6 !important;
+  margin-top: 10px !important;
+  padding-top: 10px !important;
+}
+.vhn-dual-detail .vhn-hero-main-price {
+  color: #e11d48 !important;
+  font-size: 1.52rem !important;
+}
+.vhn-dual-detail .vhn-hero-sub-price {
+  color: #333d4b !important;
+}
+.vhn-dual-detail .vhn-dtabs {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e5e8eb !important;
+  padding: 0 12px !important;
+  gap: 2px !important;
+}
+.vhn-dual-detail .vhn-dtab {
+  height: 44px !important;
+  border-radius: 0 !important;
+  border: none !important;
+  border-bottom: 2.5px solid transparent !important;
+  background: transparent !important;
+  color: #4b5563 !important;
+  font-size: 0.82rem !important;
+  font-weight: 800 !important;
+}
+.vhn-dual-detail .vhn-dtab.active {
+  color: #111827 !important;
+  border-bottom-color: #03c75a !important;
+  background: transparent !important;
+}
+.vhn-dual-detail .vhn-sheet-body {
+  background: #f7f8fa !important;
+  padding: 12px 14px 24px !important;
+}
+.vhn-dual-detail .vhn-card {
+  border-radius: 6px !important;
+  border: 1px solid #e5e8eb !important;
+  box-shadow: none !important;
+}
+
+/* 네이버페이 부동산 실측 4열 공식 단지 정보 테이블 (Card-in-Card 중첩 0%) */
+.vhn-naver-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1.5px solid #333d4b;
+  margin-bottom: 12px;
+  font-size: 0.77rem;
+  font-variant-numeric: tabular-nums;
+}
+.vhn-naver-tbl th,
+.vhn-naver-tbl td {
+  padding: 8px 8px;
+  border-bottom: 1px solid #e5e8eb;
+  text-align: left;
+  vertical-align: middle;
+}
+.vhn-naver-tbl th {
+  width: 21%;
+  background: #f8f9fa;
+  color: #6b7684;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.vhn-naver-tbl td {
+  width: 29%;
+  background: #ffffff;
+  color: #111827;
+  font-weight: 700;
+}

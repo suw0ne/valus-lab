@@ -255,26 +255,67 @@
   }
 
   function renderFeed(host) {
-    var netMan = getNetWorthMan();
     var m = state.macro && state.macro.snapshots ? state.macro.snapshots : null;
-    var usdTxt = m && m.usd_krw ? Number(m.usd_krw).toLocaleString('ko-KR') + '원' : '1,317.6원';
-    var us10Txt = m && m.us_10y ? '미10년 ' + m.us_10y + '%' : '미10년 5.08%';
-    var btcTxt = m && m.btc_krw ? Math.round(m.btc_krw / 10000).toLocaleString('ko-KR') + '만원' : '6,325만원';
-    var btcChg = m && m.btc_change_24h != null ? (m.btc_change_24h >= 0 ? '+' : '') + Number(m.btc_change_24h).toFixed(1) + '%' : '+9.9%';
+    var usdTxt = m && m.usd_krw ? Number(m.usd_krw).toLocaleString('ko-KR') + '원' : '1,318.9원';
+    var us10Txt = m && m.us_10y ? Number(m.us_10y).toFixed(2) + '%' : '5.01%';
+    var fedTxt = m && m.fed_funds ? Number(m.fed_funds).toFixed(2) + '%' : '3.88%';
+    var btcTxt = m && m.btc_krw ? Math.round(m.btc_krw / 10000).toLocaleString('ko-KR') + '만원' : '6,273만원';
+    var btcUsdTxt = m && m.btc_usd ? '$' + Number(m.btc_usd).toLocaleString('ko-KR') : '$47,552';
+    var btcChg = m && m.btc_change_24h != null ? (m.btc_change_24h >= 0 ? '+' : '') + Number(m.btc_change_24h).toFixed(1) + '%' : '+0.1%';
+    var fngTxt = m && m.btc_fng != null ? ('공포·탐욕 ' + m.btc_fng) : '공포·탐욕 5';
+    var briefItems = Array.isArray(state.briefings) ? state.briefings.slice(0, 5) : [];
+
+    var briefHtml = briefItems.length
+      ? briefItems.map(function (b) {
+          var href = b.slug ? ('./briefings/' + encodeURIComponent(b.slug) + '.html') : './briefings/';
+          return (
+            '<a class="vtoss-row" href="' + href + '" style="text-decoration:none;color:inherit;">' +
+              '<span class="vtoss-row-left" style="min-width:0;">' +
+                '<span class="vtoss-rank" style="width:auto;padding:0 6px;font-size:0.68rem;">' + esc(b.category || '경제') + '</span>' +
+                '<span style="min-width:0;"><span class="vtoss-name" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(b.title || '') + '</span><span class="vtoss-sub">' + esc(b.date || '') + ' · ' + esc(b.summary || '').slice(0, 48) + '</span></span>' +
+              '</span>' +
+              '<span class="vtoss-right"><span class="vtoss-chg blue">읽기 ›</span></span>' +
+            '</a>'
+          );
+        }).join('')
+      : '<div style="padding:14px 8px;font-size:0.82rem;color:#6b7684;">최신 경제·부동산 리서치 브리핑을 불러오는 중입니다...</div>';
 
     host.innerHTML =
       '<div class="vtoss-cmd-bar">' +
         '<div class="vtoss-search-box">' +
           '<span aria-hidden="true">🔍</span>' +
-          '<input type="search" id="vtoss-home-search" class="vtoss-search-input" placeholder="아파트명 입력 (예: 원베일리, 잠실엘스, 마래푸) → 지도·세금·수수료 바로 열기" autocomplete="off" />' +
+          '<input type="search" id="vtoss-home-search" class="vtoss-search-input" placeholder="단지명·종목·코인 검색 (예: 원베일리, 삼성전자, 비트코인)" autocomplete="off" />' +
         '</div>' +
-        '<button type="button" class="vtoss-cta-pill" id="vtoss-wizard-open">⚡ 30초 내 한도</button>' +
+        '<button type="button" class="vtoss-cta-pill" id="vtoss-wizard-open">내집마련 한도 계산</button>' +
+      '</div>' +
+
+      '<div class="vtoss-macro-strip" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px;">' +
+        '<button type="button" data-act="kr" style="text-align:left;padding:12px 14px;background:#ffffff;border:1px solid #e5e8eb;border-radius:12px;cursor:pointer;font-family:inherit;">' +
+          '<div style="font-size:0.72rem;font-weight:700;color:#6b7684;">원/달러 환율</div>' +
+          '<div style="margin-top:4px;font-size:1.12rem;font-weight:900;color:#111827;font-variant-numeric:tabular-nums;">' + esc(usdTxt) + '</div>' +
+          '<div style="margin-top:2px;font-size:0.7rem;color:#6b7684;">실시간 공개 환율</div>' +
+        '</button>' +
+        '<button type="button" data-act="kr" style="text-align:left;padding:12px 14px;background:#ffffff;border:1px solid #e5e8eb;border-radius:12px;cursor:pointer;font-family:inherit;">' +
+          '<div style="font-size:0.72rem;font-weight:700;color:#6b7684;">미 국채 10년물</div>' +
+          '<div style="margin-top:4px;font-size:1.12rem;font-weight:900;color:#111827;font-variant-numeric:tabular-nums;">' + esc(us10Txt) + '</div>' +
+          '<div style="margin-top:2px;font-size:0.7rem;color:#6b7684;">연준 기준금리 ' + esc(fedTxt) + '</div>' +
+        '</button>' +
+        '<button type="button" data-act="btc" style="text-align:left;padding:12px 14px;background:#ffffff;border:1px solid #e5e8eb;border-radius:12px;cursor:pointer;font-family:inherit;">' +
+          '<div style="font-size:0.72rem;font-weight:700;color:#6b7684;">비트코인 (BTC)</div>' +
+          '<div style="margin-top:4px;font-size:1.12rem;font-weight:900;color:#111827;font-variant-numeric:tabular-nums;">' + esc(btcTxt) + '</div>' +
+          '<div style="margin-top:2px;font-size:0.7rem;color:#6b7684;">' + esc(btcUsdTxt) + ' · ' + esc(btcChg) + '</div>' +
+        '</button>' +
+        '<button type="button" data-act="map" style="text-align:left;padding:12px 14px;background:#ffffff;border:1px solid #e5e8eb;border-radius:12px;cursor:pointer;font-family:inherit;">' +
+          '<div style="font-size:0.72rem;font-weight:700;color:#6b7684;">전국 부동산 실거래</div>' +
+          '<div style="margin-top:4px;font-size:1.12rem;font-weight:900;color:#584de4;font-variant-numeric:tabular-nums;">375 대단지</div>' +
+          '<div style="margin-top:2px;font-size:0.7rem;color:#6b7684;">실거래·호가·학군·정비 지도</div>' +
+        '</button>' +
       '</div>' +
 
       '<div class="vtoss-live-grid">' +
-        '<section class="vtoss-panel" aria-label="실시간 인기 아파트">' +
+        '<section class="vtoss-panel" aria-label="부동산 핵심 실거래">' +
           '<div class="vtoss-panel-head">' +
-            '<h2 class="vtoss-panel-title"><span class="vtoss-live-dot" aria-hidden="true"></span> 인기 아파트 실거래</h2>' +
+            '<h2 class="vtoss-panel-title">부동산 · 주요 단지 실거래</h2>' +
             '<button type="button" class="vtoss-more-btn" data-act="map">지도 전체보기 ›</button>' +
           '</div>' +
           '<div class="vtoss-rows">' +
@@ -294,46 +335,54 @@
             }).join('') +
           '</div>' +
           '<div class="vtoss-foot-actions">' +
-            '<button type="button" class="vtoss-foot-btn purple" data-act="map">🗺️ 전국 지도</button>' +
-            '<button type="button" class="vtoss-foot-btn" data-act="platform">🔨 3D·역경매</button>' +
-            '<button type="button" class="vtoss-foot-btn" data-act="calc">📄 3대세금 PDF</button>' +
+            '<button type="button" class="vtoss-foot-btn purple" data-act="map">전국 부동산 지도</button>' +
+            '<button type="button" class="vtoss-foot-btn" data-act="calc">취득세·DSR 계산기</button>' +
+            '<button type="button" class="vtoss-foot-btn" data-act="platform">중개·전세 안전</button>' +
           '</div>' +
         '</section>' +
 
-        '<section class="vtoss-panel" aria-label="실시간 시장과 내 자산">' +
+        '<section class="vtoss-panel" aria-label="경제 분야별 바로가기">' +
           '<div class="vtoss-panel-head">' +
-            '<h2 class="vtoss-panel-title">실시간 시세 · 내 자산</h2>' +
-            '<button type="button" class="vtoss-ghost-btn" id="vtoss-privacy-btn">' + (state.hideMoney ? '👁️ 보기' : '🙈 금액 숨김') + '</button>' +
+            '<h2 class="vtoss-panel-title">금융 · 주식 · 채권 · 코인</h2>' +
+            '<button type="button" class="vtoss-more-btn" data-act="kr">전체 지표 ›</button>' +
           '</div>' +
           '<div class="vtoss-rows">' +
-            '<button type="button" class="vtoss-row" data-act="vsl-nw">' +
-              '<span class="vtoss-row-left"><span class="vtoss-ico" style="background:#eef4ff;">💎</span><span><span class="vtoss-name">내 순자산</span><span class="vtoss-sub">부동산·주식·현금 - 대출 (로컬 저장)</span></span></span>' +
-              '<span class="vtoss-right"><span class="vtoss-price">' + esc(maskMoney(fmtMan(netMan) + '원')) + '</span><span class="vtoss-chg blue">편집 ›</span></span>' +
-            '</button>' +
             '<button type="button" class="vtoss-row" data-act="kr">' +
-              '<span class="vtoss-row-left"><span class="vtoss-ico" style="background:#fff1f2;">📈</span><span><span class="vtoss-name">삼성전자 · SK하이닉스</span><span class="vtoss-sub">토스증권 한·미 주식·채권 보드</span></span></span>' +
+              '<span class="vtoss-row-left"><span style="min-width:0;"><span class="vtoss-name">한국주식 · 국내 ETF</span><span class="vtoss-sub">삼성전자·SK하이닉스·업종 PBR · ISA 절세</span></span></span>' +
               '<span class="vtoss-right"><span class="vtoss-price">61,500원</span><span class="vtoss-chg">+1.5%</span></span>' +
             '</button>' +
+            '<button type="button" class="vtoss-row" data-act="kr">' +
+              '<span class="vtoss-row-left"><span style="min-width:0;"><span class="vtoss-name">미국주식 · 글로벌 채권</span><span class="vtoss-sub">S&P500·나스닥 · 미 국채 10Y ' + esc(us10Txt) + '</span></span></span>' +
+              '<span class="vtoss-right"><span class="vtoss-price">' + esc(us10Txt) + '</span><span class="vtoss-chg muted">FRED</span></span>' +
+            '</button>' +
             '<button type="button" class="vtoss-row" data-act="btc">' +
-              '<span class="vtoss-row-left"><span class="vtoss-ico" style="background:#fef3c7;">₿</span><span><span class="vtoss-name">비트코인 (BTC)</span><span class="vtoss-sub">업비트 김프 · 캔들·볼린저·RSI</span></span></span>' +
+              '<span class="vtoss-row-left"><span style="min-width:0;"><span class="vtoss-name">비트코인 · 김치프리미엄</span><span class="vtoss-sub">업비트 실시간 캔들 · ' + esc(fngTxt) + '</span></span></span>' +
               '<span class="vtoss-right"><span class="vtoss-price">' + esc(btcTxt) + '</span><span class="vtoss-chg">' + esc(btcChg) + '</span></span>' +
             '</button>' +
             '<button type="button" class="vtoss-row" data-act="kr">' +
-              '<span class="vtoss-row-left"><span class="vtoss-ico" style="background:#ecfdf5;">💵</span><span><span class="vtoss-name">원/달러 환율 · 미국 금리</span><span class="vtoss-sub">' + esc(us10Txt) + ' · 연준 FRED 연동</span></span></span>' +
+              '<span class="vtoss-row-left"><span style="min-width:0;"><span class="vtoss-name">원/달러 환율 · 거시 유동성</span><span class="vtoss-sub">미 M2 · CPI · 연준 기준금리 ' + esc(fedTxt) + '</span></span></span>' +
               '<span class="vtoss-right"><span class="vtoss-price">' + esc(usdTxt) + '</span><span class="vtoss-chg muted">실시간</span></span>' +
             '</button>' +
-            '<button type="button" class="vtoss-row" data-act="vsl-loan">' +
-              '<span class="vtoss-row-left"><span class="vtoss-ico" style="background:#f3e8ff;">🏦</span><span><span class="vtoss-name">주담대 갈아타기 · 배당 캘린더</span><span class="vtoss-sub">3년 이자 절감 · 월별 현금흐름</span></span></span>' +
-              '<span class="vtoss-right"><span class="vtoss-price" style="color:#027a48;">+223만 절감</span><span class="vtoss-chg blue">비교 ›</span></span>' +
+            '<button type="button" class="vtoss-row" data-act="calc">' +
+              '<span class="vtoss-row-left"><span style="min-width:0;"><span class="vtoss-name">청약 안전마진 · 세금 · DSR</span><span class="vtoss-sub">실질 취득원가·주담대 한도·취득세 즉시 계산</span></span></span>' +
+              '<span class="vtoss-right"><span class="vtoss-chg blue">계산기 ›</span></span>' +
             '</button>' +
           '</div>' +
           '<div class="vtoss-foot-actions">' +
-            '<button type="button" class="vtoss-foot-btn blue" data-act="kr">📈 주식·채권</button>' +
-            '<button type="button" class="vtoss-foot-btn" data-act="btc">₿ 김프·차트</button>' +
-            '<button type="button" class="vtoss-foot-btn" data-act="vsl-div">📅 배당·입주</button>' +
+            '<button type="button" class="vtoss-foot-btn blue" data-act="kr">주식·채권 보드</button>' +
+            '<button type="button" class="vtoss-foot-btn" data-act="btc">코인·김프 차트</button>' +
+            '<button type="button" class="vtoss-foot-btn" data-act="calc">금융 계산기</button>' +
           '</div>' +
         '</section>' +
-      '</div>';
+      '</div>' +
+
+      '<section class="vtoss-panel" style="margin-top:14px;" aria-label="오늘의 경제 리서치 브리핑">' +
+        '<div class="vtoss-panel-head">' +
+          '<h2 class="vtoss-panel-title">오늘의 경제 · 부동산 리서치 브리핑</h2>' +
+          '<a class="vtoss-more-btn" href="./briefings/" style="text-decoration:none;">전체 아카이브 ›</a>' +
+        '</div>' +
+        '<div class="vtoss-rows">' + briefHtml + '</div>' +
+      '</section>';
 
     var searchInp = host.querySelector('#vtoss-home-search');
     if (searchInp) {
@@ -350,8 +399,7 @@
           if (typeof window.jumpToCategory === 'function') window.jumpToCategory('btc');
           return;
         }
-        // 전국 169개 아파트 매칭 검색 → 즉시 지도 비행 + 올인원 상세 오픈
-        fetch('./apartments_kr.json?v=620')
+        fetch('./apartments_kr.json?v=670')
           .then(function (r) { return r.ok ? r.json() : null; })
           .then(function (d) {
             var hit = d && Array.isArray(d.apartments) && d.apartments.find(function (a) {
@@ -364,11 +412,6 @@
       });
     }
 
-    host.querySelector('#vtoss-privacy-btn').onclick = function () {
-      state.hideMoney = !state.hideMoney;
-      try { localStorage.setItem(PRIVACY_KEY, state.hideMoney ? '1' : '0'); } catch (e) {}
-      renderFeed(host);
-    };
     host.querySelector('#vtoss-wizard-open').onclick = openWizard;
 
     host.querySelectorAll('[data-apt-id]').forEach(function (btn) {
@@ -378,10 +421,7 @@
     host.querySelectorAll('[data-act]').forEach(function (btn) {
       btn.onclick = function () {
         var act = btn.dataset.act;
-        if (act === 'vsl-nw' && window.ValusSuperappLeaders) window.ValusSuperappLeaders.openTab('networth');
-        else if (act === 'vsl-div' && window.ValusSuperappLeaders) window.ValusSuperappLeaders.openTab('dividend');
-        else if (act === 'vsl-loan' && window.ValusSuperappLeaders) window.ValusSuperappLeaders.openTab('loan');
-        else if (typeof window.jumpToCategory === 'function') window.jumpToCategory(act);
+        if (typeof window.jumpToCategory === 'function') window.jumpToCategory(act);
       };
     });
   }
@@ -403,6 +443,17 @@
       .then(function (d) {
         if (d) {
           state.macro = d;
+          renderFeed(host);
+        }
+      })
+      .catch(function () {});
+
+    fetch('./briefings.json')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        var arr = d && Array.isArray(d.items) ? d.items : (Array.isArray(d) ? d : []);
+        if (arr.length) {
+          state.briefings = arr;
           renderFeed(host);
         }
       })

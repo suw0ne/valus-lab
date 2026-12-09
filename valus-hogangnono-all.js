@@ -920,15 +920,16 @@
       var gongsiUk = Math.round(pUk * 0.69 * 10) / 10;
       bodyHtml =
         '<div class="vhn-card">' +
-          '<div class="vhn-card-title"><span>🏢 단지 공식 스펙 · 공시가격</span><span style="font-size:0.71rem;color:#5344f5;font-weight:800;">' + esc(ap.builder || '국내 주요 건설사') + '</span></div>' +
-          '<div class="vhn-spec-grid" style="margin-bottom:8px;">' +
-            '<div class="vhn-spec-item">총 세대·동수<strong>' + ap.units.toLocaleString('ko-KR') + '세대 · ' + (ap.dong_cnt || 12) + '동</strong></div>' +
-            '<div class="vhn-spec-item">최고층·난방<strong>' + (ap.max_fl || 29) + '층 · ' + esc(ap.heat || '지역난방') + '</strong></div>' +
-            '<div class="vhn-spec-item">세대당 주차<strong>' + ap.park + '대</strong></div>' +
-            '<div class="vhn-spec-item">용적률·건폐율<strong>' + ap.far + '% / ' + (ap.bcr || 19) + '%</strong></div>' +
-            '<div class="vhn-spec-item">추정 공시가<strong>' + fmtUk(gongsiUk) + '</strong></div>' +
-            '<div class="vhn-spec-item">3.3㎡ 평당가<strong>' + ap.py_man.toLocaleString('ko-KR') + '만</strong></div>' +
-          '</div>' +
+          '<div class="vhn-card-title"><span>단지 공식 정보</span><span style="font-size:0.72rem;color:#4b5563;font-weight:700;">' + esc(ap.gu + ' ' + ap.dong) + '</span></div>' +
+          '<table class="vhn-naver-tbl">' +
+            '<tbody>' +
+              '<tr><th>세대수</th><td>' + ap.units.toLocaleString('ko-KR') + '세대 (' + (ap.dong_cnt || 12) + '동)</td><th>최고층</th><td>' + (ap.max_fl || 29) + '층</td></tr>' +
+              '<tr><th>사용승인</th><td>' + ap.year + '년 (' + age + '년차)</td><th>주차대수</th><td>세대당 ' + ap.park + '대</td></tr>' +
+              '<tr><th>용적률</th><td>' + ap.far + '%</td><th>건폐율</th><td>' + (ap.bcr || 19) + '%</td></tr>' +
+              '<tr><th>건설사</th><td>' + esc(ap.builder || '주요 건설사') + '</td><th>난방</th><td>' + esc(ap.heat || '지역난방') + '</td></tr>' +
+              '<tr><th>평당가</th><td>' + ap.py_man.toLocaleString('ko-KR') + '만원</td><th>추정 공시가</th><td>' + fmtUk(gongsiUk) + '</td></tr>' +
+            '</tbody>' +
+          '</table>' +
           '<div class="vhn-kb-grid" style="margin-bottom:10px;">' +
             '<div class="vhn-kb-box"><div class="vhn-kb-lbl">저층 공시가</div><div class="vhn-kb-val">' + fmtUk(Math.round(gongsiUk * 0.94 * 10) / 10) + '</div></div>' +
             '<div class="vhn-kb-box mid"><div class="vhn-kb-lbl">중층 공시가</div><div class="vhn-kb-val">' + fmtUk(gongsiUk) + '</div></div>' +
