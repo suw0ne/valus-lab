@@ -55,17 +55,17 @@
   <link rel="stylesheet" href="./valus-proptech-pro.css?v=420" />
   <link rel="stylesheet" href="./valus-visual-craft.css?v=430" />
   <link rel="stylesheet" href="./valus-superapp-leaders.css?v=451" />
-  <link rel="stylesheet" href="./valus-hogangnono-all.css?v=680" />
-  <link rel="stylesheet" href="./valus-proptech-parity.css?v=680" />
-  <link rel="stylesheet" href="./valus-toss-ux.css?v=680" />
-  <link rel="stylesheet" href="./valus-visitor-stats.css?v=680" />
+  <link rel="stylesheet" href="./valus-hogangnono-all.css?v=690" />
+  <link rel="stylesheet" href="./valus-proptech-parity.css?v=690" />
+  <link rel="stylesheet" href="./valus-toss-ux.css?v=690" />
+  <link rel="stylesheet" href="./valus-visitor-stats.css?v=690" />
   <link rel="stylesheet" href="./valus-intel-charts.css?v=150" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="./valus-ranking-board.css?v=370" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="./valus-platform-hub.css?v=440" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="./valus-jeonse-guard.css?v=440" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="./valus-watchlist-hub.css?v=380" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="./valus-imjang-tour.css?v=400" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="./valus-toss-securities.css?v=420" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="./valus-toss-securities.css?v=691" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="./valus-tax-report.css?v=450" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="./valus-kimp-chart.css?v=480" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="./valus-calc-studio.css?v=540" media="print" onload="this.media='all'" />
@@ -8120,6 +8120,8 @@
     #slide-macro .slide-head .chapter-kicker { color: #3182f6; }
     #slide-macro .slide-head h2 { color: #191f28; }
     #slide-macro .slide-head p { color: #4e5968; }
+    #slide-macro .macro-kpi-card[hidden],
+    .macro-kpi-card[hidden] { display: none !important; }
     #slide-macro .macro-kpi-card {
       background: #ffffff;
       border: 1px solid rgba(15, 23, 42, 0.08);
@@ -11747,6 +11749,12 @@
       const isCryptoScope = (macroActiveSector === 'btc' || macroActiveSector === 'fx');
       if (secEl) secEl.hidden = isCryptoScope;
       if (kimpEl) kimpEl.hidden = !isCryptoScope;
+      // v69.0: 주식·채권 탭일 때는 비트코인 KPI 카드 숨기고 3대 거시·금리 지표만 집중
+      const btcCard = document.getElementById('mk-btcusd') && document.getElementById('mk-btcusd').closest('.macro-kpi-card');
+      if (btcCard) {
+        btcCard.hidden = !isCryptoScope;
+        btcCard.style.display = isCryptoScope ? '' : 'none';
+      }
       renderMacroStage();
     }
 
@@ -19097,15 +19105,15 @@
   <script src="./valus-jeonse-guard.js?v=440" defer></script>
   <script src="./valus-watchlist-hub.js?v=380" defer></script>
   <script src="./valus-imjang-tour.js?v=400" defer></script>
-  <script src="./valus-toss-securities.js?v=420" defer></script>
+  <script src="./valus-toss-securities.js?v=691" defer></script>
   <script src="./valus-visual-craft.js?v=430" defer></script>
   <script src="./valus-superapp-leaders.js?v=460" defer></script>
   <script src="./valus-tax-report.js?v=450" defer></script>
-  <script src="./valus-proptech-parity.js?v=680" defer></script>
-  <script src="./valus-hogangnono-all.js?v=680" defer></script>
+  <script src="./valus-proptech-parity.js?v=690" defer></script>
+  <script src="./valus-hogangnono-all.js?v=690" defer></script>
   <script src="./valus-kimp-chart.js?v=480" defer></script>
-  <script src="./valus-toss-ux.js?v=680" defer></script>
-  <script src="./valus-visitor-stats.js?v=680" defer></script>
+  <script src="./valus-toss-ux.js?v=690" defer></script>
+  <script src="./valus-visitor-stats.js?v=690" defer></script>
   <script src="./valus-calc-studio.js?v=540" defer></script>
   <script src="./app-shell.js?v=640" defer></script>
   <script>

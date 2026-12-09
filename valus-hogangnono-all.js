@@ -90,6 +90,8 @@
     infraOn: false,
     zonesOn: false,
     ptype: 'all', // all | apt | offi | bunyang | villa
+    mapAreaScale: 1.0, // 0.76(25평) | 1.0(34평) | 1.32(45평)
+    pickedListingIdx: -1,
     mode: 'sale', // sale | jeonse | pyeong | gap | chg
     sortBy: 'popular', // popular | price | units | gap | listings
     unitMode: 'py', // py | m2
@@ -176,28 +178,33 @@
 
   function formatPinText(ap, mode) {
     var lcnt = ap.list_cnt || (Array.isArray(ap.listings) ? ap.listings.length : 6);
+    var msc = state.mapAreaScale || 1.0;
+    var pyTxtLbl = msc === 0.76 ? '25평 ' : (msc === 1.32 ? '45평 ' : '34평 ');
+    var pScaled = Math.round(ap.price_uk * msc * 10) / 10;
+    var jScaled = Math.round(ap.jeonse_uk * msc * 10) / 10;
+    var gScaled = Math.max(0.1, Math.round((pScaled - jScaled) * 10) / 10);
     if (mode === 'jeonse') {
-      return { top: '전세 ' + ap.j_ratio + '%', main: fmtUk(ap.jeonse_uk), sub: '매 ' + fmtUk(ap.price_uk), lcnt: lcnt, cls: 'mode-jeonse' };
+      return { top: '전세 ' + ap.j_ratio + '%', main: fmtUk(jScaled), sub: '매 ' + fmtUk(pScaled), lcnt: lcnt, cls: 'mode-jeonse' };
     }
     if (mode === 'pyeong') {
       var pyTxt = ap.py_man >= 10000 ? (ap.py_man / 10000).toFixed(2) + '억' : ap.py_man.toLocaleString('ko-KR') + '만';
-      return { top: ap.short, main: pyTxt + '/평', sub: '34평 ' + fmtUk(ap.price_uk), lcnt: lcnt, cls: 'mode-pyeong' };
+      return { top: ap.short, main: pyTxt + '/평', sub: pyTxtLbl + fmtUk(pScaled), lcnt: lcnt, cls: 'mode-pyeong' };
     }
     if (mode === 'gap') {
-      return { top: ap.short + ' 갭', main: fmtUk(ap.gap_uk), sub: '전세율 ' + ap.j_ratio + '%', lcnt: lcnt, cls: 'mode-gap' };
+      return { top: ap.short + ' 갭', main: fmtUk(gScaled), sub: '전세율 ' + ap.j_ratio + '%', lcnt: lcnt, cls: 'mode-gap' };
     }
     if (mode === 'chg') {
       var sign = ap.chg_pct > 0 ? '+' : '';
       var cls = ap.chg_pct >= 2.0 ? 'mode-chg-up' : (ap.chg_pct <= 0.6 ? 'mode-chg-down' : 'mode-chg-flat');
-      return { top: ap.short, main: sign + ap.chg_pct.toFixed(1) + '%', sub: fmtUk(ap.price_uk), lcnt: lcnt, cls: cls };
+      return { top: ap.short, main: sign + ap.chg_pct.toFixed(1) + '%', sub: fmtUk(pScaled), lcnt: lcnt, cls: cls };
     }
     var tier = ap.price_uk >= 28 ? 'tier-high' : (ap.price_uk >= 14 ? 'tier-mid' : 'tier-low');
     var pCls = ap.ptype === 'bunyang' ? ' ptype-bunyang' : (ap.ptype === 'offi' ? ' ptype-offi' : '');
     var fire = (ap.tags && ap.tags.indexOf('신고가') !== -1) ? '🔥' : (ap.ptype === 'bunyang' ? '🏗️' : (ap.ptype === 'offi' ? '🏢' : ''));
     return {
-      top: fire + '34평 ' + ap.short,
-      main: fmtUk(ap.price_uk),
-      sub: '전 ' + fmtUk(ap.jeonse_uk) + ' · 갭 ' + fmtUk(ap.gap_uk),
+      top: fire + pyTxtLbl + ap.short,
+      main: fmtUk(pScaled),
+      sub: '전 ' + fmtUk(jScaled) + ' · 갭 ' + fmtUk(gScaled),
       lcnt: lcnt,
       cls: 'mode-sale ' + tier + pCls
     };
@@ -691,7 +698,7 @@
       return state.listSort === 'high' ? (b.p - a.p) : (a.p - b.p);
     });
 
-    var cardsHtml = filtered.length ? filtered.map(function (it) {
+    var cardsHtml = filtered.length ? filtered.map(function (it, idx) {
       var typeLbl = it.t === 'S' ? '매매' : (it.t === 'J' ? '전세' : '월세');
       var priceStr = it.t === 'W' ? (Number(it.p).toFixed(1) + '억 / ' + (it.w || 120) + '만') : fmtUk(it.p);
       var baseRef = Math.round((it.t === 'J' ? ap.jeonse_uk : ap.price_uk) * (it.sc || 1.0) * 10) / 10;
@@ -704,8 +711,9 @@
       var pyNum = it.a === '59A' ? '25평' : (it.a === '114A' ? '45평' : '34평');
       var areaDisp = state.unitMode === 'm2' ? (it.a + '㎡') : (pyNum + '(' + it.a + ')');
       var agTxt = state.listGroup && it.ag > 1 ? ('동일매물 중개사 ' + it.ag + '곳 묶음') : '확인매물 · 중개사 1곳';
+      var pickedStyle = state.pickedListingIdx === idx ? ' style="border-color:#2563eb;background:#f8fbff;"' : '';
       return (
-        '<div class="vhn-nl-card">' +
+        '<div class="vhn-nl-card" data-nl-pick="' + idx + '" data-nl-sc="' + (it.sc || 1.0) + '"' + pickedStyle + '>' +
           '<div class="vhn-nl-top">' +
             '<div style="display:flex;align-items:center;gap:6px;">' +
               '<span class="vhn-nl-type t-' + it.t + '">' + typeLbl + '</span>' +
@@ -1129,6 +1137,16 @@
         renderAptDetail(ap);
       };
     });
+    sheet.querySelectorAll('[data-nl-pick]').forEach(function (card) {
+      card.style.cursor = 'pointer';
+      card.onclick = function (ev) {
+        if (ev.target && ev.target.closest && ev.target.closest('[data-nl-bid]')) return;
+        state.pickedListingIdx = parseInt(card.dataset.nlPick, 10);
+        var scv = Number(card.dataset.nlSc) || 1.0;
+        state.areaScale = scv;
+        renderAptDetail(ap);
+      };
+    });
     sheet.querySelectorAll('[data-nl-bid]').forEach(function (bb) {
       bb.onclick = function () {
         state.detailTab = 'budget';
@@ -1270,7 +1288,8 @@
     var ap = state.apts.find(function (a) { return a.id === aptId; });
     if (!ap) return;
     state.selectedId = ap.id;
-    state.areaScale = 1.0;
+    state.areaScale = state.mapAreaScale || 1.0;
+    state.pickedListingIdx = -1;
     state.detailTab = 'price';
     if (shouldFly && state.map) {
       state.map.flyTo({
@@ -1320,6 +1339,7 @@
 
     var MODE_LABELS = { sale: '매매', jeonse: '전세', pyeong: '평당가', gap: '갭', chg: '변동률' };
     var PRICE_LABELS = { all: '가격 전체', u10: '10억 이하', '10_20': '10~20억', '20_30': '20~30억', o30: '30억 이상' };
+    var AREA_LABELS = { '1': '34평(84㎡)', '0.76': '25평(59㎡)', '1.32': '45평(114㎡)' };
     var REGION_PRESETS = [
       { key: '전국', label: '전국 전체', lng: 127.78, lat: 36.22, zoom: 7.2 },
       { key: '서울', label: '서울', lng: 127.02, lat: 37.515, zoom: 12.1 },
@@ -1342,9 +1362,10 @@
         '<button type="button" class="vhn-cond-btn" id="vhn-dd-region">📍 서울 ▾</button>' +
         '<button type="button" class="vhn-cond-btn is-active" id="vhn-dd-mode">매매 ▾</button>' +
         '<button type="button" class="vhn-cond-btn" id="vhn-dd-price">가격 전체 ▾</button>' +
+        '<button type="button" class="vhn-cond-btn" id="vhn-dd-area">34평(84㎡) ▾</button>' +
         '<button type="button" class="vhn-cond-btn" id="vhn-dd-cond">조건 ▾</button>' +
         '<button type="button" class="vhn-cond-reset" id="vhn-cond-reset" hidden>초기화</button>' +
-        '<span class="vhn-count-badge" id="vhn-visible-count">304</span>' +
+        '<span class="vhn-count-badge" id="vhn-visible-count">501</span>' +
       '</div>' +
 
       '<div class="vhn-cond-pop" id="vhn-pop-region" hidden>' +
@@ -1375,6 +1396,15 @@
           '<button type="button" class="vhn-cond-item" data-vhn-price="10_20">10~20억</button>' +
           '<button type="button" class="vhn-cond-item" data-vhn-price="20_30">20~30억</button>' +
           '<button type="button" class="vhn-cond-item" data-vhn-price="o30">30억 이상</button>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="vhn-cond-pop" id="vhn-pop-area" hidden>' +
+        '<div class="vhn-cond-title">지도 핀 기준 평형 (즉시 실시간 전환)</div>' +
+        '<div class="vhn-cond-grid">' +
+          '<button type="button" class="vhn-cond-item" data-vhn-marea="0.76">25평 (59㎡)</button>' +
+          '<button type="button" class="vhn-cond-item is-on" data-vhn-marea="1">34평 (84㎡)</button>' +
+          '<button type="button" class="vhn-cond-item" data-vhn-marea="1.32">45평 (114㎡)</button>' +
         '</div>' +
       '</div>' +
 
@@ -1437,11 +1467,13 @@
       region: hud.querySelector('#vhn-pop-region'),
       mode: hud.querySelector('#vhn-pop-mode'),
       price: hud.querySelector('#vhn-pop-price'),
+      area: hud.querySelector('#vhn-pop-area'),
       cond: hud.querySelector('#vhn-pop-cond')
     };
     var btnRegion = hud.querySelector('#vhn-dd-region');
     var btnMode = hud.querySelector('#vhn-dd-mode');
     var btnPrice = hud.querySelector('#vhn-dd-price');
+    var btnArea = hud.querySelector('#vhn-dd-area');
     var btnCond = hud.querySelector('#vhn-dd-cond');
     var btnReset = hud.querySelector('#vhn-cond-reset');
 
@@ -1453,12 +1485,18 @@
       btnPrice.textContent = (PRICE_LABELS[state.priceRange] || '가격 전체') + ' ▾';
       btnPrice.classList.toggle('is-active', state.priceRange !== 'all');
 
+      if (btnArea) {
+        var ak = String(state.mapAreaScale || 1);
+        btnArea.textContent = (AREA_LABELS[ak] || '34평(84㎡)') + ' ▾';
+        btnArea.classList.toggle('is-active', state.mapAreaScale !== 1.0);
+      }
+
       var condCnt = (state.filter !== 'all' ? 1 : 0) + (state.minUnits > 0 ? 1 : 0) + (state.ageMode !== 'all' ? 1 : 0) + (state.acadVisible ? 1 : 0);
       var condLabel = condCnt > 0 ? ('조건 (' + condCnt + ')') : '조건';
       btnCond.textContent = condLabel + ' ▾';
       btnCond.classList.toggle('is-active', condCnt > 0);
 
-      var hasCustom = state.mode !== 'sale' || state.priceRange !== 'all' || condCnt > 0;
+      var hasCustom = state.mode !== 'sale' || state.priceRange !== 'all' || state.mapAreaScale !== 1.0 || condCnt > 0;
       btnReset.hidden = !hasCustom;
 
       Object.keys(popMap).forEach(function (k) {
@@ -1476,7 +1514,19 @@
     if (btnRegion) btnRegion.addEventListener('click', function (ev) { togglePop('region', ev); });
     btnMode.addEventListener('click', function (ev) { togglePop('mode', ev); });
     btnPrice.addEventListener('click', function (ev) { togglePop('price', ev); });
+    if (btnArea) btnArea.addEventListener('click', function (ev) { togglePop('area', ev); });
     btnCond.addEventListener('click', function (ev) { togglePop('cond', ev); });
+
+    hud.querySelectorAll('[data-vhn-marea]').forEach(function (btn) {
+      btn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        state.mapAreaScale = Number(btn.dataset.vhnMarea) || 1.0;
+        state.openPop = '';
+        hud.querySelectorAll('[data-vhn-marea]').forEach(function (b) { b.classList.toggle('is-on', b === btn); });
+        syncCondBar();
+        renderViewportMarkers();
+      });
+    });
 
     hud.querySelectorAll('[data-vhn-region]').forEach(function (btn) {
       btn.addEventListener('click', function (ev) {
@@ -1498,7 +1548,9 @@
       ev.stopPropagation();
       state.mode = 'sale';
       state.priceRange = 'all';
+      state.mapAreaScale = 1.0;
       state.minUnits = 0;
+      hud.querySelectorAll('[data-vhn-marea]').forEach(function (b) { b.classList.toggle('is-on', b.dataset.vhnMarea === '1'); });
       state.ageMode = 'all';
       state.filter = 'all';
       state.openPop = '';
@@ -1861,7 +1913,7 @@
     state.favIds = loadLocal(FAV_KEY, []);
     state.stories = loadLocal(STORY_KEY, {});
 
-    fetch('./apartments_kr.json?v=670')
+    fetch('./apartments_kr.json?v=690')
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (!data || !Array.isArray(data.apartments)) return;

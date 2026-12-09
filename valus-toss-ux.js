@@ -307,7 +307,7 @@
         '</button>' +
         '<button type="button" data-act="map" style="text-align:left;padding:12px 14px;background:#ffffff;border:1px solid #e5e8eb;border-radius:12px;cursor:pointer;font-family:inherit;">' +
           '<div style="font-size:0.72rem;font-weight:700;color:#6b7684;">전국 부동산 실거래</div>' +
-          '<div style="margin-top:4px;font-size:1.12rem;font-weight:900;color:#584de4;font-variant-numeric:tabular-nums;">375 대단지</div>' +
+          '<div style="margin-top:4px;font-size:1.12rem;font-weight:900;color:#584de4;font-variant-numeric:tabular-nums;">501 대단지</div>' +
           '<div style="margin-top:2px;font-size:0.7rem;color:#6b7684;">실거래·호가·학군·정비 지도</div>' +
         '</button>' +
       '</div>' +
@@ -399,7 +399,7 @@
           if (typeof window.jumpToCategory === 'function') window.jumpToCategory('btc');
           return;
         }
-        fetch('./apartments_kr.json?v=670')
+        fetch('./apartments_kr.json?v=690')
           .then(function (r) { return r.ok ? r.json() : null; })
           .then(function (d) {
             var hit = d && Array.isArray(d.apartments) && d.apartments.find(function (a) {

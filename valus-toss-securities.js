@@ -372,7 +372,7 @@
             '<p>종목이나 채권을 누르면 쉬운 기업 설명 · 세후 배당/이자 · 채권 금리 민감도까지 한눈에 열립니다.</p>' +
           '</div>' +
           '<div class="vts-controls">' +
-            '<input type="search" class="vts-search" id="vts-search-inp" placeholder="종목·채권 검색 (예: 삼성, NVDA, 국채)" value="' + esc(state.query) + '" />' +
+            '<input type="search" class="vts-search" id="vts-search-inp" placeholder="종목·ETF·채권 검색" value="' + esc(state.query) + '" />' +
             '<button type="button" class="vts-cur-btn' + (state.showKrwForUs ? ' is-krw' : '') + '" id="vts-cur-toggle">' + (state.showKrwForUs ? '₩ 원화 보기' : '$ 달러 보기') + '</button>' +
           '</div>' +
         '</div>' +
