@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#f9fafb" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://pagead2.googlesyndication.com https://t1.daumcdn.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: blob: https://tiles.openfreemap.org https://server.arcgisonline.com https://cdn.jsdelivr.net https://suw0ne.github.io; font-src 'self' data: https://cdn.jsdelivr.net https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org https://server.arcgisonline.com https://router.project-osrm.org https://cdn.jsdelivr.net https://abacus.jasoncameron.dev; media-src 'self' blob:; worker-src 'self' blob:; child-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://pagead2.googlesyndication.com https://t1.daumcdn.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: blob: https://tiles.openfreemap.org https://server.arcgisonline.com https://cdn.jsdelivr.net https://suw0ne.github.io; font-src 'self' data: https://cdn.jsdelivr.net https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org https://server.arcgisonline.com https://router.project-osrm.org https://cdn.jsdelivr.net https://abacus.jasoncameron.dev https://api.upbit.com https://api.binance.com https://open.er-api.com https://api.frankfurter.app https://api.alternative.me https://api.coingecko.com; media-src 'self' blob:; worker-src 'self' blob:; child-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';" />
   <script src="./valus-security-shield.js?v=460"></script>
   <title>VALUS LAB | 부동산·청약 안전마진 · 글로벌 경제 리서치</title>
   <meta name="description" content="청약홈·LH 안전마진, 한국·미국 경제, 원/달러 환율, 비트코인 거시 방향성과 6대 무료 금융 시뮬레이터를 한곳에서 검증하는 밸루스 프라이빗 리서치 랩." />
@@ -57,8 +57,9 @@
   <link rel="stylesheet" href="./valus-superapp-leaders.css?v=451" />
   <link rel="stylesheet" href="./valus-hogangnono-all.css?v=690" />
   <link rel="stylesheet" href="./valus-proptech-parity.css?v=690" />
-  <link rel="stylesheet" href="./valus-toss-ux.css?v=690" />
+  <link rel="stylesheet" href="./valus-toss-ux.css?v=700" />
   <link rel="stylesheet" href="./valus-visitor-stats.css?v=690" />
+  <link rel="stylesheet" href="./valus-nav-v70.css?v=701" />
   <link rel="stylesheet" href="./valus-intel-charts.css?v=150" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="./valus-ranking-board.css?v=370" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="./valus-platform-hub.css?v=440" media="print" onload="this.media='all'" />
@@ -99,7 +100,7 @@
         "operatingSystem": "Web Browser",
         "inLanguage": "ko-KR",
         "isAccessibleForFree": true,
-        "dateModified": "2026-12-09",
+        "dateModified": "2026-12-10",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
         "publisher": { "@id": "https://suw0ne.github.io/valus-lab/#org" },
         "featureList": [
@@ -8779,15 +8780,20 @@
         </span>
         <span>VALUS</span>
       </a>
-      <nav aria-label="4대 핵심 워크스페이스 이동">
+      <nav aria-label="5대 큰 카테고리 이동">
         <ul class="nav-links">
           <li><a href="?cat=home" class="active" data-cat="home" onclick="jumpToCategory('home', event)">홈</a></li>
           <li><a href="?cat=map" data-cat="realestate" onclick="jumpToCategory('map', event)">부동산</a></li>
           <li><a href="?cat=kr" data-cat="kr" onclick="jumpToCategory('kr', event)">주식·채권</a></li>
           <li><a href="?cat=btc" data-cat="btc" onclick="jumpToCategory('btc', event)">코인·김프</a></li>
+          <li><a href="?cat=calc" data-cat="calc" onclick="jumpToCategory('calc', event)">계산기</a></li>
         </ul>
       </nav>
       <div class="header-tools">
+        <button type="button" class="valus-live-pill" id="valus-live-pill" title="실시간 시세 새로고침" onclick="if(window.ValusLiveFeed){window.ValusLiveFeed.refresh();}">
+          <span class="vlive-dot" aria-hidden="true"></span>
+          <span class="vlive-txt">동기화 중</span>
+        </button>
         <button type="button" class="cmd-trigger-btn" onclick="openCmdPalette()" title="빠른 검색 (/ 또는 Ctrl+K)">
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M11 11L14.2 14.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
           <span>검색</span>
@@ -8799,6 +8805,11 @@
       </div>
     </div>
   </header>
+
+  <!-- v70.0: 선택한 큰 카테고리 내부 기능 1클릭 전환 바 -->
+  <nav class="valus-cat-subnav" id="valus-cat-subnav" aria-label="카테고리 내부 기능 선택">
+    <div class="valus-cat-subnav-inner" id="valus-cat-subnav-inner"></div>
+  </nav>
 
   <!-- v53.0 부동산 올인원 단일 통합 3탭 전환 바 (통합 지도 · 3D역경매/전세 · 한도/세금PDF) -->
   <nav class="re-subnav" id="realestate-subnav" aria-label="부동산 올인원 통합 모드">
@@ -10189,7 +10200,7 @@
         <div class="reveal" id="geo-faq-summary">
           <div class="summary-table-head">
             <h3>2026 핵심 계산 기준 한눈에 보기</h3>
-            <span>최종 업데이트: <time id="geo-lastmod" datetime="2026-12-09">2026-12-09</time></span>
+            <span>최종 업데이트: <time id="geo-lastmod" datetime="2026-12-10">2026-12-10</time></span>
           </div>
           <div class="table-scroll">
             <table class="data-table">
@@ -11746,10 +11757,10 @@
       const kimpEl = document.getElementById('valus-kimp-chart-root');
       const wlEl = document.getElementById('valus-watchlist-mount');
       if (wlEl) wlEl.hidden = true;
-      const isCryptoScope = (macroActiveSector === 'btc' || macroActiveSector === 'fx');
+      const isCryptoScope = (macroActiveSector === 'btc');
       if (secEl) secEl.hidden = isCryptoScope;
       if (kimpEl) kimpEl.hidden = !isCryptoScope;
-      // v69.0: 주식·채권 탭일 때는 비트코인 KPI 카드 숨기고 3대 거시·금리 지표만 집중
+      // v70.0: 주식·채권/환율 탭일 때는 비트코인 KPI 카드 숨기고 거시·환율·금리 지표만 집중
       const btcCard = document.getElementById('mk-btcusd') && document.getElementById('mk-btcusd').closest('.macro-kpi-card');
       if (btcCard) {
         btcCard.hidden = !isCryptoScope;
@@ -13390,6 +13401,77 @@
     // VALUS LAB v3.0 멀티-뷰 워크스페이스 전환 엔진 (한 화면 1개 주제 집중)
     let activeViewName = 'home';
 
+    var valusSubnavState = { group: 'home', activeKey: 'home', cryptoSym: 'BTC', calcTab: 'margin', secSub: 'kr' };
+
+    var VALUS_SUBNAV_CONFIG = {
+      realestate: {
+        label: '부동산 기능',
+        items: [
+          { key: 'map', label: '실거래·학군 지도', act: function () { jumpToCategory('map'); } },
+          { key: 'radar', label: '급지·회복률 레이더', act: function () { jumpToCategory('radar'); } },
+          { key: 'realestate', label: '청약·부동산 브리핑', act: function () { jumpToCategory('realestate'); } },
+          { key: 'platform', label: '중개·전세 안전', act: function () { jumpToCategory('platform'); } }
+        ]
+      },
+      kr: {
+        label: '주식·채권 기능',
+        items: [
+          { key: 'kr', label: '한국주식·ETF', act: function () { valusSubnavState.secSub = 'kr'; jumpToCategory('kr'); if (window.ValusTossSecurities && window.ValusTossSecurities.setTab) window.ValusTossSecurities.setTab('kr'); } },
+          { key: 'us', label: '미국주식·ETF', act: function () { valusSubnavState.secSub = 'us'; jumpToCategory('us'); if (window.ValusTossSecurities && window.ValusTossSecurities.setTab) window.ValusTossSecurities.setTab('us'); } },
+          { key: 'bond', label: '채권·파킹금리', act: function () { valusSubnavState.secSub = 'bond'; jumpToCategory('macro'); if (window.ValusTossSecurities && window.ValusTossSecurities.setTab) window.ValusTossSecurities.setTab('bond'); } },
+          { key: 'fx', label: '환율·거시 유동성', act: function () { valusSubnavState.secSub = 'fx'; jumpToCategory('fx'); if (window.ValusTossSecurities && window.ValusTossSecurities.setTab) window.ValusTossSecurities.setTab('all'); } }
+        ]
+      },
+      btc: {
+        label: '코인·김프 기능',
+        items: [
+          { key: 'BTC', label: 'BTC 비트코인', act: function () { valusSubnavState.cryptoSym = 'BTC'; if (window.ValusKimpChart && window.ValusKimpChart.selectAsset) window.ValusKimpChart.selectAsset('BTC'); renderCategorySubnav('btc', 'BTC'); } },
+          { key: 'ETH', label: 'ETH 이더리움', act: function () { valusSubnavState.cryptoSym = 'ETH'; if (window.ValusKimpChart && window.ValusKimpChart.selectAsset) window.ValusKimpChart.selectAsset('ETH'); renderCategorySubnav('btc', 'ETH'); } },
+          { key: 'SOL', label: 'SOL 솔라나', act: function () { valusSubnavState.cryptoSym = 'SOL'; if (window.ValusKimpChart && window.ValusKimpChart.selectAsset) window.ValusKimpChart.selectAsset('SOL'); renderCategorySubnav('btc', 'SOL'); } },
+          { key: 'XRP', label: 'XRP 리플', act: function () { valusSubnavState.cryptoSym = 'XRP'; if (window.ValusKimpChart && window.ValusKimpChart.selectAsset) window.ValusKimpChart.selectAsset('XRP'); renderCategorySubnav('btc', 'XRP'); } }
+        ]
+      },
+      calc: {
+        label: '금융 계산기',
+        items: [
+          { key: 'tax3', label: '3대 세금·A4 PDF', act: function () { valusSubnavState.calcTab = 'tax3'; if (window.ValusCalcStudio && window.ValusCalcStudio.openTab) window.ValusCalcStudio.openTab('tax3'); renderCategorySubnav('calc', 'tax3'); } },
+          { key: 'dsr', label: 'DSR 한도·청약 안전마진', act: function () { valusSubnavState.calcTab = 'dsr'; if (window.ValusCalcStudio && window.ValusCalcStudio.openTab) window.ValusCalcStudio.openTab('dsr'); renderCategorySubnav('calc', 'dsr'); } },
+          { key: 'rent', label: '전세 vs 월세 비교', act: function () { valusSubnavState.calcTab = 'rent'; if (window.ValusCalcStudio && window.ValusCalcStudio.openTab) window.ValusCalcStudio.openTab('rent'); renderCategorySubnav('calc', 'rent'); } },
+          { key: 'bonus', label: '연말정산·청약가점 84점', act: function () { valusSubnavState.calcTab = 'bonus'; if (window.ValusCalcStudio && window.ValusCalcStudio.openTab) window.ValusCalcStudio.openTab('bonus'); renderCategorySubnav('calc', 'bonus'); } }
+        ]
+      }
+    };
+
+    function renderCategorySubnav(groupKey, activeSubKey) {
+      const bar = document.getElementById('valus-cat-subnav');
+      const inner = document.getElementById('valus-cat-subnav-inner');
+      if (!bar || !inner) return;
+      const cfg = VALUS_SUBNAV_CONFIG[groupKey];
+      if (!cfg) {
+        bar.classList.remove('is-open');
+        if (document.body) document.body.classList.remove('has-subnav');
+        inner.innerHTML = '';
+        return;
+      }
+      valusSubnavState.group = groupKey;
+      valusSubnavState.activeKey = activeSubKey || cfg.items[0].key;
+      bar.classList.add('is-open');
+      if (document.body) document.body.classList.add('has-subnav');
+      inner.innerHTML = '<span class="valus-sub-cat-tag">' + cfg.label + '</span>' +
+        cfg.items.map(function (it) {
+          const isAct = it.key === valusSubnavState.activeKey;
+          return '<button type="button" class="valus-sub-btn' + (isAct ? ' active' : '') + '" data-subkey="' + it.key + '">' + it.label + '</button>';
+        }).join('');
+      inner.querySelectorAll('.valus-sub-btn').forEach(function (btn) {
+        btn.onclick = function () {
+          const k = btn.getAttribute('data-subkey');
+          const found = cfg.items.find(function (x) { return x.key === k; });
+          if (found && typeof found.act === 'function') found.act();
+        };
+      });
+    }
+    window.renderValusSubnav = renderCategorySubnav;
+
     function markActiveCategory(cat) {
       const navMap = {
         home: 'home',
@@ -13397,9 +13479,8 @@
         map: 'realestate', gtx: 'realestate',
         platform: 'realestate', agent: 'realestate', seller: 'realestate',
         realestate: 'realestate', property: 'realestate', cheongyak: 'realestate', lh: 'realestate',
-        calc: 'realestate', sim: 'realestate',
-        kr: 'kr', macro: 'kr', fx: 'kr',
-        us: 'us',
+        calc: 'calc', sim: 'calc',
+        kr: 'kr', us: 'kr', macro: 'kr', fx: 'kr', bond: 'kr',
         btc: 'btc',
         guide: 'home', toolkits: 'home', faq: 'home'
       };
@@ -13408,14 +13489,20 @@
         el.classList.toggle('active', el.getAttribute('data-cat') === target);
       });
 
-      // v60.0 지도(map) 진입 시에는 2차 서브네비를 숨겨 호갱노노·네이버부동산처럼 100% 풀스크린 확보
-      const reSub = document.getElementById('realestate-subnav');
-      const isReView = (activeViewName === 'radar' || activeViewName === 'calc' || activeViewName === 'realestate' || activeViewName === 'platform');
-      if (reSub) {
-        reSub.classList.toggle('is-open', isReView);
-        reSub.querySelectorAll('.re-subtab[data-resub]').forEach(function (b) {
-          b.classList.toggle('active', b.getAttribute('data-resub') === activeViewName);
-        });
+      if (target === 'realestate') {
+        renderCategorySubnav('realestate', activeViewName || 'map');
+      } else if (target === 'kr') {
+        var sKey = (cat === 'us' || cat === 'fx' || cat === 'kr') ? cat : (cat === 'macro' ? 'bond' : (valusSubnavState.secSub || 'kr'));
+        valusSubnavState.secSub = sKey;
+        renderCategorySubnav('kr', sKey);
+      } else if (target === 'btc') {
+        renderCategorySubnav('btc', valusSubnavState.cryptoSym || 'BTC');
+      } else if (target === 'calc') {
+        var actVcs = document.querySelector('.vcs-tab.active');
+        var curCalc = (actVcs && actVcs.getAttribute('data-vcs-tab')) || valusSubnavState.calcTab || 'tax3';
+        renderCategorySubnav('calc', curCalc);
+      } else {
+        renderCategorySubnav('home', 'home');
       }
     }
 
@@ -19077,22 +19164,26 @@
   <div class="valus-toast" id="valus-toast" role="status" aria-live="polite"></div>
 
   <!-- 토스식 모바일 하단 고정 4탭 바 (<= 768px · 홈 · 부동산 올인원 · 주식·채권 · 김프·코인) -->
-  <nav class="toss-bottom-nav" aria-label="모바일 하단 4대 핵심 메뉴" style="grid-template-columns:repeat(4,1fr);">
+  <nav class="toss-bottom-nav" aria-label="모바일 하단 5대 카테고리 메뉴" style="grid-template-columns:repeat(5,1fr);">
     <button type="button" class="toss-bottom-item active" data-cat="home" onclick="jumpToCategory('home')">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
       <span>홈</span>
     </button>
     <button type="button" class="toss-bottom-item" data-cat="realestate" onclick="jumpToCategory('map')">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 21V7l8-4 8 4v14M9 21v-5h6v5M9 10h.01M15 10h.01M9 13h.01M15 13h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 21V7l8-4 8 4v14M9 21v-5h6v5M9 10h.01M15 10h.01M9 13h.01M15 13h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span>부동산</span>
     </button>
     <button type="button" class="toss-bottom-item" data-cat="kr" onclick="jumpToCategory('kr')">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17l5.5-5.5 4 3.5L21 6.5M15 6.5h6v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17l5.5-5.5 4 3.5L21 6.5M15 6.5h6v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span>주식·채권</span>
     </button>
     <button type="button" class="toss-bottom-item" data-cat="btc" onclick="jumpToCategory('btc')">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M9.5 8h3.5a2 2 0 1 1 0 4H9.5m0-4v8m0-4h4a2 2 0 1 1 0 4H9.5M11 6.5V8m2-1.5V8m-2 8v1.5m2-1.5v1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>김프·코인</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M9.5 8h3.5a2 2 0 1 1 0 4H9.5m0-4v8m0-4h4a2 2 0 1 1 0 4H9.5M11 6.5V8m2-1.5V8m-2 8v1.5m2-1.5v1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>코인·김프</span>
+    </button>
+    <button type="button" class="toss-bottom-item" data-cat="calc" onclick="jumpToCategory('calc')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5" stroke="currentColor" stroke-width="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>계산기</span>
     </button>
   </nav>
 
@@ -19105,16 +19196,17 @@
   <script src="./valus-jeonse-guard.js?v=440" defer></script>
   <script src="./valus-watchlist-hub.js?v=380" defer></script>
   <script src="./valus-imjang-tour.js?v=400" defer></script>
-  <script src="./valus-toss-securities.js?v=691" defer></script>
+  <script src="./valus-live-feed.js?v=700" defer></script>
+  <script src="./valus-toss-securities.js?v=700" defer></script>
   <script src="./valus-visual-craft.js?v=430" defer></script>
   <script src="./valus-superapp-leaders.js?v=460" defer></script>
   <script src="./valus-tax-report.js?v=450" defer></script>
   <script src="./valus-proptech-parity.js?v=690" defer></script>
   <script src="./valus-hogangnono-all.js?v=690" defer></script>
-  <script src="./valus-kimp-chart.js?v=480" defer></script>
-  <script src="./valus-toss-ux.js?v=690" defer></script>
+  <script src="./valus-kimp-chart.js?v=700" defer></script>
+  <script src="./valus-toss-ux.js?v=700" defer></script>
   <script src="./valus-visitor-stats.js?v=690" defer></script>
-  <script src="./valus-calc-studio.js?v=540" defer></script>
+  <script src="./valus-calc-studio.js?v=701" defer></script>
   <script src="./app-shell.js?v=640" defer></script>
   <script>
     window.addEventListener('DOMContentLoaded', function () {

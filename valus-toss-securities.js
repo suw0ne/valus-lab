@@ -244,8 +244,29 @@
     selected: null,
     detailTab: 'info', // 'info' | 'sim' | 'links'
     period: '3M',
-    simMan: 1000 // 투자금(만 원)
+    simMan: 1000, // 투자금(만 원)
+    indices: null,
+    quotesUpdatedAt: ''
   };
+
+  function applyMarketQuotes(q) {
+    if (!q || typeof q !== 'object') return;
+    if (q.indices) state.indices = q.indices;
+    if (q.updated_at) state.quotesUpdatedAt = String(q.updated_at);
+    if (q.assets) {
+      ASSETS.forEach(function (a) {
+        var live = q.assets[a.id];
+        if (!live) return;
+        if (isFinite(Number(live.price)) && Number(live.price) > 0) a.price = Number(live.price);
+        if (isFinite(Number(live.chg_pct))) a.chgPct = Number(live.chg_pct);
+        if (isFinite(Number(live.low52)) && Number(live.low52) > 0) a.low52 = Number(live.low52);
+        if (isFinite(Number(live.high52)) && Number(live.high52) > 0) a.high52 = Number(live.high52);
+        if (live.series && Array.isArray(live.series['1M']) && live.series['1M'].length >= 2) {
+          a.series = live.series;
+        }
+      });
+    }
+  }
 
   function esc(s) {
     return String(s == null ? '' : s)
@@ -273,6 +294,16 @@
           if (bSg) { bSg.divPct = state.fedFunds; bSg.per = '연 ' + state.fedFunds.toFixed(2) + '%'; }
         }
         renderBoard();
+      })
+      .catch(function () {});
+
+    fetch('./market_quotes.json?t=' + Math.floor(Date.now() / 60000))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (q) {
+        if (q) {
+          applyMarketQuotes(q);
+          renderBoard();
+        }
       })
       .catch(function () {});
   }
@@ -364,12 +395,29 @@
       '</button>';
     }).join('');
 
+    var idxOrder = ['idx_kospi', 'idx_kosdaq', 'idx_sp500', 'idx_nasdaq'];
+    var idxHtml = state.indices
+      ? '<div class="vts-index-strip" aria-label="한·미 주요 지수">' +
+          idxOrder.map(function (ik) {
+            var it = state.indices[ik];
+            if (!it) return '';
+            var upI = Number(it.chg_pct) >= 0;
+            return '<div class="vts-idx-card">' +
+              '<div class="vts-idx-name">' + esc(it.name) + '</div>' +
+              '<div class="vts-idx-val">' + Number(it.price).toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '</div>' +
+              '<div class="vts-idx-chg ' + (upI ? 'up' : 'dn') + '">' + (upI ? '+' : '') + Number(it.chg_pct).toFixed(2) + '%</div>' +
+            '</div>';
+          }).join('') +
+        '</div>'
+      : '';
+
     mount.innerHTML =
       '<section class="vts-shell" aria-label="토스증권형 주식·ETF·채권 쉬운 탐색 보드">' +
+        idxHtml +
         '<div class="vts-head">' +
           '<div class="vts-title-group">' +
-            '<h3>📈 토스형 주식 · ETF · 채권 쉽게 보기</h3>' +
-            '<p>종목이나 채권을 누르면 쉬운 기업 설명 · 세후 배당/이자 · 채권 금리 민감도까지 한눈에 열립니다.</p>' +
+            '<h3>주식 · ETF · 채권 시세 보드</h3>' +
+            '<p>종목이나 채권을 누르면 기업 구조 · 세후 배당/이자 · 금리 민감도를 바로 확인할 수 있습니다.</p>' +
           '</div>' +
           '<div class="vts-controls">' +
             '<input type="search" class="vts-search" id="vts-search-inp" placeholder="종목·ETF·채권 검색" value="' + esc(state.query) + '" />' +
@@ -382,7 +430,7 @@
           }).join('') +
         '</div>' +
         '<div class="vts-list">' + (rowsHtml || '<div style="padding:20px;text-align:center;font-size:0.82rem;color:#6b7684;">검색 결과가 없습니다.</div>') + '</div>' +
-        '<div class="vts-foot">※ 미 국채 10년물(' + state.us10y.toFixed(2) + '%)·연준 금리(' + state.fedFunds.toFixed(2) + '%)·환율(' + Math.round(state.usdKrw).toLocaleString('ko-KR') + '원)은 공식 피드 연동이며, 개별 주가는 참고 구간 기준입니다. 특정 종목 매수·매도 권유가 아닙니다.</div>' +
+        '<div class="vts-foot">※ 시세 기준: ' + esc(state.quotesUpdatedAt || '최신 종가') + ' · 실시간 환율 ' + Number(state.usdKrw).toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '원 · 미 국채 10Y ' + state.us10y.toFixed(2) + '% · 연준 ' + state.fedFunds.toFixed(2) + '%. 특정 종목 매수·매도 권유가 아닙니다.</div>' +
       '</section>';
 
     var inp = document.getElementById('vts-search-inp');
@@ -569,6 +617,14 @@
   function init() {
     renderBoard();
     syncLiveMacroSnapshots();
+    window.addEventListener('valus:live-updated', function (ev) {
+      var snap = ev && ev.detail;
+      if (!snap) return;
+      if (snap.fx && Number(snap.fx.usdKrw) > 500) state.usdKrw = Number(snap.fx.usdKrw);
+      if (snap.quotes) applyMarketQuotes(snap.quotes);
+      renderBoard();
+      if (state.selected) renderDetailModal();
+    });
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape' && state.selected) {
         state.selected = null;
@@ -580,6 +636,10 @@
   window.ValusTossSecurities = {
     init: init,
     syncTabWithSector: syncTabWithSector,
+    setTab: function (tabId) {
+      if (tabId) state.tab = tabId;
+      renderBoard();
+    },
     openById: function (id) {
       var found = ASSETS.find(function (x) { return x.id === id; });
       if (found) openDetailModal(found);

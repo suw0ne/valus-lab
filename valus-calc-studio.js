@@ -23,7 +23,13 @@
     irp: 300,          // IRP(만원)
     noHomeYr: 10,      // 무주택 기간(년)
     deps: 2,           // 부양가족(명)
-    acctYr: 10         // 청약통장(년)
+    acctYr: 10,        // 청약통장(년)
+    jeonseDep: 50000,  // 전세 보증금(만원)
+    jeonseLoan: 30000, // 전세대출(만원)
+    jeonseRate: 3.8,   // 전세대출 금리(%)
+    wolseDep: 5000,    // 월세 보증금(만원)
+    wolsePay: 145,     // 월세(만원/월)
+    oppRate: 3.5       // 자기자본 예·적금 세후 기회비용(%)
   };
 
   function fmtMan(v) {
@@ -218,6 +224,90 @@
     bind('vcs-ac', 'acctYr');
   }
 
+  function calcRentValues() {
+    var jLoan = Math.min(state.jeonseLoan, state.jeonseDep);
+    var jOwn = Math.max(0, state.jeonseDep - jLoan);
+    var jMonthlyInt = (jLoan * (state.jeonseRate / 100)) / 12;
+    var jMonthlyOpp = (jOwn * (state.oppRate / 100)) / 12;
+    var jMonthlyTotal = jMonthlyInt + jMonthlyOpp;
+    var j5y = Math.round(jMonthlyTotal * 60);
+
+    var wMonthlyOpp = (state.wolseDep * (state.oppRate / 100)) / 12;
+    var wMonthlyTotal = state.wolsePay + wMonthlyOpp;
+    var w5y = Math.round(wMonthlyTotal * 60);
+
+    var diff5y = w5y - j5y;
+    var depDiff = Math.max(1, state.jeonseDep - state.wolseDep);
+    var convRate = ((state.wolsePay * 12) / depDiff) * 100;
+    return {
+      jMonthlyTotal: Math.round(jMonthlyTotal),
+      wMonthlyTotal: Math.round(wMonthlyTotal),
+      j5y: j5y,
+      w5y: w5y,
+      diff5y: diff5y,
+      convRate: convRate.toFixed(2),
+      winner: diff5y >= 0 ? '전세' : '월세'
+    };
+  }
+
+  function renderRentPane(el) {
+    var r = calcRentValues();
+    el.innerHTML =
+      '<div class="vcs-grid">' +
+        '<div class="vcs-card">' +
+          '<div class="vcs-card-head"><h3 class="vcs-card-title">🏠 전세 vs 월세 5년 기회비용 비교</h3><span style="font-size:0.74rem;font-weight:700;color:#2563eb;">환산 전환율 ' + r.convRate + '%</span></div>' +
+          '<div class="vcs-result-hero ' + (r.winner === '전세' ? 'green' : '') + '">' +
+            '<div class="vcs-rh-lbl">5년 누적 실질 주거비 기준 유리한 선택</div>' +
+            '<div class="vcs-rh-val">' + r.winner + '가 약 ' + fmtMan(Math.abs(r.diff5y)) + '원 절약</div>' +
+            '<div class="vcs-rh-sub">전세 실질 월 ' + r.jMonthlyTotal.toLocaleString('ko-KR') + '만원 vs 월세 실질 월 ' + r.wMonthlyTotal.toLocaleString('ko-KR') + '만원</div>' +
+          '</div>' +
+          '<div class="vcs-field">' +
+            '<div class="vcs-field-top"><span>전세 보증금</span><strong>' + fmtMan(state.jeonseDep) + '원</strong></div>' +
+            '<input type="range" class="vcs-range" id="vcs-jdep" min="10000" max="150000" step="1000" value="' + state.jeonseDep + '" />' +
+          '</div>' +
+          '<div class="vcs-field">' +
+            '<div class="vcs-field-top"><span>전세대출 금액</span><strong>' + fmtMan(state.jeonseLoan) + '원</strong></div>' +
+            '<input type="range" class="vcs-range" id="vcs-jloan" min="0" max="100000" step="1000" value="' + state.jeonseLoan + '" />' +
+          '</div>' +
+          '<div class="vcs-field">' +
+            '<div class="vcs-field-top"><span>전세대출 금리</span><strong>' + state.jeonseRate.toFixed(1) + '%</strong></div>' +
+            '<input type="range" class="vcs-range" id="vcs-jrate" min="2.0" max="6.5" step="0.1" value="' + state.jeonseRate + '" />' +
+          '</div>' +
+        '</div>' +
+        '<div class="vcs-card">' +
+          '<div class="vcs-card-head"><h3 class="vcs-card-title">📊 월세 조건 · 기회비용 비교표</h3><span style="font-size:0.74rem;font-weight:700;color:#64748b;">5년(60개월) 합산</span></div>' +
+          '<div class="vcs-field">' +
+            '<div class="vcs-field-top"><span>월세 보증금</span><strong>' + fmtMan(state.wolseDep) + '원</strong></div>' +
+            '<input type="range" class="vcs-range" id="vcs-wdep" min="500" max="50000" step="500" value="' + state.wolseDep + '" />' +
+          '</div>' +
+          '<div class="vcs-field">' +
+            '<div class="vcs-field-top"><span>월세 금액 (관리비 제외)</span><strong>' + state.wolsePay.toLocaleString('ko-KR') + '만원/월</strong></div>' +
+            '<input type="range" class="vcs-range" id="vcs-wpay" min="30" max="400" step="5" value="' + state.wolsePay + '" />' +
+          '</div>' +
+          '<div class="vcs-field">' +
+            '<div class="vcs-field-top"><span>자기 보증금 연 기회비용(세후 수익률)</span><strong>' + state.oppRate.toFixed(1) + '%</strong></div>' +
+            '<input type="range" class="vcs-range" id="vcs-oppr" min="1.5" max="7.0" step="0.1" value="' + state.oppRate + '" />' +
+          '</div>' +
+          '<div class="vcs-kv-list">' +
+            '<div class="vcs-kv"><span>전세 5년 누적 실질 비용</span><strong>' + fmtMan(r.j5y) + '원</strong></div>' +
+            '<div class="vcs-kv"><span>월세 5년 누적 실질 비용</span><strong>' + fmtMan(r.w5y) + '원</strong></div>' +
+            '<div class="vcs-kv"><span>실질 전월세 전환율</span><strong>연 ' + r.convRate + '%</strong></div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    var bind = function (id, key, isFloat) {
+      var node = el.querySelector('#' + id);
+      if (node) node.oninput = function () { state[key] = isFloat ? parseFloat(node.value) : parseInt(node.value, 10); renderRentPane(el); };
+    };
+    bind('vcs-jdep', 'jeonseDep');
+    bind('vcs-jloan', 'jeonseLoan');
+    bind('vcs-jrate', 'jeonseRate', true);
+    bind('vcs-wdep', 'wolseDep');
+    bind('vcs-wpay', 'wolsePay');
+    bind('vcs-oppr', 'oppRate', true);
+  }
+
   function init() {
     var simSlide = document.querySelector('#slide-simulator .slide-inner');
     var taxMount = document.getElementById('valus-tax-report-mount');
@@ -235,12 +325,14 @@
         '</div>' +
       '</div>' +
       '<div class="vcs-tabs" role="tablist">' +
-        '<button type="button" class="vcs-tab active" data-vcs-tab="tax3">📄 3대 세금 · A4 PDF</button>' +
-        '<button type="button" class="vcs-tab" data-vcs-tab="dsr">⚡ DSR 한도 · 청약 마진</button>' +
-        '<button type="button" class="vcs-tab" data-vcs-tab="bonus">🧾 연말정산 · 청약 84점</button>' +
+        '<button type="button" class="vcs-tab active" data-vcs-tab="tax3">3대 세금 · A4 PDF</button>' +
+        '<button type="button" class="vcs-tab" data-vcs-tab="dsr">DSR 한도 · 청약 마진</button>' +
+        '<button type="button" class="vcs-tab" data-vcs-tab="rent">전세 vs 월세</button>' +
+        '<button type="button" class="vcs-tab" data-vcs-tab="bonus">연말정산 · 청약 84점</button>' +
       '</div>' +
       '<div class="vcs-pane active" id="vcs-pane-tax3"></div>' +
       '<div class="vcs-pane" id="vcs-pane-dsr"></div>' +
+      '<div class="vcs-pane" id="vcs-pane-rent"></div>' +
       '<div class="vcs-pane" id="vcs-pane-bonus"></div>';
 
     simSlide.insertBefore(wrap, simSlide.firstChild);
@@ -252,8 +344,10 @@
     }
 
     var paneDsr = wrap.querySelector('#vcs-pane-dsr');
+    var paneRent = wrap.querySelector('#vcs-pane-rent');
     var paneBonus = wrap.querySelector('#vcs-pane-bonus');
     renderDsrPane(paneDsr);
+    renderRentPane(paneRent);
     renderBonusPane(paneBonus);
 
     function openTab(tabId) {
@@ -264,18 +358,22 @@
       wrap.querySelectorAll('.vcs-pane').forEach(function (p) {
         p.classList.toggle('active', p.id === 'vcs-pane-' + tabId);
       });
+      if (typeof window.renderValusSubnav === 'function' && document.body && document.body.getAttribute('data-active-view') === 'calc') {
+        window.renderValusSubnav('calc', tabId);
+      }
     }
 
     wrap.querySelectorAll('.vcs-tab').forEach(function (b) {
       b.onclick = function () { openTab(b.dataset.vcsTab); };
     });
 
-    // 레거시 jumpToSimulator('dsr'|'margin'|'tax'|'cheongyak'|'tradeup') 호출 자동 연결
+    // 레거시 jumpToSimulator('dsr'|'margin'|'rent'|'tax'|'cheongyak'|'tradeup') 호출 자동 연결
     var origJump = window.jumpToSimulator;
     window.jumpToSimulator = function (tool) {
       if (typeof window.jumpToCategory === 'function') window.jumpToCategory('calc');
       if (tool === 'dsr' || tool === 'margin') openTab('dsr');
-      else if (tool === 'tax' || tool === 'cheongyak') openTab('bonus');
+      else if (tool === 'rent') openTab('rent');
+      else if (tool === 'tax' || tool === 'cheongyak' || tool === 'bonus') openTab('bonus');
       else openTab('tax3');
       if (typeof origJump === 'function') {
         try { /* 상태만 동기화하고 레거시 스크롤 간섭 차단 */ } catch (e) {}

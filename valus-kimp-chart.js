@@ -568,8 +568,63 @@
       hoverIdx: null,
       customKrw: {},
       customUsd: {},
-      customFx: null
+      customFx: null,
+      liveMode: false,
+      candleCache: {},
+      candleFetching: {}
     };
+
+    function candleCacheKey() {
+      return state.asset + '_' + state.timeframe + '_' + state.currency;
+    }
+
+    function applyLiveFeedSnapshot(snap) {
+      if (!snap) return;
+      if (snap.fx && isFinite(Number(snap.fx.usdKrw)) && Number(snap.fx.usdKrw) > 500) {
+        state.usdKrw = Number(snap.fx.usdKrw);
+      }
+      if (snap.crypto) {
+        ['BTC', 'ETH', 'SOL', 'XRP'].forEach(function (sym) {
+          var live = snap.crypto[sym];
+          if (!live || !state.assets[sym]) return;
+          if (isFinite(Number(live.krw)) && Number(live.krw) > 0) state.assets[sym].krwPrice = Number(live.krw);
+          if (isFinite(Number(live.usd)) && Number(live.usd) > 0) state.assets[sym].usdPrice = Number(live.usd);
+          if (isFinite(Number(live.chgKrw)) && live.chgKrw !== 0) state.assets[sym].change24h = Number(live.chgKrw);
+          else if (isFinite(Number(live.chgUsd)) && live.chgUsd !== 0) state.assets[sym].change24h = Number(live.chgUsd);
+        });
+      }
+      if (snap.fng && snap.fng.value != null && isFinite(Number(snap.fng.value))) {
+        state.btcFng = Number(snap.fng.value);
+      }
+      if (snap.liveActive && snap.lastSyncKst) {
+        state.liveMode = true;
+        state.updatedAt = '업비트·바이낸스 실시간 (' + snap.lastSyncKst + ' KST)';
+      }
+    }
+
+    function ensureLiveCandles() {
+      if (!root.ValusLiveFeed || typeof root.ValusLiveFeed.fetchLiveCandles !== 'function') return;
+      var key = candleCacheKey();
+      var cached = state.candleCache[key];
+      if (cached && (Date.now() - cached.ts < 30000)) return;
+      if (state.candleFetching[key]) return;
+      state.candleFetching[key] = true;
+      var sym = state.asset;
+      var tf = state.timeframe;
+      var cur = state.currency;
+      root.ValusLiveFeed.fetchLiveCandles(sym, tf, cur)
+        .then(function (rows) {
+          if (Array.isArray(rows) && rows.length >= 4) {
+            state.candleCache[key] = { ts: Date.now(), rows: rows };
+            state.liveMode = true;
+            if (state.asset === sym && state.timeframe === tf && state.currency === cur) {
+              render();
+            }
+          }
+        })
+        .catch(function () {})
+        .finally(function () { state.candleFetching[key] = false; });
+    }
 
     function getActiveAsset() {
       var base = state.assets[state.asset] || state.assets.BTC;
@@ -586,7 +641,17 @@
       var a = getActiveAsset();
       var fx = getActiveFx();
       var kimp = computeKimp(a.krwPrice, a.usdPrice, fx);
-      var candles = buildCandles(a, state.timeframe, state.currency, fx, state.btc12m);
+      var cKey = candleCacheKey();
+      var cachedCandles = state.candleCache[cKey] && Array.isArray(state.candleCache[cKey].rows) ? state.candleCache[cKey].rows : null;
+      var candles = cachedCandles ? cachedCandles.slice() : buildCandles(a, state.timeframe, state.currency, fx, state.btc12m);
+      if (cachedCandles && candles.length) {
+        var liveClose = state.currency === 'KRW' ? a.krwPrice : a.usdPrice;
+        var lastC = Object.assign({}, candles[candles.length - 1]);
+        lastC.close = liveClose;
+        lastC.high = Math.max(lastC.high, liveClose);
+        lastC.low = Math.min(lastC.low, liveClose);
+        candles[candles.length - 1] = lastC;
+      }
       var chart = renderChartSvg(candles, state);
       var ac = chart.activeCandle;
       var chgPct = ac && ac.open > 0 ? ((ac.close - ac.open) / ac.open) * 100 : 0;
@@ -606,7 +671,7 @@
           '<section class="vkc-card" aria-label="업비트 김치프리미엄 및 트레이딩뷰형 차트">' +
             '<div class="vkc-head">' +
               '<div class="vkc-title-wrap">' +
-                '<span class="vkc-kicker">UPBIT KIMP × TRADINGVIEW CHART · v48.0</span>' +
+                '<span class="vkc-kicker">' + (state.liveMode ? '● LIVE UPBIT × BINANCE REAL-TIME' : 'UPBIT KIMP × TRADINGVIEW CHART') + '</span>' +
                 '<h3 class="vkc-title">' + escHtml(a.name) + ' (' + escHtml(a.symbol) + ') 김치프리미엄 · 캔들 차트</h3>' +
                 '<p class="vkc-subline">기준: ' + escHtml(state.updatedAt) + ' · 원/달러 ' + escHtml(fx.toFixed(1)) + '원 · 공포탐욕 ' + escHtml(state.btcFng) + '</p>' +
               '</div>' +
@@ -708,7 +773,7 @@
                 '<a class="vkc-ext-link" href="https://www.binance.com/en/trade/' + encodeURIComponent(a.binanceSymbol) + '" target="_blank" rel="noopener noreferrer">해외 시세 대조 ↗</a>' +
               '</div>' +
             '</div>' +
-            '<p class="vkc-disclaimer">※ 본 화면의 김치프리미엄·캔들·기술 지표는 밸루스 랩 공개 스냅샷(macro_pulse.json)과 사용자 입력값 기반의 로컬 참고 시각화이며, 특정 가상자산의 매수·매도를 권유하지 않습니다.</p>' +
+            '<p class="vkc-disclaimer">※ 본 화면의 김치프리미엄·캔들·기술 지표는 업비트·바이낸스·공개 환율 실시간 피드(' + escHtml(state.updatedAt) + ') 기반 참고 시각화이며, 특정 가상자산의 매수·매도를 권유하지 않습니다.</p>' +
           '</section>' +
         '</div>';
 
@@ -723,7 +788,11 @@
       if (assetSym && state.assets[assetSym]) {
         state.asset = assetSym;
         state.hoverIdx = null;
+        if (typeof root.renderValusSubnav === 'function' && document.body && document.body.getAttribute('data-active-view') === 'macro') {
+          root.renderValusSubnav('btc', assetSym);
+        }
         render();
+        ensureLiveCandles();
         return;
       }
 
@@ -732,6 +801,7 @@
         state.timeframe = tf;
         state.hoverIdx = null;
         render();
+        ensureLiveCandles();
         return;
       }
 
@@ -739,6 +809,7 @@
       if (cur) {
         state.currency = cur;
         render();
+        ensureLiveCandles();
         return;
       }
 
@@ -796,7 +867,19 @@
     el.addEventListener('pointerdown', onPointerMove);
     el.addEventListener('mouseover', onPointerMove);
 
+    function onLiveUpdated(ev) {
+      if (ev && ev.detail) {
+        applyLiveFeedSnapshot(ev.detail);
+        render();
+      }
+    }
+    root.addEventListener('valus:live-updated', onLiveUpdated);
+    if (root.ValusLiveFeed && typeof root.ValusLiveFeed.getSnapshot === 'function') {
+      applyLiveFeedSnapshot(root.ValusLiveFeed.getSnapshot());
+    }
+
     render();
+    ensureLiveCandles();
 
     // 동일 출처 macro_pulse.json 자동 동기화 (CSP connect-src 'self' 100% 준수)
     if (typeof fetch === 'function' && !opts.skipFetch) {
@@ -837,7 +920,16 @@
     var handle = {
       el: el,
       refresh: render,
+      selectAsset: function (sym) {
+        var s = String(sym || '').toUpperCase();
+        if (!state.assets[s]) return;
+        state.asset = s;
+        state.hoverIdx = null;
+        render();
+        ensureLiveCandles();
+      },
       destroy: function () {
+        root.removeEventListener('valus:live-updated', onLiveUpdated);
         el.removeEventListener('click', onClick);
         el.removeEventListener('change', onInput);
         el.removeEventListener('pointerdown', onPointerMove);
@@ -858,8 +950,11 @@
   }
 
   root.ValusKimpChart = {
-    version: '48.0',
+    version: '70.0',
     mount: mount,
+    selectAsset: function (sym) {
+      instances.forEach(function (h) { if (h && h.selectAsset) h.selectAsset(sym); });
+    },
     escHtml: escHtml,
     computeKimp: computeKimp,
     computeSMA: computeSMA,

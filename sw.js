@@ -1,6 +1,6 @@
 // VALUS 슈퍼앱 PWA 서비스 워커 v5 (보안 하드닝: 민감 경로·암호화 볼트·외부 오리진 캐시 원천 차단)
-const SHELL_CACHE = 'valus-shell-v69';
-const DATA_CACHE = 'valus-data-v69';
+const SHELL_CACHE = 'valus-shell-v70';
+const DATA_CACHE = 'valus-data-v70';
 
 const CORE_SHELL_ASSETS = [
   './',
@@ -16,6 +16,7 @@ const CORE_SHELL_ASSETS = [
 const DATA_JSON_FILES = [
   'briefings.json',
   'macro_pulse.json',
+  'market_quotes.json',
   'real_trades.json',
   'subway_lines.json',
   'apartments_kr.json',

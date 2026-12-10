@@ -2,7 +2,7 @@
 
 > 2026 수도권 내집마련 스트레스 DSR 3단계, 갈아타기 취득세·부대비용, 전세 vs 월세 기회비용, 직장인 연말정산·연금저축·IRP·ISA 절세 환급액을 100% 브라우저 로컬(서버 미전송·무료 0원)로 계산하는 금융 시뮬레이터 및 부동산 정책·철도 리서치 허브입니다.
 
-- 최종 업데이트: 2026-12-09
+- 최종 업데이트: 2026-12-10
 - 공식 URL: https://suw0ne.github.io/valus-lab/
 - VALUS PRO 구독 포털(청약 안전마진 볼트·위클리 브리핑·마스터 엑셀 DB): https://suw0ne.github.io/valus-lab/pro/
 - 리서치 브리핑 아카이브(59편): https://suw0ne.github.io/valus-lab/briefings/
