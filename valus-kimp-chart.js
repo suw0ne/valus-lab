@@ -666,6 +666,22 @@
         return '<button type="button" class="vkc-asset-btn' + (state.asset === sym ? ' is-active' : '') + '" data-vkc-asset="' + escHtml(sym) + '">' + escHtml(it.name) + ' ' + escHtml(sym) + '</button>';
       }).join('');
 
+      var scannerRows = Object.keys(state.assets).map(function (sym) {
+        var it = state.assets[sym];
+        var kr = state.customKrw[sym] != null ? state.customKrw[sym] : it.krwPrice;
+        var us = state.customUsd[sym] != null ? state.customUsd[sym] : it.usdPrice;
+        var km = computeKimp(kr, us, fx);
+        var chg = Number(it.change24h || 0);
+        var isSel = state.asset === sym;
+        return '<button type="button" data-vkc-asset="' + escHtml(sym) + '" style="display:grid;grid-template-columns:1.1fr 1.2fr 1.1fr 0.85fr 0.9fr;align-items:center;gap:6px;width:100%;padding:9px 12px;border:1px solid ' + (isSel ? '#2563eb' : '#e5e8eb') + ';border-radius:10px;background:' + (isSel ? '#eff6ff' : '#ffffff') + ';cursor:pointer;font-family:inherit;text-align:right;font-variant-numeric:tabular-nums;">' +
+          '<span style="text-align:left;font-weight:900;font-size:0.82rem;color:#111827;">' + escHtml(it.name) + ' <span style="color:#6b7684;font-weight:700;font-size:0.74rem;">' + escHtml(sym) + '</span></span>' +
+          '<span style="font-weight:800;font-size:0.82rem;color:#111827;">' + escHtml(formatKrw(kr)) + '</span>' +
+          '<span style="font-weight:700;font-size:0.78rem;color:#475569;">' + escHtml(formatUsd(us)) + '</span>' +
+          '<span style="font-weight:800;font-size:0.78rem;color:' + (chg >= 0 ? '#e11d48' : '#2563eb') + ';">' + escHtml((chg >= 0 ? '+' : '') + chg.toFixed(2) + '%') + '</span>' +
+          '<span style="font-weight:900;font-size:0.8rem;color:' + (km.kimpPct >= 3.5 ? '#dc2626' : (km.kimpPct < 0 ? '#2563eb' : '#059669')) + ';">' + escHtml((km.kimpPct >= 0 ? '+' : '') + km.kimpPct.toFixed(2) + '%') + '</span>' +
+        '</button>';
+      }).join('');
+
       var html =
         '<div class="vkc-root">' +
           '<section class="vkc-card" aria-label="업비트 김치프리미엄 및 트레이딩뷰형 차트">' +
@@ -736,8 +752,17 @@
               '</div>' +
             '</div>' +
 
+            '<div class="vkc-scanner" aria-label="4대 코인 실시간 김프 스캐너" style="display:flex;flex-direction:column;gap:6px;margin:12px 0 14px;">' +
+              '<div style="display:grid;grid-template-columns:1.1fr 1.2fr 1.1fr 0.85fr 0.9fr;gap:6px;padding:0 12px;font-size:0.7rem;font-weight:800;color:#64748b;text-align:right;">' +
+                '<span style="text-align:left;">실시간 4대 코인 스캐너</span><span>업비트 (KRW)</span><span>바이낸스 (USD)</span><span>24H</span><span>실시간 김프</span>' +
+              '</div>' +
+              scannerRows +
+            '</div>' +
+
             '<div class="vkc-tv-toolbar">' +
               '<div class="vkc-btn-group" role="group" aria-label="차트 기간 및 통화">' +
+                '<button type="button" class="vkc-chip' + (state.timeframe === '1H' ? ' is-active' : '') + '" data-vkc-tf="1H">1시간</button>' +
+                '<button type="button" class="vkc-chip' + (state.timeframe === '4H' ? ' is-active' : '') + '" data-vkc-tf="4H">4시간</button>' +
                 '<button type="button" class="vkc-chip' + (state.timeframe === '1D' ? ' is-active' : '') + '" data-vkc-tf="1D">일봉(1D)</button>' +
                 '<button type="button" class="vkc-chip' + (state.timeframe === '1W' ? ' is-active' : '') + '" data-vkc-tf="1W">주봉(1W)</button>' +
                 '<button type="button" class="vkc-chip' + (state.timeframe === '12M' ? ' is-active' : '') + '" data-vkc-tf="12M">월봉(12M)</button>' +

@@ -91,6 +91,13 @@
     zonesOn: false,
     ptype: 'all', // all | apt | offi | bunyang | villa
     mapAreaScale: 1.0, // 0.76(25평) | 1.0(34평) | 1.32(45평)
+    budgetOnly: false,
+    budgetMaxUk: (function () {
+      try {
+        var v = parseFloat(localStorage.getItem('valus_my_budget_uk'));
+        return isFinite(v) && v >= 2 ? v : 10.0;
+      } catch (e) { return 10.0; }
+    })(),
     pickedListingIdx: -1,
     mode: 'sale', // sale | jeonse | pyeong | gap | chg
     sortBy: 'popular', // popular | price | units | gap | listings
@@ -162,7 +169,8 @@
       if (state.filter !== 'all') {
         if (!Array.isArray(a.tags) || a.tags.indexOf(state.filter) === -1) return false;
       }
-      var p = Number(a.price_uk) || 0;
+      var p = (Number(a.price_uk) || 0) * (state.mapAreaScale || 1.0);
+      if (state.budgetOnly && state.budgetMaxUk > 0 && p > state.budgetMaxUk) return false;
       if (state.priceRange === 'u10' && p > 10) return false;
       if (state.priceRange === '10_20' && (p <= 10 || p > 20)) return false;
       if (state.priceRange === '20_30' && (p <= 20 || p > 30)) return false;
@@ -1363,6 +1371,7 @@
         '<button type="button" class="vhn-cond-btn is-active" id="vhn-dd-mode">매매 ▾</button>' +
         '<button type="button" class="vhn-cond-btn" id="vhn-dd-price">가격 전체 ▾</button>' +
         '<button type="button" class="vhn-cond-btn" id="vhn-dd-area">34평(84㎡) ▾</button>' +
+        '<button type="button" class="vhn-cond-btn" id="vhn-dd-budget" title="DSR 내 예산 이하 아파트만 필터">내 예산 ' + state.budgetMaxUk.toFixed(1).replace(/\.0$/, '') + '억↓</button>' +
         '<button type="button" class="vhn-cond-btn" id="vhn-dd-cond">조건 ▾</button>' +
         '<button type="button" class="vhn-cond-reset" id="vhn-cond-reset" hidden>초기화</button>' +
         '<span class="vhn-count-badge" id="vhn-visible-count">501</span>' +
@@ -1475,7 +1484,26 @@
     var btnPrice = hud.querySelector('#vhn-dd-price');
     var btnArea = hud.querySelector('#vhn-dd-area');
     var btnCond = hud.querySelector('#vhn-dd-cond');
+    var btnBudget = hud.querySelector('#vhn-dd-budget');
     var btnReset = hud.querySelector('#vhn-cond-reset');
+
+    if (btnBudget) {
+      btnBudget.addEventListener('click', function () {
+        state.budgetOnly = !state.budgetOnly;
+        syncCondBar();
+        renderViewportMarkers();
+      });
+    }
+
+    window.addEventListener('valus:budget-updated', function (ev) {
+      var uk = ev && ev.detail && Number(ev.detail.budgetUk);
+      if (isFinite(uk) && uk >= 2) {
+        state.budgetMaxUk = uk;
+        if (ev.detail.enable) state.budgetOnly = true;
+        syncCondBar();
+        renderViewportMarkers();
+      }
+    });
 
     function syncCondBar() {
       if (btnRegion) btnRegion.textContent = '📍 ' + state.regionJump + ' ▾';
@@ -1484,6 +1512,11 @@
 
       btnPrice.textContent = (PRICE_LABELS[state.priceRange] || '가격 전체') + ' ▾';
       btnPrice.classList.toggle('is-active', state.priceRange !== 'all');
+
+      if (btnBudget) {
+        btnBudget.textContent = '내 예산 ' + state.budgetMaxUk.toFixed(1).replace(/\.0$/, '') + '억↓';
+        btnBudget.classList.toggle('is-active', Boolean(state.budgetOnly));
+      }
 
       if (btnArea) {
         var ak = String(state.mapAreaScale || 1);
@@ -2006,6 +2039,16 @@
     closeApt: closeAptDetail,
     syncLayer: syncLayerState,
     setMode: function (m) { state.mode = m; renderViewportMarkers(); },
+    setBudgetFilter: function (uk, enable) {
+      if (isFinite(Number(uk)) && Number(uk) >= 2) state.budgetMaxUk = Number(uk);
+      state.budgetOnly = enable !== false;
+      var btnB = document.getElementById('vhn-dd-budget');
+      if (btnB) {
+        btnB.textContent = '내 예산 ' + state.budgetMaxUk.toFixed(1).replace(/\.0$/, '') + '억↓';
+        btnB.classList.toggle('is-active', Boolean(state.budgetOnly));
+      }
+      renderViewportMarkers();
+    },
     toggleAcademy: toggleAcademyOverlay,
     getCount: function () { return state.apts.length; }
   };

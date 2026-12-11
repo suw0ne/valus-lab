@@ -234,8 +234,17 @@
     var goMapBtn = box.querySelector('#vt-wiz-go-map');
     if (goMapBtn) {
       goMapBtn.onclick = function () {
+        var r = calcSafeBuyPower(state.wizIncome, state.wizCash, state.wizDebt);
+        var uk = Math.max(2, Math.round((r.safeMaxPrice / 10000) * 10) / 10);
+        try { localStorage.setItem('valus_my_budget_uk', String(uk)); } catch (e) {}
         closeWizard();
         if (typeof window.jumpToCategory === 'function') window.jumpToCategory('map');
+        setTimeout(function () {
+          try { window.dispatchEvent(new CustomEvent('valus:budget-updated', { detail: { budgetUk: uk, enable: true } })); } catch (e) {}
+          if (window.ValusHogangnonoAll && window.ValusHogangnonoAll.setBudgetFilter) {
+            window.ValusHogangnonoAll.setBudgetFilter(uk, true);
+          }
+        }, 260);
       };
     }
   }

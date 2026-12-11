@@ -276,15 +276,21 @@
     var cur = String(currency || 'KRW').toUpperCase();
 
     if (cur === 'KRW') {
-      var upPath = tf === '1D' ? 'days' : (tf === '1W' ? 'weeks' : 'months');
-      var cnt = tf === '1D' ? 36 : (tf === '1W' ? 28 : 12);
+      var upPath = tf === '1H' ? 'minutes/60'
+        : (tf === '4H' ? 'minutes/240'
+        : (tf === '1D' ? 'days' : (tf === '1W' ? 'weeks' : 'months')));
+      var cnt = (tf === '1H' || tf === '4H' || tf === '1D') ? 36 : (tf === '1W' ? 28 : 12);
       var url = 'https://api.upbit.com/v1/candles/' + upPath + '?market=KRW-' + encodeURIComponent(sym) + '&count=' + cnt;
       return safeFetchJson(url, 7000).then(function (rows) {
         if (!Array.isArray(rows) || rows.length < 4) return null;
         // 업비트는 최신→과거 순 반환이므로 역순 정렬
         return rows.slice().reverse().map(function (r) {
           var dt = String(r.candle_date_time_kst || '');
-          var lbl = tf === '12M' ? dt.slice(0, 7) : (dt.slice(5, 7).replace(/^0/, '') + '/' + dt.slice(8, 10).replace(/^0/, ''));
+          var lbl = tf === '12M'
+            ? dt.slice(0, 7)
+            : ((tf === '1H' || tf === '4H')
+              ? (dt.slice(8, 10).replace(/^0/, '') + '일 ' + dt.slice(11, 13) + 'h')
+              : (dt.slice(5, 7).replace(/^0/, '') + '/' + dt.slice(8, 10).replace(/^0/, '')));
           return {
             label: lbl,
             open: Number(r.opening_price),
@@ -296,8 +302,8 @@
         });
       });
     } else {
-      var bnInt = tf === '1D' ? '1d' : (tf === '1W' ? '1w' : '1M');
-      var lim = tf === '1D' ? 36 : (tf === '1W' ? 28 : 12);
+      var bnInt = tf === '1H' ? '1h' : (tf === '4H' ? '4h' : (tf === '1D' ? '1d' : (tf === '1W' ? '1w' : '1M')));
+      var lim = (tf === '1H' || tf === '4H' || tf === '1D') ? 36 : (tf === '1W' ? 28 : 12);
       var bUrl = 'https://api.binance.com/api/v3/klines?symbol=' + encodeURIComponent(sym) + 'USDT&interval=' + bnInt + '&limit=' + lim;
       return safeFetchJson(bUrl, 7000).then(function (rows) {
         if (!Array.isArray(rows) || rows.length < 4) return null;
@@ -305,7 +311,9 @@
           var d = new Date(Number(r[0]) + 9 * 3600 * 1000);
           var lbl = tf === '12M'
             ? (d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0'))
-            : ((d.getUTCMonth() + 1) + '/' + d.getUTCDate());
+            : ((tf === '1H' || tf === '4H')
+              ? (d.getUTCDate() + '일 ' + String(d.getUTCHours()).padStart(2, '0') + 'h')
+              : ((d.getUTCMonth() + 1) + '/' + d.getUTCDate()));
           return {
             label: lbl,
             open: Number(r[1]),

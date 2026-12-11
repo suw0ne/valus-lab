@@ -379,8 +379,22 @@
     }
   ];
 
+  var STAR_KEY = 'valus_sec_stars_v1';
+  function loadStars() {
+    try {
+      var raw = localStorage.getItem(STAR_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function saveStars(arr) {
+    try { localStorage.setItem(STAR_KEY, JSON.stringify(arr)); } catch (e) {}
+  }
+
   var state = {
-    tab: 'kr', // 'kr' | 'us' | 'bond' | 'all'
+    tab: 'kr', // 'kr' | 'us' | 'bond' | 'star' | 'all'
+    sortBy: 'default', // 'default' | 'chg' | 'div'
+    stars: loadStars(),
     query: '',
     showKrwForUs: true,
     usdKrw: 1325.5,
@@ -525,40 +539,69 @@
 
     var q = state.query.trim().toLowerCase();
     var filtered = ASSETS.filter(function (a) {
-      if (state.tab !== 'all' && a.cat !== state.tab) return false;
+      if (state.tab === 'star') {
+        if (state.stars.indexOf(a.id) === -1) return false;
+      } else if (state.tab !== 'all' && a.cat !== state.tab) {
+        return false;
+      }
       if (!q) return true;
       var hay = (a.name + ' ' + a.ticker + ' ' + a.oneliner).toLowerCase();
       return hay.indexOf(q) !== -1;
     });
 
+    if (state.sortBy === 'chg') {
+      filtered = filtered.slice().sort(function (a, b) { return (b.chgPct || 0) - (a.chgPct || 0); });
+    } else if (state.sortBy === 'div') {
+      filtered = filtered.slice().sort(function (a, b) { return (b.divPct || 0) - (a.divPct || 0); });
+    }
+
     var tabs = [
-      { id: 'kr', label: '🇰🇷 한국주식·ETF' },
-      { id: 'us', label: '🇺🇸 미국주식·ETF' },
-      { id: 'bond', label: '🏛️ 채권·파킹금리' },
+      { id: 'kr', label: '한국주식·ETF' },
+      { id: 'us', label: '미국주식·ETF' },
+      { id: 'bond', label: '채권·파킹금리' },
+      { id: 'star', label: '★ 관심 (' + state.stars.length + ')' },
       { id: 'all', label: '전체 (' + ASSETS.length + ')' }
     ];
+
+    var starSummaryHtml = '';
+    if (state.stars.length > 0) {
+      var starredAssets = ASSETS.filter(function (x) { return state.stars.indexOf(x.id) !== -1; });
+      if (starredAssets.length) {
+        var avgDiv = starredAssets.reduce(function (s, x) { return s + (Number(x.divPct) || 0); }, 0) / starredAssets.length;
+        var netYrMan = Math.round(10000 * (avgDiv / 100) * 0.846);
+        var netMoMan = (netYrMan / 12).toFixed(1);
+        starSummaryHtml = '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;margin-bottom:10px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;font-size:0.78rem;font-weight:700;color:#1e3a8a;font-variant-numeric:tabular-nums;">' +
+          '<span>★ 내 관심 포트폴리오 (' + starredAssets.length + '종목) 평균 배당·금리 <strong>연 ' + avgDiv.toFixed(2) + '%</strong></span>' +
+          '<span>1억 균등 분산 시 세후 월 약 <strong>' + netMoMan + '만원</strong> (연 ' + netYrMan.toLocaleString('ko-KR') + '만원)</span>' +
+        '</div>';
+      }
+    }
 
     var rowsHtml = filtered.map(function (a, idx) {
       var up = a.chgPct >= 0;
       var chgTxt = (up ? '+' : '') + a.chgPct.toFixed(2) + '%';
       var subMetric = a.isBond ? ('수익률 ' + a.divPct.toFixed(2) + '%') : chgTxt;
-      return '<button type="button" class="vts-row" data-vts-id="' + esc(a.id) + '">' +
-        '<div class="vts-row-left">' +
-          '<span class="vts-rank">' + (idx + 1) + '</span>' +
-          '<span class="vts-logo" style="background:' + esc(a.color) + ';">' + esc(a.logo) + '</span>' +
-          '<div class="vts-info">' +
-            '<div class="vts-name-line"><span class="vts-name">' + esc(a.name) + '</span><span class="vts-ticker">' + esc(a.ticker) + '</span></div>' +
-            '<div class="vts-oneliner">' + esc(a.oneliner) + '</div>' +
+      var isStar = state.stars.indexOf(a.id) !== -1;
+      return '<div class="vts-row-wrap" style="display:flex;align-items:center;gap:4px;border-bottom:1px solid #f2f4f6;">' +
+        '<button type="button" class="vts-star-btn" data-vts-star="' + esc(a.id) + '" aria-label="관심종목 저장 ' + esc(a.name) + '" style="flex-shrink:0;appearance:none;border:0;background:transparent;width:32px;height:36px;display:grid;place-items:center;font-size:1.1rem;cursor:pointer;color:' + (isStar ? '#f59e0b' : '#94a3b8') + ';line-height:1;">' + (isStar ? '★' : '☆') + '</button>' +
+        '<button type="button" class="vts-row" data-vts-id="' + esc(a.id) + '" style="flex:1 1 0%;min-width:0;border-bottom:0;padding-left:4px;">' +
+          '<div class="vts-row-left">' +
+            '<span class="vts-rank">' + (idx + 1) + '</span>' +
+            '<span class="vts-logo" style="background:' + esc(a.color) + ';">' + esc(a.logo) + '</span>' +
+            '<div class="vts-info">' +
+              '<div class="vts-name-line"><span class="vts-name">' + esc(a.name) + '</span><span class="vts-ticker">' + esc(a.ticker) + '</span></div>' +
+              '<div class="vts-oneliner">' + esc(a.oneliner) + '</div>' +
+            '</div>' +
           '</div>' +
-        '</div>' +
-        '<div class="vts-row-right">' +
-          buildMiniSparkSvg(a.series['1M'], up) +
-          '<div class="vts-price-col">' +
-            '<div class="vts-price">' + esc(formatAssetPrice(a)) + '</div>' +
-            '<span class="vts-chg ' + (up ? 'up' : 'dn') + '">' + esc(subMetric) + '</span>' +
+          '<div class="vts-row-right">' +
+            buildMiniSparkSvg(a.series['1M'], up) +
+            '<div class="vts-price-col">' +
+              '<div class="vts-price">' + esc(formatAssetPrice(a)) + '</div>' +
+              '<span class="vts-chg ' + (up ? 'up' : 'dn') + '">' + esc(subMetric) + '</span>' +
+            '</div>' +
           '</div>' +
-        '</div>' +
-      '</button>';
+        '</button>' +
+      '</div>';
     }).join('');
 
     var idxOrder = ['idx_kospi', 'idx_kosdaq', 'idx_sp500', 'idx_nasdaq'];
@@ -603,6 +646,11 @@
           '</div>' +
           '<div class="vts-controls">' +
             '<input type="search" class="vts-search" id="vts-search-inp" placeholder="종목·ETF·채권 검색" value="' + esc(state.query) + '" />' +
+            '<select id="vts-sort-sel" aria-label="종목 정렬" style="height:36px;padding:0 10px;border:1px solid #d1d5db;border-radius:10px;background:#fff;font-size:0.78rem;font-weight:700;color:#334155;">' +
+              '<option value="default"' + (state.sortBy === 'default' ? ' selected' : '') + '>기본순</option>' +
+              '<option value="chg"' + (state.sortBy === 'chg' ? ' selected' : '') + '>등락률 높은순</option>' +
+              '<option value="div"' + (state.sortBy === 'div' ? ' selected' : '') + '>배당·금리 높은순</option>' +
+            '</select>' +
             '<button type="button" class="vts-cur-btn' + (state.showKrwForUs ? ' is-krw' : '') + '" id="vts-cur-toggle">' + (state.showKrwForUs ? '₩ 원화 보기' : '$ 달러 보기') + '</button>' +
           '</div>' +
         '</div>' +
@@ -611,7 +659,8 @@
             return '<button type="button" class="vts-tab' + (state.tab === t.id ? ' active' : '') + '" data-vts-tab="' + t.id + '">' + esc(t.label) + '</button>';
           }).join('') +
         '</div>' +
-        '<div class="vts-list">' + (rowsHtml || '<div style="padding:20px;text-align:center;font-size:0.82rem;color:#6b7684;">검색 결과가 없습니다.</div>') + '</div>' +
+        starSummaryHtml +
+        '<div class="vts-list">' + (rowsHtml || '<div style="padding:20px;text-align:center;font-size:0.82rem;color:#6b7684;">' + (state.tab === 'star' ? '종목 왼쪽 ☆ 버튼을 눌러 관심 포트폴리오를 담아보세요.' : '검색 결과가 없습니다.') + '</div>') + '</div>' +
         '<div class="vts-foot">※ 시세 기준: ' + esc(state.quotesUpdatedAt || '최신 종가') + ' · 실시간 환율 ' + Number(state.usdKrw).toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '원 · 미 국채 10Y ' + state.us10y.toFixed(2) + '% · 연준 ' + state.fedFunds.toFixed(2) + '%. 특정 종목 매수·매도 권유가 아닙니다.</div>' +
       '</section>';
 
@@ -642,14 +691,32 @@
         if (state.selected) renderDetailModal();
       };
     }
+    var sortSel = document.getElementById('vts-sort-sel');
+    if (sortSel) {
+      sortSel.onchange = function () { state.sortBy = sortSel.value; renderBoard(); };
+    }
     mount.querySelectorAll('[data-vts-tab]').forEach(function (b) {
       b.onclick = function () { state.tab = b.getAttribute('data-vts-tab'); renderBoard(); };
     });
+    mount.querySelectorAll('[data-vts-star]').forEach(function (sb) {
+      sb.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+        var id = sb.getAttribute('data-vts-star');
+        var idx = state.stars.indexOf(id);
+        if (idx === -1) state.stars.push(id);
+        else state.stars.splice(idx, 1);
+        saveStars(state.stars);
+        renderBoard();
+      });
+    });
     mount.querySelectorAll('[data-vts-id]').forEach(function (b) {
-      b.onclick = function () {
+      b.addEventListener('click', function (ev) {
+        if (ev.target && ev.target.closest && ev.target.closest('[data-vts-star]')) return;
         var found = ASSETS.find(function (x) { return x.id === b.getAttribute('data-vts-id'); });
         if (found) openDetailModal(found);
-      };
+      });
     });
   }
 

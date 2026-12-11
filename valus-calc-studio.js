@@ -54,6 +54,11 @@
     var fReal = (realR * Math.pow(1 + realR, n)) / (Math.pow(1 + realR, n) - 1);
     var monthlyPmt = Math.round(maxLoan * fReal);
     var safePrice = Math.round((state.cash + maxLoan) * 0.96);
+    try {
+      var uk = Math.max(2, Math.round((safePrice / 10000) * 10) / 10);
+      localStorage.setItem('valus_my_budget_uk', String(uk));
+      window.dispatchEvent(new CustomEvent('valus:budget-updated', { detail: { budgetUk: uk, enable: false } }));
+    } catch (e) {}
     return { maxLoan: maxLoan, monthlyPmt: monthlyPmt, safePrice: safePrice };
   }
 
