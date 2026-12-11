@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11 15:41 KST",
+  "updated_at": "2026-12-11 15:44 KST",
   "source": "Yahoo Finance 공개 시세(장중/직전 종가 기준)",
   "indices": {
     "idx_kospi": {
@@ -52,7 +52,7 @@
           5067.69
         ]
       },
-      "market_time": 1796970040,
+      "market_time": 1796970230,
       "name": "코스피",
       "symbol": "^KS11"
     },
@@ -106,7 +106,7 @@
           708.17
         ]
       },
-      "market_time": 1796970060,
+      "market_time": 1796970230,
       "name": "코스닥",
       "symbol": "^KQ11"
     },

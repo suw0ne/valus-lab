@@ -1808,6 +1808,43 @@
     });
   }
 
+  function mountRegionJumpBar() {
+    var topBar = document.querySelector('#slide-map .hgn-sidebar-top');
+    if (!topBar || document.getElementById('vhn-region-jump-bar')) return;
+    var regions = [
+      { id: 'gangnam', label: '강남·서초', lat: 37.5015, lng: 127.0185, z: 12.5 },
+      { id: 'mayong', label: '마용성', lat: 37.5485, lng: 126.9885, z: 12.4 },
+      { id: 'bundang', label: '분당·판교', lat: 37.3826, lng: 127.1188, z: 12.2 },
+      { id: 'suwon', label: '수원·용인', lat: 37.2855, lng: 127.0585, z: 11.8 },
+      { id: 'incheon', label: '인천·송도', lat: 37.3925, lng: 126.6435, z: 11.8 },
+      { id: 'busan', label: '부산', lat: 35.1631, lng: 129.1385, z: 12.0 },
+      { id: 'daegu', label: '대구', lat: 35.8562, lng: 128.6315, z: 12.0 },
+      { id: 'daejeon', label: '대전·세종', lat: 36.4185, lng: 127.3265, z: 11.2 },
+      { id: 'gwangju', label: '광주', lat: 35.1595, lng: 126.8526, z: 12.0 },
+      { id: 'ulsan', label: '울산·제주', lat: 35.5384, lng: 129.3114, z: 11.6 }
+    ];
+    var bar = document.createElement('div');
+    bar.id = 'vhn-region-jump-bar';
+    bar.className = 'vhn-region-jump-bar';
+    bar.setAttribute('aria-label', '전국 10대 권역 빠른 이동');
+    bar.innerHTML = regions.map(function (r, idx) {
+      return '<button type="button" class="vhn-rjump-btn' + (idx === 0 ? ' is-on' : '') + '" data-rj-id="' + r.id + '">' + r.label + '</button>';
+    }).join('');
+    var ptypeBar = document.getElementById('vhn-ptype-bar');
+    if (ptypeBar && ptypeBar.nextSibling) topBar.insertBefore(bar, ptypeBar.nextSibling);
+    else topBar.appendChild(bar);
+    bar.querySelectorAll('[data-rj-id]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var found = regions.find(function (x) { return x.id === btn.dataset.rjId; });
+        if (!found || !state.map) return;
+        bar.querySelectorAll('[data-rj-id]').forEach(function (x) { x.classList.toggle('is-on', x === btn); });
+        var ddReg = document.getElementById('vhn-dd-region');
+        if (ddReg) ddReg.textContent = '📍 ' + found.label + ' ▾';
+        state.map.flyTo({ center: [found.lng, found.lat], zoom: found.z, duration: 550 });
+      });
+    });
+  }
+
   function toggleInfraOverlay(force) {
     state.infraOn = typeof force === 'boolean' ? force : !state.infraOn;
     state.infraMarkers.forEach(function (m) { m.remove(); });
@@ -1919,6 +1956,7 @@
         if (!data || !Array.isArray(data.apartments)) return;
         state.apts = data.apartments;
         mountPtypeBar();
+        mountRegionJumpBar();
         mountSidebarTicker();
         buildMapHud();
         mountProRightDock();

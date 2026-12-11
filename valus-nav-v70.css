@@ -283,6 +283,45 @@ body.map-studio-mode.has-subnav .vhn-right-toolbar {
   bottom: 36px !important;
 }
 
+/* v72.0: 지도 좌측 패널 상단 전국 10대 권역 1클릭 이동 바 */
+.vhn-region-jump-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 6px 0 2px;
+  margin-top: 4px;
+}
+.vhn-region-jump-bar::-webkit-scrollbar {
+  display: none;
+}
+.vhn-rjump-btn {
+  flex-shrink: 0;
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.vhn-rjump-btn:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+.vhn-rjump-btn.is-on {
+  background: #ffffff;
+  color: #4f46e5;
+  border-color: #ffffff;
+  font-weight: 900;
+}
+
 /* ── 홈 화면: 큰 카테고리 4대 워크스페이스 직관 진입 바 (군더더기 0) ── */
 .vtoss-cat-cards {
   display: grid;
