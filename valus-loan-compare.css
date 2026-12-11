@@ -1,0 +1,509 @@
+/* ==========================================================================
+   Valus Lab — 주담대 대환(갈아타기) 절약 & 스트레스 DSR 3단계 한도 비교기
+   Namespace: .vlc-* (완전 격리 · DESIGN.md OKLCH + HEX 폴백 · Anti-Slop)
+   ========================================================================== */
+
+.vlc-root {
+  --vlc-bg: #ffffff;
+  --vlc-surface: #f7f8fa;
+  --vlc-surface-2: #f1f3f6;
+  --vlc-border: #e5e8eb;
+  --vlc-border-strong: #d1d6db;
+  --vlc-ink: #191f28;
+  --vlc-ink-2: #4e5968;
+  --vlc-ink-3: #6b7684;
+  --vlc-primary: #3182f6;
+  --vlc-primary-soft: #eef5ff;
+  --vlc-safe: #12b76a;
+  --vlc-safe-soft: #ecfdf3;
+  --vlc-warn: #d97706;
+  --vlc-warn-soft: #fffbeb;
+  --vlc-danger: #f04452;
+  --vlc-danger-soft: #fff1f2;
+  --vlc-radius-lg: 16px;
+  --vlc-radius-md: 12px;
+  --vlc-radius-sm: 8px;
+
+  font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  color: var(--vlc-ink);
+  background: var(--vlc-bg);
+  border: 1px solid var(--vlc-border);
+  border-radius: var(--vlc-radius-lg);
+  padding: 20px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+@supports (color: oklch(0.5 0.1 250)) {
+  .vlc-root {
+    --vlc-bg: oklch(1 0 0);
+    --vlc-surface: oklch(0.978 0.003 255);
+    --vlc-surface-2: oklch(0.958 0.005 255);
+    --vlc-border: oklch(0.915 0.006 255);
+    --vlc-border-strong: oklch(0.86 0.009 255);
+    --vlc-ink: oklch(0.22 0.015 255);
+    --vlc-ink-2: oklch(0.43 0.018 255);
+    --vlc-ink-3: oklch(0.56 0.015 255);
+    --vlc-primary: oklch(0.61 0.19 255);
+    --vlc-primary-soft: oklch(0.96 0.025 255);
+    --vlc-safe: oklch(0.66 0.17 156);
+    --vlc-safe-soft: oklch(0.97 0.025 156);
+    --vlc-warn: oklch(0.66 0.16 70);
+    --vlc-warn-soft: oklch(0.98 0.03 85);
+    --vlc-danger: oklch(0.62 0.21 18);
+    --vlc-danger-soft: oklch(0.97 0.025 18);
+  }
+}
+
+.vlc-root *,
+.vlc-root *::before,
+.vlc-root *::after {
+  box-sizing: border-box;
+}
+
+.vlc-num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* 헤더 */
+.vlc-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--vlc-border);
+  margin-bottom: 16px;
+}
+
+.vlc-kicker {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--vlc-primary);
+  background: var(--vlc-primary-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.vlc-title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--vlc-ink);
+  word-break: keep-all;
+}
+
+.vlc-subtitle {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--vlc-ink-2);
+  word-break: keep-all;
+}
+
+.vlc-copy-btn {
+  appearance: none;
+  border: 1px solid var(--vlc-border-strong);
+  background: var(--vlc-bg);
+  color: var(--vlc-ink);
+  font-size: 13px;
+  font-weight: 700;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--vlc-radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.vlc-copy-btn.is-copied {
+  border-color: var(--vlc-safe);
+  background: var(--vlc-safe);
+  color: #ffffff;
+}
+
+/* 탭 스위치 */
+.vlc-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  background: var(--vlc-surface);
+  padding: 4px;
+  border-radius: var(--vlc-radius-md);
+  margin-bottom: 14px;
+}
+
+.vlc-tab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--vlc-ink-2);
+  font-size: 13px;
+  font-weight: 700;
+  min-height: 44px;
+  padding: 8px 6px;
+  border-radius: var(--vlc-radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.vlc-tab[aria-selected="true"] {
+  background: var(--vlc-bg);
+  color: var(--vlc-ink);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+/* 프리셋 */
+.vlc-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.vlc-preset-btn {
+  appearance: none;
+  border: 1px solid var(--vlc-border);
+  background: var(--vlc-surface);
+  color: var(--vlc-ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 11px;
+  min-height: 36px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.vlc-preset-btn[aria-pressed="true"] {
+  border-color: var(--vlc-primary);
+  background: var(--vlc-primary);
+  color: #ffffff;
+}
+
+.vlc-panel[hidden] {
+  display: none !important;
+}
+
+/* 2컬럼 그리드 */
+.vlc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.vlc-form {
+  background: var(--vlc-surface);
+  border: 1px solid var(--vlc-border);
+  border-radius: var(--vlc-radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.vlc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vlc-field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.vlc-field-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.vlc-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--vlc-ink);
+}
+
+.vlc-readout {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--vlc-primary);
+  white-space: nowrap;
+}
+
+.vlc-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.vlc-input {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid var(--vlc-border-strong);
+  border-radius: var(--vlc-radius-sm);
+  background: var(--vlc-bg);
+  color: var(--vlc-ink);
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  text-align: right;
+}
+
+.vlc-input:focus {
+  outline: 2px solid var(--vlc-primary);
+  outline-offset: 1px;
+  border-color: var(--vlc-primary);
+}
+
+.vlc-unit {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--vlc-ink-2);
+  white-space: nowrap;
+}
+
+.vlc-seg {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.vlc-seg-btn {
+  appearance: none;
+  border: 1px solid var(--vlc-border);
+  background: var(--vlc-bg);
+  color: var(--vlc-ink-2);
+  font-size: 12px;
+  font-weight: 700;
+  min-height: 42px;
+  padding: 6px 6px;
+  border-radius: var(--vlc-radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.vlc-seg-btn[aria-pressed="true"] {
+  border-color: var(--vlc-primary);
+  background: var(--vlc-primary-soft);
+  color: var(--vlc-primary);
+}
+
+.vlc-hint {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--vlc-ink-3);
+  word-break: keep-all;
+}
+
+/* 결과 박스 */
+.vlc-result {
+  background: var(--vlc-bg);
+  border: 1px solid var(--vlc-border);
+  border-radius: var(--vlc-radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.vlc-hero {
+  background: var(--vlc-surface);
+  border: 1px solid var(--vlc-border);
+  border-radius: var(--vlc-radius-md);
+  padding: 14px 16px;
+}
+
+.vlc-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vlc-hero-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--vlc-ink-3);
+}
+
+.vlc-badge {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.vlc-badge.is-safe {
+  background: var(--vlc-safe-soft);
+  color: var(--vlc-safe);
+}
+
+.vlc-badge.is-warn {
+  background: var(--vlc-warn-soft);
+  color: var(--vlc-warn);
+}
+
+.vlc-badge.is-danger {
+  background: var(--vlc-danger-soft);
+  color: var(--vlc-danger);
+}
+
+.vlc-hero-main {
+  margin: 6px 0 4px;
+  font-size: 25px;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--vlc-ink);
+}
+
+.vlc-hero-main.is-gain { color: var(--vlc-safe); }
+.vlc-hero-main.is-loss { color: var(--vlc-danger); }
+
+.vlc-hero-sub {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--vlc-ink-2);
+  word-break: keep-all;
+}
+
+/* 비교 가로 막대 */
+.vlc-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vlc-bar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vlc-bar-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--vlc-ink-2);
+}
+
+.vlc-bar-track {
+  width: 100%;
+  height: 10px;
+  background: var(--vlc-surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.vlc-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.vlc-bar-fill.is-old { background: #94a3b8; }
+.vlc-bar-fill.is-new { background: var(--vlc-primary); }
+.vlc-bar-fill.is-clean { background: var(--vlc-safe); }
+.vlc-bar-fill.is-cut { background: var(--vlc-danger); }
+
+/* 상세 리스트 */
+.vlc-rows {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--vlc-border);
+}
+
+.vlc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--vlc-border);
+}
+
+.vlc-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.vlc-row-k {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vlc-ink-2);
+}
+
+.vlc-row-v {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--vlc-ink);
+  white-space: nowrap;
+}
+
+.vlc-row-v.is-danger { color: var(--vlc-danger); }
+.vlc-row-v.is-safe { color: var(--vlc-safe); }
+
+/* 면책 고지 */
+.vlc-disclaimer {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: var(--vlc-radius-sm);
+  background: var(--vlc-surface);
+  border: 1px solid var(--vlc-border);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--vlc-ink-3);
+  word-break: keep-all;
+}
+
+@media (max-width: 720px) {
+  .vlc-root {
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  .vlc-title {
+    font-size: 18px;
+  }
+
+  .vlc-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .vlc-copy-btn {
+    width: 100%;
+  }
+
+  .vlc-tab {
+    font-size: 12px;
+    padding: 8px 4px;
+  }
+
+  .vlc-hero-main {
+    font-size: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vlc-bar-fill {
+    transition: none !important;
+  }
+}

@@ -54,11 +54,17 @@
   function recomputeKimp() {
     var fx = Number(store.fx.usdKrw) || 0;
     if (fx <= 0) return;
+    var bothLive = Boolean(store.sourcesOk.upbit && store.sourcesOk.binance);
     COINS.forEach(function (sym) {
       var c = store.crypto[sym];
-      if (c && c.krw > 0 && c.usd > 0) {
-        c.kimpPct = ((c.krw / (c.usd * fx)) - 1) * 100;
+      if (!c || c.krw <= 0 || c.usd <= 0) return;
+      if (!bothLive) {
+        c.kimpPct = null;
+        return;
       }
+      var raw = ((c.krw / (c.usd * fx)) - 1) * 100;
+      // 비정상 크로스 시세 튐(±25% 초과) 원천 차단
+      c.kimpPct = (isFinite(raw) && Math.abs(raw) <= 25) ? raw : null;
     });
   }
 
@@ -229,8 +235,12 @@
       elBtc.textContent = '$' + Math.round(store.crypto.BTC.usd).toLocaleString('en-US');
       if (elBtcSub) {
         var krwMan = Math.round(store.crypto.BTC.krw / 10000).toLocaleString('ko-KR');
-        var kimpSign = store.crypto.BTC.kimpPct >= 0 ? '+' : '';
-        elBtcSub.textContent = '업비트 ' + krwMan + '만원 · 김프 ' + kimpSign + store.crypto.BTC.kimpPct.toFixed(2) + '%';
+        if (store.crypto.BTC.kimpPct != null && isFinite(store.crypto.BTC.kimpPct)) {
+          var kimpSign = store.crypto.BTC.kimpPct >= 0 ? '+' : '';
+          elBtcSub.textContent = '업비트 ' + krwMan + '만원 · 김프 ' + kimpSign + store.crypto.BTC.kimpPct.toFixed(2) + '%';
+        } else {
+          elBtcSub.textContent = '업비트 ' + krwMan + '만원 · 시세 갱신중';
+        }
       }
     }
   }

@@ -57,7 +57,7 @@
   <link rel="stylesheet" href="./valus-superapp-leaders.css?v=451" />
   <link rel="stylesheet" href="./valus-hogangnono-all.css?v=690" />
   <link rel="stylesheet" href="./valus-proptech-parity.css?v=690" />
-  <link rel="stylesheet" href="./valus-toss-ux.css?v=700" />
+  <link rel="stylesheet" href="./valus-toss-ux.css?v=760" />
   <link rel="stylesheet" href="./valus-visitor-stats.css?v=690" />
   <link rel="stylesheet" href="./valus-nav-v70.css?v=720" />
   <link rel="stylesheet" href="./valus-intel-charts.css?v=150" media="print" onload="this.media='all'" />
@@ -71,6 +71,7 @@
   <link rel="stylesheet" href="./valus-kimp-chart.css?v=480" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="./valus-calc-studio.css?v=540" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="./valus-cheongyak-score.css?v=740" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="./valus-loan-compare.css?v=760" media="print" onload="this.media='all'" />
   <style>.slide:not(.view-active){content-visibility:auto;contain-intrinsic-size:0 700px;}</style>
   <script type="application/ld+json">
   {
@@ -8995,13 +8996,13 @@
 
         <a href="./pro/#pricing" class="home-pro-slim-banner" aria-label="VALUS PRO 자체 멤버십 안내">
           <span class="hps-left">
-            <span class="nf-n-box" aria-hidden="true">N</span>
+            <span class="nf-n-box" style="background:#111827;color:#f8d48b;" aria-hidden="true">V</span>
             <span>
               <strong class="hps-title">VALUS PRO · 자체 멤버십</strong>
               <span class="hps-sub">급지역전 리포트 · 15대 대장·12대 학군 · 청약 엑셀 4종 전체 해제</span>
             </span>
           </span>
-          <span class="hps-cta">구독 안내 ›</span>
+          <span class="hps-cta">멤버십 안내 ›</span>
         </a>
 
         <details class="methodology-details">
@@ -10153,6 +10154,7 @@
 
         <div id="valus-tax-report-mount" style="margin-top:26px;"></div>
         <div id="valus-cheongyak-score-mount" style="margin-top:26px;"></div>
+        <div id="valus-loan-compare-mount" style="margin-top:26px;"></div>
 
         <!-- 향후 Google AdSense / Kakao AdFit 심사 승인 후 활성화 전용 골든존 슬롯 (승인 전 0px 비노출) -->
         <aside class="ad-zone" data-ad-slot="valus-sim-bottom" hidden aria-label="스폰서 영역"></aside>
@@ -13438,6 +13440,7 @@
         items: [
           { key: 'tax3', label: '3대 세금·A4 PDF', act: function () { valusSubnavState.calcTab = 'tax3'; if (window.ValusCalcStudio && window.ValusCalcStudio.openTab) window.ValusCalcStudio.openTab('tax3'); renderCategorySubnav('calc', 'tax3'); } },
           { key: 'dsr', label: 'DSR 한도·청약 마진', act: function () { valusSubnavState.calcTab = 'dsr'; if (window.ValusCalcStudio && window.ValusCalcStudio.openTab) window.ValusCalcStudio.openTab('dsr'); renderCategorySubnav('calc', 'dsr'); } },
+          { key: 'loan', label: '주담대 갈아타기', act: function () { valusSubnavState.calcTab = 'loan'; renderCategorySubnav('calc', 'loan'); var el = document.getElementById('valus-loan-compare-mount'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } },
           { key: 'rent', label: '전세 vs 월세 비교', act: function () { valusSubnavState.calcTab = 'rent'; if (window.ValusCalcStudio && window.ValusCalcStudio.openTab) window.ValusCalcStudio.openTab('rent'); renderCategorySubnav('calc', 'rent'); } },
           { key: 'cheongyak84', label: '청약가점 84점', act: function () { valusSubnavState.calcTab = 'cheongyak84'; renderCategorySubnav('calc', 'cheongyak84'); var el = document.getElementById('valus-cheongyak-score-mount'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } },
           { key: 'bonus', label: '연말정산 환급', act: function () { valusSubnavState.calcTab = 'bonus'; if (window.ValusCalcStudio && window.ValusCalcStudio.openTab) window.ValusCalcStudio.openTab('bonus'); renderCategorySubnav('calc', 'bonus'); } }
@@ -13642,7 +13645,26 @@
       try {
         const params = new URLSearchParams(window.location.search);
         const cat = params.get('cat');
-        const hasTool = !!(params.get('tool') || params.get('tab'));
+        const toolParam = (params.get('tool') || params.get('tab') || '').toLowerCase();
+        const hasTool = !!toolParam;
+        if (hasTool) {
+          jumpToCategory('calc', null, true);
+          const subMap = { dsr: 'dsr', margin: 'dsr', rent: 'rent', tax: 'bonus', tax3: 'tax3', tradeup: 'tax3', cheongyak: 'cheongyak84', cheongyak84: 'cheongyak84', loan: 'loan' };
+          const targetSub = subMap[toolParam] || 'dsr';
+          setTimeout(function () {
+            if (targetSub === 'cheongyak84') {
+              const el84 = document.getElementById('valus-cheongyak-score-mount');
+              if (el84) el84.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else if (targetSub === 'loan') {
+              const elLoan = document.getElementById('valus-loan-compare-mount');
+              if (elLoan) elLoan.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else if (window.ValusCalcStudio && typeof window.ValusCalcStudio.openTab === 'function') {
+              window.ValusCalcStudio.openTab(targetSub);
+            }
+            renderCategorySubnav('calc', targetSub);
+          }, 180);
+          return;
+        }
         if (cat && !hasTool) {
           jumpToCategory(cat, null, true);
           return;
@@ -19200,7 +19222,7 @@
   <script src="./valus-jeonse-guard.js?v=440" defer></script>
   <script src="./valus-watchlist-hub.js?v=380" defer></script>
   <script src="./valus-imjang-tour.js?v=400" defer></script>
-  <script src="./valus-live-feed.js?v=730" defer></script>
+  <script src="./valus-live-feed.js?v=760" defer></script>
   <script src="./valus-toss-securities.js?v=732" defer></script>
   <script src="./valus-visual-craft.js?v=430" defer></script>
   <script src="./valus-superapp-leaders.js?v=460" defer></script>
@@ -19208,10 +19230,12 @@
   <script src="./valus-proptech-parity.js?v=690" defer></script>
   <script src="./valus-hogangnono-all.js?v=750" defer></script>
   <script src="./valus-kimp-chart.js?v=730" defer></script>
-  <script src="./valus-toss-ux.js?v=730" defer></script>
+  <script src="./valus-toss-ux.js?v=760" defer></script>
   <script src="./valus-visitor-stats.js?v=690" defer></script>
   <script src="./valus-calc-studio.js?v=730" defer></script>
   <script src="./valus-cheongyak-score.js?v=740" defer></script>
+  <script src="./valus-loan-compare.js?v=760" defer></script>
+  <script src="./valus-nationwide-trades.js?v=760" defer></script>
   <script src="./app-shell.js?v=640" defer></script>
   <script>
     window.addEventListener('DOMContentLoaded', function () {
@@ -19233,6 +19257,10 @@
       var vcysMount = document.getElementById('valus-cheongyak-score-mount');
       if (vcysMount && window.ValusCheongyakScore && typeof window.ValusCheongyakScore.mount === 'function') {
         window.ValusCheongyakScore.mount(vcysMount);
+      }
+      var vlcMount = document.getElementById('valus-loan-compare-mount');
+      if (vlcMount && window.ValusLoanCompare && typeof window.ValusLoanCompare.mount === 'function') {
+        window.ValusLoanCompare.mount(vlcMount);
       }
     });
   </script>

@@ -5,13 +5,16 @@
    ========================================================================== */
 
 #slide-cover.slide-cover {
-  background: #f2f4f6 !important;
+  background: #f4f6f8 !important;
+  padding-top: 72px !important;
+  padding-bottom: 24px !important;
 }
 
 #slide-cover .cover-stage {
-  max-width: 1080px !important;
+  max-width: 1120px !important;
   text-align: left !important;
-  padding-top: 14px !important;
+  padding-top: 4px !important;
+  padding-bottom: 8px !important;
 }
 
 /* 중복 구형 홈 섹션 완전 숨김 */
@@ -511,5 +514,205 @@
 @media (max-width: 720px) {
   .vtoss-macro-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* ==========================================================================
+   VALUS LAB v76.0 — 대기업급 벤토 홈 레이아웃 · 6대 실시간 전광판 · 슬림 푸터
+   ========================================================================== */
+.vtoss-cta-short { display: none; }
+@media (max-width: 640px) {
+  .vtoss-cta-full { display: none; }
+  .vtoss-cta-short { display: inline; }
+  #slide-cover.slide-cover { padding-top: 66px !important; }
+}
+
+.vtoss-ticker-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.vtoss-tk-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 12px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+  transition: border-color 140ms ease, transform 120ms ease;
+}
+
+.vtoss-tk-chip:hover {
+  border-color: #3182f6;
+  transform: translateY(-1px);
+}
+
+.vtoss-tk-lbl {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #6b7684;
+  white-space: nowrap;
+}
+
+.vtoss-tk-val {
+  font-size: 0.94rem;
+  font-weight: 900;
+  color: #111827;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.vtoss-tk-chg {
+  font-size: 0.69rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.vtoss-tk-chg.up { color: #e11d48; }
+.vtoss-tk-chg.dn { color: #2563eb; }
+.vtoss-tk-chg.muted { color: #6b7684; }
+
+.vtoss-panel {
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  border-radius: 18px;
+  padding: 16px 16px 13px;
+}
+
+.vtoss-panel-re { border-top: 3px solid #5344f5; }
+.vtoss-panel-fin { border-top: 3px solid #3182f6; }
+
+.vtoss-title-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.vtoss-title-dot.purple { background: #5344f5; }
+.vtoss-title-dot.blue { background: #3182f6; }
+
+.vtoss-bottom-bento {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 14px;
+}
+
+.vtoss-tool-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  flex: 1;
+}
+
+.vtoss-tool-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 12px 13px;
+  border-radius: 13px;
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  background: #f8fafc;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.vtoss-tool-tile:hover {
+  background: #eef4ff;
+  border-color: rgba(49, 130, 246, 0.35);
+}
+
+.vtoss-tool-tile strong {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #191f28;
+}
+
+.vtoss-tool-tile span {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #6b7684;
+}
+
+/* 홈 PRO 배너 · 투명성 공시 여백 타이트닝 */
+#slide-cover .home-pro-slim-banner {
+  margin-top: 10px !important;
+  border-radius: 16px !important;
+}
+#slide-cover .methodology-details {
+  margin-top: 8px !important;
+  margin-bottom: 0 !important;
+}
+
+/* 비대한 푸터(707px -> ~220px) 대기업급 슬림 다이어트 */
+footer#slide-ecosystem {
+  min-height: 0 !important;
+  padding: 24px 0 32px !important;
+}
+footer#slide-ecosystem .slide-inner {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+footer#slide-ecosystem .slide-head {
+  display: none !important;
+}
+footer#slide-ecosystem .channel-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  margin-bottom: 14px !important;
+}
+footer#slide-ecosystem .channel-card {
+  padding: 14px 16px !important;
+  border-radius: 14px !important;
+}
+footer#slide-ecosystem .channel-card h3 {
+  font-size: 0.92rem !important;
+  margin-bottom: 4px !important;
+}
+footer#slide-ecosystem .channel-card p {
+  font-size: 0.78rem !important;
+  line-height: 1.45 !important;
+  margin-bottom: 8px !important;
+}
+footer#slide-ecosystem .footer-meta {
+  margin-top: 10px !important;
+  padding-top: 12px !important;
+}
+
+/* P1-1: 모바일 지도 우측 세로 툴바와 상단 가로 필터바(y~210px) 13.6px 겹침 차단 */
+@media (max-width: 900px) {
+  .vtoss-ticker-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .vtoss-tk-chip { padding: 8px 9px; border-radius: 11px; }
+  .vtoss-tk-val { font-size: 0.84rem; }
+  .vtoss-bottom-bento {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  footer#slide-ecosystem {
+    padding: 18px 0 92px !important;
+  }
+  footer#slide-ecosystem .channel-grid {
+    grid-template-columns: 1fr !important;
+  }
+  #slide-map .hgn-map-tools,
+  #slide-map .hgn-side-tools,
+  #slide-map .hgn-right-dock,
+  #slide-map .vhn-side-tools {
+    top: 222px !important;
   }
 }
