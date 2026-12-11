@@ -1255,8 +1255,39 @@
     }).filter(Boolean);
     if (picked.length < 2) return;
 
+    var myBudgetUk = 0;
+    try {
+      myBudgetUk = parseFloat(window.localStorage.getItem('valus_my_budget_uk') || '0') || 0;
+    } catch (e) {}
+
+    // 1주택 84㎡ 표준 취득세(지방교육세 포함) 및 LTV 70% 30년 연 4.3% 추정 월 원리금 산출
+    function estAcqTaxMan(priceUk) {
+      var p = Number(priceUk) || 0;
+      if (p <= 0) return '-';
+      var rate = p <= 6 ? 0.011 : (p >= 9 ? 0.033 : (((p * 2 / 3 - 3) / 100) * 1.1));
+      var man = Math.round(p * 10000 * rate);
+      return man.toLocaleString('ko-KR') + '만 (' + (rate * 100).toFixed(2) + '%)';
+    }
+    function estMonthlyLoanMan(priceUk) {
+      var loanMan = (Number(priceUk) || 0) * 10000 * 0.7;
+      if (loanMan <= 0) return '-';
+      var r = 0.043 / 12;
+      var n = 360;
+      var pmt = loanMan * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      return '월 ' + Math.round(pmt).toLocaleString('ko-KR') + '만';
+    }
+    function fmtBudgetDiff(priceUk) {
+      if (myBudgetUk <= 0) return 'DSR 미설정';
+      var diff = myBudgetUk - (Number(priceUk) || 0);
+      if (diff >= 0) return '가능 (+' + diff.toFixed(1) + '억)';
+      return '부족 (' + diff.toFixed(1) + '억)';
+    }
+
     var rows = [
       ['매매 (84㎡)', function (a) { return fmtUk(a.price_uk); }],
+      ['내 예산 대비', function (a) { return fmtBudgetDiff(a.price_uk); }],
+      ['예상 취득세(1주택)', function (a) { return estAcqTaxMan(a.price_uk); }],
+      ['월 원리금(LTV70%)', function (a) { return estMonthlyLoanMan(a.price_uk); }],
       ['전세 (전세가율)', function (a) { return fmtUk(a.jeonse_uk) + ' (' + a.j_ratio + '%)'; }],
       ['갭 (전세끼고)', function (a) { return fmtUk(a.gap_uk); }],
       ['평당가', function (a) { return a.py_man.toLocaleString('ko-KR') + '만'; }],
@@ -1274,7 +1305,7 @@
       '<div class="vhn-hero">' +
         '<div class="vhn-hero-nav"><button type="button" class="vhn-hero-btn" id="vhn-cmp-close">← 닫기</button></div>' +
         '<h3 class="vhn-sheet-title">⚖️ 1:1 단지 정밀 비교</h3>' +
-        '<div class="vhn-sheet-loc">선택한 ' + picked.length + '개 단지 핵심 지표 나란히 비교</div>' +
+        '<div class="vhn-sheet-loc">선택한 ' + picked.length + '개 단지 실거래 · 취득세 · 월 원리금 · 입지 비교</div>' +
       '</div>' +
       '<div class="vhn-sheet-body">' +
         '<div class="vhn-card" style="overflow-x:auto;">' +
@@ -1287,9 +1318,19 @@
             '</tbody>' +
           '</table>' +
         '</div>' +
+        '<div style="display:flex;gap:8px;margin-top:12px;">' +
+          '<button type="button" id="vhn-cmp-go-calc" style="flex:1;padding:12px 14px;border:0;border-radius:12px;background:#3182f6;color:#ffffff;font-weight:800;font-size:13px;cursor:pointer;">내 DSR 한도 · 3대 세금 정밀 계산하기 →</button>' +
+        '</div>' +
       '</div>';
 
     sheet.querySelector('#vhn-cmp-close').onclick = closeAptDetail;
+    var goCalcBtn = sheet.querySelector('#vhn-cmp-go-calc');
+    if (goCalcBtn) {
+      goCalcBtn.onclick = function () {
+        closeAptDetail();
+        if (typeof window.jumpToCategory === 'function') window.jumpToCategory('calc');
+      };
+    }
   }
 
   function openAptDetail(aptId, shouldFly) {

@@ -13437,9 +13437,10 @@
         label: '금융 계산기',
         items: [
           { key: 'tax3', label: '3대 세금·A4 PDF', act: function () { valusSubnavState.calcTab = 'tax3'; if (window.ValusCalcStudio && window.ValusCalcStudio.openTab) window.ValusCalcStudio.openTab('tax3'); renderCategorySubnav('calc', 'tax3'); } },
-          { key: 'dsr', label: 'DSR 한도·청약 안전마진', act: function () { valusSubnavState.calcTab = 'dsr'; if (window.ValusCalcStudio && window.ValusCalcStudio.openTab) window.ValusCalcStudio.openTab('dsr'); renderCategorySubnav('calc', 'dsr'); } },
+          { key: 'dsr', label: 'DSR 한도·청약 마진', act: function () { valusSubnavState.calcTab = 'dsr'; if (window.ValusCalcStudio && window.ValusCalcStudio.openTab) window.ValusCalcStudio.openTab('dsr'); renderCategorySubnav('calc', 'dsr'); } },
           { key: 'rent', label: '전세 vs 월세 비교', act: function () { valusSubnavState.calcTab = 'rent'; if (window.ValusCalcStudio && window.ValusCalcStudio.openTab) window.ValusCalcStudio.openTab('rent'); renderCategorySubnav('calc', 'rent'); } },
-          { key: 'bonus', label: '연말정산·청약가점 84점', act: function () { valusSubnavState.calcTab = 'bonus'; if (window.ValusCalcStudio && window.ValusCalcStudio.openTab) window.ValusCalcStudio.openTab('bonus'); renderCategorySubnav('calc', 'bonus'); } }
+          { key: 'cheongyak84', label: '청약가점 84점', act: function () { valusSubnavState.calcTab = 'cheongyak84'; renderCategorySubnav('calc', 'cheongyak84'); var el = document.getElementById('valus-cheongyak-score-mount'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } },
+          { key: 'bonus', label: '연말정산 환급', act: function () { valusSubnavState.calcTab = 'bonus'; if (window.ValusCalcStudio && window.ValusCalcStudio.openTab) window.ValusCalcStudio.openTab('bonus'); renderCategorySubnav('calc', 'bonus'); } }
         ]
       }
     };
@@ -19205,7 +19206,7 @@
   <script src="./valus-superapp-leaders.js?v=460" defer></script>
   <script src="./valus-tax-report.js?v=450" defer></script>
   <script src="./valus-proptech-parity.js?v=690" defer></script>
-  <script src="./valus-hogangnono-all.js?v=730" defer></script>
+  <script src="./valus-hogangnono-all.js?v=750" defer></script>
   <script src="./valus-kimp-chart.js?v=730" defer></script>
   <script src="./valus-toss-ux.js?v=730" defer></script>
   <script src="./valus-visitor-stats.js?v=690" defer></script>
