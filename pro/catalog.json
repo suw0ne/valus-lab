@@ -1,6 +1,6 @@
 {
   "schema": "valus-pro-catalog-v3",
-  "updated_at": "2026-12-11 20:02 KST",
+  "updated_at": "2026-12-11 20:04 KST",
   "cycle": "2026-12",
   "stats": {
     "total_reports": 7,
@@ -63,13 +63,13 @@
     },
     {
       "feature": "4종 오프라인 실무 엑셀 툴킷 (정가 ₩81,600 · 752개 자동수식)",
-      "free": "미제공 (네프콘 전용)",
-      "pro": "네프콘 구독자 전원 포함"
+      "free": "미제공 (PRO 전용)",
+      "pro": "VALUS PRO 회원 전원 포함"
     },
     {
       "feature": "결제 · 해지 · 업데이트",
       "free": "₩0",
-      "pro": "네프콘 월 ₩5,900 (단건 ₩2,900~)"
+      "pro": "자체 멤버십 월 ₩5,900 / 연 ₩59,000"
     }
   ],
   "playbook_teasers": [
@@ -116,34 +116,34 @@
     },
     {
       "id": "pro_monthly",
-      "name": "네이버 프리미엄콘텐츠 월간 구독",
+      "name": "VALUS PRO 월간 멤버십",
       "price_label": "₩5,900",
-      "period": "네이버페이 매월 자동결제 · 언제든 해지",
+      "period": "매월 자동결제 · 웹/앱 단일 권한 · 언제든 해지",
       "highlight": true,
-      "badge": "공식 구독 · 가장 인기",
+      "badge": "자체 결제 · 가장 인기",
       "features": [
         "[지도 PRO] 수도권 8대 개발예정지 종합 분석 + 13대 권역 급지·실거래 히트맵 전체 해제",
-        "네프콘 구독자 공지 원클릭 링크·패스키로 웹사이트 PRO 기능 1초 연동 해제",
+        "웹(안심 PG)·모바일 앱(스토어 인앱결제) 단일 계정으로 1초 자동 권한 해제",
         "청약홈·LH 전 단지 안전마진·현금흐름·하락장 방어선 심층 볼트 무제한",
         "매주 일요일 「VALUS 위클리 머니 브리핑」 + 4종 실무 엑셀 툴킷 포함"
       ],
-      "cta_label": "네이버 프리미엄콘텐츠 월 5,900원 구독",
-      "store_key": "nepeucon"
+      "cta_label": "VALUS PRO 월 5,900원 시작하기",
+      "store_key": "proMonthly"
     },
     {
       "id": "pro_single_or_annual",
-      "name": "네프콘 단건 열람 · 연간 패스",
-      "price_label": "₩2,900~",
-      "period": "단건 심층 리포트 ₩2,900 / 연간 패스 ₩59,000",
+      "name": "VALUS PRO 연간 패스",
+      "price_label": "₩59,000",
+      "period": "연간 결제 · 월 ₩4,916 환산 (2개월 무료)",
       "highlight": false,
-      "badge": "부담 없는 체험 · 연 17% 절감",
+      "badge": "연 17% 절감 · 2개월 무료",
       "features": [
-        "관심 청약·개발권역 1곳 심층 리포트 단건(₩2,900) 열람 가능",
         "연간 패스(₩59,000) 이용 시 2개월 무료 + 지도 PRO·4종 엑셀 1년 전체 해제",
-        "네이버페이 안심 결제 및 네이버 앱·PC 알림 자동 수신",
+        "웹사이트와 모바일 앱(Android/iOS) 모든 기기에서 권한 자동 동기화",
+        "카드번호 비저장 안심 결제(PG/스토어 IAP) 및 언제든 클릭 1회 해지",
         "연중 세법·DSR·개발예정지 고시 개정판 자동 업데이트"
       ],
-      "cta_label": "네이버 프리미엄콘텐츠 상품 보기",
+      "cta_label": "VALUS PRO 연간 패스 시작하기",
       "store_key": "proAnnual"
     }
   ],
@@ -2778,7 +2778,7 @@
     ]
   },
   "synthesis_meta": {
-    "updated_at": "2026-12-11 20:02 KST",
+    "updated_at": "2026-12-11 20:04 KST",
     "molit_mode": "awaiting_key",
     "data_basis": "공식 고시·인근 공고 기준 참고 범위",
     "briefings_indexed": 59,
