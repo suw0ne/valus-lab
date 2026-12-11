@@ -13,8 +13,8 @@
 
   if (root.ValusLiveFeed) return;
 
-  var REFRESH_MS = 30000;
-  var FX_REFRESH_MS = 300000; // 환율·공포탐욕은 5분 주기
+  var REFRESH_MS = 15000;
+  var FX_REFRESH_MS = 180000; // 환율·공포탐욕은 3분 주기
   var COINS = ['BTC', 'ETH', 'SOL', 'XRP'];
 
   var store = {

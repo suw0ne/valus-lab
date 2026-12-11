@@ -46,6 +46,38 @@
       dartUrl: 'https://dart.fss.or.kr/'
     },
     {
+      id: 'kr_035420', cat: 'kr', ticker: '035420', name: 'NAVER', logo: 'N', color: '#03c75a',
+      currency: 'KRW', price: 215000, chgPct: 0.92, low52: 151100, high52: 242500,
+      divPct: 0.65, per: '19.8배', pbr: '1.28배', roe: '7.4%', cap: '약 34조',
+      oneliner: '국내 검색·커머스·웹툰 1위 · AI 쇼핑·광고 수익화가 핵심',
+      series: { '1M': [205000, 208500, 211000, 212500, 213800, 215000], '3M': [182000, 194000, 201000, 207000, 212000, 215000], '1Y': [165000, 178000, 192000, 204000, 210000, 215000] },
+      whatItDoes: [
+        '국내 대표 검색 포털·네이버쇼핑·네이버페이·웹툰 생태계를 운영하는 IT 플랫폼 기업입니다.',
+        '서치플랫폼 광고와 커머스 수수료가 핵심 현금창출원이며 AI 추천·쇼핑 앱 개편 성과가 주가 모멘텀입니다.'
+      ],
+      risks: [
+        '글로벌 빅테크·중국 직구 커머스 경쟁 심화 시 광고·쇼핑 성장률 둔화 위험이 있습니다.'
+      ],
+      extUrl: 'https://finance.naver.com/item/main.naver?code=035420',
+      dartUrl: 'https://dart.fss.or.kr/'
+    },
+    {
+      id: 'kr_035720', cat: 'kr', ticker: '035720', name: '카카오', logo: '카카', color: '#ca8a04',
+      currency: 'KRW', price: 46500, chgPct: 0.45, low52: 32550, high52: 61900,
+      divPct: 0.15, per: '28.5배', pbr: '1.75배', roe: '4.1%', cap: '약 20조',
+      oneliner: '국민 메신저 카카오톡 기반 · 톡비즈·페이·모빌리티 생태계',
+      series: { '1M': [44200, 44900, 45300, 45800, 46100, 46500], '3M': [40500, 42100, 43800, 44600, 45900, 46500], '1Y': [36500, 41000, 47000, 44000, 45500, 46500] },
+      whatItDoes: [
+        '카카오톡 메신저를 중심으로 광고(비즈보드)·선물하기·카카오페이·카카오모빌리티·엔터테인먼트를 운영합니다.',
+        '핵심 톡비즈 매출 성장과 비핵심 자회사 효율화 여부가 실적 회복의 관건입니다.'
+      ],
+      risks: [
+        '자회사 중복상장 구조와 플랫폼 규제 이슈에 따른 밸류에이션 변동성을 점검해야 합니다.'
+      ],
+      extUrl: 'https://finance.naver.com/item/main.naver?code=035720',
+      dartUrl: 'https://dart.fss.or.kr/'
+    },
+    {
       id: 'kr_105560', cat: 'kr', ticker: '105560', name: 'KB금융', logo: 'KB', color: '#b45309',
       currency: 'KRW', price: 92800, chgPct: 0.98, low52: 52500, high52: 103900,
       divPct: 3.45, per: '6.8배', pbr: '0.62배', roe: '9.4%', cap: '약 36조',
@@ -95,6 +127,38 @@
       extUrl: 'https://finance.naver.com/item/main.naver?code=379800',
       dartUrl: 'https://www.krx.co.kr/'
     },
+    {
+      id: 'kr_069500', cat: 'kr', ticker: '069500', name: 'KODEX 200', logo: 'K200', color: '#1d4ed8',
+      currency: 'KRW', price: 36500, chgPct: 1.12, low52: 31200, high52: 41800,
+      divPct: 2.15, per: '코스피200', pbr: '연0.15%', roe: '대표지수', cap: '약 6.5조',
+      oneliner: '대한민국 대표 200개 상장사 지수 추종 · 국내 증시 벤치마크 ETF',
+      series: { '1M': [34800, 35100, 35400, 35900, 36200, 36500], '3M': [33200, 34100, 34900, 35500, 36000, 36500], '1Y': [32100, 34800, 37600, 35200, 35800, 36500] },
+      whatItDoes: [
+        '삼성전자·SK하이닉스·현대차·KB금융 등 코스피 대형 우량주 200개에 한 번에 분산 투자합니다.',
+        '국내 증시 전체 흐름과 분기 배당을 가장 낮은 비용과 높은 유동성으로 추종할 수 있습니다.'
+      ],
+      risks: [
+        '반도체 업종 비중이 높아 글로벌 IT 경기 변동에 따른 지수 등락폭이 큽니다.'
+      ],
+      extUrl: 'https://finance.naver.com/item/main.naver?code=069500',
+      dartUrl: 'https://www.krx.co.kr/'
+    },
+    {
+      id: 'kr_133690', cat: 'kr', ticker: '133690', name: 'TIGER 미국나스닥100', logo: '나스', color: '#0284c7',
+      currency: 'KRW', price: 132000, chgPct: 0.85, low52: 98500, high52: 141200,
+      divPct: 0.52, per: '나스닥100', pbr: 'ISA·연금', roe: '환노출', cap: '약 6.8조',
+      oneliner: '원화로 미국 기술주 100대 기업 분산 · 연금·ISA 장기 적립 대표',
+      series: { '1M': [126500, 128000, 129200, 130100, 131200, 132000], '3M': [118000, 122000, 125500, 128000, 130500, 132000], '1Y': [102000, 112000, 120000, 126000, 129500, 132000] },
+      whatItDoes: [
+        '애플·마이크로소프트·엔비디아 등 미국 나스닥 비금융 상위 100개 혁신 기업에 원화로 투자합니다.',
+        '연금저축·IRP·ISA 절세 계좌에서 과세이연과 저율과세 혜택을 함께 활용할 수 있습니다.'
+      ],
+      risks: [
+        '기술주 집중 편입 구조라 금리 급등기 변동성이 S&P500 대비 크게 나타납니다.'
+      ],
+      extUrl: 'https://finance.naver.com/item/main.naver?code=133690',
+      dartUrl: 'https://www.krx.co.kr/'
+    },
 
     // ======================== 미국 주식 · 대표 ETF ========================
     {
@@ -131,6 +195,38 @@
       dartUrl: 'https://www.sec.gov/edgar/searchedgar/companysearch'
     },
     {
+      id: 'us_msft', cat: 'us', ticker: 'MSFT', name: '마이크로소프트', logo: 'MSFT', color: '#0369a1',
+      currency: 'USD', price: 432.0, chgPct: 0.74, low52: 366.5, high52: 468.3,
+      divPct: 0.76, per: '34.2배', pbr: '11.4배', roe: '36.2%', cap: '$3.21조',
+      oneliner: '클라우드 Azure · Copilot AI · 오피스365 글로벌 B2B 절대 강자',
+      series: { '1M': [418, 422, 425, 427, 430, 432], '3M': [408, 415, 421, 424, 429, 432], '1Y': [375, 412, 445, 420, 428, 432] },
+      whatItDoes: [
+        '기업용 클라우드(Azure)와 윈도우·오피스365·Copilot AI 구독 매출을 기반으로 안정적인 현금흐름을 창출합니다.',
+        '높은 영업이익률과 20년 이상 연속 배당 성장으로 빅테크 중에서도 방어력이 돋보입니다.'
+      ],
+      risks: [
+        'AI 데이터센터 투자 확대에 따른 감가상각 비용 증가와 클라우드 성장률 둔화 여부를 점검해야 합니다.'
+      ],
+      extUrl: 'https://finance.yahoo.com/quote/MSFT',
+      dartUrl: 'https://www.sec.gov/edgar/searchedgar/companysearch'
+    },
+    {
+      id: 'us_tsla', cat: 'us', ticker: 'TSLA', name: '테슬라', logo: 'TSLA', color: '#dc2626',
+      currency: 'USD', price: 342.0, chgPct: 1.85, low52: 138.8, high52: 414.5,
+      divPct: 0.0, per: '92.4배', pbr: '15.2배', roe: '19.4%', cap: '$1.09조',
+      oneliner: '글로벌 전기차·에너지저장(ESS) 선도 · FSD 자율주행·로보택시 핵심',
+      series: { '1M': [315, 322, 328, 334, 338, 342], '3M': [248, 272, 305, 326, 336, 342], '1Y': [175, 210, 245, 290, 325, 342] },
+      whatItDoes: [
+        '전기차 판매와 에너지저장장치(메가팩 ESS) 외에 완전자율주행(FSD) 소프트웨어와 휴머노이드 로봇을 개발합니다.',
+        '차량 인도량 마진과 FSD·로보택시 상용화 일정에 따라 주가 탄력이 크게 움직입니다.'
+      ],
+      risks: [
+        '높은 밸류에이션과 전기차 가격 경쟁, 높은 일일 변동성(베타)을 반드시 감안해야 합니다.'
+      ],
+      extUrl: 'https://finance.yahoo.com/quote/TSLA',
+      dartUrl: 'https://www.sec.gov/edgar/searchedgar/companysearch'
+    },
+    {
       id: 'us_voo', cat: 'us', ticker: 'VOO', name: 'Vanguard S&P 500 ETF', logo: 'VOO', color: '#0f766e',
       currency: 'USD', price: 548.2, chgPct: 0.58, low52: 432.0, high52: 556.4,
       divPct: 1.28, per: '24.5배', pbr: '연0.03%', roe: '500기업', cap: '$560B+',
@@ -161,6 +257,38 @@
       ],
       extUrl: 'https://finance.yahoo.com/quote/SCHD',
       dartUrl: 'https://www.schwabassetmanagement.com/'
+    },
+    {
+      id: 'us_qqq', cat: 'us', ticker: 'QQQ', name: 'Invesco 나스닥 100 ETF', logo: 'QQQ', color: '#4f46e5',
+      currency: 'USD', price: 516.4, chgPct: 0.82, low52: 402.0, high52: 526.8,
+      divPct: 0.58, per: '31.8배', pbr: '연0.20%', roe: '나스닥100', cap: '$310B+',
+      oneliner: '미국 빅테크·AI 혁신 100개 기업 직투 대표 ETF · 글로벌 거래량 최상위',
+      series: { '1M': [498, 503, 507, 510, 513, 516.4], '3M': [472, 486, 495, 504, 511, 516.4], '1Y': [415, 448, 476, 492, 508, 516.4] },
+      whatItDoes: [
+        '미국 나스닥 시장을 이끄는 AI·반도체·클라우드·소프트웨어 대표 100개 기업에 집중 투자합니다.',
+        '지난 10여 년간 글로벌 주요 지수 중 가장 높은 장기 누적 성과를 기록해 온 성장 대표 ETF입니다.'
+      ],
+      risks: [
+        '상위 빅테크 집중도가 높아 금리 상승·실적 조정 국면에서 낙폭이 크게 나타날 수 있습니다.'
+      ],
+      extUrl: 'https://finance.yahoo.com/quote/QQQ',
+      dartUrl: 'https://www.invesco.com/'
+    },
+    {
+      id: 'us_jepi', cat: 'us', ticker: 'JEPI', name: 'JP모건 커버드콜 월배당 ETF', logo: 'JEPI', color: '#0f766e',
+      currency: 'USD', price: 58.6, chgPct: 0.21, low52: 53.8, high52: 60.4,
+      divPct: 7.45, per: '월분배', pbr: '연0.35%', roe: '커버드콜', cap: '$37B+',
+      oneliner: '미국 저변동 우량주 + 콜옵션 프리미엄 · 연 7%대 매월 달러 현금흐름',
+      series: { '1M': [57.9, 58.1, 58.2, 58.3, 58.5, 58.6], '3M': [56.8, 57.2, 57.7, 58.0, 58.3, 58.6], '1Y': [55.1, 56.2, 57.0, 57.6, 58.1, 58.6] },
+      whatItDoes: [
+        'S&P500 내 저변동 우량주 포트폴리오에 콜옵션 매도(ELN) 전략을 결합해 매월 높은 분배금을 지급합니다.',
+        '횡보장·완만한 상승장에서 월 현금흐름을 만드는 인컴 자산으로 활용됩니다.'
+      ],
+      risks: [
+        '강세장에서는 옵션 매도 구조상 주가 상승폭이 제한(상단 캡)되며 분배금 수준도 변동성에 따라 달라집니다.'
+      ],
+      extUrl: 'https://finance.yahoo.com/quote/JEPI',
+      dartUrl: 'https://am.jpmorgan.com/'
     },
 
     // ======================== 채권 · 금리 (토스 채권탭 완전 모방) ========================
@@ -231,6 +359,23 @@
       ],
       extUrl: 'https://finance.naver.com/item/main.naver?code=459580',
       dartUrl: 'https://www.krx.co.kr/'
+    },
+    {
+      id: 'bd_kr_10y', cat: 'bond', isBond: true, ticker: '148070', name: 'KODEX 국고채10년 (한국 국채)', logo: '국고10', color: '#1d4ed8',
+      currency: 'KRW', price: 112500, chgPct: 0.28, low52: 105400, high52: 116800,
+      divPct: 2.95, duration: 8.2, credit: 'AA (대한민국 정부)', maturity: '10년 중장기',
+      per: '연 2.95%', pbr: '듀레이션 8.2', roe: '원화 안전자산', cap: '약 1.8조',
+      oneliner: '대한민국 국고채 10년물 추종 · 한국은행 금리 인하기 자본차익 대표',
+      series: { '1M': [110800, 111200, 111600, 111900, 112200, 112500], '3M': [108900, 109800, 110600, 111400, 112000, 112500], '1Y': [106500, 108200, 110100, 111500, 112100, 112500] },
+      whatItDoes: [
+        '대한민국 정부가 발행한 만기 10년 국고채에 투자하는 국내 대표 중장기 채권 ETF입니다.',
+        '환율 변동 걱정 없이 원화로 국내 시장금리 하락 시 채권 가격 상승 효과를 얻을 수 있습니다.'
+      ],
+      risks: [
+        '국내 국고채 금리가 반등할 경우 듀레이션(약 8.2년)에 비례해 단기 평가손실이 발생할 수 있습니다.'
+      ],
+      extUrl: 'https://finance.naver.com/item/main.naver?code=148070',
+      dartUrl: 'https://www.krx.co.kr/'
     }
   ];
 
@@ -238,8 +383,12 @@
     tab: 'kr', // 'kr' | 'us' | 'bond' | 'all'
     query: '',
     showKrwForUs: true,
-    usdKrw: 1320,
-    us10y: 5.08,
+    usdKrw: 1325.5,
+    jpy100Krw: 821.1,
+    eurKrw: 1432.4,
+    fxAmt: 1000,
+    fxBase: 'USD',
+    us10y: 4.92,
     fedFunds: 3.88,
     selected: null,
     detailTab: 'info', // 'info' | 'sim' | 'links'
@@ -306,6 +455,23 @@
         }
       })
       .catch(function () {});
+  }
+
+  function computeFxSummary() {
+    var amt = Math.max(0, Number(state.fxAmt) || 0);
+    var usd = Number(state.usdKrw) || 1325.5;
+    var jpy1 = (Number(state.jpy100Krw) || 821.1) / 100;
+    var eur = Number(state.eurKrw) || 1432.4;
+    if (state.fxBase === 'USD') {
+      return '= ' + Math.round(amt * usd).toLocaleString('ko-KR') + '원 · €' + ((amt * usd) / eur).toFixed(1) + ' · ¥' + Math.round((amt * usd) / jpy1).toLocaleString('ko-KR');
+    }
+    if (state.fxBase === 'JPY') {
+      return '= ' + Math.round(amt * jpy1).toLocaleString('ko-KR') + '원 · $' + ((amt * jpy1) / usd).toFixed(2);
+    }
+    if (state.fxBase === 'EUR') {
+      return '= ' + Math.round(amt * eur).toLocaleString('ko-KR') + '원 · $' + ((amt * eur) / usd).toFixed(2);
+    }
+    return '= $' + (amt / usd).toFixed(2) + ' · ¥' + Math.round(amt / jpy1).toLocaleString('ko-KR') + ' · €' + (amt / eur).toFixed(2);
   }
 
   function formatAssetPrice(a) {
@@ -411,9 +577,25 @@
         '</div>'
       : '';
 
+    var fxConvHtml =
+      '<div class="vts-fx-bar" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;margin-bottom:14px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;font-variant-numeric:tabular-nums;">' +
+        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+          '<span style="font-size:0.78rem;font-weight:800;color:#0f172a;">실시간 환율 계산기</span>' +
+          '<select id="vts-fx-base" aria-label="기준 통화" style="height:32px;padding:0 8px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;font-size:0.8rem;font-weight:700;color:#0f172a;">' +
+            '<option value="USD"' + (state.fxBase === 'USD' ? ' selected' : '') + '>미국 달러 ($)</option>' +
+            '<option value="JPY"' + (state.fxBase === 'JPY' ? ' selected' : '') + '>일본 엔 (¥)</option>' +
+            '<option value="EUR"' + (state.fxBase === 'EUR' ? ' selected' : '') + '>유로 (€)</option>' +
+            '<option value="KRW"' + (state.fxBase === 'KRW' ? ' selected' : '') + '>대한민국 원 (₩)</option>' +
+          '</select>' +
+          '<input id="vts-fx-amt" type="number" min="0" step="any" value="' + esc(state.fxAmt) + '" aria-label="환산 금액" style="width:120px;height:32px;padding:0 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;font-size:0.84rem;font-weight:800;color:#0f172a;" />' +
+        '</div>' +
+        '<div id="vts-fx-out" style="font-size:0.84rem;font-weight:900;color:#1d4ed8;">' + esc(computeFxSummary()) + '</div>' +
+      '</div>';
+
     mount.innerHTML =
       '<section class="vts-shell" aria-label="토스증권형 주식·ETF·채권 쉬운 탐색 보드">' +
         idxHtml +
+        fxConvHtml +
         '<div class="vts-head">' +
           '<div class="vts-title-group">' +
             '<h3>주식 · ETF · 채권 시세 보드</h3>' +
@@ -436,6 +618,21 @@
     var inp = document.getElementById('vts-search-inp');
     if (inp) {
       inp.oninput = function () { state.query = inp.value; renderBoard(); };
+    }
+    var fxBaseEl = document.getElementById('vts-fx-base');
+    var fxAmtEl = document.getElementById('vts-fx-amt');
+    var fxOutEl = document.getElementById('vts-fx-out');
+    if (fxBaseEl) {
+      fxBaseEl.onchange = function () {
+        state.fxBase = fxBaseEl.value;
+        if (fxOutEl) fxOutEl.textContent = computeFxSummary();
+      };
+    }
+    if (fxAmtEl) {
+      fxAmtEl.oninput = function () {
+        state.fxAmt = Math.max(0, Number(fxAmtEl.value) || 0);
+        if (fxOutEl) fxOutEl.textContent = computeFxSummary();
+      };
     }
     var curBtn = document.getElementById('vts-cur-toggle');
     if (curBtn) {
@@ -620,7 +817,11 @@
     window.addEventListener('valus:live-updated', function (ev) {
       var snap = ev && ev.detail;
       if (!snap) return;
-      if (snap.fx && Number(snap.fx.usdKrw) > 500) state.usdKrw = Number(snap.fx.usdKrw);
+      if (snap.fx && Number(snap.fx.usdKrw) > 500) {
+        state.usdKrw = Number(snap.fx.usdKrw);
+        if (Number(snap.fx.jpy100Krw) > 100) state.jpy100Krw = Number(snap.fx.jpy100Krw);
+        if (Number(snap.fx.eurKrw) > 500) state.eurKrw = Number(snap.fx.eurKrw);
+      }
       if (snap.quotes) applyMarketQuotes(snap.quotes);
       renderBoard();
       if (state.selected) renderDetailModal();
