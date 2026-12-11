@@ -580,11 +580,11 @@ body.vhn-hide-region-bubbles .valus-region-bubble {
 /* ── 8. 호갱노노 시그니처 좌측 패널 상세 뷰 (PC: 지도 전혀 안 가림 / 모바일: 82vh 바텀시트) ── */
 .vhn-sheet-backdrop {
   position: fixed;
-  top: 56px;
+  top: 108px;
   left: 0;
   bottom: 0;
   width: 396px;
-  z-index: 1040;
+  z-index: 1120;
   pointer-events: none;
   display: none;
 }
@@ -1367,10 +1367,17 @@ body.vhn-hide-region-bubbles .valus-region-bubble {
   color: #5344f5;
 }
 
-/* 지도 풀뷰포트 100% 확보 (2차 서브네비 제거) */
+/* 지도 풀뷰포트 100% 확보 (상단 헤더 60px + 2단 서브바 48px = 108px 정확 보정) */
 #slide-map.slide-map-compact .hgn-studio {
-  height: calc(100vh - 56px) !important;
-  min-height: 620px;
+  height: calc(100dvh - 108px) !important;
+  min-height: 480px !important;
+}
+
+/* PC 좌측 필터칩(초품아 등) 가로 클리핑 방지 */
+#slide-map .hgn-quick-chips,
+#slide-map .vhn-sf-chips {
+  flex-wrap: wrap !important;
+  overflow: visible !important;
 }
 
 @media (max-width: 760px) {
@@ -1515,11 +1522,11 @@ body.vhn-hide-region-bubbles .valus-region-bubble {
 /* 4. 네이버부동산 2단 분할 × 호갱노노 통합 상세 패널 (PC >= 1120px 2단 병렬 / 우측 지도 유지) */
 @media (min-width: 1120px) {
   .vhn-sheet-backdrop.is-dual {
-    width: 804px;
+    width: min(804px, calc(100vw - 80px));
   }
   .vhn-sheet.is-dual {
     display: grid;
-    grid-template-columns: 336px 468px;
+    grid-template-columns: minmax(290px, 336px) minmax(0, 1fr);
     flex-direction: unset;
   }
   .vhn-dual-listings {

@@ -1333,6 +1333,178 @@
     }
   }
 
+  var nwMasterCache = null;
+
+  function openNationwide252Drawer() {
+    var bd = document.getElementById('vhn-sheet-backdrop');
+    var sheet = document.getElementById('vhn-sheet');
+    if (!sheet || !bd) return;
+    bd.classList.remove('is-dual');
+    sheet.classList.remove('is-dual');
+    bd.classList.add('open');
+
+    sheet.innerHTML =
+      '<div class="vhn-hero">' +
+        '<div class="vhn-hero-nav"><button type="button" class="vhn-hero-btn" id="vhn-nw-close">← 닫기</button><span style="font-size:0.74rem;font-weight:800;opacity:0.9;">공식 국토부 252 시군구</span></div>' +
+        '<h3 class="vhn-sheet-title">🏛️ 전국 252개 시군구 실거래 탐색</h3>' +
+        '<div class="vhn-sheet-loc">17개 시도 · 전 시군구 아파트 실거래가 온디맨드 조회</div>' +
+      '</div>' +
+      '<div class="vhn-sheet-body" style="padding:12px;">' +
+        '<div style="display:flex;gap:6px;margin-bottom:10px;">' +
+          '<input type="search" id="vhn-nw-search" placeholder="시군구·동·아파트명 검색 (예: 수성구, 해운대구, 분당구)" style="flex:1;height:40px;padding:0 12px;border:1.5px solid #d1d5db;border-radius:10px;font-family:inherit;font-size:0.84rem;font-weight:700;outline:none;" />' +
+        '</div>' +
+        '<div id="vhn-nw-sidos" style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;"></div>' +
+        '<div id="vhn-nw-status" style="font-size:0.74rem;color:#6b7684;font-weight:700;margin-bottom:8px;">전국 17개 시도 · 252개 시군구 마스터 로딩 중…</div>' +
+        '<div id="vhn-nw-results" style="display:flex;flex-direction:column;gap:6px;"></div>' +
+      '</div>';
+
+    sheet.querySelector('#vhn-nw-close').onclick = closeAptDetail;
+    var sidosEl = sheet.querySelector('#vhn-nw-sidos');
+    var statusEl = sheet.querySelector('#vhn-nw-status');
+    var resEl = sheet.querySelector('#vhn-nw-results');
+    var searchEl = sheet.querySelector('#vhn-nw-search');
+    var activeSido = '11';
+
+    function showDistrictDetail(d) {
+      if (state.map && d.center_lng && d.center_lat) {
+        state.map.flyTo({ center: [d.center_lng, d.center_lat], zoom: 12.2, duration: 600 });
+      }
+      var guShort = String(d.sigungu_name || '').split(' ')[0];
+      var localApts = state.apts.filter(function (a) {
+        return (a.gu && (a.gu.indexOf(guShort) !== -1 || guShort.indexOf(a.gu) !== -1)) ||
+          (a.name && a.name.indexOf(guShort) !== -1);
+      });
+      statusEl.textContent = d.full_name + ' (LAWD ' + d.lawd_cd + ') 실거래 조회 중…';
+
+      var renderBody = function (shard) {
+        var html = '<div style="padding:10px 12px;background:#ffffff;border:1px solid #e5e8eb;border-radius:12px;">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">' +
+            '<strong style="font-size:0.9rem;color:#111827;">' + esc(d.full_name) + '</strong>' +
+            '<span style="font-size:0.7rem;font-weight:800;color:#4b3be8;background:#f1efff;padding:2px 7px;border-radius:6px;">LAWD ' + esc(d.lawd_cd) + '</span>' +
+          '</div>';
+        if (shard && Array.isArray(shard.apartments) && shard.apartments.length > 0) {
+          statusEl.textContent = d.full_name + ' 국토부 실거래 ' + shard.apartments.length + '개 단지 로드 완료';
+          html += shard.apartments.slice(0, 40).map(function (rec) {
+            return window.ValusNationwideTrades && window.ValusNationwideTrades.renderSummaryCardHtml
+              ? window.ValusNationwideTrades.renderSummaryCardHtml(rec)
+              : '<div style="padding:6px 0;border-top:1px solid #f2f4f6;font-size:0.8rem;"><strong>' + esc(rec.apt) + '</strong> ' + esc(rec.dong) + '</div>';
+          }).join('');
+        } else {
+          statusEl.textContent = d.full_name + ' · 대표 단지 ' + localApts.length + '곳 (국토부 API 키 등록 시 전 단지 자동 확장)';
+          html += '<div style="font-size:0.75rem;color:#4e5968;line-height:1.5;margin-bottom:8px;">공식 국토부 실거래 전수 샤드(<code>real_trades_kr/' + esc(d.sido_cd) + '/' + esc(d.lawd_cd) + '.json</code>) 파이프라인이 준비되어 있습니다. 아래는 즉시 확인 가능한 대표 단지입니다.</div>';
+          if (localApts.length) {
+            html += localApts.slice(0, 20).map(function (a) {
+              return '<button type="button" data-nw-apt="' + esc(a.id) + '" style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:9px 8px;border:none;border-top:1px solid #f2f4f6;background:transparent;text-align:left;cursor:pointer;font-family:inherit;">' +
+                '<span><strong style="display:block;font-size:0.83rem;color:#111827;">' + esc(a.name) + '</strong><small style="color:#6b7684;font-size:0.72rem;">' + esc(a.gu + ' ' + a.dong) + '</small></span>' +
+                '<strong style="color:#5344f5;font-size:0.84rem;">' + fmtUk(a.price_uk) + '</strong>' +
+              '</button>';
+            }).join('');
+          } else {
+            html += '<div style="font-size:0.76rem;color:#6b7684;padding:8px 0;">이 시군구 지도로 이동했습니다. 상단 국토부 Open API 키(DATA_GO_KR_API_KEY) 연동 시 전체 소규모·중소단지 매매·전월세가 매일 자동 적재됩니다.</div>';
+          }
+        }
+        html += '</div>';
+        resEl.innerHTML = html;
+        resEl.querySelectorAll('[data-nw-apt]').forEach(function (b) {
+          b.onclick = function () { openAptDetail(b.dataset.nwApt, true); };
+        });
+      };
+
+      if (window.ValusNationwideTrades && typeof window.ValusNationwideTrades.loadDistrict === 'function') {
+        window.ValusNationwideTrades.loadDistrict(d.lawd_cd).then(renderBody).catch(function () { renderBody(null); });
+      } else {
+        renderBody(null);
+      }
+    }
+
+    function renderDistrictList(master, q) {
+      var query = String(q || '').trim().toLowerCase();
+      var list = (master.districts || []).filter(function (d) {
+        if (query) {
+          return d.full_name.toLowerCase().indexOf(query) !== -1 || d.sigungu_name.toLowerCase().indexOf(query) !== -1 || d.lawd_cd.indexOf(query) !== -1;
+        }
+        return d.sido_cd === activeSido;
+      });
+      var aptHits = query.length >= 2 ? state.apts.filter(function (a) {
+        return a.name.toLowerCase().indexOf(query) !== -1 || (a.gu + ' ' + a.dong).toLowerCase().indexOf(query) !== -1;
+      }).slice(0, 10) : [];
+
+      statusEl.textContent = query
+        ? ('검색 결과: 시군구 ' + list.length + '곳 · 대단지 ' + aptHits.length + '곳')
+        : ('총 ' + master.sido_count + '개 시도 · ' + master.sigungu_count + '개 시군구 중 ' + list.length + '곳 표시');
+
+      var parts = [];
+      if (aptHits.length) {
+        parts.push('<div style="font-size:0.72rem;font-weight:800;color:#4b3be8;margin:2px 0;">바로 열기 가능한 대표 단지</div>');
+        aptHits.forEach(function (a) {
+          parts.push(
+            '<button type="button" data-nw-apt="' + esc(a.id) + '" style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#ffffff;border:1px solid #e5e8eb;border-radius:10px;cursor:pointer;text-align:left;font-family:inherit;">' +
+              '<span><strong style="display:block;font-size:0.84rem;color:#111827;">' + esc(a.name) + '</strong><small style="color:#6b7684;font-size:0.72rem;">' + esc(a.gu + ' ' + a.dong) + '</small></span>' +
+              '<strong style="color:#5344f5;font-size:0.84rem;">' + fmtUk(a.price_uk) + '</strong>' +
+            '</button>'
+          );
+        });
+      }
+      parts.push(
+        '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:4px;">' +
+          list.slice(0, 60).map(function (d) {
+            return '<button type="button" data-lawd="' + esc(d.lawd_cd) + '" style="padding:9px 10px;background:#ffffff;border:1px solid #e5e8eb;border-radius:10px;cursor:pointer;text-align:left;font-family:inherit;">' +
+              '<strong style="display:block;font-size:0.82rem;color:#111827;">' + esc(d.sigungu_name) + '</strong>' +
+              '<small style="color:#6b7684;font-size:0.69rem;">' + esc(d.sido_name) + ' · ' + esc(d.lawd_cd) + '</small>' +
+            '</button>';
+          }).join('') +
+        '</div>'
+      );
+      resEl.innerHTML = parts.join('');
+      resEl.querySelectorAll('[data-nw-apt]').forEach(function (b) {
+        b.onclick = function () { openAptDetail(b.dataset.nwApt, true); };
+      });
+      resEl.querySelectorAll('[data-lawd]').forEach(function (b) {
+        b.onclick = function () {
+          var found = (master.districts || []).find(function (x) { return x.lawd_cd === b.dataset.lawd; });
+          if (found) showDistrictDetail(found);
+        };
+      });
+    }
+
+    function paintMaster(master) {
+      sidosEl.innerHTML = (master.sidos || []).map(function (sd) {
+        var shortNm = sd.sido_name.replace(/특별시|광역시|특별자치시|특별자치도|도$/g, '');
+        var on = sd.sido_cd === activeSido;
+        return '<button type="button" data-sido="' + esc(sd.sido_cd) + '" style="padding:5px 9px;border-radius:8px;border:1px solid ' + (on ? '#5344f5' : '#e5e8eb') + ';background:' + (on ? '#5344f5' : '#ffffff') + ';color:' + (on ? '#ffffff' : '#333d4b') + ';font-size:0.74rem;font-weight:800;cursor:pointer;font-family:inherit;">' + esc(shortNm) + '</button>';
+      }).join('');
+      sidosEl.querySelectorAll('[data-sido]').forEach(function (b) {
+        b.onclick = function () {
+          activeSido = b.dataset.sido;
+          if (searchEl) searchEl.value = '';
+          paintMaster(master);
+          renderDistrictList(master, '');
+        };
+      });
+      renderDistrictList(master, searchEl ? searchEl.value : '');
+    }
+
+    var loadPromise = nwMasterCache
+      ? Promise.resolve(nwMasterCache)
+      : fetch('./kr_sigungu_250.json').then(function (r) { return r.ok ? r.json() : null; });
+
+    loadPromise.then(function (master) {
+      if (!master || !Array.isArray(master.districts)) {
+        statusEl.textContent = '전국 시군구 마스터를 불러오지 못했습니다.';
+        return;
+      }
+      nwMasterCache = master;
+      paintMaster(master);
+      if (searchEl) {
+        searchEl.addEventListener('input', function () {
+          renderDistrictList(master, searchEl.value);
+        });
+      }
+    }).catch(function () {
+      statusEl.textContent = '전국 시군구 마스터 로드 중 오류가 발생했습니다.';
+    });
+  }
+
   function openAptDetail(aptId, shouldFly) {
     var ap = state.apts.find(function (a) { return a.id === aptId; });
     if (!ap) return;
@@ -1424,6 +1596,9 @@
           REGION_PRESETS.map(function (rg) {
             return '<button type="button" class="vhn-cond-item' + (rg.key === state.regionJump ? ' is-on' : '') + '" data-vhn-region="' + esc(rg.key) + '">' + esc(rg.label) + '</button>';
           }).join('') +
+        '</div>' +
+        '<div style="margin-top:8px;padding-top:8px;border-top:1px solid #eef0f3;">' +
+          '<button type="button" class="vhn-cond-item" id="vhn-open-nationwide-252" style="width:100%;background:#f1efff;color:#4b3be8;font-weight:900;">🏛️ 전국 17개 시도 · 252개 시군구 전수 실거래 탐색 →</button>' +
         '</div>' +
       '</div>' +
 
@@ -1533,6 +1708,15 @@
         state.budgetOnly = !state.budgetOnly;
         syncCondBar();
         renderViewportMarkers();
+      });
+    }
+
+    var btnNw252 = hud.querySelector('#vhn-open-nationwide-252');
+    if (btnNw252) {
+      btnNw252.addEventListener('click', function () {
+        state.openPop = '';
+        syncCondBar();
+        openNationwide252Drawer();
       });
     }
 

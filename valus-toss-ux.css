@@ -478,7 +478,7 @@
 
 @media (max-width: 860px) {
   #slide-cover .cover-stage {
-    padding-bottom: 110px !important;
+    padding-bottom: 18px !important;
   }
   .vtoss-live-grid {
     grid-template-columns: 1fr;

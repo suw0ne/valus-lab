@@ -42,6 +42,14 @@
     var code = String(lawdCd || '').trim();
     if (!/^\d{5}$/.test(code)) return null;
     if (shardCache[code]) return shardCache[code];
+    try {
+      var idx = await loadIndex();
+      if (!idx || idx.mode === 'awaiting_key' || (Number(idx.synced_districts || 0) === 0)) {
+        return null;
+      }
+    } catch (e) {
+      return null;
+    }
     var sido = code.slice(0, 2);
     var resp = await fetch('./real_trades_kr/' + sido + '/' + code + '.json');
     if (!resp.ok) return null;
