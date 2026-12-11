@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11 17:55 KST",
+  "updated_at": "2026-12-11 20:02 KST",
   "source": "Yahoo Finance 공개 시세(장중/직전 종가 기준)",
   "indices": {
     "idx_kospi": {
@@ -160,7 +160,7 @@
           7046.57
         ]
       },
-      "market_time": 1796936400,
+      "market_time": 1796938007,
       "name": "S&P 500",
       "symbol": "^GSPC"
     },

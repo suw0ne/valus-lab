@@ -37,7 +37,7 @@
   {
     "@context": "https://schema.org",
     "@type": "Product",
-    "name": "VALUS PRO 멤버십 (네이버 프리미엄콘텐츠 공식 구독)",
+    "name": "VALUS PRO 자체 멤버십 (웹·앱 통합 권한)",
     "description": "수도권 15대 대장 아파트·12대 학군지·개발예정지·급지 역전 정밀 리포트, 청약홈·LH 안전마진 분석, 18개 권역 입주물량·통근 차트, 4종 실무 엑셀 DB를 제공하는 밸루스 랩 구독 멤버십.",
     "brand": { "@type": "Brand", "name": "VALUS LAB" },
     "url": "https://suw0ne.github.io/valus-lab/pro/#pricing",
@@ -375,7 +375,7 @@
     }
     .btn-secondary:hover { border-color: var(--accent); background: var(--accent-soft); }
 
-    /* 패스키 인라인 바 */
+    /* 이용권 코드 인라인 바 */
     .passkey-panel {
       width: min(400px, 100%);
       background: rgba(255, 255, 255, 0.05);
@@ -1284,7 +1284,7 @@
       body { padding-bottom: 84px; }
     }
 
-    /* 패스키 입력 전용 모달 (비구독자 첫 화면 이탈 방지) */
+    /* PRO 이용권 코드 입력 모달 (비구독자 첫 화면 이탈 방지) */
     .passkey-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1504,7 +1504,7 @@
       color: #475569;
       line-height: 1.55;
     }
-    /* v8.0 베리스 벤치마킹: 상황별 추천 코스 3종 + 네이버페이 안심 결제 신뢰 바 */
+    /* v8.0 베리스 벤치마킹: 상황별 추천 코스 3종 + 안심 결제 안심 결제 신뢰 바 */
     .course-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1548,7 +1548,7 @@
       font-weight: 700;
       margin: 0 0 18px;
     }
-    /* v8.1 네이버 프리미엄콘텐츠 직관적 결제 유도 CTA (헤더·히어로·요금제 최상단) */
+    /* v74.0 VALUS PRO 자체 멤버십 직관적 결제 유도 CTA */
     .btn-naver-pay {
       display: inline-flex;
       align-items: center;
@@ -1683,14 +1683,14 @@
           <div class="masthead-copy">
             <div class="eyebrow">
               <span class="live-dot" aria-hidden="true"></span>
-              <span id="meta-updated">네이버 프리미엄콘텐츠 공식 발행 · 월 ₩5,900</span>
+              <span id="meta-updated">VALUS PRO 자체 멤버십 · 웹/앱 단일 권한 · 월 ₩5,900</span>
             </div>
             <h1>청약 안전마진과 잔금 한도, 한눈에 검증하세요</h1>
             <p class="masthead-sub">
               공공 청약공고와 국토부 실거래가를 대조해 숨은 취득원가·잔금 DSR·하락장 방어선을 매주 정리해 드립니다.
             </p>
             <div class="masthead-cta">
-              <button type="button" class="btn-naver-pay" onclick="openStoreOrGuide('nepeucon', 'VALUS PRO 네이버 프리미엄콘텐츠 구독')"><span class="naver-n-chip" aria-hidden="true">N</span>네이버 프리미엄콘텐츠 구독 · 월 ₩5,900 →</button>
+              <button type="button" class="btn-naver-pay" style="background:#111827;color:#ffffff;" onclick="openStoreOrGuide('proMonthly', 'VALUS PRO 자체 멤버십 (월 ₩5,900)')"><span class="naver-n-chip" style="background:#3182f6;color:#ffffff;" aria-hidden="true">PRO</span>VALUS PRO 멤버십 시작 · 월 ₩5,900 →</button>
               <button type="button" class="btn-ghost-dark" id="btn-open-sample" onclick="openFreeSample()">무료 샘플 먼저 보기</button>
             </div>
           </div>
@@ -1728,22 +1728,22 @@
       </div>
     </div>
 
-    <!-- 뷰 A (기본): 최상단 네프콘 결제·구독 플랜 + 공공 데이터 검증 표본 + 비교 -->
+    <!-- 뷰 A (기본): 최상단 VALUS PRO 자체 결제 플랜 + 공공 데이터 검증 표본 + 비교 -->
     <section id="pricing" class="block pro-view-active" data-pro-view="pricing">
       <div class="container">
-        <div class="pricing-top-panel" id="pricing-cards" aria-label="네이버 프리미엄콘텐츠 공식 구독 플랜">
+        <div class="pricing-top-panel" id="pricing-cards" aria-label="VALUS PRO 자체 멤버십 플랜">
           <div class="naver-safe-bar">
-            <span><strong>N 네이버 프리미엄콘텐츠</strong> 공식 발행</span>
+            <span><strong>VALUS PRO</strong> 자체 멤버십</span>
             <span>·</span>
-            <span>네이버페이 안심 결제</span>
+            <span>웹 PG · 앱 인앱결제 안심 결제</span>
             <span>·</span>
-            <span>단건 ₩2,900 체험 / 월 ₩5,900 전체 열람</span>
+            <span>월 ₩5,900 · 연 ₩59,000 (2개월 무료)</span>
             <span>·</span>
             <span>언제든 클릭 1회 해지</span>
           </div>
           <div style="text-align:center; margin-bottom:10px;">
-            <h2 style="margin:0 0 6px; font-size:1.38rem; color:#0f172a;">네이버 프리미엄콘텐츠(VALUS PRO) 구독 플랜</h2>
-            <p style="margin:0; font-size:0.88rem; color:#475569;">관심 단지 1건만 단건(₩2,900)으로 확인하거나, 월 ₩5,900 구독으로 전 단지 심층 볼트·특약 12선·엑셀 4종을 모두 열람하세요.</p>
+            <h2 style="margin:0 0 6px; font-size:1.38rem; color:#0f172a;">VALUS PRO 자체 멤버십 플랜</h2>
+            <p style="margin:0; font-size:0.88rem; color:#475569;">웹사이트와 모바일 앱 단일 계정으로 전 단지 심층 볼트·개발예정지 지도 PRO·특약 12선·엑셀 4종을 한 번에 열람하세요.</p>
           </div>
           <div class="billing-toggle-wrap" role="group" aria-label="결제 주기 선택" style="margin:14px 0 18px;">
             <div class="billing-pill-group">
@@ -1834,9 +1834,9 @@
 
         <div class="section-head" style="margin-top:8px;">
           <div>
-            <h2>무료 웹사이트 vs 네이버 프리미엄콘텐츠(VALUS PRO)</h2>
+            <h2>VALUS Free (무료) vs VALUS PRO (자체 멤버십)</h2>
             <p class="section-desc">
-              본 웹사이트의 모든 계산기와 기본 브리핑은 평생 무료로 제공되며, 심층 데이터 볼트와 4종 엑셀 모델은 <strong>네이버 프리미엄콘텐츠 공식 구독(네이버페이 안심 결제)</strong>을 통해 투명하게 운영됩니다.
+              본 웹사이트의 모든 계산기와 기본 브리핑은 평생 무료로 제공되며, 심층 데이터 볼트와 4종 엑셀 모델은 <strong>VALUS PRO 자체 멤버십(웹 안심 PG · 모바일 앱 인앱결제)</strong> 단일 권한으로 투명하게 운영됩니다.
             </p>
           </div>
         </div>
@@ -1875,7 +1875,7 @@
           </article>
 
           <article class="tier-card pro-highlight">
-            <span class="tier-badge">VALUS PRO · 네이버 프리미엄콘텐츠</span>
+            <span class="tier-badge">VALUS PRO · 자체 멤버십</span>
             <h3 style="font-size:1.2rem; margin:0; color:#ffffff;">VALUS PRO 멤버십 볼트</h3>
             <div class="tier-price">월 ₩5,900 <span style="font-size:0.85rem; font-weight:600; color:#cbd5e1;">(단건 ₩2,900 · 연 ₩59,000)</span></div>
             <ul class="tier-list">
@@ -1910,8 +1910,8 @@
               <p>개별 단지·종목의 청약·매수를 권유하거나 수익을 확약하지 않으며, 상방 기대와 함께 하방(-10%)·역전세 리스크를 동등하게 표기합니다.</p>
             </div>
             <div class="gov-item">
-              <strong>04. 개인정보 미수집 · 네이버페이 공식 결제</strong>
-              <p>웹사이트 입력값은 외부 서버로 전송되지 않으며, 유료 구독 결제는 네이버 프리미엄콘텐츠(네이버페이) 공식 플랫폼에서만 안전하게 처리됩니다.</p>
+              <strong>04. 개인정보 미수집 · 안심 결제 공식 결제</strong>
+              <p>웹사이트 입력값은 외부 서버로 전송되지 않으며, 유료 멤버십 결제는 카드번호를 저장하지 않는 공식 PG 및 모바일 앱 스토어 인앱결제로만 안전하게 처리됩니다.</p>
             </div>
           </div>
         </div>
@@ -2069,7 +2069,7 @@
           <div>
             <h2>PRO 자동 갱신 마스터 엑셀 DB & 실무 툴킷 4종</h2>
             <p class="section-desc">
-              네이버 프리미엄콘텐츠(VALUS PRO) 구독 한 번으로 매주 자동 갱신되는 청약 마스터 DB와 3종 올인원 엑셀을 모두 받아볼 수 있어요.
+              VALUS PRO 자체 멤버십 한 번으로 매주 자동 갱신되는 청약 마스터 DB와 3종 올인원 엑셀을 웹·앱 모두에서 이용할 수 있어요.
             </p>
           </div>
         </div>
@@ -2078,36 +2078,36 @@
     </section>
   </main>
 
-  <!-- 구독자 패스키 입력 모달 (비구독자 첫 화면 방해 0%) -->
-  <div class="passkey-modal-backdrop" id="passkey-modal" role="dialog" aria-modal="true" aria-label="구독자 패스키 입력" onclick="if(event.target===this) closePasskeyModal()">
+  <!-- PRO 회원 이용권 코드 입력 모달 -->
+  <div class="passkey-modal-backdrop" id="passkey-modal" role="dialog" aria-modal="true" aria-label="VALUS PRO 이용권 코드 입력" onclick="if(event.target===this) closePasskeyModal()">
     <div class="passkey-modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-        <span style="font-size:0.95rem; font-weight:800; color:#fef3c7;">네이버 프리미엄콘텐츠 구독자 열기</span>
+        <span style="font-size:0.95rem; font-weight:800; color:#fef3c7;">VALUS PRO 회원 권한 열기</span>
         <button type="button" onclick="closePasskeyModal()" style="background:rgba(255,255,255,0.1); border:0; color:#ffffff; border-radius:8px; padding:4px 10px; cursor:pointer; font-weight:700;">닫기 ✕</button>
       </div>
       <div style="margin-bottom:12px;">
         <span class="status-badge" id="unlock-status-badge">무료 모드</span>
       </div>
       <form class="passkey-form" id="passkey-form" onsubmit="handleUnlockSubmit(event)">
-        <label for="passkey-input" class="skip-link">이달의 VALUS PRO 패스키</label>
-        <input type="text" id="passkey-input" name="passkey" class="passkey-input" placeholder="이달의 구독자 패스키 입력…" autocomplete="off" spellcheck="false" required />
+        <label for="passkey-input" class="skip-link">VALUS PRO 이용권 코드</label>
+        <input type="text" id="passkey-input" name="passkey" class="passkey-input" placeholder="VALUS PRO 이용권 코드 입력…" autocomplete="off" spellcheck="false" required />
         <button type="submit" class="btn-primary" id="unlock-submit-btn" style="padding:10px 16px; font-size:0.85rem;">열기</button>
       </form>
       <div class="passkey-msg" id="passkey-msg" aria-live="polite"></div>
       <p class="passkey-help" style="margin-top:10px;">
-        네프콘 구독자 전용 고정 공지에 매월 1일 안내되는 코드를 입력하면 즉시 모든 리포트와 특약이 열립니다.
+        발급된 VALUS PRO 이용권 코드를 입력하거나 자체 결제 로그인 연동 시 즉시 모든 리포트와 특약이 열립니다.
         <button type="button" id="btn-lock-reset" onclick="lockVault()" style="display:none; margin-left:6px; background:none; border:none; color:#93c5fd; text-decoration:underline; padding:0; font-size:inherit;">잠금 전환</button>
       </p>
     </div>
   </div>
 
-  <!-- 모바일 하단 고정 네프콘 결제 유도 CTA 바 -->
-  <div class="pro-sticky-cta" aria-label="네이버 프리미엄콘텐츠 구독 바로가기">
+  <!-- 모바일 하단 고정 VALUS PRO 결제 유도 CTA 바 -->
+  <div class="pro-sticky-cta" aria-label="VALUS PRO 자체 멤버십 바로가기">
     <div class="pro-sticky-price">
       월 ₩5,900
-      <span>네이버페이 공식 결제 · 단건 ₩2,900~</span>
+      <span>웹 PG · 앱 IAP 통합 · 연 ₩59,000</span>
     </div>
-    <button type="button" class="pro-sticky-btn" onclick="openStoreOrGuide('nepeucon', 'VALUS PRO 네이버 프리미엄콘텐츠 구독')">N 네프콘 바로 구독 ›</button>
+    <button type="button" class="pro-sticky-btn" style="background:#111827;" onclick="openStoreOrGuide('proMonthly', 'VALUS PRO 자체 멤버십 (월 ₩5,900)')">VALUS PRO 시작 ›</button>
   </div>
 
   <!-- 심층 리포트 상세 모달 -->
@@ -2134,7 +2134,7 @@
         ※ 본 서비스의 모든 리포트·브리핑·엑셀 시뮬레이터는 청약홈·LH청약플러스 공식 입주자모집공고 및 국토교통부·금융당국 공개 제도 기준의 객관적 수치 분석 도구입니다. 특정 단지·종목의 청약·매수 권유나 미래 시세·결과를 확약하지 않으며, 최종 의사결정 전 반드시 공식 공고문과 금융기관 심사를 직접 확인하세요.
       </div>
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px;">
-        <span>© 2026 VALUS LAB · 웹사이트 무료(배너 광고 운영) · 모든 유료 구독은 네이버 프리미엄콘텐츠 공식 채널 전용</span>
+        <span>© 2026 VALUS LAB · 웹사이트 무료(배너 광고 운영) · 웹·앱 자체 결제 권한 엔진(PG/IAP) 기반 독립 운영</span>
         <div style="display:flex; gap:14px;">
           <a href="../">Valus Lab 무료 계산기</a>
           <a href="../briefings/">리서치 브리핑 아카이브</a>
@@ -2267,7 +2267,7 @@
         setTimeout(closePasskeyModal, 900);
       } catch (err) {
         unlockedVault = null;
-        setPasskeyMsg('코드가 일치하지 않아요. 이달의 고정 공지 패스키를 다시 확인해 주세요.', 'err');
+        setPasskeyMsg('코드가 일치하지 않아요. 발급된 VALUS PRO 이용권 코드를 다시 확인해 주세요.', 'err');
         input.focus();
       } finally {
         btn.disabled = false;
@@ -2548,10 +2548,10 @@
         html +=
           '<div class="pro-lock-box">' +
             '<h3>기관급 심층 리서치 구간이 암호화 볼트에 잠겨 있습니다</h3>' +
-            '<p>이 단지의 ① 5년 총소유비용(TCO) & 하락(-10%)/보합/상승(+10%) 세후 순자산·하방 방어선, ② 중도금 후불이자 일시납 추정 & 입주장 전세 세팅(역전세 -10%) 비교, ③ 12억 초과 양도세 안분·세법 4단계 타임라인, ④ 4축 100점 등급 & 연봉 구간별 DSR 통과표는 네프콘 구독자 전용 볼트에서 즉시 열람할 수 있습니다.</p>' +
+            '<p>이 단지의 ① 5년 총소유비용(TCO) & 하락(-10%)/보합/상승(+10%) 세후 순자산·하방 방어선, ② 중도금 후불이자 일시납 추정 & 입주장 전세 세팅(역전세 -10%) 비교, ③ 12억 초과 양도세 안분·세법 4단계 타임라인, ④ 4축 100점 등급 & 연봉 구간별 DSR 통과표는 VALUS PRO 구독자 전용 볼트에서 즉시 열람할 수 있습니다.</p>' +
             '<div style="display:flex; flex-wrap:wrap; gap:8px;">' +
-              '<button type="button" class="btn-primary" onclick="focusPasskeyInput()">네프콘 구독자 패스키 입력</button>' +
-              '<a href="#pricing" class="btn-secondary" onclick="closeModal()">네이버 프리미엄콘텐츠 구독 (월 ₩5,900)</a>' +
+              '<button type="button" class="btn-primary" onclick="focusPasskeyInput()">PRO 이용권 코드 입력</button>' +
+              '<a href="#pricing" class="btn-secondary" onclick="closeModal()">VALUS PRO 자체 멤버십 (월 ₩5,900)</a>' +
             '</div>' +
           '</div>' +
           '<div class="blurred-preview" aria-hidden="true" style="margin-top:16px;">' +
@@ -2650,7 +2650,7 @@
           '<div class="pro-lock-box">' +
             '<h3>이번 주 TOP 랭킹 · 분야별 행동 보드 · 방어 체크리스트 (PRO 전용)</h3>' +
             '<p>무료 미리보기: ' + esc((latest.top_teaser || []).join(' · ')) + '</p>' +
-            '<button type="button" class="btn-primary" onclick="focusPasskeyInput()">PRO 패스키로 위클리 전문 열기</button>' +
+            '<button type="button" class="btn-primary" onclick="focusPasskeyInput()">VALUS PRO로 위클리 전문 열기</button>' +
           '</div>';
       }
 
@@ -2659,7 +2659,7 @@
     }
 
     function resolvePlanUrl(storeKey) {
-      // 웹사이트 유료 결제는 무조건 네이버 프리미엄콘텐츠(네프콘) 단일 창구로 일원화
+      // 웹사이트·모바일 앱 유료 결제는 VALUS PRO 자체 결제(웹 PG / 앱 IAP) 단일 권한으로 일원화
       const nepeucon = STORE_URLS.nepeucon || STORE_URLS.proMonthly || STORE_URLS[storeKey];
       if (nepeucon && /^https?:\/\//.test(nepeucon)) return nepeucon;
       return '';
@@ -2671,7 +2671,20 @@
         window.open(url, '_blank', 'noopener,noreferrer');
         return;
       }
-      alert(label + ' 결제는 네이버 프리미엄콘텐츠(네프콘) 공식 채널에서만 안전하게 진행됩니다.\n공식 채널 오픈 심사 완료 즉시 이 버튼이 네프콘 결제 페이지로 자동 연결되며, 오픈 소식은 스레드 @valus.insight에서 가장 먼저 안내됩니다.');
+      var annualBtn = document.getElementById('bill-annual-btn');
+      var planCode = (storeKey === 'proAnnual' || (annualBtn && annualBtn.classList.contains('active'))) ? 'PRO_YEARLY' : 'PRO_MONTHLY';
+      if (window.ValusBilling && typeof window.ValusBilling.startCheckout === 'function') {
+        window.ValusBilling.startCheckout(planCode).then(function (res) {
+          var msg = (res && res.message)
+            ? res.message
+            : 'VALUS PRO 자체 결제(웹 안심 PG · 모바일 앱 인앱결제) 개통 준비 중입니다.';
+          alert(label + '\n\n' + msg + '\n(현재 모든 무료 계산기·지도·샘플 리포트는 결제 없이 바로 이용하실 수 있습니다.)');
+        }).catch(function () {
+          alert(label + '\n\nVALUS PRO 자체 결제(웹 안심 PG · 앱 인앱결제) 개통 준비 중입니다.');
+        });
+        return;
+      }
+      alert(label + '\n\nVALUS PRO 자체 결제(웹 안심 PG · 모바일 앱 인앱결제) 개통 준비 중입니다.');
     }
 
     function renderToolkits() {
@@ -2681,12 +2694,12 @@
       const hasNepeucon = Boolean(resolvePlanUrl('nepeucon'));
       grid.innerHTML = (catalogData.toolkits || []).map(function (tk) {
         const btnText = unlockedVault
-          ? '네프콘 구독자 공지 수령 안내'
-          : (hasNepeucon ? '네이버 프리미엄콘텐츠에서 받기 →' : '네프콘 구독으로 4종 함께 받기 →');
+          ? 'VALUS PRO 회원 다운로드 안내'
+          : (hasNepeucon ? 'VALUS PRO에서 받기 →' : 'VALUS PRO로 4종 함께 받기 →');
         return (
           '<article class="toolkit-card">' +
             '<div>' +
-              '<div class="toolkit-price">' + esc(tk.badge) + ' · 정가 ₩' + nf.format(tk.price_krw) + ' (네프콘 포함)</div>' +
+              '<div class="toolkit-price">' + esc(tk.badge) + ' · 정가 ₩' + nf.format(tk.price_krw) + ' (PRO 포함)</div>' +
               '<h3>' + esc(tk.title) + '</h3>' +
               '<p>' + esc(tk.desc) + '</p>' +
               '<div class="toolkit-specs">' + esc(tk.specs) + ' · 갱신 ' + esc(tk.updated_at) + '</div>' +
@@ -2790,10 +2803,10 @@
           '</table></div>' +
           '<div class="pro-lock-box" style="margin-top:12px;">' +
             '<h3>실제 청약홈·LH 공고 ' + realCount + '개 단지의 내 조건 자동 통과 판정이 잠겨 있습니다</h3>' +
-            '<p>위 표는 무료 샘플 1건 체험 결과입니다. 네이버 프리미엄콘텐츠(월 ₩5,900) 구독 후 패스키를 입력하면 현재 입력하신 현금(' + fmtMan(userCash) + ')·연봉(' + fmtMan(userIncome) + ')으로 실제 ' + realCount + '개 공고 전체가 1초 만에 일괄 판정됩니다.</p>' +
+            '<p>위 표는 무료 샘플 1건 체험 결과입니다. VALUS PRO 자체 멤버십(월 ₩5,900) 활성화 시 현재 입력하신 현금(' + fmtMan(userCash) + ')·연봉(' + fmtMan(userIncome) + ')으로 실제 ' + realCount + '개 공고 전체가 1초 만에 일괄 판정됩니다.</p>' +
             '<div style="display:flex; flex-wrap:wrap; gap:8px;">' +
-              '<a href="#pricing" class="btn-primary">네이버 프리미엄콘텐츠 월 ₩5,900 구독 →</a>' +
-              '<button type="button" class="btn-secondary" onclick="focusPasskeyInput()">구독자 패스키 입력</button>' +
+              '<a href="#pricing" class="btn-primary">VALUS PRO 월 ₩5,900 시작하기 →</a>' +
+              '<button type="button" class="btn-secondary" onclick="focusPasskeyInput()">PRO 이용권 코드 입력</button>' +
             '</div>' +
           '</div>';
       }
@@ -2860,7 +2873,7 @@
       }).join('');
       wrap.innerHTML =
         '<table class="compare-vs-table">' +
-          '<thead><tr><th>제공 기능 및 실전 자산</th><th>VALUS Free (무료 웹사이트)</th><th class="col-pro">네이버 프리미엄콘텐츠 · VALUS PRO (월 ₩5,900)</th></tr></thead>' +
+          '<thead><tr><th>제공 기능 및 실전 자산</th><th>VALUS Free (무료 웹사이트)</th><th class="col-pro">VALUS PRO 자체 멤버십 (월 ₩5,900)</th></tr></thead>' +
           '<tbody>' + rowsHtml + '</tbody>' +
         '</table>';
     }
@@ -2879,7 +2892,7 @@
         renderWeekly();
         renderToolkits();
 
-        // URL 원클릭 해제(?unlock=) 또는 메인 지도와 공유된 localStorage/sessionStorage 패스키 자동 복원
+        // URL 원클릭 해제(?unlock=) 또는 메인 지도와 공유된 localStorage/sessionStorage PRO 권한 자동 복원
         try {
           const sp = new URLSearchParams(window.location.search);
           const urlKey = (sp.get('unlock') || sp.get('passkey') || '').trim();
@@ -3113,5 +3126,6 @@
     });
   </script>
   <script src="../ads-config.js" defer></script>
+  <script src="../valus-billing-client.js?v=740" defer></script>
 </body>
 </html>
