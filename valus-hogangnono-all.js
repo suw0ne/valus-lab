@@ -1707,6 +1707,7 @@
       '<div class="vhn-hud-row vhn-cond-row" aria-label="호갱노노·네이버부동산 최소 조건 선택">' +
         '<button type="button" class="vhn-cond-btn" id="vhn-dd-region">📍 서울 ▾</button>' +
         '<button type="button" class="vhn-cond-btn" id="vhn-dd-nw33k" style="background:#f1efff;color:#4b3be8;border-color:#c7c2ff;" title="국토부 공식 전국 43,973개 전 단지 1년 실거래 검색">🏛️ 전국 4.4만 실거래</button>' +
+        '<a class="vhn-cond-btn" href="./listings.html" style="text-decoration:none;background:#e8f8ee;color:#027a48;border-color:#a7f3d0;" title="실거래 대조 매물 올리기·보기">🏠 매물 등록·보기</a>' +
         '<button type="button" class="vhn-cond-btn is-active" id="vhn-dd-mode">매매 ▾</button>' +
         '<button type="button" class="vhn-cond-btn" id="vhn-dd-price">가격 전체 ▾</button>' +
         '<button type="button" class="vhn-cond-btn" id="vhn-dd-area">34평(84㎡) ▾</button>' +

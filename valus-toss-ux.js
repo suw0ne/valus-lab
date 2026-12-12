@@ -420,7 +420,7 @@
           '<div class="vtoss-foot-actions">' +
             '<button type="button" class="vtoss-foot-btn purple" data-act="map">실거래 지도</button>' +
             '<a class="vtoss-foot-btn" href="./nationwide-trades.html" style="display:flex;align-items:center;justify-content:center;text-decoration:none;">전국 4.4만 실거래</a>' +
-            '<button type="button" class="vtoss-foot-btn" data-act="radar">급지 레이더</button>' +
+            '<a class="vtoss-foot-btn" href="./listings.html" style="display:flex;align-items:center;justify-content:center;text-decoration:none;background:#e8f8ee;color:#027a48;">🏠 매물 올리기</a>' +
           '</div>' +
         '</section>' +
 
