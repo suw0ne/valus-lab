@@ -1,0 +1,921 @@
+/* ==========================================================================
+   VALUS 전국 모든 아파트 실거래가 탐색기 (호갱노노 UX × DESIGN.md 준수)
+   - 네임스페이스: .vne-* (기존 스타일과 충돌 0%)
+   - 토큰: #f6f8fa 캔버스 / #ffffff 표면 / #f2f4f7 틴트 / #3182f6 토스 블루
+   - 모든 수치 tabular-nums 강제 · Card-in-Card 중첩 그림자 0% · 모바일 390px 가로오버플로우 0px
+   ========================================================================== */
+
+.vne-root {
+  --vne-canvas: #f6f8fa;
+  --vne-surface: #ffffff;
+  --vne-tint: #f2f4f7;
+  --vne-border: rgba(15, 23, 42, 0.085);
+  --vne-border-strong: rgba(15, 23, 42, 0.14);
+  --vne-ink: #191f28;
+  --vne-ink-2: #4e5968;
+  --vne-ink-muted: #6b7684;
+  --vne-blue: #3182f6;
+  --vne-blue-dark: #1b64da;
+  --vne-blue-tint: #eef4ff;
+  --vne-green: #028a3f;
+  --vne-green-tint: #e8f8ee;
+  --vne-red: #d92d3a;
+  --vne-red-tint: #ffeeef;
+  --vne-radius: 14px;
+  --vne-radius-sm: 10px;
+  --vne-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--vne-ink);
+  background: var(--vne-surface);
+  border: 1px solid var(--vne-border);
+  border-radius: 18px;
+  padding: 20px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  word-break: keep-all;
+}
+
+.vne-root *,
+.vne-root *::before,
+.vne-root *::after {
+  box-sizing: border-box;
+}
+
+.vne-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 헤더 & KPI 요약 바 */
+.vne-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--vne-border);
+}
+
+.vne-title-wrap {
+  min-width: 0;
+}
+
+.vne-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--vne-blue-dark);
+  background: var(--vne-blue-tint);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.vne-title {
+  margin: 0;
+  font-size: 1.24rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--vne-ink);
+  line-height: 1.3;
+}
+
+.vne-sub {
+  margin: 4px 0 0;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--vne-ink-2);
+  line-height: 1.5;
+}
+
+.vne-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.vne-kpi-cell {
+  background: var(--vne-tint);
+  border-radius: var(--vne-radius-sm);
+  padding: 12px 14px;
+  min-width: 0;
+}
+
+.vne-kpi-label {
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--vne-ink-muted);
+  margin-bottom: 4px;
+}
+
+.vne-kpi-val {
+  font-size: 1.18rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--vne-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.vne-kpi-val--blue {
+  color: var(--vne-blue-dark);
+}
+
+/* 전국 통합 초고속 검색바 */
+.vne-search-wrap {
+  position: relative;
+  margin-top: 16px;
+}
+
+.vne-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--vne-canvas);
+  border: 1.5px solid var(--vne-border-strong);
+  border-radius: 12px;
+  padding: 4px 12px;
+  transition: border-color 160ms var(--vne-ease), background-color 160ms var(--vne-ease);
+}
+
+.vne-search-box:focus-within {
+  border-color: var(--vne-blue);
+  background: var(--vne-surface);
+}
+
+.vne-search-icon {
+  font-size: 0.95rem;
+  color: var(--vne-ink-muted);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.vne-search-input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  padding: 10px 4px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--vne-ink);
+  font-family: inherit;
+}
+
+.vne-search-input::placeholder {
+  color: var(--vne-ink-muted);
+  font-weight: 500;
+}
+
+.vne-search-clear {
+  border: 0;
+  background: var(--vne-tint);
+  color: var(--vne-ink-2);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.vne-search-clear[hidden] {
+  display: none;
+}
+
+.vne-search-dropdown {
+  margin-top: 8px;
+  background: var(--vne-surface);
+  border: 1px solid var(--vne-border-strong);
+  border-radius: 12px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.vne-search-dropdown[hidden] {
+  display: none;
+}
+
+.vne-search-meta {
+  padding: 8px 14px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--vne-ink-muted);
+  background: var(--vne-canvas);
+  border-bottom: 1px solid var(--vne-border);
+}
+
+.vne-search-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border: 0;
+  border-bottom: 1px solid var(--vne-border);
+  background: var(--vne-surface);
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 140ms var(--vne-ease);
+}
+
+.vne-search-item:last-child {
+  border-bottom: 0;
+}
+
+.vne-search-item:hover,
+.vne-search-item:focus-visible {
+  background: var(--vne-blue-tint);
+  outline: none;
+}
+
+.vne-search-left {
+  min-width: 0;
+}
+
+.vne-search-apt {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--vne-ink);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.vne-search-loc {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--vne-ink-muted);
+  margin-top: 2px;
+}
+
+.vne-search-price {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--vne-blue-dark);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 유형 배지 */
+.vne-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 0.69rem;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.vne-badge--apt {
+  background: var(--vne-blue-tint);
+  color: var(--vne-blue-dark);
+}
+
+.vne-badge--silv {
+  background: #f3efff;
+  color: #5b32d6;
+}
+
+.vne-badge--offi {
+  background: #fff4e5;
+  color: #b55800;
+}
+
+.vne-badge--rh {
+  background: var(--vne-tint);
+  color: var(--vne-ink-2);
+}
+
+.vne-badge--high {
+  background: var(--vne-red-tint);
+  color: var(--vne-red);
+}
+
+.vne-badge--direct {
+  background: #fff4e5;
+  color: #b55800;
+}
+
+/* 17개 시도 칩 바 */
+.vne-section-title {
+  margin: 20px 0 10px;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--vne-ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vne-section-hint {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--vne-ink-muted);
+}
+
+.vne-sido-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.vne-sido-chip {
+  border: 1px solid var(--vne-border);
+  background: var(--vne-surface);
+  color: var(--vne-ink-2);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+  min-height: 36px;
+  transition: background-color 160ms var(--vne-ease), border-color 160ms var(--vne-ease), color 160ms var(--vne-ease);
+}
+
+.vne-sido-chip:hover {
+  border-color: var(--vne-blue);
+  color: var(--vne-blue-dark);
+}
+
+.vne-sido-chip.is-active {
+  background: var(--vne-blue);
+  border-color: var(--vne-blue);
+  color: #ffffff;
+}
+
+/* 시군구 그리드 */
+.vne-sigungu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.vne-sigungu-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 11px 12px;
+  border: 1px solid var(--vne-border);
+  border-radius: var(--vne-radius-sm);
+  background: var(--vne-canvas);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  min-width: 0;
+  transition: border-color 160ms var(--vne-ease), background-color 160ms var(--vne-ease), transform 160ms var(--vne-ease);
+}
+
+@media (hover: hover) {
+  .vne-sigungu-btn:hover {
+    border-color: var(--vne-blue);
+    background: var(--vne-surface);
+    transform: translateY(-1px);
+  }
+}
+
+.vne-sigungu-btn.is-active {
+  border-color: var(--vne-blue);
+  background: var(--vne-blue-tint);
+}
+
+.vne-sigungu-name {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--vne-ink);
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vne-sigungu-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--vne-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.vne-sigungu-avg {
+  color: var(--vne-blue-dark);
+  font-weight: 700;
+}
+
+/* 선택 시군구 단지 전수 리스트 */
+.vne-district-panel {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--vne-border);
+}
+
+.vne-district-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.vne-district-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--vne-ink);
+}
+
+.vne-district-stats {
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--vne-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.vne-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.vne-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  background: var(--vne-tint);
+  padding: 4px;
+  border-radius: 10px;
+}
+
+.vne-seg-btn {
+  border: 0;
+  background: transparent;
+  color: var(--vne-ink-2);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-family: inherit;
+  min-height: 32px;
+}
+
+.vne-seg-btn.is-active {
+  background: var(--vne-surface);
+  color: var(--vne-ink);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.vne-controls-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.vne-local-filter {
+  border: 1px solid var(--vne-border-strong);
+  border-radius: 9px;
+  padding: 7px 11px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--vne-ink);
+  background: var(--vne-surface);
+  font-family: inherit;
+  min-width: 150px;
+}
+
+.vne-sort-select {
+  border: 1px solid var(--vne-border-strong);
+  border-radius: 9px;
+  padding: 7px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--vne-ink);
+  background: var(--vne-surface);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* 단지 테이블/리스트 */
+.vne-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.vne-apt-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 13px 14px;
+  border: 1px solid var(--vne-border);
+  border-radius: 12px;
+  background: var(--vne-surface);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  width: 100%;
+  min-width: 0;
+  transition: border-color 160ms var(--vne-ease), background-color 160ms var(--vne-ease), transform 160ms var(--vne-ease);
+}
+
+@media (hover: hover) {
+  .vne-apt-row:hover {
+    border-color: var(--vne-blue);
+    background: var(--vne-canvas);
+    transform: translateY(-1px);
+  }
+}
+
+.vne-apt-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vne-apt-name-wrap {
+  min-width: 0;
+}
+
+.vne-apt-name {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--vne-ink);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.vne-apt-sub {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--vne-ink-muted);
+  margin-top: 2px;
+}
+
+.vne-apt-price-col {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.vne-apt-price {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--vne-blue-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.vne-apt-price-meta {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--vne-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.vne-apt-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--vne-border);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--vne-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.vne-delta-up {
+  color: var(--vne-red);
+  font-weight: 700;
+}
+
+.vne-delta-down {
+  color: var(--vne-blue-dark);
+  font-weight: 700;
+}
+
+.vne-more-wrap {
+  margin-top: 14px;
+  text-align: center;
+}
+
+.vne-more-btn {
+  border: 1px solid var(--vne-border-strong);
+  background: var(--vne-surface);
+  color: var(--vne-ink);
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 10px 22px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  min-height: 42px;
+}
+
+.vne-more-btn:hover {
+  border-color: var(--vne-blue);
+  color: var(--vne-blue-dark);
+}
+
+.vne-empty {
+  padding: 28px 16px;
+  text-align: center;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--vne-ink-muted);
+  background: var(--vne-canvas);
+  border-radius: 12px;
+}
+
+.vne-disclaimer {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--vne-border);
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--vne-ink-muted);
+  line-height: 1.5;
+}
+
+/* 단지 상세 드로어 (PC 우측 패널 / 모바일 바텀시트) */
+.vne-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 9990;
+  display: flex;
+  justify-content: flex-end;
+  align-items: stretch;
+}
+
+.vne-drawer-backdrop[hidden] {
+  display: none;
+}
+
+.vne-drawer {
+  width: 100%;
+  max-width: 520px;
+  height: 100%;
+  background: var(--vne-surface);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--vne-ink);
+}
+
+.vne-drawer-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--vne-border);
+  flex-shrink: 0;
+}
+
+.vne-drawer-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--vne-ink);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.vne-drawer-sub {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--vne-ink-muted);
+}
+
+.vne-drawer-close {
+  border: 0;
+  background: var(--vne-tint);
+  color: var(--vne-ink);
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.vne-drawer-body {
+  padding: 16px 20px 28px;
+  overflow-y: auto;
+  flex: 1 1 auto;
+}
+
+.vne-drawer-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.vne-drawer-kpi {
+  background: var(--vne-tint);
+  border-radius: 10px;
+  padding: 11px 12px;
+}
+
+.vne-drawer-kpi-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--vne-ink-muted);
+}
+
+.vne-drawer-kpi-val {
+  margin-top: 4px;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--vne-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.vne-drawer-kpi-sub {
+  margin-top: 2px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--vne-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.vne-area-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.vne-area-chip {
+  border: 1px solid var(--vne-border);
+  background: var(--vne-surface);
+  color: var(--vne-ink-2);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.vne-area-chip.is-active {
+  background: var(--vne-ink);
+  border-color: var(--vne-ink);
+  color: #ffffff;
+}
+
+.vne-chart-box {
+  margin-top: 14px;
+  padding: 12px;
+  background: var(--vne-canvas);
+  border: 1px solid var(--vne-border);
+  border-radius: 12px;
+}
+
+.vne-chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--vne-ink-2);
+  margin-bottom: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.vne-chart-svg {
+  width: 100%;
+  height: 150px;
+  display: block;
+}
+
+.vne-table-wrap {
+  margin-top: 12px;
+  border: 1px solid var(--vne-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.vne-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.vne-table th {
+  background: var(--vne-canvas);
+  color: var(--vne-ink-muted);
+  font-weight: 700;
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--vne-border);
+  font-size: 0.73rem;
+}
+
+.vne-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--vne-border);
+  color: var(--vne-ink);
+  font-weight: 600;
+}
+
+.vne-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.vne-table td.is-price {
+  font-weight: 800;
+  color: var(--vne-blue-dark);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.vne-table th.is-right {
+  text-align: right;
+}
+
+/* 모바일(<=720px, 390px 검증) 대응 */
+@media (max-width: 720px) {
+  .vne-root {
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  .vne-kpi-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vne-sigungu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vne-list {
+    grid-template-columns: 1fr;
+  }
+
+  .vne-controls-right {
+    width: 100%;
+  }
+
+  .vne-local-filter {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .vne-drawer-backdrop {
+    align-items: flex-end;
+  }
+
+  .vne-drawer {
+    max-width: 100%;
+    height: 88vh;
+    border-radius: 18px 18px 0 0;
+  }
+
+  .vne-drawer-kpis {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vne-root * {
+    transition: none !important;
+    transform: none !important;
+  }
+}

@@ -1358,9 +1358,9 @@
 
     sheet.innerHTML =
       '<div class="vhn-hero">' +
-        '<div class="vhn-hero-nav"><button type="button" class="vhn-hero-btn" id="vhn-nw-close">← 닫기</button><span id="vhn-nw-meta-chip" style="font-size:0.72rem;font-weight:800;opacity:0.95;">국토부 공식 33,078 단지</span></div>' +
-        '<h3 class="vhn-sheet-title">🏛️ 전국 전 단지 국토부 실거래</h3>' +
-        '<div class="vhn-sheet-loc" id="vhn-nw-sub">전국 251개 시군구 · 아파트·분양권·오피스텔 32.8만건</div>' +
+        '<div class="vhn-hero-nav"><button type="button" class="vhn-hero-btn" id="vhn-nw-close">← 닫기</button><a href="./nationwide-trades.html" class="vhn-hero-btn" style="text-decoration:none;background:#ffffff;color:#4b3be8;">📈 1년 차트 전체화면 ↗</a></div>' +
+        '<h3 class="vhn-sheet-title">🏛️ 전국 43,973 전 단지 실거래</h3>' +
+        '<div class="vhn-sheet-loc" id="vhn-nw-sub">전국 252개 시군구 · 최근 1년 실거래 78.4만건</div>' +
       '</div>' +
       '<div class="vhn-sheet-body" style="padding:12px;">' +
         '<div style="display:flex;gap:6px;margin-bottom:10px;">' +
@@ -1706,7 +1706,7 @@
     hud.innerHTML =
       '<div class="vhn-hud-row vhn-cond-row" aria-label="호갱노노·네이버부동산 최소 조건 선택">' +
         '<button type="button" class="vhn-cond-btn" id="vhn-dd-region">📍 서울 ▾</button>' +
-        '<button type="button" class="vhn-cond-btn" id="vhn-dd-nw33k" style="background:#f1efff;color:#4b3be8;border-color:#c7c2ff;" title="국토부 공식 전국 33,078개 전 단지 실거래 검색">🏛️ 전국 3.3만 실거래</button>' +
+        '<button type="button" class="vhn-cond-btn" id="vhn-dd-nw33k" style="background:#f1efff;color:#4b3be8;border-color:#c7c2ff;" title="국토부 공식 전국 43,973개 전 단지 1년 실거래 검색">🏛️ 전국 4.4만 실거래</button>' +
         '<button type="button" class="vhn-cond-btn is-active" id="vhn-dd-mode">매매 ▾</button>' +
         '<button type="button" class="vhn-cond-btn" id="vhn-dd-price">가격 전체 ▾</button>' +
         '<button type="button" class="vhn-cond-btn" id="vhn-dd-area">34평(84㎡) ▾</button>' +
@@ -1724,7 +1724,7 @@
           }).join('') +
         '</div>' +
         '<div style="margin-top:8px;padding-top:8px;border-top:1px solid #eef0f3;">' +
-          '<button type="button" class="vhn-cond-item" id="vhn-open-nationwide-252" style="width:100%;background:#f1efff;color:#4b3be8;font-weight:900;">🏛️ 전국 33,078개 전 단지 국토부 실거래 탐색 →</button>' +
+          '<button type="button" class="vhn-cond-item" id="vhn-open-nationwide-252" style="width:100%;background:#f1efff;color:#4b3be8;font-weight:900;">🏛️ 전국 43,973개 전 단지 1년 실거래 탐색 →</button>' +
         '</div>' +
       '</div>' +
 

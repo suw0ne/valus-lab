@@ -398,7 +398,7 @@
       '<div class="vtoss-live-grid">' +
         '<section class="vtoss-panel vtoss-panel-re" aria-label="부동산 핵심 실거래">' +
           '<div class="vtoss-panel-head">' +
-            '<h2 class="vtoss-panel-title"><span class="vtoss-title-dot purple"></span>부동산 · 전국 33,078 단지 실거래</h2>' +
+            '<h2 class="vtoss-panel-title"><span class="vtoss-title-dot purple"></span>부동산 · 전국 43,973 단지 실거래</h2>' +
             '<button type="button" class="vtoss-more-btn" data-act="map">지도 전체보기 ›</button>' +
           '</div>' +
           '<div class="vtoss-rows">' +
@@ -419,7 +419,7 @@
           '</div>' +
           '<div class="vtoss-foot-actions">' +
             '<button type="button" class="vtoss-foot-btn purple" data-act="map">실거래 지도</button>' +
-            '<button type="button" class="vtoss-foot-btn" id="vtoss-open-nw33k">전국 3.3만 실거래</button>' +
+            '<a class="vtoss-foot-btn" href="./nationwide-trades.html" style="display:flex;align-items:center;justify-content:center;text-decoration:none;">전국 4.4만 실거래</a>' +
             '<button type="button" class="vtoss-foot-btn" data-act="radar">급지 레이더</button>' +
           '</div>' +
         '</section>' +

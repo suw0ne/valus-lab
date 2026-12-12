@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; script-src 'self'; connect-src 'self';" />
+  <title>전국 모든 아파트 실거래가 탐색기 | VALUS LAB</title>
+  <meta name="description" content="국토교통부 실거래가 공개시스템 공식 데이터 기반 대한민국 전국 253개 시군구 모든 아파트·분양입주권·오피스텔 실거래가·전월세·신고가·전세가율 통합 검색기" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="./valus-nationwide-explorer.css" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f6f8fa;
+      color: #191f28;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .vne-page-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      padding: 12px 16px;
+    }
+    .vne-page-bar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .vne-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #191f28;
+      font-weight: 800;
+      font-size: 0.96rem;
+      letter-spacing: -0.02em;
+    }
+    .vne-brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #080e1d;
+      color: #dfc173;
+      font-weight: 900;
+      font-size: 0.85rem;
+    }
+    .vne-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #3182f6;
+      background: #eef4ff;
+      padding: 7px 12px;
+      border-radius: 999px;
+    }
+    .vne-page-main {
+      max-width: 1160px;
+      margin: 18px auto 40px;
+      padding: 0 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="vne-page-bar">
+    <div class="vne-page-bar-inner">
+      <a class="vne-brand" href="./">
+        <span class="vne-brand-mark">V</span>
+        <span>VALUS LAB · 전국 모든 아파트 실거래가</span>
+      </a>
+      <a class="vne-back-link" href="./">메인으로 돌아가기</a>
+    </div>
+  </header>
+  <main class="vne-page-main">
+    <div id="valus-nationwide-explorer-mount"></div>
+  </main>
+  <script src="./valus-nationwide-trades.js" defer></script>
+  <script src="./valus-nationwide-explorer.js" defer></script>
+</body>
+</html>
