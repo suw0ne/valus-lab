@@ -67,6 +67,7 @@
   <link rel="stylesheet" href="./valus-watchlist-hub.css?v=380" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="./valus-imjang-tour.css?v=400" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="./valus-toss-securities.css?v=691" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="./valus-stock-simulator.css?v=820" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="./valus-tax-report.css?v=450" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="./valus-kimp-chart.css?v=480" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="./valus-calc-studio.css?v=540" media="print" onload="this.media='all'" />
@@ -9509,6 +9510,7 @@
         </div>
 
         <div id="valus-toss-sec-mount" aria-label="한국주식·미국주식·채권 보드"></div>
+        <div id="valus-stock-sim-mount" aria-label="주목 종목·ETF 예상 수익 시뮬레이터"></div>
         <div id="valus-kimp-chart-root" style="margin:16px 0 20px;" hidden aria-label="업비트 김치프리미엄 및 캔들 차트"></div>
         <div id="valus-watchlist-mount" hidden style="margin:16px 0 20px;" aria-label="통합 관심자산"></div>
 
@@ -11760,10 +11762,12 @@
       });
       // v68.0 경제 분야별 스코프 완벽 격리 (주식 탭엔 주식만, 코인 탭엔 코인·김프만)
       const secEl = document.getElementById('valus-toss-sec-mount');
+      const stockSimEl = document.getElementById('valus-stock-sim-mount');
       const kimpEl = document.getElementById('valus-kimp-chart-root');
       const wlEl = document.getElementById('valus-watchlist-mount');
       if (wlEl) wlEl.hidden = true;
       const isCryptoScope = (macroActiveSector === 'btc');
+      if (stockSimEl) stockSimEl.hidden = isCryptoScope;
       if (secEl) secEl.hidden = isCryptoScope;
       if (kimpEl) kimpEl.hidden = !isCryptoScope;
       // v70.0: 주식·채권/환율 탭일 때는 비트코인 KPI 카드 숨기고 거시·환율·금리 지표만 집중
@@ -13426,6 +13430,7 @@
         items: [
           { key: 'kr', label: '한국주식·ETF', act: function () { valusSubnavState.secSub = 'kr'; jumpToCategory('kr'); if (window.ValusTossSecurities && window.ValusTossSecurities.setTab) window.ValusTossSecurities.setTab('kr'); } },
           { key: 'us', label: '미국주식·ETF', act: function () { valusSubnavState.secSub = 'us'; jumpToCategory('us'); if (window.ValusTossSecurities && window.ValusTossSecurities.setTab) window.ValusTossSecurities.setTab('us'); } },
+          { key: 'stocksim', label: '예상수익 시뮬레이터', act: function () { valusSubnavState.secSub = 'stocksim'; renderCategorySubnav('kr', 'stocksim'); var el = document.getElementById('valus-stock-sim-mount'); if (el) { el.hidden = false; el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } } },
           { key: 'bond', label: '채권·파킹금리', act: function () { valusSubnavState.secSub = 'bond'; jumpToCategory('macro'); if (window.ValusTossSecurities && window.ValusTossSecurities.setTab) window.ValusTossSecurities.setTab('bond'); } },
           { key: 'fx', label: '환율·거시 유동성', act: function () { valusSubnavState.secSub = 'fx'; jumpToCategory('fx'); if (window.ValusTossSecurities && window.ValusTossSecurities.setTab) window.ValusTossSecurities.setTab('all'); } }
         ]
@@ -19232,6 +19237,7 @@
   <script src="./valus-imjang-tour.js?v=400" defer></script>
   <script src="./valus-live-feed.js?v=760" defer></script>
   <script src="./valus-toss-securities.js?v=732" defer></script>
+  <script src="./valus-stock-simulator.js?v=820" defer></script>
   <script src="./valus-visual-craft.js?v=430" defer></script>
   <script src="./valus-superapp-leaders.js?v=460" defer></script>
   <script src="./valus-tax-report.js?v=450" defer></script>

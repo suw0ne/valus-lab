@@ -1,0 +1,464 @@
+/* ==========================================================================
+   VALUS LAB v82.0 — 테마별 주목 종목·ETF 탐색 & 예상 수익·금액 시뮬레이터 (.vss-*)
+   - OKLCH/HEX 중립 표면 + 블루/그린 의미색 절제 + tabular-nums + 모바일 390px 완전 대응
+   ========================================================================== */
+
+.vss-wrap {
+  margin-top: 18px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  font-family: inherit;
+  color: #191f28;
+  box-sizing: border-box;
+}
+
+.vss-wrap *,
+.vss-wrap *::before,
+.vss-wrap *::after {
+  box-sizing: border-box;
+}
+
+.vss-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.vss-kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #3182f6;
+  background: #eef4ff;
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+
+.vss-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  color: #111827;
+}
+
+.vss-sub {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: #6b7684;
+  line-height: 1.45;
+}
+
+.vss-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.vss-tab {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid #e5e8eb;
+  background: #f8fafc;
+  color: #4e5968;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 120ms ease;
+}
+
+.vss-tab.is-on {
+  background: #111827;
+  border-color: #111827;
+  color: #ffffff;
+}
+
+.vss-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.vss-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1.5px solid #e5e8eb;
+  background: #ffffff;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 120ms ease, background 120ms ease, transform 120ms ease;
+}
+
+.vss-card:hover {
+  border-color: #93c5fd;
+  transform: translateY(-1px);
+}
+
+.vss-card.is-selected {
+  border-color: #3182f6;
+  background: #f5f9ff;
+}
+
+.vss-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.vss-card-name {
+  font-size: 0.86rem;
+  font-weight: 900;
+  color: #111827;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vss-card-tag {
+  font-size: 0.66rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: #f2f4f6;
+  color: #4e5968;
+  flex-shrink: 0;
+}
+
+.vss-card-price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.vss-card-price {
+  font-size: 0.94rem;
+  font-weight: 900;
+  color: #191f28;
+}
+
+.vss-card-chg {
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+.vss-card-chg.up { color: #e11d48; }
+.vss-card-chg.dn { color: #2563eb; }
+
+.vss-card-meta {
+  font-size: 0.71rem;
+  color: #6b7684;
+  line-height: 1.35;
+}
+
+.vss-card-div {
+  font-size: 0.71rem;
+  font-weight: 800;
+  color: #027a48;
+}
+
+.vss-sim-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #eef0f3;
+}
+
+.vss-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #f8fafc;
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.vss-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vss-field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #333d4b;
+}
+
+.vss-field-val {
+  color: #3182f6;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.vss-input-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.vss-num-inp {
+  flex: 1;
+  height: 38px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1.5px solid #d1d5db;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #111827;
+  font-variant-numeric: tabular-nums;
+}
+
+.vss-unit {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #6b7684;
+  white-space: nowrap;
+}
+
+.vss-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.vss-chip {
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 8px;
+  border: 1px solid #e5e8eb;
+  background: #ffffff;
+  color: #4e5968;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.vss-chip.is-on {
+  background: #3182f6;
+  border-color: #3182f6;
+  color: #ffffff;
+}
+
+.vss-range {
+  width: 100%;
+  accent-color: #3182f6;
+}
+
+.vss-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.vss-check-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #333d4b;
+  cursor: pointer;
+}
+
+.vss-results {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.vss-selected-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: #f1f5f9;
+  font-size: 0.8rem;
+}
+
+.vss-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.vss-kpi {
+  padding: 12px 13px;
+  border-radius: 14px;
+  border: 1px solid #e5e8eb;
+  background: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.vss-kpi.primary {
+  background: #f5f9ff;
+  border-color: #bfdbfe;
+}
+
+.vss-kpi-lbl {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #6b7684;
+}
+
+.vss-kpi-val {
+  margin-top: 3px;
+  font-size: 1.12rem;
+  font-weight: 900;
+  color: #111827;
+}
+
+.vss-kpi-val.blue { color: #1b64da; }
+.vss-kpi-val.green { color: #027a48; }
+.vss-kpi-val.red { color: #e11d48; }
+
+.vss-kpi-sub {
+  margin-top: 2px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #6b7684;
+}
+
+.vss-chart-box {
+  border: 1px solid #e5e8eb;
+  border-radius: 14px;
+  padding: 12px;
+  background: #ffffff;
+}
+
+.vss-chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #333d4b;
+}
+
+.vss-legend {
+  display: flex;
+  gap: 10px;
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: #6b7684;
+}
+
+.vss-scenarios {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.vss-sc-card {
+  padding: 10px 11px;
+  border-radius: 12px;
+  border: 1px solid #e5e8eb;
+  background: #f8fafc;
+  font-variant-numeric: tabular-nums;
+}
+
+.vss-sc-card.mid {
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+
+.vss-sc-title {
+  font-size: 0.71rem;
+  font-weight: 800;
+  color: #4e5968;
+}
+
+.vss-sc-val {
+  margin-top: 3px;
+  font-size: 0.94rem;
+  font-weight: 900;
+  color: #111827;
+}
+
+.vss-sc-sub {
+  margin-top: 2px;
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: #6b7684;
+}
+
+.vss-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #eef0f3;
+}
+
+.vss-disclaimer {
+  font-size: 0.71rem;
+  color: #6b7684;
+  line-height: 1.45;
+  flex: 1;
+  min-width: 220px;
+}
+
+.vss-copy-btn {
+  height: 36px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 10px;
+  background: #111827;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.vss-copy-btn:hover { background: #1f2937; }
+
+@media (max-width: 960px) {
+  .vss-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vss-sim-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .vss-wrap { padding: 14px; border-radius: 16px; }
+  .vss-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .vss-card { padding: 10px; }
+  .vss-kpis { grid-template-columns: 1fr; }
+  .vss-scenarios { grid-template-columns: 1fr; }
+}
