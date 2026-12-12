@@ -1,0 +1,592 @@
+/* ==========================================================================
+   VALUS 전국 아파트 1:1 겹쳐보기 비교 & TOP 랭킹 보드
+   (토스증권 Master-Detail × 아실 1:1 대칭 비교 × 네이버 ㎡↔평 × 호갱노노 시도 막대)
+   - 네임스페이스: .vac-* (충돌 0%) · DESIGN.md 100% 준수 · tabular-nums · 모바일 390px 0px 오버플로우
+   ========================================================================== */
+
+.vac-root {
+  --vac-canvas: #f6f8fa;
+  --vac-surface: #ffffff;
+  --vac-tint: #f2f4f7;
+  --vac-border: rgba(15, 23, 42, 0.075);
+  --vac-border-strong: rgba(15, 23, 42, 0.14);
+  --vac-ink: #191f28;
+  --vac-ink-2: #4e5968;
+  --vac-ink-muted: #6b7684;
+  --vac-blue: #3182f6;
+  --vac-blue-dark: #1b64da;
+  --vac-blue-tint: #eef4ff;
+  --vac-coral: #f04452;
+  --vac-coral-dark: #d92d3a;
+  --vac-coral-tint: #ffeeef;
+  --vac-green: #028a3f;
+  --vac-green-tint: #e8f8ee;
+  --vac-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--vac-ink);
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  word-break: keep-all;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.vac-root *,
+.vac-root *::before,
+.vac-root *::after {
+  box-sizing: border-box;
+}
+
+.vac-num { font-variant-numeric: tabular-nums; }
+
+.vac-card {
+  background: var(--vac-surface);
+  border: 1px solid var(--vac-border);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+/* 상단 바: 토스증권 절제 헤더 + 네이버 ㎡↔평 글로벌 스위치 */
+.vac-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.vac-title-wrap h1 {
+  margin: 0;
+  font-size: 1.24rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.vac-title-wrap p {
+  margin: 4px 0 0;
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: var(--vac-ink-2);
+}
+
+.vac-top-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.vac-unit-btn {
+  border: 1px solid var(--vac-border-strong);
+  background: var(--vac-surface);
+  color: var(--vac-ink);
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 8px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+  min-height: 36px;
+}
+
+.vac-unit-btn.is-py {
+  background: var(--vac-ink);
+  border-color: var(--vac-ink);
+  color: #ffffff;
+}
+
+.vac-ts-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--vac-green);
+  background: var(--vac-green-tint);
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 섹션 A: 아실식 1:1 아파트 겹쳐보기 비교기 */
+.vac-sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.vac-sec-title {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 800;
+}
+
+.vac-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.vac-preset-btn {
+  border: 1px solid var(--vac-border);
+  background: var(--vac-canvas);
+  color: var(--vac-ink-2);
+  font-size: 0.77rem;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.vac-preset-btn:hover {
+  border-color: var(--vac-blue);
+  color: var(--vac-blue-dark);
+  background: var(--vac-blue-tint);
+}
+
+.vac-preset-btn--rand {
+  background: var(--vac-blue-tint);
+  border-color: rgba(49, 130, 246, 0.25);
+  color: var(--vac-blue-dark);
+}
+
+.vac-pickers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.vac-picker {
+  position: relative;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--vac-canvas);
+  border: 1.5px solid var(--vac-border);
+}
+
+.vac-picker--a { border-top: 3px solid var(--vac-blue); }
+.vac-picker--b { border-top: 3px solid var(--vac-coral); }
+
+.vac-picker-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.vac-picker-label--a { color: var(--vac-blue-dark); }
+.vac-picker-label--b { color: var(--vac-coral-dark); }
+
+.vac-input {
+  width: 100%;
+  border: 1px solid var(--vac-border-strong);
+  border-radius: 9px;
+  padding: 9px 11px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--vac-ink);
+  background: var(--vac-surface);
+  font-family: inherit;
+}
+
+.vac-input:focus {
+  outline: none;
+  border-color: var(--vac-blue);
+}
+
+.vac-suggest {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: calc(100% - 4px);
+  z-index: 40;
+  background: var(--vac-surface);
+  border: 1px solid var(--vac-border-strong);
+  border-radius: 10px;
+  max-height: 240px;
+  overflow-y: auto;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.10);
+}
+
+.vac-suggest[hidden] { display: none; }
+
+.vac-sug-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--vac-border);
+  background: var(--vac-surface);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  font-size: 0.81rem;
+}
+
+.vac-sug-item:hover { background: var(--vac-blue-tint); }
+
+/* 동기화 2라인 오버레이 차트 */
+.vac-chart-wrap {
+  margin-top: 14px;
+  padding: 14px;
+  background: var(--vac-canvas);
+  border-radius: 12px;
+}
+
+.vac-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.vac-leg-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.vac-leg-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  margin-right: 5px;
+}
+
+.vac-chart-svg {
+  width: 100%;
+  height: 210px;
+  display: block;
+}
+
+/* 아실식 중앙축 대칭 비교 매트릭스 */
+.vac-sym-table {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vac-sym-row {
+  display: grid;
+  grid-template-columns: 1fr 124px 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--vac-canvas);
+  font-variant-numeric: tabular-nums;
+}
+
+.vac-sym-row--head {
+  background: transparent;
+  padding: 6px 12px;
+  font-weight: 800;
+}
+
+.vac-sym-a {
+  text-align: right;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--vac-ink);
+}
+
+.vac-sym-b {
+  text-align: left;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--vac-ink);
+}
+
+.vac-sym-a.is-win { color: var(--vac-blue-dark); font-weight: 900; }
+.vac-sym-b.is-win { color: var(--vac-coral-dark); font-weight: 900; }
+
+.vac-sym-mid {
+  text-align: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--vac-ink-muted);
+  background: var(--vac-surface);
+  padding: 4px 8px;
+  border-radius: 999px;
+}
+
+/* 섹션 B: 토스증권 Master-Detail 분할 × 아실 3단 델타 랭킹 보드 */
+.vac-rank-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.vac-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  background: var(--vac-tint);
+  padding: 4px;
+  border-radius: 11px;
+}
+
+.vac-tab {
+  border: 0;
+  background: transparent;
+  color: var(--vac-ink-2);
+  font-size: 0.81rem;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  min-height: 34px;
+}
+
+.vac-tab.is-active {
+  background: var(--vac-surface);
+  color: var(--vac-ink);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.vac-rank-right-ctrl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.vac-select {
+  border: 1px solid var(--vac-border-strong);
+  border-radius: 9px;
+  padding: 7px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--vac-ink);
+  background: var(--vac-surface);
+  font-family: inherit;
+}
+
+.vac-master-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 14px;
+  align-items: start;
+}
+
+.vac-master-detail.is-collapsed {
+  grid-template-columns: 1fr;
+}
+
+.vac-rank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vac-rank-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 13px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--vac-surface);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: background-color 140ms var(--vac-ease), border-color 140ms var(--vac-ease);
+}
+
+.vac-rank-row:hover {
+  background: var(--vac-canvas);
+}
+
+.vac-rank-row.is-selected {
+  background: var(--vac-blue-tint);
+  border-color: rgba(49, 130, 246, 0.35);
+}
+
+.vac-rank-no {
+  font-size: 0.88rem;
+  font-weight: 900;
+  color: var(--vac-ink-muted);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.vac-rank-row:nth-child(-n+3) .vac-rank-no {
+  color: var(--vac-blue-dark);
+}
+
+.vac-rank-apt {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--vac-ink);
+}
+
+.vac-rank-loc {
+  margin-top: 2px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--vac-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.vac-rank-right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.vac-rank-price {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--vac-ink);
+}
+
+.vac-rank-delta {
+  margin-top: 2px;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.vac-up { color: var(--vac-coral-dark); }
+.vac-down { color: var(--vac-blue-dark); }
+.vac-good { color: var(--vac-green); }
+
+/* 토스증권 우측 360px 인라인 프리뷰 카드 */
+.vac-preview-pane {
+  position: sticky;
+  top: 72px;
+  background: var(--vac-canvas);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.vac-preview-pane[hidden] { display: none; }
+
+.vac-prev-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 800;
+}
+
+.vac-prev-sub {
+  margin: 3px 0 10px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--vac-ink-muted);
+}
+
+.vac-prev-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.vac-mini-btn {
+  border: 1px solid var(--vac-border-strong);
+  background: var(--vac-surface);
+  color: var(--vac-ink);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.vac-mini-btn--a:hover { border-color: var(--vac-blue); color: var(--vac-blue-dark); }
+.vac-mini-btn--b:hover { border-color: var(--vac-coral); color: var(--vac-coral-dark); }
+
+.vac-prev-trades {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.vac-prev-trow {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  background: var(--vac-surface);
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 호갱노노식 17개 시도 국평 평균 막대 비교 */
+.vac-sido-bars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 18px;
+}
+
+.vac-sbar-row {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr) 78px;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.vac-sbar-track {
+  height: 10px;
+  background: var(--vac-tint);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.vac-sbar-fill {
+  height: 100%;
+  background: var(--vac-blue);
+  border-radius: 999px;
+}
+
+.vac-disclaimer {
+  margin: 0;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--vac-ink-muted);
+  line-height: 1.5;
+}
+
+@media (max-width: 960px) {
+  .vac-master-detail { grid-template-columns: 1fr; }
+  .vac-preview-pane { position: static; }
+}
+
+@media (max-width: 720px) {
+  .vac-card { padding: 14px; border-radius: 14px; }
+  .vac-pickers { grid-template-columns: 1fr; }
+  .vac-sym-row { grid-template-columns: 1fr 94px 1fr; padding: 9px 8px; }
+  .vac-sym-a, .vac-sym-b { font-size: 0.82rem; }
+  .vac-sido-bars { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vac-root * { transition: none !important; transform: none !important; }
+}

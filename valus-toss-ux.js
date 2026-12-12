@@ -420,10 +420,11 @@
               );
             }).join('') +
           '</div>' +
-          '<div class="vtoss-foot-actions">' +
+          '<div class="vtoss-foot-actions" style="grid-template-columns:repeat(4,minmax(0,1fr));">' +
             '<button type="button" class="vtoss-foot-btn purple" data-act="map">실거래 지도</button>' +
-            '<a class="vtoss-foot-btn" href="./nationwide-trades.html" style="display:flex;align-items:center;justify-content:center;text-decoration:none;">전국 4.4만 실거래</a>' +
-            '<a class="vtoss-foot-btn" href="./listings.html" style="display:flex;align-items:center;justify-content:center;text-decoration:none;background:#e8f8ee;color:#027a48;">🏠 매물 올리기</a>' +
+            '<a class="vtoss-foot-btn" href="./nationwide-trades.html" style="display:flex;align-items:center;justify-content:center;text-decoration:none;">4.4만 실거래</a>' +
+            '<a class="vtoss-foot-btn" href="./compare-rankings.html" id="vtoss-open-compare" style="display:flex;align-items:center;justify-content:center;text-decoration:none;background:#eef4ff;color:#1b64da;">⚖️ 1:1 비교</a>' +
+            '<a class="vtoss-foot-btn" href="./listings.html" style="display:flex;align-items:center;justify-content:center;text-decoration:none;background:#e8f8ee;color:#027a48;">🏠 매물</a>' +
           '</div>' +
         '</section>' +
 

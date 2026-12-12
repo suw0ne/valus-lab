@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; script-src 'self'; connect-src 'self';" />
+  <title>전국 4.4만 아파트 1:1 실거래 비교 · 신고가/급락 TOP 랭킹 | VALUS LAB</title>
+  <meta name="description" content="아실 1:1 가격 겹쳐보기 비교 + 토스증권 Master-Detail 분할 프리뷰 + 전국 43,973개 아파트 신고가·급락·거래량·전세가율 TOP 랭킹" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="./valus-asil-compare.css" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f6f8fa;
+      color: #191f28;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .vac-page-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 52px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+    }
+    .vac-page-bar-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .vac-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #191f28;
+      font-weight: 800;
+      font-size: 0.94rem;
+    }
+    .vac-brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: #080e1d;
+      color: #dfc173;
+      font-weight: 900;
+      font-size: 0.82rem;
+    }
+    .vac-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .vac-nav-link {
+      text-decoration: none;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: #4e5968;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    .vac-nav-link:hover {
+      background: #eef4ff;
+      color: #1b64da;
+    }
+    .vac-page-main {
+      max-width: 1180px;
+      margin: 16px auto 44px;
+      padding: 0 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="vac-page-bar">
+    <div class="vac-page-bar-inner">
+      <a class="vac-brand" href="./">
+        <span class="vac-brand-mark">V</span>
+        <span>VALUS LAB · 1:1 비교 &amp; 전국 랭킹</span>
+      </a>
+      <nav class="vac-nav-links">
+        <a class="vac-nav-link" href="./nationwide-trades.html">4.4만 실거래</a>
+        <a class="vac-nav-link" href="./listings.html">매물 보드</a>
+        <a class="vac-nav-link" href="./portfolio.html">내 순자산</a>
+        <a class="vac-nav-link" href="./">홈</a>
+      </nav>
+    </div>
+  </header>
+  <main class="vac-page-main">
+    <div id="valus-asil-compare-mount"></div>
+  </main>
+  <script src="./valus-asil-compare.js" defer></script>
+</body>
+</html>
