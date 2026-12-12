@@ -1,6 +1,6 @@
 // VALUS 슈퍼앱 PWA 서비스 워커 v5 (보안 하드닝: 민감 경로·암호화 볼트·외부 오리진 캐시 원천 차단)
-const SHELL_CACHE = 'valus-shell-v84';
-const DATA_CACHE = 'valus-data-v84';
+const SHELL_CACHE = 'valus-shell-v85';
+const DATA_CACHE = 'valus-data-v85';
 
 const CORE_SHELL_ASSETS = [
   './',

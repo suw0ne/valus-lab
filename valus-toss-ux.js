@@ -395,6 +395,8 @@
         '</button>' +
       '</div>' +
 
+      '<div id="valus-temp-gauges-mount" aria-label="부동산·주식·비트코인 실시간 과열 및 저평가 온도계"></div>' +
+
       '<div class="vtoss-live-grid">' +
         '<section class="vtoss-panel vtoss-panel-re" aria-label="부동산 핵심 실거래">' +
           '<div class="vtoss-panel-head">' +
@@ -471,6 +473,11 @@
           '</div>' +
         '</section>' +
       '</div>';
+
+    var tgMount = host.querySelector('#valus-temp-gauges-mount');
+    if (tgMount && window.ValusTempGauges && typeof window.ValusTempGauges.mount === 'function') {
+      window.ValusTempGauges.mount(tgMount);
+    }
 
     var searchInp = host.querySelector('#vtoss-home-search');
     if (searchInp) {

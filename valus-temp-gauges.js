@@ -1,0 +1,294 @@
+/**
+ * VALUS LAB v85.0 — 3대 자산(부동산 · 주식 · 비트코인) 실시간 과열/저평가 온도계 (valus-temp-gauges.js)
+ * - 0원 · 100% 공개 실데이터 연동:
+ *   ① 부동산: apartments_kr.json(전국 501개 핵심 단지 전고점 회복률·전세가율·변동률)
+ *   ② 주식: market_quotes.json(코스피·코스닥·S&P500·나스닥 52주 레인지 위치)
+ *   ③ 비트코인: macro_pulse.json + ValusLiveFeed(실시간 공포·탐욕 지수 + 업비트 김치프리미엄)
+ * - 법무 준수: 단순 공개 지표 온도계이며 매수·매도 권유나 저점/고점 보장이 아님을 명시
+ */
+(function () {
+  'use strict';
+
+  if (window.ValusTempGauges) return;
+
+  var cache = {
+    apts: null,
+    quotes: null,
+    macro: null,
+    live: null,
+    showMethod: false
+  };
+
+  function clamp(v, lo, hi) {
+    return Math.max(lo, Math.min(hi, v));
+  }
+
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"'`]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '`': '&#96;' }[c];
+    });
+  }
+
+  function thermalTier(score) {
+    var s = Math.round(clamp(Number(score) || 0, 0, 100));
+    if (s <= 20) return { cls: 'ice', label: '극심한 저평가·공포' };
+    if (s <= 40) return { cls: 'cool', label: '저평가·조정 구간' };
+    if (s <= 60) return { cls: 'mid', label: '균형·중립 구간' };
+    if (s <= 80) return { cls: 'warm', label: '강세·고평가 경계' };
+    return { cls: 'hot', label: '과열 주의 구간' };
+  }
+
+  function calcRealEstateTemp() {
+    var list = (cache.apts && Array.isArray(cache.apts.apartments)) ? cache.apts.apartments : [];
+    if (!list.length) {
+      return { score: 65, chips: ['데이터 동기화 중'], action: 'map', cta: '전국 실거래 지도 보기 ›' };
+    }
+    var sumHp = 0, cntHp = 0, sumJr = 0, cntJr = 0, sumCg = 0, cntCg = 0;
+    for (var i = 0; i < list.length; i++) {
+      var a = list[i];
+      if (a.high_pct != null && isFinite(Number(a.high_pct))) { sumHp += Number(a.high_pct); cntHp++; }
+      if (a.j_ratio != null && isFinite(Number(a.j_ratio))) { sumJr += Number(a.j_ratio); cntJr++; }
+      if (a.chg_pct != null && isFinite(Number(a.chg_pct))) { sumCg += Number(a.chg_pct); cntCg++; }
+    }
+    var avgHp = cntHp ? (sumHp / cntHp) : 88;
+    var avgJr = cntJr ? (sumJr / cntJr) : 55;
+    var avgCg = cntCg ? (sumCg / cntCg) : 0;
+
+    // 1) 전고점 회복률(65%~100% -> 0~100점), 2) 전세가율(높을수록 저평가·안전마진), 3) 최근 변동률
+    var hpScore = clamp(((avgHp - 65) / 35) * 100, 0, 100);
+    var jrScore = clamp(((75 - avgJr) / 35) * 100, 0, 100);
+    var cgScore = clamp(50 + avgCg * 8, 0, 100);
+    var score = Math.round(clamp(hpScore * 0.50 + jrScore * 0.30 + cgScore * 0.20, 0, 100));
+
+    return {
+      score: score,
+      chips: [
+        '전고점 대비 ' + avgHp.toFixed(1) + '%',
+        '평균 전세가율 ' + avgJr.toFixed(1) + '%'
+      ],
+      action: 'map',
+      cta: '실거래 · 급지 지도 보기 ›'
+    };
+  }
+
+  function indexRangePos(idxObj) {
+    if (!idxObj || !(idxObj.high52 > idxObj.low52)) return null;
+    return clamp(((idxObj.price - idxObj.low52) / (idxObj.high52 - idxObj.low52)) * 100, 0, 100);
+  }
+
+  function calcStockTemp() {
+    var idx = (cache.quotes && cache.quotes.indices) ? cache.quotes.indices : {};
+    var ks = indexRangePos(idx.idx_kospi);
+    var kq = indexRangePos(idx.idx_kosdaq);
+    var sp = indexRangePos(idx.idx_sp500);
+    var nq = indexRangePos(idx.idx_nasdaq);
+
+    var krVals = [ks, kq].filter(function (v) { return v != null; });
+    var usVals = [sp, nq].filter(function (v) { return v != null; });
+    var krAvg = krVals.length ? (krVals.reduce(function (a, b) { return a + b; }, 0) / krVals.length) : 45;
+    var usAvg = usVals.length ? (usVals.reduce(function (a, b) { return a + b; }, 0) / usVals.length) : 50;
+    var score = Math.round(clamp((krAvg + usAvg) / 2, 0, 100));
+
+    return {
+      score: score,
+      chips: [
+        '한국(코스피·닥) ' + Math.round(krAvg) + '°',
+        '미국(S&P·나스닥) ' + Math.round(usAvg) + '°'
+      ],
+      action: 'kr',
+      cta: '전종목 1.6만 · 시뮬레이터 ›'
+    };
+  }
+
+  function calcBitcoinTemp() {
+    var lv = cache.live || (window.ValusLiveFeed && window.ValusLiveFeed.getSnapshot ? window.ValusLiveFeed.getSnapshot() : null);
+    var snap = (cache.macro && cache.macro.snapshots) ? cache.macro.snapshots : {};
+    var fng = (lv && lv.fng && lv.fng.value != null)
+      ? Number(lv.fng.value)
+      : (snap.btc_fng != null ? Number(snap.btc_fng) : 50);
+    var kimp = (lv && lv.crypto && lv.crypto.BTC && lv.crypto.BTC.kimpPct != null && isFinite(Number(lv.crypto.BTC.kimpPct)))
+      ? Number(lv.crypto.BTC.kimpPct)
+      : null;
+
+    // 김프 -4% -> 10점, 0% -> 45점, +5% -> 85점, +8% -> 100점
+    var kimpScore = kimp != null ? clamp(45 + kimp * 8, 0, 100) : fng;
+    var score = Math.round(clamp(fng * 0.80 + kimpScore * 0.20, 0, 100));
+
+    var chips = ['공포·탐욕 ' + Math.round(fng) + '점'];
+    if (kimp != null) {
+      chips.push('김프 ' + (kimp >= 0 ? '+' : '') + kimp.toFixed(2) + '%');
+    } else if (snap.btc_change_24h != null) {
+      var c24 = Number(snap.btc_change_24h);
+      chips.push('24h ' + (c24 >= 0 ? '+' : '') + c24.toFixed(2) + '%');
+    }
+    return {
+      score: score,
+      chips: chips,
+      action: 'btc',
+      cta: '김프 차트 · 적립식 계산 ›'
+    };
+  }
+
+  function buildGaugeSvg(uid, score) {
+    var s = clamp(Math.round(Number(score) || 0), 0, 100);
+    // 0 -> -90deg (left), 50 -> 0deg (top), 100 -> +90deg (right)
+    var deg = -90 + (s / 100) * 180;
+    return '<svg class="vtg-svg" viewBox="0 0 220 120" role="img" aria-label="온도 ' + s + '도">' +
+      '<defs>' +
+        '<linearGradient id="vtg-grad-' + uid + '" x1="0%" y1="0%" x2="100%" y2="0%">' +
+          '<stop offset="0%" stop-color="#2563eb"/>' +
+          '<stop offset="28%" stop-color="#06b6d4"/>' +
+          '<stop offset="50%" stop-color="#10b981"/>' +
+          '<stop offset="74%" stop-color="#f59e0b"/>' +
+          '<stop offset="100%" stop-color="#dc2626"/>' +
+        '</linearGradient>' +
+      '</defs>' +
+      // 트랙 배경 아크
+      '<path d="M 24 104 A 86 86 0 0 1 196 104" fill="none" stroke="#e5e8eb" stroke-width="15" stroke-linecap="round"/>' +
+      // 온도 그라데이션 아크
+      '<path d="M 24 104 A 86 86 0 0 1 196 104" fill="none" stroke="url(#vtg-grad-' + uid + ')" stroke-width="15" stroke-linecap="round"/>' +
+      // 구간 구분선(20/40/60/80)
+      '<g stroke="#ffffff" stroke-width="2" opacity="0.85">' +
+        '<line x1="40" y1="53" x2="50" y2="60"/>' +
+        '<line x1="83" y1="22" x2="87" y2="33"/>' +
+        '<line x1="137" y1="22" x2="133" y2="33"/>' +
+        '<line x1="180" y1="53" x2="170" y2="60"/>' +
+      '</g>' +
+      // 양끝 라벨
+      '<text x="16" y="118" font-size="9.5" font-weight="800" fill="#2563eb" text-anchor="start">저평가</text>' +
+      '<text x="110" y="14" font-size="9" font-weight="700" fill="#6b7684" text-anchor="middle">중립 50°</text>' +
+      '<text x="204" y="118" font-size="9.5" font-weight="800" fill="#dc2626" text-anchor="end">과열</text>' +
+      // 바늘 (0도=-90deg, 100도=+90deg)
+      '<g class="vtg-needle" style="transform:rotate(' + deg.toFixed(1) + 'deg);">' +
+        '<polygon points="107,104 113,104 110.8,34 109.2,34" fill="#111827"/>' +
+        '<circle cx="110" cy="104" r="7.5" fill="#111827"/>' +
+        '<circle cx="110" cy="104" r="3" fill="#ffffff"/>' +
+      '</g>' +
+    '</svg>';
+  }
+
+  function renderInto(host) {
+    if (!host) return;
+    var re = calcRealEstateTemp();
+    var st = calcStockTemp();
+    var bt = calcBitcoinTemp();
+
+    var cards = [
+      { id: 're', title: '🏠 부동산 온도', data: re },
+      { id: 'st', title: '📈 주식 온도', data: st },
+      { id: 'bt', title: '₿ 비트코인 온도', data: bt }
+    ];
+
+    host.innerHTML =
+      '<section class="vtg-wrap" aria-label="3대 자산 실시간 과열 및 저평가 온도계">' +
+        '<div class="vtg-head">' +
+          '<div class="vtg-head-l">' +
+            '<h2 class="vtg-title">🌡️ 3대 자산 시장 온도계</h2>' +
+            '<span class="vtg-sub">저평가(0°) ↔ 중립(50°) ↔ 과열(100°) 실시간 지표</span>' +
+          '</div>' +
+          '<div class="vtg-head-r">' +
+            '<span class="vtg-legend"><span>저평가</span><span class="vtg-lg-bar" aria-hidden="true"></span><span>과열</span></span>' +
+            '<button type="button" class="vtg-info-btn" id="vtg-method-btn">' + (cache.showMethod ? '기준 닫기' : '산출 기준') + '</button>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="vtg-grid">' +
+          cards.map(function (c) {
+            var t = thermalTier(c.data.score);
+            return '<button type="button" class="vtg-card" data-vtg-act="' + c.data.action + '">' +
+              '<div class="vtg-card-top">' +
+                '<span class="vtg-asset">' + c.title + '</span>' +
+                '<span class="vtg-badge ' + t.cls + '">' + esc(t.label) + '</span>' +
+              '</div>' +
+              '<div class="vtg-svg-box">' + buildGaugeSvg(c.id, c.data.score) + '</div>' +
+              '<div class="vtg-score-row"><span class="vtg-score ' + t.cls + '">' + c.data.score + '</span><span class="vtg-unit">°C</span></div>' +
+              '<div class="vtg-metrics">' +
+                c.data.chips.map(function (ch) { return '<span class="vtg-chip">' + esc(ch) + '</span>'; }).join('') +
+              '</div>' +
+              '<span class="vtg-go">' + esc(c.data.cta) + '</span>' +
+            '</button>';
+          }).join('') +
+        '</div>' +
+
+        (cache.showMethod
+          ? ('<div class="vtg-method">' +
+              '<div><strong>• 부동산 온도</strong>: 전국 핵심 501개 단지 실거래 전고점 회복률(50%) + 평균 전세가율 밸류(30%) + 최근 변동 추세(20%) 합산</div>' +
+              '<div><strong>• 주식 온도</strong>: 코스피·코스닥(50%) + S&amp;P500·나스닥(50%) 4대 대표 지수의 52주 최고·최저 대비 현재 위치(%)</div>' +
+              '<div><strong>• 비트코인 온도</strong>: 글로벌 공포·탐욕 지수(80%) + 실시간 업비트 김치프리미엄 과열도(20%) 합산</div>' +
+            '</div>')
+          : '') +
+
+        '<div class="vtg-disc">※ 공개 지수·실거래 회복률·공포탐욕 지수 기반의 참고 온도계이며, 특정 자산의 매수·매도 권유나 저점·고점 보장이 아닙니다.</div>' +
+      '</section>';
+
+    host.querySelectorAll('[data-vtg-act]').forEach(function (btn) {
+      btn.onclick = function () {
+        var act = btn.dataset.vtgAct;
+        if (typeof window.jumpToCategory === 'function') window.jumpToCategory(act);
+      };
+    });
+    var mBtn = host.querySelector('#vtg-method-btn');
+    if (mBtn) {
+      mBtn.onclick = function () {
+        cache.showMethod = !cache.showMethod;
+        renderInto(host);
+      };
+    }
+  }
+
+  function refreshAll() {
+    var host = document.getElementById('valus-temp-gauges-mount');
+    if (host) renderInto(host);
+  }
+
+  function hydrateData() {
+    var t = Math.floor(Date.now() / 60000);
+    fetch('./apartments_kr.json?v=690')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d) { cache.apts = d; refreshAll(); } })
+      .catch(function () {});
+
+    fetch('./market_quotes.json?t=' + t)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d) { cache.quotes = d; refreshAll(); } })
+      .catch(function () {});
+
+    fetch('./macro_pulse.json?t=' + t)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d) { cache.macro = d; refreshAll(); } })
+      .catch(function () {});
+  }
+
+  function mount(target) {
+    var el = typeof target === 'string' ? document.getElementById(target) : target;
+    if (!el) return;
+    renderInto(el);
+  }
+
+  window.ValusTempGauges = {
+    mount: mount,
+    refresh: refreshAll
+  };
+
+  window.addEventListener('valus:live-updated', function (ev) {
+    if (ev && ev.detail) {
+      cache.live = ev.detail;
+      if (ev.detail.quotes) cache.quotes = ev.detail.quotes;
+      refreshAll();
+    }
+  });
+
+  window.addEventListener('DOMContentLoaded', function () {
+    hydrateData();
+    refreshAll();
+    // 홈 피드가 리렌더될 때마다 온도계 마운트 포인트 자동 유지
+    var feed = document.getElementById('vtoss-home-feed');
+    if (feed && typeof MutationObserver !== 'undefined') {
+      var mo = new MutationObserver(function () {
+        var el = document.getElementById('valus-temp-gauges-mount');
+        if (el && !el.querySelector('.vtg-wrap')) renderInto(el);
+      });
+      mo.observe(feed, { childList: true });
+    }
+  });
+})();
