@@ -72,6 +72,7 @@
   <link rel="stylesheet" href="./valus-calc-studio.css?v=540" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="./valus-cheongyak-score.css?v=740" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="./valus-loan-compare.css?v=760" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="./valus-fire-planner.css?v=780" media="print" onload="this.media='all'" />
   <style>.slide:not(.view-active){content-visibility:auto;contain-intrinsic-size:0 700px;}</style>
   <script type="application/ld+json">
   {
@@ -102,7 +103,7 @@
         "operatingSystem": "Web Browser",
         "inLanguage": "ko-KR",
         "isAccessibleForFree": true,
-        "dateModified": "2026-12-11",
+        "dateModified": "2026-12-12",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
         "publisher": { "@id": "https://suw0ne.github.io/valus-lab/#org" },
         "featureList": [
@@ -10155,6 +10156,7 @@
         <div id="valus-tax-report-mount" style="margin-top:26px;"></div>
         <div id="valus-cheongyak-score-mount" style="margin-top:26px;"></div>
         <div id="valus-loan-compare-mount" style="margin-top:26px;"></div>
+        <div id="valus-fire-planner-mount" style="margin-top:26px;"></div>
 
         <!-- 향후 Google AdSense / Kakao AdFit 심사 승인 후 활성화 전용 골든존 슬롯 (승인 전 0px 비노출) -->
         <aside class="ad-zone" data-ad-slot="valus-sim-bottom" hidden aria-label="스폰서 영역"></aside>
@@ -10204,7 +10206,7 @@
         <div class="reveal" id="geo-faq-summary">
           <div class="summary-table-head">
             <h3>2026 핵심 계산 기준 한눈에 보기</h3>
-            <span>최종 업데이트: <time id="geo-lastmod" datetime="2026-12-11">2026-12-11</time></span>
+            <span>최종 업데이트: <time id="geo-lastmod" datetime="2026-12-12">2026-12-12</time></span>
           </div>
           <div class="table-scroll">
             <table class="data-table">
@@ -13443,6 +13445,7 @@
           { key: 'loan', label: '주담대 갈아타기', act: function () { valusSubnavState.calcTab = 'loan'; renderCategorySubnav('calc', 'loan'); var el = document.getElementById('valus-loan-compare-mount'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } },
           { key: 'rent', label: '전세 vs 월세 비교', act: function () { valusSubnavState.calcTab = 'rent'; if (window.ValusCalcStudio && window.ValusCalcStudio.openTab) window.ValusCalcStudio.openTab('rent'); renderCategorySubnav('calc', 'rent'); } },
           { key: 'cheongyak84', label: '청약가점 84점', act: function () { valusSubnavState.calcTab = 'cheongyak84'; renderCategorySubnav('calc', 'cheongyak84'); var el = document.getElementById('valus-cheongyak-score-mount'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } },
+          { key: 'fire', label: '첫 1억·FIRE·배당', act: function () { valusSubnavState.calcTab = 'fire'; renderCategorySubnav('calc', 'fire'); var el = document.getElementById('valus-fire-planner-mount'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } },
           { key: 'bonus', label: '연말정산 환급', act: function () { valusSubnavState.calcTab = 'bonus'; if (window.ValusCalcStudio && window.ValusCalcStudio.openTab) window.ValusCalcStudio.openTab('bonus'); renderCategorySubnav('calc', 'bonus'); } }
         ]
       }
@@ -13649,7 +13652,7 @@
         const hasTool = !!toolParam;
         if (hasTool) {
           jumpToCategory('calc', null, true);
-          const subMap = { dsr: 'dsr', margin: 'dsr', rent: 'rent', tax: 'bonus', tax3: 'tax3', tradeup: 'tax3', cheongyak: 'cheongyak84', cheongyak84: 'cheongyak84', loan: 'loan' };
+          const subMap = { dsr: 'dsr', margin: 'dsr', rent: 'rent', tax: 'bonus', tax3: 'tax3', tradeup: 'tax3', cheongyak: 'cheongyak84', cheongyak84: 'cheongyak84', loan: 'loan', fire: 'fire' };
           const targetSub = subMap[toolParam] || 'dsr';
           setTimeout(function () {
             if (targetSub === 'cheongyak84') {
@@ -13658,6 +13661,9 @@
             } else if (targetSub === 'loan') {
               const elLoan = document.getElementById('valus-loan-compare-mount');
               if (elLoan) elLoan.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else if (targetSub === 'fire') {
+              const elFire = document.getElementById('valus-fire-planner-mount');
+              if (elFire) elFire.scrollIntoView({ behavior: 'smooth', block: 'start' });
             } else if (window.ValusCalcStudio && typeof window.ValusCalcStudio.openTab === 'function') {
               window.ValusCalcStudio.openTab(targetSub);
             }
@@ -19235,6 +19241,7 @@
   <script src="./valus-calc-studio.js?v=730" defer></script>
   <script src="./valus-cheongyak-score.js?v=740" defer></script>
   <script src="./valus-loan-compare.js?v=760" defer></script>
+  <script src="./valus-fire-planner.js?v=780" defer></script>
   <script src="./valus-nationwide-trades.js?v=760" defer></script>
   <script src="./app-shell.js?v=640" defer></script>
   <script>
@@ -19261,6 +19268,10 @@
       var vlcMount = document.getElementById('valus-loan-compare-mount');
       if (vlcMount && window.ValusLoanCompare && typeof window.ValusLoanCompare.mount === 'function') {
         window.ValusLoanCompare.mount(vlcMount);
+      }
+      var vfpMount = document.getElementById('valus-fire-planner-mount');
+      if (vfpMount && window.ValusFirePlanner && typeof window.ValusFirePlanner.mount === 'function') {
+        window.ValusFirePlanner.mount(vfpMount);
       }
     });
   </script>
