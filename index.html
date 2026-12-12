@@ -13464,7 +13464,8 @@
           { key: 'rent', label: '전세 vs 월세 비교', act: function () { valusSubnavState.calcTab = 'rent'; if (window.ValusCalcStudio && window.ValusCalcStudio.openTab) window.ValusCalcStudio.openTab('rent'); renderCategorySubnav('calc', 'rent'); } },
           { key: 'cheongyak84', label: '청약가점 84점', act: function () { valusSubnavState.calcTab = 'cheongyak84'; renderCategorySubnav('calc', 'cheongyak84'); var el = document.getElementById('valus-cheongyak-score-mount'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } },
           { key: 'fire', label: '첫 1억·FIRE·배당', act: function () { valusSubnavState.calcTab = 'fire'; renderCategorySubnav('calc', 'fire'); var el = document.getElementById('valus-fire-planner-mount'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } },
-          { key: 'bonus', label: '연말정산 환급', act: function () { valusSubnavState.calcTab = 'bonus'; if (window.ValusCalcStudio && window.ValusCalcStudio.openTab) window.ValusCalcStudio.openTab('bonus'); renderCategorySubnav('calc', 'bonus'); } }
+          { key: 'bonus', label: '연말정산 환급', act: function () { valusSubnavState.calcTab = 'bonus'; if (window.ValusCalcStudio && window.ValusCalcStudio.openTab) window.ValusCalcStudio.openTab('bonus'); renderCategorySubnav('calc', 'bonus'); } },
+          { key: 'portfolio', label: '💼 내 순자산 포트폴리오', act: function () { window.location.href = './portfolio.html'; } }
         ]
       }
     };
@@ -19258,7 +19259,7 @@
   <script src="./valus-kimp-chart.js?v=730" defer></script>
   <script src="./valus-crypto-dca.js?v=830" defer></script>
   <script src="./valus-temp-gauges.js?v=850" defer></script>
-  <script src="./valus-toss-ux.js?v=850" defer></script>
+  <script src="./valus-toss-ux.js?v=860" defer></script>
   <script src="./valus-visitor-stats.js?v=830" defer></script>
   <script src="./valus-calc-studio.js?v=730" defer></script>
   <script src="./valus-cheongyak-score.js?v=740" defer></script>

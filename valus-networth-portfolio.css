@@ -1,0 +1,569 @@
+/* ==========================================================================
+   VALUS 통합 순자산 포트폴리오 (토스 Weed Cutting × 뱅크샐러드 × 호갱노노 4.4만 실거래)
+   - 네임스페이스: .vnp-* (기존 스타일과 충돌 0%)
+   - DESIGN.md 준수: #f6f8fa 캔버스 / #ffffff 표면 / #f2f4f7 틴트 / #3182f6 블루
+   - 모든 수치 tabular-nums · Card-in-Card 중첩 그림자 0% · 모바일 390px 0px 오버플로우
+   ========================================================================== */
+
+.vnp-root {
+  --vnp-canvas: #f6f8fa;
+  --vnp-surface: #ffffff;
+  --vnp-tint: #f2f4f7;
+  --vnp-border: rgba(15, 23, 42, 0.085);
+  --vnp-border-strong: rgba(15, 23, 42, 0.15);
+  --vnp-ink: #191f28;
+  --vnp-ink-2: #4e5968;
+  --vnp-ink-muted: #6b7684;
+  --vnp-blue: #3182f6;
+  --vnp-blue-dark: #1b64da;
+  --vnp-blue-tint: #eef4ff;
+  --vnp-green: #028a3f;
+  --vnp-green-tint: #e8f8ee;
+  --vnp-red: #d92d3a;
+  --vnp-red-tint: #ffeeef;
+  --vnp-amber: #a85500;
+  --vnp-amber-tint: #fff4e5;
+  --vnp-purple: #6b46c1;
+  --vnp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--vnp-ink);
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  word-break: keep-all;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.vnp-root *,
+.vnp-root *::before,
+.vnp-root *::after {
+  box-sizing: border-box;
+}
+
+.vnp-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.vnp-card {
+  background: var(--vnp-surface);
+  border: 1px solid var(--vnp-border);
+  border-radius: 18px;
+  padding: 20px;
+}
+
+/* 1. 토스식 순자산 히어로 */
+.vnp-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.vnp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--vnp-blue-dark);
+  background: var(--vnp-blue-tint);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.vnp-hero-label {
+  margin: 10px 0 4px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--vnp-ink-2);
+}
+
+.vnp-networth {
+  margin: 0;
+  font-size: 2.05rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--vnp-ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.vnp-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vnp-btn-primary {
+  border: 0;
+  background: var(--vnp-blue);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 800;
+  padding: 10px 16px;
+  border-radius: 11px;
+  cursor: pointer;
+  font-family: inherit;
+  min-height: 42px;
+  transition: background-color 160ms var(--vnp-ease), transform 160ms var(--vnp-ease);
+}
+
+@media (hover: hover) {
+  .vnp-btn-primary:hover {
+    background: var(--vnp-blue-dark);
+    transform: translateY(-1px);
+  }
+}
+
+.vnp-btn-ghost {
+  border: 1px solid var(--vnp-border-strong);
+  background: var(--vnp-surface);
+  color: var(--vnp-ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 9px 14px;
+  border-radius: 11px;
+  cursor: pointer;
+  font-family: inherit;
+  min-height: 40px;
+}
+
+.vnp-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.vnp-kpi-cell {
+  background: var(--vnp-tint);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.vnp-kpi-k {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--vnp-ink-muted);
+}
+
+.vnp-kpi-v {
+  margin-top: 4px;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--vnp-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.vnp-kpi-v--red { color: var(--vnp-red); }
+.vnp-kpi-v--green { color: var(--vnp-green); }
+
+/* 자산 비중 스택 바 */
+.vnp-alloc-bar {
+  display: flex;
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--vnp-tint);
+  margin-top: 16px;
+  gap: 2px;
+}
+
+.vnp-alloc-seg {
+  height: 100%;
+  transition: width 220ms var(--vnp-ease);
+}
+
+.vnp-seg-re { background: #3182f6; }
+.vnp-seg-stock { background: #03c75a; }
+.vnp-seg-crypto { background: #f59e0b; }
+.vnp-seg-cash { background: #64748b; }
+
+.vnp-alloc-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--vnp-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.vnp-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  margin-right: 5px;
+}
+
+/* 2. 토스식 '오늘 챙길 행동' 페이스메이커 진단 (자산 영역과 시각적 분리) */
+.vnp-pacemaker {
+  background: var(--vnp-surface);
+  border: 1px solid var(--vnp-border);
+  border-radius: 18px;
+  padding: 18px 20px;
+}
+
+.vnp-sec-title {
+  margin: 0 0 12px;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--vnp-ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vnp-sec-sub {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--vnp-ink-muted);
+}
+
+.vnp-advice-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.vnp-advice-item {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--vnp-canvas);
+  border-left: 4px solid var(--vnp-blue);
+}
+
+.vnp-advice-item.is-warn {
+  background: var(--vnp-red-tint);
+  border-left-color: var(--vnp-red);
+}
+
+.vnp-advice-item.is-good {
+  background: var(--vnp-green-tint);
+  border-left-color: var(--vnp-green);
+}
+
+.vnp-advice-head {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--vnp-ink);
+}
+
+.vnp-advice-body {
+  margin-top: 4px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--vnp-ink-2);
+  line-height: 1.5;
+}
+
+/* 3. 3종 데이터 연결 허브 (부동산 4.4만 / CSV 드래그&드롭 / 5초 간편 등록) */
+.vnp-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  background: var(--vnp-tint);
+  padding: 4px;
+  border-radius: 11px;
+  margin-bottom: 14px;
+}
+
+.vnp-tab {
+  border: 0;
+  background: transparent;
+  color: var(--vnp-ink-2);
+  font-size: 0.81rem;
+  font-weight: 700;
+  padding: 8px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  min-height: 36px;
+}
+
+.vnp-tab.is-active {
+  background: var(--vnp-surface);
+  color: var(--vnp-ink);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.vnp-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.vnp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.vnp-field--full { grid-column: 1 / -1; }
+.vnp-field--2 { grid-column: span 2; }
+
+.vnp-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--vnp-ink-2);
+}
+
+.vnp-input,
+.vnp-select {
+  border: 1px solid var(--vnp-border-strong);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--vnp-ink);
+  background: var(--vnp-surface);
+  font-family: inherit;
+  width: 100%;
+}
+
+.vnp-input:focus,
+.vnp-select:focus {
+  outline: none;
+  border-color: var(--vnp-blue);
+}
+
+.vnp-suggest {
+  border: 1px solid var(--vnp-border-strong);
+  border-radius: 10px;
+  max-height: 210px;
+  overflow-y: auto;
+  background: var(--vnp-surface);
+  margin-top: 4px;
+}
+
+.vnp-suggest[hidden] { display: none; }
+
+.vnp-suggest-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--vnp-border);
+  background: var(--vnp-surface);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  font-size: 0.82rem;
+}
+
+.vnp-suggest-btn:hover { background: var(--vnp-blue-tint); }
+
+.vnp-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.vnp-chip {
+  border: 1px solid var(--vnp-border);
+  background: var(--vnp-canvas);
+  color: var(--vnp-ink-2);
+  font-size: 0.77rem;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.vnp-chip:hover {
+  border-color: var(--vnp-blue);
+  color: var(--vnp-blue-dark);
+  background: var(--vnp-blue-tint);
+}
+
+.vnp-dropzone {
+  border: 2px dashed var(--vnp-border-strong);
+  border-radius: 14px;
+  padding: 26px 16px;
+  text-align: center;
+  background: var(--vnp-canvas);
+  cursor: pointer;
+  transition: border-color 160ms var(--vnp-ease), background-color 160ms var(--vnp-ease);
+}
+
+.vnp-dropzone.is-drag {
+  border-color: var(--vnp-blue);
+  background: var(--vnp-blue-tint);
+}
+
+.vnp-drop-title {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--vnp-ink);
+}
+
+.vnp-drop-sub {
+  margin: 6px 0 0;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--vnp-ink-2);
+  line-height: 1.5;
+}
+
+.vnp-msg {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--vnp-green-tint);
+  color: var(--vnp-green);
+}
+
+.vnp-msg.is-err {
+  background: var(--vnp-red-tint);
+  color: var(--vnp-red);
+}
+
+.vnp-msg[hidden] { display: none; }
+
+/* 4. 보유 자산·부채 리스트 */
+.vnp-holdings {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vnp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 14px;
+  border: 1px solid var(--vnp-border);
+  border-radius: 12px;
+  background: var(--vnp-surface);
+}
+
+.vnp-row-left {
+  min-width: 0;
+}
+
+.vnp-row-name {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--vnp-ink);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.vnp-row-sub {
+  margin-top: 3px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--vnp-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.vnp-row-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.vnp-row-val-col {
+  text-align: right;
+}
+
+.vnp-row-val {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--vnp-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.vnp-row-val--debt { color: var(--vnp-red); }
+
+.vnp-row-pnl {
+  font-size: 0.74rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.vnp-pnl-up { color: var(--vnp-red); }
+.vnp-pnl-down { color: var(--vnp-blue-dark); }
+
+.vnp-del-btn {
+  border: 0;
+  background: var(--vnp-tint);
+  color: var(--vnp-ink-muted);
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.vnp-del-btn:hover {
+  background: var(--vnp-red-tint);
+  color: var(--vnp-red);
+}
+
+.vnp-tag {
+  display: inline-flex;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 0.69rem;
+  font-weight: 700;
+}
+
+.vnp-tag--re { background: var(--vnp-blue-tint); color: var(--vnp-blue-dark); }
+.vnp-tag--stock { background: var(--vnp-green-tint); color: var(--vnp-green); }
+.vnp-tag--crypto { background: var(--vnp-amber-tint); color: var(--vnp-amber); }
+.vnp-tag--cash { background: var(--vnp-tint); color: var(--vnp-ink-2); }
+.vnp-tag--debt { background: var(--vnp-red-tint); color: var(--vnp-red); }
+
+.vnp-empty {
+  padding: 28px 16px;
+  text-align: center;
+  background: var(--vnp-canvas);
+  border-radius: 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--vnp-ink-muted);
+}
+
+.vnp-privacy {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--vnp-ink-muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .vnp-card, .vnp-pacemaker { padding: 15px; border-radius: 14px; }
+  .vnp-networth { font-size: 1.65rem; }
+  .vnp-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vnp-advice-list { grid-template-columns: 1fr; }
+  .vnp-form-grid { grid-template-columns: 1fr; }
+  .vnp-field--2 { grid-column: 1 / -1; }
+  .vnp-row { flex-direction: column; align-items: stretch; }
+  .vnp-row-right { justify-content: space-between; }
+  .vnp-row-val-col { text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vnp-root * { transition: none !important; transform: none !important; }
+}

@@ -360,6 +360,7 @@
           '<input type="search" id="vtoss-home-search" class="vtoss-search-input" placeholder="단지·종목·코인 검색" autocomplete="off" />' +
         '</div>' +
         '<button type="button" class="vtoss-cta-pill" id="vtoss-wizard-open"><span class="vtoss-cta-full">내집마련 한도 계산</span><span class="vtoss-cta-short">한도 계산</span></button>' +
+        '<a href="./portfolio.html" class="vtoss-cta-pill" id="vtoss-portfolio-link" style="background:#111827;color:#ffffff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;"><span class="vtoss-cta-full">💼 내 순자산</span><span class="vtoss-cta-short">순자산</span></a>' +
       '</div>' +
 
       '<div class="vtoss-ticker-strip" aria-label="실시간 6대 시장 핵심 지표">' +
