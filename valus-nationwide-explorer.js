@@ -784,6 +784,24 @@
     renderSidos();
     renderSigungus();
     await loadSelectedDistrict();
+
+    // URL 딥링크(?lawd=11680&apt=은마&dong=대치동) 자동 오픈 (Seamless 흐름)
+    try {
+      var sp = new URLSearchParams(global.location.search || "");
+      var qLawd = sp.get("lawd");
+      var qApt = sp.get("apt");
+      var qDong = sp.get("dong") || "";
+      if (qLawd && /^\d{5}$/.test(qLawd)) {
+        state.sidoCd = qLawd.slice(0, 2);
+        state.lawdCd = qLawd;
+        renderSidos();
+        renderSigungus();
+        await loadSelectedDistrict();
+        if (qApt) {
+          await openComplexByKey(qLawd, qApt, qDong);
+        }
+      }
+    } catch (e) { /* ignore invalid query */ }
     return state;
   }
 

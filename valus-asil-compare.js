@@ -584,7 +584,19 @@
     });
 
     renderSidoBars();
-    if (presets.length) {
+    // URL 딥링크(?lawdA=...&aptA=...&dongA=...) 자동 비교 프리로드
+    var loadedFromQuery = false;
+    try {
+      var sp = new URLSearchParams(global.location.search || "");
+      var lA = sp.get("lawdA"), aA = sp.get("aptA"), dA = sp.get("dongA") || "";
+      var lB = sp.get("lawdB"), aB = sp.get("aptB"), dB = sp.get("dongB") || "";
+      if (lA && aA) {
+        var pairB = (lB && aB) ? [lB, aB, dB] : (presets[0] ? presets[0].b : ["11710", "잠실엘스", "잠실동"]);
+        await loadPair([lA, aA, dA], pairB);
+        loadedFromQuery = true;
+      }
+    } catch (e) { /* ignore invalid query */ }
+    if (!loadedFromQuery && presets.length) {
       await loadPair(presets[0].a, presets[0].b);
     }
     var initialRank = getCurrentRankList()[0] || null;

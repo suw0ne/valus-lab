@@ -359,7 +359,7 @@
           '<span aria-hidden="true">🔍</span>' +
           '<input type="search" id="vtoss-home-search" class="vtoss-search-input" placeholder="단지·종목·코인 검색" autocomplete="off" />' +
         '</div>' +
-        '<button type="button" class="vtoss-cta-pill" id="vtoss-wizard-open"><span class="vtoss-cta-full">내집마련 한도 계산</span><span class="vtoss-cta-short">한도 계산</span></button>' +
+        '<a href="./budget-finder.html" class="vtoss-cta-pill" id="vtoss-budget-finder-link" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;"><span class="vtoss-cta-full">🧭 내 돈으로 살 집</span><span class="vtoss-cta-short">살 집 찾기</span></a>' +
         '<a href="./portfolio.html" class="vtoss-cta-pill" id="vtoss-portfolio-link" style="background:#111827;color:#ffffff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;"><span class="vtoss-cta-full">💼 내 순자산</span><span class="vtoss-cta-short">순자산</span></a>' +
       '</div>' +
 
@@ -463,7 +463,7 @@
         '<section class="vtoss-panel" aria-label="바로 쓰는 무료 금융 계산기">' +
           '<div class="vtoss-panel-head">' +
             '<h2 class="vtoss-panel-title">무료 금융 계산기 6종</h2>' +
-            '<button type="button" class="vtoss-more-btn" data-act="calc">전체 열기 ›</button>' +
+            '<div style="display:flex;align-items:center;gap:8px;"><button type="button" class="vtoss-more-btn" id="vtoss-wizard-open" style="color:#3182f6;">30초 한도 ›</button><button type="button" class="vtoss-more-btn" data-act="calc">전체 열기 ›</button></div>' +
           '</div>' +
           '<div class="vtoss-tool-grid">' +
             '<button type="button" class="vtoss-tool-tile" data-tool-jump="dsr"><strong>DSR 한도</strong><span>내 연봉 최대 주담대</span></button>' +

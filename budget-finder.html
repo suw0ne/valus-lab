@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; script-src 'self'; connect-src 'self';" />
+  <title>내 돈으로 살 수 있는 전국 아파트 역탐색기 | VALUS LAB</title>
+  <meta name="description" content="내 현금·연봉·기존대출을 넣으면 2026 스트레스 DSR 3단계와 취득세·복비를 역산해 전국 43,973개 아파트 중 실제로 살 수 있는 단지와 매달 남는 생활비를 1초 만에 판정합니다." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="./valus-budget-finder.css" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f6f8fa;
+      color: #191f28;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .vbf-page-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 52px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+    }
+    .vbf-page-bar-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .vbf-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #191f28;
+      font-weight: 800;
+      font-size: 0.94rem;
+    }
+    .vbf-brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: #080e1d;
+      color: #dfc173;
+      font-weight: 900;
+      font-size: 0.82rem;
+    }
+    .vbf-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .vbf-nav-link {
+      text-decoration: none;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: #4e5968;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    .vbf-nav-link:hover {
+      background: #eef4ff;
+      color: #1b64da;
+    }
+    .vbf-page-main {
+      max-width: 1180px;
+      margin: 16px auto 44px;
+      padding: 0 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="vbf-page-bar">
+    <div class="vbf-page-bar-inner">
+      <a class="vbf-brand" href="./">
+        <span class="vbf-brand-mark">V</span>
+        <span>VALUS LAB · 내 돈으로 살 수 있는 집 역탐색</span>
+      </a>
+      <nav class="vbf-nav-links">
+        <a class="vbf-nav-link" href="./portfolio.html">내 순자산</a>
+        <a class="vbf-nav-link" href="./compare-rankings.html">1:1 비교·랭킹</a>
+        <a class="vbf-nav-link" href="./nationwide-trades.html">4.4만 실거래</a>
+        <a class="vbf-nav-link" href="./listings.html">매물 보드</a>
+        <a class="vbf-nav-link" href="./">홈</a>
+      </nav>
+    </div>
+  </header>
+  <main class="vbf-page-main">
+    <div id="valus-budget-finder-mount"></div>
+  </main>
+  <script src="./valus-budget-finder.js" defer></script>
+</body>
+</html>
