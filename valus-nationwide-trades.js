@@ -44,7 +44,7 @@
     if (shardCache[code]) return shardCache[code];
     try {
       var idx = await loadIndex();
-      if (!idx || idx.mode === 'awaiting_key' || (Number(idx.synced_districts || 0) === 0)) {
+      if (!idx || idx.mode === 'awaiting_key' || (Number(idx.active_sigungu_count || idx.synced_districts || 0) === 0)) {
         return null;
       }
     } catch (e) {
@@ -88,7 +88,8 @@
           dong: dong,
           lawd_cd: String(row[2] || ''),
           sigungu_name: gu,
-          latest_price_man: Number(row[4] || 0)
+          latest_price_man: Number(row[4] || 0),
+          ptype: String(row[5] || 'apt')
         });
         if (hits.length >= cap) break;
       }

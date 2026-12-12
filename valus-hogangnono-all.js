@@ -1335,7 +1335,7 @@
 
   var nwMasterCache = null;
 
-  function openNationwide252Drawer() {
+  function openNationwide252Drawer(initialQuery) {
     var bd = document.getElementById('vhn-sheet-backdrop');
     var sheet = document.getElementById('vhn-sheet');
     if (!sheet || !bd) return;
@@ -1343,18 +1343,31 @@
     sheet.classList.remove('is-dual');
     bd.classList.add('open');
 
+    var PTYPE_LABEL = { apt: '아파트', presale: '분양권', offi: '오피스텔' };
+    var PTYPE_COLOR = { apt: '#4b3be8', presale: '#027a48', offi: '#b45309' };
+    function fmtManLocal(man) {
+      if (window.ValusNationwideTrades && window.ValusNationwideTrades.formatMan) {
+        return window.ValusNationwideTrades.formatMan(man);
+      }
+      var n = Number(man) || 0;
+      if (n <= 0) return '-';
+      var uk = Math.floor(n / 10000);
+      var rem = n % 10000;
+      return uk > 0 ? (uk + '억' + (rem > 0 ? ' ' + rem.toLocaleString('ko-KR') + '만' : '')) : (rem.toLocaleString('ko-KR') + '만');
+    }
+
     sheet.innerHTML =
       '<div class="vhn-hero">' +
-        '<div class="vhn-hero-nav"><button type="button" class="vhn-hero-btn" id="vhn-nw-close">← 닫기</button><span style="font-size:0.74rem;font-weight:800;opacity:0.9;">공식 국토부 252 시군구</span></div>' +
-        '<h3 class="vhn-sheet-title">🏛️ 전국 252개 시군구 실거래 탐색</h3>' +
-        '<div class="vhn-sheet-loc">17개 시도 · 전 시군구 아파트 실거래가 온디맨드 조회</div>' +
+        '<div class="vhn-hero-nav"><button type="button" class="vhn-hero-btn" id="vhn-nw-close">← 닫기</button><span id="vhn-nw-meta-chip" style="font-size:0.72rem;font-weight:800;opacity:0.95;">국토부 공식 33,078 단지</span></div>' +
+        '<h3 class="vhn-sheet-title">🏛️ 전국 전 단지 국토부 실거래</h3>' +
+        '<div class="vhn-sheet-loc" id="vhn-nw-sub">전국 251개 시군구 · 아파트·분양권·오피스텔 32.8만건</div>' +
       '</div>' +
       '<div class="vhn-sheet-body" style="padding:12px;">' +
         '<div style="display:flex;gap:6px;margin-bottom:10px;">' +
-          '<input type="search" id="vhn-nw-search" placeholder="시군구·동·아파트명 검색 (예: 수성구, 해운대구, 분당구)" style="flex:1;height:40px;padding:0 12px;border:1.5px solid #d1d5db;border-radius:10px;font-family:inherit;font-size:0.84rem;font-weight:700;outline:none;" />' +
+          '<input type="search" id="vhn-nw-search" value="' + esc(initialQuery || '') + '" placeholder="전국 단지명·동·시군구 검색 (예: 래미안, 해운대, 수성)" style="flex:1;height:40px;padding:0 12px;border:1.5px solid #d1d5db;border-radius:10px;font-family:inherit;font-size:0.84rem;font-weight:700;outline:none;" />' +
         '</div>' +
         '<div id="vhn-nw-sidos" style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;"></div>' +
-        '<div id="vhn-nw-status" style="font-size:0.74rem;color:#6b7684;font-weight:700;margin-bottom:8px;">전국 17개 시도 · 252개 시군구 마스터 로딩 중…</div>' +
+        '<div id="vhn-nw-status" style="font-size:0.74rem;color:#4e5968;font-weight:700;margin-bottom:8px;">전국 국토부 실거래 인덱스 로딩 중…</div>' +
         '<div id="vhn-nw-results" style="display:flex;flex-direction:column;gap:6px;"></div>' +
       '</div>';
 
@@ -1363,111 +1376,219 @@
     var statusEl = sheet.querySelector('#vhn-nw-status');
     var resEl = sheet.querySelector('#vhn-nw-results');
     var searchEl = sheet.querySelector('#vhn-nw-search');
+    var subEl = sheet.querySelector('#vhn-nw-sub');
+    var chipEl = sheet.querySelector('#vhn-nw-meta-chip');
     var activeSido = '11';
+    var searchSeq = 0;
 
-    function showDistrictDetail(d) {
+    function showComplexRecord(rec, districtMeta, backFn) {
+      var ptype = rec.ptype || 'apt';
+      var badge = PTYPE_LABEL[ptype] || '아파트';
+      var bcol = PTYPE_COLOR[ptype] || '#4b3be8';
+      var lt = rec.latest_trade;
+      var lj = rec.latest_jeonse;
+      var trades = Array.isArray(rec.trades) ? rec.trades.slice(0, 15) : [];
+      var rents = Array.isArray(rec.rents) ? rec.rents.slice(0, 15) : [];
+
+      statusEl.textContent = (districtMeta ? districtMeta.full_name + ' · ' : '') + rec.apt + ' 실거래 상세 (최근 90일 국토부 공식)';
+      var html =
+        '<div style="background:#ffffff;border:1px solid #e5e8eb;border-radius:14px;padding:12px;">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">' +
+            '<button type="button" id="vhn-nw-back" style="border:1px solid #e5e8eb;background:#f8fafc;color:#333d4b;border-radius:8px;padding:4px 9px;font-size:0.74rem;font-weight:800;cursor:pointer;font-family:inherit;">← 목록으로</button>' +
+            '<span style="font-size:0.7rem;font-weight:800;color:' + bcol + ';background:#f1efff;padding:2px 8px;border-radius:6px;">' + esc(badge) + (rec.is_new_high ? ' · 🔥 신고가' : '') + '</span>' +
+          '</div>' +
+          '<div style="font-size:1rem;font-weight:900;color:#111827;">' + esc(rec.apt) + '</div>' +
+          '<div style="font-size:0.75rem;color:#6b7684;margin-top:2px;">' + esc((districtMeta ? districtMeta.full_name + ' ' : '') + (rec.dong || '') + (rec.jibun ? ' ' + rec.jibun : '') + (rec.build_year ? ' · ' + rec.build_year + '년 준공' : '')) + '</div>' +
+          '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px;">' +
+            '<div style="background:#f8fafc;border-radius:10px;padding:8px;"><div style="font-size:0.68rem;color:#6b7684;font-weight:700;">최근 매매</div><strong style="font-size:0.84rem;color:#4b3be8;">' + (lt ? fmtManLocal(lt.price_man) : '-') + '</strong></div>' +
+            '<div style="background:#f8fafc;border-radius:10px;padding:8px;"><div style="font-size:0.68rem;color:#6b7684;font-weight:700;">최근 전세</div><strong style="font-size:0.84rem;color:#027a48;">' + (lj ? fmtManLocal(lj.deposit_man) : '-') + '</strong></div>' +
+            '<div style="background:#f8fafc;border-radius:10px;padding:8px;"><div style="font-size:0.68rem;color:#6b7684;font-weight:700;">전세가율</div><strong style="font-size:0.84rem;color:#111827;">' + (rec.jeonse_ratio_pct != null ? esc(rec.jeonse_ratio_pct) + '%' : '-') + '</strong></div>' +
+          '</div>';
+
+      if (trades.length) {
+        html += '<div style="margin-top:12px;font-size:0.76rem;font-weight:900;color:#111827;">최근 매매 실거래 (' + esc(rec.trade_count || trades.length) + '건)</div>' +
+          '<div style="margin-top:4px;border-top:1px solid #eef0f3;">' +
+            trades.map(function (t) {
+              return '<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 2px;border-bottom:1px solid #f2f4f6;font-size:0.76rem;font-variant-numeric:tabular-nums;">' +
+                '<span style="color:#4e5968;">' + esc(t.date) + ' · ' + esc(t.area) + '㎡ · ' + esc(t.floor) + '층' + (t.is_direct ? ' (직거래)' : '') + '</span>' +
+                '<strong style="color:#4b3be8;">' + fmtManLocal(t.price_man) + '</strong>' +
+              '</div>';
+            }).join('') +
+          '</div>';
+      }
+
+      if (rents.length) {
+        html += '<div style="margin-top:12px;font-size:0.76rem;font-weight:900;color:#111827;">최근 전·월세 실거래 (' + esc(rec.rent_count || rents.length) + '건)</div>' +
+          '<div style="margin-top:4px;border-top:1px solid #eef0f3;">' +
+            rents.map(function (r) {
+              var mTxt = Number(r.monthly_man || 0) > 0 ? (' / 월 ' + Number(r.monthly_man).toLocaleString('ko-KR') + '만') : ' (전세)';
+              return '<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 2px;border-bottom:1px solid #f2f4f6;font-size:0.76rem;font-variant-numeric:tabular-nums;">' +
+                '<span style="color:#4e5968;">' + esc(r.date) + ' · ' + esc(r.area) + '㎡ · ' + esc(r.floor) + '층</span>' +
+                '<strong style="color:#027a48;">' + fmtManLocal(r.deposit_man) + esc(mTxt) + '</strong>' +
+              '</div>';
+            }).join('') +
+          '</div>';
+      }
+
+      html += '</div>';
+      resEl.innerHTML = html;
+      var backBtn = resEl.querySelector('#vhn-nw-back');
+      if (backBtn && typeof backFn === 'function') backBtn.onclick = backFn;
+    }
+
+    function showDistrictDetail(d, master) {
       if (state.map && d.center_lng && d.center_lat) {
         state.map.flyTo({ center: [d.center_lng, d.center_lat], zoom: 12.2, duration: 600 });
       }
-      var guShort = String(d.sigungu_name || '').split(' ')[0];
-      var localApts = state.apts.filter(function (a) {
-        return (a.gu && (a.gu.indexOf(guShort) !== -1 || guShort.indexOf(a.gu) !== -1)) ||
-          (a.name && a.name.indexOf(guShort) !== -1);
-      });
-      statusEl.textContent = d.full_name + ' (LAWD ' + d.lawd_cd + ') 실거래 조회 중…';
+      statusEl.textContent = d.full_name + ' (LAWD ' + d.lawd_cd + ') 국토부 실거래 샤드 로딩 중…';
+      var activeType = 'all';
 
-      var renderBody = function (shard) {
-        var html = '<div style="padding:10px 12px;background:#ffffff;border:1px solid #e5e8eb;border-radius:12px;">' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">' +
-            '<strong style="font-size:0.9rem;color:#111827;">' + esc(d.full_name) + '</strong>' +
-            '<span style="font-size:0.7rem;font-weight:800;color:#4b3be8;background:#f1efff;padding:2px 7px;border-radius:6px;">LAWD ' + esc(d.lawd_cd) + '</span>' +
-          '</div>';
-        if (shard && Array.isArray(shard.apartments) && shard.apartments.length > 0) {
-          statusEl.textContent = d.full_name + ' 국토부 실거래 ' + shard.apartments.length + '개 단지 로드 완료';
-          html += shard.apartments.slice(0, 40).map(function (rec) {
-            return window.ValusNationwideTrades && window.ValusNationwideTrades.renderSummaryCardHtml
-              ? window.ValusNationwideTrades.renderSummaryCardHtml(rec)
-              : '<div style="padding:6px 0;border-top:1px solid #f2f4f6;font-size:0.8rem;"><strong>' + esc(rec.apt) + '</strong> ' + esc(rec.dong) + '</div>';
-          }).join('');
-        } else {
-          statusEl.textContent = d.full_name + ' · 대표 단지 ' + localApts.length + '곳 (국토부 API 키 등록 시 전 단지 자동 확장)';
-          html += '<div style="font-size:0.75rem;color:#4e5968;line-height:1.5;margin-bottom:8px;">공식 국토부 실거래 전수 샤드(<code>real_trades_kr/' + esc(d.sido_cd) + '/' + esc(d.lawd_cd) + '.json</code>) 파이프라인이 준비되어 있습니다. 아래는 즉시 확인 가능한 대표 단지입니다.</div>';
-          if (localApts.length) {
-            html += localApts.slice(0, 20).map(function (a) {
-              return '<button type="button" data-nw-apt="' + esc(a.id) + '" style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:9px 8px;border:none;border-top:1px solid #f2f4f6;background:transparent;text-align:left;cursor:pointer;font-family:inherit;">' +
-                '<span><strong style="display:block;font-size:0.83rem;color:#111827;">' + esc(a.name) + '</strong><small style="color:#6b7684;font-size:0.72rem;">' + esc(a.gu + ' ' + a.dong) + '</small></span>' +
-                '<strong style="color:#5344f5;font-size:0.84rem;">' + fmtUk(a.price_uk) + '</strong>' +
-              '</button>';
-            }).join('');
-          } else {
-            html += '<div style="font-size:0.76rem;color:#6b7684;padding:8px 0;">이 시군구 지도로 이동했습니다. 상단 국토부 Open API 키(DATA_GO_KR_API_KEY) 연동 시 전체 소규모·중소단지 매매·전월세가 매일 자동 적재됩니다.</div>';
-          }
+      var paintShard = function (shard) {
+        if (!shard || !Array.isArray(shard.apartments) || !shard.apartments.length) {
+          statusEl.textContent = d.full_name + ' · 최근 90일 등록 실거래가 없습니다.';
+          resEl.innerHTML = '<div style="padding:12px;background:#ffffff;border:1px solid #e5e8eb;border-radius:12px;font-size:0.8rem;color:#6b7684;">최근 90일 국토부 신고 거래가 없는 시군구입니다. 다른 시군구를 선택해 주세요.</div>';
+          return;
         }
-        html += '</div>';
-        resEl.innerHTML = html;
-        resEl.querySelectorAll('[data-nw-apt]').forEach(function (b) {
-          b.onclick = function () { openAptDetail(b.dataset.nwApt, true); };
+        var filtered = shard.apartments.filter(function (a) {
+          return activeType === 'all' || (a.ptype || 'apt') === activeType;
+        });
+        var avgTxt = shard.avg_84_man ? (' · 국평 평균 ' + fmtManLocal(shard.avg_84_man)) : '';
+        statusEl.textContent = d.full_name + ' · ' + shard.complex_count.toLocaleString('ko-KR') + '단지 (매매 ' + shard.trade_count.toLocaleString('ko-KR') + ' · 전월세 ' + shard.rent_count.toLocaleString('ko-KR') + avgTxt + ')';
+
+        var typeBtns = [['all', '전체'], ['apt', '아파트'], ['presale', '분양권'], ['offi', '오피스텔']].map(function (it) {
+          var on = activeType === it[0];
+          return '<button type="button" data-nw-pt="' + it[0] + '" style="padding:4px 9px;border-radius:7px;border:1px solid ' + (on ? '#4b3be8' : '#e5e8eb') + ';background:' + (on ? '#4b3be8' : '#ffffff') + ';color:' + (on ? '#ffffff' : '#4e5968') + ';font-size:0.72rem;font-weight:800;cursor:pointer;font-family:inherit;">' + it[1] + '</button>';
+        }).join('');
+
+        resEl.innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">' +
+            '<div style="display:flex;gap:4px;">' + typeBtns + '</div>' +
+            '<button type="button" id="vhn-nw-back-list" style="border:none;background:transparent;color:#3182f6;font-size:0.73rem;font-weight:800;cursor:pointer;font-family:inherit;">시군구 목록</button>' +
+          '</div>' +
+          '<div style="display:flex;flex-direction:column;gap:5px;">' +
+            filtered.slice(0, 60).map(function (rec, idx) {
+              var pt = rec.ptype || 'apt';
+              var priceTxt = rec.latest_trade ? fmtManLocal(rec.latest_trade.price_man) : (rec.latest_jeonse ? '전세 ' + fmtManLocal(rec.latest_jeonse.deposit_man) : '전월세 ' + (rec.rent_count || 0) + '건');
+              var sub = rec.dong + (rec.build_year ? ' · ' + rec.build_year + '년' : '') + ' · 매매 ' + (rec.trade_count || 0) + ' / 전월세 ' + (rec.rent_count || 0);
+              return '<button type="button" data-nw-rec="' + idx + '" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 11px;background:#ffffff;border:1px solid #e5e8eb;border-radius:10px;text-align:left;cursor:pointer;font-family:inherit;">' +
+                '<span style="min-width:0;"><strong style="display:block;font-size:0.83rem;color:#111827;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(rec.apt) + ' <small style="color:' + (PTYPE_COLOR[pt] || '#4b3be8') + ';font-weight:800;">' + esc(PTYPE_LABEL[pt] || '') + '</small></strong><small style="color:#6b7684;font-size:0.71rem;">' + esc(sub) + '</small></span>' +
+                '<strong style="color:#4b3be8;font-size:0.82rem;white-space:nowrap;">' + esc(priceTxt) + '</strong>' +
+              '</button>';
+            }).join('') +
+          '</div>';
+
+        resEl.querySelectorAll('[data-nw-pt]').forEach(function (b) {
+          b.onclick = function () { activeType = b.dataset.nwPt; paintShard(shard); };
+        });
+        var backList = resEl.querySelector('#vhn-nw-back-list');
+        if (backList) backList.onclick = function () { renderDistrictList(master, searchEl ? searchEl.value : ''); };
+        resEl.querySelectorAll('[data-nw-rec]').forEach(function (b) {
+          b.onclick = function () {
+            var r = filtered[Number(b.dataset.nwRec)];
+            if (r) showComplexRecord(r, d, function () { paintShard(shard); });
+          };
         });
       };
 
       if (window.ValusNationwideTrades && typeof window.ValusNationwideTrades.loadDistrict === 'function') {
-        window.ValusNationwideTrades.loadDistrict(d.lawd_cd).then(renderBody).catch(function () { renderBody(null); });
+        window.ValusNationwideTrades.loadDistrict(d.lawd_cd).then(paintShard).catch(function () { paintShard(null); });
       } else {
-        renderBody(null);
+        paintShard(null);
       }
     }
 
     function renderDistrictList(master, q) {
-      var query = String(q || '').trim().toLowerCase();
+      var query = String(q || '').trim();
+      var qLow = query.toLowerCase();
+      var mySeq = ++searchSeq;
+
+      if (query.length >= 2 && window.ValusNationwideTrades && typeof window.ValusNationwideTrades.searchApartments === 'function') {
+        statusEl.textContent = '전국 33,078개 단지에서 "' + query + '" 검색 중…';
+        window.ValusNationwideTrades.searchApartments(query, 35).then(function (hits) {
+          if (mySeq !== searchSeq) return;
+          var distHits = (master.districts || []).filter(function (d) {
+            return d.full_name.toLowerCase().indexOf(qLow) !== -1 || d.sigungu_name.toLowerCase().indexOf(qLow) !== -1 || d.lawd_cd.indexOf(qLow) !== -1;
+          }).slice(0, 8);
+
+          statusEl.textContent = '"' + query + '" 검색 결과: 전국 실거래 단지 ' + hits.length + '건 · 시군구 ' + distHits.length + '곳';
+          var parts = [];
+          if (distHits.length) {
+            parts.push('<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px;">' +
+              distHits.map(function (d) {
+                return '<button type="button" data-lawd="' + esc(d.lawd_cd) + '" style="padding:5px 9px;border-radius:8px;border:1px solid #c7c2ff;background:#f1efff;color:#4b3be8;font-size:0.74rem;font-weight:800;cursor:pointer;font-family:inherit;">📍 ' + esc(d.full_name) + '</button>';
+              }).join('') + '</div>');
+          }
+          if (hits.length) {
+            hits.forEach(function (h, idx) {
+              var pt = h.ptype || 'apt';
+              parts.push(
+                '<button type="button" data-hit-idx="' + idx + '" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 11px;background:#ffffff;border:1px solid #e5e8eb;border-radius:10px;cursor:pointer;text-align:left;font-family:inherit;">' +
+                  '<span style="min-width:0;"><strong style="display:block;font-size:0.84rem;color:#111827;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(h.apt) + ' <small style="color:' + (PTYPE_COLOR[pt] || '#4b3be8') + ';font-weight:800;">' + esc(PTYPE_LABEL[pt] || '아파트') + '</small></strong><small style="color:#6b7684;font-size:0.71rem;">' + esc(h.sigungu_name + ' ' + h.dong) + '</small></span>' +
+                  '<strong style="color:#4b3be8;font-size:0.83rem;white-space:nowrap;">' + (h.latest_price_man > 0 ? fmtManLocal(h.latest_price_man) : '전월세 보기 ›') + '</strong>' +
+                '</button>'
+              );
+            });
+          } else if (!distHits.length) {
+            parts.push('<div style="padding:14px;background:#ffffff;border:1px solid #e5e8eb;border-radius:10px;font-size:0.8rem;color:#6b7684;">일치하는 최근 90일 실거래 단지가 없습니다. 지역명이나 단지명 일부(2글자 이상)로 검색해 보세요.</div>');
+          }
+          resEl.innerHTML = parts.join('');
+          resEl.querySelectorAll('[data-lawd]').forEach(function (b) {
+            b.onclick = function () {
+              var found = (master.districts || []).find(function (x) { return x.lawd_cd === b.dataset.lawd; });
+              if (found) showDistrictDetail(found, master);
+            };
+          });
+          resEl.querySelectorAll('[data-hit-idx]').forEach(function (b) {
+            b.onclick = function () {
+              var h = hits[Number(b.dataset.hitIdx)];
+              if (!h) return;
+              statusEl.textContent = h.apt + ' 상세 실거래 내역 로딩 중…';
+              window.ValusNationwideTrades.findApartmentDetail(h.lawd_cd, h.apt, h.dong).then(function (rec) {
+                var dMeta = (master.districts || []).find(function (x) { return x.lawd_cd === h.lawd_cd; }) || { full_name: h.sigungu_name, lawd_cd: h.lawd_cd };
+                if (rec) {
+                  showComplexRecord(rec, dMeta, function () { renderDistrictList(master, query); });
+                } else {
+                  showDistrictDetail(dMeta, master);
+                }
+              });
+            };
+          });
+        });
+        return;
+      }
+
       var list = (master.districts || []).filter(function (d) {
-        if (query) {
-          return d.full_name.toLowerCase().indexOf(query) !== -1 || d.sigungu_name.toLowerCase().indexOf(query) !== -1 || d.lawd_cd.indexOf(query) !== -1;
-        }
+        if (qLow) return d.full_name.toLowerCase().indexOf(qLow) !== -1 || d.sigungu_name.toLowerCase().indexOf(qLow) !== -1;
         return d.sido_cd === activeSido;
       });
-      var aptHits = query.length >= 2 ? state.apts.filter(function (a) {
-        return a.name.toLowerCase().indexOf(query) !== -1 || (a.gu + ' ' + a.dong).toLowerCase().indexOf(query) !== -1;
-      }).slice(0, 10) : [];
-
-      statusEl.textContent = query
-        ? ('검색 결과: 시군구 ' + list.length + '곳 · 대단지 ' + aptHits.length + '곳')
-        : ('총 ' + master.sido_count + '개 시도 · ' + master.sigungu_count + '개 시군구 중 ' + list.length + '곳 표시');
-
-      var parts = [];
-      if (aptHits.length) {
-        parts.push('<div style="font-size:0.72rem;font-weight:800;color:#4b3be8;margin:2px 0;">바로 열기 가능한 대표 단지</div>');
-        aptHits.forEach(function (a) {
-          parts.push(
-            '<button type="button" data-nw-apt="' + esc(a.id) + '" style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#ffffff;border:1px solid #e5e8eb;border-radius:10px;cursor:pointer;text-align:left;font-family:inherit;">' +
-              '<span><strong style="display:block;font-size:0.84rem;color:#111827;">' + esc(a.name) + '</strong><small style="color:#6b7684;font-size:0.72rem;">' + esc(a.gu + ' ' + a.dong) + '</small></span>' +
-              '<strong style="color:#5344f5;font-size:0.84rem;">' + fmtUk(a.price_uk) + '</strong>' +
-            '</button>'
-          );
-        });
-      }
-      parts.push(
-        '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:4px;">' +
+      var totalCpx = Number(master.total_complexes || 33078).toLocaleString('ko-KR');
+      statusEl.textContent = '전국 ' + (master.active_sigungu_count || master.sigungu_count) + '개 시군구 · ' + totalCpx + '단지 (시군구 선택 또는 2글자 이상 검색)';
+      resEl.innerHTML =
+        '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;">' +
           list.slice(0, 60).map(function (d) {
+            var cntTxt = d.complex_count ? (Number(d.complex_count).toLocaleString('ko-KR') + '단지') : ('LAWD ' + d.lawd_cd);
             return '<button type="button" data-lawd="' + esc(d.lawd_cd) + '" style="padding:9px 10px;background:#ffffff;border:1px solid #e5e8eb;border-radius:10px;cursor:pointer;text-align:left;font-family:inherit;">' +
               '<strong style="display:block;font-size:0.82rem;color:#111827;">' + esc(d.sigungu_name) + '</strong>' +
-              '<small style="color:#6b7684;font-size:0.69rem;">' + esc(d.sido_name) + ' · ' + esc(d.lawd_cd) + '</small>' +
+              '<small style="color:#6b7684;font-size:0.69rem;">' + esc(cntTxt) + (d.avg_84_man ? ' · ' + fmtManLocal(d.avg_84_man) : '') + '</small>' +
             '</button>';
           }).join('') +
-        '</div>'
-      );
-      resEl.innerHTML = parts.join('');
-      resEl.querySelectorAll('[data-nw-apt]').forEach(function (b) {
-        b.onclick = function () { openAptDetail(b.dataset.nwApt, true); };
-      });
+        '</div>';
       resEl.querySelectorAll('[data-lawd]').forEach(function (b) {
         b.onclick = function () {
           var found = (master.districts || []).find(function (x) { return x.lawd_cd === b.dataset.lawd; });
-          if (found) showDistrictDetail(found);
+          if (found) showDistrictDetail(found, master);
         };
       });
     }
 
     function paintMaster(master) {
+      if (chipEl && master.total_complexes) {
+        chipEl.textContent = '국토부 공식 ' + Number(master.total_complexes).toLocaleString('ko-KR') + ' 단지';
+      }
+      if (subEl && master.total_trades) {
+        var tot = Number(master.total_trades || 0) + Number(master.total_rents || 0);
+        subEl.textContent = '전국 ' + (master.active_sigungu_count || 251) + '개 시군구 · 실거래 ' + tot.toLocaleString('ko-KR') + '건 (' + esc(master.updated_at || '') + ')';
+      }
       sidosEl.innerHTML = (master.sidos || []).map(function (sd) {
         var shortNm = sd.sido_name.replace(/특별시|광역시|특별자치시|특별자치도|도$/g, '');
         var on = sd.sido_cd === activeSido;
@@ -1486,7 +1607,9 @@
 
     var loadPromise = nwMasterCache
       ? Promise.resolve(nwMasterCache)
-      : fetch('./kr_sigungu_250.json').then(function (r) { return r.ok ? r.json() : null; });
+      : (window.ValusNationwideTrades && window.ValusNationwideTrades.loadIndex
+          ? window.ValusNationwideTrades.loadIndex().catch(function () { return fetch('./kr_sigungu_250.json').then(function (r) { return r.ok ? r.json() : null; }); })
+          : fetch('./kr_sigungu_250.json').then(function (r) { return r.ok ? r.json() : null; }));
 
     loadPromise.then(function (master) {
       if (!master || !Array.isArray(master.districts)) {
@@ -1496,8 +1619,10 @@
       nwMasterCache = master;
       paintMaster(master);
       if (searchEl) {
+        var debTimer = null;
         searchEl.addEventListener('input', function () {
-          renderDistrictList(master, searchEl.value);
+          clearTimeout(debTimer);
+          debTimer = setTimeout(function () { renderDistrictList(master, searchEl.value); }, 120);
         });
       }
     }).catch(function () {
@@ -1581,6 +1706,7 @@
     hud.innerHTML =
       '<div class="vhn-hud-row vhn-cond-row" aria-label="호갱노노·네이버부동산 최소 조건 선택">' +
         '<button type="button" class="vhn-cond-btn" id="vhn-dd-region">📍 서울 ▾</button>' +
+        '<button type="button" class="vhn-cond-btn" id="vhn-dd-nw33k" style="background:#f1efff;color:#4b3be8;border-color:#c7c2ff;" title="국토부 공식 전국 33,078개 전 단지 실거래 검색">🏛️ 전국 3.3만 실거래</button>' +
         '<button type="button" class="vhn-cond-btn is-active" id="vhn-dd-mode">매매 ▾</button>' +
         '<button type="button" class="vhn-cond-btn" id="vhn-dd-price">가격 전체 ▾</button>' +
         '<button type="button" class="vhn-cond-btn" id="vhn-dd-area">34평(84㎡) ▾</button>' +
@@ -1598,7 +1724,7 @@
           }).join('') +
         '</div>' +
         '<div style="margin-top:8px;padding-top:8px;border-top:1px solid #eef0f3;">' +
-          '<button type="button" class="vhn-cond-item" id="vhn-open-nationwide-252" style="width:100%;background:#f1efff;color:#4b3be8;font-weight:900;">🏛️ 전국 17개 시도 · 252개 시군구 전수 실거래 탐색 →</button>' +
+          '<button type="button" class="vhn-cond-item" id="vhn-open-nationwide-252" style="width:100%;background:#f1efff;color:#4b3be8;font-weight:900;">🏛️ 전국 33,078개 전 단지 국토부 실거래 탐색 →</button>' +
         '</div>' +
       '</div>' +
 
@@ -1716,7 +1842,15 @@
       btnNw252.addEventListener('click', function () {
         state.openPop = '';
         syncCondBar();
-        openNationwide252Drawer();
+        openNationwide252Drawer('');
+      });
+    }
+    var btnNwTop = hud.querySelector('#vhn-dd-nw33k');
+    if (btnNwTop) {
+      btnNwTop.addEventListener('click', function () {
+        state.openPop = '';
+        syncCondBar();
+        openNationwide252Drawer('');
       });
     }
 
@@ -2229,7 +2363,7 @@
     fetch('./real_trades.json', { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
-        if (!d || d.mode !== 'live' || !Array.isArray(d.districts)) return;
+        if (!d || (d.mode !== 'live' && d.mode !== 'live_molit_public_csv') || !Array.isArray(d.districts)) return;
         var mapObj = {};
         d.districts.forEach(function (dist) {
           (dist.trades || []).forEach(function (t) {
@@ -2261,6 +2395,7 @@
   window.ValusHogangnonoAll = {
     attach: attachToMap,
     openApt: openAptDetail,
+    openNationwide: openNationwide252Drawer,
     closeApt: closeAptDetail,
     syncLayer: syncLayerState,
     setMode: function (m) { state.mode = m; renderViewportMarkers(); },

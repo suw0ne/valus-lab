@@ -1,7 +1,7 @@
 {
   "schema": "valus-kr-sigungu-master-v1",
   "sido_count": 17,
-  "sigungu_count": 252,
+  "sigungu_count": 253,
   "sidos": [
     {
       "sido_cd": "11",
@@ -558,20 +558,20 @@
       "center_lng": 128.6014
     },
     {
-      "lawd_cd": "28110",
+      "lawd_cd": "28125",
       "sido_cd": "28",
       "sido_name": "인천광역시",
-      "sigungu_name": "중구",
-      "full_name": "인천광역시 중구",
+      "sigungu_name": "제물포구",
+      "full_name": "인천광역시 제물포구",
       "center_lat": 37.4563,
       "center_lng": 126.7052
     },
     {
-      "lawd_cd": "28140",
+      "lawd_cd": "28155",
       "sido_cd": "28",
       "sido_name": "인천광역시",
-      "sigungu_name": "동구",
-      "full_name": "인천광역시 동구",
+      "sigungu_name": "영종구",
+      "full_name": "인천광역시 영종구",
       "center_lat": 37.4563,
       "center_lng": 126.7052
     },
@@ -621,11 +621,20 @@
       "center_lng": 126.7052
     },
     {
-      "lawd_cd": "28260",
+      "lawd_cd": "28275",
       "sido_cd": "28",
       "sido_name": "인천광역시",
-      "sigungu_name": "서구",
-      "full_name": "인천광역시 서구",
+      "sigungu_name": "서해구",
+      "full_name": "인천광역시 서해구",
+      "center_lat": 37.4563,
+      "center_lng": 126.7052
+    },
+    {
+      "lawd_cd": "28290",
+      "sido_cd": "28",
+      "sido_name": "인천광역시",
+      "sigungu_name": "검단구",
+      "full_name": "인천광역시 검단구",
       "center_lat": 37.4563,
       "center_lng": 126.7052
     },

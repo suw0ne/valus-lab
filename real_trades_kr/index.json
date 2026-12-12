@@ -1,62 +1,16 @@
 {
   "schema": "valus-molit-nationwide-index-v3",
-  "mode": "awaiting_key",
-  "updated_at": "2026-12-11 21:01 KST",
-  "months": [
-    "202612",
-    "202611"
-  ],
-  "supported_apis": [
-    {
-      "key": "apt_trade",
-      "label": "아파트 매매",
-      "ptype": "apt",
-      "apply_url": "https://www.data.go.kr/data/15126468/openapi.do"
-    },
-    {
-      "key": "apt_rent",
-      "label": "아파트 전월세",
-      "ptype": "apt",
-      "apply_url": "https://www.data.go.kr/data/15126474/openapi.do"
-    },
-    {
-      "key": "silv_trade",
-      "label": "아파트 분양권·입주권",
-      "ptype": "silv",
-      "apply_url": "https://www.data.go.kr/data/15126467/openapi.do"
-    },
-    {
-      "key": "offi_trade",
-      "label": "오피스텔 매매",
-      "ptype": "offi",
-      "apply_url": "https://www.data.go.kr/data/15126465/openapi.do"
-    },
-    {
-      "key": "offi_rent",
-      "label": "오피스텔 전월세",
-      "ptype": "offi",
-      "apply_url": "https://www.data.go.kr/data/15126472/openapi.do"
-    },
-    {
-      "key": "rh_trade",
-      "label": "연립·다세대(빌라) 매매",
-      "ptype": "rh",
-      "apply_url": "https://www.data.go.kr/data/15126466/openapi.do"
-    },
-    {
-      "key": "rh_rent",
-      "label": "연립·다세대(빌라) 전월세",
-      "ptype": "rh",
-      "apply_url": "https://www.data.go.kr/data/15126473/openapi.do"
-    }
-  ],
+  "mode": "live_molit_csv",
+  "updated_at": "2026-12-12 11:42 KST",
+  "csv_files_imported": 64,
   "sido_count": 17,
-  "sigungu_count": 252,
-  "total_complexes": 0,
-  "total_trades": 0,
-  "total_rents": 0,
-  "source_name": "국토교통부 전국 7대 부동산 실거래가 공식 Open API (아파트·분양권·오피스텔·빌라 매매/전월세 · 0원)",
-  "setup_guide": "공공데이터포털(data.go.kr)에서 무료 인증키 1개(DATA_GO_KR_API_KEY) 발급 후 .env 또는 GitHub Secrets에 등록 즉시 전국 252개 시군구 모든 부동산 실거래 자동 전수 수집",
+  "sigungu_count": 253,
+  "active_sigungu_count": 251,
+  "synced_districts": 251,
+  "total_complexes": 33078,
+  "total_trades": 112564,
+  "total_rents": 215624,
+  "source_name": "국토교통부 실거래가 공개시스템(rt.molit.go.kr) 공식 CSV 자료 (0원)",
   "sidos": [
     {
       "sido_cd": "11",
@@ -171,10 +125,10 @@
       "center_lat": 37.5665,
       "center_lng": 126.978,
       "shard_path": "./real_trades_kr/11/11110.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 112,
+      "trade_count": 183,
+      "rent_count": 398,
+      "avg_84_man": 140788
     },
     {
       "lawd_cd": "11140",
@@ -185,10 +139,10 @@
       "center_lat": 37.5665,
       "center_lng": 126.978,
       "shard_path": "./real_trades_kr/11/11140.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 114,
+      "trade_count": 156,
+      "rent_count": 648,
+      "avg_84_man": 161143
     },
     {
       "lawd_cd": "11170",
@@ -199,10 +153,10 @@
       "center_lat": 37.5665,
       "center_lng": 126.978,
       "shard_path": "./real_trades_kr/11/11170.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 182,
+      "trade_count": 175,
+      "rent_count": 1473,
+      "avg_84_man": 207200
     },
     {
       "lawd_cd": "11200",
@@ -213,10 +167,10 @@
       "center_lat": 37.5665,
       "center_lng": 126.978,
       "shard_path": "./real_trades_kr/11/11200.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 172,
+      "trade_count": 305,
+      "rent_count": 1636,
+      "avg_84_man": 184355
     },
     {
       "lawd_cd": "11215",
@@ -227,10 +181,10 @@
       "center_lat": 37.5665,
       "center_lng": 126.978,
       "shard_path": "./real_trades_kr/11/11215.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 192,
+      "trade_count": 178,
+      "rent_count": 908,
+      "avg_84_man": 178118
     },
     {
       "lawd_cd": "11230",
@@ -241,10 +195,10 @@
       "center_lat": 37.5665,
       "center_lng": 126.978,
       "shard_path": "./real_trades_kr/11/11230.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 278,
+      "trade_count": 802,
+      "rent_count": 1564,
+      "avg_84_man": 120159
     },
     {
       "lawd_cd": "11260",
@@ -255,10 +209,10 @@
       "center_lat": 37.5665,
       "center_lng": 126.978,
       "shard_path": "./real_trades_kr/11/11260.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 212,
+      "trade_count": 396,
+      "rent_count": 1343,
+      "avg_84_man": 86532
     },
     {
       "lawd_cd": "11290",
@@ -269,10 +223,10 @@
       "center_lat": 37.5665,
       "center_lng": 126.978,
       "shard_path": "./real_trades_kr/11/11290.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 165,
+      "trade_count": 699,
+      "rent_count": 1434,
+      "avg_84_man": 106514
     },
     {
       "lawd_cd": "11305",
@@ -283,10 +237,10 @@
       "center_lat": 37.5665,
       "center_lng": 126.978,
       "shard_path": "./real_trades_kr/11/11305.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 98,
+      "trade_count": 276,
+      "rent_count": 552,
+      "avg_84_man": 85826
     },
     {
       "lawd_cd": "11320",
@@ -297,10 +251,10 @@
       "center_lat": 37.5665,
       "center_lng": 126.978,
       "shard_path": "./real_trades_kr/11/11320.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 172,
+      "trade_count": 586,
+      "rent_count": 1040,
+      "avg_84_man": 68170
     },
     {
       "lawd_cd": "11350",
@@ -311,10 +265,10 @@
       "center_lat": 37.5665,
       "center_lng": 126.978,
       "shard_path": "./real_trades_kr/11/11350.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 278,
+      "trade_count": 1196,
+      "rent_count": 3264,
+      "avg_84_man": 88815
     },
     {
       "lawd_cd": "11380",
@@ -325,10 +279,10 @@
       "center_lat": 37.5665,
       "center_lng": 126.978,
       "shard_path": "./real_trades_kr/11/11380.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 329,
+      "trade_count": 636,
+      "rent_count": 1700,
+      "avg_84_man": 94907
     },
     {
       "lawd_cd": "11410",
@@ -339,10 +293,10 @@
       "center_lat": 37.5665,
       "center_lng": 126.978,
       "shard_path": "./real_trades_kr/11/11410.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 197,
+      "trade_count": 407,
+      "rent_count": 1358,
+      "avg_84_man": 120076
     },
     {
       "lawd_cd": "11440",
@@ -353,10 +307,10 @@
       "center_lat": 37.5665,
       "center_lng": 126.978,
       "shard_path": "./real_trades_kr/11/11440.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 307,
+      "trade_count": 419,
+      "rent_count": 2658,
+      "avg_84_man": 163874
     },
     {
       "lawd_cd": "11470",
@@ -367,10 +321,10 @@
       "center_lat": 37.5665,
       "center_lng": 126.978,
       "shard_path": "./real_trades_kr/11/11470.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 297,
+      "trade_count": 409,
+      "rent_count": 2173,
+      "avg_84_man": 117049
     },
     {
       "lawd_cd": "11500",
@@ -381,10 +335,10 @@
       "center_lat": 37.5665,
       "center_lng": 126.978,
       "shard_path": "./real_trades_kr/11/11500.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 481,
+      "trade_count": 897,
+      "rent_count": 2995,
+      "avg_84_man": 115792
     },
     {
       "lawd_cd": "11530",
@@ -395,10 +349,10 @@
       "center_lat": 37.5665,
       "center_lng": 126.978,
       "shard_path": "./real_trades_kr/11/11530.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 345,
+      "trade_count": 722,
+      "rent_count": 1978,
+      "avg_84_man": 91918
     },
     {
       "lawd_cd": "11545",
@@ -409,10 +363,10 @@
       "center_lat": 37.5665,
       "center_lng": 126.978,
       "shard_path": "./real_trades_kr/11/11545.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 106,
+      "trade_count": 354,
+      "rent_count": 636,
+      "avg_84_man": 79464
     },
     {
       "lawd_cd": "11560",
@@ -423,10 +377,10 @@
       "center_lat": 37.5665,
       "center_lng": 126.978,
       "shard_path": "./real_trades_kr/11/11560.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 360,
+      "trade_count": 606,
+      "rent_count": 2272,
+      "avg_84_man": 145270
     },
     {
       "lawd_cd": "11590",
@@ -437,10 +391,10 @@
       "center_lat": 37.5665,
       "center_lng": 126.978,
       "shard_path": "./real_trades_kr/11/11590.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 185,
+      "trade_count": 256,
+      "rent_count": 1629,
+      "avg_84_man": 164020
     },
     {
       "lawd_cd": "11620",
@@ -451,10 +405,10 @@
       "center_lat": 37.5665,
       "center_lng": 126.978,
       "shard_path": "./real_trades_kr/11/11620.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 218,
+      "trade_count": 403,
+      "rent_count": 1112,
+      "avg_84_man": 91326
     },
     {
       "lawd_cd": "11650",
@@ -465,10 +419,10 @@
       "center_lat": 37.5665,
       "center_lng": 126.978,
       "shard_path": "./real_trades_kr/11/11650.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 428,
+      "trade_count": 403,
+      "rent_count": 2784,
+      "avg_84_man": 320361
     },
     {
       "lawd_cd": "11680",
@@ -479,10 +433,10 @@
       "center_lat": 37.5665,
       "center_lng": 126.978,
       "shard_path": "./real_trades_kr/11/11680.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 495,
+      "trade_count": 613,
+      "rent_count": 3691,
+      "avg_84_man": 294663
     },
     {
       "lawd_cd": "11710",
@@ -493,10 +447,10 @@
       "center_lat": 37.5665,
       "center_lng": 126.978,
       "shard_path": "./real_trades_kr/11/11710.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 342,
+      "trade_count": 878,
+      "rent_count": 3675,
+      "avg_84_man": 252454
     },
     {
       "lawd_cd": "11740",
@@ -507,10 +461,10 @@
       "center_lat": 37.5665,
       "center_lng": 126.978,
       "shard_path": "./real_trades_kr/11/11740.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 365,
+      "trade_count": 601,
+      "rent_count": 3012,
+      "avg_84_man": 157389
     },
     {
       "lawd_cd": "26110",
@@ -521,10 +475,10 @@
       "center_lat": 35.1796,
       "center_lng": 129.0756,
       "shard_path": "./real_trades_kr/26/26110.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 34,
+      "trade_count": 29,
+      "rent_count": 32,
+      "avg_84_man": 23917
     },
     {
       "lawd_cd": "26140",
@@ -535,10 +489,10 @@
       "center_lat": 35.1796,
       "center_lng": 129.0756,
       "shard_path": "./real_trades_kr/26/26140.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 94,
+      "trade_count": 177,
+      "rent_count": 294,
+      "avg_84_man": 44708
     },
     {
       "lawd_cd": "26170",
@@ -549,10 +503,10 @@
       "center_lat": 35.1796,
       "center_lng": 129.0756,
       "shard_path": "./real_trades_kr/26/26170.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 78,
+      "trade_count": 431,
+      "rent_count": 198,
+      "avg_84_man": 46097
     },
     {
       "lawd_cd": "26200",
@@ -563,10 +517,10 @@
       "center_lat": 35.1796,
       "center_lng": 129.0756,
       "shard_path": "./real_trades_kr/26/26200.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 74,
+      "trade_count": 133,
+      "rent_count": 249,
+      "avg_84_man": 28682
     },
     {
       "lawd_cd": "26230",
@@ -577,10 +531,10 @@
       "center_lat": 35.1796,
       "center_lng": 129.0756,
       "shard_path": "./real_trades_kr/26/26230.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 379,
+      "trade_count": 1060,
+      "rent_count": 1640,
+      "avg_84_man": 46191
     },
     {
       "lawd_cd": "26260",
@@ -591,10 +545,10 @@
       "center_lat": 35.1796,
       "center_lng": 129.0756,
       "shard_path": "./real_trades_kr/26/26260.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 248,
+      "trade_count": 619,
+      "rent_count": 901,
+      "avg_84_man": 56654
     },
     {
       "lawd_cd": "26290",
@@ -605,10 +559,10 @@
       "center_lat": 35.1796,
       "center_lng": 129.0756,
       "shard_path": "./real_trades_kr/26/26290.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 189,
+      "trade_count": 791,
+      "rent_count": 768,
+      "avg_84_man": 53516
     },
     {
       "lawd_cd": "26320",
@@ -619,10 +573,10 @@
       "center_lat": 35.1796,
       "center_lng": 129.0756,
       "shard_path": "./real_trades_kr/26/26320.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 154,
+      "trade_count": 695,
+      "rent_count": 717,
+      "avg_84_man": 35108
     },
     {
       "lawd_cd": "26350",
@@ -633,10 +587,10 @@
       "center_lat": 35.1796,
       "center_lng": 129.0756,
       "shard_path": "./real_trades_kr/26/26350.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 325,
+      "trade_count": 985,
+      "rent_count": 1610,
+      "avg_84_man": 63049
     },
     {
       "lawd_cd": "26380",
@@ -647,10 +601,10 @@
       "center_lat": 35.1796,
       "center_lng": 129.0756,
       "shard_path": "./real_trades_kr/26/26380.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 229,
+      "trade_count": 488,
+      "rent_count": 582,
+      "avg_84_man": 29597
     },
     {
       "lawd_cd": "26410",
@@ -661,10 +615,10 @@
       "center_lat": 35.1796,
       "center_lng": 129.0756,
       "shard_path": "./real_trades_kr/26/26410.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 212,
+      "trade_count": 438,
+      "rent_count": 435,
+      "avg_84_man": 41683
     },
     {
       "lawd_cd": "26440",
@@ -675,10 +629,10 @@
       "center_lat": 35.1796,
       "center_lng": 129.0756,
       "shard_path": "./real_trades_kr/26/26440.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 69,
+      "trade_count": 408,
+      "rent_count": 1808,
+      "avg_84_man": 42335
     },
     {
       "lawd_cd": "26470",
@@ -689,10 +643,10 @@
       "center_lat": 35.1796,
       "center_lng": 129.0756,
       "shard_path": "./real_trades_kr/26/26470.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 201,
+      "trade_count": 569,
+      "rent_count": 644,
+      "avg_84_man": 60295
     },
     {
       "lawd_cd": "26500",
@@ -703,10 +657,10 @@
       "center_lat": 35.1796,
       "center_lng": 129.0756,
       "shard_path": "./real_trades_kr/26/26500.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 200,
+      "trade_count": 434,
+      "rent_count": 600,
+      "avg_84_man": 75058
     },
     {
       "lawd_cd": "26530",
@@ -717,10 +671,10 @@
       "center_lat": 35.1796,
       "center_lng": 129.0756,
       "shard_path": "./real_trades_kr/26/26530.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 140,
+      "trade_count": 319,
+      "rent_count": 517,
+      "avg_84_man": 28794
     },
     {
       "lawd_cd": "26710",
@@ -731,10 +685,10 @@
       "center_lat": 35.1796,
       "center_lng": 129.0756,
       "shard_path": "./real_trades_kr/26/26710.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 126,
+      "trade_count": 427,
+      "rent_count": 715,
+      "avg_84_man": 33867
     },
     {
       "lawd_cd": "27110",
@@ -745,10 +699,10 @@
       "center_lat": 35.8714,
       "center_lng": 128.6014,
       "shard_path": "./real_trades_kr/27/27110.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 94,
+      "trade_count": 363,
+      "rent_count": 513,
+      "avg_84_man": 55445
     },
     {
       "lawd_cd": "27140",
@@ -759,10 +713,10 @@
       "center_lat": 35.8714,
       "center_lng": 128.6014,
       "shard_path": "./real_trades_kr/27/27140.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 240,
+      "trade_count": 658,
+      "rent_count": 1184,
+      "avg_84_man": 41462
     },
     {
       "lawd_cd": "27170",
@@ -773,10 +727,10 @@
       "center_lat": 35.8714,
       "center_lng": 128.6014,
       "shard_path": "./real_trades_kr/27/27170.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 59,
+      "trade_count": 162,
+      "rent_count": 204,
+      "avg_84_man": 47824
     },
     {
       "lawd_cd": "27200",
@@ -787,10 +741,10 @@
       "center_lat": 35.8714,
       "center_lng": 128.6014,
       "shard_path": "./real_trades_kr/27/27200.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 71,
+      "trade_count": 185,
+      "rent_count": 442,
+      "avg_84_man": 38921
     },
     {
       "lawd_cd": "27230",
@@ -801,10 +755,10 @@
       "center_lat": 35.8714,
       "center_lng": 128.6014,
       "shard_path": "./real_trades_kr/27/27230.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 252,
+      "trade_count": 816,
+      "rent_count": 1151,
+      "avg_84_man": 33793
     },
     {
       "lawd_cd": "27260",
@@ -815,10 +769,10 @@
       "center_lat": 35.8714,
       "center_lng": 128.6014,
       "shard_path": "./real_trades_kr/27/27260.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 308,
+      "trade_count": 815,
+      "rent_count": 1473,
+      "avg_84_man": 64118
     },
     {
       "lawd_cd": "27290",
@@ -829,10 +783,10 @@
       "center_lat": 35.8714,
       "center_lng": 128.6014,
       "shard_path": "./real_trades_kr/27/27290.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 288,
+      "trade_count": 973,
+      "rent_count": 1494,
+      "avg_84_man": 37806
     },
     {
       "lawd_cd": "27710",
@@ -843,10 +797,10 @@
       "center_lat": 35.8714,
       "center_lng": 128.6014,
       "shard_path": "./real_trades_kr/27/27710.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 139,
+      "trade_count": 562,
+      "rent_count": 781,
+      "avg_84_man": 29150
     },
     {
       "lawd_cd": "27720",
@@ -857,38 +811,38 @@
       "center_lat": 35.8714,
       "center_lng": 128.6014,
       "shard_path": "./real_trades_kr/27/27720.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 4,
+      "trade_count": 2,
+      "rent_count": 3,
+      "avg_84_man": 24750
     },
     {
-      "lawd_cd": "28110",
+      "lawd_cd": "28125",
       "sido_cd": "28",
       "sido_name": "인천광역시",
-      "sigungu_name": "중구",
-      "full_name": "인천광역시 중구",
+      "sigungu_name": "제물포구",
+      "full_name": "인천광역시 제물포구",
       "center_lat": 37.4563,
       "center_lng": 126.7052,
-      "shard_path": "./real_trades_kr/28/28110.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "shard_path": "./real_trades_kr/28/28125.json",
+      "complex_count": 66,
+      "trade_count": 180,
+      "rent_count": 314,
+      "avg_84_man": 28345
     },
     {
-      "lawd_cd": "28140",
+      "lawd_cd": "28155",
       "sido_cd": "28",
       "sido_name": "인천광역시",
-      "sigungu_name": "동구",
-      "full_name": "인천광역시 동구",
+      "sigungu_name": "영종구",
+      "full_name": "인천광역시 영종구",
       "center_lat": 37.4563,
       "center_lng": 126.7052,
-      "shard_path": "./real_trades_kr/28/28140.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "shard_path": "./real_trades_kr/28/28155.json",
+      "complex_count": 82,
+      "trade_count": 401,
+      "rent_count": 888,
+      "avg_84_man": 40562
     },
     {
       "lawd_cd": "28177",
@@ -899,10 +853,10 @@
       "center_lat": 37.4563,
       "center_lng": 126.7052,
       "shard_path": "./real_trades_kr/28/28177.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 349,
+      "trade_count": 773,
+      "rent_count": 946,
+      "avg_84_man": 43889
     },
     {
       "lawd_cd": "28185",
@@ -913,10 +867,10 @@
       "center_lat": 37.4563,
       "center_lng": 126.7052,
       "shard_path": "./real_trades_kr/28/28185.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 242,
+      "trade_count": 1251,
+      "rent_count": 2651,
+      "avg_84_man": 66642
     },
     {
       "lawd_cd": "28200",
@@ -927,10 +881,10 @@
       "center_lat": 37.4563,
       "center_lng": 126.7052,
       "shard_path": "./real_trades_kr/28/28200.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 300,
+      "trade_count": 907,
+      "rent_count": 1610,
+      "avg_84_man": 43322
     },
     {
       "lawd_cd": "28237",
@@ -941,10 +895,10 @@
       "center_lat": 37.4563,
       "center_lng": 126.7052,
       "shard_path": "./real_trades_kr/28/28237.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 384,
+      "trade_count": 1482,
+      "rent_count": 1672,
+      "avg_84_man": 48361
     },
     {
       "lawd_cd": "28245",
@@ -955,24 +909,38 @@
       "center_lat": 37.4563,
       "center_lng": 126.7052,
       "shard_path": "./real_trades_kr/28/28245.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 209,
+      "trade_count": 620,
+      "rent_count": 884,
+      "avg_84_man": 38119
     },
     {
-      "lawd_cd": "28260",
+      "lawd_cd": "28275",
       "sido_cd": "28",
       "sido_name": "인천광역시",
-      "sigungu_name": "서구",
-      "full_name": "인천광역시 서구",
+      "sigungu_name": "서해구",
+      "full_name": "인천광역시 서해구",
       "center_lat": 37.4563,
       "center_lng": 126.7052,
-      "shard_path": "./real_trades_kr/28/28260.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "shard_path": "./real_trades_kr/28/28275.json",
+      "complex_count": 227,
+      "trade_count": 708,
+      "rent_count": 1183,
+      "avg_84_man": 56563
+    },
+    {
+      "lawd_cd": "28290",
+      "sido_cd": "28",
+      "sido_name": "인천광역시",
+      "sigungu_name": "검단구",
+      "full_name": "인천광역시 검단구",
+      "center_lat": 37.4563,
+      "center_lng": 126.7052,
+      "shard_path": "./real_trades_kr/28/28290.json",
+      "complex_count": 147,
+      "trade_count": 799,
+      "rent_count": 1757,
+      "avg_84_man": 49863
     },
     {
       "lawd_cd": "28710",
@@ -983,10 +951,10 @@
       "center_lat": 37.4563,
       "center_lng": 126.7052,
       "shard_path": "./real_trades_kr/28/28710.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 13,
+      "trade_count": 35,
+      "rent_count": 69,
+      "avg_84_man": 20300
     },
     {
       "lawd_cd": "28720",
@@ -1011,10 +979,10 @@
       "center_lat": 35.1595,
       "center_lng": 126.8526,
       "shard_path": "./real_trades_kr/29/29110.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 76,
+      "trade_count": 278,
+      "rent_count": 348,
+      "avg_84_man": 43562
     },
     {
       "lawd_cd": "29140",
@@ -1025,10 +993,10 @@
       "center_lat": 35.1595,
       "center_lng": 126.8526,
       "shard_path": "./real_trades_kr/29/29140.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 209,
+      "trade_count": 749,
+      "rent_count": 797,
+      "avg_84_man": 38030
     },
     {
       "lawd_cd": "29155",
@@ -1039,10 +1007,10 @@
       "center_lat": 35.1595,
       "center_lng": 126.8526,
       "shard_path": "./real_trades_kr/29/29155.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 193,
+      "trade_count": 404,
+      "rent_count": 664,
+      "avg_84_man": 37533
     },
     {
       "lawd_cd": "29170",
@@ -1053,10 +1021,10 @@
       "center_lat": 35.1595,
       "center_lng": 126.8526,
       "shard_path": "./real_trades_kr/29/29170.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 334,
+      "trade_count": 1212,
+      "rent_count": 1414,
+      "avg_84_man": 36329
     },
     {
       "lawd_cd": "29200",
@@ -1067,10 +1035,10 @@
       "center_lat": 35.1595,
       "center_lng": 126.8526,
       "shard_path": "./real_trades_kr/29/29200.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 295,
+      "trade_count": 890,
+      "rent_count": 1651,
+      "avg_84_man": 36314
     },
     {
       "lawd_cd": "30110",
@@ -1081,10 +1049,10 @@
       "center_lat": 36.3504,
       "center_lng": 127.3845,
       "shard_path": "./real_trades_kr/30/30110.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 113,
+      "trade_count": 428,
+      "rent_count": 606,
+      "avg_84_man": 33878
     },
     {
       "lawd_cd": "30140",
@@ -1095,10 +1063,10 @@
       "center_lat": 36.3504,
       "center_lng": 127.3845,
       "shard_path": "./real_trades_kr/30/30140.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 139,
+      "trade_count": 540,
+      "rent_count": 598,
+      "avg_84_man": 38662
     },
     {
       "lawd_cd": "30170",
@@ -1109,10 +1077,10 @@
       "center_lat": 36.3504,
       "center_lng": 127.3845,
       "shard_path": "./real_trades_kr/30/30170.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 259,
+      "trade_count": 1475,
+      "rent_count": 1799,
+      "avg_84_man": 47777
     },
     {
       "lawd_cd": "30200",
@@ -1123,10 +1091,10 @@
       "center_lat": 36.3504,
       "center_lng": 127.3845,
       "shard_path": "./real_trades_kr/30/30200.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 275,
+      "trade_count": 1255,
+      "rent_count": 1856,
+      "avg_84_man": 51451
     },
     {
       "lawd_cd": "30230",
@@ -1137,10 +1105,10 @@
       "center_lat": 36.3504,
       "center_lng": 127.3845,
       "shard_path": "./real_trades_kr/30/30230.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 91,
+      "trade_count": 281,
+      "rent_count": 443,
+      "avg_84_man": 34007
     },
     {
       "lawd_cd": "31110",
@@ -1151,10 +1119,10 @@
       "center_lat": 35.5384,
       "center_lng": 129.3114,
       "shard_path": "./real_trades_kr/31/31110.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 175,
+      "trade_count": 486,
+      "rent_count": 363,
+      "avg_84_man": 43807
     },
     {
       "lawd_cd": "31140",
@@ -1165,10 +1133,10 @@
       "center_lat": 35.5384,
       "center_lng": 129.3114,
       "shard_path": "./real_trades_kr/31/31140.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 313,
+      "trade_count": 816,
+      "rent_count": 781,
+      "avg_84_man": 51528
     },
     {
       "lawd_cd": "31170",
@@ -1179,10 +1147,10 @@
       "center_lat": 35.5384,
       "center_lng": 129.3114,
       "shard_path": "./real_trades_kr/31/31170.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 120,
+      "trade_count": 308,
+      "rent_count": 330,
+      "avg_84_man": 33399
     },
     {
       "lawd_cd": "31200",
@@ -1193,10 +1161,10 @@
       "center_lat": 35.5384,
       "center_lng": 129.3114,
       "shard_path": "./real_trades_kr/31/31200.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 124,
+      "trade_count": 566,
+      "rent_count": 709,
+      "avg_84_man": 36859
     },
     {
       "lawd_cd": "31710",
@@ -1207,10 +1175,10 @@
       "center_lat": 35.5384,
       "center_lng": 129.3114,
       "shard_path": "./real_trades_kr/31/31710.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 154,
+      "trade_count": 522,
+      "rent_count": 475,
+      "avg_84_man": 35024
     },
     {
       "lawd_cd": "36110",
@@ -1221,10 +1189,10 @@
       "center_lat": 36.4801,
       "center_lng": 127.289,
       "shard_path": "./real_trades_kr/36/36110.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 236,
+      "trade_count": 1677,
+      "rent_count": 5108,
+      "avg_84_man": 59456
     },
     {
       "lawd_cd": "41111",
@@ -1235,10 +1203,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41111.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 144,
+      "trade_count": 645,
+      "rent_count": 776,
+      "avg_84_man": 73496
     },
     {
       "lawd_cd": "41113",
@@ -1249,10 +1217,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41113.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 200,
+      "trade_count": 1235,
+      "rent_count": 1578,
+      "avg_84_man": 56386
     },
     {
       "lawd_cd": "41115",
@@ -1263,10 +1231,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41115.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 120,
+      "trade_count": 627,
+      "rent_count": 1016,
+      "avg_84_man": 82156
     },
     {
       "lawd_cd": "41117",
@@ -1277,10 +1245,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41117.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 188,
+      "trade_count": 1471,
+      "rent_count": 2072,
+      "avg_84_man": 92370
     },
     {
       "lawd_cd": "41131",
@@ -1291,10 +1259,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41131.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 106,
+      "trade_count": 217,
+      "rent_count": 987,
+      "avg_84_man": 128074
     },
     {
       "lawd_cd": "41133",
@@ -1305,10 +1273,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41133.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 103,
+      "trade_count": 325,
+      "rent_count": 840,
+      "avg_84_man": 107423
     },
     {
       "lawd_cd": "41135",
@@ -1319,10 +1287,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41135.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 259,
+      "trade_count": 896,
+      "rent_count": 3097,
+      "avg_84_man": 191747
     },
     {
       "lawd_cd": "41150",
@@ -1333,10 +1301,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41150.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 345,
+      "trade_count": 1362,
+      "rent_count": 2273,
+      "avg_84_man": 43753
     },
     {
       "lawd_cd": "41171",
@@ -1347,10 +1315,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41171.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 172,
+      "trade_count": 538,
+      "rent_count": 825,
+      "avg_84_man": 66077
     },
     {
       "lawd_cd": "41173",
@@ -1361,10 +1329,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41173.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 214,
+      "trade_count": 1025,
+      "rent_count": 2300,
+      "avg_84_man": 99785
     },
     {
       "lawd_cd": "41192",
@@ -1375,10 +1343,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41192.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 296,
+      "trade_count": 1127,
+      "rent_count": 1353,
+      "avg_84_man": 72380
     },
     {
       "lawd_cd": "41194",
@@ -1389,10 +1357,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41194.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 178,
+      "trade_count": 626,
+      "rent_count": 588,
+      "avg_84_man": 58519
     },
     {
       "lawd_cd": "41196",
@@ -1403,10 +1371,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41196.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 150,
+      "trade_count": 133,
+      "rent_count": 351,
+      "avg_84_man": 57744
     },
     {
       "lawd_cd": "41210",
@@ -1417,10 +1385,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41210.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 135,
+      "trade_count": 531,
+      "rent_count": 1569,
+      "avg_84_man": 104595
     },
     {
       "lawd_cd": "41220",
@@ -1431,10 +1399,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41220.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 390,
+      "trade_count": 2175,
+      "rent_count": 4880,
+      "avg_84_man": 41545
     },
     {
       "lawd_cd": "41250",
@@ -1445,10 +1413,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41250.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 64,
+      "trade_count": 194,
+      "rent_count": 263,
+      "avg_84_man": 19864
     },
     {
       "lawd_cd": "41271",
@@ -1459,10 +1427,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41271.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 74,
+      "trade_count": 366,
+      "rent_count": 668,
+      "avg_84_man": 47712
     },
     {
       "lawd_cd": "41273",
@@ -1473,10 +1441,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41273.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 127,
+      "trade_count": 670,
+      "rent_count": 1112,
+      "avg_84_man": 56479
     },
     {
       "lawd_cd": "41281",
@@ -1487,10 +1455,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41281.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 267,
+      "trade_count": 1218,
+      "rent_count": 3169,
+      "avg_84_man": 70366
     },
     {
       "lawd_cd": "41285",
@@ -1501,10 +1469,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41285.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 166,
+      "trade_count": 630,
+      "rent_count": 1079,
+      "avg_84_man": 60754
     },
     {
       "lawd_cd": "41287",
@@ -1515,10 +1483,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41287.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 171,
+      "trade_count": 802,
+      "rent_count": 1550,
+      "avg_84_man": 44010
     },
     {
       "lawd_cd": "41290",
@@ -1529,10 +1497,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41290.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 26,
+      "trade_count": 77,
+      "rent_count": 450,
+      "avg_84_man": 234926
     },
     {
       "lawd_cd": "41310",
@@ -1543,10 +1511,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41310.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 140,
+      "trade_count": 342,
+      "rent_count": 861,
+      "avg_84_man": 82357
     },
     {
       "lawd_cd": "41360",
@@ -1557,10 +1525,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41360.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 406,
+      "trade_count": 1886,
+      "rent_count": 4834,
+      "avg_84_man": 54067
     },
     {
       "lawd_cd": "41370",
@@ -1571,10 +1539,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41370.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 149,
+      "trade_count": 1170,
+      "rent_count": 1494,
+      "avg_84_man": 42750
     },
     {
       "lawd_cd": "41390",
@@ -1585,10 +1553,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41390.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 350,
+      "trade_count": 1402,
+      "rent_count": 2401,
+      "avg_84_man": 52354
     },
     {
       "lawd_cd": "41410",
@@ -1599,10 +1567,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41410.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 169,
+      "trade_count": 1309,
+      "rent_count": 1197,
+      "avg_84_man": 61294
     },
     {
       "lawd_cd": "41430",
@@ -1613,10 +1581,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41430.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 117,
+      "trade_count": 383,
+      "rent_count": 991,
+      "avg_84_man": 81016
     },
     {
       "lawd_cd": "41450",
@@ -1627,10 +1595,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41450.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 173,
+      "trade_count": 775,
+      "rent_count": 2097,
+      "avg_84_man": 116117
     },
     {
       "lawd_cd": "41461",
@@ -1641,10 +1609,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41461.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 166,
+      "trade_count": 813,
+      "rent_count": 1073,
+      "avg_84_man": 42726
     },
     {
       "lawd_cd": "41463",
@@ -1655,10 +1623,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41463.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 269,
+      "trade_count": 1100,
+      "rent_count": 2029,
+      "avg_84_man": 64979
     },
     {
       "lawd_cd": "41465",
@@ -1669,10 +1637,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41465.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 265,
+      "trade_count": 1273,
+      "rent_count": 2093,
+      "avg_84_man": 113990
     },
     {
       "lawd_cd": "41480",
@@ -1683,10 +1651,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41480.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 227,
+      "trade_count": 1122,
+      "rent_count": 3760,
+      "avg_84_man": 44247
     },
     {
       "lawd_cd": "41500",
@@ -1697,10 +1665,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41500.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 178,
+      "trade_count": 523,
+      "rent_count": 986,
+      "avg_84_man": 35082
     },
     {
       "lawd_cd": "41550",
@@ -1711,10 +1679,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41550.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 97,
+      "trade_count": 495,
+      "rent_count": 1392,
+      "avg_84_man": 28147
     },
     {
       "lawd_cd": "41570",
@@ -1725,10 +1693,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41570.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 248,
+      "trade_count": 1055,
+      "rent_count": 2821,
+      "avg_84_man": 46929
     },
     {
       "lawd_cd": "41590",
@@ -1739,10 +1707,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41590.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 493,
+      "trade_count": 3012,
+      "rent_count": 8655,
+      "avg_84_man": 63637
     },
     {
       "lawd_cd": "41610",
@@ -1753,10 +1721,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41610.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 153,
+      "trade_count": 822,
+      "rent_count": 952,
+      "avg_84_man": 46006
     },
     {
       "lawd_cd": "41630",
@@ -1767,10 +1735,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41630.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 159,
+      "trade_count": 679,
+      "rent_count": 1970,
+      "avg_84_man": 33747
     },
     {
       "lawd_cd": "41650",
@@ -1781,10 +1749,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41650.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 54,
+      "trade_count": 141,
+      "rent_count": 211,
+      "avg_84_man": 27084
     },
     {
       "lawd_cd": "41670",
@@ -1795,10 +1763,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41670.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 51,
+      "trade_count": 175,
+      "rent_count": 232,
+      "avg_84_man": 30187
     },
     {
       "lawd_cd": "41800",
@@ -1809,10 +1777,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41800.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 23,
+      "trade_count": 37,
+      "rent_count": 62,
+      "avg_84_man": 17150
     },
     {
       "lawd_cd": "41820",
@@ -1823,10 +1791,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41820.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 34,
+      "trade_count": 47,
+      "rent_count": 79,
+      "avg_84_man": 27984
     },
     {
       "lawd_cd": "41830",
@@ -1837,10 +1805,10 @@
       "center_lat": 37.2752,
       "center_lng": 127.0095,
       "shard_path": "./real_trades_kr/41/41830.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 46,
+      "trade_count": 109,
+      "rent_count": 138,
+      "avg_84_man": 40794
     },
     {
       "lawd_cd": "51110",
@@ -1851,10 +1819,10 @@
       "center_lat": 37.8854,
       "center_lng": 127.7298,
       "shard_path": "./real_trades_kr/51/51110.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 163,
+      "trade_count": 628,
+      "rent_count": 946,
+      "avg_84_man": 34768
     },
     {
       "lawd_cd": "51130",
@@ -1865,10 +1833,10 @@
       "center_lat": 37.8854,
       "center_lng": 127.7298,
       "shard_path": "./real_trades_kr/51/51130.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 253,
+      "trade_count": 1118,
+      "rent_count": 2204,
+      "avg_84_man": 28496
     },
     {
       "lawd_cd": "51150",
@@ -1879,10 +1847,10 @@
       "center_lat": 37.8854,
       "center_lng": 127.7298,
       "shard_path": "./real_trades_kr/51/51150.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 195,
+      "trade_count": 547,
+      "rent_count": 836,
+      "avg_84_man": 32929
     },
     {
       "lawd_cd": "51170",
@@ -1893,10 +1861,10 @@
       "center_lat": 37.8854,
       "center_lng": 127.7298,
       "shard_path": "./real_trades_kr/51/51170.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 84,
+      "trade_count": 184,
+      "rent_count": 556,
+      "avg_84_man": 29625
     },
     {
       "lawd_cd": "51190",
@@ -1907,10 +1875,10 @@
       "center_lat": 37.8854,
       "center_lng": 127.7298,
       "shard_path": "./real_trades_kr/51/51190.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 32,
+      "trade_count": 99,
+      "rent_count": 386,
+      "avg_84_man": 20607
     },
     {
       "lawd_cd": "51210",
@@ -1921,10 +1889,10 @@
       "center_lat": 37.8854,
       "center_lng": 127.7298,
       "shard_path": "./real_trades_kr/51/51210.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 91,
+      "trade_count": 208,
+      "rent_count": 524,
+      "avg_84_man": 32656
     },
     {
       "lawd_cd": "51230",
@@ -1935,10 +1903,10 @@
       "center_lat": 37.8854,
       "center_lng": 127.7298,
       "shard_path": "./real_trades_kr/51/51230.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 45,
+      "trade_count": 103,
+      "rent_count": 71,
+      "avg_84_man": 28151
     },
     {
       "lawd_cd": "51720",
@@ -1949,10 +1917,10 @@
       "center_lat": 37.8854,
       "center_lng": 127.7298,
       "shard_path": "./real_trades_kr/51/51720.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 33,
+      "trade_count": 78,
+      "rent_count": 60,
+      "avg_84_man": 27145
     },
     {
       "lawd_cd": "51730",
@@ -1963,10 +1931,10 @@
       "center_lat": 37.8854,
       "center_lng": 127.7298,
       "shard_path": "./real_trades_kr/51/51730.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 20,
+      "trade_count": 41,
+      "rent_count": 7,
+      "avg_84_man": 18083
     },
     {
       "lawd_cd": "51750",
@@ -1977,10 +1945,10 @@
       "center_lat": 37.8854,
       "center_lng": 127.7298,
       "shard_path": "./real_trades_kr/51/51750.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 17,
+      "trade_count": 37,
+      "rent_count": 5,
+      "avg_84_man": 28441
     },
     {
       "lawd_cd": "51760",
@@ -1991,10 +1959,10 @@
       "center_lat": 37.8854,
       "center_lng": 127.7298,
       "shard_path": "./real_trades_kr/51/51760.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 27,
+      "trade_count": 80,
+      "rent_count": 20,
+      "avg_84_man": 32768
     },
     {
       "lawd_cd": "51770",
@@ -2005,10 +1973,10 @@
       "center_lat": 37.8854,
       "center_lng": 127.7298,
       "shard_path": "./real_trades_kr/51/51770.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 20,
+      "trade_count": 54,
+      "rent_count": 11,
+      "avg_84_man": 18475
     },
     {
       "lawd_cd": "51780",
@@ -2019,10 +1987,10 @@
       "center_lat": 37.8854,
       "center_lng": 127.7298,
       "shard_path": "./real_trades_kr/51/51780.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 17,
+      "trade_count": 27,
+      "rent_count": 22,
+      "avg_84_man": 24179
     },
     {
       "lawd_cd": "51790",
@@ -2033,10 +2001,10 @@
       "center_lat": 37.8854,
       "center_lng": 127.7298,
       "shard_path": "./real_trades_kr/51/51790.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 6,
+      "trade_count": 7,
+      "rent_count": 2,
+      "avg_84_man": 31000
     },
     {
       "lawd_cd": "51800",
@@ -2047,10 +2015,10 @@
       "center_lat": 37.8854,
       "center_lng": 127.7298,
       "shard_path": "./real_trades_kr/51/51800.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 7,
+      "trade_count": 11,
+      "rent_count": 6,
+      "avg_84_man": 22083
     },
     {
       "lawd_cd": "51810",
@@ -2061,10 +2029,10 @@
       "center_lat": 37.8854,
       "center_lng": 127.7298,
       "shard_path": "./real_trades_kr/51/51810.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 11,
+      "trade_count": 16,
+      "rent_count": 7,
+      "avg_84_man": 27700
     },
     {
       "lawd_cd": "51820",
@@ -2075,10 +2043,10 @@
       "center_lat": 37.8854,
       "center_lng": 127.7298,
       "shard_path": "./real_trades_kr/51/51820.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 13,
+      "trade_count": 35,
+      "rent_count": 48,
+      "avg_84_man": 27908
     },
     {
       "lawd_cd": "51830",
@@ -2089,10 +2057,10 @@
       "center_lat": 37.8854,
       "center_lng": 127.7298,
       "shard_path": "./real_trades_kr/51/51830.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 18,
+      "trade_count": 44,
+      "rent_count": 31,
+      "avg_84_man": 27968
     },
     {
       "lawd_cd": "43111",
@@ -2103,10 +2071,10 @@
       "center_lat": 36.6357,
       "center_lng": 127.4917,
       "shard_path": "./real_trades_kr/43/43111.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 110,
+      "trade_count": 474,
+      "rent_count": 926,
+      "avg_84_man": 36564
     },
     {
       "lawd_cd": "43112",
@@ -2117,10 +2085,10 @@
       "center_lat": 36.6357,
       "center_lng": 127.4917,
       "shard_path": "./real_trades_kr/43/43112.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 123,
+      "trade_count": 585,
+      "rent_count": 609,
+      "avg_84_man": 27061
     },
     {
       "lawd_cd": "43113",
@@ -2131,10 +2099,10 @@
       "center_lat": 36.6357,
       "center_lng": 127.4917,
       "shard_path": "./real_trades_kr/43/43113.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 211,
+      "trade_count": 998,
+      "rent_count": 1186,
+      "avg_84_man": 45596
     },
     {
       "lawd_cd": "43114",
@@ -2145,10 +2113,10 @@
       "center_lat": 36.6357,
       "center_lng": 127.4917,
       "shard_path": "./real_trades_kr/43/43114.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 119,
+      "trade_count": 502,
+      "rent_count": 822,
+      "avg_84_man": 33641
     },
     {
       "lawd_cd": "43130",
@@ -2159,10 +2127,10 @@
       "center_lat": 36.6357,
       "center_lng": 127.4917,
       "shard_path": "./real_trades_kr/43/43130.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 131,
+      "trade_count": 618,
+      "rent_count": 972,
+      "avg_84_man": 28815
     },
     {
       "lawd_cd": "43150",
@@ -2173,10 +2141,10 @@
       "center_lat": 36.6357,
       "center_lng": 127.4917,
       "shard_path": "./real_trades_kr/43/43150.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 75,
+      "trade_count": 217,
+      "rent_count": 222,
+      "avg_84_man": 25410
     },
     {
       "lawd_cd": "43720",
@@ -2187,10 +2155,10 @@
       "center_lat": 36.6357,
       "center_lng": 127.4917,
       "shard_path": "./real_trades_kr/43/43720.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 8,
+      "trade_count": 13,
+      "rent_count": 4,
+      "avg_84_man": 19406
     },
     {
       "lawd_cd": "43730",
@@ -2201,10 +2169,10 @@
       "center_lat": 36.6357,
       "center_lng": 127.4917,
       "shard_path": "./real_trades_kr/43/43730.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 21,
+      "trade_count": 44,
+      "rent_count": 19,
+      "avg_84_man": 25038
     },
     {
       "lawd_cd": "43740",
@@ -2215,10 +2183,10 @@
       "center_lat": 36.6357,
       "center_lng": 127.4917,
       "shard_path": "./real_trades_kr/43/43740.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 30,
+      "trade_count": 51,
+      "rent_count": 17,
+      "avg_84_man": 18744
     },
     {
       "lawd_cd": "43745",
@@ -2229,10 +2197,10 @@
       "center_lat": 36.6357,
       "center_lng": 127.4917,
       "shard_path": "./real_trades_kr/43/43745.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 25,
+      "trade_count": 67,
+      "rent_count": 58,
+      "avg_84_man": 21537
     },
     {
       "lawd_cd": "43750",
@@ -2243,10 +2211,10 @@
       "center_lat": 36.6357,
       "center_lng": 127.4917,
       "shard_path": "./real_trades_kr/43/43750.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 68,
+      "trade_count": 160,
+      "rent_count": 486,
+      "avg_84_man": 26848
     },
     {
       "lawd_cd": "43760",
@@ -2257,10 +2225,10 @@
       "center_lat": 36.6357,
       "center_lng": 127.4917,
       "shard_path": "./real_trades_kr/43/43760.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 8,
+      "trade_count": 7,
+      "rent_count": 3,
+      "avg_84_man": 25167
     },
     {
       "lawd_cd": "43770",
@@ -2271,10 +2239,10 @@
       "center_lat": 36.6357,
       "center_lng": 127.4917,
       "shard_path": "./real_trades_kr/43/43770.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 80,
+      "trade_count": 200,
+      "rent_count": 213,
+      "avg_84_man": 19067
     },
     {
       "lawd_cd": "43800",
@@ -2285,10 +2253,10 @@
       "center_lat": 36.6357,
       "center_lng": 127.4917,
       "shard_path": "./real_trades_kr/43/43800.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 11,
+      "trade_count": 25,
+      "rent_count": 5,
+      "avg_84_man": 35125
     },
     {
       "lawd_cd": "44131",
@@ -2299,10 +2267,10 @@
       "center_lat": 36.6588,
       "center_lng": 126.6728,
       "shard_path": "./real_trades_kr/44/44131.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 155,
+      "trade_count": 719,
+      "rent_count": 1121,
+      "avg_84_man": 27087
     },
     {
       "lawd_cd": "44133",
@@ -2313,10 +2281,10 @@
       "center_lat": 36.6588,
       "center_lng": 126.6728,
       "shard_path": "./real_trades_kr/44/44133.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 308,
+      "trade_count": 1353,
+      "rent_count": 2291,
+      "avg_84_man": 35856
     },
     {
       "lawd_cd": "44150",
@@ -2327,10 +2295,10 @@
       "center_lat": 36.6588,
       "center_lng": 126.6728,
       "shard_path": "./real_trades_kr/44/44150.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 57,
+      "trade_count": 158,
+      "rent_count": 257,
+      "avg_84_man": 25552
     },
     {
       "lawd_cd": "44180",
@@ -2341,10 +2309,10 @@
       "center_lat": 36.6588,
       "center_lng": 126.6728,
       "shard_path": "./real_trades_kr/44/44180.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 52,
+      "trade_count": 136,
+      "rent_count": 416,
+      "avg_84_man": 24248
     },
     {
       "lawd_cd": "44200",
@@ -2355,10 +2323,10 @@
       "center_lat": 36.6588,
       "center_lng": 126.6728,
       "shard_path": "./real_trades_kr/44/44200.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 230,
+      "trade_count": 1631,
+      "rent_count": 2762,
+      "avg_84_man": 34088
     },
     {
       "lawd_cd": "44210",
@@ -2369,10 +2337,10 @@
       "center_lat": 36.6588,
       "center_lng": 126.6728,
       "shard_path": "./real_trades_kr/44/44210.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 94,
+      "trade_count": 332,
+      "rent_count": 533,
+      "avg_84_man": 24724
     },
     {
       "lawd_cd": "44230",
@@ -2383,10 +2351,10 @@
       "center_lat": 36.6588,
       "center_lng": 126.6728,
       "shard_path": "./real_trades_kr/44/44230.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 55,
+      "trade_count": 126,
+      "rent_count": 150,
+      "avg_84_man": 25444
     },
     {
       "lawd_cd": "44250",
@@ -2397,10 +2365,10 @@
       "center_lat": 36.6588,
       "center_lng": 126.6728,
       "shard_path": "./real_trades_kr/44/44250.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 24,
+      "trade_count": 156,
+      "rent_count": 272,
+      "avg_84_man": 25179
     },
     {
       "lawd_cd": "44270",
@@ -2411,10 +2379,10 @@
       "center_lat": 36.6588,
       "center_lng": 126.6728,
       "shard_path": "./real_trades_kr/44/44270.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 103,
+      "trade_count": 467,
+      "rent_count": 972,
+      "avg_84_man": 28361
     },
     {
       "lawd_cd": "44710",
@@ -2425,10 +2393,10 @@
       "center_lat": 36.6588,
       "center_lng": 126.6728,
       "shard_path": "./real_trades_kr/44/44710.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 22,
+      "trade_count": 51,
+      "rent_count": 24,
+      "avg_84_man": 21935
     },
     {
       "lawd_cd": "44760",
@@ -2439,10 +2407,10 @@
       "center_lat": 36.6588,
       "center_lng": 126.6728,
       "shard_path": "./real_trades_kr/44/44760.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 12,
+      "trade_count": 28,
+      "rent_count": 7,
+      "avg_84_man": 21583
     },
     {
       "lawd_cd": "44770",
@@ -2453,10 +2421,10 @@
       "center_lat": 36.6588,
       "center_lng": 126.6728,
       "shard_path": "./real_trades_kr/44/44770.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 19,
+      "trade_count": 21,
+      "rent_count": 31,
+      "avg_84_man": 19033
     },
     {
       "lawd_cd": "44790",
@@ -2467,10 +2435,10 @@
       "center_lat": 36.6588,
       "center_lng": 126.6728,
       "shard_path": "./real_trades_kr/44/44790.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 10,
+      "trade_count": 22,
+      "rent_count": 2,
+      "avg_84_man": 16209
     },
     {
       "lawd_cd": "44800",
@@ -2481,10 +2449,10 @@
       "center_lat": 36.6588,
       "center_lng": 126.6728,
       "shard_path": "./real_trades_kr/44/44800.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 51,
+      "trade_count": 195,
+      "rent_count": 661,
+      "avg_84_man": 22870
     },
     {
       "lawd_cd": "44810",
@@ -2495,10 +2463,10 @@
       "center_lat": 36.6588,
       "center_lng": 126.6728,
       "shard_path": "./real_trades_kr/44/44810.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 42,
+      "trade_count": 113,
+      "rent_count": 124,
+      "avg_84_man": 20589
     },
     {
       "lawd_cd": "44825",
@@ -2509,10 +2477,10 @@
       "center_lat": 36.6588,
       "center_lng": 126.6728,
       "shard_path": "./real_trades_kr/44/44825.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 21,
+      "trade_count": 53,
+      "rent_count": 8,
+      "avg_84_man": 21302
     },
     {
       "lawd_cd": "52111",
@@ -2523,10 +2491,10 @@
       "center_lat": 35.8203,
       "center_lng": 127.1088,
       "shard_path": "./real_trades_kr/52/52111.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 234,
+      "trade_count": 1008,
+      "rent_count": 634,
+      "avg_84_man": 36252
     },
     {
       "lawd_cd": "52113",
@@ -2537,10 +2505,10 @@
       "center_lat": 35.8203,
       "center_lng": 127.1088,
       "shard_path": "./real_trades_kr/52/52113.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 212,
+      "trade_count": 882,
+      "rent_count": 1026,
+      "avg_84_man": 40686
     },
     {
       "lawd_cd": "52130",
@@ -2551,10 +2519,10 @@
       "center_lat": 35.8203,
       "center_lng": 127.1088,
       "shard_path": "./real_trades_kr/52/52130.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 190,
+      "trade_count": 710,
+      "rent_count": 1054,
+      "avg_84_man": 21874
     },
     {
       "lawd_cd": "52140",
@@ -2565,10 +2533,10 @@
       "center_lat": 35.8203,
       "center_lng": 127.1088,
       "shard_path": "./real_trades_kr/52/52140.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 207,
+      "trade_count": 583,
+      "rent_count": 990,
+      "avg_84_man": 22760
     },
     {
       "lawd_cd": "52180",
@@ -2579,10 +2547,10 @@
       "center_lat": 35.8203,
       "center_lng": 127.1088,
       "shard_path": "./real_trades_kr/52/52180.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 54,
+      "trade_count": 124,
+      "rent_count": 80,
+      "avg_84_man": 25431
     },
     {
       "lawd_cd": "52190",
@@ -2593,10 +2561,10 @@
       "center_lat": 35.8203,
       "center_lng": 127.1088,
       "shard_path": "./real_trades_kr/52/52190.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 42,
+      "trade_count": 88,
+      "rent_count": 327,
+      "avg_84_man": 24362
     },
     {
       "lawd_cd": "52210",
@@ -2607,10 +2575,10 @@
       "center_lat": 35.8203,
       "center_lng": 127.1088,
       "shard_path": "./real_trades_kr/52/52210.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 46,
+      "trade_count": 101,
+      "rent_count": 380,
+      "avg_84_man": 19610
     },
     {
       "lawd_cd": "52710",
@@ -2621,10 +2589,10 @@
       "center_lat": 35.8203,
       "center_lng": 127.1088,
       "shard_path": "./real_trades_kr/52/52710.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 53,
+      "trade_count": 228,
+      "rent_count": 178,
+      "avg_84_man": 32442
     },
     {
       "lawd_cd": "52720",
@@ -2635,9 +2603,9 @@
       "center_lat": 35.8203,
       "center_lng": 127.1088,
       "shard_path": "./real_trades_kr/52/52720.json",
-      "complex_count": 0,
+      "complex_count": 1,
       "trade_count": 0,
-      "rent_count": 0,
+      "rent_count": 1,
       "avg_84_man": 0
     },
     {
@@ -2649,10 +2617,10 @@
       "center_lat": 35.8203,
       "center_lng": 127.1088,
       "shard_path": "./real_trades_kr/52/52730.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 11,
+      "trade_count": 11,
+      "rent_count": 13,
+      "avg_84_man": 26000
     },
     {
       "lawd_cd": "52740",
@@ -2663,10 +2631,10 @@
       "center_lat": 35.8203,
       "center_lng": 127.1088,
       "shard_path": "./real_trades_kr/52/52740.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 4,
+      "trade_count": 4,
+      "rent_count": 6,
+      "avg_84_man": 27250
     },
     {
       "lawd_cd": "52750",
@@ -2677,10 +2645,10 @@
       "center_lat": 35.8203,
       "center_lng": 127.1088,
       "shard_path": "./real_trades_kr/52/52750.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 10,
+      "trade_count": 17,
+      "rent_count": 6,
+      "avg_84_man": 18641
     },
     {
       "lawd_cd": "52770",
@@ -2691,10 +2659,10 @@
       "center_lat": 35.8203,
       "center_lng": 127.1088,
       "shard_path": "./real_trades_kr/52/52770.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 12,
+      "trade_count": 22,
+      "rent_count": 4,
+      "avg_84_man": 21365
     },
     {
       "lawd_cd": "52790",
@@ -2705,10 +2673,10 @@
       "center_lat": 35.8203,
       "center_lng": 127.1088,
       "shard_path": "./real_trades_kr/52/52790.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 13,
+      "trade_count": 19,
+      "rent_count": 6,
+      "avg_84_man": 24321
     },
     {
       "lawd_cd": "52800",
@@ -2719,10 +2687,10 @@
       "center_lat": 35.8203,
       "center_lng": 127.1088,
       "shard_path": "./real_trades_kr/52/52800.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 22,
+      "trade_count": 37,
+      "rent_count": 68,
+      "avg_84_man": 24380
     },
     {
       "lawd_cd": "46110",
@@ -2733,10 +2701,10 @@
       "center_lat": 34.8161,
       "center_lng": 126.4629,
       "shard_path": "./real_trades_kr/46/46110.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 195,
+      "trade_count": 584,
+      "rent_count": 586,
+      "avg_84_man": 21288
     },
     {
       "lawd_cd": "46130",
@@ -2747,10 +2715,10 @@
       "center_lat": 34.8161,
       "center_lng": 126.4629,
       "shard_path": "./real_trades_kr/46/46130.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 144,
+      "trade_count": 366,
+      "rent_count": 1585,
+      "avg_84_man": 27790
     },
     {
       "lawd_cd": "46150",
@@ -2761,10 +2729,10 @@
       "center_lat": 34.8161,
       "center_lng": 126.4629,
       "shard_path": "./real_trades_kr/46/46150.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 162,
+      "trade_count": 796,
+      "rent_count": 1153,
+      "avg_84_man": 29042
     },
     {
       "lawd_cd": "46170",
@@ -2775,10 +2743,10 @@
       "center_lat": 34.8161,
       "center_lng": 126.4629,
       "shard_path": "./real_trades_kr/46/46170.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 54,
+      "trade_count": 277,
+      "rent_count": 696,
+      "avg_84_man": 28225
     },
     {
       "lawd_cd": "46230",
@@ -2789,10 +2757,10 @@
       "center_lat": 34.8161,
       "center_lng": 126.4629,
       "shard_path": "./real_trades_kr/46/46230.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 107,
+      "trade_count": 445,
+      "rent_count": 1448,
+      "avg_84_man": 21125
     },
     {
       "lawd_cd": "46710",
@@ -2803,10 +2771,10 @@
       "center_lat": 34.8161,
       "center_lng": 126.4629,
       "shard_path": "./real_trades_kr/46/46710.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 8,
+      "trade_count": 19,
+      "rent_count": 8,
+      "avg_84_man": 23666
     },
     {
       "lawd_cd": "46720",
@@ -2817,10 +2785,10 @@
       "center_lat": 34.8161,
       "center_lng": 126.4629,
       "shard_path": "./real_trades_kr/46/46720.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 9,
+      "trade_count": 11,
+      "rent_count": 152,
+      "avg_84_man": 15600
     },
     {
       "lawd_cd": "46730",
@@ -2831,10 +2799,10 @@
       "center_lat": 34.8161,
       "center_lng": 126.4629,
       "shard_path": "./real_trades_kr/46/46730.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 9,
+      "trade_count": 23,
+      "rent_count": 7,
+      "avg_84_man": 28433
     },
     {
       "lawd_cd": "46770",
@@ -2845,10 +2813,10 @@
       "center_lat": 34.8161,
       "center_lng": 126.4629,
       "shard_path": "./real_trades_kr/46/46770.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 21,
+      "trade_count": 26,
+      "rent_count": 31,
+      "avg_84_man": 21044
     },
     {
       "lawd_cd": "46780",
@@ -2859,10 +2827,10 @@
       "center_lat": 34.8161,
       "center_lng": 126.4629,
       "shard_path": "./real_trades_kr/46/46780.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 12,
+      "trade_count": 34,
+      "rent_count": 58,
+      "avg_84_man": 18415
     },
     {
       "lawd_cd": "46790",
@@ -2873,10 +2841,10 @@
       "center_lat": 34.8161,
       "center_lng": 126.4629,
       "shard_path": "./real_trades_kr/46/46790.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 32,
+      "trade_count": 82,
+      "rent_count": 749,
+      "avg_84_man": 30354
     },
     {
       "lawd_cd": "46800",
@@ -2887,10 +2855,10 @@
       "center_lat": 34.8161,
       "center_lng": 126.4629,
       "shard_path": "./real_trades_kr/46/46800.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 18,
+      "trade_count": 25,
+      "rent_count": 28,
+      "avg_84_man": 21011
     },
     {
       "lawd_cd": "46810",
@@ -2901,10 +2869,10 @@
       "center_lat": 34.8161,
       "center_lng": 126.4629,
       "shard_path": "./real_trades_kr/46/46810.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 9,
+      "trade_count": 11,
+      "rent_count": 3,
+      "avg_84_man": 25367
     },
     {
       "lawd_cd": "46820",
@@ -2915,10 +2883,10 @@
       "center_lat": 34.8161,
       "center_lng": 126.4629,
       "shard_path": "./real_trades_kr/46/46820.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 23,
+      "trade_count": 39,
+      "rent_count": 12,
+      "avg_84_man": 21842
     },
     {
       "lawd_cd": "46830",
@@ -2929,10 +2897,10 @@
       "center_lat": 34.8161,
       "center_lng": 126.4629,
       "shard_path": "./real_trades_kr/46/46830.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 18,
+      "trade_count": 82,
+      "rent_count": 67,
+      "avg_84_man": 13740
     },
     {
       "lawd_cd": "46840",
@@ -2943,10 +2911,10 @@
       "center_lat": 34.8161,
       "center_lng": 126.4629,
       "shard_path": "./real_trades_kr/46/46840.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 62,
+      "trade_count": 299,
+      "rent_count": 145,
+      "avg_84_man": 35285
     },
     {
       "lawd_cd": "46860",
@@ -2957,10 +2925,10 @@
       "center_lat": 34.8161,
       "center_lng": 126.4629,
       "shard_path": "./real_trades_kr/46/46860.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 9,
+      "trade_count": 8,
+      "rent_count": 32,
+      "avg_84_man": 19000
     },
     {
       "lawd_cd": "46870",
@@ -2971,10 +2939,10 @@
       "center_lat": 34.8161,
       "center_lng": 126.4629,
       "shard_path": "./real_trades_kr/46/46870.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 28,
+      "trade_count": 42,
+      "rent_count": 144,
+      "avg_84_man": 20244
     },
     {
       "lawd_cd": "46880",
@@ -2985,10 +2953,10 @@
       "center_lat": 34.8161,
       "center_lng": 126.4629,
       "shard_path": "./real_trades_kr/46/46880.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 24,
+      "trade_count": 208,
+      "rent_count": 58,
+      "avg_84_man": 22750
     },
     {
       "lawd_cd": "46890",
@@ -2999,10 +2967,10 @@
       "center_lat": 34.8161,
       "center_lng": 126.4629,
       "shard_path": "./real_trades_kr/46/46890.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 14,
+      "trade_count": 20,
+      "rent_count": 10,
+      "avg_84_man": 27355
     },
     {
       "lawd_cd": "46900",
@@ -3013,10 +2981,10 @@
       "center_lat": 34.8161,
       "center_lng": 126.4629,
       "shard_path": "./real_trades_kr/46/46900.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 10,
+      "trade_count": 13,
+      "rent_count": 1,
+      "avg_84_man": 24917
     },
     {
       "lawd_cd": "46910",
@@ -3027,10 +2995,10 @@
       "center_lat": 34.8161,
       "center_lng": 126.4629,
       "shard_path": "./real_trades_kr/46/46910.json",
-      "complex_count": 0,
-      "trade_count": 0,
+      "complex_count": 1,
+      "trade_count": 2,
       "rent_count": 0,
-      "avg_84_man": 0
+      "avg_84_man": 21850
     },
     {
       "lawd_cd": "47111",
@@ -3041,10 +3009,10 @@
       "center_lat": 36.576,
       "center_lng": 128.5056,
       "shard_path": "./real_trades_kr/47/47111.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 167,
+      "trade_count": 323,
+      "rent_count": 642,
+      "avg_84_man": 28203
     },
     {
       "lawd_cd": "47113",
@@ -3055,10 +3023,10 @@
       "center_lat": 36.576,
       "center_lng": 128.5056,
       "shard_path": "./real_trades_kr/47/47113.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 204,
+      "trade_count": 591,
+      "rent_count": 1052,
+      "avg_84_man": 24051
     },
     {
       "lawd_cd": "47130",
@@ -3069,10 +3037,10 @@
       "center_lat": 36.576,
       "center_lng": 128.5056,
       "shard_path": "./real_trades_kr/47/47130.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 163,
+      "trade_count": 505,
+      "rent_count": 671,
+      "avg_84_man": 28852
     },
     {
       "lawd_cd": "47150",
@@ -3083,10 +3051,10 @@
       "center_lat": 36.576,
       "center_lng": 128.5056,
       "shard_path": "./real_trades_kr/47/47150.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 81,
+      "trade_count": 277,
+      "rent_count": 224,
+      "avg_84_man": 30169
     },
     {
       "lawd_cd": "47170",
@@ -3097,10 +3065,10 @@
       "center_lat": 36.576,
       "center_lng": 128.5056,
       "shard_path": "./real_trades_kr/47/47170.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 106,
+      "trade_count": 361,
+      "rent_count": 273,
+      "avg_84_man": 29260
     },
     {
       "lawd_cd": "47190",
@@ -3111,10 +3079,10 @@
       "center_lat": 36.576,
       "center_lng": 128.5056,
       "shard_path": "./real_trades_kr/47/47190.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 262,
+      "trade_count": 1070,
+      "rent_count": 773,
+      "avg_84_man": 25925
     },
     {
       "lawd_cd": "47210",
@@ -3125,10 +3093,10 @@
       "center_lat": 36.576,
       "center_lng": 128.5056,
       "shard_path": "./real_trades_kr/47/47210.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 53,
+      "trade_count": 183,
+      "rent_count": 329,
+      "avg_84_man": 23908
     },
     {
       "lawd_cd": "47230",
@@ -3139,10 +3107,10 @@
       "center_lat": 36.576,
       "center_lng": 128.5056,
       "shard_path": "./real_trades_kr/47/47230.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 45,
+      "trade_count": 135,
+      "rent_count": 66,
+      "avg_84_man": 24579
     },
     {
       "lawd_cd": "47250",
@@ -3153,10 +3121,10 @@
       "center_lat": 36.576,
       "center_lng": 128.5056,
       "shard_path": "./real_trades_kr/47/47250.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 39,
+      "trade_count": 87,
+      "rent_count": 62,
+      "avg_84_man": 26406
     },
     {
       "lawd_cd": "47280",
@@ -3167,10 +3135,10 @@
       "center_lat": 36.576,
       "center_lng": 128.5056,
       "shard_path": "./real_trades_kr/47/47280.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 26,
+      "trade_count": 48,
+      "rent_count": 15,
+      "avg_84_man": 26588
     },
     {
       "lawd_cd": "47290",
@@ -3181,10 +3149,10 @@
       "center_lat": 36.576,
       "center_lng": 128.5056,
       "shard_path": "./real_trades_kr/47/47290.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 152,
+      "trade_count": 524,
+      "rent_count": 883,
+      "avg_84_man": 30769
     },
     {
       "lawd_cd": "47730",
@@ -3195,10 +3163,10 @@
       "center_lat": 36.576,
       "center_lng": 128.5056,
       "shard_path": "./real_trades_kr/47/47730.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 8,
+      "trade_count": 9,
+      "rent_count": 3,
+      "avg_84_man": 21667
     },
     {
       "lawd_cd": "47750",
@@ -3209,10 +3177,10 @@
       "center_lat": 36.576,
       "center_lng": 128.5056,
       "shard_path": "./real_trades_kr/47/47750.json",
-      "complex_count": 0,
-      "trade_count": 0,
+      "complex_count": 7,
+      "trade_count": 8,
       "rent_count": 0,
-      "avg_84_man": 0
+      "avg_84_man": 21375
     },
     {
       "lawd_cd": "47760",
@@ -3223,10 +3191,10 @@
       "center_lat": 36.576,
       "center_lng": 128.5056,
       "shard_path": "./real_trades_kr/47/47760.json",
-      "complex_count": 0,
-      "trade_count": 0,
+      "complex_count": 2,
+      "trade_count": 2,
       "rent_count": 0,
-      "avg_84_man": 0
+      "avg_84_man": 23000
     },
     {
       "lawd_cd": "47770",
@@ -3237,10 +3205,10 @@
       "center_lat": 36.576,
       "center_lng": 128.5056,
       "shard_path": "./real_trades_kr/47/47770.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 10,
+      "trade_count": 10,
+      "rent_count": 2,
+      "avg_84_man": 26570
     },
     {
       "lawd_cd": "47820",
@@ -3251,10 +3219,10 @@
       "center_lat": 36.576,
       "center_lng": 128.5056,
       "shard_path": "./real_trades_kr/47/47820.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 15,
+      "trade_count": 18,
+      "rent_count": 5,
+      "avg_84_man": 18650
     },
     {
       "lawd_cd": "47830",
@@ -3265,10 +3233,10 @@
       "center_lat": 36.576,
       "center_lng": 128.5056,
       "shard_path": "./real_trades_kr/47/47830.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 12,
+      "trade_count": 15,
+      "rent_count": 9,
+      "avg_84_man": 16233
     },
     {
       "lawd_cd": "47840",
@@ -3279,10 +3247,10 @@
       "center_lat": 36.576,
       "center_lng": 128.5056,
       "shard_path": "./real_trades_kr/47/47840.json",
-      "complex_count": 0,
-      "trade_count": 0,
+      "complex_count": 6,
+      "trade_count": 7,
       "rent_count": 0,
-      "avg_84_man": 0
+      "avg_84_man": 22980
     },
     {
       "lawd_cd": "47850",
@@ -3293,10 +3261,10 @@
       "center_lat": 36.576,
       "center_lng": 128.5056,
       "shard_path": "./real_trades_kr/47/47850.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 54,
+      "trade_count": 202,
+      "rent_count": 77,
+      "avg_84_man": 18931
     },
     {
       "lawd_cd": "47900",
@@ -3307,10 +3275,10 @@
       "center_lat": 36.576,
       "center_lng": 128.5056,
       "shard_path": "./real_trades_kr/47/47900.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 20,
+      "trade_count": 117,
+      "rent_count": 93,
+      "avg_84_man": 28087
     },
     {
       "lawd_cd": "47920",
@@ -3321,10 +3289,10 @@
       "center_lat": 36.576,
       "center_lng": 128.5056,
       "shard_path": "./real_trades_kr/47/47920.json",
-      "complex_count": 0,
-      "trade_count": 0,
+      "complex_count": 17,
+      "trade_count": 25,
       "rent_count": 0,
-      "avg_84_man": 0
+      "avg_84_man": 16856
     },
     {
       "lawd_cd": "47930",
@@ -3335,10 +3303,10 @@
       "center_lat": 36.576,
       "center_lng": 128.5056,
       "shard_path": "./real_trades_kr/47/47930.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 20,
+      "trade_count": 35,
+      "rent_count": 3,
+      "avg_84_man": 28336
     },
     {
       "lawd_cd": "47940",
@@ -3363,10 +3331,10 @@
       "center_lat": 35.2383,
       "center_lng": 128.6924,
       "shard_path": "./real_trades_kr/48/48121.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 133,
+      "trade_count": 402,
+      "rent_count": 507,
+      "avg_84_man": 35379
     },
     {
       "lawd_cd": "48123",
@@ -3377,10 +3345,10 @@
       "center_lat": 35.2383,
       "center_lng": 128.6924,
       "shard_path": "./real_trades_kr/48/48123.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 132,
+      "trade_count": 996,
+      "rent_count": 1133,
+      "avg_84_man": 47603
     },
     {
       "lawd_cd": "48125",
@@ -3391,10 +3359,10 @@
       "center_lat": 35.2383,
       "center_lng": 128.6924,
       "shard_path": "./real_trades_kr/48/48125.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 153,
+      "trade_count": 424,
+      "rent_count": 479,
+      "avg_84_man": 30028
     },
     {
       "lawd_cd": "48127",
@@ -3405,10 +3373,10 @@
       "center_lat": 35.2383,
       "center_lng": 128.6924,
       "shard_path": "./real_trades_kr/48/48127.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 120,
+      "trade_count": 478,
+      "rent_count": 424,
+      "avg_84_man": 35469
     },
     {
       "lawd_cd": "48129",
@@ -3419,10 +3387,10 @@
       "center_lat": 35.2383,
       "center_lng": 128.6924,
       "shard_path": "./real_trades_kr/48/48129.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 116,
+      "trade_count": 369,
+      "rent_count": 1158,
+      "avg_84_man": 25433
     },
     {
       "lawd_cd": "48170",
@@ -3433,10 +3401,10 @@
       "center_lat": 35.2383,
       "center_lng": 128.6924,
       "shard_path": "./real_trades_kr/48/48170.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 211,
+      "trade_count": 1107,
+      "rent_count": 686,
+      "avg_84_man": 38646
     },
     {
       "lawd_cd": "48220",
@@ -3447,10 +3415,10 @@
       "center_lat": 35.2383,
       "center_lng": 128.6924,
       "shard_path": "./real_trades_kr/48/48220.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 107,
+      "trade_count": 164,
+      "rent_count": 123,
+      "avg_84_man": 20789
     },
     {
       "lawd_cd": "48240",
@@ -3461,10 +3429,10 @@
       "center_lat": 35.2383,
       "center_lng": 128.6924,
       "shard_path": "./real_trades_kr/48/48240.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 96,
+      "trade_count": 241,
+      "rent_count": 285,
+      "avg_84_man": 21980
     },
     {
       "lawd_cd": "48250",
@@ -3475,10 +3443,10 @@
       "center_lat": 35.2383,
       "center_lng": 128.6924,
       "shard_path": "./real_trades_kr/48/48250.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 330,
+      "trade_count": 1550,
+      "rent_count": 1455,
+      "avg_84_man": 28348
     },
     {
       "lawd_cd": "48270",
@@ -3489,10 +3457,10 @@
       "center_lat": 35.2383,
       "center_lng": 128.6924,
       "shard_path": "./real_trades_kr/48/48270.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 76,
+      "trade_count": 176,
+      "rent_count": 98,
+      "avg_84_man": 24245
     },
     {
       "lawd_cd": "48310",
@@ -3503,10 +3471,10 @@
       "center_lat": 35.2383,
       "center_lng": 128.6924,
       "shard_path": "./real_trades_kr/48/48310.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 216,
+      "trade_count": 502,
+      "rent_count": 803,
+      "avg_84_man": 19122
     },
     {
       "lawd_cd": "48330",
@@ -3517,10 +3485,10 @@
       "center_lat": 35.2383,
       "center_lng": 128.6924,
       "shard_path": "./real_trades_kr/48/48330.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 244,
+      "trade_count": 1021,
+      "rent_count": 1616,
+      "avg_84_man": 31535
     },
     {
       "lawd_cd": "48720",
@@ -3531,10 +3499,10 @@
       "center_lat": 35.2383,
       "center_lng": 128.6924,
       "shard_path": "./real_trades_kr/48/48720.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 9,
+      "trade_count": 16,
+      "rent_count": 1,
+      "avg_84_man": 19527
     },
     {
       "lawd_cd": "48730",
@@ -3545,10 +3513,10 @@
       "center_lat": 35.2383,
       "center_lng": 128.6924,
       "shard_path": "./real_trades_kr/48/48730.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 30,
+      "trade_count": 88,
+      "rent_count": 16,
+      "avg_84_man": 17635
     },
     {
       "lawd_cd": "48740",
@@ -3559,10 +3527,10 @@
       "center_lat": 35.2383,
       "center_lng": 128.6924,
       "shard_path": "./real_trades_kr/48/48740.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 26,
+      "trade_count": 43,
+      "rent_count": 8,
+      "avg_84_man": 15503
     },
     {
       "lawd_cd": "48820",
@@ -3573,10 +3541,10 @@
       "center_lat": 35.2383,
       "center_lng": 128.6924,
       "shard_path": "./real_trades_kr/48/48820.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 18,
+      "trade_count": 29,
+      "rent_count": 8,
+      "avg_84_man": 16486
     },
     {
       "lawd_cd": "48840",
@@ -3587,10 +3555,10 @@
       "center_lat": 35.2383,
       "center_lng": 128.6924,
       "shard_path": "./real_trades_kr/48/48840.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 3,
+      "trade_count": 3,
+      "rent_count": 1,
+      "avg_84_man": 5500
     },
     {
       "lawd_cd": "48850",
@@ -3601,10 +3569,10 @@
       "center_lat": 35.2383,
       "center_lng": 128.6924,
       "shard_path": "./real_trades_kr/48/48850.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 9,
+      "trade_count": 14,
+      "rent_count": 2,
+      "avg_84_man": 10758
     },
     {
       "lawd_cd": "48860",
@@ -3615,10 +3583,10 @@
       "center_lat": 35.2383,
       "center_lng": 128.6924,
       "shard_path": "./real_trades_kr/48/48860.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 7,
+      "trade_count": 5,
+      "rent_count": 6,
+      "avg_84_man": 28433
     },
     {
       "lawd_cd": "48870",
@@ -3629,10 +3597,10 @@
       "center_lat": 35.2383,
       "center_lng": 128.6924,
       "shard_path": "./real_trades_kr/48/48870.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 14,
+      "trade_count": 14,
+      "rent_count": 7,
+      "avg_84_man": 19150
     },
     {
       "lawd_cd": "48880",
@@ -3643,10 +3611,10 @@
       "center_lat": 35.2383,
       "center_lng": 128.6924,
       "shard_path": "./real_trades_kr/48/48880.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 37,
+      "trade_count": 79,
+      "rent_count": 17,
+      "avg_84_man": 23707
     },
     {
       "lawd_cd": "48890",
@@ -3657,10 +3625,10 @@
       "center_lat": 35.2383,
       "center_lng": 128.6924,
       "shard_path": "./real_trades_kr/48/48890.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 8,
+      "trade_count": 8,
+      "rent_count": 1,
+      "avg_84_man": 21100
     },
     {
       "lawd_cd": "50110",
@@ -3671,10 +3639,10 @@
       "center_lat": 33.4996,
       "center_lng": 126.5312,
       "shard_path": "./real_trades_kr/50/50110.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 362,
+      "trade_count": 373,
+      "rent_count": 676,
+      "avg_84_man": 43625
     },
     {
       "lawd_cd": "50130",
@@ -3685,10 +3653,10 @@
       "center_lat": 33.4996,
       "center_lng": 126.5312,
       "shard_path": "./real_trades_kr/50/50130.json",
-      "complex_count": 0,
-      "trade_count": 0,
-      "rent_count": 0,
-      "avg_84_man": 0
+      "complex_count": 121,
+      "trade_count": 127,
+      "rent_count": 343,
+      "avg_84_man": 37112
     }
   ]
 }

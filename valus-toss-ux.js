@@ -398,7 +398,7 @@
       '<div class="vtoss-live-grid">' +
         '<section class="vtoss-panel vtoss-panel-re" aria-label="부동산 핵심 실거래">' +
           '<div class="vtoss-panel-head">' +
-            '<h2 class="vtoss-panel-title"><span class="vtoss-title-dot purple"></span>부동산 · 전국 ' + esc(state.aptCount) + ' 대단지 실거래</h2>' +
+            '<h2 class="vtoss-panel-title"><span class="vtoss-title-dot purple"></span>부동산 · 전국 33,078 단지 실거래</h2>' +
             '<button type="button" class="vtoss-more-btn" data-act="map">지도 전체보기 ›</button>' +
           '</div>' +
           '<div class="vtoss-rows">' +
@@ -418,9 +418,9 @@
             }).join('') +
           '</div>' +
           '<div class="vtoss-foot-actions">' +
-            '<button type="button" class="vtoss-foot-btn purple" data-act="map">501단지 실거래 지도</button>' +
+            '<button type="button" class="vtoss-foot-btn purple" data-act="map">실거래 지도</button>' +
+            '<button type="button" class="vtoss-foot-btn" id="vtoss-open-nw33k">전국 3.3만 실거래</button>' +
             '<button type="button" class="vtoss-foot-btn" data-act="radar">급지 레이더</button>' +
-            '<button type="button" class="vtoss-foot-btn" data-act="platform">전세 안전</button>' +
           '</div>' +
         '</section>' +
 
@@ -494,13 +494,31 @@
               return a.name.toLowerCase().indexOf(q) !== -1 || a.short.toLowerCase().indexOf(q) !== -1 || (a.gu + ' ' + a.dong).toLowerCase().indexOf(q) !== -1;
             });
             if (hit) jumpToAptOnMap(hit.id);
-            else if (typeof window.openCmdPalette === 'function') window.openCmdPalette();
+            else {
+              if (typeof window.jumpToCategory === 'function') window.jumpToCategory('map');
+              setTimeout(function () {
+                if (window.ValusHogangnonoAll && window.ValusHogangnonoAll.openNationwide) {
+                  window.ValusHogangnonoAll.openNationwide(searchInp.value.trim());
+                }
+              }, 350);
+            }
           })
           .catch(function () { if (typeof window.jumpToCategory === 'function') window.jumpToCategory('map'); });
       });
     }
 
     host.querySelector('#vtoss-wizard-open').onclick = openWizard;
+    var nw33kBtn = host.querySelector('#vtoss-open-nw33k');
+    if (nw33kBtn) {
+      nw33kBtn.onclick = function () {
+        if (typeof window.jumpToCategory === 'function') window.jumpToCategory('map');
+        setTimeout(function () {
+          if (window.ValusHogangnonoAll && window.ValusHogangnonoAll.openNationwide) {
+            window.ValusHogangnonoAll.openNationwide('');
+          }
+        }, 320);
+      };
+    }
 
     host.querySelectorAll('[data-apt-id]').forEach(function (btn) {
       btn.onclick = function () { jumpToAptOnMap(btn.dataset.aptId); };
