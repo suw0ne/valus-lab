@@ -133,7 +133,7 @@
     var s = clamp(Math.round(Number(score) || 0), 0, 100);
     // 0 -> -90deg (left), 50 -> 0deg (top), 100 -> +90deg (right)
     var deg = -90 + (s / 100) * 180;
-    return '<svg class="vtg-svg" viewBox="0 0 220 120" role="img" aria-label="온도 ' + s + '도">' +
+    return '<svg class="vtg-svg" viewBox="0 0 220 132" role="img" aria-label="온도 ' + s + '도">' +
       '<defs>' +
         '<linearGradient id="vtg-grad-' + uid + '" x1="0%" y1="0%" x2="100%" y2="0%">' +
           '<stop offset="0%" stop-color="#2563eb"/>' +
@@ -144,25 +144,25 @@
         '</linearGradient>' +
       '</defs>' +
       // 트랙 배경 아크
-      '<path d="M 24 104 A 86 86 0 0 1 196 104" fill="none" stroke="#e5e8eb" stroke-width="15" stroke-linecap="round"/>' +
+      '<path d="M 24 112 A 86 86 0 0 1 196 112" fill="none" stroke="#e5e8eb" stroke-width="15" stroke-linecap="round"/>' +
       // 온도 그라데이션 아크
-      '<path d="M 24 104 A 86 86 0 0 1 196 104" fill="none" stroke="url(#vtg-grad-' + uid + ')" stroke-width="15" stroke-linecap="round"/>' +
+      '<path d="M 24 112 A 86 86 0 0 1 196 112" fill="none" stroke="url(#vtg-grad-' + uid + ')" stroke-width="15" stroke-linecap="round"/>' +
       // 구간 구분선(20/40/60/80)
       '<g stroke="#ffffff" stroke-width="2" opacity="0.85">' +
-        '<line x1="40" y1="53" x2="50" y2="60"/>' +
-        '<line x1="83" y1="22" x2="87" y2="33"/>' +
-        '<line x1="137" y1="22" x2="133" y2="33"/>' +
-        '<line x1="180" y1="53" x2="170" y2="60"/>' +
+        '<line x1="40" y1="61" x2="50" y2="68"/>' +
+        '<line x1="83" y1="30" x2="87" y2="41"/>' +
+        '<line x1="137" y1="30" x2="133" y2="41"/>' +
+        '<line x1="180" y1="61" x2="170" y2="68"/>' +
       '</g>' +
-      // 양끝 라벨
-      '<text x="16" y="118" font-size="9.5" font-weight="800" fill="#2563eb" text-anchor="start">저평가</text>' +
-      '<text x="110" y="14" font-size="9" font-weight="700" fill="#6b7684" text-anchor="middle">중립 50°</text>' +
-      '<text x="204" y="118" font-size="9.5" font-weight="800" fill="#dc2626" text-anchor="end">과열</text>' +
+      // 양끝·중앙 라벨 (아크와 겹침 0px)
+      '<text x="16" y="130" font-size="9.5" font-weight="800" fill="#2563eb" text-anchor="start">저평가</text>' +
+      '<text x="110" y="11" font-size="9" font-weight="700" fill="#6b7684" text-anchor="middle">중립 50°</text>' +
+      '<text x="204" y="130" font-size="9.5" font-weight="800" fill="#dc2626" text-anchor="end">과열</text>' +
       // 바늘 (0도=-90deg, 100도=+90deg)
       '<g class="vtg-needle" style="transform:rotate(' + deg.toFixed(1) + 'deg);">' +
-        '<polygon points="107,104 113,104 110.8,34 109.2,34" fill="#111827"/>' +
-        '<circle cx="110" cy="104" r="7.5" fill="#111827"/>' +
-        '<circle cx="110" cy="104" r="3" fill="#ffffff"/>' +
+        '<polygon points="107,112 113,112 110.8,42 109.2,42" fill="#111827"/>' +
+        '<circle cx="110" cy="112" r="7.5" fill="#111827"/>' +
+        '<circle cx="110" cy="112" r="3" fill="#ffffff"/>' +
       '</g>' +
     '</svg>';
   }
