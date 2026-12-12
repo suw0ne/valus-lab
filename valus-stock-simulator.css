@@ -3,6 +3,8 @@
    - OKLCH/HEX 중립 표면 + 블루/그린 의미색 절제 + tabular-nums + 모바일 390px 완전 대응
    ========================================================================== */
 
+#valus-stock-sim-mount { scroll-margin-top: 118px; }
+
 .vss-wrap {
   margin-top: 18px;
   background: #ffffff;

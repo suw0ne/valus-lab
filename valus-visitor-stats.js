@@ -106,12 +106,12 @@
     state.localVisits = Math.max(1, Number(local.visits) || 1);
     state.dailyMap = local.days || {};
 
-    // 배포 도메인(suw0ne.github.io)에서는 세션당 1회 hit, 로컬/새로고침은 get으로 실데이터 오염 방지
+    // 배포 도메인(suw0ne.github.io)에서는 세션당 1회 hit, 로컬에서는 미생성 일자 키 404 방지 위해 total만 조회
     var mode = (!state.isLocalHost && !alreadyCounted && !forceRefresh) ? 'hit' : 'get';
 
     var jobs = [
       fetchCounter(mode, 'total'),
-      fetchCounter(mode, todayKey)
+      state.isLocalHost ? Promise.resolve(null) : fetchCounter(mode, todayKey)
     ];
 
     Promise.all(jobs).then(function (res) {

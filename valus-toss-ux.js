@@ -440,9 +440,9 @@
             }).join('') +
           '</div>' +
           '<div class="vtoss-foot-actions">' +
-            '<button type="button" class="vtoss-foot-btn blue" data-act="kr">한국·미국주식</button>' +
-            '<button type="button" class="vtoss-foot-btn" data-act="btc">코인·김프 차트</button>' +
-            '<button type="button" class="vtoss-foot-btn" data-act="macro">채권·금리</button>' +
+            '<button type="button" class="vtoss-foot-btn blue" data-act="kr">주식·채권</button>' +
+            '<button type="button" class="vtoss-foot-btn" id="vtoss-open-stocksim">예상수익 계산</button>' +
+            '<button type="button" class="vtoss-foot-btn" data-act="btc">코인·김프</button>' +
           '</div>' +
         '</section>' +
       '</div>' +
@@ -479,8 +479,12 @@
         var q = (searchInp.value || '').trim().toLowerCase();
         if (!q) return;
         e.preventDefault();
-        if (q.indexOf('삼성') !== -1 || q.indexOf('하이닉스') !== -1 || q.indexOf('주식') !== -1 || q.indexOf('채권') !== -1) {
+        if (q.indexOf('삼성') !== -1 || q.indexOf('하이닉스') !== -1 || q.indexOf('주식') !== -1 || q.indexOf('채권') !== -1 || q.indexOf('voo') !== -1 || q.indexOf('schd') !== -1 || q.indexOf('엔비디아') !== -1 || q.indexOf('테슬라') !== -1 || q.indexOf('애플') !== -1 || q.indexOf('나스닥') !== -1 || q.indexOf('배당') !== -1) {
           if (typeof window.jumpToCategory === 'function') window.jumpToCategory('kr');
+          setTimeout(function () {
+            var sEl = document.getElementById('valus-stock-sim-mount');
+            if (sEl) sEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 220);
           return;
         }
         if (q.indexOf('비트') !== -1 || q.indexOf('코인') !== -1 || q.indexOf('김프') !== -1) {
@@ -508,6 +512,17 @@
     }
 
     host.querySelector('#vtoss-wizard-open').onclick = openWizard;
+    var stockSimBtn = host.querySelector('#vtoss-open-stocksim');
+    if (stockSimBtn) {
+      stockSimBtn.onclick = function () {
+        if (typeof window.jumpToCategory === 'function') window.jumpToCategory('kr');
+        if (typeof window.renderValusSubnav === 'function') window.renderValusSubnav('kr', 'stocksim');
+        setTimeout(function () {
+          var elSim = document.getElementById('valus-stock-sim-mount');
+          if (elSim) elSim.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 220);
+      };
+    }
     var nw33kBtn = host.querySelector('#vtoss-open-nw33k');
     if (nw33kBtn) {
       nw33kBtn.onclick = function () {
