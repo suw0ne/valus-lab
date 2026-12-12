@@ -12,8 +12,45 @@
   "use strict";
 
   var PORTFOLIO_STORAGE_KEY = "valus_networth_portfolio_v1";
+  var WATCHLIST_STORAGE_KEY = "valus_saved_complexes_v1";
   var searchCache = null;
   var indexCache = null;
+
+  function readWatchlist() {
+    try {
+      var raw = global.localStorage.getItem(WATCHLIST_STORAGE_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+
+  function isWatched(lawdCd, apt, dong) {
+    return readWatchlist().some(function (w) {
+      return w.lawd_cd === lawdCd && w.apt === apt && (!dong || w.dong === dong);
+    });
+  }
+
+  function toggleWatchlist(item) {
+    var list = readWatchlist();
+    var idx = list.findIndex(function (w) {
+      return w.lawd_cd === item.lawd_cd && w.apt === item.apt && (!item.dong || w.dong === item.dong);
+    });
+    if (idx >= 0) {
+      list.splice(idx, 1);
+    } else {
+      list.unshift({
+        lawd_cd: item.lawd_cd,
+        apt: item.apt,
+        dong: item.dong || "",
+        sigungu_name: item.sigungu_name || "",
+        price_man: Number(item.price_man || 0),
+        saved_at: new Date().toISOString().slice(0, 10)
+      });
+      if (list.length > 30) list = list.slice(0, 30);
+    }
+    try { global.localStorage.setItem(WATCHLIST_STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
+    return idx < 0;
+  }
 
   var PRESETS = [
     { label: "신혼 · 현금 1.5억 / 합산 연봉 9천", cash: 15000, income: 9000, debt: 2000, sido: "41" },
@@ -297,6 +334,7 @@
         '  <div class="vbf-vrow vbf-vrow--highlight"><span>집 사고 매달 남는 생활비</span><strong>월 ' + escHtml(formatMan(leftCash)) + "</strong></div>" +
         "</div>" +
         '<div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;">' +
+        '  <button type="button" data-vbf-act="toggle-watch" style="width:100%;border:1px solid rgba(49,130,246,0.3);background:' + (isWatched(item.lawd_cd, item.apt, item.dong) ? "#191f28;color:#ffffff" : "#ffffff;color:#1b64da") + ';font-size:0.8rem;font-weight:800;padding:9px;border-radius:9px;cursor:pointer;font-family:inherit;">' + (isWatched(item.lawd_cd, item.apt, item.dong) ? "★ 내 관심 단지에 저장됨 (클릭 시 해제)" : "☆ 내 관심 단지에 담기 (비교·추적)") + "</button>" +
         '  <a href="./nationwide-trades.html?lawd=' + encodeURIComponent(item.lawd_cd) + "&apt=" + encodeURIComponent(item.apt) + "&dong=" + encodeURIComponent(item.dong) + '" style="flex:1;text-align:center;text-decoration:none;font-size:0.78rem;font-weight:700;padding:8px;border-radius:9px;background:#ffffff;border:1px solid rgba(15,23,42,0.14);color:#191f28;">실거래 추이 보기</a>' +
         '  <a href="./compare-rankings.html?lawdA=' + encodeURIComponent(item.lawd_cd) + "&aptA=" + encodeURIComponent(item.apt) + "&dongA=" + encodeURIComponent(item.dong) + '" style="flex:1;text-align:center;text-decoration:none;font-size:0.78rem;font-weight:700;padding:8px;border-radius:9px;background:#eef4ff;color:#1b64da;">1:1 비교하기</a>' +
         "</div>";
@@ -435,6 +473,9 @@
         var budgets = computeBudgets(state.cashMan, state.incomeMan, state.existingDebtMan, state.ratePct);
         var matches = getMatchingComplexes(budgets);
         state.selectedApt = matches[Number(btn.getAttribute("data-idx"))] || null;
+        renderAll();
+      } else if (act === "toggle-watch" && state.selectedApt) {
+        toggleWatchlist(state.selectedApt);
         renderAll();
       } else if (act === "sync-portfolio") {
         try {

@@ -183,6 +183,43 @@
     areaFilter: "ALL"
   };
 
+  var WATCHLIST_KEY = "valus_saved_complexes_v1";
+
+  function readWatchlist() {
+    try {
+      var raw = global.localStorage.getItem(WATCHLIST_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+
+  function isWatched(lawdCd, apt, dong) {
+    return readWatchlist().some(function (w) {
+      return w.lawd_cd === lawdCd && w.apt === apt && (!dong || w.dong === dong);
+    });
+  }
+
+  function toggleWatchlist(lawdCd, complex, districtName) {
+    var list = readWatchlist();
+    var idx = list.findIndex(function (w) {
+      return w.lawd_cd === lawdCd && w.apt === complex.apt && (!complex.dong || w.dong === complex.dong);
+    });
+    if (idx >= 0) {
+      list.splice(idx, 1);
+    } else {
+      list.unshift({
+        lawd_cd: lawdCd,
+        apt: complex.apt,
+        dong: complex.dong || "",
+        sigungu_name: districtName || "",
+        price_man: Number((complex.latest_trade && complex.latest_trade.price_man) || 0),
+        saved_at: new Date().toISOString().slice(0, 10)
+      });
+      if (list.length > 30) list = list.slice(0, 30);
+    }
+    try { global.localStorage.setItem(WATCHLIST_KEY, JSON.stringify(list)); } catch (e) {}
+  }
+
   function ensureDrawer() {
     if (drawerEl) return drawerEl;
     var wrap = document.createElement("div");
@@ -218,6 +255,9 @@
         renderDrawerBody();
       } else if (act === "drawer-area") {
         drawerState.areaFilter = btn.getAttribute("data-val") || "ALL";
+        renderDrawerBody();
+      } else if (act === "drawer-watch" && drawerState.complex && drawerState.lawdCd) {
+        toggleWatchlist(drawerState.lawdCd, drawerState.complex, drawerState.districtName);
         renderDrawerBody();
       }
     });
@@ -348,7 +388,16 @@
       }
     }
 
+    var watched = drawerState.lawdCd ? isWatched(drawerState.lawdCd, c.apt, c.dong) : false;
+    var actionStripHtml = drawerState.lawdCd
+      ? '<div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;">' +
+        '  <button type="button" data-vne-action="drawer-watch" style="flex:1;border:1px solid rgba(49,130,246,0.3);background:' + (watched ? "#191f28;color:#ffffff" : "#eef4ff;color:#1b64da") + ';font-size:0.79rem;font-weight:800;padding:8px 10px;border-radius:9px;cursor:pointer;font-family:inherit;">' + (watched ? "★ 관심 단지 저장됨" : "☆ 관심 단지 담기") + "</button>" +
+        '  <a href="./compare-rankings.html?lawdA=' + encodeURIComponent(drawerState.lawdCd) + "&aptA=" + encodeURIComponent(c.apt) + "&dongA=" + encodeURIComponent(c.dong || "") + '" style="flex:1;text-align:center;text-decoration:none;border:1px solid rgba(15,23,42,0.14);background:#ffffff;color:#191f28;font-size:0.79rem;font-weight:700;padding:8px 10px;border-radius:9px;">⚖️ 1:1 비교에 담기</a>' +
+        "</div>"
+      : "";
+
     bodyEl.innerHTML =
+      actionStripHtml +
       '<div class="vne-drawer-kpis">' +
       '  <div class="vne-drawer-kpi">' +
       '    <div class="vne-drawer-kpi-label">최근 매매 실거래</div>' +
@@ -381,10 +430,11 @@
       '<div class="vne-disclaimer">출처: 국토교통부 실거래가 공개시스템(rt.molit.go.kr) 공식 자료 · 해제(취소) 거래 제외 · 본 정보는 일반 참고용이며 특정 매물 매수·매도 권유가 아닙니다.</div>';
   }
 
-  function showComplexDrawer(complex, districtName) {
+  function showComplexDrawer(complex, districtName, lawdCd) {
     ensureDrawer();
     drawerState.complex = complex;
     drawerState.districtName = districtName || "";
+    drawerState.lawdCd = lawdCd || "";
     drawerState.tab = (complex.trades && complex.trades.length) ? "trade" : "rent";
     drawerState.areaFilter = "ALL";
     renderDrawerBody();
@@ -401,7 +451,7 @@
       return a.apt === aptName;
     });
     if (!hit) return false;
-    showComplexDrawer(hit, shard.full_name || "");
+    showComplexDrawer(hit, shard.full_name || "", lawdCd);
     return true;
   }
 
@@ -749,7 +799,7 @@
           var hit = state.shard.apartments.find(function (a) {
             return a.apt === apt && a.dong === dong;
           });
-          if (hit) showComplexDrawer(hit, state.shard.full_name || "");
+          if (hit) showComplexDrawer(hit, state.shard.full_name || "", state.lawdCd);
         }
       } else if (act === "pick-search") {
         var lawd = btn.getAttribute("data-lawd") || "";

@@ -12,9 +12,25 @@
 (function (global) {
   "use strict";
 
+  var WATCHLIST_KEY = "valus_saved_complexes_v1";
   var rankingsCache = null;
   var searchCache = null;
   var shardCache = Object.create(null);
+
+  function readWatchlist() {
+    try {
+      var raw = global.localStorage.getItem(WATCHLIST_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+
+  function removeWatchItem(lawdCd, apt, dong) {
+    var list = readWatchlist().filter(function (w) {
+      return !(w.lawd_cd === lawdCd && w.apt === apt && (!dong || w.dong === dong));
+    });
+    try { global.localStorage.setItem(WATCHLIST_KEY, JSON.stringify(list)); } catch (e) {}
+  }
 
   function escHtml(v) {
     return String(v == null ? "" : v)
@@ -235,6 +251,7 @@
       '    <div class="vac-sec-head">' +
       '      <h2 class="vac-sec-title">1. 전국 아파트 1:1 실거래가 겹쳐보기 비교 (아실 스타일)</h2>' +
       "    </div>" +
+      '    <div data-vac="watchlist-bar" style="margin-bottom:10px;"></div>' +
       '    <div class="vac-presets" data-vac="presets"></div>' +
       '    <div class="vac-pickers">' +
       '      <div class="vac-picker vac-picker--a">' +
@@ -282,7 +299,30 @@
       "</div>";
 
     var wrapEl = root.querySelector(".vac-root");
+    var watchBarEl = wrapEl.querySelector('[data-vac="watchlist-bar"]');
     var presetsEl = wrapEl.querySelector('[data-vac="presets"]');
+
+    function renderWatchlistBar() {
+      var wl = readWatchlist();
+      if (!wl.length) {
+        watchBarEl.innerHTML = "";
+        return;
+      }
+      watchBarEl.innerHTML =
+        '<div style="padding:10px 12px;border-radius:11px;background:#eef4ff;display:flex;flex-wrap:wrap;align-items:center;gap:6px;">' +
+        '<span style="font-size:0.76rem;font-weight:800;color:#1b64da;margin-right:4px;">★ 내 관심 단지 (' + wl.length + ')</span>' +
+        wl.slice(0, 8).map(function (w, i) {
+          return (
+            '<span style="display:inline-flex;align-items:center;gap:4px;background:#ffffff;border:1px solid rgba(49,130,246,0.22);border-radius:999px;padding:3px 9px;font-size:0.75rem;font-weight:700;">' +
+            escHtml(w.apt) +
+            ' <button type="button" data-vac-act="wl-a" data-idx="' + i + '" style="border:0;background:#eef4ff;color:#1b64da;border-radius:5px;padding:1px 5px;font-size:0.69rem;font-weight:800;cursor:pointer;">A</button>' +
+            ' <button type="button" data-vac-act="wl-b" data-idx="' + i + '" style="border:0;background:#ffeeef;color:#d92d3a;border-radius:5px;padding:1px 5px;font-size:0.69rem;font-weight:800;cursor:pointer;">B</button>' +
+            ' <button type="button" data-vac-act="wl-del" data-idx="' + i + '" style="border:0;background:transparent;color:#6b7684;font-size:0.72rem;cursor:pointer;" aria-label="관심 삭제">✕</button>' +
+            "</span>"
+          );
+        }).join("") +
+        "</div>";
+    }
     var dualChartEl = wrapEl.querySelector('[data-vac="dual-chart"]');
     var symTableEl = wrapEl.querySelector('[data-vac="sym-table"]');
     var rankListEl = wrapEl.querySelector('[data-vac="rank-list"]');
@@ -530,6 +570,29 @@
         renderComparison();
         renderRankList();
         renderPreviewPane();
+      } else if (act === "wl-a" || act === "wl-b") {
+        var wlItem = readWatchlist()[Number(btn.getAttribute("data-idx"))];
+        if (wlItem) {
+          var wlComp = await fetchComplex(wlItem.lawd_cd, wlItem.apt, wlItem.dong);
+          if (wlComp) {
+            if (act === "wl-a") {
+              state.compA = wlComp;
+              var ia2 = wrapEl.querySelector('[data-vac="input-a"]');
+              if (ia2) ia2.value = wlComp.apt;
+            } else {
+              state.compB = wlComp;
+              var ib2 = wrapEl.querySelector('[data-vac="input-b"]');
+              if (ib2) ib2.value = wlComp.apt;
+            }
+            renderComparison();
+          }
+        }
+      } else if (act === "wl-del") {
+        var delItem = readWatchlist()[Number(btn.getAttribute("data-idx"))];
+        if (delItem) {
+          removeWatchItem(delItem.lawd_cd, delItem.apt, delItem.dong);
+          renderWatchlistBar();
+        }
       } else if (act === "preset") {
         var p = presets[Number(btn.getAttribute("data-idx"))];
         if (p) loadPair(p.a, p.b);
@@ -583,6 +646,7 @@
       selectRankItem(getCurrentRankList()[0] || null);
     });
 
+    renderWatchlistBar();
     renderSidoBars();
     // URL 딥링크(?lawdA=...&aptA=...&dongA=...) 자동 비교 프리로드
     var loadedFromQuery = false;

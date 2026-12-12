@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; script-src 'self'; connect-src 'self';" />
+  <title>오늘의 시장 지표 신호등 · 의사결정 보드 | VALUS LAB</title>
+  <meta name="description" content="금리·환율·물가·유동성·증시·코인 공포지수·전국 4.4만 아파트 실거래 지표를 3초 신호등과 위치 게이지, 상황별 의사결정 가이드로 한눈에 정리합니다." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="./valus-decision-board.css" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f6f8fa;
+      color: #191f28;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .vdb-page-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 52px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+    }
+    .vdb-page-bar-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .vdb-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #191f28;
+      font-weight: 800;
+      font-size: 0.94rem;
+    }
+    .vdb-brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: #080e1d;
+      color: #dfc173;
+      font-weight: 900;
+      font-size: 0.82rem;
+    }
+    .vdb-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .vdb-nav-link {
+      text-decoration: none;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: #4e5968;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    .vdb-nav-link:hover {
+      background: #eef4ff;
+      color: #1b64da;
+    }
+    .vdb-page-main {
+      max-width: 1180px;
+      margin: 16px auto 44px;
+      padding: 0 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="vdb-page-bar">
+    <div class="vdb-page-bar-inner">
+      <a class="vdb-brand" href="./">
+        <span class="vdb-brand-mark">V</span>
+        <span>VALUS LAB · 지표 신호등 &amp; 의사결정 보드</span>
+      </a>
+      <nav class="vdb-nav-links">
+        <a class="vdb-nav-link" href="./budget-finder.html">살 수 있는 집</a>
+        <a class="vdb-nav-link" href="./portfolio.html">내 순자산</a>
+        <a class="vdb-nav-link" href="./compare-rankings.html">1:1 비교·랭킹</a>
+        <a class="vdb-nav-link" href="./nationwide-trades.html">4.4만 실거래</a>
+        <a class="vdb-nav-link" href="./">홈</a>
+      </nav>
+    </div>
+  </header>
+  <main class="vdb-page-main">
+    <div id="valus-decision-board-mount"></div>
+  </main>
+  <script src="./valus-decision-board.js" defer></script>
+</body>
+</html>

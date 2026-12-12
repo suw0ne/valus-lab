@@ -1,0 +1,430 @@
+/* ==========================================================================
+   VALUS 시장 지표 신호등 · 의사결정 도우미 보드 (토스 Weed Cutting × 3초 직관 판독)
+   - 네임스페이스: .vdb-* (충돌 0%) · DESIGN.md 100% 준수 · tabular-nums · 모바일 390px 0px 오버플로우
+   ========================================================================== */
+
+.vdb-root {
+  --vdb-canvas: #f6f8fa;
+  --vdb-surface: #ffffff;
+  --vdb-tint: #f2f4f7;
+  --vdb-border: rgba(15, 23, 42, 0.08);
+  --vdb-border-strong: rgba(15, 23, 42, 0.14);
+  --vdb-ink: #191f28;
+  --vdb-ink-2: #4e5968;
+  --vdb-ink-muted: #6b7684;
+  --vdb-blue: #3182f6;
+  --vdb-blue-dark: #1b64da;
+  --vdb-blue-tint: #eef4ff;
+  --vdb-green: #028a3f;
+  --vdb-green-tint: #e8f8ee;
+  --vdb-red: #d92d3a;
+  --vdb-red-tint: #ffeeef;
+  --vdb-amber: #a85500;
+  --vdb-amber-tint: #fff4e5;
+  --vdb-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--vdb-ink);
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  word-break: keep-all;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.vdb-root *,
+.vdb-root *::before,
+.vdb-root *::after {
+  box-sizing: border-box;
+}
+
+.vdb-num { font-variant-numeric: tabular-nums; }
+
+.vdb-card {
+  background: var(--vdb-surface);
+  border: 1px solid var(--vdb-border);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+/* 1. 3초 요약 신호등 히어로 */
+.vdb-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.vdb-regime-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--vdb-blue-dark);
+  background: var(--vdb-blue-tint);
+  padding: 5px 11px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.vdb-hero-title {
+  margin: 0;
+  font-size: 1.32rem;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+}
+
+.vdb-hero-desc {
+  margin: 6px 0 0;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--vdb-ink-2);
+  line-height: 1.55;
+  max-width: 72ch;
+}
+
+.vdb-mode-toggle {
+  display: inline-flex;
+  gap: 4px;
+  background: var(--vdb-tint);
+  padding: 4px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.vdb-mode-btn {
+  border: 0;
+  background: transparent;
+  color: var(--vdb-ink-2);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.vdb-mode-btn.is-active {
+  background: var(--vdb-surface);
+  color: var(--vdb-ink);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+/* 4대 자산군 1초 신호등 바 */
+.vdb-lights {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.vdb-light {
+  padding: 13px 14px;
+  border-radius: 13px;
+  background: var(--vdb-canvas);
+  border-top: 3px solid var(--vdb-blue);
+}
+
+.vdb-light--green { background: var(--vdb-green-tint); border-top-color: var(--vdb-green); }
+.vdb-light--amber { background: var(--vdb-amber-tint); border-top-color: var(--vdb-amber); }
+.vdb-light--red { background: var(--vdb-red-tint); border-top-color: var(--vdb-red); }
+.vdb-light--blue { background: var(--vdb-blue-tint); border-top-color: var(--vdb-blue); }
+
+.vdb-light-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.vdb-light-status {
+  margin-top: 6px;
+  font-size: 1.02rem;
+  font-weight: 900;
+  color: var(--vdb-ink);
+}
+
+.vdb-light-tip {
+  margin-top: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--vdb-ink-2);
+  line-height: 1.45;
+}
+
+/* 2. 내 상황별 의사결정 도우미 */
+.vdb-sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.vdb-sec-title {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 800;
+}
+
+.vdb-sec-sub {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--vdb-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.vdb-sit-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.vdb-sit-btn {
+  border: 1.5px solid var(--vdb-border);
+  background: var(--vdb-canvas);
+  color: var(--vdb-ink-2);
+  font-size: 0.85rem;
+  font-weight: 800;
+  padding: 12px 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 150ms var(--vdb-ease), background-color 150ms var(--vdb-ease), color 150ms var(--vdb-ease);
+}
+
+.vdb-sit-btn.is-active {
+  border-color: var(--vdb-blue);
+  background: var(--vdb-blue-tint);
+  color: var(--vdb-blue-dark);
+}
+
+.vdb-sit-panel {
+  background: var(--vdb-canvas);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.vdb-sit-headline {
+  margin: 0 0 12px;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--vdb-ink);
+}
+
+.vdb-check-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.vdb-check-card {
+  background: var(--vdb-surface);
+  border: 1px solid var(--vdb-border);
+  border-radius: 12px;
+  padding: 13px;
+}
+
+.vdb-check-num {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--vdb-blue-dark);
+  margin-bottom: 4px;
+}
+
+.vdb-check-t {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--vdb-ink);
+}
+
+.vdb-check-b {
+  margin-top: 5px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--vdb-ink-2);
+  line-height: 1.5;
+}
+
+.vdb-sit-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.vdb-cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  font-size: 0.83rem;
+  font-weight: 800;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--vdb-blue);
+  color: #ffffff;
+}
+
+.vdb-cta-link--ghost {
+  background: var(--vdb-surface);
+  color: var(--vdb-ink);
+  border: 1px solid var(--vdb-border-strong);
+}
+
+/* 3. 핵심 지표 위치 게이지 카드 그리드 */
+.vdb-gauge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.vdb-gcard {
+  border: 1px solid var(--vdb-border);
+  border-radius: 14px;
+  padding: 16px;
+  background: var(--vdb-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vdb-gcard-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vdb-gcard-name {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--vdb-ink);
+}
+
+.vdb-gcard-date {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--vdb-ink-muted);
+  margin-top: 2px;
+}
+
+.vdb-badge {
+  display: inline-flex;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.vdb-badge--green { background: var(--vdb-green-tint); color: var(--vdb-green); }
+.vdb-badge--amber { background: var(--vdb-amber-tint); color: var(--vdb-amber); }
+.vdb-badge--red { background: var(--vdb-red-tint); color: var(--vdb-red); }
+.vdb-badge--blue { background: var(--vdb-blue-tint); color: var(--vdb-blue-dark); }
+
+.vdb-gcard-val {
+  font-size: 1.52rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--vdb-ink);
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.vdb-gcard-delta {
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.vdb-delta-up { color: var(--vdb-red); }
+.vdb-delta-down { color: var(--vdb-blue-dark); }
+
+/* 시각적 위치 게이지 바 (저점 ──●── 고점) */
+.vdb-track-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vdb-track {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #e8f8ee 0%, #eef4ff 50%, #ffeeef 100%);
+  border: 1px solid var(--vdb-border);
+}
+
+.vdb-thumb {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--vdb-ink);
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+  transform: translate(-50%, -50%);
+}
+
+.vdb-track-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--vdb-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.vdb-meaning {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--vdb-canvas);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--vdb-ink-2);
+  line-height: 1.5;
+}
+
+.vdb-meaning strong {
+  color: var(--vdb-ink);
+}
+
+.vdb-detail-only[hidden] {
+  display: none;
+}
+
+.vdb-disclaimer {
+  margin: 0;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--vdb-ink-muted);
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .vdb-lights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vdb-sit-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vdb-check-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  .vdb-card { padding: 14px; border-radius: 14px; }
+  .vdb-gauge-grid { grid-template-columns: 1fr; }
+  .vdb-hero-title { font-size: 1.16rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vdb-root * { transition: none !important; transform: none !important; }
+}

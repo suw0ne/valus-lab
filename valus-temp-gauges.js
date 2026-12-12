@@ -188,6 +188,7 @@
           '</div>' +
           '<div class="vtg-head-r">' +
             '<span class="vtg-legend"><span>저평가</span><span class="vtg-lg-bar" aria-hidden="true"></span><span>과열</span></span>' +
+            '<a href="./decision-board.html" class="vtg-info-btn" id="vtg-decision-link" style="text-decoration:none;background:#eef4ff;border-color:#bfdbfe;color:#1d4ed8;">🚦 지표 신호등·결정 도우미 ›</a>' +
             '<button type="button" class="vtg-info-btn" id="vtg-method-btn">' + (cache.showMethod ? '기준 닫기' : '산출 기준') + '</button>' +
           '</div>' +
         '</div>' +
