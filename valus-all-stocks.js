@@ -1,0 +1,548 @@
+/**
+ * VALUS LAB v84.0 — 국내·미국 16,456 전종목 초고속 탐색기 (valus-all-stocks.js)
+ * - 100% 공식 공개 거래소·Open-API 마스터(stocks_all/*.json) 기반 · 0원 · 클라이언트 즉시 필터링
+ * - 어느 종목이든 클릭 즉시 ValusStockSimulator에 세팅해 예상 수익·평가금액 시뮬레이션 연동
+ * - 법무 준수: 특정 종목 매수·매도 권유 및 수익 보장 표현 0%
+ */
+(function () {
+  'use strict';
+
+  if (window.ValusAllStocks) return;
+
+  var CHO_LIST = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+  function toChoseong(str) {
+    if (!str) return '';
+    if (window.valusHangul && typeof window.valusHangul.getChoseong === 'function') {
+      try { return window.valusHangul.getChoseong(str); } catch (e) {}
+    }
+    var out = '';
+    for (var i = 0; i < str.length; i++) {
+      var code = str.charCodeAt(i) - 0xAC00;
+      if (code >= 0 && code <= 11171) {
+        out += CHO_LIST[Math.floor(code / 588)];
+      } else {
+        out += str[i];
+      }
+    }
+    return out;
+  }
+
+  var state = {
+    meta: null,
+    krRows: null,
+    usRows: null,
+    loadingKr: false,
+    loadingUs: false,
+    tab: 'all_kr', // all_kr | kospi | kosdaq | kr_etf | kr_reit | us_all | us_stock | us_etf
+    query: '',
+    sort: 'cap', // cap | vol | price | name
+    page: 1,
+    pageSize: 40,
+    selectedItem: null,
+    mountEl: null
+  };
+
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"'`]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '`': '&#96;' }[c];
+    });
+  }
+
+  function fmtCapEok(eok) {
+    var n = Number(eok) || 0;
+    if (n <= 0) return '-';
+    if (n >= 10000) {
+      return (n / 10000).toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '조';
+    }
+    return Math.round(n).toLocaleString('ko-KR') + '억';
+  }
+
+  function fmtVol(v) {
+    var n = Number(v) || 0;
+    if (n <= 0) return '-';
+    if (n >= 10000) return (n / 10000).toFixed(1) + '만주';
+    return n.toLocaleString('ko-KR') + '주';
+  }
+
+  function normalizeKr(r) {
+    // [code, name, mkt, grp, price, capEok, vol, salesEok, opEok, chgPct]
+    var name = r[1] || '';
+    return {
+      isUs: false,
+      code: r[0],
+      name: name,
+      enName: '',
+      mkt: r[2],
+      grp: r[3],
+      price: Number(r[4]) || 0,
+      capEok: Number(r[5]) || 0,
+      vol: Number(r[6]) || 0,
+      salesEok: Number(r[7]) || 0,
+      opEok: Number(r[8]) || 0,
+      chgPct: r[9] != null ? Number(r[9]) : null,
+      _q: (r[0] + ' ' + name).toLowerCase(),
+      _cho: toChoseong(name)
+    };
+  }
+
+  function normalizeUs(r) {
+    // [sym, koName, enName, exch, isEtf, priceUsd, chgPct]
+    var ko = r[1] || r[2] || r[0];
+    var en = r[2] || '';
+    return {
+      isUs: true,
+      code: r[0],
+      name: ko,
+      enName: en,
+      mkt: r[4] === 1 ? 'US ETF' : r[3],
+      exch: r[3],
+      isEtf: r[4] === 1,
+      price: Number(r[5]) || 0,
+      capEok: 0,
+      vol: 0,
+      salesEok: 0,
+      opEok: 0,
+      chgPct: r[6] != null ? Number(r[6]) : null,
+      _q: (r[0] + ' ' + ko + ' ' + en).toLowerCase(),
+      _cho: toChoseong(ko)
+    };
+  }
+
+  function ensureMeta() {
+    if (state.meta) return Promise.resolve(state.meta);
+    return fetch('./stocks_all/index.json?v=840')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (d) state.meta = d;
+        return state.meta;
+      })
+      .catch(function () { return null; });
+  }
+
+  function ensureKr() {
+    if (state.krRows) return Promise.resolve(state.krRows);
+    if (state.loadingKr) return Promise.resolve([]);
+    state.loadingKr = true;
+    return fetch('./stocks_all/kr_all.json?v=840')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        state.loadingKr = false;
+        state.krRows = (d && Array.isArray(d.rows)) ? d.rows.map(normalizeKr) : [];
+        return state.krRows;
+      })
+      .catch(function () {
+        state.loadingKr = false;
+        state.krRows = [];
+        return [];
+      });
+  }
+
+  function ensureUs() {
+    if (state.usRows) return Promise.resolve(state.usRows);
+    if (state.loadingUs) return Promise.resolve([]);
+    state.loadingUs = true;
+    if (state.mountEl) renderTableOnly();
+    return fetch('./stocks_all/us_all.json?v=840')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        state.loadingUs = false;
+        state.usRows = (d && Array.isArray(d.rows)) ? d.rows.map(normalizeUs) : [];
+        if (state.mountEl) renderTableOnly();
+        return state.usRows;
+      })
+      .catch(function () {
+        state.loadingUs = false;
+        state.usRows = [];
+        if (state.mountEl) renderTableOnly();
+        return [];
+      });
+  }
+
+  function getFiltered() {
+    var tab = state.tab;
+    var q = (state.query || '').trim().toLowerCase();
+    var isUsTab = (tab === 'us_all' || tab === 'us_stock' || tab === 'us_etf');
+    var list = [];
+
+    if (q) {
+      // 검색어가 있으면 국내+미국 전체 통합 검색
+      var kr = state.krRows || [];
+      var us = state.usRows || [];
+      var base = isUsTab ? us : (tab === 'all_kr' ? kr.concat(us) : kr);
+      if (tab === 'kospi') base = kr.filter(function (x) { return x.mkt === 'KOSPI'; });
+      else if (tab === 'kosdaq') base = kr.filter(function (x) { return x.mkt === 'KOSDAQ'; });
+      else if (tab === 'kr_etf') base = kr.filter(function (x) { return x.mkt === 'ETF'; });
+      else if (tab === 'kr_reit') base = kr.filter(function (x) { return x.mkt === 'REIT' || x.mkt === 'ETN'; });
+      else if (tab === 'us_stock') base = us.filter(function (x) { return !x.isEtf; });
+      else if (tab === 'us_etf') base = us.filter(function (x) { return x.isEtf; });
+
+      var isChoseongOnly = /^[ㄱ-ㅎ]+$/.test(q);
+      list = base.filter(function (x) {
+        if (isChoseongOnly) return x._cho.indexOf(q) !== -1;
+        return x._q.indexOf(q) !== -1;
+      });
+    } else {
+      if (tab === 'all_kr') list = (state.krRows || []).slice();
+      else if (tab === 'kospi') list = (state.krRows || []).filter(function (x) { return x.mkt === 'KOSPI'; });
+      else if (tab === 'kosdaq') list = (state.krRows || []).filter(function (x) { return x.mkt === 'KOSDAQ'; });
+      else if (tab === 'kr_etf') list = (state.krRows || []).filter(function (x) { return x.mkt === 'ETF'; });
+      else if (tab === 'kr_reit') list = (state.krRows || []).filter(function (x) { return x.mkt === 'REIT' || x.mkt === 'ETN'; });
+      else if (tab === 'us_all') list = (state.usRows || []).slice();
+      else if (tab === 'us_stock') list = (state.usRows || []).filter(function (x) { return !x.isEtf; });
+      else if (tab === 'us_etf') list = (state.usRows || []).filter(function (x) { return x.isEtf; });
+    }
+
+    if (state.sort === 'vol') {
+      list.sort(function (a, b) { return (b.vol - a.vol) || (b.capEok - a.capEok); });
+    } else if (state.sort === 'price') {
+      list.sort(function (a, b) { return b.price - a.price; });
+    } else if (state.sort === 'name') {
+      list.sort(function (a, b) { return a.name.localeCompare(b.name, 'ko-KR'); });
+    } else if (!isUsTab) {
+      // 국내 기본은 시가총액 내림차순, 미국은 인기 대표주 우선 순서 유지
+      list.sort(function (a, b) { return (b.capEok - a.capEok) || (b.vol - a.vol); });
+    }
+    return list;
+  }
+
+  function badgeClass(item) {
+    if (item.isUs) return 'us';
+    if (item.mkt === 'KOSDAQ') return 'kosdaq';
+    if (item.mkt === 'ETF') return 'etf';
+    if (item.mkt === 'REIT' || item.mkt === 'ETN') return 'reit';
+    return '';
+  }
+
+  function sendToSimulator(item) {
+    if (window.ValusStockSimulator && typeof window.ValusStockSimulator.loadCustomStock === 'function') {
+      var isEtf = item.mkt === 'ETF' || item.isEtf;
+      window.ValusStockSimulator.loadCustomStock({
+        name: item.name,
+        ticker: item.code,
+        market: item.isUs ? 'US' : 'KR',
+        price: item.price,
+        chgPct: item.chgPct,
+        tag: item.mkt,
+        divPct: isEtf ? 2.0 : (item.isUs ? 0.8 : 1.8),
+        baseCagr: isEtf ? 8.5 : (item.isUs ? 10.0 : 8.0),
+        note: (item.isUs ? (item.exch + ' 상장 · ' + (item.enName || item.code)) : (item.mkt + ' 상장 · 시가총액 ' + fmtCapEok(item.capEok)))
+      });
+    }
+  }
+
+  function renderDetailHtml() {
+    var it = state.selectedItem;
+    if (!it) return '';
+    var priceTxt = it.isUs
+      ? ('$' + Number(it.price).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }))
+      : (Math.round(it.price).toLocaleString('ko-KR') + '원');
+    var dartUrl = it.isUs
+      ? ('https://finance.yahoo.com/quote/' + encodeURIComponent(it.code))
+      : ('https://dart.fss.or.kr/dsab007/main.do?option=corp');
+    var krxUrl = it.isUs
+      ? ('https://www.google.com/finance/quote/' + encodeURIComponent(it.code) + ':' + encodeURIComponent(it.exch === 'NASDAQ' ? 'NASDAQ' : 'NYSE'))
+      : ('https://finance.yahoo.com/quote/' + encodeURIComponent(it.code + (it.mkt === 'KOSDAQ' ? '.KQ' : '.KS')));
+
+    return '<div class="vas-detail-box" id="vas-detail-box">' +
+      '<div class="vas-detail-top">' +
+        '<div>' +
+          '<span class="vas-mkt-badge ' + badgeClass(it) + '">' + esc(it.mkt) + '</span> ' +
+          '<span class="vas-detail-title">' + esc(it.name) + ' (' + esc(it.code) + ')</span>' +
+          (it.enName ? '<div style="font-size:0.74rem;color:#6b7684;margin-top:2px;">' + esc(it.enName) + '</div>' : '') +
+        '</div>' +
+        '<div class="vas-acts">' +
+          '<button type="button" class="vas-btn-sim" id="vas-detail-sim">예상수익 시뮬레이터로 보내기 →</button>' +
+          '<button type="button" class="vas-btn-info" id="vas-detail-close">닫기</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="vas-detail-grid">' +
+        '<div class="vas-detail-kpi"><span>기준가 / 현재가</span><strong>' + esc(priceTxt) + '</strong></div>' +
+        '<div class="vas-detail-kpi"><span>' + (it.isUs ? '상장 거래소' : '시가총액') + '</span><strong>' + esc(it.isUs ? it.exch : fmtCapEok(it.capEok)) + '</strong></div>' +
+        '<div class="vas-detail-kpi"><span>' + (it.isUs ? '유형' : '전일 거래량') + '</span><strong>' + esc(it.isUs ? (it.isEtf ? '미국 ETF' : '미국 주식') : fmtVol(it.vol)) + '</strong></div>' +
+        '<div class="vas-detail-kpi"><span>' + (it.isUs ? '통화' : '연간 매출 / 영업이익') + '</span><strong>' + esc(it.isUs ? 'USD ($)' : (it.salesEok > 0 ? (fmtCapEok(it.salesEok) + ' / ' + fmtCapEok(it.opEok)) : 'ETF·금융')) + '</strong></div>' +
+      '</div>' +
+      '<div class="vas-detail-links">' +
+        '<a class="vas-ext-link" href="' + dartUrl + '" target="_blank" rel="noopener noreferrer">' + (it.isUs ? 'Yahoo Finance 시세 ↗' : '금융감독원 DART 전자공시 ↗') + '</a>' +
+        '<a class="vas-ext-link" href="' + krxUrl + '" target="_blank" rel="noopener noreferrer">' + (it.isUs ? 'Google Finance 차트 ↗' : 'Yahoo Finance 글로벌 차트 ↗') + '</a>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderTableOnly() {
+    var root = state.mountEl;
+    if (!root) return;
+    var tbody = root.querySelector('#vas-tbody');
+    var matchEl = root.querySelector('#vas-match-pill');
+    var pgInfo = root.querySelector('#vas-pg-info');
+    var prevBtn = root.querySelector('#vas-pg-prev');
+    var nextBtn = root.querySelector('#vas-pg-next');
+    var detailMount = root.querySelector('#vas-detail-mount');
+    if (!tbody) return;
+
+    var isUsTab = (state.tab === 'us_all' || state.tab === 'us_stock' || state.tab === 'us_etf');
+    if ((isUsTab && state.loadingUs) || (!isUsTab && state.loadingKr)) {
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:28px;color:#6b7684;font-weight:700;">공식 전종목 마스터 데이터를 불러오는 중입니다...</td></tr>';
+      return;
+    }
+
+    var filtered = getFiltered();
+    var total = filtered.length;
+    var totalPages = Math.max(1, Math.ceil(total / state.pageSize));
+    if (state.page > totalPages) state.page = totalPages;
+    var start = (state.page - 1) * state.pageSize;
+    var slice = filtered.slice(start, start + state.pageSize);
+
+    if (matchEl) matchEl.textContent = '검색 결과 ' + total.toLocaleString('ko-KR') + '종목';
+    if (pgInfo) pgInfo.textContent = state.page + ' / ' + totalPages.toLocaleString('ko-KR') + ' 페이지 (총 ' + total.toLocaleString('ko-KR') + '건)';
+    if (prevBtn) prevBtn.disabled = state.page <= 1;
+    if (nextBtn) nextBtn.disabled = state.page >= totalPages;
+
+    if (!slice.length) {
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:28px;color:#6b7684;font-weight:700;">일치하는 종목이 없습니다. 종목명·초성·티커(예: 삼성, 에코프로, 알테오젠, NVDA, VOO)로 검색해보세요.</td></tr>';
+    } else {
+      tbody.innerHTML = slice.map(function (it, idx) {
+        var priceTxt = it.isUs
+          ? ('$' + Number(it.price).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }))
+          : (Math.round(it.price).toLocaleString('ko-KR') + '원');
+        var chgHtml = it.chgPct != null
+          ? ('<span class="vas-chg ' + (it.chgPct >= 0 ? 'up' : 'dn') + '">' + (it.chgPct >= 0 ? '+' : '') + it.chgPct.toFixed(2) + '%</span>')
+          : '<span class="vas-chg na">기준가</span>';
+        var capCol = it.isUs ? esc(it.exch) : esc(fmtCapEok(it.capEok));
+        var volCol = it.isUs ? (it.isEtf ? 'ETF' : '주식') : esc(fmtVol(it.vol));
+        return '<tr>' +
+          '<td>' +
+            '<div class="vas-nm-cell">' +
+              '<span class="vas-nm-main">' + esc(it.name) + '</span>' +
+              '<span class="vas-nm-sub"><span class="vas-mkt-badge ' + badgeClass(it) + '">' + esc(it.mkt) + '</span><span>' + esc(it.code) + '</span>' + (it.enName ? '<span>· ' + esc(it.enName.slice(0, 26)) + '</span>' : '') + '</span>' +
+            '</div>' +
+          '</td>' +
+          '<td class="r"><span class="vas-pr">' + esc(priceTxt) + '</span>' + chgHtml + '</td>' +
+          '<td class="r vas-hide-sm" style="font-weight:700;color:#333d4b;">' + capCol + '</td>' +
+          '<td class="r vas-hide-sm" style="color:#6b7684;">' + volCol + '</td>' +
+          '<td class="r">' +
+            '<div class="vas-acts">' +
+              '<button type="button" class="vas-btn-sim" data-vas-sim="' + idx + '">예상수익</button>' +
+              '<button type="button" class="vas-btn-info" data-vas-info="' + idx + '">상세</button>' +
+            '</div>' +
+          '</td>' +
+        '</tr>';
+      }).join('');
+
+      tbody.querySelectorAll('[data-vas-sim]').forEach(function (btn) {
+        btn.onclick = function () {
+          var item = slice[Number(btn.dataset.vasSim)];
+          if (item) sendToSimulator(item);
+        };
+      });
+      tbody.querySelectorAll('[data-vas-info]').forEach(function (btn) {
+        btn.onclick = function () {
+          var item = slice[Number(btn.dataset.vasInfo)];
+          if (item) {
+            state.selectedItem = item;
+            renderTableOnly();
+            var db = root.querySelector('#vas-detail-box');
+            if (db) db.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        };
+      });
+    }
+
+    if (detailMount) {
+      detailMount.innerHTML = renderDetailHtml();
+      var dSim = detailMount.querySelector('#vas-detail-sim');
+      if (dSim) dSim.onclick = function () { if (state.selectedItem) sendToSimulator(state.selectedItem); };
+      var dClose = detailMount.querySelector('#vas-detail-close');
+      if (dClose) dClose.onclick = function () { state.selectedItem = null; renderTableOnly(); };
+    }
+  }
+
+  function renderShell() {
+    var root = state.mountEl;
+    if (!root) return;
+    var c = (state.meta && state.meta.counts) || {};
+    var grand = c.grand_total ? Number(c.grand_total).toLocaleString('ko-KR') : '16,400+';
+    var upd = (state.meta && state.meta.updated_at) || '실시간 동기화';
+
+    var tabs = [
+      { key: 'all_kr', label: '국내 전체', cnt: c.kr_total },
+      { key: 'kospi', label: '코스피', cnt: c.kospi },
+      { key: 'kosdaq', label: '코스닥', cnt: c.kosdaq },
+      { key: 'kr_etf', label: '국내 ETF', cnt: c.kr_etf },
+      { key: 'kr_reit', label: '리츠·ETN', cnt: c.kr_reit_etn },
+      { key: 'us_all', label: '미국 전체', cnt: c.us_total },
+      { key: 'us_stock', label: '미국 주식', cnt: c.us_stock },
+      { key: 'us_etf', label: '미국 ETF', cnt: c.us_etf }
+    ];
+
+    root.innerHTML =
+      '<section class="vas-wrap" aria-label="국내·미국 전종목 탐색 보드">' +
+        '<div class="vas-head">' +
+          '<div>' +
+            '<span class="vas-kicker">공식 거래소 마스터 전수 수록 · ' + esc(grand) + '종목</span>' +
+            '<h3 class="vas-title">국내·미국 전체 상장 종목 · ETF 통합 탐색</h3>' +
+            '<p class="vas-sub">코스피·코스닥·국내ETF·나스닥·뉴욕·아멕스 전종목을 0.01초 만에 검색하고, 클릭 1번으로 위 예상수익 시뮬레이터에 바로 계산할 수 있습니다.</p>' +
+          '</div>' +
+          '<div class="vas-updated">기준: ' + esc(upd) + '</div>' +
+        '</div>' +
+
+        '<div class="vas-toolbar">' +
+          '<div class="vas-tabs" role="tablist">' +
+            tabs.map(function (t) {
+              var cntTxt = t.cnt ? '<span class="vas-tab-cnt">' + Number(t.cnt).toLocaleString('ko-KR') + '</span>' : '';
+              return '<button type="button" class="vas-tab' + (state.tab === t.key ? ' is-on' : '') + '" data-vas-tab="' + t.key + '">' + esc(t.label) + cntTxt + '</button>';
+            }).join('') +
+          '</div>' +
+        '</div>' +
+
+        '<div class="vas-search-row">' +
+          '<div class="vas-search-box">' +
+            '<input type="search" id="vas-search-inp" class="vas-search-inp" placeholder="종목명 · 초성 · 코드 · 티커 검색 (예: 삼성, 에코프로, 알테오젠, 005930, NVDA, 테슬라, VOO)" value="' + esc(state.query) + '" autocomplete="off" />' +
+            '<button type="button" class="vas-search-clear" id="vas-search-clear" aria-label="검색어 지우기" style="display:' + (state.query ? 'inline-flex' : 'none') + '">×</button>' +
+          '</div>' +
+          '<select id="vas-sort-sel" class="vas-sort" aria-label="정렬 기준">' +
+            '<option value="cap"' + (state.sort === 'cap' ? ' selected' : '') + '>시가총액 · 대표순</option>' +
+            '<option value="vol"' + (state.sort === 'vol' ? ' selected' : '') + '>거래량 많은순</option>' +
+            '<option value="price"' + (state.sort === 'price' ? ' selected' : '') + '>주가 높은순</option>' +
+            '<option value="name"' + (state.sort === 'name' ? ' selected' : '') + '>종목명 가나다순</option>' +
+          '</select>' +
+          '<div class="vas-match-pill" id="vas-match-pill">불러오는 중...</div>' +
+        '</div>' +
+
+        '<div id="vas-detail-mount"></div>' +
+
+        '<div class="vas-table-wrap">' +
+          '<table class="vas-table">' +
+            '<thead><tr>' +
+              '<th>종목명 · 코드</th>' +
+              '<th class="r">기준가 / 현재가</th>' +
+              '<th class="r vas-hide-sm">시가총액 · 거래소</th>' +
+              '<th class="r vas-hide-sm">거래량 · 유형</th>' +
+              '<th class="r">시뮬레이터 · 상세</th>' +
+            '</tr></thead>' +
+            '<tbody id="vas-tbody"></tbody>' +
+          '</table>' +
+        '</div>' +
+
+        '<div class="vas-pager">' +
+          '<div class="vas-pg-info" id="vas-pg-info"></div>' +
+          '<div class="vas-pg-btns">' +
+            '<button type="button" class="vas-pg-btn" id="vas-pg-prev">← 이전</button>' +
+            '<button type="button" class="vas-pg-btn" id="vas-pg-next">다음 →</button>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="vas-disc">※ 본 전종목 보드는 공식 거래소·Open-API 공개 마스터(KOSPI·KOSDAQ·NASDAQ·NYSE·AMEX) 기준가 및 공개 시세를 정리한 참고 정보이며, 특정 종목의 매수·매도 권유나 수익 보장이 아닙니다.</div>' +
+      '</section>';
+
+    root.querySelectorAll('[data-vas-tab]').forEach(function (b) {
+      b.onclick = function () {
+        state.tab = b.dataset.vasTab;
+        state.page = 1;
+        root.querySelectorAll('[data-vas-tab]').forEach(function (x) {
+          x.classList.toggle('is-on', x.dataset.vasTab === state.tab);
+        });
+        if (state.tab.indexOf('us_') === 0) {
+          ensureUs().then(renderTableOnly);
+        } else {
+          ensureKr().then(renderTableOnly);
+        }
+      };
+    });
+
+    var inp = root.querySelector('#vas-search-inp');
+    var clr = root.querySelector('#vas-search-clear');
+    var debounceTimer = null;
+    if (inp) {
+      inp.oninput = function () {
+        state.query = inp.value || '';
+        state.page = 1;
+        if (clr) clr.style.display = state.query ? 'inline-flex' : 'none';
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(function () {
+          // 영문 또는 국내 전체 검색 시 미국 종목도 함께 로드해 한·미 통합 검색 지원
+          if (state.query.trim().length >= 2 && !state.usRows && !state.loadingUs) {
+            ensureUs();
+          }
+          renderTableOnly();
+        }, 120);
+      };
+    }
+    if (clr) {
+      clr.onclick = function () {
+        state.query = '';
+        state.page = 1;
+        if (inp) inp.value = '';
+        clr.style.display = 'none';
+        renderTableOnly();
+      };
+    }
+
+    var sortSel = root.querySelector('#vas-sort-sel');
+    if (sortSel) {
+      sortSel.onchange = function () {
+        state.sort = sortSel.value || 'cap';
+        state.page = 1;
+        renderTableOnly();
+      };
+    }
+    var prevBtn = root.querySelector('#vas-pg-prev');
+    if (prevBtn) {
+      prevBtn.onclick = function () {
+        if (state.page > 1) { state.page--; renderTableOnly(); }
+      };
+    }
+    var nextBtn = root.querySelector('#vas-pg-next');
+    if (nextBtn) {
+      nextBtn.onclick = function () {
+        state.page++;
+        renderTableOnly();
+      };
+    }
+
+    renderTableOnly();
+  }
+
+  function setMarketTab(tabKey) {
+    state.tab = tabKey || 'all_kr';
+    state.page = 1;
+    if (state.mountEl) {
+      state.mountEl.querySelectorAll('[data-vas-tab]').forEach(function (x) {
+        x.classList.toggle('is-on', x.dataset.vasTab === state.tab);
+      });
+    }
+    if (state.tab.indexOf('us_') === 0) {
+      ensureUs().then(renderTableOnly);
+    } else {
+      ensureKr().then(renderTableOnly);
+    }
+  }
+
+  function mount(target) {
+    var el = typeof target === 'string' ? document.getElementById(target) : target;
+    if (!el) return;
+    state.mountEl = el;
+    ensureMeta().then(function () {
+      renderShell();
+      ensureKr().then(renderTableOnly);
+    });
+  }
+
+  window.ValusAllStocks = {
+    mount: mount,
+    setMarketTab: setMarketTab,
+    search: function (q) {
+      state.query = String(q || '');
+      state.page = 1;
+      if (state.mountEl) {
+        var inp = state.mountEl.querySelector('#vas-search-inp');
+        if (inp) inp.value = state.query;
+      }
+      Promise.all([ensureKr(), ensureUs()]).then(renderTableOnly);
+    }
+  };
+
+  window.addEventListener('DOMContentLoaded', function () {
+    var autoEl = document.getElementById('valus-all-stocks-mount');
+    if (autoEl) mount(autoEl);
+  });
+})();

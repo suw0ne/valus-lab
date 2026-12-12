@@ -1,6 +1,6 @@
 {
   "schema": "valus-pro-catalog-v3",
-  "updated_at": "2026-12-12 17:11 KST",
+  "updated_at": "2026-12-12 17:19 KST",
   "cycle": "2026-12",
   "stats": {
     "total_reports": 7,
@@ -2778,7 +2778,7 @@
     ]
   },
   "synthesis_meta": {
-    "updated_at": "2026-12-12 17:11 KST",
+    "updated_at": "2026-12-12 17:19 KST",
     "molit_mode": "live_molit_public_csv",
     "data_basis": "공식 고시·인근 공고 기준 참고 범위",
     "briefings_indexed": 59,

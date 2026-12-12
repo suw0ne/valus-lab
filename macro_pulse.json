@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-12 17:11 KST",
+  "updated_at": "2026-12-12 17:19 KST",
   "disclaimer": "본 경제·거시 브리핑은 미 연준(FRED)·공개 환율 피드와 보도 헤드라인 기반의 객관적 시나리오 정리이며, 특정 부동산·가상자산·주식·통화·금융상품의 매수·매도 권유가 아닙니다.",
   "snapshots": {
     "usd_krw": 1325.5,
     "jpy100_krw": 821.6,
     "eur_krw": 1430.6,
-    "btc_usd": 47491,
-    "btc_krw": 62941287,
-    "btc_change_24h": 2.42,
+    "btc_usd": 47427,
+    "btc_krw": 62855634,
+    "btc_change_24h": 2.46,
     "us_10y": 4.93,
     "us_10y_date": "2026-12-10",
     "fed_funds": 3.88,
@@ -24,7 +24,7 @@
     "btc_fng": 7
   },
   "money_flow": {
-    "updated_at": "2026-12-12 17:11 KST",
+    "updated_at": "2026-12-12 17:19 KST",
     "regime_label": "유동성 확장 × 고금리 선별 유입",
     "regime_summary": "미국 M2 통화량은 늘고 있지만(+5.89%), 미 국채 10년물(4.93%) 부담 때문에 자금이 무차별 위험자산 대신 채권·달러 파킹·원화 강세 수급·핵심 실물로 깐깐하게 쏠리는 국면입니다.",
     "top_inflow": "채권·현금·달러 파킹",
@@ -115,7 +115,7 @@
     "disclaimer": "미 연준(FRED)·Open ER-API·Alternative.me 공식 수치를 조합한 객관적 자금 흐름 참고 지표이며, 특정 자산 매매 권유가 아닙니다."
   },
   "kr_realestate_transmission": {
-    "updated_at": "2026-12-12 17:11 KST",
+    "updated_at": "2026-12-12 17:19 KST",
     "source_label": "미 연준(FRED) 공식 통계 · Open ER-API 실시간 동기화",
     "summary_line": "실시간 글로벌 지표(미 10Y 국채 4.93% · 연준 금리 3.88% · 미 M2 +5.9% YoY · 원/달러 1,325.5원) 기준: 장기 국채금리 부담이 커 무리한 영끌보다 스트레스 DSR 방어와 실수요 안전마진 검증이 우선되는 국면입니다.",
     "cards": [
@@ -158,7 +158,7 @@
     ]
   },
   "kr_equity_visual": {
-    "updated_at": "2026-12-12 17:11 KST",
+    "updated_at": "2026-12-12 17:19 KST",
     "source_label": "미 세인트루이스 연준(FRED: DEXKOUS · DGS10 · FEDFUNDS) · KRX 업종 참고",
     "fx_regime": "환율 안정 구간 (외국인 수급 우호)",
     "fx_tone": "good",
@@ -391,7 +391,7 @@
     "disclaimer": "공식 거시 통계 및 업종 평균 참고 지표이며 특정 종목의 매수·매도 추천이나 목표주가 제시가 아닙니다."
   },
   "us_equity_visual": {
-    "updated_at": "2026-12-12 17:11 KST",
+    "updated_at": "2026-12-12 17:19 KST",
     "source_label": "미 세인트루이스 연준(FRED: DGS10 · FEDFUNDS · M2SL · CPIAUCSL · T10Y2Y)",
     "rate_regime": "고금리 할인율 경계 구간",
     "rate_tone": "warn",
@@ -708,7 +708,7 @@
     "disclaimer": "미 연준(FRED) 공식 거시 통계 기반 시각 자료이며 특정 미국 주식·ETF의 매수·매도 추천이 아닙니다."
   },
   "btc_visual": {
-    "updated_at": "2026-12-12 17:11 KST",
+    "updated_at": "2026-12-12 17:19 KST",
     "fng_value": 7,
     "fng_date": "2026-12-12",
     "fng_label": "극단적 공포 · 과매도 경계",
@@ -966,7 +966,7 @@
     "disclaimer": "공개 시장 심리·유동성 통계 기반 시각 자료이며 특정 디지털자산의 매수·매도 권유가 아닌 객관 참고 자료입니다."
   },
   "fx_visual": {
-    "updated_at": "2026-12-12 17:11 KST",
+    "updated_at": "2026-12-12 17:19 KST",
     "source_label": "미 세인트루이스 연준(FRED: DEXKOUS · DEXJPUS · DGS10 · FEDFUNDS) · Open ER-API",
     "usd_krw": 1325.5,
     "jpy100_krw": 821.6,
@@ -1289,13 +1289,13 @@
           "date": "2026.12.12"
         },
         {
-          "headline": "“비트코인 3만달러 초반 하락도 가능”…장기적으로는 ‘낙관 전망’",
-          "source": "KBS 뉴스",
+          "headline": "\"골드만삭스의 비트코인 ETF 철회는 유사 상품 운용사 인수 때문\"",
+          "source": "블루밍비트",
           "date": "2026.12.12"
         },
         {
-          "headline": "비트코인, 사상 첫 10주 연속 하락 위기…이번주말 고비",
-          "source": "지디넷코리아",
+          "headline": "“비트코인 3만달러 초반 하락도 가능”…장기적으로는 ‘낙관 전망’",
+          "source": "KBS 뉴스",
           "date": "2026.12.12"
         }
       ]

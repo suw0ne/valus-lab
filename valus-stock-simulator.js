@@ -43,7 +43,8 @@
     accountType: 'general', // 'general' | 'isa'
     reinvestDiv: true,
     fxUsdKrw: 1325.5,
-    quotes: {}
+    quotes: {},
+    customItem: null
   };
 
   function esc(v) {
@@ -98,10 +99,14 @@
   }
 
   function getSelectedItem() {
+    if (state.customItem && state.selectedId === state.customItem.id) return state.customItem;
     return ITEMS.find(function (x) { return x.id === state.selectedId; }) || ITEMS[4];
   }
 
   function getLiveQuote(item) {
+    if (state.customItem && item && item.id === state.customItem.id) {
+      return { price: Number(item.defaultPrice) || 0, chg: item.chgPct != null ? Number(item.chgPct) : null };
+    }
     var q = state.quotes && state.quotes[item.id] ? state.quotes[item.id] : null;
     var price = q && q.price != null ? Number(q.price) : item.defaultPrice;
     var chg = q && q.chg_pct != null ? Number(q.chg_pct) : null;
@@ -388,6 +393,7 @@
 
     mountEl.querySelectorAll('[data-vss-grp]').forEach(function (b) {
       b.onclick = function () {
+        state.customItem = null;
         state.group = b.dataset.vssGrp;
         var first = ITEMS.find(function (x) { return x.group === state.group; });
         if (first) {
@@ -403,6 +409,7 @@
       b.onclick = function () {
         var found = ITEMS.find(function (x) { return x.id === b.dataset.vssId; });
         if (found) {
+          state.customItem = null;
           state.selectedId = found.id;
           state.annualReturnPct = found.baseCagr;
           saveState();
@@ -474,9 +481,12 @@
       .catch(function () {});
   }
 
+  var _vssMountedEl = null;
+
   function mount(containerEl) {
     var el = typeof containerEl === 'string' ? document.getElementById(containerEl) : containerEl;
     if (!el) return;
+    _vssMountedEl = el;
     loadSaved();
     render(el);
     syncLiveQuotes(el);
@@ -489,7 +499,34 @@
     });
   }
 
-  window.ValusStockSimulator = { mount: mount };
+  function loadCustomStock(spec) {
+    if (!spec || !spec.ticker) return;
+    var mkt = spec.market === 'US' ? 'US' : 'KR';
+    state.customItem = {
+      id: 'custom_' + String(spec.ticker),
+      group: mkt === 'US' ? 'us' : 'kr',
+      market: mkt,
+      name: String(spec.name || spec.ticker),
+      ticker: String(spec.ticker),
+      tag: String(spec.tag || mkt),
+      defaultPrice: Number(spec.price) || 0,
+      chgPct: spec.chgPct != null ? Number(spec.chgPct) : null,
+      divPct: isFinite(Number(spec.divPct)) ? Number(spec.divPct) : 1.5,
+      baseCagr: isFinite(Number(spec.baseCagr)) ? Number(spec.baseCagr) : 8.5,
+      note: String(spec.note || '')
+    };
+    state.group = state.customItem.group;
+    state.selectedId = state.customItem.id;
+    state.annualReturnPct = state.customItem.baseCagr;
+    var el = _vssMountedEl || document.getElementById('valus-stock-sim-mount');
+    if (el) {
+      el.hidden = false;
+      render(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  window.ValusStockSimulator = { mount: mount, loadCustomStock: loadCustomStock };
 
   window.addEventListener('DOMContentLoaded', function () {
     var autoEl = document.getElementById('valus-stock-sim-mount');

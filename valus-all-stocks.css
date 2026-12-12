@@ -1,0 +1,402 @@
+/* ==========================================================================
+   VALUS LAB v84.0 — 국내·미국 16,456 전종목 초고속 탐색기 (.vas-*)
+   - 네이버증권·토스증권 스타일 전종목 통합 보드 + 0.01초 검색 + 시뮬레이터 1클릭 연동
+   ========================================================================== */
+#valus-all-stocks-mount { scroll-margin-top: 118px; }
+
+.vas-wrap {
+  margin-top: 18px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  font-family: inherit;
+  color: #191f28;
+  box-sizing: border-box;
+}
+.vas-wrap *, .vas-wrap *::before, .vas-wrap *::after { box-sizing: border-box; }
+
+.vas-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.vas-kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #1d4ed8;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+.vas-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  color: #111827;
+}
+.vas-sub {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  color: #4e5968;
+  line-height: 1.45;
+}
+.vas-updated {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #6b7684;
+  background: #f8fafc;
+  border: 1px solid #e5e8eb;
+  padding: 6px 10px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+.vas-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.vas-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.vas-tab {
+  appearance: none;
+  border: 1px solid #e5e8eb;
+  background: #f8fafc;
+  color: #333d4b;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 7px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+.vas-tab:hover { background: #eef2f6; }
+.vas-tab.is-on {
+  background: #111827;
+  color: #ffffff;
+  border-color: #111827;
+}
+.vas-tab-cnt {
+  opacity: 0.78;
+  font-weight: 700;
+  margin-left: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.vas-search-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.vas-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.vas-search-inp {
+  width: 100%;
+  height: 40px;
+  padding: 0 36px 0 14px;
+  border: 1.5px solid #d1d6db;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #191f28;
+  background: #ffffff;
+  outline: none;
+}
+.vas-search-inp:focus {
+  border-color: #3182f6;
+  box-shadow: 0 0 0 3px rgba(49, 130, 246, 0.14);
+}
+.vas-search-clear {
+  position: absolute;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 999px;
+  background: #e5e8eb;
+  color: #4e5968;
+  font-size: 0.8rem;
+  font-weight: 900;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.vas-sort {
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #d1d6db;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #191f28;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.vas-match-pill {
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: 12px;
+  background: #f2f4f6;
+  color: #333d4b;
+  font-size: 0.78rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.vas-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #eef0f3;
+  border-radius: 14px;
+}
+.vas-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+.vas-table thead th {
+  background: #f8fafc;
+  color: #4e5968;
+  font-size: 0.73rem;
+  font-weight: 800;
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid #e5e8eb;
+  white-space: nowrap;
+}
+.vas-table thead th.r,
+.vas-table tbody td.r { text-align: right; }
+.vas-table tbody tr {
+  border-bottom: 1px solid #f2f4f6;
+  transition: background-color 0.1s ease;
+}
+.vas-table tbody tr:hover { background: #f8fbff; }
+.vas-table tbody td {
+  padding: 10px 12px;
+  vertical-align: middle;
+}
+
+.vas-nm-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 150px;
+}
+.vas-nm-main {
+  font-weight: 800;
+  color: #111827;
+  font-size: 0.85rem;
+  line-height: 1.25;
+}
+.vas-nm-sub {
+  font-size: 0.71rem;
+  color: #6b7684;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.vas-mkt-badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: #eef2ff;
+  color: #3730a3;
+}
+.vas-mkt-badge.kosdaq { background: #ecfdf5; color: #047857; }
+.vas-mkt-badge.etf { background: #eff6ff; color: #1d4ed8; }
+.vas-mkt-badge.us { background: #fef3c7; color: #b45309; }
+.vas-mkt-badge.reit { background: #f3e8ff; color: #6d28d9; }
+
+.vas-pr {
+  font-weight: 900;
+  color: #111827;
+  font-size: 0.86rem;
+  white-space: nowrap;
+}
+.vas-chg {
+  display: block;
+  font-size: 0.71rem;
+  font-weight: 800;
+  margin-top: 1px;
+}
+.vas-chg.up { color: #dc2626; }
+.vas-chg.dn { color: #2563eb; }
+.vas-chg.na { color: #8b95a1; font-weight: 600; }
+
+.vas-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.vas-btn-sim {
+  appearance: none;
+  border: none;
+  background: #3182f6;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.73rem;
+  font-weight: 800;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.vas-btn-sim:hover { background: #1b64da; }
+.vas-btn-info {
+  appearance: none;
+  border: 1px solid #d1d6db;
+  background: #ffffff;
+  color: #333d4b;
+  font-family: inherit;
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 5px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.vas-btn-info:hover { background: #f2f4f6; }
+
+.vas-detail-box {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1.5px solid #bfdbfe;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.vas-detail-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.vas-detail-title {
+  font-size: 0.96rem;
+  font-weight: 900;
+  color: #111827;
+}
+.vas-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.vas-detail-kpi {
+  background: #ffffff;
+  border: 1px solid #e5e8eb;
+  border-radius: 10px;
+  padding: 9px 11px;
+}
+.vas-detail-kpi span {
+  display: block;
+  font-size: 0.7rem;
+  color: #6b7684;
+  font-weight: 700;
+}
+.vas-detail-kpi strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.88rem;
+  font-weight: 900;
+  color: #111827;
+  font-variant-numeric: tabular-nums;
+}
+.vas-detail-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.vas-ext-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #d1d6db;
+  background: #ffffff;
+  color: #1d4ed8;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+.vas-ext-link:hover { background: #eff6ff; }
+
+.vas-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.vas-pg-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.vas-pg-btn {
+  appearance: none;
+  border: 1px solid #d1d6db;
+  background: #ffffff;
+  color: #191f28;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 7px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.vas-pg-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.vas-pg-info {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #4e5968;
+  font-variant-numeric: tabular-nums;
+}
+.vas-disc {
+  margin-top: 10px;
+  font-size: 0.71rem;
+  color: #6b7684;
+  line-height: 1.45;
+}
+
+@media (max-width: 760px) {
+  .vas-wrap { padding: 14px; border-radius: 16px; }
+  .vas-search-row { grid-template-columns: 1fr 1fr; }
+  .vas-search-box { grid-column: 1 / -1; }
+  .vas-detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vas-hide-sm { display: none; }
+}

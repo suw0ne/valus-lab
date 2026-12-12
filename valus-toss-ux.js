@@ -426,8 +426,8 @@
 
         '<section class="vtoss-panel vtoss-panel-fin" aria-label="대표 자산 실시간 시세">' +
           '<div class="vtoss-panel-head">' +
-            '<h2 class="vtoss-panel-title"><span class="vtoss-title-dot blue"></span>주식 · ETF · 코인 실시간 시세</h2>' +
-            '<button type="button" class="vtoss-more-btn" data-act="kr">전체 종목 ›</button>' +
+            '<h2 class="vtoss-panel-title"><span class="vtoss-title-dot blue"></span>주식 · ETF · 코인 (전종목 16,456)</h2>' +
+            '<button type="button" class="vtoss-more-btn" id="vtoss-open-allstocks">전종목 보기 ›</button>' +
           '</div>' +
           '<div class="vtoss-rows">' +
             marketRows.map(function (mr) {
@@ -512,6 +512,20 @@
     }
 
     host.querySelector('#vtoss-wizard-open').onclick = openWizard;
+    var allStocksBtn = host.querySelector('#vtoss-open-allstocks');
+    if (allStocksBtn) {
+      allStocksBtn.onclick = function () {
+        if (typeof window.jumpToCategory === 'function') window.jumpToCategory('kr');
+        if (typeof window.renderValusSubnav === 'function') window.renderValusSubnav('kr', 'allstocks');
+        setTimeout(function () {
+          var elAll = document.getElementById('valus-all-stocks-mount');
+          if (elAll) {
+            elAll.hidden = false;
+            elAll.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 220);
+      };
+    }
     var stockSimBtn = host.querySelector('#vtoss-open-stocksim');
     if (stockSimBtn) {
       stockSimBtn.onclick = function () {
