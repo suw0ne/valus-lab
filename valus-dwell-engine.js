@@ -1,7 +1,8 @@
 /**
- * VALUS LAB v93.0 — 체류시간 극대화 엔진 (valus-dwell-engine.js)
- * - 10초 참여형 경제·부동산 밸런스 투표 5문항 슬라이드 + 실데이터 해설 + 계산기 1클릭 연결
- * - 자이가르닉(Zeigarnik) 5단계 내 자산 의사결정 여정 프로그레스 바 (100% 브라우저 로컬 자동 추적)
+ * VALUS LAB v96.0 — 체류시간 극대화 2-모드 참여 스튜디오 (valus-dwell-engine.js)
+ * - 모드 1: 10초 밸런스 투표 5문항 → 완료 시 개인 맞춤 재테크·주거 성향 리포트 & 1클릭 공유 복사
+ * - 모드 2: 10초 내 목표자산 역산기 (1억·3억·5억·10억까지 예금 vs 적립 투자 도달 연수 즉시 비교)
+ * - 우측: 자이가르닉(Zeigarnik) 5단계 내 자산 의사결정 여정 프로그레스 바 + 30초 재무검진 직통 연동
  * - 0원 · 개인정보 서버 전송 0바이트 · 특정 종목/매물 매수 권유 0%
  */
 (function () {
@@ -11,6 +12,7 @@
 
   var POLL_KEY = 'valus_vde_polls_v1';
   var JOURNEY_KEY = 'valus_journey_progress_v1';
+  var GOAL_KEY = 'valus_vde_goal_v1';
 
   var POLLS = [
     {
@@ -45,14 +47,14 @@
         { k: 'a', label: '52주 저점 근처로 많이 내려온 한국 증시·배당주', base: 34 },
         { k: 'b', label: '꾸준히 우상향하는 미국 S&P500·나스닥 ETF', base: 66 }
       ],
-      insight: '현재 한국 증시 온도는 17°(많이 싸진 편), 미국 증시는 45°(보통)예요. 한쪽 몰빵보다 ISA 절세 계좌를 활용해 5년·10년 뒤 예상 수익을 미리 시뮬레이션해 보세요.',
+      insight: '현재 한국 증시 온도는 낮아진 편, 미국 증시는 보통 수준이에요. 한쪽 몰빵보다 ISA 절세 계좌를 활용해 5년·10년 뒤 예상 금액을 미리 시뮬레이션해 보세요.',
       ctaLabel: '전종목 1.6만 · 예상수익 계산 →',
       ctaAct: 'kr'
     },
     {
       id: 'p4_btc_fear',
       cat: '₿ 비트코인 · 현금 비중',
-      q: '비트코인 시장 심리가 극단 공포(7점)까지 식었을 때 내 선택은?',
+      q: '비트코인 시장 심리가 극단 공포 구간까지 식었을 때 내 선택은?',
       opts: [
         { k: 'a', label: '변동성이 무서워 현금·파킹통장으로 지킨다', base: 58 },
         { k: 'b', label: '여유돈 소액만 매달 나눠 적립식(DCA)으로 모은다', base: 42 }
@@ -84,9 +86,13 @@
   ];
 
   var state = {
+    mode: 'poll', // poll | goal
     pollIdx: 0,
+    showPersona: false,
+    copied: false,
     votes: {},
-    doneMap: {}
+    doneMap: {},
+    goal: { targetUk: 3, currentMan: 5000, monthlyMan: 150 }
   };
 
   function esc(v) {
@@ -104,8 +110,20 @@
       var jRaw = localStorage.getItem(JOURNEY_KEY);
       if (jRaw) state.doneMap = JSON.parse(jRaw) || {};
     } catch (e) {}
+    try {
+      var gRaw = localStorage.getItem(GOAL_KEY);
+      if (gRaw) {
+        var gObj = JSON.parse(gRaw);
+        if (gObj && Number(gObj.targetUk) > 0) {
+          state.goal = {
+            targetUk: Number(gObj.targetUk) || 3,
+            currentMan: Math.max(0, Number(gObj.currentMan) || 0),
+            monthlyMan: Math.max(20, Number(gObj.monthlyMan) || 150)
+          };
+        }
+      }
+    } catch (e) {}
 
-    // 실제 포트폴리오·관심단지 저장 이력이 있으면 자동 완료 연동
     try {
       var pf = JSON.parse(localStorage.getItem('valus_networth_portfolio_v1') || '[]');
       if (Array.isArray(pf) && pf.length > 0) state.doneMap.portfolio = true;
@@ -118,22 +136,182 @@
     try { localStorage.setItem(POLL_KEY, JSON.stringify(state.votes)); } catch (e) {}
   }
 
+  function saveGoal() {
+    try { localStorage.setItem(GOAL_KEY, JSON.stringify(state.goal)); } catch (e) {}
+  }
+
   function markJourneyDone(stepId) {
     if (!stepId) return;
     state.doneMap[stepId] = true;
     try { localStorage.setItem(JOURNEY_KEY, JSON.stringify(state.doneMap)); } catch (e) {}
   }
 
-  function renderInto(host) {
-    if (!host) return;
-    loadLocal();
+  function countAnswered() {
+    return POLLS.filter(function (p) { return !!state.votes[p.id]; }).length;
+  }
+
+  function computePersona() {
+    var v = state.votes;
+    var reFocus = (v.p1_buy_vs_rent === 'a');
+    var aggLoan = (v.p2_budget_limit === 'b');
+    var usBias = (v.p3_kr_vs_us === 'b');
+    var riskOn = (v.p4_btc_fear === 'b');
+
+    if (reFocus && aggLoan) {
+      return {
+        badge: '🚀 상급지 레버리지 설계형',
+        name: '입지와 갈아타기 속도를 중시하는 실전형',
+        desc: '주거 안정과 입지 우위를 동시에 노리는 성향이에요. 금리 변동에 흔들리지 않도록 DSR 원리금 상한선과 부대비용(취득세·복비)을 먼저 숫자로 고정해 두면 훨씬 안전해요.',
+        tips: [
+          '1단계: 내 연봉·현금으로 2026 스트레스 DSR 통과 상한가와 남는 생활비 확인',
+          '2단계: 관심 상급지 2곳의 최근 1년 실거래가와 전세가율을 1:1로 겹쳐 비교'
+        ],
+        ctaLabel: '내 예산 살 집 역산하기 →',
+        ctaHref: './budget-finder.html'
+      };
+    }
+    if (reFocus && !aggLoan) {
+      return {
+        badge: '🛡️ 안전 실수요 밸런스형',
+        name: '생활비 여유를 지키며 내 집을 준비하는 균형형',
+        desc: '무리한 영끌보다 매달 남는 현금흐름과 실거주 만족도를 균형 있게 설계하는 성향이에요. 급매·청약·입주물량을 비교해 안전마진이 확실한 구간을 노리기 좋아요.',
+        tips: [
+          '1단계: 5년 기준 매수 vs 전·월세 총비용 손익분기(연 몇 % 상승) 먼저 확인',
+          '2단계: 2026 청약 가점(84점)과 입주물량 많은 지역 급매 리스트 점검'
+        ],
+        ctaLabel: '매수 vs 전월세 5년 승부 →',
+        ctaHref: './tradeup-vs-rent.html'
+      };
+    }
+    if (!reFocus && (usBias || riskOn)) {
+      return {
+        badge: '📈 글로벌 복리 적립형',
+        name: '현금흐름을 금융자산 복리로 굴리는 성장형',
+        desc: '집에 묶이는 기회비용을 줄이고 지수 ETF·배당·적립식 자산으로 순자산을 키우는 성향이에요. 절세 계좌(ISA·연금저축)와 주거비 총액을 함께 관리하면 10년 격차가 커져요.',
+        tips: [
+          '1단계: 월급·저축률·비상금 4대 건강 점수와 또래 순자산 상위 % 확인',
+          '2단계: 한/미 16,456종목·ETF 10년 복리 예상 금액 시뮬레이션'
+        ],
+        ctaLabel: '30초 월급·자산 건강검진 →',
+        ctaHref: './money-checkup.html'
+      };
+    }
+    return {
+      badge: '💎 현금 방어·기회포착형',
+      name: '변동성을 피하고 확실한 저평가 구간을 기다리는 신중형',
+      desc: '손실 방어와 현금 유동성을 가장 중시하는 성향이에요. 비상금과 파킹 자산을 지키면서도 시장 온도계가 식었을 때 바로 움직일 수 있게 기준선만 미리 잡아두세요.',
+      tips: [
+        '1단계: 부동산·주식·비트코인 3초 신호등으로 현재 과열/저평가 위치 점검',
+        '2단계: 30초 재무검진으로 1억·3억·5억 도달 시점과 절약 레버 확인'
+      ],
+      ctaLabel: '3초 시장 신호등 보기 →',
+      ctaHref: './decision-board.html'
+    };
+  }
+
+  function calcMonthsToTarget(currentMan, monthlyMan, targetMan, annualRate) {
+    if (currentMan >= targetMan) return 0;
+    var r = annualRate / 12;
+    var bal = currentMan;
+    for (var m = 1; m <= 600; m++) {
+      bal = bal * (1 + r) + monthlyMan;
+      if (bal >= targetMan) return m;
+    }
+    return 600;
+  }
+
+  function fmtYm(months) {
+    if (months <= 0) return '이미 달성!';
+    if (months >= 600) return '50년 이상';
+    var y = Math.floor(months / 12);
+    var m = months % 12;
+    if (y === 0) return m + '개월';
+    if (m === 0) return y + '년';
+    return y + '년 ' + m + '개월';
+  }
+
+  function fmtMan(man) {
+    var n = Math.round(Number(man) || 0);
+    if (n <= 0) return '0원';
+    var uk = Math.floor(n / 10000);
+    var rem = n % 10000;
+    if (uk > 0) return uk + '억' + (rem > 0 ? ' ' + rem.toLocaleString('ko-KR') + '만' : '');
+    return rem.toLocaleString('ko-KR') + '만 원';
+  }
+
+  function renderLeftBody() {
+    if (state.mode === 'goal') {
+      var g = state.goal;
+      var targetMan = g.targetUk * 10000;
+      var mSafe = calcMonthsToTarget(g.currentMan, g.monthlyMan, targetMan, 0.03);
+      var mInv = calcMonthsToTarget(g.currentMan, g.monthlyMan, targetMan, 0.07);
+      var savedMonths = Math.max(0, mSafe - mInv);
+      var nowY = new Date().getFullYear();
+      var yrSafe = mSafe <= 0 ? '달성 완료' : ((nowY + Math.ceil(mSafe / 12)) + '년 예상');
+      var yrInv = mInv <= 0 ? '달성 완료' : ((nowY + Math.ceil(mInv / 12)) + '년 예상');
+
+      return '<div class="vde-goal-box">' +
+        '<div class="vde-goal-targets" role="group" aria-label="목표 순자산 선택">' +
+          [1, 3, 5, 10].map(function (uk) {
+            return '<button type="button" class="vde-gt-btn' + (g.targetUk === uk ? ' is-active' : '') + '" data-vde-uk="' + uk + '">목표 ' + uk + '억</button>';
+          }).join('') +
+        '</div>' +
+        '<div class="vde-slider-row">' +
+          '<div class="vde-slider-hd"><span>현재 모은 돈</span><span class="vde-slider-val" id="vde-cur-val">' + esc(fmtMan(g.currentMan)) + '</span></div>' +
+          '<input type="range" class="vde-range" id="vde-cur-rng" min="0" max="50000" step="500" value="' + g.currentMan + '" aria-label="현재 모은 돈" />' +
+        '</div>' +
+        '<div class="vde-slider-row">' +
+          '<div class="vde-slider-hd"><span>매달 저축·투자액</span><span class="vde-slider-val" id="vde-mon-val">월 ' + g.monthlyMan.toLocaleString('ko-KR') + '만 원</span></div>' +
+          '<input type="range" class="vde-range" id="vde-mon-rng" min="30" max="600" step="10" value="' + g.monthlyMan + '" aria-label="매달 저축 투자액" />' +
+        '</div>' +
+        '<div class="vde-goal-res">' +
+          '<div class="vde-gr-card">' +
+            '<span class="vde-gr-lbl">예·적금 위주 (연 3% 가정)</span>' +
+            '<strong class="vde-gr-val">' + esc(fmtYm(mSafe)) + '</strong>' +
+            '<span class="vde-gr-sub">' + esc(yrSafe) + '</span>' +
+          '</div>' +
+          '<div class="vde-gr-card is-fast">' +
+            '<span class="vde-gr-lbl">적립 복리 (연 7% 가정)</span>' +
+            '<strong class="vde-gr-val">' + esc(fmtYm(mInv)) + '</strong>' +
+            '<span class="vde-gr-sub">' + esc(yrInv) + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="vde-goal-diff">' +
+          (mSafe <= 0
+            ? '🎉 이미 목표 ' + g.targetUk + '억을 달성했어요! 다음 목표(5억·10억)나 내 돈 살 집을 확인해 보세요.'
+            : (savedMonths > 0
+              ? '⚡ 복리 차이만으로 <strong>' + esc(fmtYm(savedMonths)) + '</strong> 더 빨리 ' + g.targetUk + '억에 도달하는 시나리오예요. (단순 복리 참고치 · 수익 보장 아님)'
+              : '💡 매달 저축액을 30만 원만 늘려도 도달 시점이 크게 앞당겨져요.')) +
+        '</div>' +
+        '<div class="vde-insight-acts">' +
+          '<a class="vde-cta-link" href="./money-checkup.html">🩺 내 월급 30초 건강검진 →</a>' +
+          '<a class="vde-next-btn" href="./budget-finder.html" style="text-decoration:none;">🧭 이 돈으로 살 집 찾기 ›</a>' +
+        '</div>' +
+      '</div>';
+    }
+
+    var ansCnt = countAnswered();
+    if (state.showPersona && ansCnt >= POLLS.length) {
+      var per = computePersona();
+      return '<div class="vde-persona">' +
+        '<div class="vde-persona-top">' +
+          '<span class="vde-persona-badge">5/5 완료 · 내 돈 성향 리포트</span>' +
+          '<button type="button" class="vde-pg-btn" id="vde-back-polls">투표 다시 보기</button>' +
+        '</div>' +
+        '<h4 class="vde-persona-name">' + esc(per.badge) + '</h4>' +
+        '<p class="vde-persona-desc"><strong>' + esc(per.name) + '</strong> — ' + esc(per.desc) + '</p>' +
+        '<ul class="vde-persona-tips">' +
+          per.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') +
+        '</ul>' +
+        '<div class="vde-persona-acts">' +
+          '<a class="vde-cta-link" href="' + per.ctaHref + '">' + esc(per.ctaLabel) + '</a>' +
+          '<button type="button" class="vde-copy-btn" id="vde-copy-persona">' + (state.copied ? '✓ 결과 복사됨!' : '📋 내 성향 요약 복사') + '</button>' +
+        '</div>' +
+      '</div>';
+    }
 
     var p = POLLS[state.pollIdx] || POLLS[0];
     var picked = state.votes[p.id] || '';
-    var doneCnt = JOURNEY_STEPS.filter(function (s) { return !!state.doneMap[s.id]; }).length;
-    var pct = Math.round((doneCnt / JOURNEY_STEPS.length) * 100);
-    var nextStep = JOURNEY_STEPS.find(function (s) { return !state.doneMap[s.id]; }) || JOURNEY_STEPS[0];
-
     var optsHtml = p.opts.map(function (o) {
       var isPick = picked === o.k;
       var displayPct = o.base;
@@ -149,6 +327,15 @@
       '</button>';
     }).join('');
 
+    var dotsHtml = POLLS.map(function (item, idx) {
+      var cls = state.votes[item.id] ? ' is-done' : (idx === state.pollIdx ? ' is-cur' : '');
+      return '<span class="vde-dot' + cls + '"></span>';
+    }).join('');
+
+    var nextBtnHtml = ansCnt >= POLLS.length
+      ? '<button type="button" class="vde-cta-link" style="border:none;cursor:pointer;background:#7c3aed;" id="vde-open-persona">✨ 내 성향 리포트 보기 →</button>'
+      : '<button type="button" class="vde-next-btn" id="vde-next-poll">다음 질문 (' + (((state.pollIdx + 1) % POLLS.length) + 1) + '/' + POLLS.length + ') →</button>';
+
     var insightHtml = picked
       ? ('<div class="vde-insight">' +
           '<div>💡 <strong>데이터 1줄 해설:</strong> ' + esc(p.insight) + '</div>' +
@@ -156,10 +343,30 @@
             (p.ctaHref
               ? ('<a class="vde-cta-link" href="' + p.ctaHref + '">' + esc(p.ctaLabel) + '</a>')
               : ('<button type="button" class="vde-cta-link" style="border:none;cursor:pointer;" data-vde-act="' + p.ctaAct + '">' + esc(p.ctaLabel) + '</button>')) +
-            '<button type="button" class="vde-next-btn" id="vde-next-poll">다음 질문 (' + (((state.pollIdx + 1) % POLLS.length) + 1) + '/' + POLLS.length + ') →</button>' +
+            nextBtnHtml +
           '</div>' +
         '</div>')
-      : '<div class="vde-foot-note">1번만 클릭하면 참고 분포와 실데이터 1줄 해설, 맞춤 계산기가 바로 열려요.</div>';
+      : '<div class="vde-foot-note">5문항을 가볍게 고르면 <strong>내 재테크·주거 성향 리포트</strong>와 맞춤 행동 2가지를 바로 열어드려요.</div>';
+
+    return '<div class="vde-poll-prog">' +
+        '<span>' + (ansCnt >= POLLS.length ? '🎉 5문항 완료! 성향 리포트 준비됨' : ('진행률 ' + ansCnt + '/5 · 완료 시 성향 리포트 공개')) + '</span>' +
+        '<span class="vde-dots">' + dotsHtml + '</span>' +
+      '</div>' +
+      '<div class="vde-q-box">' +
+        '<div class="vde-q-cat">' + esc(p.cat) + '</div>' +
+        '<p class="vde-q-text">' + esc(p.q) + '</p>' +
+      '</div>' +
+      '<div class="vde-opts">' + optsHtml + '</div>' +
+      insightHtml;
+  }
+
+  function renderInto(host) {
+    if (!host) return;
+    loadLocal();
+
+    var doneCnt = JOURNEY_STEPS.filter(function (s) { return !!state.doneMap[s.id]; }).length;
+    var pct = Math.round((doneCnt / JOURNEY_STEPS.length) * 100);
+    var nextStep = JOURNEY_STEPS.find(function (s) { return !state.doneMap[s.id]; }) || JOURNEY_STEPS[0];
 
     var stepsHtml = JOURNEY_STEPS.map(function (s, idx) {
       var isDone = !!state.doneMap[s.id];
@@ -172,26 +379,29 @@
       '</a>';
     }).join('');
 
+    var pagerHtml = state.mode === 'poll'
+      ? ('<div class="vde-pager">' +
+          '<button type="button" class="vde-pg-btn" id="vde-prev-q" aria-label="이전 질문">‹</button>' +
+          '<span class="vde-pg-cnt">' + (state.pollIdx + 1) + ' / ' + POLLS.length + '</span>' +
+          '<button type="button" class="vde-pg-btn" id="vde-next-q" aria-label="다음 질문">›</button>' +
+        '</div>')
+      : '<span class="vde-pg-cnt">10초 복리 역산</span>';
+
     host.innerHTML =
-      '<div class="vde-grid" aria-label="10초 경제 밸런스 투표 및 5단계 내 자산 의사결정 여정">' +
+      '<div class="vde-grid" aria-label="경제 밸런스 투표, 목표자산 역산기 및 5단계 의사결정 여정">' +
         '<section class="vde-card">' +
           '<div class="vde-head">' +
             '<div class="vde-head-l">' +
-              '<span class="vde-kicker">10초 참여</span>' +
-              '<h3 class="vde-title">오늘의 경제·부동산 밸런스 투표</h3>' +
+              '<span class="vde-kicker">' + (state.mode === 'poll' ? '10초 참여' : '목표 역산') + '</span>' +
+              '<h3 class="vde-title">' + (state.mode === 'poll' ? '밸런스 투표 · 내 돈 성향' : '1억~10억 몇 년 걸릴까?') + '</h3>' +
             '</div>' +
-            '<div class="vde-pager">' +
-              '<button type="button" class="vde-pg-btn" id="vde-prev-q" aria-label="이전 질문">‹</button>' +
-              '<span class="vde-pg-cnt">' + (state.pollIdx + 1) + ' / ' + POLLS.length + '</span>' +
-              '<button type="button" class="vde-pg-btn" id="vde-next-q" aria-label="다음 질문">›</button>' +
-            '</div>' +
+            pagerHtml +
           '</div>' +
-          '<div class="vde-q-box">' +
-            '<div class="vde-q-cat">' + esc(p.cat) + '</div>' +
-            '<p class="vde-q-text">' + esc(p.q) + '</p>' +
+          '<div class="vde-mode-tabs" role="tablist">' +
+            '<button type="button" class="vde-mode-btn' + (state.mode === 'poll' ? ' is-active' : '') + '" data-vde-mode="poll">🔥 밸런스 투표 (성향)</button>' +
+            '<button type="button" class="vde-mode-btn' + (state.mode === 'goal' ? ' is-active' : '') + '" data-vde-mode="goal">⏱️ 1억~10억 카운트다운</button>' +
           '</div>' +
-          '<div class="vde-opts">' + optsHtml + '</div>' +
-          insightHtml +
+          renderLeftBody() +
         '</section>' +
 
         '<section class="vde-card">' +
@@ -209,23 +419,79 @@
             '<div class="vde-prog-track"><div class="vde-prog-fill" style="width:' + pct + '%;"></div></div>' +
           '</div>' +
           '<div class="vde-steps">' + stepsHtml + '</div>' +
+          '<a class="vde-checkup-bar" href="./money-checkup.html"><span>🩺 보너스 · 내 월급·순자산 30초 종합 건강검진</span><span>100점 진단 ›</span></a>' +
           '<div class="vde-foot-note">※ 모든 선택·진행 기록은 내 기기(브라우저)에만 저장되며 외부 서버로 전송되지 않습니다.</div>' +
         '</section>' +
       '</div>';
 
+    host.querySelectorAll('[data-vde-mode]').forEach(function (btn) {
+      btn.onclick = function () {
+        state.mode = btn.dataset.vdeMode;
+        state.copied = false;
+        renderInto(host);
+      };
+    });
+
+    var p = POLLS[state.pollIdx] || POLLS[0];
     host.querySelectorAll('[data-vde-opt]').forEach(function (btn) {
       btn.onclick = function () {
         state.votes[p.id] = btn.dataset.vdeOpt;
         saveVotes();
+        state.copied = false;
+        if (countAnswered() >= POLLS.length) {
+          state.showPersona = true;
+        }
         renderInto(host);
       };
     });
+
     var prevQ = host.querySelector('#vde-prev-q');
-    if (prevQ) prevQ.onclick = function () { state.pollIdx = (state.pollIdx - 1 + POLLS.length) % POLLS.length; renderInto(host); };
+    if (prevQ) prevQ.onclick = function () { state.showPersona = false; state.pollIdx = (state.pollIdx - 1 + POLLS.length) % POLLS.length; renderInto(host); };
     var nextQ = host.querySelector('#vde-next-q');
-    if (nextQ) nextQ.onclick = function () { state.pollIdx = (state.pollIdx + 1) % POLLS.length; renderInto(host); };
+    if (nextQ) nextQ.onclick = function () { state.showPersona = false; state.pollIdx = (state.pollIdx + 1) % POLLS.length; renderInto(host); };
     var nextPollBtn = host.querySelector('#vde-next-poll');
     if (nextPollBtn) nextPollBtn.onclick = function () { state.pollIdx = (state.pollIdx + 1) % POLLS.length; renderInto(host); };
+    var openPer = host.querySelector('#vde-open-persona');
+    if (openPer) openPer.onclick = function () { state.showPersona = true; renderInto(host); };
+    var backPolls = host.querySelector('#vde-back-polls');
+    if (backPolls) backPolls.onclick = function () { state.showPersona = false; renderInto(host); };
+
+    var copyPer = host.querySelector('#vde-copy-persona');
+    if (copyPer) {
+      copyPer.onclick = function () {
+        var per = computePersona();
+        var txt = '[VALUS 내 돈 성향 진단] ' + per.badge + ' (' + per.name + ')\n- ' + per.tips.join('\n- ');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).catch(function () {});
+        }
+        state.copied = true;
+        renderInto(host);
+      };
+    }
+
+    host.querySelectorAll('[data-vde-uk]').forEach(function (btn) {
+      btn.onclick = function () {
+        state.goal.targetUk = Number(btn.dataset.vdeUk) || 3;
+        saveGoal();
+        renderInto(host);
+      };
+    });
+    var curRng = host.querySelector('#vde-cur-rng');
+    if (curRng) {
+      curRng.oninput = function () {
+        state.goal.currentMan = Number(curRng.value) || 0;
+        saveGoal();
+        renderInto(host);
+      };
+    }
+    var monRng = host.querySelector('#vde-mon-rng');
+    if (monRng) {
+      monRng.oninput = function () {
+        state.goal.monthlyMan = Number(monRng.value) || 150;
+        saveGoal();
+        renderInto(host);
+      };
+    }
 
     host.querySelectorAll('[data-vde-act]').forEach(function (btn) {
       btn.onclick = function () {

@@ -35,6 +35,7 @@
   }
 
   var QUICK_TOOLS = [
+    { id: 'watchlist-briefing', title: '내 관심 단지·종목 10초 데일리 브리핑 & 알림', sub: '찜한 아파트 목표가 도달 · 환율/금리 알림 · 10초 요약 복사', href: './watchlist-briefing.html', kw: '관심 알림 브리핑 목표가 찜한 단지 종목 52주 모닝브리핑 변동 급락' },
     { id: 'money-checkup', title: '내 월급·자산 30초 종합 건강검진', sub: '100점 점수 · 또래 상위 % · 1억~10억 로드맵', href: './money-checkup.html', kw: '월급 자산 재무 검진 건강검진 또래 백분위 저축 비상금 1억 3억 10억' },
     { id: 'budget-finder', title: '내 돈으로 살 수 있는 집 역탐색', sub: '현금·연봉·DSR 기준 전국 43,973단지 자동 추천', href: './budget-finder.html', kw: '살집 예산 내집마련 현금 연봉 대출 한도 dsr 아파트 추천' },
     { id: 'tradeup-vs-rent', title: '매수 vs 전세·월세 5년 순자산 승부 & 갈아타기', sub: '5년 뒤 순자산 차이 · 1·2·3 비과세 판정', href: './tradeup-vs-rent.html', kw: '매수 전세 월세 5년 갈아타기 일시적 2주택 비과세 123 주거비' },
@@ -55,6 +56,7 @@
     { label: '엔비디아', q: 'NVDA' },
     { label: 'SCHD', q: 'SCHD' },
     { label: '30초 재무검진', href: './money-checkup.html' },
+    { label: '관심 브리핑·알림', href: './watchlist-briefing.html' },
     { label: '내 돈으로 살 집', href: './budget-finder.html' },
     { label: '매수 vs 전월세', href: './tradeup-vs-rent.html' }
   ];
@@ -318,6 +320,7 @@
 
     if (!hasPersonal) {
       chips = [
+        '<a class="vsp-rchip is-accent" href="./watchlist-briefing.html">🔔 10초 관심 브리핑·알림</a>',
         '<a class="vsp-rchip is-accent" href="./money-checkup.html">🩺 30초 월급·자산 검진</a>',
         '<a class="vsp-rchip is-green" href="./tradeup-vs-rent.html">🔄 매수 vs 전월세 5년 승부</a>',
         '<button type="button" class="vsp-rchip" data-vsp-go="stock-sim">📈 인기주 1천만 예상수익</button>',
@@ -325,7 +328,8 @@
         '<a class="vsp-rchip" href="./nationwide-trades.html">🗺️ 전국 4.4만 실거래</a>'
       ];
     } else {
-      chips.push('<a class="vsp-rchip is-green" href="./money-checkup.html">🩺 30초 재무검진</a>');
+      chips.unshift('<a class="vsp-rchip is-green" href="./watchlist-briefing.html">🔔 관심 브리핑·알림</a>');
+      chips.push('<a class="vsp-rchip" href="./money-checkup.html">🩺 30초 재무검진</a>');
       chips.push('<a class="vsp-rchip" href="./tradeup-vs-rent.html">🔄 매수·갈아타기</a>');
     }
 

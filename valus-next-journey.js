@@ -76,6 +76,14 @@
         { stepId: 'budget', title: '🧭 내 돈으로 살 수 있는 집', sub: '내 월급·현금으로 무리 없는 전국 아파트와 남는 생활비 판정', href: './budget-finder.html', cta: '살 수 있는 집 →' },
         { stepId: 'tradeup', title: '🔄 매수 vs 전월세 5년 승부', sub: '현재 저축 페이스로 매수·전세·월세 5년 뒤 순자산 격차 비교', href: './tradeup-vs-rent.html', cta: '5년 승부 보기 →' }
       ]
+    },
+    'watchlist-briefing.html': {
+      stepId: 'signal',
+      next: [
+        { stepId: 'compare', title: '⚖️ 찜한 단지 1:1 겹쳐보기', sub: '브리핑에서 골라낸 아파트 2곳의 1년 실거래가 추이 비교', href: './compare-rankings.html', cta: '1:1 비교하기 →' },
+        { stepId: 'portfolio', title: '💼 내 통합 순자산 포트폴리오', sub: '관심 단지·종목과 보유 자산을 한 화면에 모아 LTV 점검', href: './portfolio.html', cta: '순자산 열기 →' },
+        { stepId: 'budget', title: '🧭 내 돈으로 살 수 있는 집', sub: '목표가에 가까워진 단지가 내 DSR·생활비 안전권인지 즉시 판정', href: './budget-finder.html', cta: '예산 확인하기 →' }
+      ]
     }
   };
 

@@ -320,6 +320,250 @@
   line-height: 1.4;
 }
 
+/* ── v96.0 모드 전환 탭 · 5문항 성향 리포트 · 10초 목표자산 역산기 ── */
+.vde-mode-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #f2f4f6;
+  padding: 3px;
+  border-radius: 11px;
+  width: 100%;
+}
+.vde-mode-btn {
+  flex: 1 1 0%;
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: #4e5968;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 7px 8px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+  white-space: nowrap;
+}
+.vde-mode-btn.is-active {
+  background: #ffffff;
+  color: #191f28;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.vde-poll-prog {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #4e5968;
+}
+.vde-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.vde-dot {
+  width: 18px;
+  height: 5px;
+  border-radius: 999px;
+  background: #e5e8eb;
+}
+.vde-dot.is-done { background: #10b981; }
+.vde-dot.is-cur { background: #3182f6; }
+
+.vde-persona {
+  background: linear-gradient(135deg, #f8fbff 0%, #f5f3ff 100%);
+  border: 1.5px solid #c7d2fe;
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.vde-persona-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.vde-persona-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.7rem;
+  font-weight: 900;
+  color: #5b21b6;
+  background: #ede9fe;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.vde-persona-name {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #111827;
+  letter-spacing: -0.025em;
+}
+.vde-persona-desc {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #333d4b;
+  line-height: 1.48;
+}
+.vde-persona-tips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.vde-persona-tips li {
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  background: #ffffff;
+  border: 1px solid #e0e7ff;
+  border-radius: 10px;
+  padding: 7px 10px;
+  line-height: 1.4;
+}
+.vde-persona-acts {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.vde-copy-btn {
+  appearance: none;
+  border: 1px solid #c4b5fd;
+  background: #ffffff;
+  color: #5b21b6;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 6px 11px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.vde-copy-btn:hover { background: #f5f3ff; }
+
+/* 10초 목표자산 역산기 */
+.vde-goal-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.vde-goal-targets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.vde-gt-btn {
+  appearance: none;
+  border: 1.5px solid #e5e8eb;
+  background: #f9fafb;
+  color: #333d4b;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 7px 4px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.vde-gt-btn.is-active {
+  border-color: #3182f6;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+.vde-slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.vde-slider-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.77rem;
+  font-weight: 800;
+  color: #333d4b;
+}
+.vde-slider-val {
+  color: #1d4ed8;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.vde-range {
+  width: 100%;
+  accent-color: #3182f6;
+  cursor: pointer;
+}
+.vde-goal-res {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.vde-gr-card {
+  background: #f8fafc;
+  border: 1px solid #e5e8eb;
+  border-radius: 13px;
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.vde-gr-card.is-fast {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+.vde-gr-lbl {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #6b7684;
+}
+.vde-gr-val {
+  font-size: 1rem;
+  font-weight: 900;
+  color: #111827;
+  font-variant-numeric: tabular-nums;
+}
+.vde-gr-card.is-fast .vde-gr-val { color: #1d4ed8; }
+.vde-gr-sub {
+  font-size: 0.71rem;
+  font-weight: 700;
+  color: #4e5968;
+}
+.vde-goal-diff {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #047857;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 11px;
+  padding: 8px 11px;
+  line-height: 1.4;
+}
+.vde-checkup-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: #f5f3ff;
+  border: 1px solid #ddd6fe;
+  text-decoration: none;
+  color: #5b21b6;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.vde-checkup-bar:hover { background: #ede9fe; }
+
 @media (max-width: 860px) {
   .vde-grid { grid-template-columns: 1fr; }
   .vde-card { padding: 15px 14px; border-radius: 18px; }
