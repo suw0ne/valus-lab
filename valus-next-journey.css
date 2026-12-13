@@ -1,0 +1,126 @@
+/* ==========================================================================
+   VALUS LAB v94.0 — 전 서브페이지 심리스 '다음 이어보기' 여정 바 (.vnj-*)
+   - 데드엔드(Dead-End) 0% · 자이가르닉 진행률 실시간 동기화 · 모바일 390px 대응
+   ========================================================================== */
+.vnj-wrap {
+  margin: 26px auto 10px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 20px;
+  padding: 18px 18px 16px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  font-family: inherit;
+  color: #191f28;
+  box-sizing: border-box;
+}
+.vnj-wrap *, .vnj-wrap *::before, .vnj-wrap *::after { box-sizing: border-box; }
+
+.vnj-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.vnj-title {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 900;
+  color: #111827;
+  letter-spacing: -0.02em;
+}
+.vnj-prog {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #1d4ed8;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+.vnj-bar {
+  width: 52px;
+  height: 6px;
+  border-radius: 999px;
+  background: #dbeafe;
+  overflow: hidden;
+}
+.vnj-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #3182f6, #10b981);
+}
+
+.vnj-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.vnj-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  border: 1px solid #eef0f3;
+  background: #f8fafc;
+  text-decoration: none;
+  color: #191f28;
+  transition: transform 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
+}
+.vnj-card:hover {
+  background: #ffffff;
+  border-color: #93c5fd;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(49, 130, 246, 0.08);
+}
+.vnj-card.is-done {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+.vnj-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.vnj-card-t {
+  font-size: 0.86rem;
+  font-weight: 900;
+  color: #111827;
+}
+.vnj-card-tag {
+  font-size: 0.67rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  white-space: nowrap;
+}
+.vnj-card.is-done .vnj-card-tag {
+  background: #d1fae5;
+  color: #047857;
+}
+.vnj-card-sub {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #4e5968;
+  line-height: 1.4;
+}
+.vnj-card-go {
+  font-size: 0.73rem;
+  font-weight: 800;
+  color: #3182f6;
+}
+
+@media (max-width: 780px) {
+  .vnj-cards { grid-template-columns: 1fr; gap: 8px; }
+  .vnj-wrap { padding: 14px; border-radius: 16px; }
+}
