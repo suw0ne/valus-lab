@@ -763,6 +763,16 @@
       var m3Help = a.isBond ? '발행 주체 신용등급 및 지급 구조' : '자기자본으로 1년간 이익을 내는 효율성';
       var m4Help = a.isBond ? '만기 구간 및 자금 활용 성격' : '매년 주주에게 현금으로 돌려주는 배당 비율';
 
+      var posEasy = pos52 <= 30
+        ? ('최근 1년(52주) 가격 중 아래쪽 ' + pos52 + '% 구간으로 비교적 많이 내려온 위치예요.')
+        : (pos52 >= 75
+          ? ('최근 1년(52주) 가격 중 위쪽 ' + pos52 + '% 구간으로 고점 근처에 와 있어요.')
+          : ('최근 1년(52주) 가격 중 중간(' + pos52 + '%) 구간에서 움직이고 있어요.'));
+      var divEasy = a.divPct > 0
+        ? (' 1억 원을 넣으면 세후 월 약 ' + ((10000 * (a.divPct / 100) * 0.846) / 12).toFixed(1) + '만 원 ' + (a.isBond ? '이자' : '배당') + ' 흐름이 참고돼요.')
+        : '';
+      var peers = ASSETS.filter(function (x) { return x.cat === a.cat && x.id !== a.id; }).slice(0, 4);
+
       bodyHtml =
         '<div class="vts-chart-box">' +
           buildDetailChartSvg(series, up) +
@@ -779,6 +789,10 @@
           '</div>' +
         '</div>' +
 
+        '<div style="padding:11px 13px;border-radius:12px;background:#eff6ff;border:1px solid #bfdbfe;font-size:0.8rem;font-weight:800;color:#1e3a8a;line-height:1.48;margin-bottom:12px;">' +
+          '✨ <strong>10초 쉬운 해석:</strong> ' + esc(posEasy + divEasy) +
+        '</div>' +
+
         '<div class="vts-metric-grid">' +
           '<div class="vts-m-card"><div class="vts-m-k">' + (a.isBond ? '연 수익률 (금리)' : 'PER (주가수익비율)') + '</div><div class="vts-m-v">' + esc(a.per) + '</div><div class="vts-m-help">' + m1Help + '</div></div>' +
           '<div class="vts-m-card"><div class="vts-m-k">' + (a.isBond ? '듀레이션 (금리 민감도)' : 'PBR / 운용수수료') + '</div><div class="vts-m-v">' + esc(a.pbr) + '</div><div class="vts-m-help">' + m2Help + '</div></div>' +
@@ -793,7 +807,21 @@
         '<div class="vts-plain-box">' +
           '<h4>⚠️ 투자 전 반드시 체크할 리스크</h4>' +
           '<ul>' + a.risks.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
-        '</div>';
+        '</div>' +
+        (peers.length
+          ? '<div class="vts-plain-box">' +
+              '<h4>⚖️ 같은 분야 다른 종목 바로 비교하기</h4>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">' +
+                peers.map(function (pr) {
+                  var pUp = pr.chgPct >= 0;
+                  return '<button type="button" data-vts-peer="' + esc(pr.id) + '" style="display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:10px;border:1px solid #e2e8f0;background:#ffffff;color:#191f28;font-family:inherit;font-size:0.78rem;font-weight:800;cursor:pointer;">' +
+                    '<span>' + esc(pr.name) + '</span>' +
+                    '<span style="color:' + (pUp ? '#f04452' : '#3182f6') + ';font-variant-numeric:tabular-nums;">' + (pUp ? '+' : '') + pr.chgPct.toFixed(2) + '%</span>' +
+                  '</button>';
+                }).join('') +
+              '</div>' +
+            '</div>'
+          : '');
     } else if (state.detailTab === 'sim') {
       var amtMan = state.simMan;
       var netRate = (a.divPct / 100) * 0.846; // 배당·이자소득세 15.4% 차감
@@ -864,6 +892,12 @@
     });
     bd.querySelectorAll('[data-vts-per]').forEach(function (b) {
       b.onclick = function () { state.period = b.getAttribute('data-vts-per'); renderDetailModal(); };
+    });
+    bd.querySelectorAll('[data-vts-peer]').forEach(function (b) {
+      b.onclick = function () {
+        var found = ASSETS.find(function (x) { return x.id === b.getAttribute('data-vts-peer'); });
+        if (found) openDetailModal(found);
+      };
     });
     var simRng = document.getElementById('vts-sim-range');
     if (simRng) {

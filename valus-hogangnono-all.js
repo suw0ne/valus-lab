@@ -87,6 +87,7 @@
     rulerMarkers: [],
     rulerPts: [],
     rulerOn: false,
+    pinsHidden: false,
     infraOn: false,
     zonesOn: false,
     ptype: 'all', // all | apt | offi | bunyang | villa
@@ -348,6 +349,11 @@
     });
 
     renderSidebarAptList(inView.length ? inView : list);
+
+    if (state.pinsHidden) {
+      if (countEl) countEl.textContent = '핀 숨김 (' + inView.length + '단지)';
+      return;
+    }
 
     // 1. 광역 뷰 (zoom < 10.6: 시·군·구 버블) & 동 단위 뷰 (10.6 <= zoom < 11.9: 법정동 버블)
     if (zoom < 11.9) {
@@ -931,7 +937,73 @@
             '<span>국토부 실거래가 공개시스템 Open API 자동 연동</span>' +
             '<a href="https://rt.molit.go.kr/" target="_blank" rel="noopener noreferrer">🏛️ 국토부 원문 조회 ›</a>' +
           '</div>' +
-        '</div>';
+        '</div>' +
+        (function () {
+          // 호갱노노 실측 반영 ①: 지역 평당가 비교 가로 막대 (이 아파트 vs 구 평균 vs 권역 평균)
+          var myPy = Number(ap.py_man || ap.pyeong_man || Math.round((ap.price_uk * 10000) / 34));
+          var sameGu = state.apts.filter(function (x) { return x.gu === ap.gu && x.price_uk > 0; });
+          var sameReg = state.apts.filter(function (x) { return x.region === ap.region && x.price_uk > 0; });
+          var avgFn = function (arr) {
+            if (!arr.length) return myPy;
+            var s = 0;
+            for (var k = 0; k < arr.length; k++) s += Number(arr[k].py_man || arr[k].pyeong_man || Math.round((arr[k].price_uk * 10000) / 34));
+            return Math.round(s / arr.length);
+          };
+          var guAvg = avgFn(sameGu);
+          var regAvg = avgFn(sameReg);
+          var maxPy = Math.max(myPy, guAvg, regAvg, 1);
+          var guDiffPct = guAvg > 0 ? Math.round(((myPy - guAvg) / guAvg) * 100) : 0;
+          var diffNote = guDiffPct >= 10
+            ? (esc(ap.gu) + ' 평균보다 +' + guDiffPct + '% 높은 지역 대표 대장권이에요.')
+            : (guDiffPct <= -8
+              ? (esc(ap.gu) + ' 평균보다 ' + guDiffPct + '% 낮아 가성비·진입 부담이 덜한 구간이에요.')
+              : (esc(ap.gu) + ' 평균(' + guAvg.toLocaleString('ko-KR') + '만/평)과 비슷한 핵심 시세권이에요.'));
+
+          // 호갱노노 실측 반영 ②: 함께 볼만한 유사·인근 아파트 5곳 (이탈 없는 단지 순환 루프)
+          var peers = state.apts
+            .filter(function (x) { return x.id !== ap.id && x.price_uk > 0; })
+            .map(function (x) {
+              var dist = Math.hypot((x.lat - ap.lat) * 111, (x.lng - ap.lng) * 88);
+              var pDiff = Math.abs(x.price_uk - ap.price_uk) / Math.max(1, ap.price_uk);
+              var guBonus = x.gu === ap.gu ? -2.0 : 0;
+              return { item: x, score: dist * 0.55 + pDiff * 12 + guBonus };
+            })
+            .sort(function (a, b) { return a.score - b.score; })
+            .slice(0, 5);
+
+          return (
+            '<div class="vhn-card" style="margin-top:10px;">' +
+              '<div class="vhn-card-title"><span>📊 지역 평당가 비교 (3.3㎡ 기준)</span><span style="font-size:0.71rem;color:#5344f5;font-weight:800;">' + (guDiffPct >= 0 ? '+' : '') + guDiffPct + '% vs ' + esc(ap.gu) + '</span></div>' +
+              '<div style="display:flex;flex-direction:column;gap:7px;margin-top:6px;">' +
+                [
+                  { lbl: '이 아파트', val: myPy, clr: '#5344f5' },
+                  { lbl: (ap.gu || '같은 구') + ' 평균', val: guAvg, clr: '#64748b' },
+                  { lbl: (ap.region || '권역') + ' 평균', val: regAvg, clr: '#94a3b8' }
+                ].map(function (row) {
+                  var w = Math.max(12, Math.round((row.val / maxPy) * 100));
+                  return '<div style="display:flex;align-items:center;gap:8px;font-size:0.76rem;">' +
+                    '<span style="width:76px;flex-shrink:0;font-weight:800;color:#333d4b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(row.lbl) + '</span>' +
+                    '<div style="flex:1;height:10px;background:#f1f5f9;border-radius:999px;overflow:hidden;"><div style="width:' + w + '%;height:100%;background:' + row.clr + ';border-radius:999px;"></div></div>' +
+                    '<strong style="width:62px;text-align:right;font-variant-numeric:tabular-nums;color:#111827;">' + row.val.toLocaleString('ko-KR') + '만</strong>' +
+                  '</div>';
+                }).join('') +
+              '</div>' +
+              '<div style="margin-top:8px;font-size:0.73rem;font-weight:700;color:#4e5968;">💡 ' + diffNote + '</div>' +
+            '</div>' +
+            '<div class="vhn-card" style="margin-top:10px;background:#161b2e;color:#ffffff;border-color:#262e49;">' +
+              '<div class="vhn-card-title" style="color:#ffffff;"><span>🏠 함께 볼만한 유사·인근 아파트 5곳</span><span style="font-size:0.7rem;color:#a5b4fc;">1클릭 비교 이동</span></div>' +
+              '<div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;">' +
+                peers.map(function (p) {
+                  var x = p.item;
+                  return '<button type="button" data-vhn-peer="' + esc(x.id) + '" style="display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:9px 11px;border-radius:11px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.06);color:#ffffff;text-align:left;cursor:pointer;font-family:inherit;">' +
+                    '<span style="min-width:0;"><strong style="display:block;font-size:0.81rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(x.name) + '</strong><small style="color:#cbd5e1;font-size:0.7rem;">' + esc(x.gu + ' ' + x.dong) + ' · ' + x.units.toLocaleString('ko-KR') + '세대 · 전세가율 ' + x.j_ratio + '%</small></span>' +
+                    '<span style="text-align:right;flex-shrink:0;font-variant-numeric:tabular-nums;"><strong style="display:block;font-size:0.84rem;color:#a5b4fc;">' + fmtUk(x.price_uk) + '</strong><small style="color:#94a3b8;font-size:0.68rem;">바로 보기 ›</small></span>' +
+                  '</button>';
+                }).join('') +
+              '</div>' +
+            '</div>'
+          );
+        })();
     } else if (dtab === 'floor') {
       var gongsiUk = Math.round(pUk * 0.69 * 10) / 10;
       bodyHtml =
@@ -1213,6 +1285,13 @@
     if (goAuc) goAuc.onclick = function () { closeAptDetail(); if (typeof window.jumpToCategory === 'function') window.jumpToCategory('platform'); };
     var goJeon = sheet.querySelector('#vhn-go-jeonse');
     if (goJeon) goJeon.onclick = function () { closeAptDetail(); if (typeof window.jumpToCategory === 'function') window.jumpToCategory('platform'); };
+
+    sheet.querySelectorAll('[data-vhn-peer]').forEach(function (pb) {
+      pb.onclick = function () {
+        var pid = pb.getAttribute('data-vhn-peer');
+        if (pid) openAptDetail(pid, true);
+      };
+    });
 
     var storyAdd = sheet.querySelector('#vhn-story-add');
     if (storyAdd) {
@@ -2289,6 +2368,22 @@
       return b;
     }
 
+    var hidePinBtn = addDockBtn('vhn-dock-hidepins', '🙈', '숨김', '호갱노노·네이버식 아파트 핀 일괄 숨김/복원 (노선·정비구역만 깔끔히 보기)', function () {
+      state.pinsHidden = !state.pinsHidden;
+      hidePinBtn.classList.toggle('is-on', state.pinsHidden);
+      hidePinBtn.querySelector('.hgn-dock-lbl').textContent = state.pinsHidden ? '표시' : '숨김';
+      renderViewportMarkers();
+    });
+    var unitRailBtn = addDockBtn('vhn-dock-unit', '📐', state.unitMode === 'm2' ? '㎡' : '평', '차세대 네이버부동산식 평↔㎡ 원클릭 단위 전환', function () {
+      state.unitMode = state.unitMode === 'm2' ? 'py' : 'm2';
+      unitRailBtn.querySelector('.hgn-dock-lbl').textContent = state.unitMode === 'm2' ? '㎡' : '평';
+      unitRailBtn.classList.toggle('is-on', state.unitMode === 'm2');
+      renderViewportMarkers();
+      if (state.selectedId) {
+        var curAp = state.apts.find(function (x) { return x.id === state.selectedId; });
+        if (curAp) renderAptDetail(curAp);
+      }
+    });
     addDockBtn('vhn-dock-zones', '🏗️', '정비', '지적·재건축/재개발 정비구역 폴리곤 12곳 오버레이', function () {
       toggleRedevZonesOverlay();
     });
