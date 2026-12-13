@@ -188,10 +188,24 @@
   function formatPinText(ap, mode) {
     var lcnt = ap.list_cnt || (Array.isArray(ap.listings) ? ap.listings.length : 6);
     var msc = state.mapAreaScale || 1.0;
-    var pyTxtLbl = msc === 0.76 ? '25평 ' : (msc === 1.32 ? '45평 ' : '34평 ');
+    var isM2 = state.unitMode === 'm2';
+    var pyTxtLbl = isM2
+      ? (msc === 0.76 ? '59㎡ ' : (msc === 1.32 ? '114㎡ ' : '84㎡ '))
+      : (msc === 0.76 ? '25평 ' : (msc === 1.32 ? '45평 ' : '34평 '));
     var pScaled = Math.round(ap.price_uk * msc * 10) / 10;
     var jScaled = Math.round(ap.jeonse_uk * msc * 10) / 10;
     var gScaled = Math.max(0.1, Math.round((pScaled - jScaled) * 10) / 10);
+    if (mode === 'ask') {
+      // 차세대 네이버부동산 fin.land 실측 패턴: 호가(매) vs 실거래(실) 2줄 대비 핀
+      var askScaled = Math.round(pScaled * 1.045 * 10) / 10;
+      return {
+        top: pyTxtLbl + ap.short,
+        main: '매 ' + fmtUk(askScaled),
+        sub: '실 ' + fmtUk(pScaled) + ' · 전 ' + ap.j_ratio + '%',
+        lcnt: lcnt,
+        cls: 'mode-sale tier-mid'
+      };
+    }
     if (mode === 'jeonse') {
       return { top: '전세 ' + ap.j_ratio + '%', main: fmtUk(jScaled), sub: '매 ' + fmtUk(pScaled), lcnt: lcnt, cls: 'mode-jeonse' };
     }
@@ -453,7 +467,7 @@
       btn.innerHTML =
         '<span class="vhn-pin-top">' + esc(info.top) + '<span class="vhn-pin-list-cnt">매' + info.lcnt + '</span></span>' +
         '<span class="vhn-pin-main">' + esc(info.main) + '</span>' +
-        (zoom >= 12.6 ? '<span class="vhn-pin-sub">' + esc(info.sub) + '</span>' : '');
+        ((zoom >= 12.6 || state.mode === 'ask') ? '<span class="vhn-pin-sub">' + esc(info.sub) + '</span>' : '');
 
       btn.addEventListener('click', function (ev) {
         ev.stopPropagation();
@@ -1762,7 +1776,7 @@
     var stage = document.querySelector('.hgn-map-stage') || (state.map && state.map.getContainer().parentElement);
     if (!stage || document.getElementById('vhn-hud')) return;
 
-    var MODE_LABELS = { sale: '매매', jeonse: '전세', pyeong: '평당가', gap: '갭', chg: '변동률' };
+    var MODE_LABELS = { sale: '매매', ask: '호가·실거래', jeonse: '전세', pyeong: '평당가', gap: '갭', chg: '변동률' };
     var PRICE_LABELS = { all: '가격 전체', u10: '10억 이하', '10_20': '10~20억', '20_30': '20~30억', o30: '30억 이상' };
     var AREA_LABELS = { '1': '34평(84㎡)', '0.76': '25평(59㎡)', '1.32': '45평(114㎡)' };
     var REGION_PRESETS = [
@@ -1812,6 +1826,7 @@
         '<div class="vhn-cond-title">거래 · 시세 기준</div>' +
         '<div class="vhn-cond-grid">' +
           '<button type="button" class="vhn-cond-item is-on" data-vhn-mode="sale">매매</button>' +
+          '<button type="button" class="vhn-cond-item" data-vhn-mode="ask">호가·실거래</button>' +
           '<button type="button" class="vhn-cond-item" data-vhn-mode="jeonse">전세</button>' +
           '<button type="button" class="vhn-cond-item" data-vhn-mode="pyeong">평당가</button>' +
           '<button type="button" class="vhn-cond-item" data-vhn-mode="gap">갭투자</button>' +
