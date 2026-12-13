@@ -31,11 +31,11 @@
 
   function thermalTier(score) {
     var s = Math.round(clamp(Number(score) || 0, 0, 100));
-    if (s <= 20) return { cls: 'ice', label: '극심한 저평가·공포' };
-    if (s <= 40) return { cls: 'cool', label: '저평가·조정 구간' };
-    if (s <= 60) return { cls: 'mid', label: '균형·중립 구간' };
-    if (s <= 80) return { cls: 'warm', label: '강세·고평가 경계' };
-    return { cls: 'hot', label: '과열 주의 구간' };
+    if (s <= 20) return { cls: 'ice', label: '많이 싸진 편' };
+    if (s <= 40) return { cls: 'cool', label: '비교적 싼 편' };
+    if (s <= 60) return { cls: 'mid', label: '적당한 보통' };
+    if (s <= 80) return { cls: 'warm', label: '조금 비싼 편' };
+    return { cls: 'hot', label: '과열 · 비쌈' };
   }
 
   function calcRealEstateTemp() {
@@ -60,14 +60,19 @@
     var cgScore = clamp(50 + avgCg * 8, 0, 100);
     var score = Math.round(clamp(hpScore * 0.50 + jrScore * 0.30 + cgScore * 0.20, 0, 100));
 
+    var easyRe = score >= 65
+      ? '집값이 옛날 최고가 근처예요. 무리한 대출은 조심하세요.'
+      : (score <= 40 ? '고점보다 많이 내려온 편이에요. 내 예산으로 골라보기 좋아요.' : '과열도 침체도 아닌 보통 흐름이에요. 급매 위주로 비교하세요.');
+
     return {
       score: score,
+      easy: easyRe,
       chips: [
-        '전고점 대비 ' + avgHp.toFixed(1) + '%',
-        '평균 전세가율 ' + avgJr.toFixed(1) + '%'
+        '최고가 대비 ' + avgHp.toFixed(0) + '%',
+        '집값 중 전세 ' + avgJr.toFixed(0) + '%'
       ],
       action: 'map',
-      cta: '실거래 · 급지 지도 보기 ›'
+      cta: '전국 실거래 지도 보기 ›'
     };
   }
 
@@ -89,14 +94,19 @@
     var usAvg = usVals.length ? (usVals.reduce(function (a, b) { return a + b; }, 0) / usVals.length) : 50;
     var score = Math.round(clamp((krAvg + usAvg) / 2, 0, 100));
 
+    var easySt = (krAvg < 35 && usAvg >= 40)
+      ? '한국 주식은 많이 내려 싸고, 미국은 보통 수준이에요.'
+      : (score <= 40 ? '1년 가격 중 아래쪽이라 비교적 싸진 편이에요.' : (score >= 70 ? '최근 많이 올라 추격 매수는 신중해야 해요.' : '1년 가격 중 중간쯤이라 무난한 흐름이에요.'));
+
     return {
       score: score,
+      easy: easySt,
       chips: [
-        '한국(코스피·닥) ' + Math.round(krAvg) + '°',
-        '미국(S&P·나스닥) ' + Math.round(usAvg) + '°'
+        '한국 증시 ' + Math.round(krAvg) + '°',
+        '미국 증시 ' + Math.round(usAvg) + '°'
       ],
       action: 'kr',
-      cta: '전종목 1.6만 · 시뮬레이터 ›'
+      cta: '쉬운 종목 탐색 · 수익 계산 ›'
     };
   }
 
@@ -114,18 +124,22 @@
     var kimpScore = kimp != null ? clamp(45 + kimp * 8, 0, 100) : fng;
     var score = Math.round(clamp(fng * 0.80 + kimpScore * 0.20, 0, 100));
 
-    var chips = ['공포·탐욕 ' + Math.round(fng) + '점'];
+    var chips = ['시장 심리 ' + Math.round(fng) + '점'];
     if (kimp != null) {
-      chips.push('김프 ' + (kimp >= 0 ? '+' : '') + kimp.toFixed(2) + '%');
+      chips.push(kimp >= 0 ? ('국내 +' + kimp.toFixed(1) + '% 비쌈') : ('국내 ' + kimp.toFixed(1) + '% 쌈'));
     } else if (snap.btc_change_24h != null) {
       var c24 = Number(snap.btc_change_24h);
-      chips.push('24h ' + (c24 >= 0 ? '+' : '') + c24.toFixed(2) + '%');
+      chips.push('하루 ' + (c24 >= 0 ? '+' : '') + c24.toFixed(1) + '%');
     }
+    var easyBt = score <= 25
+      ? '투자 심리가 꽁꽁 얼어 가격이 크게 식어 있어요.'
+      : (score >= 75 ? '단기 열기가 뜨거워 변동성에 주의가 필요해요.' : '과열과 공포 사이에서 방향을 찾는 중이에요.');
     return {
       score: score,
+      easy: easyBt,
       chips: chips,
       action: 'btc',
-      cta: '김프 차트 · 적립식 계산 ›'
+      cta: '시세 · 매달 모으기 계산 ›'
     };
   }
 
@@ -154,10 +168,10 @@
         '<line x1="137" y1="30" x2="133" y2="41"/>' +
         '<line x1="180" y1="61" x2="170" y2="68"/>' +
       '</g>' +
-      // 양끝·중앙 라벨 (아크와 겹침 0px)
-      '<text x="16" y="130" font-size="9.5" font-weight="800" fill="#2563eb" text-anchor="start">저평가</text>' +
-      '<text x="110" y="11" font-size="9" font-weight="700" fill="#6b7684" text-anchor="middle">중립 50°</text>' +
-      '<text x="204" y="130" font-size="9.5" font-weight="800" fill="#dc2626" text-anchor="end">과열</text>' +
+      // 양끝·중앙 라벨 (아크와 겹침 0px · 쉬운 한국어)
+      '<text x="16" y="130" font-size="9.5" font-weight="800" fill="#2563eb" text-anchor="start">싼 편</text>' +
+      '<text x="110" y="11" font-size="9" font-weight="700" fill="#6b7684" text-anchor="middle">보통 50°</text>' +
+      '<text x="204" y="130" font-size="9.5" font-weight="800" fill="#dc2626" text-anchor="end">비싼 편</text>' +
       // 바늘 (0도=-90deg, 100도=+90deg)
       '<g class="vtg-needle" style="transform:rotate(' + deg.toFixed(1) + 'deg);">' +
         '<polygon points="107,112 113,112 110.8,42 109.2,42" fill="#111827"/>' +
@@ -183,13 +197,13 @@
       '<section class="vtg-wrap" aria-label="3대 자산 실시간 과열 및 저평가 온도계">' +
         '<div class="vtg-head">' +
           '<div class="vtg-head-l">' +
-            '<h2 class="vtg-title">🌡️ 3대 자산 시장 온도계</h2>' +
-            '<span class="vtg-sub">저평가(0°) ↔ 중립(50°) ↔ 과열(100°) 실시간 지표</span>' +
+            '<h2 class="vtg-title">🌡️ 지금 비쌀까, 쌀까? 3대 시장 온도계</h2>' +
+            '<span class="vtg-sub">어려운 숫자 대신 온도로 3초 만에 확인하세요 (파랑=싼 편 ↔ 빨강=비싼 편)</span>' +
           '</div>' +
           '<div class="vtg-head-r">' +
-            '<span class="vtg-legend"><span>저평가</span><span class="vtg-lg-bar" aria-hidden="true"></span><span>과열</span></span>' +
-            '<a href="./decision-board.html" class="vtg-info-btn" id="vtg-decision-link" style="text-decoration:none;background:#eef4ff;border-color:#bfdbfe;color:#1d4ed8;">🚦 지표 신호등·결정 도우미 ›</a>' +
-            '<button type="button" class="vtg-info-btn" id="vtg-method-btn">' + (cache.showMethod ? '기준 닫기' : '산출 기준') + '</button>' +
+            '<span class="vtg-legend"><span>싼 편</span><span class="vtg-lg-bar" aria-hidden="true"></span><span>비싼 편</span></span>' +
+            '<a href="./decision-board.html" class="vtg-info-btn" id="vtg-decision-link" style="text-decoration:none;background:#eef4ff;border-color:#bfdbfe;color:#1d4ed8;">🚦 쉬운 지표 신호등 ›</a>' +
+            '<button type="button" class="vtg-info-btn" id="vtg-method-btn">' + (cache.showMethod ? '기준 닫기' : '어떻게 계산?') + '</button>' +
           '</div>' +
         '</div>' +
 
@@ -203,6 +217,7 @@
               '</div>' +
               '<div class="vtg-svg-box">' + buildGaugeSvg(c.id, c.data.score) + '</div>' +
               '<div class="vtg-score-row"><span class="vtg-score ' + t.cls + '">' + c.data.score + '</span><span class="vtg-unit">°C</span></div>' +
+              (c.data.easy ? '<p class="vtg-easy">' + esc(c.data.easy) + '</p>' : '') +
               '<div class="vtg-metrics">' +
                 c.data.chips.map(function (ch) { return '<span class="vtg-chip">' + esc(ch) + '</span>'; }).join('') +
               '</div>' +

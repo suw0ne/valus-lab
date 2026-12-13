@@ -172,6 +172,14 @@
   font-weight: 800;
   color: #6b7684;
 }
+.vtg-easy {
+  margin: 6px 0 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #333d4b;
+  line-height: 1.42;
+  word-break: keep-all;
+}
 
 .vtg-metrics {
   display: flex;

@@ -392,57 +392,57 @@
 
       '<div class="vtoss-sig-dock" aria-label="VALUS 5대 시그니처 바로가기">' +
         '<a class="vtoss-sig-tile is-hero" href="./budget-finder.html">' +
-          '<span class="vtoss-sig-top"><span class="vtoss-sig-t">🧭 살 수 있는 집</span><span class="vtoss-sig-tag">대표</span></span>' +
-          '<span class="vtoss-sig-sub">DSR3 · 매달 남는 생활비</span>' +
+          '<span class="vtoss-sig-top"><span class="vtoss-sig-t">🧭 살 수 있는 집</span><span class="vtoss-sig-tag">인기</span></span>' +
+          '<span class="vtoss-sig-sub">내 현금·월급 맞춤 추천</span>' +
         '</a>' +
         '<a class="vtoss-sig-tile" href="./portfolio.html">' +
           '<span class="vtoss-sig-top"><span class="vtoss-sig-t">💼 내 순자산</span></span>' +
-          '<span class="vtoss-sig-sub' + (savedNetWorthTxt ? ' live' : '') + '">' + esc(savedNetWorthTxt || '부동산·주식·코인·CSV') + '</span>' +
+          '<span class="vtoss-sig-sub' + (savedNetWorthTxt ? ' live' : '') + '">' + esc(savedNetWorthTxt || '집·주식·코인 한눈에') + '</span>' +
         '</a>' +
         '<a class="vtoss-sig-tile" href="./decision-board.html">' +
-          '<span class="vtoss-sig-top"><span class="vtoss-sig-t">🚦 지표 신호등</span></span>' +
-          '<span class="vtoss-sig-sub">3초 국면 · 상황별 체크</span>' +
+          '<span class="vtoss-sig-top"><span class="vtoss-sig-t">🚦 쉬운 지표 신호등</span></span>' +
+          '<span class="vtoss-sig-sub">지금 사도 될까? 3초 요약</span>' +
         '</a>' +
         '<a class="vtoss-sig-tile" href="./compare-rankings.html">' +
-          '<span class="vtoss-sig-top"><span class="vtoss-sig-t">⚖️ 1:1 비교·TOP</span></span>' +
-          '<span class="vtoss-sig-sub' + (savedComplexCnt ? ' live' : '') + '">' + esc(savedComplexCnt ? ('★ 관심단지 ' + savedComplexCnt + '곳 비교') : '신고가·급락 TOP 80') + '</span>' +
+          '<span class="vtoss-sig-top"><span class="vtoss-sig-t">⚖️ 아파트 1:1 비교</span></span>' +
+          '<span class="vtoss-sig-sub' + (savedComplexCnt ? ' live' : '') + '">' + esc(savedComplexCnt ? ('★ 찜한 단지 ' + savedComplexCnt + '곳') : '신고가·급락 순위 보기') + '</span>' +
         '</a>' +
-        '<a class="vtoss-sig-tile" href="./nationwide-trades.html">' +
-          '<span class="vtoss-sig-top"><span class="vtoss-sig-t">🏘️ 4.4만 실거래</span></span>' +
-          '<span class="vtoss-sig-sub">전국 252개 시군구</span>' +
+        '<a class="vtoss-sig-tile" href="./cheongyak-radar.html">' +
+          '<span class="vtoss-sig-top"><span class="vtoss-sig-t">📅 청약·입주 달력</span></span>' +
+          '<span class="vtoss-sig-sub">내 가점 청약 · 입주물량</span>' +
         '</a>' +
       '</div>' +
 
-      '<div class="vtoss-ticker-strip" aria-label="실시간 6대 시장 핵심 지표">' +
+      '<div class="vtoss-ticker-strip" aria-label="오늘의 핵심 시장 흐름 쉬운 요약">' +
         '<button type="button" class="vtoss-tk-chip" data-act="kr">' +
-          '<span class="vtoss-tk-lbl">코스피</span>' +
+          '<span class="vtoss-tk-lbl">한국 증시 (코스피)</span>' +
           '<strong class="vtoss-tk-val">' + esc(krPriceTxt) + '</strong>' +
-          '<span class="vtoss-tk-chg ' + (krChgNum >= 0 ? 'up' : 'dn') + '">' + esc(krChgTxt || '-') + '</span>' +
+          '<span class="vtoss-tk-chg ' + (krChgNum >= 0 ? 'up' : 'dn') + '">' + esc(krChgTxt ? (krChgTxt + (krChgNum <= -2 ? ' · 많이 내림' : (krChgNum >= 2 ? ' · 많이 오름' : (krChgNum >= 0 ? ' · 오름' : ' · 내림')))) : '-') + '</span>' +
         '</button>' +
         '<button type="button" class="vtoss-tk-chip" data-act="us">' +
-          '<span class="vtoss-tk-lbl">S&amp;P 500</span>' +
+          '<span class="vtoss-tk-lbl">미국 대표 (S&amp;P500)</span>' +
           '<strong class="vtoss-tk-val">' + esc(spPriceTxt) + '</strong>' +
-          '<span class="vtoss-tk-chg ' + (spChgNum >= 0 ? 'up' : 'dn') + '">' + esc(spChgTxt || '-') + '</span>' +
+          '<span class="vtoss-tk-chg ' + (spChgNum >= 0 ? 'up' : 'dn') + '">' + esc(spChgTxt ? (spChgTxt + (spChgNum >= 0 ? ' · 오름' : ' · 내림')) : '-') + '</span>' +
         '</button>' +
         '<button type="button" class="vtoss-tk-chip" data-act="us">' +
-          '<span class="vtoss-tk-lbl">나스닥</span>' +
+          '<span class="vtoss-tk-lbl">미국 기술주 (나스닥)</span>' +
           '<strong class="vtoss-tk-val">' + esc(nqPriceTxt) + '</strong>' +
-          '<span class="vtoss-tk-chg ' + (nqChgNum >= 0 ? 'up' : 'dn') + '">' + esc(nqChgTxt || '-') + '</span>' +
+          '<span class="vtoss-tk-chg ' + (nqChgNum >= 0 ? 'up' : 'dn') + '">' + esc(nqChgTxt ? (nqChgTxt + (nqChgNum >= 0 ? ' · 오름' : ' · 내림')) : '-') + '</span>' +
         '</button>' +
         '<button type="button" class="vtoss-tk-chip" data-act="fx">' +
-          '<span class="vtoss-tk-lbl">원/달러</span>' +
+          '<span class="vtoss-tk-lbl">달러 가격 (환율)</span>' +
           '<strong class="vtoss-tk-val">' + esc(usdTxt) + '</strong>' +
-          '<span class="vtoss-tk-chg muted">' + esc(fxSub.replace('실시간 · ', '')) + '</span>' +
+          '<span class="vtoss-tk-chg ' + (fxVal < 1350 ? 'dn' : (fxVal > 1420 ? 'up' : 'muted')) + '">' + (fxVal < 1350 ? '평소보다 싼 편' : (fxVal > 1420 ? '달러 비싼 편' : '보통 수준')) + '</span>' +
         '</button>' +
         '<button type="button" class="vtoss-tk-chip" data-act="macro">' +
-          '<span class="vtoss-tk-lbl">미 국채 10Y</span>' +
+          '<span class="vtoss-tk-lbl">대출금리 기준</span>' +
           '<strong class="vtoss-tk-val">' + esc(us10Txt) + '</strong>' +
-          '<span class="vtoss-tk-chg muted">기준 ' + esc(fedTxt) + '</span>' +
+          '<span class="vtoss-tk-chg ' + (Number(m && m.us_10y) >= 4.5 ? 'up' : 'muted') + '">' + (Number(m && m.us_10y) >= 4.5 ? '이자 부담 높음' : '금리 보통') + '</span>' +
         '</button>' +
         '<button type="button" class="vtoss-tk-chip" data-act="btc">' +
-          '<span class="vtoss-tk-lbl">BTC · 김프</span>' +
+          '<span class="vtoss-tk-lbl">비트코인</span>' +
           '<strong class="vtoss-tk-val">' + esc(btcTxt) + '</strong>' +
-          '<span class="vtoss-tk-chg ' + (btcChgNum >= 0 ? 'up' : 'dn') + '">' + esc(kimpTxt ? kimpTxt.replace('김프 ', '') : btcChg) + '</span>' +
+          '<span class="vtoss-tk-chg ' + (kimpVal != null ? (kimpVal >= 2 ? 'up' : 'dn') : (btcChgNum >= 0 ? 'up' : 'dn')) + '">' + esc(kimpVal != null ? (kimpVal >= 0 ? ('국내 +' + kimpVal.toFixed(1) + '% 비쌈') : ('국내 ' + kimpVal.toFixed(1) + '% 쌈')) : btcChg) + '</span>' +
         '</button>' +
       '</div>' +
 
@@ -516,12 +516,12 @@
             '<div style="display:flex;align-items:center;gap:8px;"><button type="button" class="vtoss-more-btn" id="vtoss-wizard-open" style="color:#3182f6;">30초 한도 ›</button><button type="button" class="vtoss-more-btn" data-act="calc">전체 열기 ›</button></div>' +
           '</div>' +
           '<div class="vtoss-tool-grid">' +
-            '<button type="button" class="vtoss-tool-tile" data-tool-jump="dsr"><strong>DSR 한도</strong><span>내 연봉 최대 주담대</span></button>' +
-            '<button type="button" class="vtoss-tool-tile" data-tool-jump="loan"><strong>주담대 갈아타기</strong><span>대환 절약·마통 삭감</span></button>' +
-            '<button type="button" class="vtoss-tool-tile" data-tool-jump="cheongyak84"><strong>청약가점 84점</strong><span>당첨권·5년 로드맵</span></button>' +
-            '<button type="button" class="vtoss-tool-tile" data-tool-jump="tax3"><strong>3대 세금 PDF</strong><span>취득·보유·양도세</span></button>' +
-            '<button type="button" class="vtoss-tool-tile" data-tool-jump="rent"><strong>전세 vs 월세</strong><span>5년 실질 주거비</span></button>' +
-            '<button type="button" class="vtoss-tool-tile" data-tool-jump="bonus"><strong>연말정산 절세</strong><span>연금·IRP 198만 환급</span></button>' +
+            '<button type="button" class="vtoss-tool-tile" data-tool-jump="dsr"><strong>대출 한도 계산</strong><span>내 연봉으로 빌릴 최대 금액</span></button>' +
+            '<button type="button" class="vtoss-tool-tile" data-tool-jump="loan"><strong>대출 갈아타기</strong><span>이자 얼마나 아낄지 비교</span></button>' +
+            '<button type="button" class="vtoss-tool-tile" data-tool-jump="cheongyak84"><strong>내 청약 점수</strong><span>84점 만점 당첨 가능성</span></button>' +
+            '<button type="button" class="vtoss-tool-tile" data-tool-jump="tax3"><strong>부동산 세금 계산</strong><span>살 때·가질 때·팔 때 세금</span></button>' +
+            '<button type="button" class="vtoss-tool-tile" data-tool-jump="rent"><strong>전세 vs 월세</strong><span>5년 동안 뭐가 더 유리할까</span></button>' +
+            '<button type="button" class="vtoss-tool-tile" data-tool-jump="bonus"><strong>연말정산 환급</strong><span>세금 얼마나 돌려받을까</span></button>' +
           '</div>' +
         '</section>' +
       '</div>';

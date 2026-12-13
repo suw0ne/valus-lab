@@ -58,7 +58,7 @@
   <link rel="stylesheet" href="./valus-hogangnono-all.css?v=770" />
   <link rel="stylesheet" href="./valus-proptech-parity.css?v=690" />
   <link rel="stylesheet" href="./valus-toss-ux.css?v=900" />
-  <link rel="stylesheet" href="./valus-temp-gauges.css?v=850" />
+  <link rel="stylesheet" href="./valus-temp-gauges.css?v=910" />
   <link rel="stylesheet" href="./valus-visitor-stats.css?v=690" />
   <link rel="stylesheet" href="./valus-nav-v70.css?v=900" />
   <link rel="stylesheet" href="./valus-intel-charts.css?v=150" media="print" onload="this.media='all'" />
@@ -9485,30 +9485,30 @@
     <section id="slide-macro" class="slide slide-navy" data-view="macro" data-slide-title="자산 리서치">
       <div class="slide-inner">
         <div class="slide-head reveal">
-          <h2 id="asset-hero-title">한국주식 · 미국주식 · 비트코인 리서치</h2>
-          <p id="asset-hero-sub">미 연준(FRED)·환율·실시간 시세와 0원 세금·프리미엄 계산기를 한 화면에 정리했습니다.</p>
+          <h2 id="asset-hero-title">한눈에 보는 한국·미국 주식과 비트코인</h2>
+          <p id="asset-hero-sub">어려운 경제 숫자 대신, 지금 환율·금리·시세가 내 돈에 어떤 의미인지 쉽게 풀어 정리했습니다.</p>
         </div>
 
         <div class="macro-kpi-grid reveal" id="macro-kpi-grid" aria-label="자산별 핵심 라이브 지표">
           <div class="macro-kpi-card">
-            <span class="macro-kpi-label" id="mk-l1">원 / 달러 환율 (USD/KRW)</span>
+            <span class="macro-kpi-label" id="mk-l1">달러 가격 (1달러당 원화)</span>
             <span class="macro-kpi-val" id="mk-usdkrw">-</span>
-            <span class="macro-kpi-sub" id="mk-usdkrw-sub">공개 환율 피드 자동 동기화</span>
+            <span class="macro-kpi-sub" id="mk-usdkrw-sub">해외주식·여행 환전 기준 (자동 갱신)</span>
           </div>
           <div class="macro-kpi-card">
-            <span class="macro-kpi-label" id="mk-l2">비트코인 (BTC / USD)</span>
+            <span class="macro-kpi-label" id="mk-l2">비트코인 해외 가격 (달러)</span>
             <span class="macro-kpi-val" id="mk-btcusd">-</span>
-            <span class="macro-kpi-sub" id="mk-btcusd-sub">CoinGecko 공개 시세 기준</span>
+            <span class="macro-kpi-sub" id="mk-btcusd-sub">글로벌 공개 시세 기준</span>
           </div>
           <div class="macro-kpi-card">
-            <span class="macro-kpi-label" id="mk-l3">미 국채 10년물 · 연준 금리</span>
+            <span class="macro-kpi-label" id="mk-l3">대출금리 기준 (미국 10년 금리)</span>
             <span class="macro-kpi-val" id="mk-jpykrw">-</span>
-            <span class="macro-kpi-sub" id="mk-jpykrw-sub">미 연준(FRED) 공식 통계</span>
+            <span class="macro-kpi-sub" id="mk-jpykrw-sub">높을수록 주담대·주식 부담 커짐</span>
           </div>
           <div class="macro-kpi-card">
-            <span class="macro-kpi-label" id="mk-l4">미국 M2 유동성 · CPI</span>
+            <span class="macro-kpi-label" id="mk-l4">시중에 풀린 돈 · 미국 물가</span>
             <span class="macro-kpi-val" id="mk-m2val">실시간 동기화</span>
-            <span class="macro-kpi-sub" id="mk-updated">공식 데이터 기준 업데이트</span>
+            <span class="macro-kpi-sub" id="mk-updated">돈이 늘고 물가가 낮을수록 우호적</span>
           </div>
         </div>
 
@@ -13430,6 +13430,7 @@
           { key: 'budget', label: '🧭 내 돈으로 살 집', act: function () { window.location.href = './budget-finder.html'; } },
           { key: 'nw44k', label: '전국 4.4만 실거래', act: function () { window.location.href = './nationwide-trades.html'; } },
           { key: 'compare', label: '⚖️ 1:1 비교·TOP 랭킹', act: function () { window.location.href = './compare-rankings.html'; } },
+          { key: 'cheongyak_cal', label: '📅 청약·입주 달력', act: function () { window.location.href = './cheongyak-radar.html'; } },
           { key: 'listings', label: '매물 올리기·보기', act: function () { window.location.href = './listings.html'; } },
           { key: 'radar', label: '급지·회복률 레이더', act: function () { jumpToCategory('radar'); } },
           { key: 'realestate', label: '청약·부동산 브리핑', act: function () { jumpToCategory('realestate'); } },
@@ -19254,7 +19255,7 @@
   <script src="./valus-imjang-tour.js?v=400" defer></script>
   <script src="./valus-live-feed.js?v=760" defer></script>
   <script src="./valus-toss-securities.js?v=732" defer></script>
-  <script src="./valus-stock-simulator.js?v=840" defer></script>
+  <script src="./valus-stock-simulator.js?v=910" defer></script>
   <script src="./valus-all-stocks.js?v=900" defer></script>
   <script src="./valus-visual-craft.js?v=430" defer></script>
   <script src="./valus-superapp-leaders.js?v=460" defer></script>
@@ -19262,9 +19263,9 @@
   <script src="./valus-proptech-parity.js?v=690" defer></script>
   <script src="./valus-hogangnono-all.js?v=810" defer></script>
   <script src="./valus-kimp-chart.js?v=730" defer></script>
-  <script src="./valus-crypto-dca.js?v=830" defer></script>
-  <script src="./valus-temp-gauges.js?v=890" defer></script>
-  <script src="./valus-toss-ux.js?v=900" defer></script>
+  <script src="./valus-crypto-dca.js?v=910" defer></script>
+  <script src="./valus-temp-gauges.js?v=910" defer></script>
+  <script src="./valus-toss-ux.js?v=910" defer></script>
   <script src="./valus-visitor-stats.js?v=830" defer></script>
   <script src="./valus-calc-studio.js?v=730" defer></script>
   <script src="./valus-cheongyak-score.js?v=740" defer></script>

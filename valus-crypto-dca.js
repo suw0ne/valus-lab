@@ -89,9 +89,9 @@
 
     el.innerHTML =
       '<section class="vcd-wrap" aria-label="코인 적립식 및 김치프리미엄 시뮬레이터">' +
-        '<span class="vcd-kicker">실시간 업비트·김프 연동 · 고변동성 시나리오</span>' +
-        '<h3 class="vcd-title">₿ 코인 적립식(DCA) · 김프 진입가 시뮬레이터</h3>' +
-        '<p class="vcd-sub">주요 디지털자산 4종의 실시간 원화 시세와 김프를 바탕으로 적립식 투자 시나리오(하락·중립·상승)별 예상 평가금액을 비교합니다.</p>' +
+        '<span class="vcd-kicker">실시간 국내·해외 시세 연동 · 쉬운 계산기</span>' +
+        '<h3 class="vcd-title">₿ 매달 코인 모으기 · 국내 가격 차이 계산기</h3>' +
+        '<p class="vcd-sub">비트코인·이더리움 등 주요 코인을 매달 조금씩 모았을 때, 가격이 오르거나 내렸을 때 내 돈이 얼마가 되는지 쉽게 계산해 드립니다.</p>' +
 
         '<div class="vcd-coins">' +
           COINS.map(function (c) {
@@ -133,7 +133,7 @@
               '</div>' +
             '</div>' +
             '<div class="vcd-fld">' +
-              '<div class="vcd-fld-hd"><span>가정 연 변동률 (중립 기준)</span><span class="vcd-fld-val">' + (midPct >= 0 ? '+' : '') + midPct + '% /년</span></div>' +
+              '<div class="vcd-fld-hd"><span>1년에 얼마나 오를지 가정 (보통 기준)</span><span class="vcd-fld-val">' + (midPct >= 0 ? '+' : '') + midPct + '% /년</span></div>' +
               '<input type="range" id="vcd-rng" class="vcd-rng" min="-20" max="30" step="2" value="' + midPct + '" />' +
             '</div>' +
           '</div>' +

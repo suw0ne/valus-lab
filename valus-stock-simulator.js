@@ -315,7 +315,7 @@
             '</div>' +
 
             '<div class="vss-field">' +
-              '<div class="vss-field-head"><span>가정 연 수익률 (배당 포함)</span><span class="vss-field-val">' + (midRate >= 0 ? '+' : '') + midRate.toFixed(1) + '% /년</span></div>' +
+              '<div class="vss-field-head"><span>1년에 얼마나 오를지 가정 (배당 포함)</span><span class="vss-field-val">' + (midRate >= 0 ? '+' : '') + midRate.toFixed(1) + '% /년</span></div>' +
               '<input type="range" id="vss-rate-rng" class="vss-range" min="-5" max="20" step="0.5" value="' + midRate + '" />' +
             '</div>' +
 
@@ -341,7 +341,7 @@
                 '<div class="vss-kpi-sub">총 투입 원금 ' + esc(fmtMan(midRes.totalContrib)) + '원' + (midRes.capTax > 0 ? ' · 양도세 약 ' + esc(fmtMan(midRes.capTax)) + ' 반영' : '') + '</div>' +
               '</div>' +
               '<div class="vss-kpi">' +
-                '<div class="vss-kpi-lbl">예상 세후 순수익 (총 수익률)</div>' +
+                '<div class="vss-kpi-lbl">세금 빼고 실제 버는 돈 (수익률)</div>' +
                 '<div class="vss-kpi-val ' + (midRes.netGain >= 0 ? 'red' : 'blue') + '">' + (midRes.netGain >= 0 ? '+' : '') + esc(fmtMan(midRes.netGain)) + '원 (' + (midRes.netRoiPct >= 0 ? '+' : '') + midRes.netRoiPct.toFixed(1) + '%)</div>' +
                 '<div class="vss-kpi-sub">가정 연 ' + midRate.toFixed(1) + '% · ' + (state.accountType === 'isa' ? '절세 계좌 기준' : '일반 과세 기준') + '</div>' +
               '</div>' +
