@@ -1,0 +1,659 @@
+/* VALUS LAB 배당 월세 계산기 · 12개월 캘린더 · DRIP 눈덩이 (전용 프리픽스: .vdiv-*) */
+.vdiv-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  color: #191f28;
+}
+
+.vdiv-shell *,
+.vdiv-shell *::before,
+.vdiv-shell *::after {
+  box-sizing: border-box;
+}
+
+/* 히어로 헤더 */
+.vdiv-hero {
+  background: linear-gradient(135deg, #0d1629 0%, #152544 65%, #1d3560 100%);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 22px 22px 20px;
+  box-shadow: 0 10px 28px rgba(13, 22, 41, 0.14);
+  min-width: 0;
+}
+
+.vdiv-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.vdiv-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(223, 193, 115, 0.18);
+  border: 1px solid rgba(223, 193, 115, 0.42);
+  color: #f3dc98;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.vdiv-hero-title {
+  margin: 0 0 6px;
+  font-size: 1.42rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.vdiv-hero-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* 실시간 시장 지수 참고 띠 (market_quotes.json) */
+.vdiv-market-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.vdiv-mq-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.75rem;
+  color: #e6eefc;
+  font-variant-numeric: tabular-nums;
+}
+
+.vdiv-mq-up {
+  color: #ff8b8b;
+  font-weight: 700;
+}
+
+.vdiv-mq-down {
+  color: #7cc4ff;
+  font-weight: 700;
+}
+
+/* 탭 네비게이션 */
+.vdiv-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 6px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.vdiv-tab-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  border-radius: 12px;
+  padding: 11px 10px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #4e5968;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  text-align: center;
+  min-width: 0;
+}
+
+.vdiv-tab-btn:hover {
+  background: #f2f5f9;
+  color: #191f28;
+}
+
+.vdiv-tab-btn.is-active {
+  background: #1b64da;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(27, 100, 218, 0.24);
+}
+
+/* 메인 2단 그리드 */
+.vdiv-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
+  gap: 16px;
+  align-items: start;
+  min-width: 0;
+}
+
+.vdiv-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 18px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+  min-width: 0;
+}
+
+.vdiv-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  min-width: 0;
+}
+
+.vdiv-card-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #191f28;
+}
+
+.vdiv-sub-btn {
+  appearance: none;
+  border: 1px solid #d4deec;
+  background: #f7faff;
+  color: #1b64da;
+  border-radius: 9px;
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.vdiv-sub-btn:hover {
+  background: #e8f1ff;
+}
+
+/* 프리셋 버튼 */
+.vdiv-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.vdiv-chip {
+  appearance: none;
+  border: 1px solid #dde4ee;
+  background: #f8fafc;
+  color: #333d4b;
+  border-radius: 10px;
+  padding: 7px 11px;
+  font-family: inherit;
+  font-size: 0.79rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.vdiv-chip:hover {
+  border-color: #93b8f7;
+  color: #1b64da;
+}
+
+.vdiv-chip.is-active {
+  background: #edf4ff;
+  border-color: #1b64da;
+  color: #1b64da;
+}
+
+/* 입력 컨트롤 */
+.vdiv-field {
+  margin-bottom: 14px;
+  min-width: 0;
+}
+
+.vdiv-field:last-child {
+  margin-bottom: 0;
+}
+
+.vdiv-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.vdiv-label {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: #333d4b;
+}
+
+.vdiv-val-strong {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #1b64da;
+  font-variant-numeric: tabular-nums;
+}
+
+.vdiv-range {
+  width: 100%;
+  accent-color: #1b64da;
+  cursor: pointer;
+  margin: 2px 0 4px;
+}
+
+.vdiv-range-hints {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: #8b95a1;
+  font-variant-numeric: tabular-nums;
+}
+
+.vdiv-inline-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  min-width: 0;
+}
+
+.vdiv-num-input {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #d5dce6;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #191f28;
+  background: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.vdiv-num-input:focus {
+  outline: 2px solid rgba(27, 100, 218, 0.25);
+  border-color: #1b64da;
+}
+
+/* 토스식 한 문장 결론 배너 */
+.vdiv-conclusion {
+  background: linear-gradient(135deg, #f0f6ff 0%, #f8fbff 100%);
+  border: 1px solid #cfe0ff;
+  border-radius: 16px;
+  padding: 15px 16px;
+  margin-bottom: 14px;
+}
+
+.vdiv-conclusion-eyebrow {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #1b64da;
+  margin-bottom: 4px;
+}
+
+.vdiv-conclusion-text {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.55;
+  color: #191f28;
+}
+
+.vdiv-conclusion-text strong {
+  color: #1b64da;
+}
+
+/* 3단 KPI 카드 */
+.vdiv-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+  min-width: 0;
+}
+
+.vdiv-kpi {
+  background: #f8fafc;
+  border: 1px solid #e5ebf3;
+  border-radius: 14px;
+  padding: 12px 12px;
+  min-width: 0;
+}
+
+.vdiv-kpi-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #6b7684;
+  margin-bottom: 4px;
+}
+
+.vdiv-kpi-num {
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: #191f28;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.vdiv-kpi-sub {
+  font-size: 0.72rem;
+  color: #4e5968;
+  margin-top: 3px;
+}
+
+.vdiv-kpi.is-accent {
+  background: #eef5ff;
+  border-color: #c8defe;
+}
+
+.vdiv-kpi.is-accent .vdiv-kpi-num {
+  color: #1b64da;
+}
+
+.vdiv-kpi.is-warn {
+  background: #fff5f5;
+  border-color: #fecaca;
+}
+
+.vdiv-kpi.is-warn .vdiv-kpi-num {
+  color: #d92d20;
+}
+
+.vdiv-kpi.is-safe {
+  background: #effcf6;
+  border-color: #b8ebd0;
+}
+
+.vdiv-kpi.is-safe .vdiv-kpi-num {
+  color: #0b7a4b;
+}
+
+/* 경보 / 안내 박스 */
+.vdiv-alert {
+  border-radius: 14px;
+  padding: 13px 14px;
+  font-size: 0.83rem;
+  line-height: 1.52;
+  margin-bottom: 14px;
+}
+
+.vdiv-alert.is-safe {
+  background: #effcf6;
+  border: 1px solid #bfead3;
+  color: #0f5132;
+}
+
+.vdiv-alert.is-warn {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #9a3412;
+}
+
+.vdiv-alert.is-danger {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.vdiv-alert-title {
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+/* 계좌별 비교 표 */
+.vdiv-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e5ebf3;
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+.vdiv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.vdiv-table th,
+.vdiv-table td {
+  padding: 9px 10px;
+  text-align: right;
+  border-bottom: 1px solid #eef2f7;
+  white-space: nowrap;
+}
+
+.vdiv-table th:first-child,
+.vdiv-table td:first-child {
+  text-align: left;
+}
+
+.vdiv-table thead th {
+  background: #f8fafc;
+  color: #4e5968;
+  font-weight: 700;
+}
+
+.vdiv-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.vdiv-table .is-highlight td {
+  background: #f2f7ff;
+  font-weight: 800;
+  color: #1b64da;
+}
+
+/* SVG 차트 박스 */
+.vdiv-chart-box {
+  background: #fbfcfe;
+  border: 1px solid #e5ebf3;
+  border-radius: 14px;
+  padding: 12px 10px 8px;
+  margin-bottom: 14px;
+  min-width: 0;
+}
+
+.vdiv-chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 0 4px;
+}
+
+.vdiv-chart-title {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #191f28;
+}
+
+.vdiv-legend {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.73rem;
+  color: #4e5968;
+  font-weight: 600;
+}
+
+.vdiv-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+.vdiv-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 12개월 미니 그리드 */
+.vdiv-month-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.vdiv-month-cell {
+  background: #f8fafc;
+  border: 1px solid #e5ebf3;
+  border-radius: 10px;
+  padding: 8px 6px;
+  text-align: center;
+  min-width: 0;
+}
+
+.vdiv-month-cell.is-peak {
+  background: #edf4ff;
+  border-color: #9ec0fb;
+}
+
+.vdiv-month-cell.is-empty {
+  background: #fff5f5;
+  border-color: #fecaca;
+}
+
+.vdiv-month-name {
+  font-size: 0.71rem;
+  font-weight: 700;
+  color: #6b7684;
+}
+
+.vdiv-month-val {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #191f28;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 액션 바 */
+.vdiv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.vdiv-btn-primary {
+  appearance: none;
+  border: 0;
+  background: #1b64da;
+  color: #ffffff;
+  border-radius: 11px;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vdiv-btn-primary:hover {
+  background: #1452b8;
+}
+
+.vdiv-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border: 1px solid #d4deec;
+  background: #ffffff;
+  color: #333d4b;
+  border-radius: 11px;
+  padding: 9px 13px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.vdiv-btn-ghost:hover {
+  background: #f4f7fb;
+  color: #1b64da;
+}
+
+.vdiv-toast {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0b7a4b;
+}
+
+/* 보유 자산 연동 카드 */
+.vdiv-gap-box {
+  background: #f7f9fc;
+  border: 1px dashed #c4d2e4;
+  border-radius: 13px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  font-size: 0.81rem;
+  line-height: 1.5;
+  color: #333d4b;
+}
+
+/* 면책 푸터 */
+.vdiv-disclaimer {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+  padding: 13px 16px;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: #6b7684;
+}
+
+@media (max-width: 880px) {
+  .vdiv-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .vdiv-hero {
+    padding: 18px 16px 16px;
+  }
+  .vdiv-hero-title {
+    font-size: 1.2rem;
+  }
+  .vdiv-tabs {
+    gap: 5px;
+    padding: 5px;
+  }
+  .vdiv-tab-btn {
+    padding: 9px 6px;
+    font-size: 0.78rem;
+  }
+  .vdiv-card {
+    padding: 15px 14px;
+  }
+  .vdiv-kpi-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vdiv-inline-inputs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vdiv-month-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

@@ -397,6 +397,7 @@
     sortBy: 'default', // 'default' | 'chg' | 'div'
     stars: loadStars(),
     query: '',
+    compactMode: false, // v109.0 토스증권식 테이블 요약 접기/펼치기 밀도 토글
     showKrwForUs: true,
     usdKrw: 1325.5,
     jpy100Krw: 821.1,
@@ -717,6 +718,7 @@
               '<option value="chg"' + (state.sortBy === 'chg' ? ' selected' : '') + '>등락률 높은순</option>' +
               '<option value="div"' + (state.sortBy === 'div' ? ' selected' : '') + '>배당·금리 높은순</option>' +
             '</select>' +
+            '<button type="button" class="vts-cur-btn' + (state.compactMode ? ' is-krw' : '') + '" id="vts-compact-toggle">' + (state.compactMode ? '요약 펼치기' : '요약 접기') + '</button>' +
             '<button type="button" class="vts-cur-btn' + (state.showKrwForUs ? ' is-krw' : '') + '" id="vts-cur-toggle">' + (state.showKrwForUs ? '₩ 원화 보기' : '$ 달러 보기') + '</button>' +
           '</div>' +
         '</div>' +
@@ -735,7 +737,7 @@
           }).join('') +
         '</div>' +
         starSummaryHtml +
-        '<div class="vts-list">' + (rowsHtml || '<div style="padding:20px;text-align:center;font-size:0.82rem;color:#6b7684;">' + (state.tab === 'star' ? '종목 왼쪽 ☆ 버튼을 눌러 관심 포트폴리오를 담아보세요.' : (state.quickFilter !== 'all' ? '선택한 쉬운 조건에 맞는 종목이 현재 탭에 없습니다. <button type="button" id="vts-qf-reset" style="margin-left:6px;padding:4px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#1b64da;font-weight:800;cursor:pointer;">조건 해제</button>' : '검색 결과가 없습니다.')) + '</div>') + '</div>' +
+        '<div class="vts-list' + (state.compactMode ? ' is-compact' : '') + '">' + (rowsHtml || '<div style="padding:20px;text-align:center;font-size:0.82rem;color:#6b7684;">' + (state.tab === 'star' ? '종목 왼쪽 ☆ 버튼을 눌러 관심 포트폴리오를 담아보세요.' : (state.quickFilter !== 'all' ? '선택한 쉬운 조건에 맞는 종목이 현재 탭에 없습니다. <button type="button" id="vts-qf-reset" style="margin-left:6px;padding:4px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#1b64da;font-weight:800;cursor:pointer;">조건 해제</button>' : '검색 결과가 없습니다.')) + '</div>') + '</div>' +
         '<div class="vts-foot">※ 시세 기준: ' + esc(state.quotesUpdatedAt || '최신 종가') + ' · 실시간 환율 ' + Number(state.usdKrw).toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '원 · 미 국채 10Y ' + state.us10y.toFixed(2) + '% · 연준 ' + state.fedFunds.toFixed(2) + '%. 특정 종목 매수·매도 권유가 아닙니다.</div>' +
       '</section>';
 
@@ -756,6 +758,13 @@
       fxAmtEl.oninput = function () {
         state.fxAmt = Math.max(0, Number(fxAmtEl.value) || 0);
         if (fxOutEl) fxOutEl.textContent = computeFxSummary();
+      };
+    }
+    var cmpToggle = document.getElementById('vts-compact-toggle');
+    if (cmpToggle) {
+      cmpToggle.onclick = function () {
+        state.compactMode = !state.compactMode;
+        renderBoard();
       };
     }
     var curBtn = document.getElementById('vts-cur-toggle');

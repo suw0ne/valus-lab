@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; script-src 'self'; connect-src 'self';" />
+  <title>2026 배당 월세 계산기 · 12개월 캘린더 &amp; DRIP 눈덩이 | VALUS LAB</title>
+  <meta name="description" content="월 50만~300만 원 세후 배당을 받기 위한 필요 원금 역산, ISA·연금 절세 비중 및 2,000만 원 금융소득종합과세 경보, 12개월 월세형 배당 캘린더, 10~20년 배당 재투자(DRIP) 눈덩이를 1초 만에 시뮬레이션합니다." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="./valus-dividend-planner.css?v=1090" />
+  <link rel="stylesheet" href="./valus-next-journey.css?v=1090" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f6f8fa;
+      color: #191f28;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .vdiv-page-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 52px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+    }
+    .vdiv-page-bar-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+    .vdiv-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #191f28;
+      font-weight: 800;
+      font-size: 0.94rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .vdiv-brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: #080e1d;
+      color: #dfc173;
+      font-weight: 900;
+      font-size: 0.82rem;
+    }
+    .vdiv-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      min-width: 0;
+    }
+    .vdiv-nav-links::-webkit-scrollbar {
+      display: none;
+    }
+    .vdiv-nav-link {
+      text-decoration: none;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: #4e5968;
+      padding: 6px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .vdiv-nav-link:hover {
+      background: #eef4ff;
+      color: #1b64da;
+    }
+    .vdiv-page-main {
+      max-width: 1180px;
+      margin: 16px auto 44px;
+      padding: 0 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="vdiv-page-bar">
+    <div class="vdiv-page-bar-inner">
+      <a class="vdiv-brand" href="./">
+        <span class="vdiv-brand-mark">V</span>
+        <span>VALUS LAB</span>
+      </a>
+      <nav class="vdiv-nav-links" aria-label="핵심 이동">
+        <a class="vdiv-nav-link" href="./">홈</a>
+        <a class="vdiv-nav-link" href="./portfolio.html">내 자산</a>
+        <a class="vdiv-nav-link" href="./tax-shield-sim.html">절세 3종</a>
+        <a class="vdiv-nav-link" href="./retire-cashflow.html">은퇴 현금흐름</a>
+        <a class="vdiv-nav-link" href="./salary-tax.html">연봉·종합과세</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="vdiv-page-main">
+    <div id="valusDividendPlannerApp"></div>
+  </main>
+
+  <script src="./valus-dividend-planner.js?v=1090" defer></script>
+  <script src="./valus-next-journey.js?v=1090" defer></script>
+</body>
+</html>

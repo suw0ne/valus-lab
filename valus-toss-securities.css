@@ -701,3 +701,9 @@
   .vts-row .vts-spark { display: none; }
   .vts-row { min-height: 58px; padding: 10px 6px; }
 }
+
+
+/* VALUS LAB v109.0 — 토스증권식 요약 접기(고밀도 1줄 모드) */
+.vts-list.is-compact .vts-oneliner { display: none; }
+.vts-list.is-compact .vts-row { min-height: 46px; padding: 6px 10px; }
+.vts-list.is-compact .vts-logo { width: 30px; height: 30px; font-size: 0.7rem; }

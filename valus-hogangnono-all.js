@@ -563,6 +563,46 @@
     });
   }
 
+  function syncOverlayAutoPins() {
+    var anyOverlay = !!(state.acadVisible || state.zonesOn);
+    if (anyOverlay && !state.pinsHidden) {
+      state.pinsHidden = true;
+      state._autoHidPins = true;
+    } else if (!anyOverlay && state._autoHidPins) {
+      state.pinsHidden = false;
+      state._autoHidPins = false;
+    }
+    var hideBtn = document.getElementById('vhn-dock-hidepins');
+    if (hideBtn) hideBtn.classList.toggle('is-on', !!state.pinsHidden);
+    renderViewportMarkers();
+  }
+
+  function estimateCommuteHubs(ap) {
+    var lat = Number(ap && ap.lat) || 37.5;
+    var lng = Number(ap && ap.lng) || 127.0;
+    var hubs = [
+      { name: '강남역', lat: 37.4979, lng: 127.0276 },
+      { name: '여의도', lat: 37.5216, lng: 126.9242 },
+      { name: '광화문', lat: 37.5716, lng: 126.9769 }
+    ];
+    if (lat < 35.5 && lng > 128.8) {
+      hubs = [{ name: '센텀시티', lat: 35.1690, lng: 129.1317 }, { name: '서면', lat: 35.1578, lng: 129.0591 }];
+    } else if (lat < 36.1 && lng > 128.3 && lng <= 128.8) {
+      hubs = [{ name: '범어역', lat: 35.8590, lng: 128.6263 }, { name: '동대구역', lat: 35.8797, lng: 128.6285 }];
+    } else if (lat >= 36.1 && lat < 36.6) {
+      hubs = [{ name: '둔산청사', lat: 36.3504, lng: 127.3845 }, { name: '대덕테크노', lat: 36.4250, lng: 127.3960 }];
+    } else if (lat < 35.4 && lng < 127.3) {
+      hubs = [{ name: '상무지구', lat: 35.1532, lng: 126.8514 }, { name: '광주송정역', lat: 35.1375, lng: 126.7911 }];
+    }
+    return hubs.map(function (h) {
+      var dLat = (lat - h.lat) * 111.0;
+      var dLng = (lng - h.lng) * 88.8;
+      var km = Math.sqrt(dLat * dLat + dLng * dLng);
+      var mins = Math.max(8, Math.min(95, Math.round(9 + km * 2.15)));
+      return { name: h.name, mins: mins };
+    });
+  }
+
   function toggleAcademyOverlay(force) {
     state.acadVisible = typeof force === 'boolean' ? force : !state.acadVisible;
     state.acadMarkers.forEach(function (m) { m.remove(); });
@@ -573,6 +613,7 @@
 
     if (!state.acadVisible || !state.map || typeof maplibregl === 'undefined') {
       setCircleOverlay('vhn-acad-src', 'vhn-acad-fill', 'vhn-acad-line', [], '#7c3aed', '#7c3aed');
+      syncOverlayAutoPins();
       return;
     }
     var polyFeats = ACADEMY_ZONES.map(function (z) {
@@ -593,6 +634,7 @@
         .addTo(state.map);
       state.acadMarkers.push(mk);
     });
+    syncOverlayAutoPins();
   }
 
   function toggleRedevZonesOverlay(force) {
@@ -603,6 +645,7 @@
     if (btn) btn.classList.toggle('is-on', state.zonesOn);
     if (!state.zonesOn || !state.map || typeof maplibregl === 'undefined') {
       setCircleOverlay('vhn-zone-src', 'vhn-zone-fill', 'vhn-zone-line', [], '#ea580c', '#c2410c');
+      syncOverlayAutoPins();
       return;
     }
     var feats = REDEV_ZONES.map(function (z) {
@@ -631,6 +674,7 @@
         .addTo(state.map);
       state.zoneMarkers.push(mk);
     });
+    syncOverlayAutoPins();
   }
 
   // 호갱노노 스타일 기간 전환(1년/3년/5년) 매매·전세 2선 + 하단 거래량 막대 복합 SVG 차트
@@ -907,6 +951,7 @@
           ? ('3개월 평균 대비 ' + vsAvgPct.toFixed(1) + '% 저렴')
           : '3개월 평균과 비슷한 수준');
       var vsAvgCls = vsAvgPct > 0.3 ? '#e11d48' : (vsAvgPct < -0.3 ? '#047857' : '#4e5968');
+      var commuteHubs = estimateCommuteHubs(ap);
 
       bodyHtml =
         '<div class="vhn-card">' +
@@ -916,9 +961,15 @@
             '<button type="button" class="vhn-area-btn ' + (sc === 1.0 ? 'active' : '') + '" data-sc="1.0">' + (state.unitMode === 'm2' ? '84㎡' : '34평(84㎡)') + '</button>' +
             '<button type="button" class="vhn-area-btn ' + (sc === 1.32 ? 'active' : '') + '" data-sc="1.32">' + (state.unitMode === 'm2' ? '114㎡' : '45평(114㎡)') + '</button>' +
           '</div>' +
-          '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 10px;padding:10px 12px;border-radius:11px;background:#f8fafc;border:1px solid #e2e8f0;font-variant-numeric:tabular-nums;">' +
+          '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 8px;padding:10px 12px;border-radius:11px;background:#f8fafc;border:1px solid #e2e8f0;font-variant-numeric:tabular-nums;">' +
             '<div><div style="font-size:0.7rem;font-weight:700;color:#6b7684;">최근 매매 실거래 (' + esc(pyLabel) + ')</div><div style="font-size:1.05rem;font-weight:900;color:#191f28;margin-top:2px;">' + esc(fmtUk(pUk)) + '</div></div>' +
             '<div style="border-left:1px solid #e2e8f0;padding-left:10px;"><div style="font-size:0.7rem;font-weight:700;color:#6b7684;">최근 3개월 평균 실거래</div><div style="font-size:1.05rem;font-weight:900;color:#1b64da;margin-top:2px;">' + esc(fmtUk(avg3mUk)) + '</div><div style="font-size:0.68rem;font-weight:800;color:' + vsAvgCls + ';margin-top:1px;">' + esc(vsAvgTxt) + '</div></div>' +
+          '</div>' +
+          '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 10px;padding:7px 10px;border-radius:10px;background:#f5f3ff;border:1px solid #e9d5ff;font-size:0.72rem;font-weight:800;color:#4c1d95;font-variant-numeric:tabular-nums;">' +
+            '<span>🚇 출퇴근 비교</span>' +
+            commuteHubs.map(function (ch) {
+              return '<span style="background:#ffffff;padding:2px 8px;border-radius:999px;border:1px solid #ddd6fe;">' + esc(ch.name) + ' <strong>약 ' + ch.mins + '분</strong></span>';
+            }).join('') +
           '</div>' +
           '<div class="vhn-price-grid">' +
             '<div class="vhn-pbox"><div class="vhn-pbox-lbl">최근 매매 (' + esc((ap.last_date || '26.11').slice(0, 5)) + ')</div><div class="vhn-pbox-val purple">' + fmtUk(pUk) + '</div></div>' +
