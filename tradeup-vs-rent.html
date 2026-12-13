@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; script-src 'self'; connect-src 'self';" />
+  <title>매수 vs 전세·월세 5년 승부 &amp; 갈아타기 1·2·3 판정기 | VALUS LAB</title>
+  <meta name="description" content="전국 43,973개 아파트 실거래가와 내 순자산 포트폴리오를 연결해 지금 매수 vs 전세 vs 월세 5년 순자산 승부와 1주택 상급지 갈아타기 일시적 2주택 1·2·3 비과세 타임라인을 1초 만에 판정합니다." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="./valus-tradeup-rent.css" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f6f8fa;
+      color: #191f28;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .vtr-page-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 52px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+    }
+    .vtr-page-bar-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .vtr-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #191f28;
+      font-weight: 800;
+      font-size: 0.94rem;
+    }
+    .vtr-brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: #080e1d;
+      color: #dfc173;
+      font-weight: 900;
+      font-size: 0.82rem;
+    }
+    .vtr-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .vtr-nav-link {
+      text-decoration: none;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: #4e5968;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    .vtr-nav-link:hover {
+      background: #eef4ff;
+      color: #1b64da;
+    }
+    .vtr-page-main {
+      max-width: 1180px;
+      margin: 16px auto 44px;
+      padding: 0 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="vtr-page-bar">
+    <div class="vtr-page-bar-inner">
+      <a class="vtr-brand" href="./">
+        <span class="vtr-brand-mark">V</span>
+        <span>VALUS LAB</span>
+      </a>
+      <nav class="vtr-nav-links" aria-label="핵심 이동">
+        <a class="vtr-nav-link" href="./">홈</a>
+        <a class="vtr-nav-link" href="./budget-finder.html">내 예산 집찾기</a>
+        <a class="vtr-nav-link" href="./nationwide-trades.html">전국 실거래</a>
+        <a class="vtr-nav-link" href="./compare-rankings.html">1:1 비교</a>
+        <a class="vtr-nav-link" href="./cheongyak-radar.html">청약·입주</a>
+        <a class="vtr-nav-link" href="./portfolio.html">내 순자산</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="vtr-page-main">
+    <div id="valusTradeupRentApp"></div>
+  </main>
+
+  <script src="./valus-tradeup-rent.js" defer></script>
+</body>
+</html>

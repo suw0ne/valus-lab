@@ -13431,6 +13431,7 @@
           { key: 'nw44k', label: '전국 4.4만 실거래', act: function () { window.location.href = './nationwide-trades.html'; } },
           { key: 'compare', label: '⚖️ 1:1 비교·TOP 랭킹', act: function () { window.location.href = './compare-rankings.html'; } },
           { key: 'cheongyak_cal', label: '📅 청약·입주 달력', act: function () { window.location.href = './cheongyak-radar.html'; } },
+          { key: 'tradeup', label: '🔄 매수·전월세·갈아타기', act: function () { window.location.href = './tradeup-vs-rent.html'; } },
           { key: 'listings', label: '매물 올리기·보기', act: function () { window.location.href = './listings.html'; } },
           { key: 'radar', label: '급지·회복률 레이더', act: function () { jumpToCategory('radar'); } },
           { key: 'realestate', label: '청약·부동산 브리핑', act: function () { jumpToCategory('realestate'); } },
@@ -13470,6 +13471,7 @@
           { key: 'fire', label: '첫 1억·FIRE·배당', act: function () { valusSubnavState.calcTab = 'fire'; renderCategorySubnav('calc', 'fire'); var el = document.getElementById('valus-fire-planner-mount'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } },
           { key: 'bonus', label: '연말정산 환급', act: function () { valusSubnavState.calcTab = 'bonus'; if (window.ValusCalcStudio && window.ValusCalcStudio.openTab) window.ValusCalcStudio.openTab('bonus'); renderCategorySubnav('calc', 'bonus'); } },
           { key: 'budget', label: '🧭 내 돈으로 살 집', act: function () { window.location.href = './budget-finder.html'; } },
+          { key: 'tradeup', label: '🔄 매수·전월세·갈아타기', act: function () { window.location.href = './tradeup-vs-rent.html'; } },
           { key: 'decision', label: '🚦 지표 신호등', act: function () { window.location.href = './decision-board.html'; } },
           { key: 'portfolio', label: '💼 내 순자산 포트폴리오', act: function () { window.location.href = './portfolio.html'; } }
         ]
@@ -19265,7 +19267,7 @@
   <script src="./valus-kimp-chart.js?v=730" defer></script>
   <script src="./valus-crypto-dca.js?v=910" defer></script>
   <script src="./valus-temp-gauges.js?v=910" defer></script>
-  <script src="./valus-toss-ux.js?v=910" defer></script>
+  <script src="./valus-toss-ux.js?v=920" defer></script>
   <script src="./valus-visitor-stats.js?v=830" defer></script>
   <script src="./valus-calc-studio.js?v=730" defer></script>
   <script src="./valus-cheongyak-score.js?v=740" defer></script>
