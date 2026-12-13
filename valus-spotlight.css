@@ -365,3 +365,45 @@
     gap: 6px;
   }
 }
+
+
+/* VALUS LAB v111.0 — Google Finance + YouTube 스타일 검색 드롭다운 자산군 칩 레일 */
+.vsp-scope-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px 8px;
+  border-bottom: 1px solid #f1f5f9;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.vsp-scope-bar::-webkit-scrollbar { display: none; }
+.vsp-sc-btn {
+  appearance: none;
+  border: 0;
+  background: #f2f4f6;
+  color: #191f28;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: background 120ms ease, color 120ms ease;
+}
+.vsp-sc-btn:hover { background: #e5e8eb; }
+.vsp-sc-btn.is-on {
+  background: #0f172a;
+  color: #ffffff;
+}
+.vsp-sc-cnt {
+  font-size: 0.68rem;
+  opacity: 0.8;
+  font-variant-numeric: tabular-nums;
+}

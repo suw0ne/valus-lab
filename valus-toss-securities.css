@@ -707,3 +707,42 @@
 .vts-list.is-compact .vts-oneliner { display: none; }
 .vts-list.is-compact .vts-row { min-height: 46px; padding: 6px 10px; }
 .vts-list.is-compact .vts-logo { width: 30px; height: 30px; font-size: 0.7rem; }
+
+
+/* VALUS LAB v111.0 — 토스증권식 금융 용어 (?) 인라인 평문 툴팁 */
+.vts-qmark {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  color: #475569;
+  font-size: 0.65rem;
+  font-weight: 900;
+  cursor: help;
+  vertical-align: middle;
+  margin-left: 3px;
+}
+.vts-qmark:hover::after,
+.vts-qmark:focus::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 220px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: #191f28;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: normal;
+  z-index: 60;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+  pointer-events: none;
+}

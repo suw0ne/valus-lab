@@ -64,6 +64,8 @@
     { label: '삼성전자', q: '삼성전자' },
     { label: '엔비디아', q: 'NVDA' },
     { label: 'SCHD', q: 'SCHD' },
+    { label: '이사 부대비용', href: './moving-cost-checklist.html' },
+    { label: '배당 월세 계산', href: './dividend-planner.html' },
     { label: '전세 안전진단(HUG)', href: './jeonse-safety.html' },
     { label: '30초 재무검진', href: './money-checkup.html' },
     { label: 'ISA·연금·IRP 절세', href: './tax-shield-sim.html' },
@@ -413,8 +415,25 @@
     cmdBar.appendChild(drop);
 
     var activeIdx = -1;
+    var activeScope = 'all'; // 'all' | 'apt' | 'stock' | 'tool' (Google Finance 검색 드롭다운 자산군 필터)
     var flatActions = [];
     var timer = null;
+
+    function buildScopeBar(counts) {
+      var scopes = [
+        { id: 'all', lbl: '모두', cnt: counts ? (counts.apts + counts.stocks + counts.tools) : null },
+        { id: 'apt', lbl: '🏢 아파트', cnt: counts ? counts.apts : null },
+        { id: 'stock', lbl: '📈 주식·ETF', cnt: counts ? counts.stocks : null },
+        { id: 'tool', lbl: '🧭 계산기 20종', cnt: counts ? counts.tools : null }
+      ];
+      return '<div class="vsp-scope-bar" role="tablist" aria-label="검색 대상 필터">' +
+        scopes.map(function (sc) {
+          var on = activeScope === sc.id;
+          var cntTxt = (sc.cnt != null) ? (' <span class="vsp-sc-cnt">' + sc.cnt + '</span>') : '';
+          return '<button type="button" class="vsp-sc-btn' + (on ? ' is-on' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-vsp-scope="' + sc.id + '">' + sc.lbl + cntTxt + '</button>';
+        }).join('') +
+      '</div>';
+    }
 
     function closeDrop() {
       drop.classList.remove('is-open');
@@ -459,33 +478,67 @@
             '</div>' +
           '</div>';
 
-        var quickHtml =
-          '<div class="vsp-section">' +
-            '<div class="vsp-sec-head"><span>🧭 인기 의사결정 도구 바로가기</span><span class="vsp-sec-meta">0원 · 로그인 없음</span></div>' +
+        var quickList = activeScope === 'tool' ? QUICK_TOOLS.slice(0, 8) : QUICK_TOOLS.slice(0, 4);
+        var quickHtml = (activeScope === 'all' || activeScope === 'tool')
+          ? '<div class="vsp-section">' +
+              '<div class="vsp-sec-head"><span>🧭 인기 의사결정 도구 바로가기</span><span class="vsp-sec-meta">0원 · 로그인 없음</span></div>' +
+              '<div class="vsp-list">' +
+                quickList.map(function (t) {
+                  var idx = flatActions.length;
+                  flatActions.push(function () { runToolAction(t); });
+                  return (
+                    '<button type="button" class="vsp-item" data-vsp-act="' + idx + '">' +
+                      '<span class="vsp-item-left"><span class="vsp-badge tool">도구</span><span class="vsp-item-txt"><span class="vsp-item-title">' + esc(t.title) + '</span><span class="vsp-item-sub">' + esc(t.sub) + '</span></span></span>' +
+                      '<span class="vsp-item-right"><span class="vsp-chg">열기 ›</span></span>' +
+                    '</button>'
+                  );
+                }).join('') +
+              '</div>' +
+            '</div>'
+          : '';
+
+        var scopePreviewHtml = '';
+        if (activeScope === 'apt' && cache.apts && cache.apts.length) {
+          scopePreviewHtml = '<div class="vsp-section">' +
+            '<div class="vsp-sec-head"><span>🏢 대표 아파트 실거래 단지</span><span class="vsp-sec-meta">단지명·초성 입력</span></div>' +
             '<div class="vsp-list">' +
-              QUICK_TOOLS.slice(0, 4).map(function (t) {
+              cache.apts.slice(0, 5).map(function (a) {
                 var idx = flatActions.length;
-                flatActions.push(function () { runToolAction(t); });
-                return (
-                  '<button type="button" class="vsp-item" data-vsp-act="' + idx + '">' +
-                    '<span class="vsp-item-left"><span class="vsp-badge tool">도구</span><span class="vsp-item-txt"><span class="vsp-item-title">' + esc(t.title) + '</span><span class="vsp-item-sub">' + esc(t.sub) + '</span></span></span>' +
-                    '<span class="vsp-item-right"><span class="vsp-chg">열기 ›</span></span>' +
-                  '</button>'
-                );
+                flatActions.push(function () { runAptAction(a, jumpAptFn); });
+                return '<button type="button" class="vsp-item" data-vsp-act="' + idx + '">' +
+                  '<span class="vsp-item-left"><span class="vsp-badge apt">아파트</span><span class="vsp-item-txt"><span class="vsp-item-title">' + esc(a.name) + '</span><span class="vsp-item-sub">' + esc(a.loc) + '</span></span></span>' +
+                  '<span class="vsp-item-right"><span class="vsp-price">' + esc(a.price || '지도 ›') + '</span></span>' +
+                '</button>';
               }).join('') +
             '</div>' +
           '</div>';
+        } else if (activeScope === 'stock' && cache.krStocks && cache.krStocks.length) {
+          scopePreviewHtml = '<div class="vsp-section">' +
+            '<div class="vsp-sec-head"><span>📈 시가총액 상위 종목 (16,456 통합)</span><span class="vsp-sec-meta">종목명·티커·초성</span></div>' +
+            '<div class="vsp-list">' +
+              cache.krStocks.slice(0, 5).map(function (s) {
+                var idx = flatActions.length;
+                flatActions.push(function () { runStockAction(s); });
+                return '<button type="button" class="vsp-item" data-vsp-act="' + idx + '">' +
+                  '<span class="vsp-item-left"><span class="vsp-badge kr">' + esc(s.mkt) + '</span><span class="vsp-item-txt"><span class="vsp-item-title">' + esc(s.name) + '</span><span class="vsp-item-sub">' + esc(s.code) + '</span></span></span>' +
+                  '<span class="vsp-item-right"><span class="vsp-price">' + (s.price > 0 ? Math.round(s.price).toLocaleString('ko-KR') + '원' : '-') + '</span></span>' +
+                '</button>';
+              }).join('') +
+            '</div>' +
+          '</div>';
+        }
 
-        drop.innerHTML = recHtml + popHtml + quickHtml +
+        drop.innerHTML = buildScopeBar(null) + recHtml + (activeScope === 'all' ? popHtml : '') + scopePreviewHtml + quickHtml +
           '<div class="vsp-foot"><span>🏢 아파트 · 📈 한/미 16,456종목 · 🧭 계산기 통합 검색</span><span>↑↓ 이동 · Enter 선택 · Esc 닫기</span></div>';
         bindDropEvents(rec);
         return;
       }
 
       var res = searchAll(q);
+      var counts = { apts: res.apts.length, stocks: res.stocks.length, tools: res.tools.length };
       var sections = [];
 
-      if (res.tools.length) {
+      if ((activeScope === 'all' || activeScope === 'tool') && res.tools.length) {
         sections.push(
           '<div class="vsp-section">' +
             '<div class="vsp-sec-head"><span>🧭 바로 쓰는 도구 · 계산기</span><span class="vsp-sec-meta">' + res.tools.length + '건</span></div>' +
@@ -505,7 +558,7 @@
         );
       }
 
-      if (res.apts.length) {
+      if ((activeScope === 'all' || activeScope === 'apt') && res.apts.length) {
         sections.push(
           '<div class="vsp-section">' +
             '<div class="vsp-sec-head"><span>🏢 아파트 실거래 단지</span><span class="vsp-sec-meta">' + res.apts.length + '건</span></div>' +
@@ -525,7 +578,7 @@
         );
       }
 
-      if (res.stocks.length) {
+      if ((activeScope === 'all' || activeScope === 'stock') && res.stocks.length) {
         sections.push(
           '<div class="vsp-section">' +
             '<div class="vsp-sec-head"><span>📈 한·미 16,456종목 · ETF 예상수익 연동</span><span class="vsp-sec-meta">' + res.stocks.length + '건</span></div>' +
@@ -565,12 +618,21 @@
         );
       }
 
-      drop.innerHTML = sections.join('') +
+      drop.innerHTML = buildScopeBar(counts) + sections.join('') +
         '<div class="vsp-foot"><span>종목 클릭 시 예상 수익 시뮬레이터 자동 세팅</span><span>Esc 닫기</span></div>';
       bindDropEvents([]);
     }
 
     function bindDropEvents(recList) {
+      drop.querySelectorAll('[data-vsp-scope]').forEach(function (sb) {
+        sb.onmousedown = function (e) { e.preventDefault(); e.stopPropagation(); };
+        sb.onclick = function (e) {
+          if (e) { e.preventDefault(); e.stopPropagation(); }
+          activeScope = sb.getAttribute('data-vsp-scope') || 'all';
+          renderDrop();
+          input.focus();
+        };
+      });
       drop.querySelectorAll('[data-vsp-act]').forEach(function (el) {
         el.onmousedown = function (e) { e.preventDefault(); };
         el.onclick = function () {
@@ -580,8 +642,9 @@
         };
       });
       drop.querySelectorAll('[data-vsp-pop]').forEach(function (el) {
-        el.onmousedown = function (e) { e.preventDefault(); };
-        el.onclick = function () {
+        el.onmousedown = function (e) { e.preventDefault(); e.stopPropagation(); };
+        el.onclick = function (e) {
+          if (e) { e.preventDefault(); e.stopPropagation(); }
           var c = POPULAR_CHIPS[Number(el.getAttribute('data-vsp-pop'))];
           if (c && c.q) {
             input.value = c.q;

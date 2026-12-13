@@ -918,10 +918,10 @@
         '</div>' +
 
         '<div class="vts-metric-grid">' +
-          '<div class="vts-m-card"><div class="vts-m-k">' + (a.isBond ? '연 수익률 (금리)' : 'PER (주가수익비율)') + '</div><div class="vts-m-v">' + esc(a.per) + '</div><div class="vts-m-help">' + m1Help + '</div></div>' +
-          '<div class="vts-m-card"><div class="vts-m-k">' + (a.isBond ? '듀레이션 (금리 민감도)' : 'PBR / 운용수수료') + '</div><div class="vts-m-v">' + esc(a.pbr) + '</div><div class="vts-m-help">' + m2Help + '</div></div>' +
-          '<div class="vts-m-card"><div class="vts-m-k">' + (a.isBond ? '신용등급 / 발행처' : 'ROE / 구조') + '</div><div class="vts-m-v">' + esc(a.isBond ? a.credit : a.roe) + '</div><div class="vts-m-help">' + m3Help + '</div></div>' +
-          '<div class="vts-m-card"><div class="vts-m-k">' + (a.isBond ? '만기 구간' : '배당수익률 (연)') + '</div><div class="vts-m-v">' + esc(a.isBond ? a.maturity : (a.divPct.toFixed(2) + '%')) + '</div><div class="vts-m-help">' + m4Help + '</div></div>' +
+          '<div class="vts-m-card"><div class="vts-m-k">' + (a.isBond ? '연 수익률 (금리)' : 'PER (주가수익비율)') + ' <span class="vts-qmark" tabindex="0" data-tip="' + esc(m1Help) + '" aria-label="설명">?</span></div><div class="vts-m-v">' + esc(a.per) + '</div><div class="vts-m-help">' + m1Help + '</div></div>' +
+          '<div class="vts-m-card"><div class="vts-m-k">' + (a.isBond ? '듀레이션 (금리 민감도)' : 'PBR / 운용수수료') + ' <span class="vts-qmark" tabindex="0" data-tip="' + esc(m2Help) + '" aria-label="설명">?</span></div><div class="vts-m-v">' + esc(a.pbr) + '</div><div class="vts-m-help">' + m2Help + '</div></div>' +
+          '<div class="vts-m-card"><div class="vts-m-k">' + (a.isBond ? '신용등급 / 발행처' : 'ROE / 구조') + ' <span class="vts-qmark" tabindex="0" data-tip="' + esc(m3Help) + '" aria-label="설명">?</span></div><div class="vts-m-v">' + esc(a.isBond ? a.credit : a.roe) + '</div><div class="vts-m-help">' + m3Help + '</div></div>' +
+          '<div class="vts-m-card"><div class="vts-m-k">' + (a.isBond ? '만기 구간' : '배당수익률 (연)') + ' <span class="vts-qmark" tabindex="0" data-tip="' + esc(m4Help) + '" aria-label="설명">?</span></div><div class="vts-m-v">' + esc(a.isBond ? a.maturity : (a.divPct.toFixed(2) + '%')) + '</div><div class="vts-m-help">' + m4Help + '</div></div>' +
         '</div>' +
 
         '<div class="vts-procon-grid">' +
