@@ -413,6 +413,8 @@
         '</a>' +
       '</div>' +
 
+      '<div id="valus-memory-ribbon-mount"></div>' +
+
       '<div class="vtoss-ticker-strip" aria-label="오늘의 핵심 시장 흐름 쉬운 요약">' +
         '<button type="button" class="vtoss-tk-chip" data-act="kr">' +
           '<span class="vtoss-tk-lbl">한국 증시 (코스피)</span>' +
@@ -538,6 +540,19 @@
     }
 
     var searchInp = host.querySelector('#vtoss-home-search');
+    var memMount = host.querySelector('#valus-memory-ribbon-mount');
+    if (window.ValusSpotlight) {
+      if (typeof window.ValusSpotlight.renderMemoryRibbon === 'function' && memMount) {
+        window.ValusSpotlight.renderMemoryRibbon(memMount, jumpToAptOnMap);
+      }
+      if (typeof window.ValusSpotlight.attach === 'function' && searchInp) {
+        window.ValusSpotlight.attach({
+          input: searchInp,
+          cmdBar: host.querySelector('.vtoss-cmd-bar'),
+          jumpAptFn: jumpToAptOnMap
+        });
+      }
+    }
     if (searchInp) {
       searchInp.addEventListener('keydown', function (e) {
         if (e.key !== 'Enter') return;

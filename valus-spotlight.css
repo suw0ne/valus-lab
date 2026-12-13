@@ -1,0 +1,367 @@
+/* ==========================================================================
+   VALUS LAB v95.0 — 토스증권식 `/` 통합 실시간 스포트라이트 & 개인화 복귀 바
+   - 고유 프리픽스 `.vsp-*` (기존 스타일 충돌 0건)
+   - 0원 · 100% 브라우저 로컬 연산 · 서버 전송 0바이트
+   ========================================================================== */
+
+.vsp-anchor {
+  position: relative !important;
+  z-index: 60;
+}
+
+.vsp-kbd {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: #f2f4f6;
+  border: 1px solid #e5e8eb;
+  color: #6b7684;
+  font-size: 0.72rem;
+  font-weight: 800;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+@media (min-width: 769px) {
+  .vsp-kbd {
+    display: inline-flex;
+  }
+}
+
+.vsp-clear-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: #e5e8eb;
+  color: #4e5968;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.vsp-clear-btn.is-visible {
+  display: inline-flex;
+}
+
+.vsp-drop {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 420;
+  background: #ffffff;
+  border: 1px solid #e5e8eb;
+  border-radius: 18px;
+  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.14), 0 4px 12px rgba(15, 23, 42, 0.06);
+  max-height: 460px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px;
+  display: none;
+  box-sizing: border-box;
+}
+
+.vsp-drop.is-open {
+  display: block;
+}
+
+.vsp-section {
+  padding: 6px 2px;
+}
+
+.vsp-section + .vsp-section {
+  border-top: 1px solid #f2f4f6;
+  margin-top: 6px;
+  padding-top: 10px;
+}
+
+.vsp-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 6px 6px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #6b7684;
+  letter-spacing: -0.01em;
+}
+
+.vsp-sec-meta {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #8b95a1;
+}
+
+.vsp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 2px 4px 4px;
+}
+
+.vsp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid #e5e8eb;
+  background: #f9fafb;
+  color: #191f28;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.vsp-chip:hover {
+  background: #eef4ff;
+  border-color: #bfdbfe;
+  color: #1d4ed8;
+}
+
+.vsp-chip.is-recent {
+  background: #f5f3ff;
+  border-color: #ddd6fe;
+  color: #5b21b6;
+}
+
+.vsp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vsp-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  color: #191f28;
+  transition: background 110ms ease;
+}
+
+.vsp-item:hover,
+.vsp-item.is-active {
+  background: #f2f6ff;
+}
+
+.vsp-item-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.vsp-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 7px;
+  border-radius: 7px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  letter-spacing: -0.01em;
+}
+
+.vsp-badge.tool {
+  background: #ecfdf5;
+  color: #027a48;
+}
+
+.vsp-badge.apt {
+  background: #f5f3ff;
+  color: #6d28d9;
+}
+
+.vsp-badge.kr {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.vsp-badge.us {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.vsp-item-txt {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.vsp-item-title {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #191f28;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vsp-item-sub {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #6b7684;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vsp-item-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.vsp-price {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #191f28;
+}
+
+.vsp-chg {
+  font-size: 0.71rem;
+  font-weight: 700;
+  color: #6b7684;
+}
+
+.vsp-chg.up {
+  color: #e11d48;
+}
+
+.vsp-chg.dn {
+  color: #2563eb;
+}
+
+.vsp-empty {
+  padding: 18px 10px;
+  text-align: center;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: #6b7684;
+}
+
+.vsp-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 8px 6px 2px;
+  border-top: 1px solid #f2f4f6;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #8b95a1;
+}
+
+/* ── 개인화 재방문 · 빠른 시작 기억 리본 (홈 도크 직하단) ── */
+.vsp-ribbon {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #ebeff4;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box;
+}
+
+.vsp-ribbon::-webkit-scrollbar {
+  display: none;
+}
+
+.vsp-ribbon-lbl {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #4e5968;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding-right: 4px;
+}
+
+.vsp-rchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid #e5e8eb;
+  background: #f8fafc;
+  color: #191f28;
+  font-size: 0.76rem;
+  font-weight: 700;
+  font-family: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.vsp-rchip:hover {
+  background: #eef4ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+
+.vsp-rchip.is-accent {
+  background: #f5f3ff;
+  border-color: #ddd6fe;
+  color: #6d28d9;
+}
+
+.vsp-rchip.is-green {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #027a48;
+}
+
+@media (max-width: 768px) {
+  .vsp-drop {
+    max-height: 62vh;
+    padding: 10px;
+    border-radius: 16px;
+  }
+  .vsp-item {
+    padding: 8px 8px;
+  }
+  .vsp-ribbon {
+    padding: 7px 10px;
+    gap: 6px;
+  }
+}

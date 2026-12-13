@@ -1,0 +1,658 @@
+/**
+ * VALUS LAB v95.0 — 토스증권식 `/` 통합 실시간 스포트라이트 & 개인화 복귀 바 (valus-spotlight.js)
+ * - 아파트 핵심 단지 + 한·미 16,456종목·ETF + VALUS 핵심 도구·계산기 11종을 1초 자동완성 통합 검색
+ * - 초성 검색(ㅅㅅㅈㅈ, ㄹㅁㅇ) · 키보드(`/`, ↑/↓/Enter/Esc) · 최근 본 항목 로컬 기억(서버 전송 0바이트)
+ * - 법무 준수: 특정 종목·매물 매수/매도 권유 및 수익 보장 표현 0%
+ */
+(function () {
+  'use strict';
+
+  if (window.ValusSpotlight) return;
+
+  var RECENT_KEY = 'valus_recent_spotlight_v1';
+  var CHO_LIST = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+
+  function toChoseong(str) {
+    if (!str) return '';
+    if (window.valusHangul && typeof window.valusHangul.getChoseong === 'function') {
+      try { return window.valusHangul.getChoseong(str); } catch (e) {}
+    }
+    var out = '';
+    for (var i = 0; i < str.length; i++) {
+      var code = str.charCodeAt(i) - 0xAC00;
+      if (code >= 0 && code <= 11171) out += CHO_LIST[Math.floor(code / 588)];
+      else out += str[i];
+    }
+    return out;
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  var QUICK_TOOLS = [
+    { id: 'money-checkup', title: '내 월급·자산 30초 종합 건강검진', sub: '100점 점수 · 또래 상위 % · 1억~10억 로드맵', href: './money-checkup.html', kw: '월급 자산 재무 검진 건강검진 또래 백분위 저축 비상금 1억 3억 10억' },
+    { id: 'budget-finder', title: '내 돈으로 살 수 있는 집 역탐색', sub: '현금·연봉·DSR 기준 전국 43,973단지 자동 추천', href: './budget-finder.html', kw: '살집 예산 내집마련 현금 연봉 대출 한도 dsr 아파트 추천' },
+    { id: 'tradeup-vs-rent', title: '매수 vs 전세·월세 5년 순자산 승부 & 갈아타기', sub: '5년 뒤 순자산 차이 · 1·2·3 비과세 판정', href: './tradeup-vs-rent.html', kw: '매수 전세 월세 5년 갈아타기 일시적 2주택 비과세 123 주거비' },
+    { id: 'compare-rankings', title: '전국 아파트 1:1 겹쳐보기 비교 & 급락·신고가 TOP 80', sub: '아실·호갱노노식 1년 추이 비교 · 시도별 평당가', href: './compare-rankings.html', kw: '비교 1:1 겹쳐보기 신고가 급락 랭킹 순위 평당가 아실 호갱노노' },
+    { id: 'portfolio', title: '내 통합 순자산 포트폴리오', sub: '부동산·주식·코인 한눈에 · CSV 로컬 업로드', href: './portfolio.html', kw: '순자산 포트폴리오 자산관리 csv 가계부 비중 페이스메이커' },
+    { id: 'decision-board', title: '쉬운 지표 3초 신호등 의사결정 보드', sub: '부동산·주식·코인·현금 지금 사도 될까 3초 요약', href: './decision-board.html', kw: '신호등 지표 금리 환율 물가 m2 거시 경제 온도계 지금 사도' },
+    { id: 'cheongyak-radar', title: '2026 청약·분양·입주물량 달력 & 84점 가점', sub: '5초 가점 자가진단 · 전국 입주물량 캘린더', href: './cheongyak-radar.html', kw: '청약 분양 가점 84점 입주물량 로또 달력 캘린더 lh' },
+    { id: 'nationwide-trades', title: '전국 43,973 아파트 실거래 전체 검색', sub: '수도권·지방광역시 전 단지 최신 실거래가 조회', href: './nationwide-trades.html', kw: '실거래 전국 아파트 매매가 전세가 지방 광역시 검색' },
+    { id: 'calc-dsr', title: '대출 한도(DSR) & 갈아타기 이자 계산기', sub: '스트레스 DSR 3단계 기준 최대 대출 가능액', toolJump: 'dsr', kw: 'dsr 주담대 대출한도 이자 갈아타기 대환 원리금' },
+    { id: 'calc-tax', title: '부동산 세금 계산기 (취득·보유·양도세)', sub: '살 때·가질 때·팔 때 세금 1초 시뮬레이션', toolJump: 'tax3', kw: '세금 취득세 보유세 재산세 종부세 양도세 중과' },
+    { id: 'crypto-dca', title: '비트코인 김프 & 월 적립식 시뮬레이터', sub: '김치프리미엄 실시간 확인 · 매달 모으기 수익 계산', catJump: 'btc', kw: '비트코인 코인 김프 김치프리미엄 적립식 dca 가상자산' }
+  ];
+
+  var POPULAR_CHIPS = [
+    { label: '래미안 원베일리', q: '래미안 원베일리' },
+    { label: '헬리오시티', q: '헬리오시티' },
+    { label: '삼성전자', q: '삼성전자' },
+    { label: '엔비디아', q: 'NVDA' },
+    { label: 'SCHD', q: 'SCHD' },
+    { label: '30초 재무검진', href: './money-checkup.html' },
+    { label: '내 돈으로 살 집', href: './budget-finder.html' },
+    { label: '매수 vs 전월세', href: './tradeup-vs-rent.html' }
+  ];
+
+  var cache = {
+    apts: null,
+    krStocks: null,
+    usStocks: null,
+    loadingApts: false,
+    loadingStocks: false
+  };
+
+  function readRecent() {
+    try {
+      var raw = localStorage.getItem(RECENT_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr.slice(0, 6) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function recordRecent(entry) {
+    if (!entry || !entry.label) return;
+    try {
+      var arr = readRecent().filter(function (x) { return x.key !== entry.key; });
+      arr.unshift(entry);
+      localStorage.setItem(RECENT_KEY, JSON.stringify(arr.slice(0, 6)));
+    } catch (e) {}
+    var rMount = document.getElementById('valus-memory-ribbon-mount');
+    if (rMount) renderMemoryRibbon(rMount);
+  }
+
+  function ensureApts() {
+    if (cache.apts) return Promise.resolve(cache.apts);
+    if (cache.loadingApts) return Promise.resolve([]);
+    cache.loadingApts = true;
+    return fetch('./apartments_kr.json?v=690')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        cache.loadingApts = false;
+        var list = (d && Array.isArray(d.apartments)) ? d.apartments : [];
+        cache.apts = list.map(function (a) {
+          var name = a.name || a.short || '';
+          var loc = [a.sido, a.gu, a.dong].filter(Boolean).join(' ');
+          return {
+            id: a.id,
+            name: name,
+            loc: loc,
+            price: a.price ? (Number(a.price) >= 10000 ? (Number(a.price) / 10000).toFixed(1) + '억' : Number(a.price).toLocaleString('ko-KR') + '만') : '',
+            _q: (name + ' ' + (a.short || '') + ' ' + loc).toLowerCase(),
+            _cho: toChoseong(name)
+          };
+        });
+        return cache.apts;
+      })
+      .catch(function () {
+        cache.loadingApts = false;
+        cache.apts = [];
+        return [];
+      });
+  }
+
+  function ensureStocks() {
+    if (cache.krStocks && cache.usStocks) return Promise.resolve();
+    if (cache.loadingStocks) return Promise.resolve();
+    cache.loadingStocks = true;
+    var pKr = fetch('./stocks_all/kr_all.json?v=840')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        var rows = (d && Array.isArray(d.rows)) ? d.rows : [];
+        cache.krStocks = rows.map(function (r) {
+          var name = r[1] || '';
+          return {
+            isUs: false,
+            code: r[0],
+            name: name,
+            mkt: r[2] || 'KRX',
+            price: Number(r[4]) || 0,
+            capEok: Number(r[5]) || 0,
+            chgPct: r[9] != null ? Number(r[9]) : null,
+            _q: (r[0] + ' ' + name).toLowerCase(),
+            _cho: toChoseong(name)
+          };
+        });
+      })
+      .catch(function () { cache.krStocks = []; });
+
+    var pUs = fetch('./stocks_all/us_all.json?v=840')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        var rows = (d && Array.isArray(d.rows)) ? d.rows : [];
+        cache.usStocks = rows.map(function (r) {
+          var ko = r[1] || r[2] || r[0];
+          var en = r[2] || '';
+          return {
+            isUs: true,
+            code: r[0],
+            name: ko,
+            enName: en,
+            mkt: r[4] === 1 ? 'US ETF' : (r[3] || 'US'),
+            exch: r[3] || 'US',
+            isEtf: r[4] === 1,
+            price: Number(r[5]) || 0,
+            chgPct: r[6] != null ? Number(r[6]) : null,
+            _q: (r[0] + ' ' + ko + ' ' + en).toLowerCase(),
+            _cho: toChoseong(ko)
+          };
+        });
+      })
+      .catch(function () { cache.usStocks = []; });
+
+    return Promise.all([pKr, pUs]).then(function () {
+      cache.loadingStocks = false;
+    });
+  }
+
+  function runStockAction(st) {
+    recordRecent({
+      key: 'stock:' + st.code,
+      type: 'stock',
+      label: st.name,
+      sub: st.code,
+      payload: {
+        isUs: st.isUs, code: st.code, name: st.name, enName: st.enName || '',
+        mkt: st.mkt, exch: st.exch || '', isEtf: !!st.isEtf,
+        price: st.price, capEok: st.capEok || 0, chgPct: st.chgPct
+      }
+    });
+    if (typeof window.jumpToCategory === 'function') {
+      window.jumpToCategory(st.isUs ? 'us' : 'kr');
+    }
+    setTimeout(function () {
+      if (window.ValusStockSimulator && typeof window.ValusStockSimulator.loadCustomStock === 'function') {
+        var isEtf = st.mkt === 'ETF' || st.isEtf;
+        window.ValusStockSimulator.loadCustomStock({
+          name: st.name,
+          ticker: st.code,
+          market: st.isUs ? 'US' : 'KR',
+          price: st.price,
+          chgPct: st.chgPct,
+          tag: st.mkt,
+          divPct: isEtf ? 2.0 : (st.isUs ? 0.8 : 1.8),
+          baseCagr: isEtf ? 8.5 : (st.isUs ? 10.0 : 8.0),
+          note: st.isUs ? ((st.exch || 'US') + ' 상장 · ' + (st.enName || st.code)) : (st.mkt + ' 상장 · 통합 스포트라이트 연동')
+        });
+      }
+      var el = document.getElementById('valus-stock-sim-mount');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 240);
+  }
+
+  function runAptAction(ap, jumpAptFn) {
+    recordRecent({
+      key: 'apt:' + ap.id,
+      type: 'apt',
+      label: ap.name,
+      sub: ap.loc || '실거래 지도',
+      aptId: ap.id
+    });
+    if (typeof jumpAptFn === 'function') {
+      jumpAptFn(ap.id);
+    } else if (typeof window.jumpToCategory === 'function') {
+      window.jumpToCategory('map');
+    }
+  }
+
+  function runToolAction(tool) {
+    recordRecent({
+      key: 'tool:' + tool.id,
+      type: 'tool',
+      label: tool.title.length > 16 ? tool.title.slice(0, 16) + '…' : tool.title,
+      href: tool.href || '',
+      toolJump: tool.toolJump || '',
+      catJump: tool.catJump || ''
+    });
+    if (tool.href) {
+      window.location.href = tool.href;
+      return;
+    }
+    if (tool.toolJump && typeof window.jumpToCategory === 'function') {
+      window.jumpToCategory('calc');
+      setTimeout(function () {
+        var btn = document.querySelector('[data-tool="' + tool.toolJump + '"], .sim-tab[data-sim="' + tool.toolJump + '"]');
+        if (btn) btn.click();
+      }, 220);
+      return;
+    }
+    if (tool.catJump && typeof window.jumpToCategory === 'function') {
+      window.jumpToCategory(tool.catJump);
+    }
+  }
+
+  function searchAll(rawQ) {
+    var q = (rawQ || '').trim().toLowerCase();
+    var isCho = /^[ㄱ-ㅎ]+$/.test(q);
+    var tools = QUICK_TOOLS.filter(function (t) {
+      var hay = (t.title + ' ' + t.sub + ' ' + t.kw).toLowerCase();
+      return isCho ? toChoseong(t.title).indexOf(q) !== -1 : hay.indexOf(q) !== -1;
+    }).slice(0, 4);
+
+    var apts = (cache.apts || []).filter(function (a) {
+      return isCho ? a._cho.indexOf(q) !== -1 : a._q.indexOf(q) !== -1;
+    }).slice(0, 4);
+
+    var kr = (cache.krStocks || []).filter(function (s) {
+      return isCho ? s._cho.indexOf(q) !== -1 : s._q.indexOf(q) !== -1;
+    });
+    kr.sort(function (a, b) {
+      var ae = (a.name.toLowerCase() === q || a.code.toLowerCase() === q) ? 1 : 0;
+      var be = (b.name.toLowerCase() === q || b.code.toLowerCase() === q) ? 1 : 0;
+      if (ae !== be) return be - ae;
+      return (b.capEok || 0) - (a.capEok || 0);
+    });
+
+    var us = (cache.usStocks || []).filter(function (s) {
+      return isCho ? s._cho.indexOf(q) !== -1 : s._q.indexOf(q) !== -1;
+    });
+    us.sort(function (a, b) {
+      var ae = (a.code.toLowerCase() === q || a.name.toLowerCase() === q) ? 1 : 0;
+      var be = (b.code.toLowerCase() === q || b.code.toLowerCase() === q) ? 1 : 0;
+      return be - ae;
+    });
+
+    var stocks = kr.slice(0, 4).concat(us.slice(0, 3)).slice(0, 6);
+    return { tools: tools, apts: apts, stocks: stocks };
+  }
+
+  function renderMemoryRibbon(mountEl, jumpAptFn) {
+    if (!mountEl) return;
+    var chips = [];
+    var hasPersonal = false;
+
+    try {
+      var rec = readRecent();
+      if (rec.length) {
+        hasPersonal = true;
+        rec.slice(0, 3).forEach(function (r, idx) {
+          chips.push(
+            '<button type="button" class="vsp-rchip is-accent" data-vsp-rec-idx="' + idx + '">' +
+              '<span>⏱️ ' + esc(r.label) + '</span>' +
+            '</button>'
+          );
+        });
+      }
+
+      var wcRaw = localStorage.getItem('valus_saved_complexes_v1');
+      var wcArr = wcRaw ? JSON.parse(wcRaw) : [];
+      if (Array.isArray(wcArr) && wcArr.length > 0) {
+        hasPersonal = true;
+        chips.push('<a class="vsp-rchip" href="./compare-rankings.html">⭐ 찜한 단지 ' + wcArr.length + '곳</a>');
+      }
+
+      var wsRaw = localStorage.getItem('valus_saved_stocks_v1');
+      var wsArr = wsRaw ? JSON.parse(wsRaw) : [];
+      if (Array.isArray(wsArr) && wsArr.length > 0) {
+        hasPersonal = true;
+        chips.push('<button type="button" class="vsp-rchip" data-vsp-go="saved-stocks">★ 관심 종목 ' + wsArr.length + '개</button>');
+      }
+    } catch (e) {}
+
+    if (!hasPersonal) {
+      chips = [
+        '<a class="vsp-rchip is-accent" href="./money-checkup.html">🩺 30초 월급·자산 검진</a>',
+        '<a class="vsp-rchip is-green" href="./tradeup-vs-rent.html">🔄 매수 vs 전월세 5년 승부</a>',
+        '<button type="button" class="vsp-rchip" data-vsp-go="stock-sim">📈 인기주 1천만 예상수익</button>',
+        '<button type="button" class="vsp-rchip" data-vsp-go="btc-dca">🪙 비트코인 김프·적립</button>',
+        '<a class="vsp-rchip" href="./nationwide-trades.html">🗺️ 전국 4.4만 실거래</a>'
+      ];
+    } else {
+      chips.push('<a class="vsp-rchip is-green" href="./money-checkup.html">🩺 30초 재무검진</a>');
+      chips.push('<a class="vsp-rchip" href="./tradeup-vs-rent.html">🔄 매수·갈아타기</a>');
+    }
+
+    mountEl.innerHTML =
+      '<div class="vsp-ribbon" aria-label="개인화 빠른 복귀 및 추천 코스">' +
+        '<span class="vsp-ribbon-lbl">' + (hasPersonal ? '⭐ 이어보기' : '⚡ 추천 시작') + '</span>' +
+        chips.join('') +
+      '</div>';
+
+    var recList = readRecent();
+    mountEl.querySelectorAll('[data-vsp-rec-idx]').forEach(function (btn) {
+      btn.onclick = function () {
+        var r = recList[Number(btn.getAttribute('data-vsp-rec-idx'))];
+        if (!r) return;
+        if (r.type === 'stock' && r.payload) runStockAction(r.payload);
+        else if (r.type === 'apt' && r.aptId) runAptAction({ id: r.aptId, name: r.label, loc: r.sub }, jumpAptFn);
+        else if (r.href) window.location.href = r.href;
+        else if (r.toolJump || r.catJump) runToolAction({ id: r.key, title: r.label, toolJump: r.toolJump, catJump: r.catJump });
+      };
+    });
+
+    mountEl.querySelectorAll('[data-vsp-go]').forEach(function (btn) {
+      btn.onclick = function () {
+        var go = btn.getAttribute('data-vsp-go');
+        if (go === 'saved-stocks' && typeof window.jumpToCategory === 'function') {
+          window.jumpToCategory('kr');
+          if (typeof window.renderValusSubnav === 'function') window.renderValusSubnav('kr', 'allstocks');
+          setTimeout(function () {
+            var el = document.getElementById('valus-all-stocks-mount');
+            if (el) { el.hidden = false; el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+          }, 220);
+        } else if (go === 'stock-sim' && typeof window.jumpToCategory === 'function') {
+          window.jumpToCategory('kr');
+          setTimeout(function () {
+            var el = document.getElementById('valus-stock-sim-mount');
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 220);
+        } else if (go === 'btc-dca' && typeof window.jumpToCategory === 'function') {
+          window.jumpToCategory('btc');
+        }
+      };
+    });
+  }
+
+  function attach(opts) {
+    var input = opts && opts.input;
+    var cmdBar = opts && opts.cmdBar;
+    var jumpAptFn = opts && opts.jumpAptFn;
+    if (!input || !cmdBar || cmdBar.dataset.vspAttached === '1') return;
+    cmdBar.dataset.vspAttached = '1';
+    cmdBar.classList.add('vsp-anchor');
+
+    var searchBox = input.closest('.vtoss-search-box');
+    var clearBtn = document.createElement('button');
+    clearBtn.type = 'button';
+    clearBtn.className = 'vsp-clear-btn';
+    clearBtn.setAttribute('aria-label', '검색어 지우기');
+    clearBtn.textContent = '×';
+
+    var kbd = document.createElement('span');
+    kbd.className = 'vsp-kbd';
+    kbd.textContent = '/';
+    kbd.title = '/ 키로 즉시 검색';
+
+    if (searchBox) {
+      searchBox.appendChild(clearBtn);
+      searchBox.appendChild(kbd);
+    }
+
+    var drop = document.createElement('div');
+    drop.className = 'vsp-drop';
+    drop.setAttribute('role', 'listbox');
+    drop.setAttribute('aria-label', '통합 실시간 검색 결과');
+    cmdBar.appendChild(drop);
+
+    var activeIdx = -1;
+    var flatActions = [];
+    var timer = null;
+
+    function closeDrop() {
+      drop.classList.remove('is-open');
+      activeIdx = -1;
+    }
+
+    function openDrop() {
+      drop.classList.add('is-open');
+      renderDrop();
+      ensureApts().then(function () { if (drop.classList.contains('is-open')) renderDrop(); });
+      ensureStocks().then(function () { if (drop.classList.contains('is-open')) renderDrop(); });
+    }
+
+    function renderDrop() {
+      var q = (input.value || '').trim();
+      clearBtn.classList.toggle('is-visible', q.length > 0);
+      flatActions = [];
+      activeIdx = -1;
+
+      if (!q) {
+        var rec = readRecent();
+        var recHtml = rec.length
+          ? '<div class="vsp-section">' +
+              '<div class="vsp-sec-head"><span>⏱️ 내가 최근 찾아본 항목</span><span class="vsp-sec-meta">로컬 저장</span></div>' +
+              '<div class="vsp-chips">' +
+                rec.map(function (r, idx) {
+                  return '<button type="button" class="vsp-chip is-recent" data-vsp-drec="' + idx + '">' + esc(r.label) + '</button>';
+                }).join('') +
+              '</div>' +
+            '</div>'
+          : '';
+
+        var popHtml =
+          '<div class="vsp-section">' +
+            '<div class="vsp-sec-head"><span>🔥 지금 많이 찾는 인기 검색</span><span class="vsp-sec-meta">1클릭 바로 이동</span></div>' +
+            '<div class="vsp-chips">' +
+              POPULAR_CHIPS.map(function (c, idx) {
+                return c.href
+                  ? '<a class="vsp-chip" href="' + esc(c.href) + '">' + esc(c.label) + '</a>'
+                  : '<button type="button" class="vsp-chip" data-vsp-pop="' + idx + '">' + esc(c.label) + '</button>';
+              }).join('') +
+            '</div>' +
+          '</div>';
+
+        var quickHtml =
+          '<div class="vsp-section">' +
+            '<div class="vsp-sec-head"><span>🧭 인기 의사결정 도구 바로가기</span><span class="vsp-sec-meta">0원 · 로그인 없음</span></div>' +
+            '<div class="vsp-list">' +
+              QUICK_TOOLS.slice(0, 4).map(function (t) {
+                var idx = flatActions.length;
+                flatActions.push(function () { runToolAction(t); });
+                return (
+                  '<button type="button" class="vsp-item" data-vsp-act="' + idx + '">' +
+                    '<span class="vsp-item-left"><span class="vsp-badge tool">도구</span><span class="vsp-item-txt"><span class="vsp-item-title">' + esc(t.title) + '</span><span class="vsp-item-sub">' + esc(t.sub) + '</span></span></span>' +
+                    '<span class="vsp-item-right"><span class="vsp-chg">열기 ›</span></span>' +
+                  '</button>'
+                );
+              }).join('') +
+            '</div>' +
+          '</div>';
+
+        drop.innerHTML = recHtml + popHtml + quickHtml +
+          '<div class="vsp-foot"><span>🏢 아파트 · 📈 한/미 16,456종목 · 🧭 계산기 통합 검색</span><span>↑↓ 이동 · Enter 선택 · Esc 닫기</span></div>';
+        bindDropEvents(rec);
+        return;
+      }
+
+      var res = searchAll(q);
+      var sections = [];
+
+      if (res.tools.length) {
+        sections.push(
+          '<div class="vsp-section">' +
+            '<div class="vsp-sec-head"><span>🧭 바로 쓰는 도구 · 계산기</span><span class="vsp-sec-meta">' + res.tools.length + '건</span></div>' +
+            '<div class="vsp-list">' +
+              res.tools.map(function (t) {
+                var idx = flatActions.length;
+                flatActions.push(function () { runToolAction(t); });
+                return (
+                  '<button type="button" class="vsp-item" data-vsp-act="' + idx + '">' +
+                    '<span class="vsp-item-left"><span class="vsp-badge tool">도구</span><span class="vsp-item-txt"><span class="vsp-item-title">' + esc(t.title) + '</span><span class="vsp-item-sub">' + esc(t.sub) + '</span></span></span>' +
+                    '<span class="vsp-item-right"><span class="vsp-chg">바로가기 ›</span></span>' +
+                  '</button>'
+                );
+              }).join('') +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      if (res.apts.length) {
+        sections.push(
+          '<div class="vsp-section">' +
+            '<div class="vsp-sec-head"><span>🏢 아파트 실거래 단지</span><span class="vsp-sec-meta">' + res.apts.length + '건</span></div>' +
+            '<div class="vsp-list">' +
+              res.apts.map(function (a) {
+                var idx = flatActions.length;
+                flatActions.push(function () { runAptAction(a, jumpAptFn); });
+                return (
+                  '<button type="button" class="vsp-item" data-vsp-act="' + idx + '">' +
+                    '<span class="vsp-item-left"><span class="vsp-badge apt">아파트</span><span class="vsp-item-txt"><span class="vsp-item-title">' + esc(a.name) + '</span><span class="vsp-item-sub">' + esc(a.loc || '실거래 지도 바로 이동') + '</span></span></span>' +
+                    '<span class="vsp-item-right"><span class="vsp-price">' + esc(a.price || '지도 ›') + '</span></span>' +
+                  '</button>'
+                );
+              }).join('') +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      if (res.stocks.length) {
+        sections.push(
+          '<div class="vsp-section">' +
+            '<div class="vsp-sec-head"><span>📈 한·미 16,456종목 · ETF 예상수익 연동</span><span class="vsp-sec-meta">' + res.stocks.length + '건</span></div>' +
+            '<div class="vsp-list">' +
+              res.stocks.map(function (s) {
+                var idx = flatActions.length;
+                flatActions.push(function () { runStockAction(s); });
+                var priceTxt = s.isUs
+                  ? (s.price > 0 ? '$' + Number(s.price).toLocaleString('en-US', { maximumFractionDigits: 2 }) : '-')
+                  : (s.price > 0 ? Math.round(s.price).toLocaleString('ko-KR') + '원' : '-');
+                var chgTxt = s.chgPct != null ? ((s.chgPct > 0 ? '+' : '') + Number(s.chgPct).toFixed(2) + '%') : '';
+                var chgCls = s.chgPct > 0 ? 'up' : (s.chgPct < 0 ? 'dn' : '');
+                return (
+                  '<button type="button" class="vsp-item" data-vsp-act="' + idx + '">' +
+                    '<span class="vsp-item-left"><span class="vsp-badge ' + (s.isUs ? 'us' : 'kr') + '">' + esc(s.mkt) + '</span><span class="vsp-item-txt"><span class="vsp-item-title">' + esc(s.name) + '</span><span class="vsp-item-sub">' + esc(s.code + (s.enName ? ' · ' + s.enName : '')) + '</span></span></span>' +
+                    '<span class="vsp-item-right"><span class="vsp-price">' + esc(priceTxt) + '</span>' + (chgTxt ? '<span class="vsp-chg ' + chgCls + '">' + esc(chgTxt) + '</span>' : '') + '</span>' +
+                  '</button>'
+                );
+              }).join('') +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      if (!sections.length) {
+        var loadingHint = (cache.loadingStocks || cache.loadingApts) ? '한·미 16,456종목 데이터 불러오는 중…' : ('"' + esc(q) + '"에 대한 전국 43,973 실거래 검색으로 바로 이동할 수 있어요.');
+        var idxFallback = flatActions.length;
+        flatActions.push(function () {
+          window.location.href = './nationwide-trades.html?q=' + encodeURIComponent(q);
+        });
+        sections.push(
+          '<div class="vsp-empty">' + loadingHint + '</div>' +
+          '<button type="button" class="vsp-item" data-vsp-act="' + idxFallback + '">' +
+            '<span class="vsp-item-left"><span class="vsp-badge apt">전국</span><span class="vsp-item-txt"><span class="vsp-item-title">전국 43,973 실거래에서 "' + esc(q) + '" 찾기</span><span class="vsp-item-sub">지방광역시·신축 포함 전체 실거래 통합 조회</span></span></span>' +
+            '<span class="vsp-item-right"><span class="vsp-chg">이동 ›</span></span>' +
+          '</button>'
+        );
+      }
+
+      drop.innerHTML = sections.join('') +
+        '<div class="vsp-foot"><span>종목 클릭 시 예상 수익 시뮬레이터 자동 세팅</span><span>Esc 닫기</span></div>';
+      bindDropEvents([]);
+    }
+
+    function bindDropEvents(recList) {
+      drop.querySelectorAll('[data-vsp-act]').forEach(function (el) {
+        el.onmousedown = function (e) { e.preventDefault(); };
+        el.onclick = function () {
+          var fn = flatActions[Number(el.getAttribute('data-vsp-act'))];
+          closeDrop();
+          if (typeof fn === 'function') fn();
+        };
+      });
+      drop.querySelectorAll('[data-vsp-pop]').forEach(function (el) {
+        el.onmousedown = function (e) { e.preventDefault(); };
+        el.onclick = function () {
+          var c = POPULAR_CHIPS[Number(el.getAttribute('data-vsp-pop'))];
+          if (c && c.q) {
+            input.value = c.q;
+            input.focus();
+            renderDrop();
+          }
+        };
+      });
+      drop.querySelectorAll('[data-vsp-drec]').forEach(function (el) {
+        el.onmousedown = function (e) { e.preventDefault(); };
+        el.onclick = function () {
+          var r = recList[Number(el.getAttribute('data-vsp-drec'))];
+          closeDrop();
+          if (!r) return;
+          if (r.type === 'stock' && r.payload) runStockAction(r.payload);
+          else if (r.type === 'apt' && r.aptId) runAptAction({ id: r.aptId, name: r.label, loc: r.sub }, jumpAptFn);
+          else if (r.href) window.location.href = r.href;
+          else if (r.toolJump || r.catJump) runToolAction({ id: r.key, title: r.label, toolJump: r.toolJump, catJump: r.catJump });
+        };
+      });
+    }
+
+    input.addEventListener('focus', openDrop);
+    input.addEventListener('input', function () {
+      if (!drop.classList.contains('is-open')) openDrop();
+      clearTimeout(timer);
+      timer = setTimeout(renderDrop, 60);
+    });
+
+    clearBtn.addEventListener('click', function () {
+      input.value = '';
+      input.focus();
+      renderDrop();
+    });
+
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeDrop();
+        input.blur();
+        return;
+      }
+      var items = drop.querySelectorAll('.vsp-item');
+      if (!drop.classList.contains('is-open') || !items.length) return;
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        activeIdx = (activeIdx + 1) % items.length;
+        items.forEach(function (el, i) { el.classList.toggle('is-active', i === activeIdx); });
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        activeIdx = (activeIdx - 1 + items.length) % items.length;
+        items.forEach(function (el, i) { el.classList.toggle('is-active', i === activeIdx); });
+      } else if (e.key === 'Enter' && activeIdx >= 0 && items[activeIdx]) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        items[activeIdx].click();
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!cmdBar.contains(e.target)) closeDrop();
+    });
+
+    if (!window.__vspSlashBound) {
+      window.__vspSlashBound = true;
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+        var tag = (document.activeElement && document.activeElement.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (document.activeElement && document.activeElement.isContentEditable)) return;
+        var target = document.getElementById('vtoss-home-search');
+        if (!target) return;
+        var rect = target.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return;
+        e.preventDefault();
+        target.focus();
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    }
+  }
+
+  window.ValusSpotlight = {
+    attach: attach,
+    renderMemoryRibbon: renderMemoryRibbon,
+    recordRecent: recordRecent
+  };
+})();
