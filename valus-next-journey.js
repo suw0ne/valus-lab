@@ -108,6 +108,14 @@
         { stepId: 'budget', title: '🩺 내 월급·자산 30초 건강검진', sub: '줄어든 월 원리금이 내 주거비 부담률과 10년 자산 곡선에 주는 효과 확인', href: './money-checkup.html', cta: '30초 검진 →' },
         { stepId: 'tradeup', title: '🔄 매수 vs 전월세 · 갈아타기', sub: '낮아진 주담대 금리 기준으로 5년 순자산 승부와 상급지 갈아타기 판정', href: './tradeup-vs-rent.html', cta: '갈아타기 계산 →' }
       ]
+    },
+    'retire-cashflow.html': {
+      stepId: 'portfolio',
+      next: [
+        { stepId: 'portfolio', title: '💰 ISA·연금·IRP 절세 복리', sub: '은퇴 전 연금저축·IRP·ISA 최적 납입으로 노후 자산 수천만 원 키우기', href: './tax-shield-sim.html', cta: '절세 시뮬 →' },
+        { stepId: 'portfolio', title: '💼 내 통합 순자산 포트폴리오', sub: '현재 금융자산과 보유 자가 시세를 등록해 은퇴 시뮬레이터와 1클릭 연동', href: './portfolio.html', cta: '순자산 관리 →' },
+        { stepId: 'budget', title: '🏦 대출 갈아타기 · 중도상환', sub: '은퇴 전 주담대 이자를 줄여 매달 노후 저축 여력을 늘리는 손익 계산', href: './loan-refinance.html', cta: '이자 절감 →' }
+      ]
     }
   };
 
@@ -123,11 +131,12 @@
       ]
     },
     {
-      label: '💼 내 돈 · 절세 · 대출 · 알림 (5종)',
+      label: '💼 내 돈 · 절세 · 대출 · 은퇴 (6종)',
       items: [
         { key: 'portfolio.html', stepId: 'portfolio', title: '💼 내 통합 순자산 포트폴리오', sub: '부동산·주식·코인·LTV 한눈에', href: './portfolio.html' },
         { key: 'money-checkup.html', stepId: 'portfolio', title: '🩺 30초 월급·자산 건강검진', sub: '100점 점수 · 또래 상위 %', href: './money-checkup.html' },
         { key: 'tax-shield-sim.html', stepId: 'portfolio', title: '💰 ISA·연금·IRP 절세 복리', sub: '연말정산 환급 최적 납입 순서', href: './tax-shield-sim.html' },
+        { key: 'retire-cashflow.html', stepId: 'portfolio', title: '🌅 은퇴·FIRE 100세 현금흐름', sub: '물가 반영 100세 곡선·국민/주택연금', href: './retire-cashflow.html' },
         { key: 'loan-refinance.html', stepId: 'budget', title: '🏦 대출 갈아타기 · 중도상환', sub: '대환 손익분기 · 상환방식 3종', href: './loan-refinance.html' },
         { key: 'watchlist-briefing.html', stepId: 'signal', title: '🔔 10초 관심 브리핑·알림', sub: '찜한 단지 목표가 · 거시 경보', href: './watchlist-briefing.html' }
       ]
@@ -199,7 +208,7 @@
       '<div class="vnj-head">' +
         '<h3 class="vnj-title">👉 다음으로 많이 이어보는 VALUS 도구</h3>' +
         '<div class="vnj-head-r">' +
-          '<button type="button" class="vnj-all-btn" id="vnj-open-sheet-btn">☰ 전체 14종 보기</button>' +
+          '<button type="button" class="vnj-all-btn" id="vnj-open-sheet-btn">☰ 전체 15종 보기</button>' +
           '<div class="vnj-prog">' +
             '<span>내 5단계 코스 ' + doneCnt + '/5 (' + pct + '%)</span>' +
             '<span class="vnj-bar" aria-hidden="true"><span class="vnj-bar-fill" style="width:' + pct + '%;"></span></span>' +
@@ -256,7 +265,7 @@
     bd.innerHTML =
       '<div class="vnj-sheet">' +
         '<div class="vnj-sheet-hd">' +
-          '<h3 class="vnj-sheet-title">VALUS LAB 전체 14종 의사결정 허브</h3>' +
+          '<h3 class="vnj-sheet-title">VALUS LAB 전체 15종 의사결정 허브</h3>' +
           '<button type="button" class="vnj-sheet-close" id="vnj-close-sheet-btn" aria-label="닫기">×</button>' +
         '</div>' +
         groupsHtml +
@@ -362,7 +371,7 @@
         var act = (t.key === pageKey) ? ' is-active' : '';
         return '<a class="vnj-mtab' + act + '" href="' + t.href + '"><span class="vnj-mtab-ico">' + t.ico + '</span><span>' + t.lbl + '</span></a>';
       }).join('') +
-      '<button type="button" class="vnj-mtab" id="vnj-mnav-all-btn"><span class="vnj-mtab-ico">☰</span><span>전체 14종</span></button>';
+      '<button type="button" class="vnj-mtab" id="vnj-mnav-all-btn"><span class="vnj-mtab-ico">☰</span><span>전체 15종</span></button>';
     document.body.appendChild(nav);
     var mAll = document.getElementById('vnj-mnav-all-btn');
     if (mAll) {

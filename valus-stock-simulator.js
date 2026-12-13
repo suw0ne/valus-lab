@@ -229,6 +229,8 @@
     var lowRes = simulateScenario(item, lowRate);
     var midRes = simulateScenario(item, midRate);
     var highRes = simulateScenario(item, highRate);
+    var bankRes = simulateScenario({ market: 'KR', divPct: 0 }, 2.54); // 은행 예·적금 연 3.0% 세후(15.4%) 단순 비교
+    var diffVsBank = Math.round(midRes.netFinal - bankRes.netFinal);
 
     // 현재 시세 기준 초기 매입 가능 주식 수
     var sharesTxt = '분산 포트폴리오 모델';
@@ -355,6 +357,11 @@
                 '<div class="vss-kpi-val">' + esc(fmtMan(midRes.endMonthlyDivMan * 12)) + '원 /년</div>' +
                 '<div class="vss-kpi-sub">' + (state.reinvestDiv ? '배당 복리 재투자 적용' : '배당 현금 수령 적용') + '</div>' +
               '</div>' +
+            '</div>' +
+
+            '<div class="vss-bank-cmp" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 13px;border-radius:12px;background:#ecfdf5;border:1px solid #a7f3d0;font-size:0.79rem;font-weight:800;color:#065f46;margin-bottom:10px;">' +
+              '<span>🏦 같은 돈을 은행 예·적금(연 3% 세후)에 넣으면 <strong>' + esc(fmtMan(bankRes.netFinal)) + '원</strong> → 이 시나리오와 <strong>' + (diffVsBank >= 0 ? '+' : '') + esc(fmtMan(diffVsBank)) + '원</strong> 차이</span>' +
+              '<a href="./tax-shield-sim.html" style="text-decoration:none;color:#047857;background:#ffffff;border:1px solid #a7f3d0;padding:4px 9px;border-radius:8px;font-size:0.74rem;white-space:nowrap;">💰 ISA·연금 절세 비교 →</a>' +
             '</div>' +
 
             '<div class="vss-scenarios">' +

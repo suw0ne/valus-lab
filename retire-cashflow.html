@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; script-src 'self'; connect-src 'self';" />
+  <title>은퇴·파이어(FIRE)·국민연금·배당 100세 월 현금흐름 시뮬레이터 | VALUS LAB</title>
+  <meta name="description" content="현재 금융자산·월 저축액·은퇴 희망 나이·국민연금·주택연금을 합산해 100세까지 자산 고갈 여부와 65세 이후 월 현금흐름 구성을 1초 만에 판정합니다." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="./valus-retire-cashflow.css?v=1010" />
+  <link rel="stylesheet" href="./valus-next-journey.css?v=1010" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f6f8fa;
+      color: #191f28;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .vrc-page-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 52px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+    }
+    .vrc-page-bar-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .vrc-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #191f28;
+      font-weight: 800;
+      font-size: 0.94rem;
+    }
+    .vrc-brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: #080e1d;
+      color: #dfc173;
+      font-weight: 900;
+      font-size: 0.82rem;
+    }
+    .vrc-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .vrc-nav-link {
+      text-decoration: none;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: #4e5968;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    .vrc-nav-link:hover {
+      background: #eef4ff;
+      color: #1b64da;
+    }
+    .vrc-page-main {
+      max-width: 1180px;
+      margin: 16px auto 44px;
+      padding: 0 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="vrc-page-bar">
+    <div class="vrc-page-bar-inner">
+      <a class="vrc-brand" href="./">
+        <span class="vrc-brand-mark">V</span>
+        <span>VALUS LAB</span>
+      </a>
+      <nav class="vrc-nav-links" aria-label="핵심 이동">
+        <a class="vrc-nav-link" href="./">홈</a>
+        <a class="vrc-nav-link" href="./tax-shield-sim.html">절세 3종</a>
+        <a class="vrc-nav-link" href="./money-checkup.html">30초 건강검진</a>
+        <a class="vrc-nav-link" href="./portfolio.html">내 순자산</a>
+        <a class="vrc-nav-link" href="./loan-refinance.html">대출 갈아타기</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="vrc-page-main">
+    <div id="valusRetireCashflowApp"></div>
+  </main>
+
+  <script src="./valus-retire-cashflow.js?v=1010" defer></script>
+  <script src="./valus-next-journey.js?v=1010" defer></script>
+</body>
+</html>

@@ -517,16 +517,18 @@
 
         '<section class="vtoss-panel" aria-label="바로 쓰는 무료 금융 계산기">' +
           '<div class="vtoss-panel-head">' +
-            '<h2 class="vtoss-panel-title">무료 금융 계산기 6종</h2>' +
-            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;"><a href="./tax-shield-sim.html" class="vtoss-more-btn" id="vtoss-taxshield-link" style="text-decoration:none;color:#0369a1;">💰 ISA·IRP 절세 ›</a><a href="./money-checkup.html" class="vtoss-more-btn" id="vtoss-checkup-link" style="text-decoration:none;color:#7c3aed;">🩺 30초 재무검진 ›</a><a href="./tradeup-vs-rent.html" class="vtoss-more-btn" id="vtoss-tradeup-link" style="text-decoration:none;color:#027a48;">🔄 매수·갈아타기 ›</a><button type="button" class="vtoss-more-btn" id="vtoss-wizard-open">30초 한도 ›</button><button type="button" class="vtoss-more-btn" data-act="calc">전체 ›</button></div>' +
+            '<h2 class="vtoss-panel-title">무료 금융 계산기 8종</h2>' +
+            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;"><button type="button" class="vtoss-more-btn" id="vtoss-wizard-open">30초 한도 ›</button><button type="button" class="vtoss-more-btn" data-act="calc">전체 ›</button></div>' +
           '</div>' +
           '<div class="vtoss-tool-grid">' +
-            '<button type="button" class="vtoss-tool-tile" data-tool-jump="dsr"><strong>대출 한도 계산</strong><span>내 연봉으로 빌릴 최대 금액</span></button>' +
-            '<button type="button" class="vtoss-tool-tile" data-tool-jump="loan"><strong>대출 갈아타기</strong><span>이자 얼마나 아낄지 비교</span></button>' +
-            '<button type="button" class="vtoss-tool-tile" data-tool-jump="cheongyak84"><strong>내 청약 점수</strong><span>84점 만점 당첨 가능성</span></button>' +
-            '<button type="button" class="vtoss-tool-tile" data-tool-jump="tax3"><strong>부동산 세금 계산</strong><span>살 때·가질 때·팔 때 세금</span></button>' +
-            '<button type="button" class="vtoss-tool-tile" data-tool-jump="rent"><strong>전세 vs 월세</strong><span>5년 동안 뭐가 더 유리할까</span></button>' +
-            '<button type="button" class="vtoss-tool-tile" data-tool-jump="bonus"><strong>연말정산 환급</strong><span>세금 얼마나 돌려받을까</span></button>' +
+            '<a class="vtoss-tool-tile" href="./budget-finder.html" style="text-decoration:none;"><strong>🧭 내 돈 살 집 (DSR)</strong><span>연봉·현금으로 살 수 있는 단지</span></a>' +
+            '<a class="vtoss-tool-tile" href="./loan-refinance.html" style="text-decoration:none;"><strong>🏦 대출 갈아타기·중도상환</strong><span>대환 본전 개월·총이자 절감</span></a>' +
+            '<a class="vtoss-tool-tile" href="./tradeup-vs-rent.html" style="text-decoration:none;"><strong>🔄 매수 vs 전월세 5년</strong><span>5년 뒤 순자산·1·2·3 비과세</span></a>' +
+            '<a class="vtoss-tool-tile" href="./tax-shield-sim.html" id="vtoss-taxshield-link" style="text-decoration:none;"><strong>💰 ISA·연금·IRP 절세</strong><span>연말정산 환급 최적 납입 순서</span></a>' +
+            '<a class="vtoss-tool-tile" href="./money-checkup.html" id="vtoss-checkup-link" style="text-decoration:none;"><strong>🩺 30초 월급·자산 검진</strong><span>100점 점수·또래 순자산 상위%</span></a>' +
+            '<a class="vtoss-tool-tile" href="./cheongyak-radar.html" style="text-decoration:none;"><strong>📅 청약 84점 · 입주달력</strong><span>내 가점 당첨권·전국 입주물량</span></a>' +
+            '<a class="vtoss-tool-tile" href="./easy-glossary.html" style="text-decoration:none;"><strong>📖 10초 용어사전·OX</strong><span>DSR·ISA·금리 초보자 번역</span></a>' +
+            '<button type="button" class="vtoss-tool-tile" data-tool-jump="tax3"><strong>🧾 부동산 세금 3종</strong><span>취득·보유·양도세 1초 계산</span></button>' +
           '</div>' +
         '</section>' +
       '</div>';
