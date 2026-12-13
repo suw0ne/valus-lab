@@ -517,7 +517,7 @@
         '<section class="vtoss-panel" aria-label="바로 쓰는 무료 금융 계산기">' +
           '<div class="vtoss-panel-head">' +
             '<h2 class="vtoss-panel-title">무료 금융 계산기 6종</h2>' +
-            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;"><a href="./money-checkup.html" class="vtoss-more-btn" id="vtoss-checkup-link" style="text-decoration:none;color:#7c3aed;">🩺 30초 재무검진 ›</a><a href="./tradeup-vs-rent.html" class="vtoss-more-btn" id="vtoss-tradeup-link" style="text-decoration:none;color:#027a48;">🔄 매수·갈아타기 ›</a><button type="button" class="vtoss-more-btn" id="vtoss-wizard-open">30초 한도 ›</button><button type="button" class="vtoss-more-btn" data-act="calc">전체 ›</button></div>' +
+            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;"><a href="./tax-shield-sim.html" class="vtoss-more-btn" id="vtoss-taxshield-link" style="text-decoration:none;color:#0369a1;">💰 ISA·IRP 절세 ›</a><a href="./money-checkup.html" class="vtoss-more-btn" id="vtoss-checkup-link" style="text-decoration:none;color:#7c3aed;">🩺 30초 재무검진 ›</a><a href="./tradeup-vs-rent.html" class="vtoss-more-btn" id="vtoss-tradeup-link" style="text-decoration:none;color:#027a48;">🔄 매수·갈아타기 ›</a><button type="button" class="vtoss-more-btn" id="vtoss-wizard-open">30초 한도 ›</button><button type="button" class="vtoss-more-btn" data-act="calc">전체 ›</button></div>' +
           '</div>' +
           '<div class="vtoss-tool-grid">' +
             '<button type="button" class="vtoss-tool-tile" data-tool-jump="dsr"><strong>대출 한도 계산</strong><span>내 연봉으로 빌릴 최대 금액</span></button>' +

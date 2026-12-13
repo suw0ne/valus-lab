@@ -356,7 +356,20 @@
       var resp = await fetch("./real_trades_kr/search_index.json");
       if (!resp.ok) return [];
       var data = await resp.json();
-      searchItemsCache = Array.isArray(data.items) ? data.items : [];
+      var raw = Array.isArray(data.items) ? data.items : [];
+      searchItemsCache = raw.map(function (row) {
+        if (Array.isArray(row)) {
+          return {
+            apt: row[0] || "",
+            dong: row[1] || "",
+            lawd_cd: row[2] || "",
+            sigungu_name: row[3] || "",
+            last_price_man: Number(row[4] || 0),
+            type: row[5] || "apt"
+          };
+        }
+        return row;
+      });
       return searchItemsCache;
     } catch (e) {
       return [];

@@ -84,6 +84,14 @@
         { stepId: 'portfolio', title: '💼 내 통합 순자산 포트폴리오', sub: '관심 단지·종목과 보유 자산을 한 화면에 모아 LTV 점검', href: './portfolio.html', cta: '순자산 열기 →' },
         { stepId: 'budget', title: '🧭 내 돈으로 살 수 있는 집', sub: '목표가에 가까워진 단지가 내 DSR·생활비 안전권인지 즉시 판정', href: './budget-finder.html', cta: '예산 확인하기 →' }
       ]
+    },
+    'tax-shield-sim.html': {
+      stepId: 'portfolio',
+      next: [
+        { stepId: 'portfolio', title: '💼 내 통합 순자산 포트폴리오', sub: 'ISA·연금·IRP 잔고와 부동산·주식을 한 화면에 모아 자산 비중 점검', href: './portfolio.html', cta: '순자산 열기 →' },
+        { stepId: 'budget', title: '🩺 내 월급·자산 30초 건강검진', sub: '절세 계좌에 넣을 여력과 또래 순자산 상위 %를 100점 점수로 진단', href: './money-checkup.html', cta: '30초 검진 →' },
+        { stepId: 'tradeup', title: '🔄 매수 vs 전월세 5년 승부', sub: '절세 계좌 적립 투자(연 7%) vs 내 집 매수 5년 뒤 순자산 차이 계산', href: './tradeup-vs-rent.html', cta: '5년 승부 보기 →' }
+      ]
     }
   };
 
