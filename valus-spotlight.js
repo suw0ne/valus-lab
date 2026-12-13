@@ -328,29 +328,17 @@
     } catch (e) {}
 
     if (!hasPersonal) {
-      chips = [
-        '<a class="vsp-rchip is-accent" href="./watchlist-briefing.html">🔔 10초 관심 브리핑·알림</a>',
-        '<a class="vsp-rchip is-accent" href="./tax-shield-sim.html">💰 ISA·연금·IRP 절세</a>',
-        '<a class="vsp-rchip is-accent" href="./money-checkup.html">🩺 30초 월급·자산 검진</a>',
-        '<a class="vsp-rchip" href="./easy-glossary.html">📖 쉬운 10초 용어·OX 퀴즈</a>',
-        '<a class="vsp-rchip is-green" href="./tradeup-vs-rent.html">🔄 매수 vs 전월세 5년 승부</a>',
-        '<button type="button" class="vsp-rchip" data-vsp-go="stock-sim">📈 인기주 1천만 예상수익</button>',
-        '<button type="button" class="vsp-rchip" data-vsp-go="btc-dca">🪙 비트코인 김프·적립</button>',
-        '<a class="vsp-rchip" href="./nationwide-trades.html">🗺️ 전국 4.4만 실거래</a>'
-      ];
-    } else {
-      chips.unshift('<a class="vsp-rchip is-green" href="./watchlist-briefing.html">🔔 관심 브리핑·알림</a>');
-      chips.push('<a class="vsp-rchip" href="./tax-shield-sim.html">💰 ISA·연금·IRP 절세</a>');
-      chips.push('<a class="vsp-rchip" href="./money-checkup.html">🩺 30초 재무검진</a>');
-      chips.push('<a class="vsp-rchip" href="./easy-glossary.html">📖 10초 용어·OX</a>');
-      chips.push('<a class="vsp-rchip" href="./tradeup-vs-rent.html">🔄 매수·갈아타기</a>');
+      // v105.0 첫페이지 가독성 극대화: 최근 본·찜한 기록이 없을 때는 불필요한 중복 칩 리본을 숨김
+      mountEl.innerHTML = '';
+      return;
     }
 
-    chips.unshift('<button type="button" class="vsp-rchip" data-vsp-go="all-hub" style="background:#111827;border-color:#111827;color:#ffffff;">☰ 전체 16종</button>');
+    // v105.0: 이어보기 리본에는 실제 사용자의 개인 기록(최근 본·찜한 단지·관심 종목)만 최대 4개 깔끔하게 노출 (중복 메뉴 0%)
+    chips = chips.slice(0, 4);
 
     mountEl.innerHTML =
-      '<div class="vsp-ribbon" aria-label="개인화 빠른 복귀 및 추천 코스">' +
-        '<span class="vsp-ribbon-lbl">' + (hasPersonal ? '⭐ 이어보기' : '⚡ 추천 시작') + '</span>' +
+      '<div class="vsp-ribbon" aria-label="최근 본 항목과 찜한 목록 바로 이어보기">' +
+        '<span class="vsp-ribbon-lbl">이어보기</span>' +
         chips.join('') +
       '</div>';
 

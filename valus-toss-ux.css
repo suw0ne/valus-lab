@@ -793,3 +793,396 @@ footer#slide-ecosystem .footer-meta {
     top: 222px !important;
   }
 }
+
+
+/* ==========================================================================
+   VALUS LAB v105.0 — 토스급 초깔끔 4단 첫페이지 (가독성·여백·중첩 0% 리디자인)
+   ========================================================================== */
+#slide-cover.slide-cover {
+  background: #f4f6f9 !important;
+  padding-top: 84px !important;
+  padding-bottom: 40px !important;
+}
+
+#slide-cover .cover-stage {
+  max-width: 1040px !important;
+}
+
+.vtoss-feed {
+  gap: 20px;
+}
+
+.vtoss-hero-clean {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vtoss-search-box {
+  height: 52px;
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+.vtoss-cta-pill.vtoss-all-tools-trigger {
+  height: 52px;
+  padding: 0 20px;
+  border-radius: 16px;
+  background: #191f28;
+  color: #ffffff;
+  box-shadow: none;
+  font-size: 0.86rem;
+}
+.vtoss-cta-pill.vtoss-all-tools-trigger:hover {
+  background: #333d4b;
+}
+
+.vtoss-quick-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.vtoss-qpill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  color: #333d4b;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+.vtoss-qpill:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #191f28;
+}
+.vtoss-qpill.is-primary {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1b64da;
+  font-weight: 800;
+}
+.vtoss-qpill.is-primary:hover {
+  background: #dbeafe;
+}
+
+.vtoss-panel {
+  border-radius: 20px;
+  padding: 22px 24px 20px;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.025);
+}
+
+.vtoss-panel-head {
+  margin-bottom: 14px;
+}
+
+.vtoss-head-wrap {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.vtoss-head-title-col {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.vtoss-head-meta {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #8b95a1;
+}
+
+.vtoss-panel-title {
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: #191f28;
+  letter-spacing: -0.025em;
+}
+
+/* 토스식 세그먼트 탭 컨트롤 */
+.vtoss-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #f2f4f6;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.vtoss-seg::-webkit-scrollbar { display: none; }
+
+.vtoss-seg-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: #6b7684;
+  padding: 7px 13px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+.vtoss-seg-btn:hover { color: #191f28; }
+.vtoss-seg-btn.is-on {
+  background: #ffffff;
+  color: #191f28;
+  font-weight: 800;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+/* 4열 플랫 핵심 지표 스트립 (카드 중첩 제거) */
+.vtoss-kpi4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid #f1f5f9;
+  border-bottom: 1px solid #f1f5f9;
+  margin-bottom: 16px;
+}
+
+.vtoss-kpi-cell {
+  appearance: none;
+  border: none;
+  border-right: 1px solid #f1f5f9;
+  background: transparent;
+  padding: 16px 14px;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  transition: background 130ms ease;
+}
+.vtoss-kpi-cell:last-child { border-right: none; }
+.vtoss-kpi-cell:hover { background: #f8fafc; }
+
+.vtoss-kpi-lbl {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #6b7684;
+}
+
+.vtoss-kpi-val {
+  font-size: 1.24rem;
+  font-weight: 900;
+  color: #191f28;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vtoss-kpi-chg {
+  font-size: 0.76rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.vtoss-kpi-chg.up { color: #e11d48; }
+.vtoss-kpi-chg.dn { color: #2563eb; }
+.vtoss-kpi-chg.muted { color: #6b7684; }
+
+/* 쉬운 2줄 시장 해석 바 */
+.vtoss-easy-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 18px;
+  border-radius: 14px;
+  background: #f8fafc;
+}
+
+.vtoss-easy-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.vtoss-easy-lines p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #191f28;
+  font-weight: 600;
+  word-break: keep-all;
+}
+.vtoss-easy-lines p strong {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: #e8f3ff;
+  color: #1b64da;
+  font-size: 0.75rem;
+  font-weight: 800;
+  vertical-align: 1px;
+}
+.vtoss-easy-lines p.vtoss-easy-sub {
+  font-size: 0.82rem;
+  color: #4e5968;
+  font-weight: 500;
+}
+
+.vtoss-inline-link {
+  appearance: none;
+  border: none;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #1b64da;
+  padding: 8px 13px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.vtoss-inline-link:hover { background: #eff6ff; border-color: #93c5fd; }
+
+/* 중첩 카드 그림자/테두리 제거 (탭 내부 임베드 위젯) */
+.vtoss-embed-clean .vtg-shell,
+.vtoss-embed-clean .vdp-card,
+.vtoss-embed-clean .vdw-shell {
+  box-shadow: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 6px 0 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+}
+
+/* 2열 리스트 가독성 상향 */
+.vtoss-live-grid {
+  gap: 18px;
+}
+.vtoss-row {
+  padding: 12px 10px;
+}
+.vtoss-name {
+  font-size: 0.93rem;
+}
+.vtoss-sub {
+  font-size: 0.76rem;
+  margin-top: 2px;
+}
+.vtoss-price {
+  font-size: 0.96rem;
+}
+.vtoss-rank {
+  background: #f2f4f6;
+  color: #4e5968;
+  font-weight: 800;
+}
+
+/* 차분한 하단 3버튼 바 */
+.vtoss-calm-foot {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #f1f5f9;
+}
+.vtoss-calm-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 11px;
+  background: #f4f6f8;
+  color: #333d4b;
+  font-family: inherit;
+  font-size: 0.79rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 130ms ease, color 130ms ease;
+}
+.vtoss-calm-btn:hover { background: #e5e8eb; color: #191f28; }
+.vtoss-calm-btn.is-accent {
+  background: #eff6ff;
+  color: #1b64da;
+  font-weight: 800;
+}
+.vtoss-calm-btn.is-accent:hover { background: #dbeafe; }
+
+/* 하단 계산기 6선 넉넉한 3×2 그리드 */
+.vtoss-tool-grid-6 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.vtoss-tool-grid-6 .vtoss-tool-tile {
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background: #f8fafc;
+  text-decoration: none;
+  gap: 5px;
+}
+.vtoss-tool-grid-6 .vtoss-tool-tile:hover {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+.vtoss-tool-grid-6 .vtoss-tool-tile strong {
+  font-size: 0.9rem;
+  color: #191f28;
+}
+.vtoss-tool-grid-6 .vtoss-tool-tile span {
+  font-size: 0.77rem;
+  line-height: 1.45;
+  color: #6b7684;
+}
+
+@media (max-width: 900px) {
+  .vtoss-feed { gap: 14px; }
+  .vtoss-panel { padding: 18px 16px 16px; border-radius: 18px; }
+  .vtoss-kpi4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vtoss-kpi-cell { padding: 12px 10px; border-bottom: 1px solid #f1f5f9; }
+  .vtoss-kpi-cell:nth-child(2n) { border-right: none; }
+  .vtoss-kpi-cell:nth-last-child(-n+2) { border-bottom: none; }
+  .vtoss-kpi-val { font-size: 1.06rem; }
+  .vtoss-easy-summary { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px; }
+  .vtoss-tool-grid-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vtoss-quick-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .vtoss-quick-row::-webkit-scrollbar { display: none; }
+  .vtoss-qpill { flex-shrink: 0; font-size: 0.78rem; padding: 0 12px; height: 34px; }
+}
+
+@media (max-width: 520px) {
+  .vtoss-tool-grid-6 { grid-template-columns: minmax(0, 1fr); }
+  .vtoss-calm-btn { font-size: 0.74rem; padding: 0 6px; }
+}

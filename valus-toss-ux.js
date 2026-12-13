@@ -31,7 +31,9 @@
     wizStep: 1,
     wizIncome: 9000,
     wizCash: 25000,
-    wizDebt: 0
+    wizDebt: 0,
+    marketTab: 'summary', // 'summary' | 'gauges' | 'pulse'
+    moreTab: 'tools'      // 'tools' | 'brief' | 'dwell'
   };
 
   function esc(v) {
@@ -380,81 +382,103 @@
       }
     } catch (e) {}
 
+    var fxEasyNote = fxVal < 1350
+      ? ('원/달러 환율이 ' + usdTxt + '으로 평소보다 부담이 덜한 편이에요.')
+      : (fxVal > 1420
+        ? ('원/달러 환율이 ' + usdTxt + '으로 높은 편이라 해외 환전·투자는 분할이 안전해요.')
+        : ('원/달러 환율은 ' + usdTxt + '으로 무난한 흐름이에요.'));
+    var rateEasyNote = Number(m && m.us_10y) >= 4.5
+      ? ('대출금리 기준(미 10년 국채 ' + us10Txt + ')은 아직 높아 월 이자 한도를 꼭 먼저 계산하세요.')
+      : ('대출금리 기준(미 10년 국채 ' + us10Txt + ')은 비교적 안정적인 수준이에요.');
+    var fngNum = Number(fngVal || 20);
+    var sentEasyNote = fngNum <= 25
+      ? ('코인 심리는 ' + fngNum + '점(극단 공포)으로 크게 식어 있어 여유자금 분할 외 무리한 진입은 주의하세요.')
+      : (fngNum >= 75
+        ? ('코인 심리가 ' + fngNum + '점(과열)이라 단기 변동성에 대비해 현금 비중을 챙겨두세요.')
+        : ('코인 심리는 ' + fngNum + '점(보통)으로 차분한 흐름입니다.'));
+
     host.innerHTML =
-      '<div class="vtoss-cmd-bar">' +
-        '<div class="vtoss-search-box">' +
-          '<span aria-hidden="true">🔍</span>' +
-          '<input type="search" id="vtoss-home-search" class="vtoss-search-input" placeholder="단지·종목·코인 검색" autocomplete="off" />' +
+      /* 1. 최상단: 군더더기 없는 통합 검색 1줄 + 전체 도구 버튼 */
+      '<section class="vtoss-hero-clean" aria-label="통합 검색 및 핵심 바로가기">' +
+        '<div class="vtoss-cmd-bar">' +
+          '<div class="vtoss-search-box">' +
+            '<span class="vtoss-search-ico" aria-hidden="true">🔍</span>' +
+            '<input type="search" id="vtoss-home-search" class="vtoss-search-input" placeholder="아파트 단지 · 한·미 16,456종목 · 계산기 검색  ( / )" autocomplete="off" />' +
+          '</div>' +
+          '<button type="button" class="vtoss-cta-pill vtoss-all-tools-trigger" id="vtoss-open-all17">' +
+            '<span class="vtoss-cta-full">☰ 전체 17종 도구</span><span class="vtoss-cta-short">☰ 17종</span>' +
+          '</button>' +
         '</div>' +
-        '<a href="./budget-finder.html" class="vtoss-cta-pill" id="vtoss-budget-finder-link" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;"><span class="vtoss-cta-full">🧭 내 돈으로 살 집</span><span class="vtoss-cta-short">살 집 찾기</span></a>' +
-        '<a href="./portfolio.html" class="vtoss-cta-pill" id="vtoss-portfolio-link" style="background:#111827;color:#ffffff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;"><span class="vtoss-cta-full">💼 내 순자산</span><span class="vtoss-cta-short">순자산</span></a>' +
-      '</div>' +
+        '<nav class="vtoss-quick-row" aria-label="자주 찾는 핵심 기능 4가지">' +
+          '<a class="vtoss-qpill is-primary" href="./budget-finder.html">🧭 내 돈으로 살 집</a>' +
+          '<a class="vtoss-qpill" href="./jeonse-safety.html">🛡️ 전세 안전진단</a>' +
+          '<a class="vtoss-qpill" href="./portfolio.html">💼 내 순자산' + (savedNetWorthTxt ? (' · ' + esc(savedNetWorthTxt)) : '') + '</a>' +
+          '<a class="vtoss-qpill" href="./decision-board.html">🚦 3초 시장 신호등</a>' +
+          '<button type="button" class="vtoss-qpill" id="vtoss-wizard-open">⚡ 30초 내 한도</button>' +
+        '</nav>' +
+        '<div id="valus-memory-ribbon-mount"></div>' +
+      '</section>' +
 
-      '<div class="vtoss-sig-dock" aria-label="VALUS 5대 시그니처 바로가기">' +
-        '<a class="vtoss-sig-tile is-hero" href="./budget-finder.html">' +
-          '<span class="vtoss-sig-top"><span class="vtoss-sig-t">🧭 살 수 있는 집</span><span class="vtoss-sig-tag">인기</span></span>' +
-          '<span class="vtoss-sig-sub">내 현금·월급 맞춤 추천</span>' +
-        '</a>' +
-        '<a class="vtoss-sig-tile" href="./portfolio.html">' +
-          '<span class="vtoss-sig-top"><span class="vtoss-sig-t">💼 내 순자산</span></span>' +
-          '<span class="vtoss-sig-sub' + (savedNetWorthTxt ? ' live' : '') + '">' + esc(savedNetWorthTxt || '집·주식·코인 한눈에') + '</span>' +
-        '</a>' +
-        '<a class="vtoss-sig-tile" href="./decision-board.html">' +
-          '<span class="vtoss-sig-top"><span class="vtoss-sig-t">🚦 쉬운 지표 신호등</span></span>' +
-          '<span class="vtoss-sig-sub">지금 사도 될까? 3초 요약</span>' +
-        '</a>' +
-        '<a class="vtoss-sig-tile" href="./compare-rankings.html">' +
-          '<span class="vtoss-sig-top"><span class="vtoss-sig-t">⚖️ 아파트 1:1 비교</span></span>' +
-          '<span class="vtoss-sig-sub' + (savedComplexCnt ? ' live' : '') + '">' + esc(savedComplexCnt ? ('★ 찜한 단지 ' + savedComplexCnt + '곳') : '신고가·급락 순위 보기') + '</span>' +
-        '</a>' +
-        '<a class="vtoss-sig-tile" href="./cheongyak-radar.html">' +
-          '<span class="vtoss-sig-top"><span class="vtoss-sig-t">📅 청약·입주 달력</span></span>' +
-          '<span class="vtoss-sig-sub">내 가점 청약 · 입주물량</span>' +
-        '</a>' +
-      '</div>' +
+      /* 2. 오늘의 시장 한눈에: 단일 클린 카드 (요약 · 온도계 · 출석/브리핑 3탭 통합) */
+      '<section class="vtoss-panel vtoss-market-card" aria-label="오늘의 시장 한눈에">' +
+        '<div class="vtoss-panel-head vtoss-head-wrap">' +
+          '<div class="vtoss-head-title-col">' +
+            '<h2 class="vtoss-panel-title">오늘의 시장</h2>' +
+            '<span class="vtoss-head-meta">어려운 지표 대신 핵심 숫자와 쉬운 해석만</span>' +
+          '</div>' +
+          '<div class="vtoss-seg" role="tablist" aria-label="시장 보기 전환">' +
+            '<button type="button" class="vtoss-seg-btn' + (state.marketTab === 'summary' ? ' is-on' : '') + '" role="tab" aria-selected="' + (state.marketTab === 'summary') + '" data-vt-mtab="summary">한눈에 요약</button>' +
+            '<button type="button" class="vtoss-seg-btn' + (state.marketTab === 'gauges' ? ' is-on' : '') + '" role="tab" aria-selected="' + (state.marketTab === 'gauges') + '" data-vt-mtab="gauges">과열·저평가 온도계</button>' +
+            '<button type="button" class="vtoss-seg-btn' + (state.marketTab === 'pulse' ? ' is-on' : '') + '" role="tab" aria-selected="' + (state.marketTab === 'pulse') + '" data-vt-mtab="pulse">3줄 브리핑·출석</button>' +
+          '</div>' +
+        '</div>' +
 
-      '<div id="valus-memory-ribbon-mount"></div>' +
+        '<div class="vtoss-tab-pane"' + (state.marketTab === 'summary' ? '' : ' hidden') + '>' +
+          '<div class="vtoss-kpi4">' +
+            '<button type="button" class="vtoss-kpi-cell" data-act="kr">' +
+              '<span class="vtoss-kpi-lbl">코스피</span>' +
+              '<strong class="vtoss-kpi-val">' + esc(krPriceTxt) + '</strong>' +
+              '<span class="vtoss-kpi-chg ' + (krChgNum >= 0 ? 'up' : 'dn') + '">' + esc(krChgTxt || '-') + '</span>' +
+            '</button>' +
+            '<button type="button" class="vtoss-kpi-cell" data-act="us">' +
+              '<span class="vtoss-kpi-lbl">S&amp;P 500</span>' +
+              '<strong class="vtoss-kpi-val">' + esc(spPriceTxt) + '</strong>' +
+              '<span class="vtoss-kpi-chg ' + (spChgNum >= 0 ? 'up' : 'dn') + '">' + esc(spChgTxt || '-') + '</span>' +
+            '</button>' +
+            '<button type="button" class="vtoss-kpi-cell" data-act="fx">' +
+              '<span class="vtoss-kpi-lbl">원/달러 환율</span>' +
+              '<strong class="vtoss-kpi-val">' + esc(usdTxt) + '</strong>' +
+              '<span class="vtoss-kpi-chg ' + (fxVal < 1350 ? 'dn' : (fxVal > 1420 ? 'up' : 'muted')) + '">' + (fxVal < 1350 ? '평소보다 싼 편' : (fxVal > 1420 ? '다소 높은 편' : '보통 수준')) + '</span>' +
+            '</button>' +
+            '<button type="button" class="vtoss-kpi-cell" data-act="btc">' +
+              '<span class="vtoss-kpi-lbl">비트코인</span>' +
+              '<strong class="vtoss-kpi-val">' + esc(btcTxt) + '</strong>' +
+              '<span class="vtoss-kpi-chg ' + (btcChgNum >= 0 ? 'up' : 'dn') + '">' + esc(kimpTxt ? (btcChg + ' · ' + kimpTxt) : btcChg) + '</span>' +
+            '</button>' +
+          '</div>' +
+          '<div class="vtoss-easy-summary">' +
+            '<div class="vtoss-easy-lines">' +
+              '<p><strong>쉬운 해석</strong> ' + esc(fxEasyNote) + ' ' + esc(rateEasyNote) + '</p>' +
+              '<p class="vtoss-easy-sub">' + esc(sentEasyNote) + '</p>' +
+            '</div>' +
+            '<button type="button" class="vtoss-inline-link" data-vt-mtab="gauges">온도계 보기 ›</button>' +
+          '</div>' +
+        '</div>' +
 
-      '<div class="vtoss-ticker-strip" aria-label="오늘의 핵심 시장 흐름 쉬운 요약">' +
-        '<button type="button" class="vtoss-tk-chip" data-act="kr">' +
-          '<span class="vtoss-tk-lbl">한국 증시 (코스피)</span>' +
-          '<strong class="vtoss-tk-val">' + esc(krPriceTxt) + '</strong>' +
-          '<span class="vtoss-tk-chg ' + (krChgNum >= 0 ? 'up' : 'dn') + '">' + esc(krChgTxt ? (krChgTxt + (krChgNum <= -2 ? ' · 많이 내림' : (krChgNum >= 2 ? ' · 많이 오름' : (krChgNum >= 0 ? ' · 오름' : ' · 내림')))) : '-') + '</span>' +
-        '</button>' +
-        '<button type="button" class="vtoss-tk-chip" data-act="us">' +
-          '<span class="vtoss-tk-lbl">미국 대표 (S&amp;P500)</span>' +
-          '<strong class="vtoss-tk-val">' + esc(spPriceTxt) + '</strong>' +
-          '<span class="vtoss-tk-chg ' + (spChgNum >= 0 ? 'up' : 'dn') + '">' + esc(spChgTxt ? (spChgTxt + (spChgNum >= 0 ? ' · 오름' : ' · 내림')) : '-') + '</span>' +
-        '</button>' +
-        '<button type="button" class="vtoss-tk-chip" data-act="us">' +
-          '<span class="vtoss-tk-lbl">미국 기술주 (나스닥)</span>' +
-          '<strong class="vtoss-tk-val">' + esc(nqPriceTxt) + '</strong>' +
-          '<span class="vtoss-tk-chg ' + (nqChgNum >= 0 ? 'up' : 'dn') + '">' + esc(nqChgTxt ? (nqChgTxt + (nqChgNum >= 0 ? ' · 오름' : ' · 내림')) : '-') + '</span>' +
-        '</button>' +
-        '<button type="button" class="vtoss-tk-chip" data-act="fx">' +
-          '<span class="vtoss-tk-lbl">달러 가격 (환율)</span>' +
-          '<strong class="vtoss-tk-val">' + esc(usdTxt) + '</strong>' +
-          '<span class="vtoss-tk-chg ' + (fxVal < 1350 ? 'dn' : (fxVal > 1420 ? 'up' : 'muted')) + '">' + (fxVal < 1350 ? '평소보다 싼 편' : (fxVal > 1420 ? '달러 비싼 편' : '보통 수준')) + '</span>' +
-        '</button>' +
-        '<button type="button" class="vtoss-tk-chip" data-act="macro">' +
-          '<span class="vtoss-tk-lbl">대출금리 기준</span>' +
-          '<strong class="vtoss-tk-val">' + esc(us10Txt) + '</strong>' +
-          '<span class="vtoss-tk-chg ' + (Number(m && m.us_10y) >= 4.5 ? 'up' : 'muted') + '">' + (Number(m && m.us_10y) >= 4.5 ? '이자 부담 높음' : '금리 보통') + '</span>' +
-        '</button>' +
-        '<button type="button" class="vtoss-tk-chip" data-act="btc">' +
-          '<span class="vtoss-tk-lbl">비트코인</span>' +
-          '<strong class="vtoss-tk-val">' + esc(btcTxt) + '</strong>' +
-          '<span class="vtoss-tk-chg ' + (kimpVal != null ? (kimpVal >= 2 ? 'up' : 'dn') : (btcChgNum >= 0 ? 'up' : 'dn')) + '">' + esc(kimpVal != null ? (kimpVal >= 0 ? ('국내 +' + kimpVal.toFixed(1) + '% 비쌈') : ('국내 ' + kimpVal.toFixed(1) + '% 쌈')) : btcChg) + '</span>' +
-        '</button>' +
-      '</div>' +
+        '<div class="vtoss-tab-pane vtoss-embed-clean"' + (state.marketTab === 'gauges' ? '' : ' hidden') + '>' +
+          '<div id="valus-temp-gauges-mount" aria-label="부동산·주식·비트코인 실시간 과열 및 저평가 온도계"></div>' +
+        '</div>' +
 
-      '<div id="valus-temp-gauges-mount" aria-label="부동산·주식·비트코인 실시간 과열 및 저평가 온도계"></div>' +
-      '<div id="valus-daily-pulse-mount" aria-label="오늘 10초 3줄 쉬운 경제 요약 및 연속 출석 현황"></div>' +
+        '<div class="vtoss-tab-pane vtoss-embed-clean"' + (state.marketTab === 'pulse' ? '' : ' hidden') + '>' +
+          '<div id="valus-daily-pulse-mount" aria-label="오늘 10초 3줄 쉬운 경제 요약 및 연속 출석 현황"></div>' +
+        '</div>' +
+      '</section>' +
 
+      /* 3. 핵심 실거래 · 실시간 시세 2열 깔끔한 리스트 */
       '<div class="vtoss-live-grid">' +
-        '<section class="vtoss-panel vtoss-panel-re" aria-label="부동산 핵심 실거래">' +
+        '<section class="vtoss-panel" aria-label="인기 아파트 실거래">' +
           '<div class="vtoss-panel-head">' +
-            '<h2 class="vtoss-panel-title"><span class="vtoss-title-dot purple"></span>부동산 · 전국 43,973 단지 실거래</h2>' +
+            '<h2 class="vtoss-panel-title">인기 아파트 실거래</h2>' +
             '<button type="button" class="vtoss-more-btn" data-act="map">지도 전체보기 ›</button>' +
           '</div>' +
           '<div class="vtoss-rows">' +
@@ -466,25 +490,24 @@
                     '<span style="min-width:0;"><span class="vtoss-name">' + esc(ap.name) + '</span><span class="vtoss-sub">' + esc(ap.loc) + '</span></span>' +
                   '</span>' +
                   '<span class="vtoss-right">' +
-                    '<span class="vtoss-price purple">' + esc(ap.price) + '</span>' +
+                    '<span class="vtoss-price">' + esc(ap.price) + '</span>' +
                     '<span class="vtoss-chg">' + esc(ap.chg) + '</span>' +
                   '</span>' +
                 '</button>'
               );
             }).join('') +
           '</div>' +
-          '<div class="vtoss-foot-actions" style="grid-template-columns:repeat(4,minmax(0,1fr));">' +
-            '<button type="button" class="vtoss-foot-btn purple" data-act="map">실거래 지도</button>' +
-            '<a class="vtoss-foot-btn" href="./nationwide-trades.html" style="display:flex;align-items:center;justify-content:center;text-decoration:none;">4.4만 실거래</a>' +
-            '<a class="vtoss-foot-btn" href="./compare-rankings.html" id="vtoss-open-compare" style="display:flex;align-items:center;justify-content:center;text-decoration:none;background:#eef4ff;color:#1b64da;">⚖️ 1:1 비교</a>' +
-            '<a class="vtoss-foot-btn" href="./listings.html" style="display:flex;align-items:center;justify-content:center;text-decoration:none;background:#e8f8ee;color:#027a48;">🏠 매물</a>' +
+          '<div class="vtoss-calm-foot">' +
+            '<button type="button" class="vtoss-calm-btn is-accent" data-act="map">실거래 지도</button>' +
+            '<a class="vtoss-calm-btn" href="./nationwide-trades.html">전국 4.4만 조회</a>' +
+            '<a class="vtoss-calm-btn" href="./compare-rankings.html" id="vtoss-open-compare">1:1 비교</a>' +
           '</div>' +
         '</section>' +
 
-        '<section class="vtoss-panel vtoss-panel-fin" aria-label="대표 자산 실시간 시세">' +
+        '<section class="vtoss-panel" aria-label="주요 주식 · ETF · 코인">' +
           '<div class="vtoss-panel-head">' +
-            '<h2 class="vtoss-panel-title"><span class="vtoss-title-dot blue"></span>주식 · ETF · 코인 (전종목 16,456)</h2>' +
-            '<button type="button" class="vtoss-more-btn" id="vtoss-open-allstocks">전종목 보기 ›</button>' +
+            '<h2 class="vtoss-panel-title">주요 주식 · ETF · 코인</h2>' +
+            '<button type="button" class="vtoss-more-btn" id="vtoss-open-allstocks">전종목 16,456 ›</button>' +
           '</div>' +
           '<div class="vtoss-rows">' +
             marketRows.map(function (mr) {
@@ -496,53 +519,78 @@
               );
             }).join('') +
           '</div>' +
-          '<div class="vtoss-foot-actions">' +
-            '<button type="button" class="vtoss-foot-btn blue" data-act="kr">주식·채권</button>' +
-            '<button type="button" class="vtoss-foot-btn" id="vtoss-open-stocksim">예상수익 계산</button>' +
-            '<button type="button" class="vtoss-foot-btn" data-act="btc">코인·김프</button>' +
+          '<div class="vtoss-calm-foot">' +
+            '<button type="button" class="vtoss-calm-btn is-accent" data-act="kr">주식·채권 보드</button>' +
+            '<button type="button" class="vtoss-calm-btn" id="vtoss-open-stocksim">예상수익 계산</button>' +
+            '<button type="button" class="vtoss-calm-btn" data-act="btc">코인·김프</button>' +
           '</div>' +
         '</section>' +
       '</div>' +
 
-      '<div id="valus-dwell-mount" aria-label="10초 경제 밸런스 투표 및 5단계 내 자산 의사결정 여정"></div>' +
-
-      '<div class="vtoss-bottom-bento">' +
-        '<section class="vtoss-panel" aria-label="오늘의 경제 리서치 브리핑">' +
-          '<div class="vtoss-panel-head">' +
-            '<h2 class="vtoss-panel-title">오늘의 경제 · 부동산 브리핑</h2>' +
-            '<a class="vtoss-more-btn" href="./briefings/" style="text-decoration:none;">전체 보기 ›</a>' +
+      /* 4. 더 살펴보기: 계산기 6선 · 브리핑 · 10초 투표/목표 3탭 통합 카드 */
+      '<section class="vtoss-panel vtoss-more-card" aria-label="바로 쓰는 무료 도구와 리서치">' +
+        '<div class="vtoss-panel-head vtoss-head-wrap">' +
+          '<div class="vtoss-seg" role="tablist" aria-label="하단 콘텐츠 전환">' +
+            '<button type="button" class="vtoss-seg-btn' + (state.moreTab === 'tools' ? ' is-on' : '') + '" role="tab" aria-selected="' + (state.moreTab === 'tools') + '" data-vt-btab="tools">자주 쓰는 계산기 6선</button>' +
+            '<button type="button" class="vtoss-seg-btn' + (state.moreTab === 'brief' ? ' is-on' : '') + '" role="tab" aria-selected="' + (state.moreTab === 'brief') + '" data-vt-btab="brief">오늘의 경제 브리핑</button>' +
+            '<button type="button" class="vtoss-seg-btn' + (state.moreTab === 'dwell' ? ' is-on' : '') + '" role="tab" aria-selected="' + (state.moreTab === 'dwell') + '" data-vt-btab="dwell">10초 투표 · 목표 계산</button>' +
           '</div>' +
+          '<button type="button" class="vtoss-more-btn vtoss-all-tools-trigger">전체 17종 보기 ›</button>' +
+        '</div>' +
+
+        '<div class="vtoss-tab-pane"' + (state.moreTab === 'tools' ? '' : ' hidden') + '>' +
+          '<div class="vtoss-tool-grid-6">' +
+            '<a class="vtoss-tool-tile" href="./budget-finder.html"><strong>🧭 내 돈으로 살 집</strong><span>연봉·현금으로 가능한 전국 4.4만 아파트</span></a>' +
+            '<a class="vtoss-tool-tile" href="./jeonse-safety.html"><strong>🛡️ 전세 안전진단 (HUG 126%)</strong><span>깡통전세·보증보험·반전세 협상안 1초 판정</span></a>' +
+            '<a class="vtoss-tool-tile" href="./tradeup-vs-rent.html"><strong>🔄 매수 vs 전월세 5년 승부</strong><span>5년 뒤 순자산 격차 · 1·2·3 비과세 판정</span></a>' +
+            '<a class="vtoss-tool-tile" href="./loan-refinance.html"><strong>🏦 대출 갈아타기 · 중도상환</strong><span>대환 본전 개월과 총이자 절감 계산</span></a>' +
+            '<a class="vtoss-tool-tile" href="./salary-tax.html"><strong>🧾 2026 연봉 · 연말정산 환급</strong><span>세후 실수령액 · 배당 2천만 건보료 경보</span></a>' +
+            '<a class="vtoss-tool-tile" href="./tax-shield-sim.html" id="vtoss-taxshield-link"><strong>💰 ISA · 연금 · IRP 절세 복리</strong><span>연말정산 환급 최대화 납입 순서 비교</span></a>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="vtoss-tab-pane"' + (state.moreTab === 'brief' ? '' : ' hidden') + '>' +
           '<div class="vtoss-rows">' + briefHtml + '</div>' +
-        '</section>' +
+          '<div style="display:flex;justify-content:flex-end;margin-top:8px;"><a class="vtoss-more-btn" href="./briefings/" style="text-decoration:none;">브리핑 아카이브 전체 보기 ›</a></div>' +
+        '</div>' +
 
-        '<section class="vtoss-panel" aria-label="바로 쓰는 무료 금융 계산기">' +
-          '<div class="vtoss-panel-head">' +
-            '<h2 class="vtoss-panel-title">무료 금융 계산기 8종</h2>' +
-            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;"><button type="button" class="vtoss-more-btn" id="vtoss-wizard-open">30초 한도 ›</button><button type="button" class="vtoss-more-btn" data-act="calc">전체 ›</button></div>' +
-          '</div>' +
-          '<div class="vtoss-tool-grid">' +
-            '<a class="vtoss-tool-tile" href="./budget-finder.html" style="text-decoration:none;"><strong>🧭 내 돈 살 집 (DSR)</strong><span>연봉·현금으로 살 수 있는 단지</span></a>' +
-            '<a class="vtoss-tool-tile" href="./loan-refinance.html" style="text-decoration:none;"><strong>🏦 대출 갈아타기·중도상환</strong><span>대환 본전 개월·총이자 절감</span></a>' +
-            '<a class="vtoss-tool-tile" href="./tradeup-vs-rent.html" style="text-decoration:none;"><strong>🔄 매수 vs 전월세 5년</strong><span>5년 뒤 순자산·1·2·3 비과세</span></a>' +
-            '<a class="vtoss-tool-tile" href="./tax-shield-sim.html" id="vtoss-taxshield-link" style="text-decoration:none;"><strong>💰 ISA·연금·IRP 절세</strong><span>연말정산 환급 최적 납입 순서</span></a>' +
-            '<a class="vtoss-tool-tile" href="./money-checkup.html" id="vtoss-checkup-link" style="text-decoration:none;"><strong>🩺 30초 월급·자산 검진</strong><span>100점 점수·또래 순자산 상위%</span></a>' +
-            '<a class="vtoss-tool-tile" href="./cheongyak-radar.html" style="text-decoration:none;"><strong>📅 청약 84점 · 입주달력</strong><span>내 가점 당첨권·전국 입주물량</span></a>' +
-            '<a class="vtoss-tool-tile" href="./easy-glossary.html" style="text-decoration:none;"><strong>📖 10초 용어사전·OX</strong><span>DSR·ISA·금리 초보자 번역</span></a>' +
-            '<button type="button" class="vtoss-tool-tile" data-tool-jump="tax3"><strong>🧾 부동산 세금 3종</strong><span>취득·보유·양도세 1초 계산</span></button>' +
-          '</div>' +
-        '</section>' +
-      '</div>';
+        '<div class="vtoss-tab-pane vtoss-embed-clean"' + (state.moreTab === 'dwell' ? '' : ' hidden') + '>' +
+          '<div id="valus-dwell-mount" aria-label="10초 경제 밸런스 투표 및 5단계 내 자산 의사결정 여정"></div>' +
+        '</div>' +
+      '</section>';
+
+    host.querySelectorAll('[data-vt-mtab]').forEach(function (btn) {
+      btn.onclick = function () {
+        state.marketTab = btn.getAttribute('data-vt-mtab') || 'summary';
+        renderFeed(host);
+      };
+    });
+    host.querySelectorAll('[data-vt-btab]').forEach(function (btn) {
+      btn.onclick = function () {
+        state.moreTab = btn.getAttribute('data-vt-btab') || 'tools';
+        renderFeed(host);
+      };
+    });
+    host.querySelectorAll('.vtoss-all-tools-trigger').forEach(function (btn) {
+      btn.onclick = function () {
+        if (window.ValusNextJourney && typeof window.ValusNextJourney.openSheet === 'function') {
+          window.ValusNextJourney.openSheet();
+        } else {
+          window.location.href = './decision-board.html';
+        }
+      };
+    });
 
     var tgMount = host.querySelector('#valus-temp-gauges-mount');
-    if (tgMount && window.ValusTempGauges && typeof window.ValusTempGauges.mount === 'function') {
+    if (state.marketTab === 'gauges' && tgMount && window.ValusTempGauges && typeof window.ValusTempGauges.mount === 'function') {
       window.ValusTempGauges.mount(tgMount);
     }
     var dpMount = host.querySelector('#valus-daily-pulse-mount');
-    if (dpMount && window.ValusDailyPulse && typeof window.ValusDailyPulse.mount === 'function') {
+    if (state.marketTab === 'pulse' && dpMount && window.ValusDailyPulse && typeof window.ValusDailyPulse.mount === 'function') {
       window.ValusDailyPulse.mount(dpMount);
     }
     var dwMount = host.querySelector('#valus-dwell-mount');
-    if (dwMount && window.ValusDwellEngine && typeof window.ValusDwellEngine.mount === 'function') {
+    if (state.moreTab === 'dwell' && dwMount && window.ValusDwellEngine && typeof window.ValusDwellEngine.mount === 'function') {
       window.ValusDwellEngine.mount(dwMount);
     }
 
