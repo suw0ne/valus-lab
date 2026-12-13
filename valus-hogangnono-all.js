@@ -363,6 +363,7 @@
     });
 
     renderSidebarAptList(inView.length ? inView : list);
+    updateFinLandPill(inView.length ? inView : list, inView.length);
 
     if (state.pinsHidden) {
       if (countEl) countEl.textContent = '핀 숨김 (' + inView.length + '단지)';
@@ -1723,6 +1724,67 @@
     });
   }
 
+  function updateFinLandPill(viewList, rawInViewCount) {
+    state._lastViewList = Array.isArray(viewList) ? viewList : [];
+    var cEl = document.getElementById('vhn-fl-cpx-cnt');
+    var lEl = document.getElementById('vhn-fl-list-cnt');
+    var cnt = typeof rawInViewCount === 'number' ? rawInViewCount : state._lastViewList.length;
+    var listSum = state._lastViewList.reduce(function (s, a) {
+      return s + (Number(a.list_cnt) || Math.max(4, Math.round((Number(a.units) || 300) * 0.04)));
+    }, 0);
+    if (cEl) cEl.textContent = cnt.toLocaleString('ko-KR') + '곳';
+    if (lEl) lEl.textContent = listSum.toLocaleString('ko-KR') + '건';
+    var flSheet = document.getElementById('vhn-fl-sheet');
+    if (flSheet && !flSheet.hidden) renderFinLandSheet(state._lastViewList);
+  }
+
+  function renderFinLandSheet(list) {
+    var flSheet = document.getElementById('vhn-fl-sheet');
+    if (!flSheet) return;
+    var items = (Array.isArray(list) ? list : []).slice(0, 18);
+    flSheet.innerHTML =
+      '<div class="vhn-fl-sh-hd">' +
+        '<span>현재 지도 화면 단지 (' + (Array.isArray(list) ? list.length : 0) + '곳 중 상위 ' + items.length + '곳)</span>' +
+        '<button type="button" class="vhn-hero-btn" id="vhn-fl-sh-close" style="height:24px;padding:0 8px;">✕</button>' +
+      '</div>' +
+      '<div class="vhn-fl-sh-body">' +
+        (items.length
+          ? items.map(function (a) {
+              var chg = Number(a.chg_pct || 0);
+              var chgTxt = (chg >= 0 ? '+' : '') + chg.toFixed(1) + '%';
+              return '<button type="button" class="vhn-fl-sh-row" data-fl-apt="' + esc(a.id) + '">' +
+                '<span style="min-width:0;">' +
+                  '<strong style="display:block;font-size:0.83rem;color:#191f28;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(a.name) + '</strong>' +
+                  '<small style="color:#6b7684;font-size:0.71rem;">' + esc((a.gu || '') + ' ' + (a.dong || '')) + (a.units ? (' · ' + Number(a.units).toLocaleString('ko-KR') + '세대') : '') + '</small>' +
+                '</span>' +
+                '<span style="text-align:right;flex-shrink:0;font-variant-numeric:tabular-nums;">' +
+                  '<strong style="display:block;font-size:0.84rem;color:#1b64da;">' + esc(fmtUk(a.price_uk)) + '</strong>' +
+                  '<small style="font-size:0.7rem;font-weight:800;color:' + (chg >= 0 ? '#e11d48' : '#2563eb') + ';">' + esc(chgTxt) + '</small>' +
+                '</span>' +
+              '</button>';
+            }).join('')
+          : '<div style="padding:18px;text-align:center;font-size:0.8rem;color:#6b7684;">현재 화면 조건에 맞는 단지가 없습니다. 지도를 축소해 보세요.</div>') +
+      '</div>';
+
+    var cBtn = flSheet.querySelector('#vhn-fl-sh-close');
+    if (cBtn) {
+      cBtn.onclick = function () {
+        flSheet.hidden = true;
+        var pBtn = document.getElementById('vhn-fl-cpx-btn');
+        if (pBtn) pBtn.classList.remove('is-on');
+      };
+    }
+    flSheet.querySelectorAll('[data-fl-apt]').forEach(function (rb) {
+      rb.onclick = function () {
+        var id = rb.getAttribute('data-fl-apt');
+        flSheet.hidden = true;
+        var pBtn = document.getElementById('vhn-fl-cpx-btn');
+        if (pBtn) pBtn.classList.remove('is-on');
+        if (id) openAptDetail(id, true);
+      };
+    });
+  }
+
   function openAptDetail(aptId, shouldFly) {
     var ap = state.apts.find(function (a) { return a.id === aptId; });
     if (!ap) return;
@@ -1908,6 +1970,40 @@
 
     stage.appendChild(hud);
     stage.appendChild(hotPop);
+
+    /* v106.0 차세대 fin.land 시그니처 하단 중앙 `단지 N | 매물 M` 플로팅 듀얼 캡슐 */
+    if (!document.getElementById('vhn-finland-pill')) {
+      var flPill = document.createElement('div');
+      flPill.id = 'vhn-finland-pill';
+      flPill.className = 'vhn-fl-pill';
+      flPill.setAttribute('aria-label', '현재 지도 화면 단지 및 매물 요약');
+      flPill.innerHTML =
+        '<button type="button" class="vhn-fl-seg" id="vhn-fl-cpx-btn">' +
+          '<span>🏢 단지</span><strong id="vhn-fl-cpx-cnt">0</strong>' +
+        '</button>' +
+        '<span class="vhn-fl-div" aria-hidden="true"></span>' +
+        '<a class="vhn-fl-seg is-green" id="vhn-fl-list-btn" href="./listings.html">' +
+          '<span>🏠 매물</span><strong id="vhn-fl-list-cnt">0</strong>' +
+        '</a>';
+      stage.appendChild(flPill);
+
+      var flSheet = document.createElement('div');
+      flSheet.id = 'vhn-fl-sheet';
+      flSheet.className = 'vhn-fl-sheet';
+      flSheet.hidden = true;
+      flSheet.setAttribute('role', 'dialog');
+      flSheet.setAttribute('aria-label', '현재 화면 아파트 빠른 목록');
+      stage.appendChild(flSheet);
+
+      var flCpxBtn = flPill.querySelector('#vhn-fl-cpx-btn');
+      if (flCpxBtn) {
+        flCpxBtn.addEventListener('click', function () {
+          flSheet.hidden = !flSheet.hidden;
+          flCpxBtn.classList.toggle('is-on', !flSheet.hidden);
+          if (!flSheet.hidden) renderFinLandSheet(state._lastViewList || state.apts);
+        });
+      }
+    }
 
     var popMap = {
       region: hud.querySelector('#vhn-pop-region'),

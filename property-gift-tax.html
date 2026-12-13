@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; script-src 'self'; connect-src 'self';" />
+  <title>2026 부동산 보유세(재산세·종부세) &amp; 가족 증여세 계산기 | VALUS LAB</title>
+  <meta name="description" content="전국 43,973개 아파트 실거래가로 2026 재산세·종부세 및 단독 vs 부부 공동명의 유불리를 1초 비교하고, 배우자 6억·자녀 5천·혼인/출산 1.5억 가족 증여세를 즉시 계산합니다." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="./valus-property-gift-tax.css?v=1060" />
+  <link rel="stylesheet" href="./valus-next-journey.css?v=1060" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f6f8fa;
+      color: #191f28;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .vpg-page-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 52px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+    }
+    .vpg-page-bar-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+    .vpg-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #191f28;
+      font-weight: 800;
+      font-size: 0.94rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .vpg-brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: #080e1d;
+      color: #dfc173;
+      font-weight: 900;
+      font-size: 0.82rem;
+    }
+    .vpg-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      min-width: 0;
+    }
+    .vpg-nav-links::-webkit-scrollbar {
+      display: none;
+    }
+    .vpg-nav-link {
+      text-decoration: none;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: #4e5968;
+      padding: 6px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .vpg-nav-link:hover {
+      background: #eef4ff;
+      color: #1b64da;
+    }
+    .vpg-page-main {
+      max-width: 1180px;
+      margin: 16px auto 44px;
+      padding: 0 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="vpg-page-bar">
+    <div class="vpg-page-bar-inner">
+      <a class="vpg-brand" href="./">
+        <span class="vpg-brand-mark">V</span>
+        <span>VALUS LAB</span>
+      </a>
+      <nav class="vpg-nav-links" aria-label="핵심 이동">
+        <a class="vpg-nav-link" href="./">홈</a>
+        <a class="vpg-nav-link" href="./tradeup-vs-rent.html">매수·갈아타기</a>
+        <a class="vpg-nav-link" href="./salary-tax.html">연봉·연말정산</a>
+        <a class="vpg-nav-link" href="./tax-shield-sim.html">절세 3종</a>
+        <a class="vpg-nav-link" href="./nationwide-trades.html">전국 실거래</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="vpg-page-main">
+    <div id="valusPropertyGiftTaxApp"></div>
+  </main>
+
+  <script src="./valus-property-gift-tax.js?v=1060" defer></script>
+  <script src="./valus-next-journey.js?v=1060" defer></script>
+</body>
+</html>
