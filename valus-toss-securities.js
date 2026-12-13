@@ -393,6 +393,7 @@
 
   var state = {
     tab: 'kr', // 'kr' | 'us' | 'bond' | 'star' | 'all'
+    quickFilter: 'all', // 'all' | 'up' | 'down' | 'highdiv' | 'nearlow'
     sortBy: 'default', // 'default' | 'chg' | 'div'
     stars: loadStars(),
     query: '',
@@ -538,7 +539,7 @@
     if (!mount) return;
 
     var q = state.query.trim().toLowerCase();
-    var filtered = ASSETS.filter(function (a) {
+    var tabFiltered = ASSETS.filter(function (a) {
       if (state.tab === 'star') {
         if (state.stars.indexOf(a.id) === -1) return false;
       } else if (state.tab !== 'all' && a.cat !== state.tab) {
@@ -548,6 +549,30 @@
       var hay = (a.name + ' ' + a.ticker + ' ' + a.oneliner).toLowerCase();
       return hay.indexOf(q) !== -1;
     });
+
+    function calcPos52(a) {
+      var span = Math.max(0.0001, (Number(a.high52) || 0) - (Number(a.low52) || 0));
+      if (!a.low52 || !a.high52 || a.high52 <= a.low52) return 50;
+      return Math.max(0, Math.min(100, ((Number(a.price) - Number(a.low52)) / span) * 100));
+    }
+
+    function matchQuickFilter(a, qf) {
+      if (qf === 'up') return Number(a.chgPct) > 0;
+      if (qf === 'down') return Number(a.chgPct) < 0;
+      if (qf === 'highdiv') return Number(a.divPct) >= 3.0;
+      if (qf === 'nearlow') return !a.isBond && calcPos52(a) <= 35;
+      return true;
+    }
+
+    var quickChips = [
+      { id: 'all', label: '전체', cnt: tabFiltered.length },
+      { id: 'up', label: '📈 상승 중', cnt: tabFiltered.filter(function (a) { return matchQuickFilter(a, 'up'); }).length },
+      { id: 'down', label: '📉 내린 편', cnt: tabFiltered.filter(function (a) { return matchQuickFilter(a, 'down'); }).length },
+      { id: 'highdiv', label: '💰 배당·금리 3%+', cnt: tabFiltered.filter(function (a) { return matchQuickFilter(a, 'highdiv'); }).length },
+      { id: 'nearlow', label: '🔍 52주 저점 근처', cnt: tabFiltered.filter(function (a) { return matchQuickFilter(a, 'nearlow'); }).length }
+    ];
+
+    var filtered = tabFiltered.filter(function (a) { return matchQuickFilter(a, state.quickFilter); });
 
     if (state.sortBy === 'chg') {
       filtered = filtered.slice().sort(function (a, b) { return (b.chgPct || 0) - (a.chgPct || 0); });
@@ -659,8 +684,17 @@
             return '<button type="button" class="vts-tab' + (state.tab === t.id ? ' active' : '') + '" data-vts-tab="' + t.id + '">' + esc(t.label) + '</button>';
           }).join('') +
         '</div>' +
+        '<div class="vts-qbar" role="radiogroup" aria-label="쉬운 원탭 종목 필터">' +
+          quickChips.map(function (c) {
+            var active = state.quickFilter === c.id;
+            return '<button type="button" class="vts-qchip' + (active ? ' is-on' : '') + '" role="radio" aria-checked="' + (active ? 'true' : 'false') + '" data-vts-qf="' + c.id + '">' +
+              '<span>' + esc(c.label) + '</span>' +
+              '<span class="vts-qcnt">' + c.cnt + '</span>' +
+            '</button>';
+          }).join('') +
+        '</div>' +
         starSummaryHtml +
-        '<div class="vts-list">' + (rowsHtml || '<div style="padding:20px;text-align:center;font-size:0.82rem;color:#6b7684;">' + (state.tab === 'star' ? '종목 왼쪽 ☆ 버튼을 눌러 관심 포트폴리오를 담아보세요.' : '검색 결과가 없습니다.') + '</div>') + '</div>' +
+        '<div class="vts-list">' + (rowsHtml || '<div style="padding:20px;text-align:center;font-size:0.82rem;color:#6b7684;">' + (state.tab === 'star' ? '종목 왼쪽 ☆ 버튼을 눌러 관심 포트폴리오를 담아보세요.' : (state.quickFilter !== 'all' ? '선택한 쉬운 조건에 맞는 종목이 현재 탭에 없습니다. <button type="button" id="vts-qf-reset" style="margin-left:6px;padding:4px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#1b64da;font-weight:800;cursor:pointer;">조건 해제</button>' : '검색 결과가 없습니다.')) + '</div>') + '</div>' +
         '<div class="vts-foot">※ 시세 기준: ' + esc(state.quotesUpdatedAt || '최신 종가') + ' · 실시간 환율 ' + Number(state.usdKrw).toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '원 · 미 국채 10Y ' + state.us10y.toFixed(2) + '% · 연준 ' + state.fedFunds.toFixed(2) + '%. 특정 종목 매수·매도 권유가 아닙니다.</div>' +
       '</section>';
 
@@ -698,6 +732,13 @@
     mount.querySelectorAll('[data-vts-tab]').forEach(function (b) {
       b.onclick = function () { state.tab = b.getAttribute('data-vts-tab'); renderBoard(); };
     });
+    mount.querySelectorAll('[data-vts-qf]').forEach(function (qb) {
+      qb.onclick = function () { state.quickFilter = qb.getAttribute('data-vts-qf') || 'all'; renderBoard(); };
+    });
+    var qfReset = document.getElementById('vts-qf-reset');
+    if (qfReset) {
+      qfReset.onclick = function () { state.quickFilter = 'all'; renderBoard(); };
+    }
     mount.querySelectorAll('[data-vts-star]').forEach(function (sb) {
       sb.addEventListener('click', function (ev) {
         ev.preventDefault();

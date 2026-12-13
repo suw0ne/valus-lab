@@ -35,6 +35,7 @@
   }
 
   var QUICK_TOOLS = [
+    { id: 'jeonse-safety', title: '전세 안전진단 · HUG 126% 보증보험 & 전월세 전환율 판정기', sub: '깡통전세 위험도 · 보증금 인하 반전세 협상안 · 필수 특약 복사', href: './jeonse-safety.html', kw: '전세 깡통전세 전세사기 hug 126 보증보험 반환보증 전월세 전환율 반전세 근저당 특약' },
     { id: 'salary-tax', title: '2026 연봉 실수령액 · 연말정산 환급 & 금융소득 2천만 진단', sub: '4대보험·세후 월급 · 연봉 1천 인상 체감액 · 배당 2천만 건보료 경보', href: './salary-tax.html', kw: '연봉 실수령액 월급 4대보험 연말정산 환급 금융소득 종합과세 2천만 건보료 배당' },
     { id: 'retire-cashflow', title: '은퇴·파이어(FIRE)·국민연금·주택연금 100세 현금흐름', sub: '물가 2.2% 반영 100세 생애 곡선 · 3층 연금 월 현금흐름', href: './retire-cashflow.html', kw: '은퇴 파이어 fire 국민연금 주택연금 노후 100세 현금흐름 퇴직 배당 생활비' },
     { id: 'loan-refinance', title: '대출 갈아타기(대환) 손익분기 & 중도상환 시뮬레이터', sub: '주담대·전세·신용 대환 본전 개월 · 상환방식 3종 총이자 비교', href: './loan-refinance.html', kw: '대환 대출 갈아타기 중도상환 수수료 원리금균등 원금균등 주담대 이자 절감' },
@@ -60,6 +61,7 @@
     { label: '삼성전자', q: '삼성전자' },
     { label: '엔비디아', q: 'NVDA' },
     { label: 'SCHD', q: 'SCHD' },
+    { label: '전세 안전진단(HUG)', href: './jeonse-safety.html' },
     { label: '30초 재무검진', href: './money-checkup.html' },
     { label: 'ISA·연금·IRP 절세', href: './tax-shield-sim.html' },
     { label: '10초 용어·OX 퀴즈', href: './easy-glossary.html' },
