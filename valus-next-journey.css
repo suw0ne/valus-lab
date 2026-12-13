@@ -120,7 +120,221 @@
   color: #3182f6;
 }
 
+.vnj-head-r {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.vnj-all-btn {
+  appearance: none;
+  border: 1px solid #d1d6db;
+  background: #ffffff;
+  color: #191f28;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+.vnj-all-btn:hover {
+  background: #eff6ff;
+  border-color: #3182f6;
+  color: #1d4ed8;
+}
+
+/* ── v98.0 토스 스타일 통합 모바일 하단 5탭 바 (<=900px) ── */
+.vnj-mnav {
+  display: none;
+}
+
+/* ── v98.0 1클릭 전체 12종 VALUS 슈퍼앱 서랍 시트 (PC·모바일 공용) ── */
+.vnj-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 520;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+.vnj-backdrop.is-open {
+  display: flex;
+}
+.vnj-sheet {
+  width: 100%;
+  max-width: 680px;
+  max-height: 82vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 18px 18px 20px;
+  box-shadow: 0 24px 56px rgba(15, 23, 42, 0.22);
+  color: #191f28;
+  box-sizing: border-box;
+}
+.vnj-sheet *, .vnj-sheet *::before, .vnj-sheet *::after { box-sizing: border-box; }
+.vnj-sheet-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f2f4f6;
+}
+.vnj-sheet-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  color: #111827;
+}
+.vnj-sheet-close {
+  appearance: none;
+  border: none;
+  background: #f2f4f6;
+  color: #4e5968;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.vnj-sheet-grp {
+  margin-bottom: 14px;
+}
+.vnj-sheet-grp:last-child {
+  margin-bottom: 0;
+}
+.vnj-sheet-glbl {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #6b7684;
+  margin-bottom: 7px;
+  padding-left: 2px;
+}
+.vnj-sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.vnj-sheet-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  border: 1px solid #eef0f3;
+  background: #f9fafb;
+  text-decoration: none;
+  color: #191f28;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+.vnj-sheet-item:hover {
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+.vnj-sheet-item.is-cur {
+  background: #eff6ff;
+  border-color: #3182f6;
+}
+.vnj-sheet-it {
+  display: block;
+  font-size: 0.83rem;
+  font-weight: 800;
+  color: #111827;
+}
+.vnj-sheet-isub {
+  display: block;
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: #6b7684;
+  margin-top: 2px;
+}
+.vnj-sheet-pill {
+  font-size: 0.66rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: #eef2f6;
+  color: #4e5968;
+}
+.vnj-sheet-item.is-cur .vnj-sheet-pill {
+  background: #3182f6;
+  color: #ffffff;
+}
+.vnj-sheet-item.is-done .vnj-sheet-pill {
+  background: #d1fae5;
+  color: #047857;
+}
+
+@media (min-width: 769px) {
+  .vnj-backdrop {
+    align-items: center;
+  }
+}
+
+@media (max-width: 900px) {
+  body.vnj-has-mnav {
+    padding-bottom: 78px !important;
+  }
+  .vnj-mnav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 460;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(15, 23, 42, 0.08);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.06);
+  }
+  .vnj-mtab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 4px 2px;
+    border: none;
+    background: transparent;
+    text-decoration: none;
+    color: #6b7684;
+    font-family: inherit;
+    font-size: 0.68rem;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 10px;
+  }
+  .vnj-mtab-ico {
+    font-size: 1.06rem;
+    line-height: 1.1;
+  }
+  .vnj-mtab.is-active {
+    color: #1d4ed8;
+    background: #eff6ff;
+    font-weight: 900;
+  }
+}
+
 @media (max-width: 780px) {
-  .vnj-cards { grid-template-columns: 1fr; gap: 8px; }
+  .vnj-cards { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .vnj-wrap { padding: 14px; border-radius: 16px; }
+  .vnj-sheet-grid { grid-template-columns: minmax(0, 1fr); }
+  .vnj-backdrop { padding: 0; }
+  .vnj-sheet { border-radius: 22px 22px 0 0; max-height: 84vh; }
 }

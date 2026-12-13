@@ -92,8 +92,47 @@
         { stepId: 'budget', title: '🩺 내 월급·자산 30초 건강검진', sub: '절세 계좌에 넣을 여력과 또래 순자산 상위 %를 100점 점수로 진단', href: './money-checkup.html', cta: '30초 검진 →' },
         { stepId: 'tradeup', title: '🔄 매수 vs 전월세 5년 승부', sub: '절세 계좌 적립 투자(연 7%) vs 내 집 매수 5년 뒤 순자산 차이 계산', href: './tradeup-vs-rent.html', cta: '5년 승부 보기 →' }
       ]
+    },
+    'easy-glossary.html': {
+      stepId: 'signal',
+      next: [
+        { stepId: 'signal', title: '🚦 오늘의 3초 쉬운 지표 신호등', sub: '방금 익힌 금리·환율·물가 용어로 오늘 시장 체온을 3초 만에 판독', href: './decision-board.html', cta: '3초 신호등 →' },
+        { stepId: 'budget', title: '🧭 내 돈으로 살 수 있는 집', sub: '스트레스 DSR·취득세 계산을 내 연봉·현금으로 바로 시뮬레이션', href: './budget-finder.html', cta: '살 집 찾기 →' },
+        { stepId: 'portfolio', title: '💰 ISA·연금·IRP 절세 복리', sub: 'ISA·연금저축·IRP 절세 규정을 내 월 투자금으로 1초 비교', href: './tax-shield-sim.html', cta: '절세 계산 →' }
+      ]
     }
   };
+
+  var ALL_TOOLS_GROUPS = [
+    {
+      label: '🏠 부동산 · 내 집 마련 (5종)',
+      items: [
+        { key: 'budget-finder.html', stepId: 'budget', title: '🧭 내 돈으로 살 수 있는 집', sub: '현금·연봉·DSR 4.4만 역탐색', href: './budget-finder.html' },
+        { key: 'compare-rankings.html', stepId: 'compare', title: '⚖️ 아파트 1:1 비교 · TOP 80', sub: '아실식 겹쳐보기·신고가·급락', href: './compare-rankings.html' },
+        { key: 'tradeup-vs-rent.html', stepId: 'tradeup', title: '🔄 매수 vs 전월세 · 갈아타기', sub: '5년 순자산 승부 · 1·2·3 비과세', href: './tradeup-vs-rent.html' },
+        { key: 'cheongyak-radar.html', stepId: 'cheongyak', title: '📅 2026 청약 · 입주 달력', sub: '84점 가점 · 전국 입주물량', href: './cheongyak-radar.html' },
+        { key: 'nationwide-trades.html', stepId: 'compare', title: '🗺️ 전국 43,973 실거래 조회', sub: '수도권·지방광역시 전 단지', href: './nationwide-trades.html' }
+      ]
+    },
+    {
+      label: '💼 내 돈 · 절세 · 알림 (4종)',
+      items: [
+        { key: 'portfolio.html', stepId: 'portfolio', title: '💼 내 통합 순자산 포트폴리오', sub: '부동산·주식·코인·LTV 한눈에', href: './portfolio.html' },
+        { key: 'money-checkup.html', stepId: 'portfolio', title: '🩺 30초 월급·자산 건강검진', sub: '100점 점수 · 또래 상위 %', href: './money-checkup.html' },
+        { key: 'tax-shield-sim.html', stepId: 'portfolio', title: '💰 ISA·연금·IRP 절세 복리', sub: '연말정산 환급 최적 납입 순서', href: './tax-shield-sim.html' },
+        { key: 'watchlist-briefing.html', stepId: 'signal', title: '🔔 10초 관심 브리핑·알림', sub: '찜한 단지 목표가 · 거시 경보', href: './watchlist-briefing.html' }
+      ]
+    },
+    {
+      label: '🚦 시장 · 주식 · 코인 · 용어 (4종)',
+      items: [
+        { key: 'decision-board.html', stepId: 'signal', title: '🚦 3초 쉬운 지표 신호등', sub: '지금 사도 될까? 4대 자산 요약', href: './decision-board.html' },
+        { key: 'easy-glossary.html', stepId: 'signal', title: '📖 쉬운 10초 용어사전 & OX 퀴즈', sub: 'DSR·ISA·금리 24선 초보자 번역', href: './easy-glossary.html' },
+        { key: 'index-kr', stepId: '', title: '📈 한·미 16,456종목 예상수익', sub: '전종목 검색 · 10년 복리 계산', href: './?cat=kr' },
+        { key: 'index-btc', stepId: '', title: '🪙 비트코인 김프 · 적립식', sub: '실시간 김프 · 매달 모으기', href: './?cat=btc' }
+      ]
+    }
+  ];
 
   function esc(v) {
     return String(v == null ? '' : v).replace(/[&<>"'`]/g, function (c) {
@@ -144,9 +183,12 @@
     box.innerHTML =
       '<div class="vnj-head">' +
         '<h3 class="vnj-title">👉 다음으로 많이 이어보는 VALUS 도구</h3>' +
-        '<div class="vnj-prog">' +
-          '<span>내 5단계 코스 ' + doneCnt + '/5 (' + pct + '%)</span>' +
-          '<span class="vnj-bar" aria-hidden="true"><span class="vnj-bar-fill" style="width:' + pct + '%;"></span></span>' +
+        '<div class="vnj-head-r">' +
+          '<button type="button" class="vnj-all-btn" id="vnj-open-sheet-btn">☰ 전체 13종 보기</button>' +
+          '<div class="vnj-prog">' +
+            '<span>내 5단계 코스 ' + doneCnt + '/5 (' + pct + '%)</span>' +
+            '<span class="vnj-bar" aria-hidden="true"><span class="vnj-bar-fill" style="width:' + pct + '%;"></span></span>' +
+          '</div>' +
         '</div>' +
       '</div>' +
       '<div class="vnj-cards">' +
@@ -166,6 +208,89 @@
       '</div>';
 
     host.appendChild(box);
+    mountDrawerAndMobileNav(pageKey, done);
+  }
+
+  function mountDrawerAndMobileNav(pageKey, done) {
+    if (!document.getElementById('vnj-all-tools-backdrop')) {
+      var bd = document.createElement('div');
+      bd.id = 'vnj-all-tools-backdrop';
+      bd.className = 'vnj-backdrop';
+      bd.setAttribute('role', 'dialog');
+      bd.setAttribute('aria-modal', 'true');
+      bd.setAttribute('aria-label', 'VALUS LAB 전체 12종 도구 빠른 이동');
+
+      var groupsHtml = ALL_TOOLS_GROUPS.map(function (g) {
+        return '<div class="vnj-sheet-grp">' +
+          '<div class="vnj-sheet-glbl">' + esc(g.label) + '</div>' +
+          '<div class="vnj-sheet-grid">' +
+            g.items.map(function (it) {
+              var isCur = (it.key === pageKey);
+              var isDone = !isCur && it.stepId && !!done[it.stepId];
+              var pill = isCur ? '현재 화면' : (isDone ? '✓ 완료' : '열기 ›');
+              return '<a class="vnj-sheet-item' + (isCur ? ' is-cur' : (isDone ? ' is-done' : '')) + '" href="' + it.href + '">' +
+                '<span style="min-width:0;"><span class="vnj-sheet-it">' + esc(it.title) + '</span><span class="vnj-sheet-isub">' + esc(it.sub) + '</span></span>' +
+                '<span class="vnj-sheet-pill">' + pill + '</span>' +
+              '</a>';
+            }).join('') +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      bd.innerHTML =
+        '<div class="vnj-sheet">' +
+          '<div class="vnj-sheet-hd">' +
+            '<h3 class="vnj-sheet-title">VALUS LAB 전체 13종 의사결정 허브</h3>' +
+            '<button type="button" class="vnj-sheet-close" id="vnj-close-sheet-btn" aria-label="닫기">×</button>' +
+          '</div>' +
+          groupsHtml +
+        '</div>';
+
+      document.body.appendChild(bd);
+
+      var closeFn = function () { bd.classList.remove('is-open'); };
+      var openFn = function () { bd.classList.add('is-open'); };
+
+      bd.addEventListener('click', function (e) { if (e.target === bd) closeFn(); });
+      var cBtn = document.getElementById('vnj-close-sheet-btn');
+      if (cBtn) cBtn.addEventListener('click', closeFn);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeFn(); });
+
+      var oBtn = document.getElementById('vnj-open-sheet-btn');
+      if (oBtn) oBtn.addEventListener('click', openFn);
+
+      window.ValusNextJourney.openSheet = openFn;
+      window.ValusNextJourney.closeSheet = closeFn;
+    }
+
+    if (!document.getElementById('vnj-mobile-nav')) {
+      document.body.classList.add('vnj-has-mnav');
+      var nav = document.createElement('nav');
+      nav.id = 'vnj-mobile-nav';
+      nav.className = 'vnj-mnav';
+      nav.setAttribute('aria-label', '모바일 핵심 하단 이동');
+      var tabs = [
+        { key: 'home', ico: '🏠', lbl: '홈', href: './' },
+        { key: 'budget-finder.html', ico: '🧭', lbl: '살 집', href: './budget-finder.html' },
+        { key: 'portfolio.html', ico: '💼', lbl: '순자산', href: './portfolio.html' },
+        { key: 'watchlist-briefing.html', ico: '🔔', lbl: '브리핑', href: './watchlist-briefing.html' }
+      ];
+      nav.innerHTML =
+        tabs.map(function (t) {
+          var act = (t.key === pageKey) ? ' is-active' : '';
+          return '<a class="vnj-mtab' + act + '" href="' + t.href + '"><span class="vnj-mtab-ico">' + t.ico + '</span><span>' + t.lbl + '</span></a>';
+        }).join('') +
+        '<button type="button" class="vnj-mtab" id="vnj-mnav-all-btn"><span class="vnj-mtab-ico">☰</span><span>전체 13종</span></button>';
+      document.body.appendChild(nav);
+      var mAll = document.getElementById('vnj-mnav-all-btn');
+      if (mAll) {
+        mAll.addEventListener('click', function () {
+          if (window.ValusNextJourney && typeof window.ValusNextJourney.openSheet === 'function') {
+            window.ValusNextJourney.openSheet();
+          }
+        });
+      }
+    }
   }
 
   window.ValusNextJourney = { mount: mount };
