@@ -196,10 +196,12 @@
         price: st.price, capEok: st.capEok || 0, chgPct: st.chgPct
       }
     });
+    window.__valusStockTab = 'sim';
     if (typeof window.jumpToCategory === 'function') {
       window.jumpToCategory(st.isUs ? 'us' : 'kr');
     }
     setTimeout(function () {
+      if (typeof window.setStockWorkspaceTab === 'function') window.setStockWorkspaceTab('sim');
       if (window.ValusStockSimulator && typeof window.ValusStockSimulator.loadCustomStock === 'function') {
         var isEtf = st.mkt === 'ETF' || st.isEtf;
         window.ValusStockSimulator.loadCustomStock({
@@ -359,18 +361,13 @@
       btn.onclick = function () {
         var go = btn.getAttribute('data-vsp-go');
         if (go === 'saved-stocks' && typeof window.jumpToCategory === 'function') {
+          window.__valusStockTab = 'allstocks';
           window.jumpToCategory('kr');
-          if (typeof window.renderValusSubnav === 'function') window.renderValusSubnav('kr', 'allstocks');
-          setTimeout(function () {
-            var el = document.getElementById('valus-all-stocks-mount');
-            if (el) { el.hidden = false; el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-          }, 220);
+          if (typeof window.setStockWorkspaceTab === 'function') window.setStockWorkspaceTab('allstocks');
         } else if (go === 'stock-sim' && typeof window.jumpToCategory === 'function') {
+          window.__valusStockTab = 'sim';
           window.jumpToCategory('kr');
-          setTimeout(function () {
-            var el = document.getElementById('valus-stock-sim-mount');
-            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }, 220);
+          if (typeof window.setStockWorkspaceTab === 'function') window.setStockWorkspaceTab('sim');
         } else if (go === 'all-hub') {
           if (window.ValusNextJourney && typeof window.ValusNextJourney.openSheet === 'function') {
             window.ValusNextJourney.openSheet();

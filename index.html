@@ -72,7 +72,7 @@
   <link rel="stylesheet" href="./valus-jeonse-guard.css?v=440" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="./valus-watchlist-hub.css?v=380" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="./valus-imjang-tour.css?v=400" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="./valus-toss-securities.css?v=1040" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="./valus-toss-securities.css?v=1071" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="./valus-stock-simulator.css?v=830" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="./valus-all-stocks.css?v=900" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="./valus-tax-report.css?v=450" media="print" onload="this.media='all'" />
@@ -9494,6 +9494,13 @@
           <p id="asset-hero-sub">어려운 경제 숫자 대신, 지금 환율·금리·시세가 내 돈에 어떤 의미인지 쉽게 풀어 정리했습니다.</p>
         </div>
 
+        <div class="vsv-bar" id="valus-stock-view-bar" role="tablist" aria-label="주식·채권 화면 보기 선택">
+          <button type="button" class="vsv-btn is-on" role="tab" aria-selected="true" data-vsv="board">📊 주요 시세 보드</button>
+          <button type="button" class="vsv-btn" role="tab" aria-selected="false" data-vsv="allstocks">🔍 전종목 16,456 탐색</button>
+          <button type="button" class="vsv-btn" role="tab" aria-selected="false" data-vsv="sim">🧮 예상수익 · 세금 계산</button>
+          <button type="button" class="vsv-btn" role="tab" aria-selected="false" data-vsv="macro">🌐 환율 · 거시 브리핑</button>
+        </div>
+
         <div class="macro-kpi-grid reveal" id="macro-kpi-grid" aria-label="자산별 핵심 라이브 지표">
           <div class="macro-kpi-card">
             <span class="macro-kpi-label" id="mk-l1">달러 가격 (1달러당 원화)</span>
@@ -11779,9 +11786,8 @@
       const wlEl = document.getElementById('valus-watchlist-mount');
       if (wlEl) wlEl.hidden = true;
       const isCryptoScope = (macroActiveSector === 'btc');
-      if (stockSimEl) stockSimEl.hidden = isCryptoScope;
-      if (allStocksEl) allStocksEl.hidden = isCryptoScope;
-      if (secEl) secEl.hidden = isCryptoScope;
+      const vsvBar = document.getElementById('valus-stock-view-bar');
+      if (vsvBar) vsvBar.hidden = isCryptoScope;
       if (kimpEl) kimpEl.hidden = !isCryptoScope;
       if (cryptoDcaEl) cryptoDcaEl.hidden = !isCryptoScope;
       // v70.0: 주식·채권/환율 탭일 때는 비트코인 KPI 카드 숨기고 거시·환율·금리 지표만 집중
@@ -11790,8 +11796,59 @@
         btcCard.hidden = !isCryptoScope;
         btcCard.style.display = isCryptoScope ? '' : 'none';
       }
+      if (isCryptoScope) {
+        if (secEl) secEl.hidden = true;
+        if (stockSimEl) stockSimEl.hidden = true;
+        if (allStocksEl) allStocksEl.hidden = true;
+        const kpiEl = document.getElementById('macro-kpi-grid');
+        const toolEl = document.getElementById('asset-tool-stage');
+        const mStageEl = document.getElementById('macro-stage');
+        if (kpiEl) kpiEl.hidden = false;
+        if (toolEl) toolEl.hidden = false;
+        if (mStageEl) mStageEl.hidden = false;
+      } else {
+        const defaultTab = (macroActiveSector === 'fx') ? 'macro' : (window.__valusStockTab || 'board');
+        if (typeof window.setStockWorkspaceTab === 'function') {
+          window.setStockWorkspaceTab(defaultTab);
+        }
+      }
       renderMacroStage();
     }
+
+    // VALUS LAB v107.0 — 주식·채권 워크스페이스 토스증권형 4-모드 단일 포커스 전환기
+    window.__valusStockTab = 'board';
+    window.setStockWorkspaceTab = function (tabId) {
+      const valid = ['board', 'allstocks', 'sim', 'macro'];
+      const tab = valid.indexOf(tabId) !== -1 ? tabId : 'board';
+      window.__valusStockTab = tab;
+      if (macroActiveSector === 'btc') return;
+      const secEl = document.getElementById('valus-toss-sec-mount');
+      const allStocksEl = document.getElementById('valus-all-stocks-mount');
+      const stockSimEl = document.getElementById('valus-stock-sim-mount');
+      const kpiEl = document.getElementById('macro-kpi-grid');
+      const toolEl = document.getElementById('asset-tool-stage');
+      const mStageEl = document.getElementById('macro-stage');
+      if (secEl) secEl.hidden = (tab !== 'board');
+      if (allStocksEl) allStocksEl.hidden = (tab !== 'allstocks');
+      if (stockSimEl) stockSimEl.hidden = (tab !== 'sim');
+      if (toolEl) toolEl.hidden = (tab !== 'sim');
+      if (kpiEl) kpiEl.hidden = (tab !== 'macro');
+      if (mStageEl) mStageEl.hidden = (tab !== 'macro');
+      document.querySelectorAll('#valus-stock-view-bar [data-vsv]').forEach(function (b) {
+        const on = b.getAttribute('data-vsv') === tab;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    };
+    (function bindStockViewBar() {
+      const bar = document.getElementById('valus-stock-view-bar');
+      if (!bar) return;
+      bar.querySelectorAll('[data-vsv]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          window.setStockWorkspaceTab(b.getAttribute('data-vsv'));
+        });
+      });
+    })();
 
     function renderMacroSnapshots(snap, updatedAt) {
       if (!snap) return;
@@ -13446,12 +13503,12 @@
       kr: {
         label: '주식·채권 기능',
         items: [
-          { key: 'kr', label: '한국주식·ETF', act: function () { valusSubnavState.secSub = 'kr'; jumpToCategory('kr'); if (window.ValusTossSecurities && window.ValusTossSecurities.setTab) window.ValusTossSecurities.setTab('kr'); if (window.ValusAllStocks && window.ValusAllStocks.setMarketTab) window.ValusAllStocks.setMarketTab('all_kr'); } },
-          { key: 'us', label: '미국주식·ETF', act: function () { valusSubnavState.secSub = 'us'; jumpToCategory('us'); if (window.ValusTossSecurities && window.ValusTossSecurities.setTab) window.ValusTossSecurities.setTab('us'); if (window.ValusAllStocks && window.ValusAllStocks.setMarketTab) window.ValusAllStocks.setMarketTab('us_all'); } },
-          { key: 'allstocks', label: '전종목 1.6만 탐색', act: function () { valusSubnavState.secSub = 'allstocks'; renderCategorySubnav('kr', 'allstocks'); var el = document.getElementById('valus-all-stocks-mount'); if (el) { el.hidden = false; el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } } },
-          { key: 'stocksim', label: '예상수익 시뮬레이터', act: function () { valusSubnavState.secSub = 'stocksim'; renderCategorySubnav('kr', 'stocksim'); var el = document.getElementById('valus-stock-sim-mount'); if (el) { el.hidden = false; el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } } },
-          { key: 'bond', label: '채권·파킹금리', act: function () { valusSubnavState.secSub = 'bond'; jumpToCategory('macro'); if (window.ValusTossSecurities && window.ValusTossSecurities.setTab) window.ValusTossSecurities.setTab('bond'); } },
-          { key: 'fx', label: '환율·거시 유동성', act: function () { valusSubnavState.secSub = 'fx'; jumpToCategory('fx'); if (window.ValusTossSecurities && window.ValusTossSecurities.setTab) window.ValusTossSecurities.setTab('all'); } },
+          { key: 'kr', label: '한국주식·ETF', act: function () { valusSubnavState.secSub = 'kr'; window.__valusStockTab = 'board'; jumpToCategory('kr'); if (window.setStockWorkspaceTab) window.setStockWorkspaceTab('board'); if (window.ValusTossSecurities && window.ValusTossSecurities.setTab) window.ValusTossSecurities.setTab('kr'); if (window.ValusAllStocks && window.ValusAllStocks.setMarketTab) window.ValusAllStocks.setMarketTab('all_kr'); } },
+          { key: 'us', label: '미국주식·ETF', act: function () { valusSubnavState.secSub = 'us'; window.__valusStockTab = 'board'; jumpToCategory('us'); if (window.setStockWorkspaceTab) window.setStockWorkspaceTab('board'); if (window.ValusTossSecurities && window.ValusTossSecurities.setTab) window.ValusTossSecurities.setTab('us'); if (window.ValusAllStocks && window.ValusAllStocks.setMarketTab) window.ValusAllStocks.setMarketTab('us_all'); } },
+          { key: 'allstocks', label: '전종목 1.6만 탐색', act: function () { valusSubnavState.secSub = 'allstocks'; window.__valusStockTab = 'allstocks'; jumpToCategory('kr'); renderCategorySubnav('kr', 'allstocks'); if (window.setStockWorkspaceTab) window.setStockWorkspaceTab('allstocks'); } },
+          { key: 'stocksim', label: '예상수익 시뮬레이터', act: function () { valusSubnavState.secSub = 'stocksim'; window.__valusStockTab = 'sim'; jumpToCategory('kr'); renderCategorySubnav('kr', 'stocksim'); if (window.setStockWorkspaceTab) window.setStockWorkspaceTab('sim'); } },
+          { key: 'bond', label: '채권·파킹금리', act: function () { valusSubnavState.secSub = 'bond'; window.__valusStockTab = 'board'; jumpToCategory('macro'); if (window.setStockWorkspaceTab) window.setStockWorkspaceTab('board'); if (window.ValusTossSecurities && window.ValusTossSecurities.setTab) window.ValusTossSecurities.setTab('bond'); } },
+          { key: 'fx', label: '환율·거시 유동성', act: function () { valusSubnavState.secSub = 'fx'; window.__valusStockTab = 'macro'; jumpToCategory('fx'); if (window.setStockWorkspaceTab) window.setStockWorkspaceTab('macro'); } },
           { key: 'decision', label: '🚦 지표 신호등·결정 도우미', act: function () { window.location.href = './decision-board.html'; } }
         ]
       },
@@ -19277,8 +19334,8 @@
   <script src="./valus-next-journey.js?v=1060" defer></script>
   <script src="./valus-daily-pulse.js?v=1060" defer></script>
   <script src="./valus-macro-ticker.js?v=1030" defer></script>
-  <script src="./valus-spotlight.js?v=1060" defer></script>
-  <script src="./valus-toss-ux.js?v=1060" defer></script>
+  <script src="./valus-spotlight.js?v=1070" defer></script>
+  <script src="./valus-toss-ux.js?v=1070" defer></script>
   <script src="./valus-visitor-stats.js?v=830" defer></script>
   <script src="./valus-calc-studio.js?v=730" defer></script>
   <script src="./valus-cheongyak-score.js?v=740" defer></script>

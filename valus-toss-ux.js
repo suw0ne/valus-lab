@@ -651,26 +651,19 @@
     var allStocksBtn = host.querySelector('#vtoss-open-allstocks');
     if (allStocksBtn) {
       allStocksBtn.onclick = function () {
+        window.__valusStockTab = 'allstocks';
         if (typeof window.jumpToCategory === 'function') window.jumpToCategory('kr');
-        if (typeof window.renderValusSubnav === 'function') window.renderValusSubnav('kr', 'allstocks');
-        setTimeout(function () {
-          var elAll = document.getElementById('valus-all-stocks-mount');
-          if (elAll) {
-            elAll.hidden = false;
-            elAll.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        }, 220);
+        if (typeof window.setStockWorkspaceTab === 'function') window.setStockWorkspaceTab('allstocks');
+        if (typeof window.renderCategorySubnav === 'function') window.renderCategorySubnav('kr', 'allstocks');
       };
     }
     var stockSimBtn = host.querySelector('#vtoss-open-stocksim');
     if (stockSimBtn) {
       stockSimBtn.onclick = function () {
+        window.__valusStockTab = 'sim';
         if (typeof window.jumpToCategory === 'function') window.jumpToCategory('kr');
-        if (typeof window.renderValusSubnav === 'function') window.renderValusSubnav('kr', 'stocksim');
-        setTimeout(function () {
-          var elSim = document.getElementById('valus-stock-sim-mount');
-          if (elSim) elSim.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 220);
+        if (typeof window.setStockWorkspaceTab === 'function') window.setStockWorkspaceTab('sim');
+        if (typeof window.renderCategorySubnav === 'function') window.renderCategorySubnav('kr', 'stocksim');
       };
     }
     var nw33kBtn = host.querySelector('#vtoss-open-nw33k');
