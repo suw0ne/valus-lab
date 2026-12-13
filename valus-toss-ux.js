@@ -353,6 +353,33 @@
         }).join('')
       : '<div style="padding:14px 8px;font-size:0.82rem;color:#6b7684;">최신 경제·부동산 리서치 브리핑을 불러오는 중입니다...</div>';
 
+    var savedNetWorthTxt = '';
+    var savedComplexCnt = 0;
+    try {
+      var nwRaw = localStorage.getItem('valus_networth_portfolio_v1');
+      if (nwRaw) {
+        var nwArr = JSON.parse(nwRaw);
+        if (Array.isArray(nwArr) && nwArr.length) {
+          var tAsset = 0, tDebt = 0;
+          nwArr.forEach(function (it) {
+            var v = Number(it && it.value_man) || 0;
+            if (it && it.cat === 'debt') tDebt += v;
+            else tAsset += v;
+          });
+          var netMan = Math.round(tAsset - tDebt);
+          var absN = Math.abs(netMan);
+          var ukN = Math.floor(absN / 10000);
+          var remN = absN % 10000;
+          savedNetWorthTxt = (netMan < 0 ? '-' : '') + (ukN > 0 ? (ukN + '억' + (remN > 0 ? ' ' + remN.toLocaleString('ko-KR') + '만' : '')) : (remN.toLocaleString('ko-KR') + '만')) + '원';
+        }
+      }
+      var wcRaw = localStorage.getItem('valus_saved_complexes_v1');
+      if (wcRaw) {
+        var wcArr = JSON.parse(wcRaw);
+        if (Array.isArray(wcArr)) savedComplexCnt = wcArr.length;
+      }
+    } catch (e) {}
+
     host.innerHTML =
       '<div class="vtoss-cmd-bar">' +
         '<div class="vtoss-search-box">' +
@@ -361,6 +388,29 @@
         '</div>' +
         '<a href="./budget-finder.html" class="vtoss-cta-pill" id="vtoss-budget-finder-link" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;"><span class="vtoss-cta-full">🧭 내 돈으로 살 집</span><span class="vtoss-cta-short">살 집 찾기</span></a>' +
         '<a href="./portfolio.html" class="vtoss-cta-pill" id="vtoss-portfolio-link" style="background:#111827;color:#ffffff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;"><span class="vtoss-cta-full">💼 내 순자산</span><span class="vtoss-cta-short">순자산</span></a>' +
+      '</div>' +
+
+      '<div class="vtoss-sig-dock" aria-label="VALUS 5대 시그니처 바로가기">' +
+        '<a class="vtoss-sig-tile is-hero" href="./budget-finder.html">' +
+          '<span class="vtoss-sig-top"><span class="vtoss-sig-t">🧭 살 수 있는 집</span><span class="vtoss-sig-tag">대표</span></span>' +
+          '<span class="vtoss-sig-sub">DSR3 · 매달 남는 생활비</span>' +
+        '</a>' +
+        '<a class="vtoss-sig-tile" href="./portfolio.html">' +
+          '<span class="vtoss-sig-top"><span class="vtoss-sig-t">💼 내 순자산</span></span>' +
+          '<span class="vtoss-sig-sub' + (savedNetWorthTxt ? ' live' : '') + '">' + esc(savedNetWorthTxt || '부동산·주식·코인·CSV') + '</span>' +
+        '</a>' +
+        '<a class="vtoss-sig-tile" href="./decision-board.html">' +
+          '<span class="vtoss-sig-top"><span class="vtoss-sig-t">🚦 지표 신호등</span></span>' +
+          '<span class="vtoss-sig-sub">3초 국면 · 상황별 체크</span>' +
+        '</a>' +
+        '<a class="vtoss-sig-tile" href="./compare-rankings.html">' +
+          '<span class="vtoss-sig-top"><span class="vtoss-sig-t">⚖️ 1:1 비교·TOP</span></span>' +
+          '<span class="vtoss-sig-sub' + (savedComplexCnt ? ' live' : '') + '">' + esc(savedComplexCnt ? ('★ 관심단지 ' + savedComplexCnt + '곳 비교') : '신고가·급락 TOP 80') + '</span>' +
+        '</a>' +
+        '<a class="vtoss-sig-tile" href="./nationwide-trades.html">' +
+          '<span class="vtoss-sig-top"><span class="vtoss-sig-t">🏘️ 4.4만 실거래</span></span>' +
+          '<span class="vtoss-sig-sub">전국 252개 시군구</span>' +
+        '</a>' +
       '</div>' +
 
       '<div class="vtoss-ticker-strip" aria-label="실시간 6대 시장 핵심 지표">' +

@@ -27,6 +27,62 @@
     return out;
   }
 
+  var WATCH_KEY = 'valus_saved_stocks_v1';
+  var PORTFOLIO_KEY = 'valus_networth_portfolio_v1';
+
+  var THEMES = [
+    { key: 'all', label: '전체 보기' },
+    { key: 'ai_semi', label: '🔥 반도체·AI', rx: /삼성전자|하이닉스|한미반도체|리노공업|이수페타시스|nvda|엔비디아|tsm|asml|avgo|amd|msft|마이크로소프트|arm|pltr|soxx|smh|반도체|ai/i },
+    { key: 'dividend', label: '💰 배당·월배당', rx: /배당|schd|jepi|jepq|리얼티|realty|kb금융|신한지주|하나금융|우리금융|kt&g|맥쿼리|커버드콜|인컴|고배당|월배당/i },
+    { key: 'us_idx', label: '🇺🇸 S&P·나스닥', rx: /s&p500|s&p 500|나스닥100|나스닥 100|^voo$|^spy$|^ivv$|^qqq$|^qqqm$|^vti$|^vt$/i },
+    { key: 'bond_park', label: '🏦 채권·파킹', rx: /국채|채권|cd금리|kofr|머니마켓|파킹|단기채|장기채|^sgov$|^bil$|^tlt$|^ief$|^shy$/i },
+    { key: 'bio_ev', label: '⚡ 2차전지·바이오', rx: /에코프로|엘앤에프|에너지솔루션|삼성sdi|포스코퓨처엠|알테오젠|삼성바이오|셀트리온|유한양행|hlb|리가켐|tsla|테슬라|lly|일라이/i },
+    { key: 'saved', label: '★ 내 관심 종목' }
+  ];
+
+  function readWatchSet() {
+    try {
+      var raw = localStorage.getItem(WATCH_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function isStarred(code) {
+    return readWatchSet().indexOf(code) !== -1;
+  }
+  function toggleStar(code) {
+    var arr = readWatchSet();
+    var idx = arr.indexOf(code);
+    if (idx >= 0) arr.splice(idx, 1);
+    else { arr.unshift(code); if (arr.length > 60) arr = arr.slice(0, 60); }
+    try { localStorage.setItem(WATCH_KEY, JSON.stringify(arr)); } catch (e) {}
+    return idx < 0;
+  }
+  function addStockToPortfolio(item) {
+    try {
+      var raw = localStorage.getItem(PORTFOLIO_KEY);
+      var list = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(list)) list = [];
+      var fx = 1325.5;
+      var unitKrw = item.isUs ? Math.round(item.price * fx) : Math.round(item.price);
+      var qty = unitKrw > 0 ? Math.max(1, Math.round(1000000 / unitKrw)) : 1;
+      var valMan = Math.max(1, Math.round((qty * unitKrw) / 10000));
+      list.unshift({
+        id: 'vnp_stk_' + Date.now().toString(36),
+        cat: 'stock',
+        name: item.name + ' (' + item.code + ')',
+        sub: item.mkt + ' · ' + qty.toLocaleString('ko-KR') + '주 (1클릭 연결)',
+        asset_key: '',
+        qty: qty,
+        value_man: valMan,
+        cost_man: valMan,
+        rate_pct: 0
+      });
+      localStorage.setItem(PORTFOLIO_KEY, JSON.stringify(list));
+      return true;
+    } catch (e) { return false; }
+  }
+
   var state = {
     meta: null,
     krRows: null,
@@ -34,6 +90,7 @@
     loadingKr: false,
     loadingUs: false,
     tab: 'all_kr', // all_kr | kospi | kosdaq | kr_etf | kr_reit | us_all | us_stock | us_etf
+    theme: 'all',
     query: '',
     sort: 'cap', // cap | vol | price | name
     page: 1,
@@ -164,7 +221,23 @@
     var isUsTab = (tab === 'us_all' || tab === 'us_stock' || tab === 'us_etf');
     var list = [];
 
-    if (q) {
+    if (state.theme === 'saved') {
+      var savedSet = readWatchSet();
+      var allComb = (state.krRows || []).concat(state.usRows || []);
+      list = allComb.filter(function (x) { return savedSet.indexOf(x.code) !== -1; });
+      if (q) {
+        var isCho0 = /^[ㄱ-ㅎ]+$/.test(q);
+        list = list.filter(function (x) { return isCho0 ? x._cho.indexOf(q) !== -1 : x._q.indexOf(q) !== -1; });
+      }
+    } else if (state.theme && state.theme !== 'all') {
+      var thObj = THEMES.find(function (t) { return t.key === state.theme; });
+      var pool = (tab.indexOf('us_') === 0) ? (state.usRows || []) : (state.krRows || []).concat(state.usRows || []);
+      list = thObj && thObj.rx ? pool.filter(function (x) { return thObj.rx.test(x.name) || thObj.rx.test(x.code) || (x.enName && thObj.rx.test(x.enName)); }) : pool;
+      if (q) {
+        var isCho1 = /^[ㄱ-ㅎ]+$/.test(q);
+        list = list.filter(function (x) { return isCho1 ? x._cho.indexOf(q) !== -1 : x._q.indexOf(q) !== -1; });
+      }
+    } else if (q) {
       // 검색어가 있으면 국내+미국 전체 통합 검색
       var kr = state.krRows || [];
       var us = state.usRows || [];
@@ -252,6 +325,7 @@
         '</div>' +
         '<div class="vas-acts">' +
           '<button type="button" class="vas-btn-sim" id="vas-detail-sim">예상수익 시뮬레이터로 보내기 →</button>' +
+          '<button type="button" class="vas-btn-port" id="vas-detail-port">💼 내 순자산에 담기</button>' +
           '<button type="button" class="vas-btn-info" id="vas-detail-close">닫기</button>' +
         '</div>' +
       '</div>' +
@@ -321,6 +395,7 @@
           '<td class="r vas-hide-sm" style="color:#6b7684;">' + volCol + '</td>' +
           '<td class="r">' +
             '<div class="vas-acts">' +
+              '<button type="button" class="vas-star-btn' + (isStarred(it.code) ? ' is-on' : '') + '" data-vas-star="' + esc(it.code) + '" title="관심 종목 저장">' + (isStarred(it.code) ? '★' : '☆') + '</button>' +
               '<button type="button" class="vas-btn-sim" data-vas-sim="' + idx + '">예상수익</button>' +
               '<button type="button" class="vas-btn-info" data-vas-info="' + idx + '">상세</button>' +
             '</div>' +
@@ -328,6 +403,14 @@
         '</tr>';
       }).join('');
 
+      tbody.querySelectorAll('[data-vas-star]').forEach(function (btn) {
+        btn.onclick = function () {
+          toggleStar(btn.dataset.vasStar);
+          var savedChip = root.querySelector('[data-vas-theme="saved"]');
+          if (savedChip) savedChip.textContent = '★ 내 관심 종목 (' + readWatchSet().length + ')';
+          renderTableOnly();
+        };
+      });
       tbody.querySelectorAll('[data-vas-sim]').forEach(function (btn) {
         btn.onclick = function () {
           var item = slice[Number(btn.dataset.vasSim)];
@@ -351,6 +434,15 @@
       detailMount.innerHTML = renderDetailHtml();
       var dSim = detailMount.querySelector('#vas-detail-sim');
       if (dSim) dSim.onclick = function () { if (state.selectedItem) sendToSimulator(state.selectedItem); };
+      var dPort = detailMount.querySelector('#vas-detail-port');
+      if (dPort) {
+        dPort.onclick = function () {
+          if (state.selectedItem && addStockToPortfolio(state.selectedItem)) {
+            dPort.textContent = '✓ 순자산 저장됨 · 보러가기 →';
+            dPort.onclick = function () { window.location.href = './portfolio.html'; };
+          }
+        };
+      }
       var dClose = detailMount.querySelector('#vas-detail-close');
       if (dClose) dClose.onclick = function () { state.selectedItem = null; renderTableOnly(); };
     }
@@ -392,6 +484,13 @@
               return '<button type="button" class="vas-tab' + (state.tab === t.key ? ' is-on' : '') + '" data-vas-tab="' + t.key + '">' + esc(t.label) + cntTxt + '</button>';
             }).join('') +
           '</div>' +
+        '</div>' +
+
+        '<div class="vas-themes" aria-label="테마별 1클릭 필터">' +
+          THEMES.map(function (th) {
+            var lbl = th.key === 'saved' ? ('★ 내 관심 종목 (' + readWatchSet().length + ')') : th.label;
+            return '<button type="button" class="vas-th-btn' + (state.theme === th.key ? ' is-on' : '') + '" data-vas-theme="' + th.key + '">' + esc(lbl) + '</button>';
+          }).join('') +
         '</div>' +
 
         '<div class="vas-search-row">' +
@@ -437,14 +536,33 @@
     root.querySelectorAll('[data-vas-tab]').forEach(function (b) {
       b.onclick = function () {
         state.tab = b.dataset.vasTab;
+        state.theme = 'all';
         state.page = 1;
         root.querySelectorAll('[data-vas-tab]').forEach(function (x) {
           x.classList.toggle('is-on', x.dataset.vasTab === state.tab);
+        });
+        root.querySelectorAll('[data-vas-theme]').forEach(function (x) {
+          x.classList.toggle('is-on', x.dataset.vasTheme === 'all');
         });
         if (state.tab.indexOf('us_') === 0) {
           ensureUs().then(renderTableOnly);
         } else {
           ensureKr().then(renderTableOnly);
+        }
+      };
+    });
+
+    root.querySelectorAll('[data-vas-theme]').forEach(function (b) {
+      b.onclick = function () {
+        state.theme = b.dataset.vasTheme || 'all';
+        state.page = 1;
+        root.querySelectorAll('[data-vas-theme]').forEach(function (x) {
+          x.classList.toggle('is-on', x.dataset.vasTheme === state.theme);
+        });
+        if (state.theme !== 'all' && !state.usRows && !state.loadingUs) {
+          ensureUs().then(renderTableOnly);
+        } else {
+          renderTableOnly();
         }
       };
     });

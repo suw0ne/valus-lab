@@ -6,7 +6,7 @@
 
 #slide-cover.slide-cover {
   background: #f4f6f8 !important;
-  padding-top: 72px !important;
+  padding-top: 78px !important;
   padding-bottom: 24px !important;
 }
 
@@ -113,6 +113,83 @@
 
 .vtoss-cta-pill:hover { background: #1b64da; }
 .vtoss-cta-pill:active { transform: scale(0.97); }
+
+/* ── 1.5 VALUS v90.0 5대 시그니처 퀵런처 & 내 지갑 라이브 도크 ── */
+.vtoss-sig-dock {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+.vtoss-sig-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 11px 13px;
+  border-radius: 15px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.035);
+  text-decoration: none;
+  color: #191f28;
+  transition: transform 130ms ease, border-color 130ms ease, box-shadow 130ms ease;
+  min-width: 0;
+}
+.vtoss-sig-tile:hover {
+  transform: translateY(-2px);
+  border-color: #93c5fd;
+  box-shadow: 0 6px 16px rgba(49, 130, 246, 0.1);
+}
+.vtoss-sig-tile.is-hero {
+  background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+  border-color: #bfdbfe;
+}
+.vtoss-sig-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.vtoss-sig-t {
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: #111827;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vtoss-sig-tag {
+  font-size: 0.64rem;
+  font-weight: 800;
+  color: #1d4ed8;
+  background: #dbeafe;
+  padding: 1px 6px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.vtoss-sig-sub {
+  font-size: 0.71rem;
+  font-weight: 700;
+  color: #6b7684;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+.vtoss-sig-sub.live { color: #1b64da; font-weight: 800; }
+
+@media (max-width: 900px) {
+  .vtoss-sig-dock {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 8px;
+    padding-bottom: 2px;
+  }
+  .vtoss-sig-dock::-webkit-scrollbar { display: none; }
+  .vtoss-sig-tile { flex: 0 0 158px; padding: 10px 12px; }
+}
 
 /* ── 2. 0.3초 스캔 2열 실시간 라이브 보드 (좌: 인기 아파트 / 우: 시장·자산) ── */
 .vtoss-live-grid {

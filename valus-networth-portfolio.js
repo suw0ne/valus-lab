@@ -91,8 +91,9 @@
       }
       if (mResp.ok) {
         var m = await mResp.json();
-        var fx = Number(m.usd_krw || (m.fx && m.fx.usd_krw) || 0);
-        var btc = Number(m.btc_krw || (m.crypto && m.crypto.btc_krw) || 0);
+        var sn = m.snapshots || {};
+        var fx = Number(sn.usd_krw || m.usd_krw || (m.fx && m.fx.usd_krw) || 0);
+        var btc = Number(sn.btc_krw || m.btc_krw || (m.crypto && m.crypto.btc_krw) || 0);
         if (fx > 900) livePrices.usdKrw = fx;
         if (btc > 1000000) livePrices.btcKrw = btc;
       }
