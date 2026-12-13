@@ -162,9 +162,15 @@
 
   function mount() {
     var pageKey = detectPageKey();
-    if (!pageKey) return;
-    var cfg = PAGE_MAP[pageKey];
     var done = readDone();
+
+    // 홈(index.html)에서는 중복 하단 바 없이 '전체 13종 의사결정 허브' 시트/모달만 경량 마운트
+    if (!pageKey) {
+      mountDrawerOnly('home', done);
+      return;
+    }
+
+    var cfg = PAGE_MAP[pageKey];
     if (cfg.stepId && CORE_IDS.indexOf(cfg.stepId) !== -1) {
       done[cfg.stepId] = true;
       saveDone(done);
@@ -208,88 +214,89 @@
       '</div>';
 
     host.appendChild(box);
-    mountDrawerAndMobileNav(pageKey, done);
+    mountDrawerOnly(pageKey, done);
+    mountMobileNavOnly(pageKey);
   }
 
-  function mountDrawerAndMobileNav(pageKey, done) {
-    if (!document.getElementById('vnj-all-tools-backdrop')) {
-      var bd = document.createElement('div');
-      bd.id = 'vnj-all-tools-backdrop';
-      bd.className = 'vnj-backdrop';
-      bd.setAttribute('role', 'dialog');
-      bd.setAttribute('aria-modal', 'true');
-      bd.setAttribute('aria-label', 'VALUS LAB 전체 12종 도구 빠른 이동');
+  function mountDrawerOnly(pageKey, done) {
+    if (document.getElementById('vnj-all-tools-backdrop')) return;
+    var bd = document.createElement('div');
+    bd.id = 'vnj-all-tools-backdrop';
+    bd.className = 'vnj-backdrop';
+    bd.setAttribute('role', 'dialog');
+    bd.setAttribute('aria-modal', 'true');
+    bd.setAttribute('aria-label', 'VALUS LAB 전체 13종 도구 빠른 이동');
 
-      var groupsHtml = ALL_TOOLS_GROUPS.map(function (g) {
-        return '<div class="vnj-sheet-grp">' +
-          '<div class="vnj-sheet-glbl">' + esc(g.label) + '</div>' +
-          '<div class="vnj-sheet-grid">' +
-            g.items.map(function (it) {
-              var isCur = (it.key === pageKey);
-              var isDone = !isCur && it.stepId && !!done[it.stepId];
-              var pill = isCur ? '현재 화면' : (isDone ? '✓ 완료' : '열기 ›');
-              return '<a class="vnj-sheet-item' + (isCur ? ' is-cur' : (isDone ? ' is-done' : '')) + '" href="' + it.href + '">' +
-                '<span style="min-width:0;"><span class="vnj-sheet-it">' + esc(it.title) + '</span><span class="vnj-sheet-isub">' + esc(it.sub) + '</span></span>' +
-                '<span class="vnj-sheet-pill">' + pill + '</span>' +
-              '</a>';
-            }).join('') +
-          '</div>' +
-        '</div>';
-      }).join('');
+    var groupsHtml = ALL_TOOLS_GROUPS.map(function (g) {
+      return '<div class="vnj-sheet-grp">' +
+        '<div class="vnj-sheet-glbl">' + esc(g.label) + '</div>' +
+        '<div class="vnj-sheet-grid">' +
+          g.items.map(function (it) {
+            var isCur = (it.key === pageKey);
+            var isDone = !isCur && it.stepId && !!done[it.stepId];
+            var pill = isCur ? '현재 화면' : (isDone ? '✓ 완료' : '열기 ›');
+            return '<a class="vnj-sheet-item' + (isCur ? ' is-cur' : (isDone ? ' is-done' : '')) + '" href="' + it.href + '">' +
+              '<span style="min-width:0;"><span class="vnj-sheet-it">' + esc(it.title) + '</span><span class="vnj-sheet-isub">' + esc(it.sub) + '</span></span>' +
+              '<span class="vnj-sheet-pill">' + pill + '</span>' +
+            '</a>';
+          }).join('') +
+        '</div>' +
+      '</div>';
+    }).join('');
 
-      bd.innerHTML =
-        '<div class="vnj-sheet">' +
-          '<div class="vnj-sheet-hd">' +
-            '<h3 class="vnj-sheet-title">VALUS LAB 전체 13종 의사결정 허브</h3>' +
-            '<button type="button" class="vnj-sheet-close" id="vnj-close-sheet-btn" aria-label="닫기">×</button>' +
-          '</div>' +
-          groupsHtml +
-        '</div>';
+    bd.innerHTML =
+      '<div class="vnj-sheet">' +
+        '<div class="vnj-sheet-hd">' +
+          '<h3 class="vnj-sheet-title">VALUS LAB 전체 13종 의사결정 허브</h3>' +
+          '<button type="button" class="vnj-sheet-close" id="vnj-close-sheet-btn" aria-label="닫기">×</button>' +
+        '</div>' +
+        groupsHtml +
+      '</div>';
 
-      document.body.appendChild(bd);
+    document.body.appendChild(bd);
 
-      var closeFn = function () { bd.classList.remove('is-open'); };
-      var openFn = function () { bd.classList.add('is-open'); };
+    var closeFn = function () { bd.classList.remove('is-open'); };
+    var openFn = function () { bd.classList.add('is-open'); };
 
-      bd.addEventListener('click', function (e) { if (e.target === bd) closeFn(); });
-      var cBtn = document.getElementById('vnj-close-sheet-btn');
-      if (cBtn) cBtn.addEventListener('click', closeFn);
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeFn(); });
+    bd.addEventListener('click', function (e) { if (e.target === bd) closeFn(); });
+    var cBtn = document.getElementById('vnj-close-sheet-btn');
+    if (cBtn) cBtn.addEventListener('click', closeFn);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeFn(); });
 
-      var oBtn = document.getElementById('vnj-open-sheet-btn');
-      if (oBtn) oBtn.addEventListener('click', openFn);
+    var oBtn = document.getElementById('vnj-open-sheet-btn');
+    if (oBtn) oBtn.addEventListener('click', openFn);
 
-      window.ValusNextJourney.openSheet = openFn;
-      window.ValusNextJourney.closeSheet = closeFn;
-    }
+    window.ValusNextJourney.openSheet = openFn;
+    window.ValusNextJourney.closeSheet = closeFn;
+  }
 
-    if (!document.getElementById('vnj-mobile-nav')) {
-      document.body.classList.add('vnj-has-mnav');
-      var nav = document.createElement('nav');
-      nav.id = 'vnj-mobile-nav';
-      nav.className = 'vnj-mnav';
-      nav.setAttribute('aria-label', '모바일 핵심 하단 이동');
-      var tabs = [
-        { key: 'home', ico: '🏠', lbl: '홈', href: './' },
-        { key: 'budget-finder.html', ico: '🧭', lbl: '살 집', href: './budget-finder.html' },
-        { key: 'portfolio.html', ico: '💼', lbl: '순자산', href: './portfolio.html' },
-        { key: 'watchlist-briefing.html', ico: '🔔', lbl: '브리핑', href: './watchlist-briefing.html' }
-      ];
-      nav.innerHTML =
-        tabs.map(function (t) {
-          var act = (t.key === pageKey) ? ' is-active' : '';
-          return '<a class="vnj-mtab' + act + '" href="' + t.href + '"><span class="vnj-mtab-ico">' + t.ico + '</span><span>' + t.lbl + '</span></a>';
-        }).join('') +
-        '<button type="button" class="vnj-mtab" id="vnj-mnav-all-btn"><span class="vnj-mtab-ico">☰</span><span>전체 13종</span></button>';
-      document.body.appendChild(nav);
-      var mAll = document.getElementById('vnj-mnav-all-btn');
-      if (mAll) {
-        mAll.addEventListener('click', function () {
-          if (window.ValusNextJourney && typeof window.ValusNextJourney.openSheet === 'function') {
-            window.ValusNextJourney.openSheet();
-          }
-        });
-      }
+  function mountMobileNavOnly(pageKey) {
+    if (document.getElementById('vnj-mobile-nav')) return;
+    document.body.classList.add('vnj-has-mnav');
+    var nav = document.createElement('nav');
+    nav.id = 'vnj-mobile-nav';
+    nav.className = 'vnj-mnav';
+    nav.setAttribute('aria-label', '모바일 핵심 하단 이동');
+    var tabs = [
+      { key: 'home', ico: '🏠', lbl: '홈', href: './' },
+      { key: 'budget-finder.html', ico: '🧭', lbl: '살 집', href: './budget-finder.html' },
+      { key: 'portfolio.html', ico: '💼', lbl: '순자산', href: './portfolio.html' },
+      { key: 'watchlist-briefing.html', ico: '🔔', lbl: '브리핑', href: './watchlist-briefing.html' }
+    ];
+    nav.innerHTML =
+      tabs.map(function (t) {
+        var act = (t.key === pageKey) ? ' is-active' : '';
+        return '<a class="vnj-mtab' + act + '" href="' + t.href + '"><span class="vnj-mtab-ico">' + t.ico + '</span><span>' + t.lbl + '</span></a>';
+      }).join('') +
+      '<button type="button" class="vnj-mtab" id="vnj-mnav-all-btn"><span class="vnj-mtab-ico">☰</span><span>전체 13종</span></button>';
+    document.body.appendChild(nav);
+    var mAll = document.getElementById('vnj-mnav-all-btn');
+    if (mAll) {
+      mAll.addEventListener('click', function () {
+        if (window.ValusNextJourney && typeof window.ValusNextJourney.openSheet === 'function') {
+          window.ValusNextJourney.openSheet();
+        }
+      });
     }
   }
 

@@ -449,6 +449,7 @@
       '</div>' +
 
       '<div id="valus-temp-gauges-mount" aria-label="부동산·주식·비트코인 실시간 과열 및 저평가 온도계"></div>' +
+      '<div id="valus-daily-pulse-mount" aria-label="오늘 10초 3줄 쉬운 경제 요약 및 연속 출석 현황"></div>' +
 
       '<div class="vtoss-live-grid">' +
         '<section class="vtoss-panel vtoss-panel-re" aria-label="부동산 핵심 실거래">' +
@@ -533,6 +534,10 @@
     var tgMount = host.querySelector('#valus-temp-gauges-mount');
     if (tgMount && window.ValusTempGauges && typeof window.ValusTempGauges.mount === 'function') {
       window.ValusTempGauges.mount(tgMount);
+    }
+    var dpMount = host.querySelector('#valus-daily-pulse-mount');
+    if (dpMount && window.ValusDailyPulse && typeof window.ValusDailyPulse.mount === 'function') {
+      window.ValusDailyPulse.mount(dpMount);
     }
     var dwMount = host.querySelector('#valus-dwell-mount');
     if (dwMount && window.ValusDwellEngine && typeof window.ValusDwellEngine.mount === 'function') {

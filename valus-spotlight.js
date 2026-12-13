@@ -341,6 +341,8 @@
       chips.push('<a class="vsp-rchip" href="./tradeup-vs-rent.html">🔄 매수·갈아타기</a>');
     }
 
+    chips.unshift('<button type="button" class="vsp-rchip" data-vsp-go="all-hub" style="background:#111827;border-color:#111827;color:#ffffff;">☰ 전체 13종</button>');
+
     mountEl.innerHTML =
       '<div class="vsp-ribbon" aria-label="개인화 빠른 복귀 및 추천 코스">' +
         '<span class="vsp-ribbon-lbl">' + (hasPersonal ? '⭐ 이어보기' : '⚡ 추천 시작') + '</span>' +
@@ -375,6 +377,10 @@
             var el = document.getElementById('valus-stock-sim-mount');
             if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }, 220);
+        } else if (go === 'all-hub') {
+          if (window.ValusNextJourney && typeof window.ValusNextJourney.openSheet === 'function') {
+            window.ValusNextJourney.openSheet();
+          }
         } else if (go === 'btc-dca' && typeof window.jumpToCategory === 'function') {
           window.jumpToCategory('btc');
         }
