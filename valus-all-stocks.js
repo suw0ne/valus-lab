@@ -83,6 +83,15 @@
     } catch (e) { return false; }
   }
 
+  var STRATEGY_PRESETS = [
+    { key: 'none', label: '전체 조건', desc: '' },
+    { key: 'cashcow', label: '💎 돈 잘 버는 기업 (영업이익률 12%+)', desc: '연매출 500억+ · 영업이익률 12% 이상' },
+    { key: 'mega', label: '🏢 시총 1조+ 대형 기업', desc: '국내 시가총액 1조 원 이상' },
+    { key: 'up', label: '📈 오늘 상승 흐름', desc: '당일 등락률 0% 초과' },
+    { key: 'dip', label: '📉 2% 이상 내린 편', desc: '당일 등락률 -2% 이하' },
+    { key: 'active', label: '🔥 거래 활발 상위', desc: '전일 거래량 많은 순 정렬' }
+  ];
+
   var state = {
     meta: null,
     krRows: null,
@@ -91,6 +100,7 @@
     loadingUs: false,
     tab: 'all_kr', // all_kr | kospi | kosdaq | kr_etf | kr_reit | us_all | us_stock | us_etf
     theme: 'all',
+    preset: 'none', // v110.0 토스증권 /screener 자연어 전략 프리셋
     query: '',
     sort: 'cap', // cap | vol | price | name
     page: 1,
@@ -265,8 +275,28 @@
       else if (tab === 'us_etf') list = (state.usRows || []).filter(function (x) { return x.isEtf; });
     }
 
-    if (state.sort === 'vol') {
+    if (state.preset && state.preset !== 'none') {
+      if (state.preset === 'cashcow') {
+        list = list.filter(function (x) { return !x.isUs && x.salesEok >= 500 && x.opEok >= 200 && (x.opEok / x.salesEok) >= 0.12; });
+      } else if (state.preset === 'mega') {
+        list = list.filter(function (x) { return !x.isUs && x.capEok >= 10000; });
+      } else if (state.preset === 'up') {
+        list = list.filter(function (x) { return x.chgPct != null && x.chgPct > 0; });
+      } else if (state.preset === 'dip') {
+        list = list.filter(function (x) { return x.chgPct != null && x.chgPct <= -2; });
+      } else if (state.preset === 'active') {
+        list = list.filter(function (x) { return x.vol > 0; });
+      }
+    }
+
+    if (state.preset === 'active' || state.sort === 'vol') {
       list.sort(function (a, b) { return (b.vol - a.vol) || (b.capEok - a.capEok); });
+    } else if (state.preset === 'cashcow') {
+      list.sort(function (a, b) { return ((b.opEok / Math.max(1, b.salesEok)) - (a.opEok / Math.max(1, a.salesEok))); });
+    } else if (state.preset === 'up') {
+      list.sort(function (a, b) { return (b.chgPct || 0) - (a.chgPct || 0); });
+    } else if (state.preset === 'dip') {
+      list.sort(function (a, b) { return (a.chgPct || 0) - (b.chgPct || 0); });
     } else if (state.sort === 'price') {
       list.sort(function (a, b) { return b.price - a.price; });
     } else if (state.sort === 'name') {
@@ -493,6 +523,14 @@
           }).join('') +
         '</div>' +
 
+        '<div class="vas-preset-bar" role="radiogroup" aria-label="토스증권식 쉬운 자연어 종목 스크리너">' +
+          '<span class="vas-preset-lbl">쉬운 조건</span>' +
+          STRATEGY_PRESETS.map(function (pr) {
+            var on = state.preset === pr.key;
+            return '<button type="button" class="vas-pr-btn' + (on ? ' is-on' : '') + '" role="radio" aria-checked="' + (on ? 'true' : 'false') + '" data-vas-preset="' + pr.key + '">' + esc(pr.label) + '</button>';
+          }).join('') +
+        '</div>' +
+
         '<div class="vas-search-row">' +
           '<div class="vas-search-box">' +
             '<input type="search" id="vas-search-inp" class="vas-search-inp" placeholder="종목명 · 초성 · 코드 · 티커 검색 (예: 삼성, 에코프로, 알테오젠, 005930, NVDA, 테슬라, VOO)" value="' + esc(state.query) + '" autocomplete="off" />' +
@@ -561,6 +599,27 @@
         });
         if (state.theme !== 'all' && !state.usRows && !state.loadingUs) {
           ensureUs().then(renderTableOnly);
+        } else {
+          renderTableOnly();
+        }
+      };
+    });
+
+    root.querySelectorAll('[data-vas-preset]').forEach(function (pb) {
+      pb.onclick = function () {
+        state.preset = pb.dataset.vasPreset || 'none';
+        state.page = 1;
+        root.querySelectorAll('[data-vas-preset]').forEach(function (x) {
+          var on = x.dataset.vasPreset === state.preset;
+          x.classList.toggle('is-on', on);
+          x.setAttribute('aria-checked', on ? 'true' : 'false');
+        });
+        if ((state.preset === 'cashcow' || state.preset === 'mega' || state.preset === 'active') && state.tab.indexOf('us_') === 0) {
+          state.tab = 'all_kr';
+          root.querySelectorAll('[data-vas-tab]').forEach(function (x) {
+            x.classList.toggle('is-on', x.dataset.vasTab === 'all_kr');
+          });
+          ensureKr().then(renderTableOnly);
         } else {
           renderTableOnly();
         }

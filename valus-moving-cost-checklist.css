@@ -1,0 +1,686 @@
+/* VALUS LAB 집 살 때·이사 숨은 부대비용 총계산기 & D-60 체크리스트 (전용 프리픽스: .vmcc-*) */
+.vmcc-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  color: #191f28;
+}
+
+.vmcc-shell *,
+.vmcc-shell *::before,
+.vmcc-shell *::after {
+  box-sizing: border-box;
+}
+
+/* 히어로 헤더 */
+.vmcc-hero {
+  background: linear-gradient(135deg, #0d1629 0%, #16294a 62%, #1f3c6e 100%);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 22px 22px 20px;
+  box-shadow: 0 10px 28px rgba(13, 22, 41, 0.14);
+  min-width: 0;
+}
+
+.vmcc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(223, 193, 115, 0.18);
+  border: 1px solid rgba(223, 193, 115, 0.42);
+  color: #f3dc98;
+  font-size: 0.74rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.vmcc-hero-title {
+  margin: 0 0 6px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.32;
+}
+
+.vmcc-hero-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* 탭 네비게이션 */
+.vmcc-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 6px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.vmcc-tab-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  border-radius: 12px;
+  padding: 11px 10px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #4e5968;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  text-align: center;
+  min-width: 0;
+}
+
+.vmcc-tab-btn:hover {
+  background: #f2f5f9;
+  color: #191f28;
+}
+
+.vmcc-tab-btn.is-active {
+  background: #1b64da;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(27, 100, 218, 0.24);
+}
+
+/* 2단 레이아웃 */
+.vmcc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
+  gap: 16px;
+  align-items: start;
+  min-width: 0;
+}
+
+.vmcc-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 18px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+  min-width: 0;
+}
+
+.vmcc-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  min-width: 0;
+}
+
+.vmcc-card-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #191f28;
+}
+
+/* 단지 자동완성 검색 */
+.vmcc-search-wrap {
+  position: relative;
+  margin-bottom: 14px;
+  min-width: 0;
+}
+
+.vmcc-search-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cfd8e5;
+  border-radius: 11px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #191f28;
+  background: #f9fbff;
+}
+
+.vmcc-search-input:focus {
+  outline: 2px solid rgba(27, 100, 218, 0.25);
+  border-color: #1b64da;
+  background: #ffffff;
+}
+
+.vmcc-search-list {
+  margin-top: 6px;
+  border: 1px solid #d7e1ef;
+  border-radius: 12px;
+  background: #ffffff;
+  max-height: 200px;
+  overflow-y: auto;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+.vmcc-search-item {
+  width: 100%;
+  appearance: none;
+  border: 0;
+  border-bottom: 1px solid #eef2f7;
+  background: #ffffff;
+  padding: 9px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.vmcc-search-item:last-child {
+  border-bottom: 0;
+}
+
+.vmcc-search-item:hover {
+  background: #f0f6ff;
+}
+
+.vmcc-search-apt {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: #191f28;
+}
+
+.vmcc-search-sub {
+  font-size: 0.72rem;
+  color: #6b7684;
+}
+
+.vmcc-search-price {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #1b64da;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* 칩 & 컨트롤 */
+.vmcc-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.vmcc-chip {
+  appearance: none;
+  border: 1px solid #dde4ee;
+  background: #f8fafc;
+  color: #333d4b;
+  border-radius: 10px;
+  padding: 7px 11px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.vmcc-chip:hover {
+  border-color: #93b8f7;
+  color: #1b64da;
+}
+
+.vmcc-chip.is-active {
+  background: #edf4ff;
+  border-color: #1b64da;
+  color: #1b64da;
+}
+
+.vmcc-field {
+  margin-bottom: 13px;
+  min-width: 0;
+}
+
+.vmcc-field:last-child {
+  margin-bottom: 0;
+}
+
+.vmcc-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.vmcc-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #333d4b;
+}
+
+.vmcc-val-strong {
+  font-size: 0.93rem;
+  font-weight: 800;
+  color: #1b64da;
+  font-variant-numeric: tabular-nums;
+}
+
+.vmcc-range {
+  width: 100%;
+  accent-color: #1b64da;
+  cursor: pointer;
+}
+
+.vmcc-range-hints {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.71rem;
+  color: #8b95a1;
+  font-variant-numeric: tabular-nums;
+}
+
+.vmcc-toggle-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.vmcc-toggle-box {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border: 1px solid #dde4ee;
+  border-radius: 10px;
+  background: #f9fbfd;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #333d4b;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.vmcc-toggle-box input {
+  accent-color: #1b64da;
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+/* 결론 카드 */
+.vmcc-conclusion {
+  background: linear-gradient(135deg, #f0f6ff 0%, #f8fbff 100%);
+  border: 1px solid #cfe0ff;
+  border-radius: 16px;
+  padding: 15px 16px;
+  margin-bottom: 14px;
+}
+
+.vmcc-conclusion-eyebrow {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #1b64da;
+  margin-bottom: 4px;
+}
+
+.vmcc-conclusion-text {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.55;
+  color: #191f28;
+}
+
+.vmcc-conclusion-text strong {
+  color: #1b64da;
+}
+
+/* KPI 카드 */
+.vmcc-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+  min-width: 0;
+}
+
+.vmcc-kpi {
+  background: #f8fafc;
+  border: 1px solid #e5ebf3;
+  border-radius: 14px;
+  padding: 12px;
+  min-width: 0;
+}
+
+.vmcc-kpi-label {
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: #6b7684;
+  margin-bottom: 4px;
+}
+
+.vmcc-kpi-num {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #191f28;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.vmcc-kpi-sub {
+  font-size: 0.71rem;
+  color: #4e5968;
+  margin-top: 3px;
+}
+
+.vmcc-kpi.is-accent {
+  background: #eef5ff;
+  border-color: #c8defe;
+}
+
+.vmcc-kpi.is-accent .vmcc-kpi-num {
+  color: #1b64da;
+}
+
+.vmcc-kpi.is-warn {
+  background: #fff5f5;
+  border-color: #fecaca;
+}
+
+.vmcc-kpi.is-warn .vmcc-kpi-num {
+  color: #d92d20;
+}
+
+.vmcc-kpi.is-safe {
+  background: #effcf6;
+  border-color: #b8ebd0;
+}
+
+.vmcc-kpi.is-safe .vmcc-kpi-num {
+  color: #0b7a4b;
+}
+
+/* 알럿 */
+.vmcc-alert {
+  border-radius: 13px;
+  padding: 12px 14px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.vmcc-alert.is-warn {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #9a3412;
+}
+
+.vmcc-alert.is-safe {
+  background: #effcf6;
+  border: 1px solid #bfead3;
+  color: #0f5132;
+}
+
+.vmcc-alert-title {
+  font-weight: 800;
+  margin-bottom: 3px;
+}
+
+/* 비중 스택 바 */
+.vmcc-bar-box {
+  background: #fbfcfe;
+  border: 1px solid #e5ebf3;
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+.vmcc-bar-title {
+  font-size: 0.82rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  color: #191f28;
+}
+
+.vmcc-stack-track {
+  display: flex;
+  width: 100%;
+  height: 18px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #e9eff6;
+  margin-bottom: 9px;
+}
+
+.vmcc-stack-seg {
+  height: 100%;
+  transition: width 0.2s ease;
+}
+
+.vmcc-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #4e5968;
+}
+
+.vmcc-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+/* 상세 내역 표 */
+.vmcc-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e5ebf3;
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+.vmcc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.vmcc-table th,
+.vmcc-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid #eef2f7;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.vmcc-table th:first-child,
+.vmcc-table td:first-child {
+  text-align: left;
+}
+
+.vmcc-table thead th {
+  background: #f8fafc;
+  color: #4e5968;
+  font-weight: 700;
+}
+
+.vmcc-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.vmcc-table .is-total td {
+  background: #f2f7ff;
+  font-weight: 800;
+  color: #1b64da;
+}
+
+/* 체크리스트 */
+.vmcc-progress-bar {
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: #e6edf7;
+  overflow: hidden;
+  margin: 8px 0 14px;
+}
+
+.vmcc-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #1b64da 0%, #22c55e 100%);
+  transition: width 0.2s ease;
+}
+
+.vmcc-check-group {
+  margin-bottom: 14px;
+}
+
+.vmcc-check-stage {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #1b64da;
+  margin: 0 0 8px;
+}
+
+.vmcc-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #e5ebf3;
+  border-radius: 12px;
+  background: #ffffff;
+  margin-bottom: 7px;
+  cursor: pointer;
+}
+
+.vmcc-check-item.is-done {
+  background: #f3fbf6;
+  border-color: #bfead3;
+}
+
+.vmcc-check-item input {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  accent-color: #0b7a4b;
+  flex-shrink: 0;
+}
+
+.vmcc-check-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #191f28;
+}
+
+.vmcc-check-item.is-done .vmcc-check-title {
+  text-decoration: line-through;
+  color: #5d6a78;
+}
+
+.vmcc-check-tip {
+  font-size: 0.74rem;
+  color: #6b7684;
+  margin-top: 2px;
+}
+
+/* 액션 바 & 푸터 */
+.vmcc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.vmcc-btn-primary {
+  appearance: none;
+  border: 0;
+  background: #1b64da;
+  color: #ffffff;
+  border-radius: 11px;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vmcc-btn-primary:hover {
+  background: #1452b8;
+}
+
+.vmcc-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border: 1px solid #d4deec;
+  background: #ffffff;
+  color: #333d4b;
+  border-radius: 11px;
+  padding: 9px 13px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vmcc-btn-ghost:hover {
+  background: #f4f7fb;
+  color: #1b64da;
+}
+
+.vmcc-toast {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0b7a4b;
+}
+
+.vmcc-disclaimer {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+  padding: 13px 16px;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: #6b7684;
+}
+
+@media (max-width: 880px) {
+  .vmcc-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .vmcc-hero {
+    padding: 18px 16px 16px;
+  }
+  .vmcc-hero-title {
+    font-size: 1.18rem;
+  }
+  .vmcc-tabs {
+    gap: 5px;
+    padding: 5px;
+  }
+  .vmcc-tab-btn {
+    padding: 9px 6px;
+    font-size: 0.77rem;
+  }
+  .vmcc-card {
+    padding: 15px 14px;
+  }
+  .vmcc-kpi-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vmcc-toggle-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

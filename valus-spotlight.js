@@ -35,6 +35,7 @@
   }
 
   var QUICK_TOOLS = [
+    { id: 'moving-cost-checklist', title: '2026 집 살 때·이사 숨은 부대비용 1초 총계산기 & D-60 체크리스트', sub: '취득세·중개복비·등기·포장이사·구축 올수리 vs 신축 비교 · 16단계 체크', href: './moving-cost-checklist.html', kw: '이사 부대비용 취득세 복비 중개수수료 등기 법무사 올수리 인테리어 포장이사 입주청소 잔금 체크리스트' },
     { id: 'dividend-planner', title: '2026 배당 월세 계산기 · 12개월 캘린더 & DRIP 눈덩이', sub: '목표 월배당 50~300만 원금 역산 · 2천만 종합과세 경보 · 12개월 배당 달력', href: './dividend-planner.html', kw: '배당 월배당 배당금 캘린더 달력 drip 재투자 눈덩이 2천만 종합과세 월세 현금흐름' },
     { id: 'property-gift-tax', title: '2026 부동산 보유세(재산세·종부세) & 가족 증여세 계산기', sub: '단독 vs 부부 공동명의 유불리 · 배우자 6억·자녀 5천·혼인공제 1.5억', href: './property-gift-tax.html', kw: '보유세 재산세 종부세 종합부동산세 증여세 공동명의 단독명의 배우자 6억 자녀 5천 혼인 출산 공제' },
     { id: 'jeonse-safety', title: '전세 안전진단 · HUG 126% 보증보험 & 전월세 전환율 판정기', sub: '깡통전세 위험도 · 보증금 인하 반전세 협상안 · 필수 특약 복사', href: './jeonse-safety.html', kw: '전세 깡통전세 전세사기 hug 126 보증보험 반환보증 전월세 전환율 반전세 근저당 특약' },

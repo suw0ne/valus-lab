@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; script-src 'self'; connect-src 'self';" />
+  <title>2026 집 살 때·이사 숨은 부대비용 1초 총계산기 &amp; D-60 체크리스트 | VALUS LAB</title>
+  <meta name="description" content="전국 43,973개 아파트 실거래가 연동으로 취득세·중개복비·등기비용·포장이사·구축 올수리 인테리어·입주청소·가전까지 집값 외 숨은 부대비용 총액과 구축 올수리 vs 신축 실질 총비용, D-60~잔금 체크리스트를 1초 만에 계산합니다." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="./valus-moving-cost-checklist.css?v=1100" />
+  <link rel="stylesheet" href="./valus-next-journey.css?v=1100" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f6f8fa;
+      color: #191f28;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .vmcc-page-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 52px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+    }
+    .vmcc-page-bar-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+    .vmcc-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #191f28;
+      font-weight: 800;
+      font-size: 0.94rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .vmcc-brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: #080e1d;
+      color: #dfc173;
+      font-weight: 900;
+      font-size: 0.82rem;
+    }
+    .vmcc-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      min-width: 0;
+    }
+    .vmcc-nav-links::-webkit-scrollbar {
+      display: none;
+    }
+    .vmcc-nav-link {
+      text-decoration: none;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: #4e5968;
+      padding: 6px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .vmcc-nav-link:hover {
+      background: #eef4ff;
+      color: #1b64da;
+    }
+    .vmcc-page-main {
+      max-width: 1180px;
+      margin: 16px auto 44px;
+      padding: 0 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="vmcc-page-bar">
+    <div class="vmcc-page-bar-inner">
+      <a class="vmcc-brand" href="./">
+        <span class="vmcc-brand-mark">V</span>
+        <span>VALUS LAB</span>
+      </a>
+      <nav class="vmcc-nav-links" aria-label="핵심 이동">
+        <a class="vmcc-nav-link" href="./">홈</a>
+        <a class="vmcc-nav-link" href="./nationwide-trades.html">전국 실거래</a>
+        <a class="vmcc-nav-link" href="./tradeup-vs-rent.html">매수·갈아타기</a>
+        <a class="vmcc-nav-link" href="./jeonse-safety.html">전세 안전진단</a>
+        <a class="vmcc-nav-link" href="./property-gift-tax.html">보유세·증여세</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="vmcc-page-main">
+    <div id="valusMovingCostApp"></div>
+  </main>
+
+  <script src="./valus-moving-cost-checklist.js?v=1100" defer></script>
+  <script src="./valus-next-journey.js?v=1100" defer></script>
+</body>
+</html>

@@ -459,3 +459,45 @@
   .vas-detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .vas-hide-sm { display: none; }
 }
+
+
+/* VALUS LAB v110.0 — 토스증권 /screener 자연어 전략 프리셋 바 */
+.vas-preset-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-bottom: 10px;
+  padding: 2px 0;
+}
+.vas-preset-bar::-webkit-scrollbar { display: none; }
+.vas-preset-lbl {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #6b7684;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-right: 2px;
+}
+.vas-pr-btn {
+  appearance: none;
+  border: 1px solid #dbe2ea;
+  background: #ffffff;
+  color: #334155;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 130ms ease, border-color 130ms ease, color 130ms ease;
+}
+.vas-pr-btn:hover { border-color: #93c5fd; color: #1b64da; }
+.vas-pr-btn.is-on {
+  background: #eff6ff;
+  border-color: #3182f6;
+  color: #1b64da;
+}

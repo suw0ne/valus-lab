@@ -148,13 +148,22 @@
         { stepId: 'portfolio', title: '🌅 은퇴·FIRE 100세 현금흐름', sub: '월배당 포트폴리오 + 국민연금 + 주택연금으로 100세 노후 현금흐름 시뮬레이션', href: './retire-cashflow.html', cta: '100세 시뮬 →' },
         { stepId: 'portfolio', title: '🧾 2026 연봉·금융소득 2천만 진단', sub: '내 연봉 실수령액과 배당 합산 종합과세·건보료 피부양자 경보 확인', href: './salary-tax.html', cta: '종합과세 진단 →' }
       ]
+    },
+    'moving-cost-checklist.html': {
+      stepId: 'budget',
+      next: [
+        { stepId: 'budget', title: '🧭 내 돈으로 살 수 있는 집', sub: '부대비용까지 뺀 진짜 보유 현금으로 살 수 있는 전국 4.4만 단지 역탐색', href: './budget-finder.html', cta: '안전권 단지 →' },
+        { stepId: 'budget', title: '🛡️ 전세 안전진단 · HUG 126%', sub: '전세 이사라면 계약 전 깡통전세·보증보험·반전세 적정성 1초 판정', href: './jeonse-safety.html', cta: '전세 진단 →' },
+        { stepId: 'portfolio', title: '🏛️ 2026 보유세 · 가족 증여세', sub: '입주 후 매년 내야 할 재산세·종부세(단독 vs 부부 공동명의)까지 미리 계산', href: './property-gift-tax.html', cta: '보유세 계산 →' }
+      ]
     }
   };
 
   var ALL_TOOLS_GROUPS = [
     {
-      label: '🏠 부동산 · 내 집 마련 · 전세·세금 (7종)',
+      label: '🏠 부동산 · 내 집 마련 · 전세·이사·세금 (8종)',
       items: [
+        { key: 'moving-cost-checklist.html', stepId: 'budget', title: '🚚 집 살 때·이사 숨은 부대비용', sub: '취득세·복비·올수리·D-60 체크리스트', href: './moving-cost-checklist.html' },
         { key: 'property-gift-tax.html', stepId: 'portfolio', title: '🏛️ 2026 보유세 · 가족 증여세', sub: '재산세·종부세 공동명의 · 증여공제', href: './property-gift-tax.html' },
         { key: 'jeonse-safety.html', stepId: 'budget', title: '🛡️ 전세 안전진단 · HUG 126%', sub: '깡통전세·보증보험·반전세 전환율', href: './jeonse-safety.html' },
         { key: 'budget-finder.html', stepId: 'budget', title: '🧭 내 돈으로 살 수 있는 집', sub: '현금·연봉·DSR 4.4만 역탐색', href: './budget-finder.html' },
@@ -244,7 +253,7 @@
       '<div class="vnj-head">' +
         '<h3 class="vnj-title">👉 다음으로 많이 이어보는 VALUS 도구</h3>' +
         '<div class="vnj-head-r">' +
-          '<button type="button" class="vnj-all-btn" id="vnj-open-sheet-btn">☰ 전체 19종 보기</button>' +
+          '<button type="button" class="vnj-all-btn" id="vnj-open-sheet-btn">☰ 전체 20종 보기</button>' +
           '<div class="vnj-prog">' +
             '<span>내 5단계 코스 ' + doneCnt + '/5 (' + pct + '%)</span>' +
             '<span class="vnj-bar" aria-hidden="true"><span class="vnj-bar-fill" style="width:' + pct + '%;"></span></span>' +
@@ -279,7 +288,7 @@
     bd.className = 'vnj-backdrop';
     bd.setAttribute('role', 'dialog');
     bd.setAttribute('aria-modal', 'true');
-    bd.setAttribute('aria-label', 'VALUS LAB 전체 19종 도구 빠른 이동');
+    bd.setAttribute('aria-label', 'VALUS LAB 전체 20종 도구 빠른 이동');
 
     var groupsHtml = ALL_TOOLS_GROUPS.map(function (g) {
       return '<div class="vnj-sheet-grp">' +
@@ -301,7 +310,7 @@
     bd.innerHTML =
       '<div class="vnj-sheet">' +
         '<div class="vnj-sheet-hd">' +
-          '<h3 class="vnj-sheet-title">VALUS LAB 전체 19종 의사결정 허브</h3>' +
+          '<h3 class="vnj-sheet-title">VALUS LAB 전체 20종 의사결정 허브</h3>' +
           '<button type="button" class="vnj-sheet-close" id="vnj-close-sheet-btn" aria-label="닫기">×</button>' +
         '</div>' +
         groupsHtml +
@@ -407,7 +416,7 @@
         var act = (t.key === pageKey) ? ' is-active' : '';
         return '<a class="vnj-mtab' + act + '" href="' + t.href + '"><span class="vnj-mtab-ico">' + t.ico + '</span><span>' + t.lbl + '</span></a>';
       }).join('') +
-      '<button type="button" class="vnj-mtab" id="vnj-mnav-all-btn"><span class="vnj-mtab-ico">☰</span><span>전체 19종</span></button>';
+      '<button type="button" class="vnj-mtab" id="vnj-mnav-all-btn"><span class="vnj-mtab-ico">☰</span><span>전체 20종</span></button>';
     document.body.appendChild(nav);
     var mAll = document.getElementById('vnj-mnav-all-btn');
     if (mAll) {
