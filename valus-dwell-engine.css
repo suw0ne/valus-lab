@@ -1,0 +1,326 @@
+/* ==========================================================================
+   VALUS LAB v93.0 — 체류시간 극대화 엔진 (.vde-*)
+   - 10초 밸런스 투표 5문항 슬라이드 + 자이가르닉 5단계 내 자산 준비도 프로그레스 바
+   ========================================================================== */
+.vde-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 14px;
+  margin: 2px 0;
+  font-family: inherit;
+  color: #191f28;
+  box-sizing: border-box;
+}
+.vde-grid *, .vde-grid *::before, .vde-grid *::after { box-sizing: border-box; }
+
+.vde-card {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  border-radius: 22px;
+  padding: 18px 18px 16px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.vde-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.vde-head-l {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.vde-kicker {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #1d4ed8;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.vde-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  color: #111827;
+}
+.vde-pager {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.vde-pg-btn {
+  appearance: none;
+  border: 1px solid #e5e8eb;
+  background: #f8fafc;
+  color: #333d4b;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.vde-pg-btn:hover { background: #eef2f6; }
+.vde-pg-cnt {
+  font-size: 0.73rem;
+  font-weight: 800;
+  color: #6b7684;
+  font-variant-numeric: tabular-nums;
+}
+
+.vde-q-box {
+  background: #f8fafc;
+  border: 1px solid #eef0f3;
+  border-radius: 15px;
+  padding: 13px 14px;
+}
+.vde-q-cat {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #4f46e5;
+  margin-bottom: 4px;
+}
+.vde-q-text {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 900;
+  color: #111827;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+.vde-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.vde-opt {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  text-align: left;
+  appearance: none;
+  border: 1.5px solid #e5e8eb;
+  background: #ffffff;
+  border-radius: 13px;
+  padding: 11px 13px;
+  cursor: pointer;
+  font-family: inherit;
+  color: #191f28;
+  transition: border-color 0.14s ease, transform 0.12s ease;
+}
+.vde-opt:hover { border-color: #93c5fd; transform: translateY(-1px); }
+.vde-opt.is-picked { border-color: #3182f6; background: #f8fbff; }
+.vde-opt-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(49, 130, 246, 0.11);
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.vde-opt.is-picked .vde-opt-bar { background: rgba(49, 130, 246, 0.2); }
+.vde-opt-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.vde-opt-lbl {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #191f28;
+  line-height: 1.35;
+}
+.vde-opt-pct {
+  font-size: 0.84rem;
+  font-weight: 900;
+  color: #1d4ed8;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.vde-insight {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  line-height: 1.48;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.vde-insight-acts {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.vde-cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 11px;
+  border-radius: 9px;
+  background: #3182f6;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+.vde-cta-link:hover { background: #1b64da; }
+.vde-next-btn {
+  appearance: none;
+  border: 1px solid #93c5fd;
+  background: #ffffff;
+  color: #1d4ed8;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 6px 11px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.vde-next-btn:hover { background: #dbeafe; }
+
+/* 우측 카드: 자이가르닉 5단계 내 자산 의사결정 여정 */
+.vde-prog-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.vde-prog-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #333d4b;
+}
+.vde-prog-pct {
+  color: #1d4ed8;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.vde-prog-track {
+  width: 100%;
+  height: 9px;
+  border-radius: 999px;
+  background: #eef0f3;
+  overflow: hidden;
+}
+.vde-prog-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #3182f6 0%, #10b981 100%);
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vde-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.vde-step {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  border: 1px solid #eef0f3;
+  background: #f9fafb;
+  text-decoration: none;
+  color: #191f28;
+  transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.12s ease;
+}
+.vde-step:hover {
+  background: #ffffff;
+  border-color: #93c5fd;
+  transform: translateX(2px);
+}
+.vde-step.is-done {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+}
+.vde-step-l {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.vde-step-chk {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 900;
+  flex-shrink: 0;
+  background: #e5e8eb;
+  color: #4e5968;
+}
+.vde-step.is-done .vde-step-chk {
+  background: #10b981;
+  color: #ffffff;
+}
+.vde-step-nm {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #111827;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vde-step-sub {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #6b7684;
+}
+.vde-step-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #3182f6;
+  background: #eff6ff;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.vde-step.is-done .vde-step-badge {
+  color: #047857;
+  background: #d1fae5;
+}
+
+.vde-foot-note {
+  font-size: 0.69rem;
+  color: #8b95a1;
+  line-height: 1.4;
+}
+
+@media (max-width: 860px) {
+  .vde-grid { grid-template-columns: 1fr; }
+  .vde-card { padding: 15px 14px; border-radius: 18px; }
+}

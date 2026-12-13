@@ -501,6 +501,8 @@
         '</section>' +
       '</div>' +
 
+      '<div id="valus-dwell-mount" aria-label="10초 경제 밸런스 투표 및 5단계 내 자산 의사결정 여정"></div>' +
+
       '<div class="vtoss-bottom-bento">' +
         '<section class="vtoss-panel" aria-label="오늘의 경제 리서치 브리핑">' +
           '<div class="vtoss-panel-head">' +
@@ -529,6 +531,10 @@
     var tgMount = host.querySelector('#valus-temp-gauges-mount');
     if (tgMount && window.ValusTempGauges && typeof window.ValusTempGauges.mount === 'function') {
       window.ValusTempGauges.mount(tgMount);
+    }
+    var dwMount = host.querySelector('#valus-dwell-mount');
+    if (dwMount && window.ValusDwellEngine && typeof window.ValusDwellEngine.mount === 'function') {
+      window.ValusDwellEngine.mount(dwMount);
     }
 
     var searchInp = host.querySelector('#vtoss-home-search');
