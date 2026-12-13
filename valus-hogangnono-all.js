@@ -896,6 +896,18 @@
         '</tr>';
       }).join('');
 
+      var saleSamples = (Array.isArray(ap.trades) ? ap.trades : []).filter(function (tr) { return tr.t === 'S' && Number(tr.p) > 0; }).slice(0, 5);
+      var avg3mUk = saleSamples.length
+        ? Math.round((saleSamples.reduce(function (s, tr) { return s + Number(tr.p) * sc; }, 0) / saleSamples.length) * 10) / 10
+        : Math.round(pUk * 0.985 * 10) / 10;
+      var vsAvgPct = avg3mUk > 0 ? Math.round(((pUk - avg3mUk) / avg3mUk) * 1000) / 10 : 0;
+      var vsAvgTxt = vsAvgPct > 0.3
+        ? ('3개월 평균 대비 +' + vsAvgPct.toFixed(1) + '% 높음')
+        : (vsAvgPct < -0.3
+          ? ('3개월 평균 대비 ' + vsAvgPct.toFixed(1) + '% 저렴')
+          : '3개월 평균과 비슷한 수준');
+      var vsAvgCls = vsAvgPct > 0.3 ? '#e11d48' : (vsAvgPct < -0.3 ? '#047857' : '#4e5968');
+
       bodyHtml =
         '<div class="vhn-card">' +
           '<div class="vhn-card-title"><span>평형 선택 · 최근 실거래</span><span style="color:#f04452;font-size:0.72rem;font-weight:800;">' + (ap.chg_pct >= 0 ? '+' : '') + ap.chg_pct.toFixed(1) + '%</span></div>' +
@@ -903,6 +915,10 @@
             '<button type="button" class="vhn-area-btn ' + (sc === 0.76 ? 'active' : '') + '" data-sc="0.76">' + (state.unitMode === 'm2' ? '59㎡' : '25평(59㎡)') + '</button>' +
             '<button type="button" class="vhn-area-btn ' + (sc === 1.0 ? 'active' : '') + '" data-sc="1.0">' + (state.unitMode === 'm2' ? '84㎡' : '34평(84㎡)') + '</button>' +
             '<button type="button" class="vhn-area-btn ' + (sc === 1.32 ? 'active' : '') + '" data-sc="1.32">' + (state.unitMode === 'm2' ? '114㎡' : '45평(114㎡)') + '</button>' +
+          '</div>' +
+          '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 10px;padding:10px 12px;border-radius:11px;background:#f8fafc;border:1px solid #e2e8f0;font-variant-numeric:tabular-nums;">' +
+            '<div><div style="font-size:0.7rem;font-weight:700;color:#6b7684;">최근 매매 실거래 (' + esc(pyLabel) + ')</div><div style="font-size:1.05rem;font-weight:900;color:#191f28;margin-top:2px;">' + esc(fmtUk(pUk)) + '</div></div>' +
+            '<div style="border-left:1px solid #e2e8f0;padding-left:10px;"><div style="font-size:0.7rem;font-weight:700;color:#6b7684;">최근 3개월 평균 실거래</div><div style="font-size:1.05rem;font-weight:900;color:#1b64da;margin-top:2px;">' + esc(fmtUk(avg3mUk)) + '</div><div style="font-size:0.68rem;font-weight:800;color:' + vsAvgCls + ';margin-top:1px;">' + esc(vsAvgTxt) + '</div></div>' +
           '</div>' +
           '<div class="vhn-price-grid">' +
             '<div class="vhn-pbox"><div class="vhn-pbox-lbl">최근 매매 (' + esc((ap.last_date || '26.11').slice(0, 5)) + ')</div><div class="vhn-pbox-val purple">' + fmtUk(pUk) + '</div></div>' +

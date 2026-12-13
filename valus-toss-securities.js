@@ -406,6 +406,7 @@
     us10y: 4.92,
     fedFunds: 3.88,
     selected: null,
+    compareId: null, // v108.0 구글 파이낸스식 % 정규화 비교 종목 ID
     detailTab: 'info', // 'info' | 'sim' | 'links'
     period: '3M',
     simMan: 1000, // 투자금(만 원)
@@ -532,6 +533,46 @@
       '<polyline fill="none" stroke="' + stroke + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="' + linePts + '"/>' +
       '<circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="5" fill="' + stroke + '" stroke="#ffffff" stroke-width="2"/>' +
     '</svg>';
+  }
+
+  function buildCompareChartSvg(baseA, cmpA, period) {
+    var s1 = (baseA && baseA.series && (baseA.series[period] || baseA.series['3M'])) || [];
+    var s2 = (cmpA && cmpA.series && (cmpA.series[period] || cmpA.series['3M'])) || [];
+    if (s1.length < 2 || s2.length < 2) return buildDetailChartSvg(s1, baseA.chgPct >= 0);
+    var p1 = s1.map(function (v) { return ((v / Math.max(0.0001, s1[0])) - 1) * 100; });
+    var p2 = s2.map(function (v) { return ((v / Math.max(0.0001, s2[0])) - 1) * 100; });
+    var all = p1.concat(p2, [0]);
+    var min = Math.min.apply(null, all);
+    var max = Math.max.apply(null, all);
+    var span = Math.max(1, max - min);
+    var w = 560, h = 136;
+    function toY(v) { return 114 - ((v - min) / span) * 90; }
+    function toPts(arr) {
+      return arr.map(function (v, i) {
+        var x = 16 + (i / (arr.length - 1)) * (w - 32);
+        return [x, toY(v)];
+      });
+    }
+    var c1 = toPts(p1);
+    var c2 = toPts(p2);
+    var y0 = toY(0).toFixed(1);
+    var l1 = c1.map(function (c) { return c[0].toFixed(1) + ',' + c[1].toFixed(1); }).join(' ');
+    var l2 = c2.map(function (c) { return c[0].toFixed(1) + ',' + c[1].toFixed(1); }).join(' ');
+    var last1 = c1[c1.length - 1];
+    var last2 = c2[c2.length - 1];
+    return '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;height:130px;display:block;" aria-label="구글 파이낸스형 두 종목 수익률 정규화 비교 차트">' +
+      '<line x1="16" y1="' + y0 + '" x2="' + (w - 16) + '" y2="' + y0 + '" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>' +
+      '<text x="16" y="' + Math.max(12, Number(y0) - 4) + '" font-size="10" font-weight="700" fill="#64748b">0%</text>' +
+      '<polyline fill="none" stroke="#1b64da" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="' + l1 + '"/>' +
+      '<polyline fill="none" stroke="#7c3aed" stroke-width="2.6" stroke-dasharray="6 3" stroke-linecap="round" stroke-linejoin="round" points="' + l2 + '"/>' +
+      '<circle cx="' + last1[0].toFixed(1) + '" cy="' + last1[1].toFixed(1) + '" r="4.5" fill="#1b64da" stroke="#ffffff" stroke-width="2"/>' +
+      '<circle cx="' + last2[0].toFixed(1) + '" cy="' + last2[1].toFixed(1) + '" r="4.5" fill="#7c3aed" stroke="#ffffff" stroke-width="2"/>' +
+    '</svg>';
+  }
+
+  function calcSeriesRetPct(vals) {
+    if (!Array.isArray(vals) || vals.length < 2 || !vals[0]) return 0;
+    return ((vals[vals.length - 1] / vals[0]) - 1) * 100;
   }
 
   function renderBoard() {
@@ -763,6 +804,7 @@
 
   function openDetailModal(asset) {
     state.selected = asset;
+    state.compareId = null;
     state.detailTab = 'info';
     state.period = '3M';
     renderDetailModal();
@@ -813,16 +855,48 @@
         ? (' 1억 원을 넣으면 세후 월 약 ' + ((10000 * (a.divPct / 100) * 0.846) / 12).toFixed(1) + '만 원 ' + (a.isBond ? '이자' : '배당') + ' 흐름이 참고돼요.')
         : '';
       var peers = ASSETS.filter(function (x) { return x.cat === a.cat && x.id !== a.id; }).slice(0, 4);
+      var cmpAsset = state.compareId ? ASSETS.find(function (x) { return x.id === state.compareId && x.id !== a.id; }) : null;
+      var perRet = calcSeriesRetPct(series);
+      var perUp = perRet >= 0;
+      var perLbl = state.period === '1M' ? '1달' : (state.period === '3M' ? '3달' : '1년');
+      var cmpRet = cmpAsset ? calcSeriesRetPct((cmpAsset.series && (cmpAsset.series[state.period] || cmpAsset.series['3M'])) || []) : 0;
+
+      var compareTableHtml = cmpAsset
+        ? '<table class="vts-cmp-tbl" aria-label="두 종목 1px 헤어라인 비교표">' +
+            '<thead><tr><th>종목</th><th>현재가</th><th>' + perLbl + ' 추이</th><th>배당·금리</th><th>PER/기준</th></tr></thead>' +
+            '<tbody>' +
+              '<tr><td><span class="vts-cmp-dot is-a"></span><strong>' + esc(a.name) + '</strong></td><td>' + esc(formatAssetPrice(a)) + '</td><td class="' + (perUp ? 'up' : 'dn') + '">' + (perUp ? '+' : '') + perRet.toFixed(1) + '%</td><td>' + a.divPct.toFixed(2) + '%</td><td>' + esc(a.per) + '</td></tr>' +
+              '<tr><td><span class="vts-cmp-dot is-b"></span><strong>' + esc(cmpAsset.name) + '</strong></td><td>' + esc(formatAssetPrice(cmpAsset)) + '</td><td class="' + (cmpRet >= 0 ? 'up' : 'dn') + '">' + (cmpRet >= 0 ? '+' : '') + cmpRet.toFixed(1) + '%</td><td>' + cmpAsset.divPct.toFixed(2) + '%</td><td>' + esc(cmpAsset.per) + '</td></tr>' +
+            '</tbody>' +
+          '</table>'
+        : '';
 
       bodyHtml =
         '<div class="vts-chart-box">' +
-          buildDetailChartSvg(series, up) +
+          '<div class="vts-gf-head">' +
+            '<span class="vts-gf-ret ' + (perUp ? 'up' : 'dn') + '">' +
+              '<span class="vts-dir-dot ' + (perUp ? 'up' : 'dn') + '" aria-hidden="true">' + (perUp ? '↑' : '↓') + '</span>' +
+              '<span>' + perLbl + ' 기준 ' + (perUp ? '+' : '') + perRet.toFixed(1) + '%</span>' +
+            '</span>' +
+            '<div class="vts-gf-cmp-chips">' +
+              (cmpAsset
+                ? '<span class="vts-gf-tag is-a">' + esc(a.name) + '</span>' +
+                  '<button type="button" class="vts-gf-tag is-b" id="vts-cmp-clear">' + esc(cmpAsset.name) + ' ×</button>'
+                : (peers.length
+                  ? '<span class="vts-gf-lbl">겹쳐 비교:</span>' + peers.slice(0, 2).map(function (pr) {
+                      return '<button type="button" class="vts-gf-add" data-vts-cmp="' + esc(pr.id) + '">+ ' + esc(pr.name) + '</button>';
+                    }).join('')
+                  : '')) +
+            '</div>' +
+          '</div>' +
+          (cmpAsset ? buildCompareChartSvg(a, cmpAsset, state.period) : buildDetailChartSvg(series, perUp)) +
           '<div class="vts-period-row">' +
             ['1M', '3M', '1Y'].map(function (p) {
               var lbl = p === '1M' ? '1달' : (p === '3M' ? '3달' : '1년');
               return '<button type="button" class="vts-period-btn' + (state.period === p ? ' active' : '') + '" data-vts-per="' + p + '">' + lbl + '</button>';
             }).join('') +
           '</div>' +
+          compareTableHtml +
           '<div class="vts-52w-bar">' +
             '<div style="display:flex;justify-content:space-between;font-weight:800;color:#333d4b;"><span>52주 가격 위치</span><span style="color:#2563eb;">하단 대비 ' + pos52 + '% 구간</span></div>' +
             '<div class="vts-52w-track"><span class="vts-52w-dot" style="left:' + pos52 + '%;"></span></div>' +
@@ -841,13 +915,15 @@
           '<div class="vts-m-card"><div class="vts-m-k">' + (a.isBond ? '만기 구간' : '배당수익률 (연)') + '</div><div class="vts-m-v">' + esc(a.isBond ? a.maturity : (a.divPct.toFixed(2) + '%')) + '</div><div class="vts-m-help">' + m4Help + '</div></div>' +
         '</div>' +
 
-        '<div class="vts-plain-box">' +
-          '<h4>💡 초보자도 10초 만에 이해하는 핵심 구조</h4>' +
-          '<ul>' + a.whatItDoes.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
-        '</div>' +
-        '<div class="vts-plain-box">' +
-          '<h4>⚠️ 투자 전 반드시 체크할 리스크</h4>' +
-          '<ul>' + a.risks.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+        '<div class="vts-procon-grid">' +
+          '<div class="vts-plain-box is-pro">' +
+            '<h4>💡 핵심 구조 · 강점 포인트</h4>' +
+            '<ul>' + a.whatItDoes.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+          '</div>' +
+          '<div class="vts-plain-box is-con">' +
+            '<h4>⚠️ 반드시 체크할 리스크</h4>' +
+            '<ul>' + a.risks.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+          '</div>' +
         '</div>' +
         (peers.length
           ? '<div class="vts-plain-box">' +
@@ -934,6 +1010,13 @@
     bd.querySelectorAll('[data-vts-per]').forEach(function (b) {
       b.onclick = function () { state.period = b.getAttribute('data-vts-per'); renderDetailModal(); };
     });
+    bd.querySelectorAll('[data-vts-cmp]').forEach(function (cb) {
+      cb.onclick = function () { state.compareId = cb.getAttribute('data-vts-cmp'); renderDetailModal(); };
+    });
+    var cmpClr = document.getElementById('vts-cmp-clear');
+    if (cmpClr) {
+      cmpClr.onclick = function () { state.compareId = null; renderDetailModal(); };
+    }
     bd.querySelectorAll('[data-vts-peer]').forEach(function (b) {
       b.onclick = function () {
         var found = ASSETS.find(function (x) { return x.id === b.getAttribute('data-vts-peer'); });

@@ -581,3 +581,123 @@
   .vsv-bar { display: flex; width: 100%; box-sizing: border-box; }
   .vsv-btn { padding: 8px 12px; font-size: 0.78rem; }
 }
+
+
+/* ==========================================================================
+   VALUS LAB v108.0 — 구글 파이낸스 % 비교차트 · 원형 방향배지 · m.stock 모바일 58px 행
+   ========================================================================== */
+.vts-gf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.vts-gf-ret {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.vts-gf-ret.up { color: #e11d48; }
+.vts-gf-ret.dn { color: #2563eb; }
+.vts-dir-dot {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: 0.72rem;
+  font-weight: 900;
+  line-height: 1;
+}
+.vts-dir-dot.up { background: #ffe4e6; color: #e11d48; }
+.vts-dir-dot.dn { background: #dbeafe; color: #2563eb; }
+
+.vts-gf-cmp-chips {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.vts-gf-lbl { font-size: 0.72rem; font-weight: 700; color: #6b7684; }
+.vts-gf-add {
+  appearance: none;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #334155;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.vts-gf-add:hover { border-color: #7c3aed; color: #6d28d9; background: #f5f3ff; }
+.vts-gf-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  border: 1px solid transparent;
+}
+.vts-gf-tag.is-a { background: #eff6ff; border-color: #93c5fd; color: #1b64da; }
+.vts-gf-tag.is-b { background: #f5f3ff; border-color: #c4b5fd; color: #6d28d9; cursor: pointer; }
+
+.vts-cmp-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+}
+.vts-cmp-tbl th {
+  text-align: left;
+  padding: 6px 6px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #6b7684;
+  font-weight: 700;
+}
+.vts-cmp-tbl td {
+  padding: 7px 6px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #191f28;
+  font-weight: 700;
+}
+.vts-cmp-tbl td.up { color: #e11d48; font-weight: 800; }
+.vts-cmp-tbl td.dn { color: #2563eb; font-weight: 800; }
+.vts-cmp-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+.vts-cmp-dot.is-a { background: #1b64da; }
+.vts-cmp-dot.is-b { background: #7c3aed; }
+
+.vts-procon-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.vts-procon-grid .vts-plain-box { margin-bottom: 0; }
+.vts-plain-box.is-pro { border-left: 3px solid #10b981; }
+.vts-plain-box.is-con { border-left: 3px solid #f59e0b; }
+
+@media (max-width: 640px) {
+  .vts-procon-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  /* m.stock.naver.com 모바일 58px 적응형 랭킹 행: 좁은 화면에서 스파크라인 생략으로 가독성 확보 */
+  .vts-row .vts-spark { display: none; }
+  .vts-row { min-height: 58px; padding: 10px 6px; }
+}
