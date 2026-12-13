@@ -35,6 +35,7 @@
   }
 
   var QUICK_TOOLS = [
+    { id: 'loan-refinance', title: '대출 갈아타기(대환) 손익분기 & 중도상환 시뮬레이터', sub: '주담대·전세·신용 대환 본전 개월 · 상환방식 3종 총이자 비교', href: './loan-refinance.html', kw: '대환 대출 갈아타기 중도상환 수수료 원리금균등 원금균등 주담대 이자 절감' },
     { id: 'easy-glossary', title: '쉬운 금융·부동산 10초 용어사전 24선 & OX 퀴즈', sub: '스트레스 DSR·전세가율·ISA·미10년금리 초보자 1줄 번역', href: './easy-glossary.html', kw: '용어 사전 초보 쉬운 퀴즈 ox dsr ltv 전세가율 m2 김프 72법칙 공부' },
     { id: 'tax-shield-sim', title: '절세 계좌 ISA·연금저축·IRP 10년 복리 시뮬레이터', sub: '연말정산 환급 최대화 순서 · 일반 계좌 대비 10년 격차', href: './tax-shield-sim.html', kw: 'isa 연금저축 irp 절세 세액공제 연말정산 환급 비과세 서민형 복리 15.4' },
     { id: 'watchlist-briefing', title: '내 관심 단지·종목 10초 데일리 브리핑 & 알림', sub: '찜한 아파트 목표가 도달 · 환율/금리 알림 · 10초 요약 복사', href: './watchlist-briefing.html', kw: '관심 알림 브리핑 목표가 찜한 단지 종목 52주 모닝브리핑 변동 급락' },
@@ -341,7 +342,7 @@
       chips.push('<a class="vsp-rchip" href="./tradeup-vs-rent.html">🔄 매수·갈아타기</a>');
     }
 
-    chips.unshift('<button type="button" class="vsp-rchip" data-vsp-go="all-hub" style="background:#111827;border-color:#111827;color:#ffffff;">☰ 전체 13종</button>');
+    chips.unshift('<button type="button" class="vsp-rchip" data-vsp-go="all-hub" style="background:#111827;border-color:#111827;color:#ffffff;">☰ 전체 14종</button>');
 
     mountEl.innerHTML =
       '<div class="vsp-ribbon" aria-label="개인화 빠른 복귀 및 추천 코스">' +

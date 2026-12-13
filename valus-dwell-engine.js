@@ -92,7 +92,8 @@
     copied: false,
     votes: {},
     doneMap: {},
-    goal: { targetUk: 3, currentMan: 5000, monthlyMan: 150 }
+    goal: { targetUk: 3, currentMan: 5000, monthlyMan: 150 },
+    div: { targetMonMan: 50, yieldPct: 4.5, saveMonMan: 100 }
   };
 
   function esc(v) {
@@ -240,6 +241,57 @@
   }
 
   function renderLeftBody() {
+    if (state.mode === 'div') {
+      var dv = state.div;
+      var taxRate = 0.154;
+      var netYield = (dv.yieldPct / 100) * (1 - taxRate);
+      var reqMan = netYield > 0 ? Math.ceil((dv.targetMonMan * 12) / netYield) : 0;
+      var reqIsaMan = dv.yieldPct > 0 ? Math.ceil((dv.targetMonMan * 12) / ((dv.yieldPct / 100) * 0.95)) : 0;
+      var mToDiv = calcMonthsToTarget(state.goal.currentMan || 0, dv.saveMonMan, reqMan, Math.max(0.04, dv.yieldPct / 100));
+      var tiers = [
+        { y: 3.0, lbl: '예금·파킹 3%' },
+        { y: 4.5, lbl: '배당 ETF 4.5%' },
+        { y: 6.5, lbl: '고배당·리츠 6.5%' },
+        { y: 9.0, lbl: '커버드콜 9%' }
+      ];
+
+      return '<div class="vde-goal-box">' +
+        '<div class="vde-goal-targets" role="group" aria-label="목표 월 배당금 선택">' +
+          [30, 50, 100, 200].map(function (m) {
+            return '<button type="button" class="vde-gt-btn' + (dv.targetMonMan === m ? ' is-active' : '') + '" data-vde-dmon="' + m + '">월 ' + m + '만</button>';
+          }).join('') +
+        '</div>' +
+        '<div class="vde-goal-targets" role="group" aria-label="예상 배당률 선택">' +
+          tiers.map(function (t) {
+            return '<button type="button" class="vde-gt-btn' + (Math.abs(dv.yieldPct - t.y) < 0.05 ? ' is-active' : '') + '" data-vde-dy="' + t.y + '" style="font-size:0.71rem;">' + esc(t.lbl) + '</button>';
+          }).join('') +
+        '</div>' +
+        '<div class="vde-slider-row">' +
+          '<div class="vde-slider-hd"><span>매달 배당주 적립액</span><span class="vde-slider-val">월 ' + dv.saveMonMan.toLocaleString('ko-KR') + '만 원</span></div>' +
+          '<input type="range" class="vde-range" id="vde-dsave-rng" min="30" max="500" step="10" value="' + dv.saveMonMan + '" aria-label="매달 배당주 적립액" />' +
+        '</div>' +
+        '<div class="vde-goal-res">' +
+          '<div class="vde-gr-card is-fast">' +
+            '<span class="vde-gr-lbl">세후 월 ' + dv.targetMonMan + '만 필요 원금</span>' +
+            '<strong class="vde-gr-val">' + esc(fmtMan(reqMan)) + '</strong>' +
+            '<span class="vde-gr-sub">배당소득세 15.4% 반영</span>' +
+          '</div>' +
+          '<div class="vde-gr-card">' +
+            '<span class="vde-gr-lbl">ISA·연금 절세 시 필요액</span>' +
+            '<strong class="vde-gr-val">' + esc(fmtMan(reqIsaMan)) + '</strong>' +
+            '<span class="vde-gr-sub">달성 예상 ' + esc(fmtYm(mToDiv)) + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="vde-goal-diff">' +
+          '💡 일반 계좌 대신 <strong>ISA·연금 계좌</strong>를 활용하면 필요 원금을 약 <strong>' + esc(fmtMan(Math.max(0, reqMan - reqIsaMan))) + '</strong> 줄일 수 있어요. (단순 가정 시뮬레이션 · 수익 보장 아님)' +
+        '</div>' +
+        '<div class="vde-insight-acts">' +
+          '<a class="vde-cta-link" href="./tax-shield-sim.html">💰 ISA·연금 절세 계산 →</a>' +
+          '<button type="button" class="vde-next-btn" data-vde-act="kr">📈 1.6만 전종목 예상수익 ›</button>' +
+        '</div>' +
+      '</div>';
+    }
+
     if (state.mode === 'goal') {
       var g = state.goal;
       var targetMan = g.targetUk * 10000;
@@ -379,27 +431,30 @@
       '</a>';
     }).join('');
 
+    var kickerTxt = state.mode === 'poll' ? '10초 참여' : (state.mode === 'goal' ? '목표 역산' : '현금흐름');
+    var titleTxt = state.mode === 'poll' ? '밸런스 투표 · 내 돈 성향' : (state.mode === 'goal' ? '1억~10억 몇 년 걸릴까?' : '매달 배당금 얼마 필요할까?');
     var pagerHtml = state.mode === 'poll'
       ? ('<div class="vde-pager">' +
           '<button type="button" class="vde-pg-btn" id="vde-prev-q" aria-label="이전 질문">‹</button>' +
           '<span class="vde-pg-cnt">' + (state.pollIdx + 1) + ' / ' + POLLS.length + '</span>' +
           '<button type="button" class="vde-pg-btn" id="vde-next-q" aria-label="다음 질문">›</button>' +
         '</div>')
-      : '<span class="vde-pg-cnt">10초 복리 역산</span>';
+      : ('<span class="vde-pg-cnt">' + (state.mode === 'goal' ? '10초 복리 역산' : '세후 배당 역산') + '</span>');
 
     host.innerHTML =
-      '<div class="vde-grid" aria-label="경제 밸런스 투표, 목표자산 역산기 및 5단계 의사결정 여정">' +
+      '<div class="vde-grid" aria-label="경제 밸런스 투표, 목표자산·배당 역산기 및 5단계 의사결정 여정">' +
         '<section class="vde-card">' +
           '<div class="vde-head">' +
             '<div class="vde-head-l">' +
-              '<span class="vde-kicker">' + (state.mode === 'poll' ? '10초 참여' : '목표 역산') + '</span>' +
-              '<h3 class="vde-title">' + (state.mode === 'poll' ? '밸런스 투표 · 내 돈 성향' : '1억~10억 몇 년 걸릴까?') + '</h3>' +
+              '<span class="vde-kicker">' + kickerTxt + '</span>' +
+              '<h3 class="vde-title">' + titleTxt + '</h3>' +
             '</div>' +
             pagerHtml +
           '</div>' +
           '<div class="vde-mode-tabs" role="tablist">' +
-            '<button type="button" class="vde-mode-btn' + (state.mode === 'poll' ? ' is-active' : '') + '" data-vde-mode="poll">🔥 밸런스 투표 (성향)</button>' +
-            '<button type="button" class="vde-mode-btn' + (state.mode === 'goal' ? ' is-active' : '') + '" data-vde-mode="goal">⏱️ 1억~10억 카운트다운</button>' +
+            '<button type="button" class="vde-mode-btn' + (state.mode === 'poll' ? ' is-active' : '') + '" data-vde-mode="poll">🔥 성향 투표</button>' +
+            '<button type="button" class="vde-mode-btn' + (state.mode === 'goal' ? ' is-active' : '') + '" data-vde-mode="goal">⏱️ 1억~10억</button>' +
+            '<button type="button" class="vde-mode-btn' + (state.mode === 'div' ? ' is-active' : '') + '" data-vde-mode="div">💵 월 배당금</button>' +
           '</div>' +
           renderLeftBody() +
         '</section>' +
@@ -489,6 +544,25 @@
       monRng.oninput = function () {
         state.goal.monthlyMan = Number(monRng.value) || 150;
         saveGoal();
+        renderInto(host);
+      };
+    }
+    host.querySelectorAll('[data-vde-dmon]').forEach(function (btn) {
+      btn.onclick = function () {
+        state.div.targetMonMan = Number(btn.dataset.vdeDmon) || 50;
+        renderInto(host);
+      };
+    });
+    host.querySelectorAll('[data-vde-dy]').forEach(function (btn) {
+      btn.onclick = function () {
+        state.div.yieldPct = Number(btn.dataset.vdeDy) || 4.5;
+        renderInto(host);
+      };
+    });
+    var dSaveRng = host.querySelector('#vde-dsave-rng');
+    if (dSaveRng) {
+      dSaveRng.oninput = function () {
+        state.div.saveMonMan = Number(dSaveRng.value) || 100;
         renderInto(host);
       };
     }
