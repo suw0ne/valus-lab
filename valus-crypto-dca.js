@@ -9,11 +9,13 @@
   if (window.ValusCryptoDCA) return;
 
   var COINS = [
-    { sym: 'BTC', name: '비트코인', fallbackKrw: 62900000, basePct: 12 },
-    { sym: 'ETH', name: '이더리움', fallbackKrw: 3295000, basePct: 10 },
-    { sym: 'SOL', name: '솔라나', fallbackKrw: 184800, basePct: 14 },
-    { sym: 'XRP', name: '리플', fallbackKrw: 1895, basePct: 8 }
+    { sym: 'BTC', name: '비트코인', fallbackKrw: 62900000, basePct: 12, targets: [0.1, 0.5, 1] },
+    { sym: 'ETH', name: '이더리움', fallbackKrw: 3295000, basePct: 10, targets: [1, 3, 10] },
+    { sym: 'SOL', name: '솔라나', fallbackKrw: 184800, basePct: 14, targets: [10, 50, 100] },
+    { sym: 'XRP', name: '리플', fallbackKrw: 1895, basePct: 8, targets: [1000, 5000, 10000] }
   ];
+
+  var PORTFOLIO_KEY = 'valus_networth_portfolio_v1';
 
   var state = {
     sym: 'BTC',
@@ -21,7 +23,9 @@
     monthlyMan: 30,
     years: 3,
     annualPct: 12,
-    live: null
+    live: null,
+    targetIdx: 0,
+    portAdded: false
   };
 
   function esc(v) {
@@ -159,21 +163,83 @@
             '</div>' +
 
             '<div class="vcd-kimp-box">' + kimpMsg + '</div>' +
+            (function () {
+              // v122.0: 목표 코인 수량 도달 기간 1초 역산 바
+              var tArr = cur.meta.targets || [0.1, 0.5, 1];
+              var tIdx = Math.min(tArr.length - 1, Math.max(0, state.targetIdx || 0));
+              var tQty = tArr[tIdx];
+              var needKrw = Math.max(0, (tQty * cur.krw) - initKrw);
+              var goalResTxt = '';
+              if (needKrw <= 0) {
+                goalResTxt = '초기 진입금(' + fmtMan(state.initMan) + '원)만으로 목표 ' + tQty.toLocaleString('ko-KR') + ' ' + cur.meta.sym + ' 즉시 달성 가능!';
+              } else if (state.monthlyMan <= 0) {
+                goalResTxt = '추가 필요 금액 약 ' + fmtMan(Math.round(needKrw / 10000)) + '원 (월 적립금을 선택하면 기간이 계산됩니다)';
+              } else {
+                var months = Math.ceil(needKrw / (state.monthlyMan * 10000));
+                var yPart = Math.floor(months / 12);
+                var mPart = months % 12;
+                var durStr = (yPart > 0 ? (yPart + '년 ') : '') + (mPart > 0 ? (mPart + '개월') : (yPart > 0 ? '' : '1개월'));
+                goalResTxt = '현재가·월 ' + state.monthlyMan + '만 적립 기준 약 <strong>' + durStr.trim() + '</strong> 소요 (잔여 약 ' + fmtMan(Math.round(needKrw / 10000)) + '원)';
+              }
+              return '<div class="vcd-goal-bar" aria-label="목표 코인 수량 도달 기간 역산">' +
+                '<div class="vcd-goal-top">' +
+                  '<span class="vcd-goal-lbl">🎯 목표 수량 모으기</span>' +
+                  '<div class="vcd-goal-chips">' +
+                    tArr.map(function (tq, idx) {
+                      return '<button type="button" class="vcd-goal-chip' + (idx === tIdx ? ' is-on' : '') + '" data-vcd-tgt="' + idx + '">' + tq.toLocaleString('ko-KR') + ' ' + cur.meta.sym + '</button>';
+                    }).join('') +
+                  '</div>' +
+                '</div>' +
+                '<div class="vcd-goal-res">' + goalResTxt + '</div>' +
+              '</div>';
+            })() +
           '</div>' +
         '</div>' +
 
         '<div class="vcd-foot">' +
           '<div class="vcd-disc">※ 디지털자산은 가격 변동성이 매우 크며 원금 전액 손실 위험이 있습니다. 본 도구는 사용자 가정 기반 단순 계산기이며 특정 가상자산의 매수·매도 권유나 수익 보장이 아닙니다.</div>' +
-          '<button type="button" class="vcd-copy" id="vcd-copy-btn">시뮬레이션 복사</button>' +
+          '<div class="vcd-foot-acts">' +
+            '<button type="button" class="vcd-port-btn" id="vcd-add-port-btn">' + (state.portAdded ? '✓ 순자산에 담김' : '💼 내 순자산에 담기') + '</button>' +
+            '<button type="button" class="vcd-copy" id="vcd-copy-btn">시뮬레이션 복사</button>' +
+          '</div>' +
         '</div>' +
       '</section>';
 
     el.querySelectorAll('[data-vcd-sym]').forEach(function (b) {
       b.onclick = function () {
         var found = COINS.find(function (c) { return c.sym === b.dataset.vcdSym; });
-        if (found) { state.sym = found.sym; state.annualPct = found.basePct; render(el); }
+        if (found) { state.sym = found.sym; state.annualPct = found.basePct; state.targetIdx = 0; state.portAdded = false; render(el); }
       };
     });
+    el.querySelectorAll('[data-vcd-tgt]').forEach(function (tb) {
+      tb.onclick = function () { state.targetIdx = Number(tb.getAttribute('data-vcd-tgt')) || 0; render(el); };
+    });
+    var portBtn = el.querySelector('#vcd-add-port-btn');
+    if (portBtn) {
+      portBtn.onclick = function () {
+        try {
+          var raw = localStorage.getItem(PORTFOLIO_KEY);
+          var list = raw ? JSON.parse(raw) : [];
+          if (!Array.isArray(list)) list = [];
+          var valMan = Math.max(1, Math.round(state.initMan || 100));
+          list.unshift({
+            id: 'vnp_cry_' + Date.now().toString(36),
+            cat: 'crypto',
+            name: cur.meta.name + ' (' + cur.meta.sym + ')',
+            sub: '약 ' + qtyNow.toFixed(cur.krw > 1000000 ? 4 : 2) + ' ' + cur.meta.sym + ' (1클릭 연결)',
+            asset_key: cur.meta.sym,
+            qty: Number(qtyNow.toFixed(cur.krw > 1000000 ? 4 : 2)),
+            value_man: valMan,
+            cost_man: valMan,
+            rate_pct: 0
+          });
+          localStorage.setItem(PORTFOLIO_KEY, JSON.stringify(list));
+          state.portAdded = true;
+          render(el);
+          setTimeout(function () { state.portAdded = false; render(el); }, 2000);
+        } catch (e) {}
+      };
+    }
     el.querySelectorAll('[data-vcd-init]').forEach(function (b) {
       b.onclick = function () { state.initMan = Number(b.dataset.vcdInit) || 0; render(el); };
     });

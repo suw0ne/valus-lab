@@ -188,6 +188,14 @@
         { stepId: 'portfolio', title: '🩺 30초 월급·자산 건강검진', sub: '차량 월 총지출을 포함했을 때 내 저축률과 또래 순자산 상위 % 변화 진단', href: './money-checkup.html', cta: '30초 검진 →' },
         { stepId: 'budget', title: '🏦 2026 신생아특례·디딤돌·버팀목', sub: '차값 지출 전 내 집 마련 정책대출 자격과 순자산 한도 통과 여부를 먼저 확인', href: './policy-loan-fit.html', cta: '정책대출 판정 →' }
       ]
+    },
+    'severance-irp-tax.html': {
+      stepId: 'portfolio',
+      next: [
+        { stepId: 'portfolio', title: '🌅 은퇴·FIRE 100세 현금흐름', sub: '방금 계산한 IRP 퇴직연금과 국민연금·주택연금을 합쳐 100세 월 현금흐름 설계', href: './retire-cashflow.html', cta: '100세 현금흐름 →' },
+        { stepId: 'portfolio', title: '💰 ISA·연금·IRP 절세 복리', sub: '퇴직금 수령용 IRP 외에 추가 세액공제(연 900만)와 ISA 비과세 한도 최적화', href: './tax-shield-sim.html', cta: '절세 복리 계산 →' },
+        { stepId: 'portfolio', title: '🧾 2026 연봉 실수령 · 연말정산', sub: '이직·퇴직 연도의 근로소득·금융소득 2천만 원 건보료 영향까지 한 번에 점검', href: './salary-tax.html', cta: '연봉·세금 확인 →' }
+      ]
     }
   };
 
@@ -207,8 +215,9 @@
       ]
     },
     {
-      label: '💼 내 돈 · 월급 · 절세 · 배당 · 자녀 · 자동차 · 부채 · 은퇴 (11종)',
+      label: '💼 내 돈 · 월급 · 퇴직금 · 절세 · 배당 · 자녀 · 자동차 · 부채 · 은퇴 (12종)',
       items: [
+        { key: 'severance-irp-tax.html', stepId: 'portfolio', title: '💼 퇴직금 실수령 · IRP 30~40% 감면', sub: '일시금 vs 연금 절세 · DB vs DC 수익률', href: './severance-irp-tax.html' },
         { key: 'auto-lease-vs-buy.html', stepId: 'budget', title: '🚗 자동차 현금·할부·렌트·리스 TCO', sub: '5년 총비용 승부 · 사업자 절세 · DSR', href: './auto-lease-vs-buy.html' },
         { key: 'child-wealth-plan.html', stepId: 'portfolio', title: '👶 자녀 증여 1억+ · 부모급여·교육비', sub: '0·10·20세 비과세 복리 · 부모급여 역산', href: './child-wealth-plan.html' },
         { key: 'debt-diet-planner.html', stepId: 'budget', title: '✂️ 다중 부채 탈출 · DSR 회복', sub: '애벌랜치 vs 스노우볼 · 마통 정리', href: './debt-diet-planner.html' },
@@ -289,7 +298,7 @@
       '<div class="vnj-head">' +
         '<h3 class="vnj-title">👉 다음으로 많이 이어보는 VALUS 도구</h3>' +
         '<div class="vnj-head-r">' +
-          '<button type="button" class="vnj-all-btn" id="vnj-open-sheet-btn">☰ 전체 24종 보기</button>' +
+          '<button type="button" class="vnj-all-btn" id="vnj-open-sheet-btn">☰ 전체 25종 보기</button>' +
           '<div class="vnj-prog">' +
             '<span>내 5단계 코스 ' + doneCnt + '/5 (' + pct + '%)</span>' +
             '<span class="vnj-bar" aria-hidden="true"><span class="vnj-bar-fill" style="width:' + pct + '%;"></span></span>' +
@@ -324,7 +333,7 @@
     bd.className = 'vnj-backdrop';
     bd.setAttribute('role', 'dialog');
     bd.setAttribute('aria-modal', 'true');
-    bd.setAttribute('aria-label', 'VALUS LAB 전체 24종 도구 빠른 이동');
+    bd.setAttribute('aria-label', 'VALUS LAB 전체 25종 도구 빠른 이동');
 
     var groupsHtml = ALL_TOOLS_GROUPS.map(function (g) {
       return '<div class="vnj-sheet-grp">' +
@@ -346,7 +355,7 @@
     bd.innerHTML =
       '<div class="vnj-sheet">' +
         '<div class="vnj-sheet-hd">' +
-          '<h3 class="vnj-sheet-title">VALUS LAB 전체 24종 의사결정 허브</h3>' +
+          '<h3 class="vnj-sheet-title">VALUS LAB 전체 25종 의사결정 허브</h3>' +
           '<button type="button" class="vnj-sheet-close" id="vnj-close-sheet-btn" aria-label="닫기">×</button>' +
         '</div>' +
         groupsHtml +
@@ -452,7 +461,7 @@
         var act = (t.key === pageKey) ? ' is-active' : '';
         return '<a class="vnj-mtab' + act + '" href="' + t.href + '"><span class="vnj-mtab-ico">' + t.ico + '</span><span>' + t.lbl + '</span></a>';
       }).join('') +
-      '<button type="button" class="vnj-mtab" id="vnj-mnav-all-btn"><span class="vnj-mtab-ico">☰</span><span>전체 24종</span></button>';
+      '<button type="button" class="vnj-mtab" id="vnj-mnav-all-btn"><span class="vnj-mtab-ico">☰</span><span>전체 25종</span></button>';
     document.body.appendChild(nav);
     var mAll = document.getElementById('vnj-mnav-all-btn');
     if (mAll) {

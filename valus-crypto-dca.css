@@ -169,3 +169,73 @@
   .vcd-wrap { padding: 14px; border-radius: 16px; }
   .vcd-kpis, .vcd-scs { grid-template-columns: 1fr; }
 }
+
+/* VALUS LAB v122.0 — 목표 코인 수량 도달 기간 역산 바 + 내 순자산 1클릭 담기 */
+.vcd-goal-bar {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e5e8eb;
+}
+.vcd-goal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.vcd-goal-lbl {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #191f28;
+}
+.vcd-goal-chips {
+  display: inline-flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.vcd-goal-chip {
+  appearance: none;
+  border: 1px solid #d5dbe3;
+  background: #ffffff;
+  color: #4e5968;
+  border-radius: 8px;
+  padding: 3px 8px;
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.vcd-goal-chip.is-on {
+  background: #191f28;
+  border-color: #191f28;
+  color: #ffffff;
+}
+.vcd-goal-res {
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: #333d4b;
+  font-variant-numeric: tabular-nums;
+}
+.vcd-goal-res strong { color: #b45309; font-weight: 900; }
+.vcd-foot-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.vcd-port-btn {
+  height: 35px;
+  padding: 0 12px;
+  border: 1px solid #bfdbfe;
+  border-radius: 9px;
+  background: #eff6ff;
+  color: #1b64da;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.vcd-port-btn:hover { background: #dbeafe; }
