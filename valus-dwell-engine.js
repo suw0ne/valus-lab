@@ -74,6 +74,42 @@
       insight: '청약은 내 가점(84점 만점)과 계약금·중도금 현금 스케줄, 그리고 입주 시점 주변 물량까지 함께 봐야 헛걸음을 줄일 수 있어요.',
       ctaLabel: '내 가점 청약 · 입주 달력 보기 →',
       ctaHref: './cheongyak-radar.html'
+    },
+    {
+      id: 'p6_car_tco',
+      cat: '🚗 자동차 · 5년 총비용(TCO)',
+      q: '4,500만 원 신차를 5년 탄다면, 어떤 방식이 가장 아낀다고 보세요?',
+      opts: [
+        { k: 'a', label: '현금·할부 매수 (잔존가치 회수·오토캐시백)', base: 64 },
+        { k: 'b', label: '장기렌트·리스 (보험·세금 포함·주담대 DSR 회피)', base: 36 }
+      ],
+      insight: '4,500만 원 신차 5년 직장인 기준 현금(3,885만)이 장기렌트(4,458만)보다 약 573만 원 유리하지만, 사업자 경비처리(연 1,500만)나 주담대 DSR 한도 방어 시 결과가 뒤집혀요.',
+      ctaLabel: '4종 방식 5년 TCO 1초 승부 →',
+      ctaHref: './auto-lease-vs-buy.html'
+    },
+    {
+      id: 'p7_severance_irp',
+      cat: '💼 퇴직금 · IRP 절세',
+      q: '15년 일하고 받은 퇴직금 1억~2억 원, 어떻게 수령하시겠어요?',
+      opts: [
+        { k: 'a', label: 'IRP 연금 수령 (퇴직소득세 30~40% 감면 + 복리)', base: 71 },
+        { k: 'b', label: '일시금 수령 (세금 먼저 내고 내 집·부채에 바로 투입)', base: 29 }
+      ],
+      insight: '퇴직금 2억(15년 근속)을 IRP 연금으로 받으면 퇴직소득세 1,162만 원 중 최대 387만 원을 감면받고, 과세이연 운용수익까지 겹쳐 수령 총액이 크게 달라져요.',
+      ctaLabel: '퇴직금·IRP 30~40% 감면 계산 →',
+      ctaHref: './severance-irp-tax.html'
+    },
+    {
+      id: 'p8_child_gift',
+      cat: '👶 자녀 증여 · 부모급여',
+      q: '자녀가 태어나면 성년 종잣돈 1억+, 어떤 방식으로 먼저 시작할까요?',
+      opts: [
+        { k: 'a', label: '0세 2천 + 10세 2천 비과세 증여 신고 후 장기 복리', base: 58 },
+        { k: 'b', label: '부모급여·아동수당(3,060만)을 자녀 계좌에 전액 적립', base: 42 }
+      ],
+      insight: '0세 2천+10세 2천+월 10만 원 적립(연 7%) 시 20세에 약 1.76억 원, 부모급여·아동수당 3,060만 원만 전액 투자해도 20세에 약 1.1억 원까지 커져요.',
+      ctaLabel: '자녀 비과세 증여·부모급여 계산 →',
+      ctaHref: './child-wealth-plan.html'
     }
   ];
 
@@ -286,8 +322,8 @@
           '💡 일반 계좌 대신 <strong>ISA·연금 계좌</strong>를 활용하면 필요 원금을 약 <strong>' + esc(fmtMan(Math.max(0, reqMan - reqIsaMan))) + '</strong> 줄일 수 있어요. (단순 가정 시뮬레이션 · 수익 보장 아님)' +
         '</div>' +
         '<div class="vde-insight-acts">' +
-          '<a class="vde-cta-link" href="./tax-shield-sim.html">💰 ISA·연금 절세 계산 →</a>' +
-          '<button type="button" class="vde-next-btn" data-vde-act="kr">📈 1.6만 전종목 예상수익 ›</button>' +
+          '<a class="vde-cta-link" href="./dividend-planner.html">💵 배당 12개월 달력·DRIP →</a>' +
+          '<a class="vde-next-btn" href="./tax-shield-sim.html" style="text-decoration:none;">💰 ISA·연금 절세 ›</a>' +
         '</div>' +
       '</div>';
     }
@@ -347,7 +383,7 @@
       var per = computePersona();
       return '<div class="vde-persona">' +
         '<div class="vde-persona-top">' +
-          '<span class="vde-persona-badge">5/5 완료 · 내 돈 성향 리포트</span>' +
+          '<span class="vde-persona-badge">' + POLLS.length + '/' + POLLS.length + ' 완료 · 내 돈 성향 리포트</span>' +
           '<button type="button" class="vde-pg-btn" id="vde-back-polls">투표 다시 보기</button>' +
         '</div>' +
         '<h4 class="vde-persona-name">' + esc(per.badge) + '</h4>' +
@@ -398,10 +434,10 @@
             nextBtnHtml +
           '</div>' +
         '</div>')
-      : '<div class="vde-foot-note">5문항을 가볍게 고르면 <strong>내 재테크·주거 성향 리포트</strong>와 맞춤 행동 2가지를 바로 열어드려요.</div>';
+      : '<div class="vde-foot-note">' + POLLS.length + '문항을 가볍게 고르면 <strong>내 재테크·주거 성향 리포트</strong>와 맞춤 행동 2가지를 바로 열어드려요.</div>';
 
     return '<div class="vde-poll-prog">' +
-        '<span>' + (ansCnt >= POLLS.length ? '🎉 5문항 완료! 성향 리포트 준비됨' : ('진행률 ' + ansCnt + '/5 · 완료 시 성향 리포트 공개')) + '</span>' +
+        '<span>' + (ansCnt >= POLLS.length ? ('🎉 ' + POLLS.length + '문항 완료! 성향 리포트 준비됨') : ('진행률 ' + ansCnt + '/' + POLLS.length + ' · 완료 시 성향 리포트 공개')) + '</span>' +
         '<span class="vde-dots">' + dotsHtml + '</span>' +
       '</div>' +
       '<div class="vde-q-box">' +
