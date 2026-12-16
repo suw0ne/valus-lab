@@ -16,8 +16,16 @@
     quotes: null,
     macro: null,
     live: null,
-    showMethod: false
+    showMethod: false,
+    mixId: 'balanced',
+    copied: false
   };
+
+  var MIX_PRESETS = [
+    { id: 'safe', label: '🛡️ 안정형 (현금50·부동산40·주식10)', wRe: 0.4, wSt: 0.1, wBt: 0.0, wCash: 0.5 },
+    { id: 'balanced', label: '⚖️ 균형형 (부동산50·주식40·코인10)', wRe: 0.5, wSt: 0.4, wBt: 0.1, wCash: 0.0 },
+    { id: 'growth', label: '🚀 공격형 (주식60·코인30·현금10)', wRe: 0.0, wSt: 0.6, wBt: 0.3, wCash: 0.1 }
+  ];
 
   function clamp(v, lo, hi) {
     return Math.max(lo, Math.min(hi, v));
@@ -202,6 +210,7 @@
           '</div>' +
           '<div class="vtg-head-r">' +
             '<span class="vtg-legend"><span>싼 편</span><span class="vtg-lg-bar" aria-hidden="true"></span><span>비싼 편</span></span>' +
+            '<button type="button" class="vtg-info-btn" id="vtg-copy-btn">' + (cache.copied ? '✓ 복사됨' : '📋 온도 복사') + '</button>' +
             '<a href="./decision-board.html" class="vtg-info-btn" id="vtg-decision-link" style="text-decoration:none;background:#eef4ff;border-color:#bfdbfe;color:#1d4ed8;">🚦 쉬운 지표 신호등 ›</a>' +
             '<button type="button" class="vtg-info-btn" id="vtg-method-btn">' + (cache.showMethod ? '기준 닫기' : '어떻게 계산?') + '</button>' +
           '</div>' +
@@ -225,6 +234,39 @@
             '</button>';
           }).join('') +
         '</div>' +
+
+        (function () {
+          // v121.0: 내 자산 비중별 오늘 체감 온도 1초 계산 바
+          var curMix = MIX_PRESETS.find(function (m) { return m.id === cache.mixId; }) || MIX_PRESETS[1];
+          var mixScore = Math.round(
+            re.score * curMix.wRe +
+            st.score * curMix.wSt +
+            bt.score * curMix.wBt +
+            50 * curMix.wCash
+          );
+          var mt = thermalTier(mixScore);
+          var mixNote = mixScore <= 35
+            ? '내 자산 비중 기준 시장이 꽤 차분하게 식어 있는 구간이에요.'
+            : (mixScore >= 68 ? '내 자산 비중 기준 단기 열기가 다소 높은 편이라 리밸런싱을 점검해 보세요.' : '내 자산 비중 기준 과열도 침체도 아닌 균형 잡힌 온도예요.');
+          return '<div class="vtg-mix-bar" aria-label="내 자산 비중별 오늘 체감 온도">' +
+            '<div class="vtg-mix-top">' +
+              '<span class="vtg-mix-lbl">🎯 내 자산 비중별 오늘 체감 온도</span>' +
+              '<div class="vtg-mix-chips">' +
+                MIX_PRESETS.map(function (m) {
+                  return '<button type="button" class="vtg-mix-chip' + (m.id === curMix.id ? ' is-on' : '') + '" data-vtg-mix="' + m.id + '">' + esc(m.label) + '</button>';
+                }).join('') +
+              '</div>' +
+            '</div>' +
+            '<div class="vtg-mix-res">' +
+              '<div class="vtg-mix-left">' +
+                '<strong class="vtg-mix-num ' + mt.cls + '">' + mixScore + '°C</strong>' +
+                '<span class="vtg-badge ' + mt.cls + '">' + esc(mt.label) + '</span>' +
+                '<span class="vtg-mix-note">' + esc(mixNote) + '</span>' +
+              '</div>' +
+              '<a class="vtg-mix-link" href="./portfolio.html">💼 내 실제 비중 입력 ›</a>' +
+            '</div>' +
+          '</div>';
+        })() +
 
         (cache.showMethod
           ? ('<div class="vtg-method">' +
@@ -250,6 +292,27 @@
         renderInto(host);
       };
     }
+    var cpBtn = host.querySelector('#vtg-copy-btn');
+    if (cpBtn) {
+      cpBtn.onclick = function () {
+        var txt = '[VALUS 오늘 3대 시장 온도계]\n' +
+          '• 🏠 부동산: ' + re.score + '°C (' + thermalTier(re.score).label + ') — ' + (re.easy || '') + '\n' +
+          '• 📈 주식: ' + st.score + '°C (' + thermalTier(st.score).label + ') — ' + (st.easy || '') + '\n' +
+          '• ₿ 비트코인: ' + bt.score + '°C (' + thermalTier(bt.score).label + ') — ' + (bt.easy || '');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).catch(function () {});
+        }
+        cache.copied = true;
+        renderInto(host);
+        setTimeout(function () { cache.copied = false; refreshAll(); }, 1800);
+      };
+    }
+    host.querySelectorAll('[data-vtg-mix]').forEach(function (mb) {
+      mb.onclick = function () {
+        cache.mixId = mb.getAttribute('data-vtg-mix') || 'balanced';
+        renderInto(host);
+      };
+    });
   }
 
   function refreshAll() {
