@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; script-src 'self'; connect-src 'self';" />
+  <title>2026 국민연금 조기수령(-30%) vs 정상 vs 연기(+36%) 100세 손익분기 &amp; 건보료 피부양자 판정기 | VALUS LAB</title>
+  <meta name="description" content="예상 국민연금 월액과 출생연도만 입력하면 조기수령(-30%)·정상수령·연기연금(+36%)의 100세 누적 손익분기 나이, 피부양자 연 2,000만 건보료 탈락 경보, 추납·임의계속 회수기간을 1초 만에 계산합니다." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="./valus-national-pension-timing.css?v=1420" />
+  <link rel="stylesheet" href="./valus-next-journey.css?v=1420" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f6f8fa;
+      color: #191f28;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .vnpt-page-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 52px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+    }
+    .vnpt-page-bar-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+    .vnpt-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #191f28;
+      font-weight: 800;
+      font-size: 0.94rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .vnpt-brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: #080e1d;
+      color: #dfc173;
+      font-weight: 900;
+      font-size: 0.82rem;
+    }
+    .vnpt-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      min-width: 0;
+    }
+    .vnpt-nav-links::-webkit-scrollbar {
+      display: none;
+    }
+    .vnpt-nav-link {
+      text-decoration: none;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: #4e5968;
+      padding: 6px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .vnpt-nav-link:hover,
+    .vnpt-nav-link.is-active {
+      background: #eef4ff;
+      color: #1b64da;
+    }
+    @media (max-width: 480px) {
+      .vnpt-nav-link:nth-child(n+4) {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="vnpt-page-bar">
+    <div class="vnpt-page-bar-inner">
+      <a class="vnpt-brand" href="./index.html">
+        <span class="vnpt-brand-mark">V</span>
+        <span>VALUS LAB</span>
+      </a>
+      <nav class="vnpt-nav-links" aria-label="주요 도구 이동">
+        <a class="vnpt-nav-link" href="./index.html">홈</a>
+        <a class="vnpt-nav-link" href="./retire-cashflow.html">은퇴설계</a>
+        <a class="vnpt-nav-link" href="./health-ins-regional.html">지역건보료</a>
+        <a class="vnpt-nav-link" href="./severance-irp-tax.html">퇴직금·IRP</a>
+        <a class="vnpt-nav-link is-active" href="./national-pension-timing.html">국민연금</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="valusNationalPensionRoot" class="vnpt-wrap"></main>
+
+  <footer class="vnpt-footer">
+    <p>※ 본 시뮬레이터는 2026년 현행 국민연금법(조기수령 연 -6%·최대 -30%, 연기연금 연 +7.2%·최대 +36%, 피부양자 공적연금 연 2,000만 컷, 추납 최대 119개월)을 반영한 100% 브라우저 로컬 연산 도구입니다. 정확한 개인별 예상연금액은 국민연금공단 내연금(NPS) 조회를 확인하세요.</p>
+  </footer>
+
+  <script src="./valus-national-pension-timing.js?v=1420"></script>
+  <script src="./valus-next-journey.js?v=1420"></script>
+</body>
+</html>
