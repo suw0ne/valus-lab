@@ -1186,3 +1186,39 @@ footer#slide-ecosystem .footer-meta {
   .vtoss-tool-grid-6 { grid-template-columns: minmax(0, 1fr); }
   .vtoss-calm-btn { font-size: 0.74rem; padding: 0 6px; }
 }
+
+
+/* VALUS LAB v113.0 — 구글 파이낸스 원형 ↑/↓ 방향 배지 · 토스 1태그 KPI · 요약 복사 액션 */
+.vtoss-dir-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  font-size: 0.64rem;
+  font-weight: 900;
+  line-height: 1;
+  vertical-align: -1px;
+}
+.vtoss-dir-badge.up { background: #ffe4e6; color: #e11d48; }
+.vtoss-dir-badge.dn { background: #dbeafe; color: #2563eb; }
+.vtoss-tag-mini {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+.vtoss-easy-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.vtoss-inline-link.is-blue {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1b64da;
+}

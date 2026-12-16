@@ -438,22 +438,22 @@
             '<button type="button" class="vtoss-kpi-cell" data-act="kr">' +
               '<span class="vtoss-kpi-lbl">코스피</span>' +
               '<strong class="vtoss-kpi-val">' + esc(krPriceTxt) + '</strong>' +
-              '<span class="vtoss-kpi-chg ' + (krChgNum >= 0 ? 'up' : 'dn') + '">' + esc(krChgTxt || '-') + '</span>' +
+              '<span class="vtoss-kpi-chg ' + (krChgNum >= 0 ? 'up' : 'dn') + '"><span class="vtoss-dir-badge ' + (krChgNum >= 0 ? 'up' : 'dn') + '" aria-hidden="true">' + (krChgNum >= 0 ? '↑' : '↓') + '</span> ' + esc(krChgTxt || '-') + '</span>' +
             '</button>' +
             '<button type="button" class="vtoss-kpi-cell" data-act="us">' +
               '<span class="vtoss-kpi-lbl">S&amp;P 500</span>' +
               '<strong class="vtoss-kpi-val">' + esc(spPriceTxt) + '</strong>' +
-              '<span class="vtoss-kpi-chg ' + (spChgNum >= 0 ? 'up' : 'dn') + '">' + esc(spChgTxt || '-') + '</span>' +
+              '<span class="vtoss-kpi-chg ' + (spChgNum >= 0 ? 'up' : 'dn') + '"><span class="vtoss-dir-badge ' + (spChgNum >= 0 ? 'up' : 'dn') + '" aria-hidden="true">' + (spChgNum >= 0 ? '↑' : '↓') + '</span> ' + esc(spChgTxt || '-') + '</span>' +
             '</button>' +
             '<button type="button" class="vtoss-kpi-cell" data-act="fx">' +
               '<span class="vtoss-kpi-lbl">원/달러 환율</span>' +
               '<strong class="vtoss-kpi-val">' + esc(usdTxt) + '</strong>' +
-              '<span class="vtoss-kpi-chg ' + (fxVal < 1350 ? 'dn' : (fxVal > 1420 ? 'up' : 'muted')) + '">' + (fxVal < 1350 ? '평소보다 싼 편' : (fxVal > 1420 ? '다소 높은 편' : '보통 수준')) + '</span>' +
+              '<span class="vtoss-kpi-chg ' + (fxVal < 1350 ? 'dn' : (fxVal > 1420 ? 'up' : 'muted')) + '"><span class="vtoss-tag-mini">' + (fxVal < 1350 ? '평소보다 싼 편' : (fxVal > 1420 ? '다소 높은 편' : '보통 수준')) + '</span></span>' +
             '</button>' +
             '<button type="button" class="vtoss-kpi-cell" data-act="btc">' +
-              '<span class="vtoss-kpi-lbl">비트코인</span>' +
+              '<span class="vtoss-kpi-lbl">비트코인 <span class="vtoss-tag-mini">심리 ' + fngNum + '</span></span>' +
               '<strong class="vtoss-kpi-val">' + esc(btcTxt) + '</strong>' +
-              '<span class="vtoss-kpi-chg ' + (btcChgNum >= 0 ? 'up' : 'dn') + '">' + esc(kimpTxt ? (btcChg + ' · ' + kimpTxt) : btcChg) + '</span>' +
+              '<span class="vtoss-kpi-chg ' + (btcChgNum >= 0 ? 'up' : 'dn') + '"><span class="vtoss-dir-badge ' + (btcChgNum >= 0 ? 'up' : 'dn') + '" aria-hidden="true">' + (btcChgNum >= 0 ? '↑' : '↓') + '</span> ' + esc(kimpTxt ? (btcChg + ' · ' + kimpTxt) : btcChg) + '</span>' +
             '</button>' +
           '</div>' +
           '<div class="vtoss-easy-summary">' +
@@ -461,7 +461,10 @@
               '<p><strong>쉬운 해석</strong> ' + esc(fxEasyNote) + ' ' + esc(rateEasyNote) + '</p>' +
               '<p class="vtoss-easy-sub">' + esc(sentEasyNote) + '</p>' +
             '</div>' +
-            '<button type="button" class="vtoss-inline-link" data-vt-mtab="gauges">온도계 보기 ›</button>' +
+            '<div class="vtoss-easy-acts">' +
+              '<button type="button" class="vtoss-inline-link" id="vtoss-copy-easy-summary">📋 요약 복사</button>' +
+              '<button type="button" class="vtoss-inline-link is-blue" data-vt-mtab="gauges">온도계 보기 ›</button>' +
+            '</div>' +
           '</div>' +
         '</div>' +
 
@@ -558,6 +561,18 @@
           '<div id="valus-dwell-mount" aria-label="10초 경제 밸런스 투표 및 5단계 내 자산 의사결정 여정"></div>' +
         '</div>' +
       '</section>';
+
+    var copySumBtn = host.querySelector('#vtoss-copy-easy-summary');
+    if (copySumBtn) {
+      copySumBtn.onclick = function () {
+        var txt = '[VALUS 오늘의 시장 3줄 요약]\n• 코스피 ' + krPriceTxt + ' (' + (krChgTxt || '-') + ') · S&P500 ' + spPriceTxt + ' (' + (spChgTxt || '-') + ')\n• ' + fxEasyNote + ' ' + rateEasyNote + '\n• ' + sentEasyNote;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).catch(function () {});
+        }
+        copySumBtn.textContent = '✓ 복사됨';
+        setTimeout(function () { if (copySumBtn) copySumBtn.textContent = '📋 요약 복사'; }, 1800);
+      };
+    }
 
     host.querySelectorAll('[data-vt-mtab]').forEach(function (btn) {
       btn.onclick = function () {

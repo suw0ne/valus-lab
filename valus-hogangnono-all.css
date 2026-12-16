@@ -2488,3 +2488,12 @@ body.vhn-hide-region-bubbles .valus-region-bubble {
   .vhn-fl-seg { font-size: 0.75rem; padding: 0 11px; height: 30px; }
   .vhn-fl-sheet { bottom: 120px; max-height: 260px; }
 }
+
+
+/* VALUS LAB v113.0 — 호갱노노 2차 실측: 단지 상세 스크롤 시 상단 4탭 바 스티키 고정 */
+.vhn-dual-detail .vhn-dtabs {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 25 !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+}
