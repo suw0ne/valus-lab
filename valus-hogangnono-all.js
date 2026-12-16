@@ -1161,12 +1161,71 @@
       var bidMan = Math.round(pUk * 10000 * 0.0028);
       var saveMan = Math.max(0, capMan - bidMan);
       var safeJeonse = ap.j_ratio <= 65;
+      // v114.0: 호갱노노 2차 실측 — 5년 보유세(2026~2030) 추정 테이블 (시세 69% 공시가 · 연 +3% 변동 · 1주택 12억 공제 기준)
+      var tax5Rows = [];
+      var tax5Sum = 0;
+      var prevHoldTotal = 0;
+      for (var ty = 0; ty < 5; ty++) {
+        var yr = 2026 + ty;
+        var pubUkY = pUk * 0.69 * Math.pow(1.03, ty);
+        var propRate = pubUkY <= 6 ? 0.0017 : (pubUkY <= 9 ? 0.0022 : 0.0027);
+        var propManY = Math.max(10, Math.round(pubUkY * 10000 * propRate));
+        var excessUkY = Math.max(0, pubUkY - 12);
+        var compManY = excessUkY > 0 ? Math.round(excessUkY * 10000 * 0.60 * 0.006 * 1.2) : 0;
+        var totManY = propManY + compManY;
+        var yoyPct = prevHoldTotal > 0 ? Math.round(((totManY - prevHoldTotal) / prevHoldTotal) * 100) : 0;
+        prevHoldTotal = totManY;
+        tax5Sum += totManY;
+        tax5Rows.push({
+          yr: yr,
+          pubUk: pubUkY,
+          propMan: propManY,
+          compMan: compManY,
+          totMan: totManY,
+          yoyPct: yoyPct
+        });
+      }
+      var holdTaxYear1 = tax5Rows[0].totMan;
+      var holdTaxMonthlyAvg = Math.round(tax5Sum / 60);
+      var tax5Html =
+        '<div class="vhn-tax5-wrap">' +
+          '<div class="vhn-tax5-hd">' +
+            '<span>📅 5년 보유세(재산세+종부세) 추정</span>' +
+            '<span class="vhn-tax5-sub">1주택 · 공시가 연 +3% 가정</span>' +
+          '</div>' +
+          '<table class="vhn-tax5-tbl" aria-label="5년 보유세 추정표">' +
+            '<thead><tr><th>연도</th><th>추정 공시가</th><th>재산세</th><th>종부세</th><th>연 합계</th></tr></thead>' +
+            '<tbody>' +
+              tax5Rows.map(function (row, idx) {
+                var yoyBadge = idx === 0
+                  ? '<span class="vhn-tax5-tag base">기준</span>'
+                  : '<span class="vhn-tax5-tag up">+' + row.yoyPct + '%</span>';
+                return '<tr>' +
+                  '<td><strong>' + row.yr + '</strong></td>' +
+                  '<td>' + row.pubUk.toFixed(1) + '억</td>' +
+                  '<td>' + row.propMan.toLocaleString('ko-KR') + '만</td>' +
+                  '<td class="' + (row.compMan > 0 ? 'vhn-tax5-comp' : 'vhn-tax5-zero') + '">' + (row.compMan > 0 ? row.compMan.toLocaleString('ko-KR') + '만' : '0원') + '</td>' +
+                  '<td><strong>' + row.totMan.toLocaleString('ko-KR') + '만</strong> ' + yoyBadge + '</td>' +
+                '</tr>';
+              }).join('') +
+            '</tbody>' +
+          '</table>' +
+          '<div class="vhn-tax5-foot">' +
+            '<span>5년 누적 추정 <strong>약 ' + tax5Sum.toLocaleString('ko-KR') + '만원</strong> (월 ' + holdTaxMonthlyAvg.toLocaleString('ko-KR') + '만)</span>' +
+            '<span class="vhn-tax5-tip">' + (tax5Rows[0].compMan > 0 ? '공동명의(18억 공제) 비교 권장' : '종부세 부담 낮은 구간') + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="vhn-calc-bridge" aria-label="연계 정밀 계산기 바로가기">' +
+          '<a class="vhn-bridge-chip" href="./property-gift-tax.html">🏛️ 공동명의·증여세 정밀</a>' +
+          '<a class="vhn-bridge-chip" href="./moving-cost-checklist.html">🚚 취득·복비·이사 총비용</a>' +
+          '<a class="vhn-bridge-chip" href="./jeonse-safety.html">🛡️ HUG 126% 전세안전</a>' +
+        '</div>';
       bodyHtml =
         '<div class="vhn-card">' +
           '<div class="vhn-card-title"><span>💰 이 집 살 때 필요한 돈 · 세금 자동 계산</span><span style="color:#5344f5;font-size:0.72rem;font-weight:800;">' + fmtUk(pUk) + ' 기준</span></div>' +
           '<div class="vhn-price-grid" style="margin-bottom:10px;">' +
             '<div class="vhn-pbox"><div class="vhn-pbox-lbl">추정 취득세</div><div class="vhn-pbox-val purple">' + acqTaxMan.toLocaleString('ko-KR') + '만</div></div>' +
-            '<div class="vhn-pbox"><div class="vhn-pbox-lbl">연간 보유세</div><div class="vhn-pbox-val">' + holdTaxMan.toLocaleString('ko-KR') + '만/년</div></div>' +
+            '<div class="vhn-pbox"><div class="vhn-pbox-lbl">2026 보유세</div><div class="vhn-pbox-val">' + holdTaxYear1.toLocaleString('ko-KR') + '만/년</div></div>' +
             '<div class="vhn-pbox"><div class="vhn-pbox-lbl">필요 주담대</div><div class="vhn-pbox-val">' + fmtUk(needLoanMan / 10000) + '</div></div>' +
             '<div class="vhn-pbox"><div class="vhn-pbox-lbl">월 원리금 (4.2%)</div><div class="vhn-pbox-val teal">' + monthlyPmt.toLocaleString('ko-KR') + '만/월</div></div>' +
           '</div>' +
@@ -1176,6 +1235,7 @@
             '<button type="button" class="vhn-link-btn primary" id="vhn-go-taxpdf">📄 3대 세금 A4 PDF</button>' +
             '<button type="button" class="vhn-link-btn" id="vhn-go-wiz">⚡ 30초 DSR 한도</button>' +
           '</div>' +
+          tax5Html +
         '</div>' +
         '<div class="vhn-card">' +
           '<div class="vhn-card-title"><span>🔨 중개수수료 역경매 · 전세안전</span><span style="color:#027a48;font-size:0.72rem;font-weight:800;">-' + saveMan.toLocaleString('ko-KR') + '만 절감</span></div>' +

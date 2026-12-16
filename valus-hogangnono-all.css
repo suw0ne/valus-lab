@@ -2497,3 +2497,138 @@ body.vhn-hide-region-bubbles .valus-region-bubble {
   z-index: 25 !important;
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
 }
+
+/* VALUS LAB v114.0 — 호갱노노 2차 실측: 5년 보유세(2026~2030) 미니 테이블 & 정밀 계산기 3종 브리지 */
+.vhn-tax5-wrap {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #eceff3;
+}
+.vhn-tax5-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #191f28;
+}
+.vhn-tax5-sub {
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: #8b95a1;
+}
+.vhn-tax5-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.71rem;
+  font-variant-numeric: tabular-nums;
+  background: #ffffff;
+  border: 1px solid #e5e8eb;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.vhn-tax5-tbl th {
+  background: #f8f9fb;
+  color: #6b7684;
+  font-weight: 700;
+  padding: 6px 5px;
+  text-align: right;
+  border-bottom: 1px solid #e5e8eb;
+  white-space: nowrap;
+}
+.vhn-tax5-tbl th:first-child,
+.vhn-tax5-tbl td:first-child {
+  text-align: left;
+  padding-left: 8px;
+}
+.vhn-tax5-tbl td {
+  padding: 6px 5px;
+  text-align: right;
+  color: #333d4b;
+  border-bottom: 1px solid #f2f4f6;
+  white-space: nowrap;
+}
+.vhn-tax5-tbl tr:last-child td {
+  border-bottom: 0;
+}
+.vhn-tax5-comp {
+  color: #e11d48;
+  font-weight: 700;
+}
+.vhn-tax5-zero {
+  color: #8b95a1;
+}
+.vhn-tax5-tag {
+  display: inline-block;
+  margin-left: 2px;
+  padding: 1px 4px;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  vertical-align: middle;
+}
+.vhn-tax5-tag.base {
+  background: #f1efff;
+  color: #5344f5;
+}
+.vhn-tax5-tag.up {
+  background: #fff1f2;
+  color: #e11d48;
+}
+.vhn-tax5-foot {
+  margin-top: 7px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  background: #f8f9fb;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  font-size: 0.72rem;
+  color: #4e5968;
+}
+.vhn-tax5-foot strong {
+  color: #191f28;
+  font-weight: 800;
+}
+.vhn-tax5-tip {
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: #5344f5;
+}
+.vhn-calc-bridge {
+  margin-top: 9px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.vhn-bridge-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 36px;
+  padding: 6px 6px;
+  border-radius: 10px;
+  border: 1px solid #e5e8eb;
+  background: #ffffff;
+  color: #191f28;
+  font-size: 0.69rem;
+  font-weight: 800;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.vhn-bridge-chip:hover {
+  background: #f1efff;
+  border-color: #c7c2ff;
+  color: #5344f5;
+}
+@media (max-width: 420px) {
+  .vhn-tax5-tbl { font-size: 0.67rem; }
+  .vhn-tax5-tbl th, .vhn-tax5-tbl td { padding: 5px 4px; }
+  .vhn-calc-bridge { grid-template-columns: 1fr; }
+}
