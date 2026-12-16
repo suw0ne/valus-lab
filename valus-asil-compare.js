@@ -225,11 +225,13 @@
       usePyeong: false,
       rankTab: "newhigh",
       sidoFilter: "ALL",
+      rankQuery: "",
       previewOpen: true,
       selectedRankItem: null,
       selectedRankComplex: null,
       compA: null,
-      compB: null
+      compB: null,
+      copiedDiff: false
     };
 
     var totals = data.totals || {};
@@ -277,6 +279,7 @@
       '        <button type="button" class="vac-tab" data-vac-act="rtab" data-val="jeonse_ratio">🏠 전세가율 TOP</button>' +
       "      </div>" +
       '      <div class="vac-rank-right-ctrl">' +
+      '        <input type="search" class="vac-rank-search" data-vac="rank-search" placeholder="랭킹 단지·구·동 검색" autocomplete="off" />' +
       '        <select class="vac-select" data-vac="sido-filter" aria-label="시도 필터">' +
       '          <option value="ALL">전국 전체</option>' +
       (data.sido_summary || []).map(function (s) {
@@ -292,7 +295,7 @@
       "    </div>" +
       "  </section>" +
       '  <section class="vac-card">' +
-      '    <div class="vac-sec-head"><h2 class="vac-sec-title">3. 전국 17개 시도 국평(84㎡) 평균 실거래가 비교 (호갱노노 벤치마크)</h2></div>' +
+      '    <div class="vac-sec-head"><h2 class="vac-sec-title">3. 전국 17개 시도 국평(84㎡) 평균 실거래가 비교 (클릭 시 해당 시도 랭킹 이동)</h2></div>' +
       '    <div class="vac-sido-bars" data-vac="sido-bars"></div>' +
       '    <p class="vac-disclaimer" style="margin-top:14px;">출처: 국토교통부 실거래가 공개시스템 43,973개 전 단지 1년 공식 실거래 자체 집계(해제·직거래 제외) · 일반 참고용 정보이며 특정 매물·단지 매수 추천이 아닙니다.</p>' +
       "  </section>" +
@@ -345,12 +348,13 @@
           .replace("충청북도", "충북").replace("충청남도", "충남").replace("전라남도", "전남")
           .replace("경상북도", "경북").replace("경상남도", "경남").replace("경기도", "경기");
         var pct = Math.max(6, Math.round((Number(s.avg_84_man) / maxV) * 100));
+        var isOn = state.sidoFilter === s.sido_cd;
         return (
-          '<div class="vac-sbar-row">' +
+          '<button type="button" class="vac-sbar-row' + (isOn ? " is-active" : "") + '" data-vac-act="pick-sido-bar" data-sido="' + escHtml(s.sido_cd) + '">' +
           "<span>" + escHtml(shortNm) + "</span>" +
           '<div class="vac-sbar-track"><div class="vac-sbar-fill" style="width:' + pct + '%"></div></div>' +
           '<span style="text-align:right;color:#1b64da;">' + escHtml(formatShortUk(s.avg_84_man)) + "</span>" +
-          "</div>"
+          "</button>"
         );
       }).join("");
     }
@@ -396,7 +400,33 @@
         { mid: "준공연도", va: a.build_year ? a.build_year + "년" : "-", vb: b.build_year ? b.build_year + "년" : "-", win: Number(a.build_year) > Number(b.build_year) ? "a" : "b" }
       ];
 
+      var priceDiff = pA - pB;
+      var absDiff = Math.abs(priceDiff);
+      var higherName = priceDiff >= 0 ? a.apt : b.apt;
+      var lowerName = priceDiff >= 0 ? b.apt : a.apt;
+      var higherPrice = Math.max(pA, pB);
+      var diffHeadline = (pA > 0 && pB > 0)
+        ? (absDiff === 0
+          ? (a.apt + "와 " + b.apt + " 최근 실거래가가 동일해요 (" + formatMan(pA) + ")")
+          : (higherName + "이(가) " + lowerName + "보다 " + formatMan(absDiff) + " 더 높아요"))
+        : "두 단지의 실거래 스펙을 중앙축으로 비교해 보세요";
+      var gapNote = (gapA > 0 && gapB > 0)
+        ? ("전세 끼고 매수 갭: " + a.apt + " " + formatMan(gapA) + " vs " + b.apt + " " + formatMan(gapB) + " (격차 " + formatMan(Math.abs(gapA - gapB)) + ")")
+        : ("1년 매매 거래량: " + a.apt + " " + Number(a.trade_count || 0) + "건 vs " + b.apt + " " + Number(b.trade_count || 0) + "건");
+      var tradeupHref = "./tradeup-vs-rent.html?mode=tradeup&price=" + encodeURIComponent(String(higherPrice || 90000)) + "&apt=" + encodeURIComponent(higherName);
+
       symTableEl.innerHTML =
+        '<div class="vac-diff-banner">' +
+        '  <div class="vac-diff-copy">' +
+        '    <div class="vac-diff-main">⚖️ ' + escHtml(diffHeadline) + "</div>" +
+        '    <div class="vac-diff-sub">' + escHtml(gapNote) + "</div>" +
+        "  </div>" +
+        '  <div class="vac-diff-acts">' +
+        '    <button type="button" class="vac-diff-btn" data-vac-act="swap-ab">⇄ A↔B 바꾸기</button>' +
+        '    <button type="button" class="vac-diff-btn" data-vac-act="copy-diff">' + (state.copiedDiff ? "✓ 복사됨!" : "📋 비교 3줄 복사") + "</button>" +
+        '    <a class="vac-diff-btn vac-diff-btn--primary" href="' + tradeupHref + '">🔄 갈아타기 계산 →</a>' +
+        "  </div>" +
+        "</div>" +
         '<div class="vac-sym-row vac-sym-row--head">' +
         '  <div class="vac-sym-a is-win">' + escHtml(a.apt) + "</div>" +
         '  <div class="vac-sym-mid">비교 항목</div>' +
@@ -417,6 +447,13 @@
       var arr = (data.rankings && data.rankings[state.rankTab]) || [];
       if (state.sidoFilter !== "ALL") {
         arr = arr.filter(function (x) { return x.sido_cd === state.sidoFilter; });
+      }
+      var rq = (state.rankQuery || "").trim().toLowerCase();
+      if (rq) {
+        arr = arr.filter(function (x) {
+          var hay = (String(x.apt || "") + " " + String(x.sigungu_name || "") + " " + String(x.dong || "")).toLowerCase();
+          return hay.indexOf(rq) !== -1;
+        });
       }
       return arr.slice(0, 40);
     }
@@ -632,6 +669,39 @@
         if (ia) ia.value = state.compA.apt;
         renderComparison();
         wrapEl.querySelector('[data-vac="compare-sec"]').scrollIntoView({ behavior: "smooth", block: "start" });
+      } else if (act === "swap-ab" && state.compA && state.compB) {
+        var tmp = state.compA;
+        state.compA = state.compB;
+        state.compB = tmp;
+        var swA = wrapEl.querySelector('[data-vac="input-a"]');
+        var swB = wrapEl.querySelector('[data-vac="input-b"]');
+        if (swA) swA.value = state.compA.apt;
+        if (swB) swB.value = state.compB.apt;
+        renderComparison();
+      } else if (act === "copy-diff" && state.compA && state.compB) {
+        var ca = state.compA, cb = state.compB;
+        var pa = Number((ca.latest_trade && ca.latest_trade.price_man) || 0);
+        var pb = Number((cb.latest_trade && cb.latest_trade.price_man) || 0);
+        var ja = Number((ca.latest_jeonse && ca.latest_jeonse.deposit_man) || 0);
+        var jb = Number((cb.latest_jeonse && cb.latest_jeonse.deposit_man) || 0);
+        var txtDiff = "[VALUS 1:1 실거래 비교 · " + ca.apt + " vs " + cb.apt + "]\n" +
+          "• 최근 실거래: " + ca.apt + " " + formatMan(pa) + " vs " + cb.apt + " " + formatMan(pb) + " (차이 " + formatMan(Math.abs(pa - pb)) + ")\n" +
+          "• 최근 전세/전세가율: " + formatMan(ja) + "(" + (ca.jeonse_ratio_pct || "-") + "%) vs " + formatMan(jb) + "(" + (cb.jeonse_ratio_pct || "-") + "%)\n" +
+          "• 1년 매매량: " + Number(ca.trade_count || 0) + "건 vs " + Number(cb.trade_count || 0) + "건";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txtDiff).catch(function () {});
+        }
+        state.copiedDiff = true;
+        renderComparison();
+        setTimeout(function () { state.copiedDiff = false; renderComparison(); }, 1800);
+      } else if (act === "pick-sido-bar") {
+        var scd = btn.getAttribute("data-sido") || "ALL";
+        state.sidoFilter = (state.sidoFilter === scd) ? "ALL" : scd;
+        var selSido = wrapEl.querySelector('[data-vac="sido-filter"]');
+        if (selSido) selSido.value = state.sidoFilter;
+        renderSidoBars();
+        selectRankItem(getCurrentRankList()[0] || null);
+        wrapEl.querySelector('[data-vac="ranking-sec"]').scrollIntoView({ behavior: "smooth", block: "start" });
       } else if (act === "set-comp-b" && state.selectedRankComplex) {
         state.compB = state.selectedRankComplex;
         var ib = wrapEl.querySelector('[data-vac="input-b"]');
@@ -643,8 +713,17 @@
 
     wrapEl.querySelector('[data-vac="sido-filter"]').addEventListener("change", function (ev) {
       state.sidoFilter = ev.target.value || "ALL";
+      renderSidoBars();
       selectRankItem(getCurrentRankList()[0] || null);
     });
+
+    var rankSearchEl = wrapEl.querySelector('[data-vac="rank-search"]');
+    if (rankSearchEl) {
+      rankSearchEl.addEventListener("input", function () {
+        state.rankQuery = rankSearchEl.value || "";
+        selectRankItem(getCurrentRankList()[0] || null);
+      });
+    }
 
     renderWatchlistBar();
     renderSidoBars();

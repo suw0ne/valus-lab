@@ -543,7 +543,100 @@
   gap: 8px 18px;
 }
 
+/* v136.0: 1:1 가격·갭 차이 1초 요약 배너 + 랭킹 검색 + 클릭형 17개 시도 막대 */
+.vac-diff-banner {
+  margin: 12px 0 10px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 1px solid rgba(49, 130, 246, 0.22);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.vac-diff-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.vac-diff-main {
+  font-size: 0.88rem;
+  font-weight: 900;
+  color: var(--vac-ink);
+  font-variant-numeric: tabular-nums;
+}
+.vac-diff-sub {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--vac-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.vac-diff-acts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.vac-diff-btn {
+  appearance: none;
+  border: 1px solid var(--vac-border-strong);
+  background: var(--vac-surface);
+  color: var(--vac-ink);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 6px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.vac-diff-btn:hover {
+  border-color: var(--vac-blue);
+  color: var(--vac-blue-dark);
+  background: var(--vac-blue-tint);
+}
+.vac-diff-btn--primary {
+  background: var(--vac-blue);
+  border-color: var(--vac-blue);
+  color: #ffffff;
+}
+.vac-diff-btn--primary:hover {
+  background: var(--vac-blue-dark);
+  border-color: var(--vac-blue-dark);
+  color: #ffffff;
+}
+.vac-rank-search {
+  border: 1px solid var(--vac-border-strong);
+  border-radius: 9px;
+  padding: 7px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--vac-ink);
+  background: var(--vac-canvas);
+  font-family: inherit;
+  width: 175px;
+  min-width: 0;
+}
+.vac-rank-search:focus {
+  outline: none;
+  border-color: var(--vac-blue);
+  background: var(--vac-surface);
+}
 .vac-sbar-row {
+  appearance: none;
+  width: 100%;
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 6px 8px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  color: var(--vac-ink);
   display: grid;
   grid-template-columns: 74px minmax(0, 1fr) 78px;
   align-items: center;
@@ -551,6 +644,15 @@
   font-size: 0.78rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+  transition: background-color 140ms var(--vac-ease), border-color 140ms var(--vac-ease);
+}
+.vac-sbar-row:hover {
+  background: var(--vac-blue-tint);
+  border-color: rgba(49, 130, 246, 0.28);
+}
+.vac-sbar-row.is-active {
+  background: var(--vac-blue-tint);
+  border-color: var(--vac-blue);
 }
 
 .vac-sbar-track {
