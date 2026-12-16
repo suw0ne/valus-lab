@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; script-src 'self'; connect-src 'self';" />
+  <title>2026 부동산 양도소득세 · 1주택 12억 비과세 초과분 · 장특공제 80% &amp; 2주택 중과 비교기 | VALUS LAB</title>
+  <meta name="description" content="취득가·양도가·필요경비·보유·거주기간만 입력하면 2026 1세대 1주택 12억 비과세 초과분, 장기보유특별공제(보유40%+거주40%=최대80%), 부부 공동명의 절세, 2주택 일반/중과(+20%p) 세액과 인테리어 필요경비 인정 체크표를 1초 만에 계산합니다." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="./valus-realty-capital-gains.css?v=1270" />
+  <link rel="stylesheet" href="./valus-next-journey.css?v=1270" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f6f8fa;
+      color: #191f28;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .vrcg-page-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 52px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+    }
+    .vrcg-page-bar-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+    .vrcg-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #191f28;
+      font-weight: 800;
+      font-size: 0.94rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .vrcg-brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: #080e1d;
+      color: #dfc173;
+      font-weight: 900;
+      font-size: 0.82rem;
+    }
+    .vrcg-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      min-width: 0;
+    }
+    .vrcg-nav-links::-webkit-scrollbar {
+      display: none;
+    }
+    .vrcg-nav-link {
+      text-decoration: none;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: #4e5968;
+      padding: 6px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .vrcg-nav-link:hover {
+      background: #eef4ff;
+      color: #1b64da;
+    }
+    .vrcg-nav-link.is-active {
+      background: #eef4ff;
+      color: #1b64da;
+    }
+    @media (max-width: 480px) {
+      .vrcg-nav-link:nth-child(n+4) {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="vrcg-page-bar">
+    <div class="vrcg-page-bar-inner">
+      <a class="vrcg-brand" href="./index.html">
+        <span class="vrcg-brand-mark">V</span>
+        <span>VALUS LAB</span>
+      </a>
+      <nav class="vrcg-nav-links" aria-label="주요 도구 이동">
+        <a class="vrcg-nav-link" href="./index.html">홈</a>
+        <a class="vrcg-nav-link" href="./property-gift-tax.html">보유·증여세</a>
+        <a class="vrcg-nav-link" href="./inheritance-tax-sim.html">상속세</a>
+        <a class="vrcg-nav-link" href="./tradeup-vs-rent.html">갈아타기</a>
+        <a class="vrcg-nav-link is-active" href="./realty-capital-gains.html">양도세</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="valusCapitalGainsRoot" class="vrcg-wrap"></main>
+
+  <footer class="vrcg-footer">
+    <p>※ 본 시뮬레이터는 2026년 현행 소득세법(1세대 1주택 12억 비과세, 장기보유특별공제 보유40%+거주40%=최대 80%, 8단계 누진세율 + 지방소득세 10%)을 반영한 100% 로컬 브라우저 연산 도구입니다. 입력 데이터는 외부 서버로 전송되지 않으며, 실제 신고 전 관할 세무서·세무사 확인을 권장합니다.</p>
+  </footer>
+
+  <script src="./valus-realty-capital-gains.js?v=1270"></script>
+  <script src="./valus-next-journey.js?v=1270"></script>
+</body>
+</html>

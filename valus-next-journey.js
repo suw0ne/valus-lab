@@ -209,16 +209,25 @@
       stepId: 'portfolio',
       next: [
         { stepId: 'portfolio', title: '🏛️ 2026 보유세 · 가족 증여세', sub: '배우자 6억·성인 자녀 5천·혼인공제 1.5억 및 부부 공동명의 절세 정밀 계산', href: './property-gift-tax.html', cta: '가족 증여 정밀 →' },
-        { stepId: 'portfolio', title: '👶 자녀 증여 1억+ · 부모급여·교육비', sub: '0세·10세·20세 비과세 증여 10년 주기로 상속재산을 미리 합법 분산하는 복리 플랜', href: './child-wealth-plan.html', cta: '자녀 증여 플랜 →' },
-        { stepId: 'portfolio', title: '🏥 퇴사·은퇴 지역건보료 · 피부양자', sub: '상속·증여 후 재산과표(5.4억) 변동에 따른 피부양자 자격과 지역건보료 영향 확인', href: './health-ins-regional.html', cta: '건보료 점검 →' }
+        { stepId: 'budget', title: '🏠 2026 부동산 양도세 · 장특 80%', sub: '1주택 12억 비과세 초과분 · 공동명의 절세 · 2주택 일반/중과 비교 및 필요경비 체크', href: './realty-capital-gains.html', cta: '양도세 계산 →' },
+        { stepId: 'portfolio', title: '👶 자녀 증여 1억+ · 부모급여·교육비', sub: '0세·10세·20세 비과세 증여 10년 주기로 상속재산을 미리 합법 분산하는 복리 플랜', href: './child-wealth-plan.html', cta: '자녀 증여 플랜 →' }
+      ]
+    },
+    'realty-capital-gains.html': {
+      stepId: 'tradeup',
+      next: [
+        { stepId: 'tradeup', title: '🔄 매수 vs 전월세 · 갈아타기', sub: '일시적 2주택 1·2·3 비과세 타임라인과 5년 순자산 승부를 함께 판정', href: './tradeup-vs-rent.html', cta: '갈아타기 판정 →' },
+        { stepId: 'portfolio', title: '🏛️ 2026 보유세 · 가족 증여세', sub: '매도 대신 보유·부부 공동명의 증여 시 보유세·증여세 절세액 1초 비교', href: './property-gift-tax.html', cta: '보유·증여세 →' },
+        { stepId: 'budget', title: '🚚 집 살 때·이사 숨은 부대비용', sub: '매도 후 새 집으로 옮길 때 취득세·복비·등기·올수리 현금 총비용 점검', href: './moving-cost-checklist.html', cta: '이사 총비용 →' }
       ]
     }
   };
 
   var ALL_TOOLS_GROUPS = [
     {
-      label: '🏠 부동산 · 내 집 마련 · 정책대출 · 전세·이사·세금 (9종)',
+      label: '🏠 부동산 · 내 집 마련 · 정책대출 · 4대 세금 · 전세·이사 (10종)',
       items: [
+        { key: 'realty-capital-gains.html', stepId: 'tradeup', title: '📊 2026 부동산 양도세 · 장특 80%', sub: '12억 비과세 초과 · 공동명의 · 2주택 중과', href: './realty-capital-gains.html' },
         { key: 'policy-loan-fit.html', stepId: 'budget', title: '🏦 2026 신생아특례·디딤돌·버팀목', sub: '정책대출 자격·우대금리·이자 절감', href: './policy-loan-fit.html' },
         { key: 'moving-cost-checklist.html', stepId: 'budget', title: '🚚 집 살 때·이사 숨은 부대비용', sub: '취득세·복비·올수리·D-60 체크리스트', href: './moving-cost-checklist.html' },
         { key: 'property-gift-tax.html', stepId: 'portfolio', title: '🏛️ 2026 보유세 · 가족 증여세', sub: '재산세·종부세 공동명의 · 증여공제', href: './property-gift-tax.html' },
@@ -316,7 +325,7 @@
       '<div class="vnj-head">' +
         '<h3 class="vnj-title">👉 다음으로 많이 이어보는 VALUS 도구</h3>' +
         '<div class="vnj-head-r">' +
-          '<button type="button" class="vnj-all-btn" id="vnj-open-sheet-btn">☰ 전체 27종 보기</button>' +
+          '<button type="button" class="vnj-all-btn" id="vnj-open-sheet-btn">☰ 전체 28종 보기</button>' +
           '<div class="vnj-prog">' +
             '<span>내 5단계 코스 ' + doneCnt + '/5 (' + pct + '%)</span>' +
             '<span class="vnj-bar" aria-hidden="true"><span class="vnj-bar-fill" style="width:' + pct + '%;"></span></span>' +
@@ -351,7 +360,7 @@
     bd.className = 'vnj-backdrop';
     bd.setAttribute('role', 'dialog');
     bd.setAttribute('aria-modal', 'true');
-    bd.setAttribute('aria-label', 'VALUS LAB 전체 27종 도구 빠른 이동');
+    bd.setAttribute('aria-label', 'VALUS LAB 전체 28종 도구 빠른 이동');
 
     var groupsHtml = ALL_TOOLS_GROUPS.map(function (g) {
       return '<div class="vnj-sheet-grp">' +
@@ -373,7 +382,7 @@
     bd.innerHTML =
       '<div class="vnj-sheet">' +
         '<div class="vnj-sheet-hd">' +
-          '<h3 class="vnj-sheet-title">VALUS LAB 전체 27종 의사결정 허브</h3>' +
+          '<h3 class="vnj-sheet-title">VALUS LAB 전체 28종 의사결정 허브</h3>' +
           '<button type="button" class="vnj-sheet-close" id="vnj-close-sheet-btn" aria-label="닫기">×</button>' +
         '</div>' +
         groupsHtml +
@@ -479,7 +488,7 @@
         var act = (t.key === pageKey) ? ' is-active' : '';
         return '<a class="vnj-mtab' + act + '" href="' + t.href + '"><span class="vnj-mtab-ico">' + t.ico + '</span><span>' + t.lbl + '</span></a>';
       }).join('') +
-      '<button type="button" class="vnj-mtab" id="vnj-mnav-all-btn"><span class="vnj-mtab-ico">☰</span><span>전체 27종</span></button>';
+      '<button type="button" class="vnj-mtab" id="vnj-mnav-all-btn"><span class="vnj-mtab-ico">☰</span><span>전체 28종</span></button>';
     document.body.appendChild(nav);
     var mAll = document.getElementById('vnj-mnav-all-btn');
     if (mAll) {

@@ -35,6 +35,7 @@
   }
 
   var QUICK_TOOLS = [
+    { id: 'realty-capital-gains', title: '2026 부동산 양도소득세 · 1주택 12억 비과세 초과분 · 장특공제 80% & 2주택 중과', sub: '보유40%+거주40% 장특공제 · 부부 공동명의 절세 · 2주택 일반/중과 비교 · 인테리어 필요경비', href: './realty-capital-gains.html', kw: '양도세 양도소득세 12억 비과세 장기보유특별공제 장특공제 80 공동명의 다주택 2주택 중과 필요경비 샷시 보일러' },
     { id: 'inheritance-tax-sim', title: '2026 상속세 4대 공제(일괄5억·배우자30억·금융2억·동거주택6억) & 사전증여 10년 비교기', sub: '자진신고 3% 공제 최종 세액 · 사전증여 10년 합산 절세 효과 1초 비교', href: './inheritance-tax-sim.html', kw: '상속세 일괄공제 5억 배우자공제 30억 금융재산공제 2억 동거주택 6억 사전증여 10년 유류분 세금 절세' },
     { id: 'health-ins-regional', title: '2026 지역가입자 건보료 · 피부양자 탈락 & 임의계속가입 36개월 절감 판정기', sub: '퇴사·은퇴 후 지역건보료(재산 1억 공제) · 임의계속가입 절감 · 피부양자 2천/5.4억 판정', href: './health-ins-regional.html', kw: '건보료 건강보험료 지역가입자 피부양자 탈락 임의계속가입 36개월 퇴사 은퇴 재산과표 5.4억 9억 2천만' },
     { id: 'severance-irp-tax', title: '2026 퇴직금 실수령액 · IRP 연금 30~40% 감면 & DB vs DC 수익률 계산기', sub: '상향 근속연수공제 퇴직소득세 · 일시금 vs IRP 연금 절세 · 퇴직연금 DB vs DC 역전', href: './severance-irp-tax.html', kw: '퇴직금 퇴직소득세 실수령액 irp 연금수령 30 40 감면 근속연수공제 db dc 퇴직연금 이직 퇴사' },
@@ -71,6 +72,7 @@
     { label: '삼성전자', q: '삼성전자' },
     { label: '엔비디아', q: 'NVDA' },
     { label: 'SCHD', q: 'SCHD' },
+    { label: '양도세·장특 80%', href: './realty-capital-gains.html' },
     { label: '상속세 4대공제', href: './inheritance-tax-sim.html' },
     { label: '지역건보료·피부양자', href: './health-ins-regional.html' },
     { label: '퇴직금·IRP 30~40%절세', href: './severance-irp-tax.html' },
