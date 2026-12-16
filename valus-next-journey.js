@@ -192,9 +192,17 @@
     'severance-irp-tax.html': {
       stepId: 'portfolio',
       next: [
+        { stepId: 'portfolio', title: '🏥 퇴사·은퇴 지역건보료 · 피부양자', sub: '퇴직 후 지역가입자 건보료 폭탄과 임의계속가입 36개월 절감·피부양자 탈락 1초 판정', href: './health-ins-regional.html', cta: '건보료 판정 →' },
         { stepId: 'portfolio', title: '🌅 은퇴·FIRE 100세 현금흐름', sub: '방금 계산한 IRP 퇴직연금과 국민연금·주택연금을 합쳐 100세 월 현금흐름 설계', href: './retire-cashflow.html', cta: '100세 현금흐름 →' },
-        { stepId: 'portfolio', title: '💰 ISA·연금·IRP 절세 복리', sub: '퇴직금 수령용 IRP 외에 추가 세액공제(연 900만)와 ISA 비과세 한도 최적화', href: './tax-shield-sim.html', cta: '절세 복리 계산 →' },
-        { stepId: 'portfolio', title: '🧾 2026 연봉 실수령 · 연말정산', sub: '이직·퇴직 연도의 근로소득·금융소득 2천만 원 건보료 영향까지 한 번에 점검', href: './salary-tax.html', cta: '연봉·세금 확인 →' }
+        { stepId: 'portfolio', title: '💰 ISA·연금·IRP 절세 복리', sub: '퇴직금 수령용 IRP 외에 추가 세액공제(연 900만)와 ISA 비과세 한도 최적화', href: './tax-shield-sim.html', cta: '절세 복리 계산 →' }
+      ]
+    },
+    'health-ins-regional.html': {
+      stepId: 'portfolio',
+      next: [
+        { stepId: 'portfolio', title: '💼 퇴직금 실수령 · IRP 30~40% 감면', sub: '퇴사·은퇴 직전 퇴직금 일시금 vs IRP 연금 절세 및 DB/DC 수익률 격차 확인', href: './severance-irp-tax.html', cta: '퇴직금·IRP 계산 →' },
+        { stepId: 'portfolio', title: '🏛️ 2026 보유세 · 가족 증여세', sub: '피부양자 재산과표(5.4억) 초과 시 부부 공동명의 지분 분산 절세 효과 계산', href: './property-gift-tax.html', cta: '공동명의 비교 →' },
+        { stepId: 'portfolio', title: '💵 배당 월세 · 12개월 캘린더', sub: '금융소득 2천만 원(피부양자 탈락 기준)을 넘기지 않는 ISA·연금 배당 분산 설계', href: './dividend-planner.html', cta: '배당 캘린더 →' }
       ]
     }
   };
@@ -215,8 +223,9 @@
       ]
     },
     {
-      label: '💼 내 돈 · 월급 · 퇴직금 · 절세 · 배당 · 자녀 · 자동차 · 부채 · 은퇴 (12종)',
+      label: '💼 내 돈 · 월급 · 퇴직·건보료 · 절세 · 배당 · 자녀 · 자동차 · 은퇴 (13종)',
       items: [
+        { key: 'health-ins-regional.html', stepId: 'portfolio', title: '🏥 퇴사·은퇴 지역건보료 · 피부양자', sub: '임의계속가입 36개월 절감 · 탈락 1초 판정', href: './health-ins-regional.html' },
         { key: 'severance-irp-tax.html', stepId: 'portfolio', title: '💼 퇴직금 실수령 · IRP 30~40% 감면', sub: '일시금 vs 연금 절세 · DB vs DC 수익률', href: './severance-irp-tax.html' },
         { key: 'auto-lease-vs-buy.html', stepId: 'budget', title: '🚗 자동차 현금·할부·렌트·리스 TCO', sub: '5년 총비용 승부 · 사업자 절세 · DSR', href: './auto-lease-vs-buy.html' },
         { key: 'child-wealth-plan.html', stepId: 'portfolio', title: '👶 자녀 증여 1억+ · 부모급여·교육비', sub: '0·10·20세 비과세 복리 · 부모급여 역산', href: './child-wealth-plan.html' },
@@ -298,7 +307,7 @@
       '<div class="vnj-head">' +
         '<h3 class="vnj-title">👉 다음으로 많이 이어보는 VALUS 도구</h3>' +
         '<div class="vnj-head-r">' +
-          '<button type="button" class="vnj-all-btn" id="vnj-open-sheet-btn">☰ 전체 25종 보기</button>' +
+          '<button type="button" class="vnj-all-btn" id="vnj-open-sheet-btn">☰ 전체 26종 보기</button>' +
           '<div class="vnj-prog">' +
             '<span>내 5단계 코스 ' + doneCnt + '/5 (' + pct + '%)</span>' +
             '<span class="vnj-bar" aria-hidden="true"><span class="vnj-bar-fill" style="width:' + pct + '%;"></span></span>' +
@@ -333,7 +342,7 @@
     bd.className = 'vnj-backdrop';
     bd.setAttribute('role', 'dialog');
     bd.setAttribute('aria-modal', 'true');
-    bd.setAttribute('aria-label', 'VALUS LAB 전체 25종 도구 빠른 이동');
+    bd.setAttribute('aria-label', 'VALUS LAB 전체 26종 도구 빠른 이동');
 
     var groupsHtml = ALL_TOOLS_GROUPS.map(function (g) {
       return '<div class="vnj-sheet-grp">' +
@@ -355,7 +364,7 @@
     bd.innerHTML =
       '<div class="vnj-sheet">' +
         '<div class="vnj-sheet-hd">' +
-          '<h3 class="vnj-sheet-title">VALUS LAB 전체 25종 의사결정 허브</h3>' +
+          '<h3 class="vnj-sheet-title">VALUS LAB 전체 26종 의사결정 허브</h3>' +
           '<button type="button" class="vnj-sheet-close" id="vnj-close-sheet-btn" aria-label="닫기">×</button>' +
         '</div>' +
         groupsHtml +
@@ -461,7 +470,7 @@
         var act = (t.key === pageKey) ? ' is-active' : '';
         return '<a class="vnj-mtab' + act + '" href="' + t.href + '"><span class="vnj-mtab-ico">' + t.ico + '</span><span>' + t.lbl + '</span></a>';
       }).join('') +
-      '<button type="button" class="vnj-mtab" id="vnj-mnav-all-btn"><span class="vnj-mtab-ico">☰</span><span>전체 25종</span></button>';
+      '<button type="button" class="vnj-mtab" id="vnj-mnav-all-btn"><span class="vnj-mtab-ico">☰</span><span>전체 26종</span></button>';
     document.body.appendChild(nav);
     var mAll = document.getElementById('vnj-mnav-all-btn');
     if (mAll) {

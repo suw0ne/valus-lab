@@ -1,34 +1,50 @@
 # Valus Lab (밸루스 랩)
 
-> 2026 수도권 내집마련 스트레스 DSR 3단계, 갈아타기 취득세·부대비용, 전세 vs 월세 기회비용, 직장인 연말정산·연금저축·IRP·ISA 절세 환급액을 100% 브라우저 로컬(서버 미전송·무료 0원)로 계산하는 금융 시뮬레이터 및 부동산 정책·철도 리서치 허브입니다.
+> 전국 43,973개 아파트 실거래·한·미 16,492 전종목 탐색·3대 시장 온도계와 25종 무료 금융·부동산·세금·대출·퇴직금·자동차 계산기를 100% 브라우저 로컬(서버 미전송·무료 0원)로 제공하는 종합 의사결정 허브입니다.
 
-- 최종 업데이트: 2026-12-12
+- 최종 업데이트: 2026-12-16
 - 공식 URL: https://suw0ne.github.io/valus-lab/
 - VALUS PRO 구독 포털(청약 안전마진 볼트·위클리 브리핑·마스터 엑셀 DB): https://suw0ne.github.io/valus-lab/pro/
-- 리서치 브리핑 아카이브(59편): https://suw0ne.github.io/valus-lab/briefings/
-- 데이터 처리 원칙: 외부 API 호출 0%, 사용자 입력값 서버 전송/저장 0%
+- 리서치 브리핑 아카이브(61편): https://suw0ne.github.io/valus-lab/briefings/
+- 데이터 처리 원칙: 사용자 입력값 서버 전송/저장 0% (100% 브라우저 로컬 연산)
 - 법무 면책: 객관적 조건별 계산 참고 도구이며 특정 종목·매물 매수 추천이나 투자 권유가 아닙니다.
 
-## 무료 계산기 딥링크
+## 독립 무료 금융·부동산·세금 도구 (25종)
+- [2026 자동차 현금 vs 할부 vs 장기렌트 vs 리스 5년 총비용(TCO)·DSR 승부 계산기](https://suw0ne.github.io/valus-lab/auto-lease-vs-buy.html): 차량가·보유기간·사업자 여부만 선택하면 2026 자동차 현금 일시불·할부·장기렌트·리스 4종 방식의 취등록세·보험·자동차세·잔존가치·경비 절세를 반영한 5년 실질 총비용(TCO)과 연봉별 적정 차값·주담대 DSR 타격을 1초 만에 비교합니다.
+- [내 돈으로 살 수 있는 전국 아파트 역탐색기](https://suw0ne.github.io/valus-lab/budget-finder.html): 내 현금·연봉·기존대출을 넣으면 2026 스트레스 DSR 3단계와 취득세·복비를 역산해 전국 43,973개 아파트 중 실제로 살 수 있는 단지와 매달 남는 생활비를 1초 만에 판정합니다.
+- [내 가점·현금 청약·분양·입주물량 캘린더](https://suw0ne.github.io/valus-lab/cheongyak-radar.html): 청약홈·LH 분양가 안전마진과 전국 43,973개 아파트 주변 실거래가, 2026~2027 권역별 입주물량 적정수요를 내 가점과 현금 기준으로 1초 판정합니다.
+- [2026 자녀 증여·20년 복리 1억+ & 부모급여·교육비 통합 플래너](https://suw0ne.github.io/valus-lab/child-wealth-plan.html): 0세·10세·20세 비과세 증여(2,000만·2,000만·5,000만)와 20년 복리 성장 곡선, 2026 부모급여·아동수당·첫만남이용권 전액 투자 시 성년 종잣돈, 출생~대학 교육비 로드맵 및 홈택스 미성년 증여 신고 체크리스트를 1초 만에 계산합니다.
+- [전국 4.4만 아파트 1:1 실거래 비교 · 신고가/급락 TOP 랭킹](https://suw0ne.github.io/valus-lab/compare-rankings.html): 아실 1:1 가격 겹쳐보기 비교 + 토스증권 Master-Detail 분할 프리뷰 + 전국 43,973개 아파트 신고가·급락·거래량·전세가율 TOP 랭킹
+- [2026 다중 부채 탈출 · 애벌랜치 vs 스노우볼 & 주담대 DSR 한도 회복 역산기](https://suw0ne.github.io/valus-lab/debt-diet-planner.html): 신용대출·마이너스통장·카드론·자동차할부 다중 부채의 고금리 우선(애벌랜치) vs 소액 완납(스노우볼) 총이자·완납 시점을 1초 비교하고, 마통·신용대출 해지 시 주담대 DSR 한도 즉시 회복액을 정확히 역산합니다.
+- [오늘의 시장 지표 신호등 · 의사결정 보드](https://suw0ne.github.io/valus-lab/decision-board.html): 금리·환율·물가·유동성·증시·코인 공포지수·전국 4.4만 아파트 실거래 지표를 3초 신호등과 위치 게이지, 상황별 의사결정 가이드로 한눈에 정리합니다.
+- [2026 배당 월세 계산기 · 12개월 캘린더 & DRIP 눈덩이](https://suw0ne.github.io/valus-lab/dividend-planner.html): 월 50만~300만 원 세후 배당을 받기 위한 필요 원금 역산, ISA·연금 절세 비중 및 2,000만 원 금융소득종합과세 경보, 12개월 월세형 배당 캘린더, 10~20년 배당 재투자(DRIP) 눈덩이를 1초 만에 시뮬레이션합니다.
+- [쉬운 금융·부동산·거시 10초 용어사전 & OX 퀴즈](https://suw0ne.github.io/valus-lab/easy-glossary.html): 스트레스 DSR, 전세가율, 일시적 2주택 1·2·3, ISA 손익통산, 미 국채 10년물 등 꼭 알아야 할 핵심 금융·부동산 용어 24선을 10초 쉬운 비유와 실전 계산기로 정리했습니다.
+- [2026 지역가입자 건보료 · 피부양자 탈락 & 임의계속가입 36개월 절감 판정기](https://suw0ne.github.io/valus-lab/health-ins-regional.html): 퇴사·은퇴 후 지역가입자 건강보험료(재산 1억 기본공제·자동차 폐지 반영), 임의계속가입 36개월 절감액, 가족 피부양자 자격 통과·탈락(연소득 2,000만·재산과표 5.4억/9억)을 1초 만에 판정합니다.
+- [전세 안전진단 · HUG 126% 보증보험 & 전월세 전환율 판정기](https://suw0ne.github.io/valus-lab/jeonse-safety.html): 전국 43,973개 아파트 실거래가와 공시가 126% 룰·선순위 근저당을 대조해 깡통전세 위험도, HUG 전세보증보험 가입 가능 여부, 적정 반전세 월세와 계약 특약 문구를 1초 만에 판정합니다.
+- [전국 아파트 매물 등록 · 실거래 비교 보드](https://suw0ne.github.io/valus-lab/listings.html): 국토부 전국 43,973개 아파트 실거래가와 자동 비교되는 집주인 직거래·개업공인중개사 매물 등록 및 조회 보드
+- [대출 갈아타기(대환) 손익분기 & 상환방식·중도상환 시뮬레이터](https://suw0ne.github.io/valus-lab/loan-refinance.html): 주담대·전세대출·신용대출 대환 갈아타기 시 중도상환수수료 회수 개월 수와 총 절감 이자, 원리금균등·원금균등·목돈 중도상환 단축 기간을 1초 만에 계산합니다.
+- [내 월급·자산 30초 종합 건강검진 & 또래 백분위](https://suw0ne.github.io/valus-lab/money-checkup.html): 세후 월급·지출·비상금·순자산·대출을 입력하면 100점 재무 건강점수, 20~50대 또래 순자산 백분위 위치, 1억·3억·5억·10억 도달 시점과 오늘 바로 돈 아끼는 맞춤 처방을 1초 만에 판정합니다.
+- [2026 집 살 때·이사 숨은 부대비용 1초 총계산기 & D-60 체크리스트](https://suw0ne.github.io/valus-lab/moving-cost-checklist.html): 전국 43,973개 아파트 실거래가 연동으로 취득세·중개복비·등기비용·포장이사·구축 올수리 인테리어·입주청소·가전까지 집값 외 숨은 부대비용 총액과 구축 올수리 vs 신축 실질 총비용, D-60~잔금 체크리스트를 1초 만에 계산합니다.
+- [전국 모든 아파트 실거래가 탐색기](https://suw0ne.github.io/valus-lab/nationwide-trades.html): 국토교통부 실거래가 공개시스템 공식 데이터 기반 대한민국 전국 253개 시군구 모든 아파트·분양입주권·오피스텔 실거래가·전월세·신고가·전세가율 통합 검색기
+- [2026 정책대출 3종(신생아특례·디딤돌·버팀목) 자격·우대금리·이자 절감 판정기](https://suw0ne.github.io/valus-lab/policy-loan-fit.html): 부부합산 연소득·순자산·주택가만 입력하면 2026 신생아 특례·내집마련 디딤돌·신혼/청년 버팀목 정책대출 자격 통과 여부, 우대금리, 최대 한도, 시중은행 주담대 대비 30년 이자 절감액과 기금e든든 방공제 체크리스트를 1초 만에 판정합니다.
+- [내 통합 순자산 포트폴리오 (부동산 4.4만 실거래 · 주식 · 코인 · 대출)](https://suw0ne.github.io/valus-lab/portfolio.html): 국토부 전국 43,973개 아파트 실거래가 자동 연동 + 증권사/거래소 CSV 100% 브라우저 로컬 업로드 통합 순자산·LTV·현금흐름 포트폴리오
+- [2026 부동산 보유세(재산세·종부세) & 가족 증여세 계산기](https://suw0ne.github.io/valus-lab/property-gift-tax.html): 전국 43,973개 아파트 실거래가로 2026 재산세·종부세 및 단독 vs 부부 공동명의 유불리를 1초 비교하고, 배우자 6억·자녀 5천·혼인/출산 1.5억 가족 증여세를 즉시 계산합니다.
+- [은퇴·파이어(FIRE)·국민연금·배당 100세 월 현금흐름 시뮬레이터](https://suw0ne.github.io/valus-lab/retire-cashflow.html): 현재 금융자산·월 저축액·은퇴 희망 나이·국민연금·주택연금을 합산해 100세까지 자산 고갈 여부와 65세 이후 월 현금흐름 구성을 1초 만에 판정합니다.
+- [2026 연봉 실수령액 · 연말정산 환급 & 금융소득종합과세(2천만) 진단기](https://suw0ne.github.io/valus-lab/salary-tax.html): 2026년 4대보험·근로소득세 반영 월 실수령액, 연봉 1천만 원 인상 시 체감 월급, 연말정산 환급 예측과 배당·이자 금융소득종합과세(2,000만 원) 초과 여부를 1초 만에 판정합니다.
+- [2026 퇴직금 실수령액 · IRP 연금 30~40% 감면 & DB vs DC 수익률 계산기](https://suw0ne.github.io/valus-lab/severance-irp-tax.html): 근속연수와 월급만 입력하면 2026 상향 근속연수공제 기준 퇴직소득세·일시금 실수령액과 IRP 연금수령(1~10년 30%·11년차+ 40% 감면) 절세 효과, 퇴직연금 DB vs DC 수익률 역전 시점을 1초 만에 비교합니다.
+- [절세 계좌 ISA·연금저축·IRP 10년 복리 시뮬레이터](https://suw0ne.github.io/valus-lab/tax-shield-sim.html): 총급여와 월 투자금만 넣으면 중개형 ISA·연금저축·IRP 최적 납입 순서와 연말정산 환급액, 일반 과세 계좌(15.4%) 대비 10년 누적 절세 격차를 1초 만에 계산합니다.
+- [매수 vs 전세·월세 5년 승부 & 갈아타기 1·2·3 판정기](https://suw0ne.github.io/valus-lab/tradeup-vs-rent.html): 전국 43,973개 아파트 실거래가와 내 순자산 포트폴리오를 연결해 지금 매수 vs 전세 vs 월세 5년 순자산 승부와 1주택 상급지 갈아타기 일시적 2주택 1·2·3 비과세 타임라인을 1초 만에 판정합니다.
+- [내 관심 단지·종목 10초 데일리 브리핑 & 알림 센터](https://suw0ne.github.io/valus-lab/watchlist-briefing.html): 내가 찜한 전국 43,973개 아파트 실거래 변동·목표가 도달 여부와 주요 지수·종목 52주 위치, 환율·미10년금리·공포지수 알림을 한 화면에서 10초 만에 브리핑합니다.
+
+## 핵심 계산기 빠른 딥링크
 - [내집마련 자금·스트레스 DSR 3단계 계산기](https://suw0ne.github.io/valus-lab/?tool=dsr): 연봉·기존 원리금·보유 현금 기준 안전 매수 상한가 및 월 상환액 계산
 - [갈아타기 취득세·중개수수료 계산기](https://suw0ne.github.io/valus-lab/?tool=tradeup): 6억~9억 누진 취득세, 85㎡ 초과 농어촌특별세, 매도·매수 복비 합산
 - [전세 vs 월세 5년 기회비용 비교기](https://suw0ne.github.io/valus-lab/?tool=rent): 전세대출 이자, 내 현금 세후 기회비용, 월세 누적 총액 비교
-- [2026 연말정산·연금저축·IRP·ISA 절세 시뮬레이터](https://suw0ne.github.io/valus-lab/?tool=tax): 총급여 5,500만 원 기준 16.5%/13.2% 세액공제(최대 900만 한도) 및 ISA 비과세·만기 연금전환 추가공제 계산
-- [2026 아파트 청약 가점 계산기](https://suw0ne.github.io/valus-lab/?tool=cheongyak): 무주택 기간(32점)·부양가족(35점)·본인 및 배우자 통장 합산(최대 3점, 상한 17점) 84점 만점 즉시 계산
+- [2026 연말정산·연금저축·IRP·ISA 절세 시뮬레이터](https://suw0ne.github.io/valus-lab/?tool=tax): 총급여 5,500만 원 기준 16.5%/13.2% 세액공제 및 ISA 비과세·만기 연금전환 계산
+- [2026 아파트 청약 가점 계산기](https://suw0ne.github.io/valus-lab/?tool=cheongyak): 무주택 기간(32점)·부양가족(35점)·청약통장 합산(17점) 84점 만점 즉시 계산
+- [청약·분양 안전마진 및 계약금 스케줄 계산기](https://suw0ne.github.io/valus-lab/?tool=margin): 주변 시세 대비 안전마진과 계약금·중도금·잔금 현금흐름 1초 점검
 
 ## 최신 정책·철도·대출 리서치 브리핑
-- [제5차 철도산업발전기본계획 확정, 수도권 GTX 적기 추진과 철도지하화 실수요 점검](https://suw0ne.github.io/valus-lab/briefings/pt57.html) (철도·교통망 · 2026.12.09)
-- [서울 아파트 거래량 2천건대 둔화와 전셋값 상승 교차, 갈아타기 자금 점검 기준](https://suw0ne.github.io/valus-lab/briefings/pt58.html) (수도권 수급 · 2026.12.08)
-- [미 FOMC 경계 속 원·달러 환율 1,320원대 강보합, 대출 금리와 환전 분할 체크](https://suw0ne.github.io/valus-lab/briefings/pt59.html) (금리·세제·거시 · 2026.12.09)
-- [“전기·수도·카드 내역까지”…경기도, 토지거래허가구역 아파트 실거주 전수 점검](https://suw0ne.github.io/valus-lab/briefings/pt54.html) (부동산 정책 · 2026.12.06)
-- [분양가상한제도 못 막은 분양가 상승…택지지구 후속 단지 평균 3,589만 원 올라](https://suw0ne.github.io/valus-lab/briefings/pt55.html) (청약·LH 안전마진 · 2026.12.07)
-- [서울 강서구 관통 GTX-E·F 등 3개 철도노선, 제5차 국가철도망 계획안 반영](https://suw0ne.github.io/valus-lab/briefings/pt56.html) (철도·교통망 · 2026.12.06)
-- [12/4 제5차 국가철도망 공청회: 부천 대장 GTX-D·E·F·대장홍대 4중 환승 허브와 7~10년 시차 점검](https://suw0ne.github.io/valus-lab/briefings/pt49.html) (철도·교통망 · 2026.12.06)
-- [경기남부광역철도(잠실~판교~수지~광교~봉담) 5차 철도망 반영, 역 도보거리별 체감 차이 3가지](https://suw0ne.github.io/valus-lab/briefings/pt50.html) (철도·교통망 · 2026.12.06)
-- [잠실 엘스 31.5억·헬리오 30억·올파포 29억대…수도권 대장 아파트 15곳 실거래 키맞추기 기준](https://suw0ne.github.io/valus-lab/briefings/pt51.html) (수도권 수급 · 2026.12.06)
-- [대치·반포·목동 등 수도권 12대 학군지, 하락장에도 전세·매매 하방 경직성이 강한 3가지 구조](https://suw0ne.github.io/valus-lab/briefings/pt52.html) (부동산 정책 · 2026.12.06)
-- [10년 뒤 GTX 계획안 vs 지금 타는 수도권 17개 지하철 환승역, 실거주 선택 3단 기준](https://suw0ne.github.io/valus-lab/briefings/pt53.html) (철도·교통망 · 2026.12.06)
-- [계양 카이브 유보라 무순위 366세대(12/9 접수), 84A 8.26억 실질원가·안전마진 검증](https://suw0ne.github.io/valus-lab/briefings/pt46.html) (청약·LH 안전마진 · 2026.12.06)
 
 ## 연결 채널
 - 스레드(@valus.insight): https://www.threads.net/@valus.insight

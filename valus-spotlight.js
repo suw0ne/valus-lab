@@ -35,6 +35,7 @@
   }
 
   var QUICK_TOOLS = [
+    { id: 'health-ins-regional', title: '2026 지역가입자 건보료 · 피부양자 탈락 & 임의계속가입 36개월 절감 판정기', sub: '퇴사·은퇴 후 지역건보료(재산 1억 공제) · 임의계속가입 절감 · 피부양자 2천/5.4억 판정', href: './health-ins-regional.html', kw: '건보료 건강보험료 지역가입자 피부양자 탈락 임의계속가입 36개월 퇴사 은퇴 재산과표 5.4억 9억 2천만' },
     { id: 'severance-irp-tax', title: '2026 퇴직금 실수령액 · IRP 연금 30~40% 감면 & DB vs DC 수익률 계산기', sub: '상향 근속연수공제 퇴직소득세 · 일시금 vs IRP 연금 절세 · 퇴직연금 DB vs DC 역전', href: './severance-irp-tax.html', kw: '퇴직금 퇴직소득세 실수령액 irp 연금수령 30 40 감면 근속연수공제 db dc 퇴직연금 이직 퇴사' },
     { id: 'auto-lease-vs-buy', title: '2026 자동차 현금 vs 할부 vs 장기렌트 vs 리스 5년 TCO·DSR 승부', sub: '취등록세·보험·잔존가치·사업자 경비 절세 · 할부 주담대 DSR 타격 1초 계산', href: './auto-lease-vs-buy.html', kw: '자동차 차량 현금 할부 장기렌트 리스 tco 5년 총비용 카푸어 적정차값 취등록세 오토캐시백 사업자 경비 dsr' },
     { id: 'policy-loan-fit', title: '2026 정책대출 3종(신생아특례·디딤돌·버팀목) 자격·우대금리·이자 절감 판정기', sub: '소득·순자산·주택가 1초 통과 판정 · 시중 주담대 대비 30년 이자 절감 · 방공제', href: './policy-loan-fit.html', kw: '정책대출 신생아특례 디딤돌 버팀목 신혼부부 청년 기금e든든 우대금리 방공제 mci mcg 2.5억 5억' },
@@ -69,6 +70,7 @@
     { label: '삼성전자', q: '삼성전자' },
     { label: '엔비디아', q: 'NVDA' },
     { label: 'SCHD', q: 'SCHD' },
+    { label: '지역건보료·피부양자', href: './health-ins-regional.html' },
     { label: '퇴직금·IRP 30~40%절세', href: './severance-irp-tax.html' },
     { label: '자동차 TCO·렌트vs할부', href: './auto-lease-vs-buy.html' },
     { label: '신생아·디딤돌 대출', href: './policy-loan-fit.html' },
