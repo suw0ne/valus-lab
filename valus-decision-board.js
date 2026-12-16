@@ -288,6 +288,33 @@
         { label: "💼 내 LTV·비상금 진단하기", href: "./portfolio.html", primary: true },
         { label: "🏠 전국 매물·실거래 비교", href: "./listings.html", primary: false }
       ]
+    },
+    newlywed_family: {
+      label: "👶 신혼·출산·자녀",
+      headline: "2026 신생아특례·디딤돌 우대금리와 0세 비과세 증여·부모급여를 먼저 챙기면 수천만 원~1억+ 격차가 생겨요",
+      checks: [
+        { num: "CHECK 01", title: "신생아특례·디딤돌·버팀목 1초 자격 먼저 통과 확인", body: "부부합산 연소득·순자산(4.69억/3.45억)·주택가 기준을 통과하면 시중 주담대 대비 30년간 1억 원대 이자 절감이 가능해요." },
+        { num: "CHECK 02", title: "부모급여·아동수당(3,060만) 전용 계좌 분리 적립", body: "생활비 통장에 섞이지 않게 자녀 전용 계좌로 자동이체하고 0세 2천만 비과세 신고(홈택스 3개월 내)를 완료하세요." },
+        { num: "CHECK 03", title: "신차 구매 전 주담대 DSR 타격 선점검", body: "차량 할부·리스는 주담대 한도를 1억 원 안팎 줄이므로 내 집 마련 직전이라면 5년 TCO와 DSR 영향을 먼저 비교하세요." }
+      ],
+      ctas: [
+        { label: "🏦 신생아·디딤돌 정책대출 1초 판정", href: "./policy-loan-fit.html", primary: true },
+        { label: "👶 자녀 증여 1억+·부모급여 계산", href: "./child-wealth-plan.html", primary: false }
+      ]
+    },
+    retire_tax: {
+      label: "🌅 퇴사·은퇴·상속",
+      headline: "퇴직금 IRP 30~40% 감면 · 임의계속가입 36개월 · 상속세 4대 공제 3가지만 챙겨도 세금·건보료 수천만 원을 지켜요",
+      checks: [
+        { num: "CHECK 01", title: "퇴직금 일시금 vs IRP 연금(30~40% 감면) 비교", body: "만 55세 이후 IRP 연금으로 10년+ 분산 수령하면 퇴직소득세를 30~40% 감면받고 세전 원금 전체를 과세이연으로 굴려요." },
+        { num: "CHECK 02", title: "퇴사 후 2개월 내 임의계속가입·피부양자 점검", body: "지역건보료가 급등할 경우 최초 납부기한 2개월 내 임의계속가입을 신청하면 36개월간 이전 직장 건보료 수준으로 방어해요." },
+        { num: "CHECK 03", title: "상속세 4대 공제 및 10년 사전증여 시뮬레이션", body: "일괄 5억·배우자 5~30억·금융 2억·동거주택 6억 공제와 10년 주기 사전증여 분산 절세액을 미리 숫자로 확인하세요." }
+      ],
+      ctas: [
+        { label: "💼 퇴직금·IRP 30~40% 감면 계산", href: "./severance-irp-tax.html", primary: true },
+        { label: "🏥 지역건보료·피부양자 1초 판정", href: "./health-ins-regional.html", primary: false },
+        { label: "📜 상속세 4대 공제 비교", href: "./inheritance-tax-sim.html", primary: false }
+      ]
     }
   };
 
