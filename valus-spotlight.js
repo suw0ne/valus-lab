@@ -35,6 +35,7 @@
   }
 
   var QUICK_TOOLS = [
+    { id: 'auto-lease-vs-buy', title: '2026 자동차 현금 vs 할부 vs 장기렌트 vs 리스 5년 TCO·DSR 승부', sub: '취등록세·보험·잔존가치·사업자 경비 절세 · 할부 주담대 DSR 타격 1초 계산', href: './auto-lease-vs-buy.html', kw: '자동차 차량 현금 할부 장기렌트 리스 tco 5년 총비용 카푸어 적정차값 취등록세 오토캐시백 사업자 경비 dsr' },
     { id: 'policy-loan-fit', title: '2026 정책대출 3종(신생아특례·디딤돌·버팀목) 자격·우대금리·이자 절감 판정기', sub: '소득·순자산·주택가 1초 통과 판정 · 시중 주담대 대비 30년 이자 절감 · 방공제', href: './policy-loan-fit.html', kw: '정책대출 신생아특례 디딤돌 버팀목 신혼부부 청년 기금e든든 우대금리 방공제 mci mcg 2.5억 5억' },
     { id: 'child-wealth-plan', title: '2026 자녀 증여·20년 복리 1억+ & 부모급여·교육비 통합 플래너', sub: '0·10·20세 비과세 증여 복리 · 부모급여·아동수당 역산 · 교육비 로드맵', href: './child-wealth-plan.html', kw: '자녀 증여 미성년 비과세 2천만 5천만 복리 1억 부모급여 아동수당 첫만남이용권 교육비 홈택스 유기정기금' },
     { id: 'debt-diet-planner', title: '2026 다중 부채 탈출 · 애벌랜치 vs 스노우볼 & DSR 회복 역산기', sub: '신용·마통·카드론 상환 순서 총이자 절감 · 마통 해지 시 주담대 한도 회복', href: './debt-diet-planner.html', kw: '부채 빚 갚기 상환 순서 애벌랜치 스노우볼 마통 마이너스통장 신용대출 카드론 dsr 한도 회복' },
@@ -67,6 +68,7 @@
     { label: '삼성전자', q: '삼성전자' },
     { label: '엔비디아', q: 'NVDA' },
     { label: 'SCHD', q: 'SCHD' },
+    { label: '자동차 TCO·렌트vs할부', href: './auto-lease-vs-buy.html' },
     { label: '신생아·디딤돌 대출', href: './policy-loan-fit.html' },
     { label: '자녀 증여·1억+', href: './child-wealth-plan.html' },
     { label: '부채 탈출·DSR', href: './debt-diet-planner.html' },

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; script-src 'self'; connect-src 'self';" />
+  <title>2026 자동차 현금 vs 할부 vs 장기렌트 vs 리스 5년 총비용(TCO)·DSR 승부 계산기 | VALUS LAB</title>
+  <meta name="description" content="차량가·보유기간·사업자 여부만 선택하면 2026 자동차 현금 일시불·할부·장기렌트·리스 4종 방식의 취등록세·보험·자동차세·잔존가치·경비 절세를 반영한 5년 실질 총비용(TCO)과 연봉별 적정 차값·주담대 DSR 타격을 1초 만에 비교합니다." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="./valus-auto-lease-vs-buy.css?v=1200" />
+  <link rel="stylesheet" href="./valus-next-journey.css?v=1200" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f6f8fa;
+      color: #191f28;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .valb-page-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 52px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+    }
+    .valb-page-bar-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+    .valb-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #191f28;
+      font-weight: 800;
+      font-size: 0.94rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .valb-brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: #080e1d;
+      color: #dfc173;
+      font-weight: 900;
+      font-size: 0.82rem;
+    }
+    .valb-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      min-width: 0;
+    }
+    .valb-nav-links::-webkit-scrollbar {
+      display: none;
+    }
+    .valb-nav-link {
+      text-decoration: none;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: #4e5968;
+      padding: 6px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .valb-nav-link:hover {
+      background: #eef4ff;
+      color: #1b64da;
+    }
+    @media (max-width: 520px) {
+      .valb-nav-link { font-size: 0.74rem; padding: 5px 7px; }
+      .valb-nav-link:nth-child(n+4) { display: none; }
+    }
+    .valb-page-main {
+      max-width: 1180px;
+      margin: 16px auto 44px;
+      padding: 0 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="valb-page-bar">
+    <div class="valb-page-bar-inner">
+      <a class="valb-brand" href="./">
+        <span class="valb-brand-mark">V</span>
+        <span>VALUS LAB</span>
+      </a>
+      <nav class="valb-nav-links" aria-label="핵심 이동">
+        <a class="valb-nav-link" href="./">홈</a>
+        <a class="valb-nav-link" href="./debt-diet-planner.html">DSR 회복</a>
+        <a class="valb-nav-link" href="./salary-tax.html">연봉 실수령</a>
+        <a class="valb-nav-link" href="./money-checkup.html">자산 건강검진</a>
+        <a class="valb-nav-link" href="./policy-loan-fit.html">정책대출 3종</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="valb-page-main">
+    <div id="valusAutoTcoApp"></div>
+  </main>
+
+  <script src="./valus-auto-lease-vs-buy.js?v=1200" defer></script>
+  <script src="./valus-next-journey.js?v=1200" defer></script>
+</body>
+</html>
