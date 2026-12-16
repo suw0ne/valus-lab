@@ -1177,6 +1177,9 @@ footer#slide-ecosystem .footer-meta {
     overflow-x: auto;
     scrollbar-width: none;
     padding-bottom: 2px;
+    padding-right: 18px;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
   }
   .vtoss-quick-row::-webkit-scrollbar { display: none; }
   .vtoss-qpill { flex-shrink: 0; font-size: 0.78rem; padding: 0 12px; height: 34px; }

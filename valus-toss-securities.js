@@ -905,6 +905,30 @@
               return '<button type="button" class="vts-period-btn' + (state.period === p ? ' active' : '') + '" data-vts-per="' + p + '">' + lbl + '</button>';
             }).join('') +
           '</div>' +
+          (function () {
+            // v117.0: 토스증권 시그니처 '그때 넣었으면 지금 얼마?' 1초 타임머신 바
+            var tmAmt = Number(state.simMan) || 1000;
+            var tmNow = Math.max(0, Math.round(tmAmt * (1 + perRet / 100)));
+            var tmDiff = tmNow - tmAmt;
+            var tmUp = tmDiff >= 0;
+            var presets = [100, 500, 1000, 3000];
+            return '<div class="vts-tm-box" aria-label="과거 수익 1초 타임머신">' +
+              '<div class="vts-tm-top">' +
+                '<span class="vts-tm-lbl">⏱️ ' + perLbl + ' 전 넣었으면 지금 얼마?</span>' +
+                '<div class="vts-tm-chips">' +
+                  presets.map(function (pm) {
+                    var pl = pm >= 1000 ? (pm / 1000) + '천만' : (pm + '만');
+                    return '<button type="button" class="vts-tm-chip' + (tmAmt === pm ? ' is-on' : '') + '" data-vts-tm="' + pm + '">' + pl + '</button>';
+                  }).join('') +
+                '</div>' +
+              '</div>' +
+              '<div class="vts-tm-res">' +
+                '<span>' + tmAmt.toLocaleString('ko-KR') + '만 원 → <strong class="vts-tm-now">' + tmNow.toLocaleString('ko-KR') + '만 원</strong></span>' +
+                '<span class="vts-tm-diff ' + (tmUp ? 'up' : 'dn') + '">' + (tmUp ? '+' : '') + tmDiff.toLocaleString('ko-KR') + '만 원 (' + (perUp ? '+' : '') + perRet.toFixed(1) + '%)</span>' +
+              '</div>' +
+              '<div class="vts-tm-note">선택 기간 과거 추이 단순 환산(세금·수수료 제외, 참고용)</div>' +
+            '</div>';
+          })() +
           compareTableHtml +
           '<div class="vts-52w-bar">' +
             '<div style="display:flex;justify-content:space-between;font-weight:800;color:#333d4b;"><span>52주 가격 위치</span><span style="color:#2563eb;">하단 대비 ' + pos52 + '% 구간</span></div>' +
@@ -913,8 +937,9 @@
           '</div>' +
         '</div>' +
 
-        '<div style="padding:11px 13px;border-radius:12px;background:#eff6ff;border:1px solid #bfdbfe;font-size:0.8rem;font-weight:800;color:#1e3a8a;line-height:1.48;margin-bottom:12px;">' +
-          '✨ <strong>10초 쉬운 해석:</strong> ' + esc(posEasy + divEasy) +
+        '<div class="vts-easy-box">' +
+          '<div class="vts-easy-txt">✨ <strong>10초 쉬운 해석:</strong> ' + esc(posEasy + divEasy) + '</div>' +
+          '<button type="button" class="vts-copy-btn" id="vts-copy-stock-brief">📋 요약 복사</button>' +
         '</div>' +
 
         '<div class="vts-metric-grid">' +
@@ -1019,6 +1044,28 @@
     bd.querySelectorAll('[data-vts-per]').forEach(function (b) {
       b.onclick = function () { state.period = b.getAttribute('data-vts-per'); renderDetailModal(); };
     });
+    bd.querySelectorAll('[data-vts-tm]').forEach(function (tb) {
+      tb.onclick = function () {
+        state.simMan = Number(tb.getAttribute('data-vts-tm')) || 1000;
+        renderDetailModal();
+      };
+    });
+    var copyStBtn = document.getElementById('vts-copy-stock-brief');
+    if (copyStBtn) {
+      copyStBtn.onclick = function () {
+        var curPerRet = calcSeriesRetPct(series);
+        var pLbl2 = state.period === '1M' ? '1달' : (state.period === '3M' ? '3달' : '1년');
+        var briefTxt = '[VALUS 종목 10초 요약] ' + a.name + ' (' + a.ticker + ')\n' +
+          '• 현재가: ' + formatAssetPrice(a) + ' (' + chgTxt + ' · ' + pLbl2 + ' ' + (curPerRet >= 0 ? '+' : '') + curPerRet.toFixed(1) + '%)\n' +
+          '• 배당/금리: 연 ' + a.divPct.toFixed(2) + '% · 52주 하단 대비 ' + pos52 + '% 구간\n' +
+          '• 핵심: ' + (a.oneliner || '');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(briefTxt).catch(function () {});
+        }
+        copyStBtn.textContent = '✓ 복사됨';
+        setTimeout(function () { if (copyStBtn) copyStBtn.textContent = '📋 요약 복사'; }, 1800);
+      };
+    }
     bd.querySelectorAll('[data-vts-cmp]').forEach(function (cb) {
       cb.onclick = function () { state.compareId = cb.getAttribute('data-vts-cmp'); renderDetailModal(); };
     });

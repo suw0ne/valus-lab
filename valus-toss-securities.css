@@ -746,3 +746,106 @@
   box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
   pointer-events: none;
 }
+
+/* VALUS LAB v117.0 — 토스증권 1초 과거 수익 타임머신 바 + 종목 10초 요약 복사 */
+.vts-tm-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e5e8eb;
+}
+.vts-tm-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 7px;
+}
+.vts-tm-lbl {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #333d4b;
+}
+.vts-tm-chips {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.vts-tm-chip {
+  appearance: none;
+  border: 1px solid #d5dbe3;
+  background: #ffffff;
+  color: #4e5968;
+  border-radius: 8px;
+  padding: 3px 8px;
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.vts-tm-chip.is-on {
+  background: #191f28;
+  border-color: #191f28;
+  color: #ffffff;
+}
+.vts-tm-res {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #333d4b;
+  font-variant-numeric: tabular-nums;
+}
+.vts-tm-now {
+  color: #191f28;
+  font-weight: 900;
+}
+.vts-tm-diff {
+  font-weight: 900;
+}
+.vts-tm-diff.up { color: #e11d48; }
+.vts-tm-diff.dn { color: #2563eb; }
+.vts-tm-note {
+  margin-top: 4px;
+  font-size: 0.67rem;
+  color: #8b95a1;
+}
+.vts-easy-box {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  margin-bottom: 12px;
+}
+.vts-easy-txt {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #1e3a8a;
+  line-height: 1.48;
+  min-width: 0;
+}
+.vts-copy-btn {
+  appearance: none;
+  flex-shrink: 0;
+  border: 1px solid #bfdbfe;
+  background: #ffffff;
+  color: #1b64da;
+  border-radius: 8px;
+  padding: 5px 9px;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.vts-copy-btn:hover { background: #dbeafe; }
