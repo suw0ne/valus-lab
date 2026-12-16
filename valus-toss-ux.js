@@ -33,7 +33,8 @@
     wizCash: 25000,
     wizDebt: 0,
     marketTab: 'summary', // 'summary' | 'gauges' | 'pulse'
-    moreTab: 'tools'      // 'tools' | 'brief' | 'dwell'
+    moreTab: 'tools',     // 'tools' | 'brief' | 'dwell'
+    toolGroup: 'season'   // 'season' | 'estate' | 'wealth'
   };
 
   function esc(v) {
@@ -542,13 +543,32 @@
         '</div>' +
 
         '<div class="vtoss-tab-pane"' + (state.moreTab === 'tools' ? '' : ' hidden') + '>' +
+          '<div class="vtoss-tgrp-bar" role="tablist" aria-label="계산기 테마 선택">' +
+            '<button type="button" class="vtoss-tgrp-chip' + (state.toolGroup === 'season' ? ' is-on' : '') + '" data-vt-tgrp="season">🗓️ 12월 연말정산·절세 6선</button>' +
+            '<button type="button" class="vtoss-tgrp-chip' + (state.toolGroup === 'estate' ? ' is-on' : '') + '" data-vt-tgrp="estate">🏠 부동산·대출 핵심 6선</button>' +
+            '<button type="button" class="vtoss-tgrp-chip' + (state.toolGroup === 'wealth' ? ' is-on' : '') + '" data-vt-tgrp="wealth">💼 노후·상속·생활 6선</button>' +
+          '</div>' +
           '<div class="vtoss-tool-grid-6">' +
-            '<a class="vtoss-tool-tile" href="./budget-finder.html"><strong>🧭 내 돈으로 살 집</strong><span>연봉·현금으로 가능한 전국 4.4만 아파트</span></a>' +
-            '<a class="vtoss-tool-tile" href="./jeonse-safety.html"><strong>🛡️ 전세 안전진단 (HUG 126%)</strong><span>깡통전세·보증보험·반전세 협상안 1초 판정</span></a>' +
-            '<a class="vtoss-tool-tile" href="./tradeup-vs-rent.html"><strong>🔄 매수 vs 전월세 5년 승부</strong><span>5년 뒤 순자산 격차 · 1·2·3 비과세 판정</span></a>' +
-            '<a class="vtoss-tool-tile" href="./loan-refinance.html"><strong>🏦 대출 갈아타기 · 중도상환</strong><span>대환 본전 개월과 총이자 절감 계산</span></a>' +
-            '<a class="vtoss-tool-tile" href="./salary-tax.html"><strong>🧾 2026 연봉 · 연말정산 환급</strong><span>세후 실수령액 · 배당 2천만 건보료 경보</span></a>' +
-            '<a class="vtoss-tool-tile" href="./tax-shield-sim.html" id="vtoss-taxshield-link"><strong>💰 ISA · 연금 · IRP 절세 복리</strong><span>연말정산 환급 최대화 납입 순서 비교</span></a>' +
+            (state.toolGroup === 'season'
+              ? '<a class="vtoss-tool-tile" href="./credit-card-tax-refund.html"><strong>💳 신용·체크 25% 카드 소득공제</strong><span>황금비율 2배 환급 · 맞벌이 몰아주기 승자</span></a>' +
+                '<a class="vtoss-tool-tile" href="./housing-tax-deduct.html"><strong>🏡 2026 연말정산 4대 주거공제</strong><span>월세 17%·전세대출 400만·주담대 2천만·청약</span></a>' +
+                '<a class="vtoss-tool-tile" href="./etf-isa-compare.html"><strong>📊 미국 ETF 4계좌 10년 세후 승부</strong><span>국내일반·ISA·연금 vs 미국직구 실수령 비교</span></a>' +
+                '<a class="vtoss-tool-tile" href="./tax-shield-sim.html" id="vtoss-taxshield-link"><strong>💰 ISA · 연금 · IRP 절세 복리</strong><span>12월 31일 전 세액공제 900만 최적 납입</span></a>' +
+                '<a class="vtoss-tool-tile" href="./freelancer-tax-sim.html"><strong>🧾 3.3% 프리랜서·N잡러 5월 종소세</strong><span>환급/추가납부 · 단순경비율 vs 장부 · 노란우산</span></a>' +
+                '<a class="vtoss-tool-tile" href="./salary-tax.html"><strong>🧮 2026 연봉 실수령 · 연말정산</strong><span>4대보험 세후 월급 · 금융소득 2천만 경보</span></a>'
+              : (state.toolGroup === 'estate'
+                ? '<a class="vtoss-tool-tile" href="./budget-finder.html"><strong>🧭 내 돈으로 살 집</strong><span>연봉·현금·금리별 전국 4.4만 아파트 역탐색</span></a>' +
+                  '<a class="vtoss-tool-tile" href="./jeonse-safety.html"><strong>🛡️ 전세 안전진단 (HUG 126%)</strong><span>깡통전세·보증보험·반전세 협상안 1초 판정</span></a>' +
+                  '<a class="vtoss-tool-tile" href="./tradeup-vs-rent.html"><strong>🔄 매수 vs 전월세 5년 승부</strong><span>5년 뒤 순자산 격차 · 1·2·3 비과세 판정</span></a>' +
+                  '<a class="vtoss-tool-tile" href="./policy-loan-fit.html"><strong>🏦 신생아특례·디딤돌·버팀목</strong><span>정책대출 자격·우대금리·30년 이자 절감</span></a>' +
+                  '<a class="vtoss-tool-tile" href="./realty-capital-gains.html"><strong>📈 2026 양도소득세 · 장특 80%</strong><span>12억 비과세 초과 · 공동명의 · 2주택 중과</span></a>' +
+                  '<a class="vtoss-tool-tile" href="./moving-cost-checklist.html"><strong>🚚 집 살 때·이사 숨은 부대비용</strong><span>취득세·복비·등기·올수리 현금 총계산</span></a>'
+                : '<a class="vtoss-tool-tile" href="./national-pension-timing.html"><strong>🧓 국민연금 조기·정상·연기 승부</strong><span>100세 손익분기 · 피부양자 2천만 경보</span></a>' +
+                  '<a class="vtoss-tool-tile" href="./parental-unemp-benefit.html"><strong>🍼 육아휴직 6+6 · 실업급여 계산</strong><span>부부 최대 4,000만 · 조기재취업수당 50%</span></a>' +
+                  '<a class="vtoss-tool-tile" href="./severance-irp-tax.html"><strong>💼 퇴직금 실수령 · IRP 30~40%</strong><span>일시금 vs 연금 절세 · DB vs DC 비교</span></a>' +
+                  '<a class="vtoss-tool-tile" href="./health-ins-regional.html"><strong>🏥 퇴사·은퇴 지역건보료 판정</strong><span>임의계속가입 36개월 절감 · 피부양자 탈락</span></a>' +
+                  '<a class="vtoss-tool-tile" href="./inheritance-tax-sim.html"><strong>📜 2026 상속세 4대 공제 · 사전증여</strong><span>일괄 5억·배우자 30억·동거주택 6억 비교</span></a>' +
+                  '<a class="vtoss-tool-tile" href="./auto-lease-vs-buy.html"><strong>🚗 자동차 현금·할부·렌트·리스</strong><span>5년 총비용(TCO) · 주담대 DSR 타격 계산</span></a>')) +
           '</div>' +
         '</div>' +
 
@@ -583,6 +603,12 @@
     host.querySelectorAll('[data-vt-btab]').forEach(function (btn) {
       btn.onclick = function () {
         state.moreTab = btn.getAttribute('data-vt-btab') || 'tools';
+        renderFeed(host);
+      };
+    });
+    host.querySelectorAll('[data-vt-tgrp]').forEach(function (btn) {
+      btn.onclick = function () {
+        state.toolGroup = btn.getAttribute('data-vt-tgrp') || 'season';
         renderFeed(host);
       };
     });
