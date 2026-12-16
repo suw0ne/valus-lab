@@ -951,6 +951,21 @@ footer#slide-ecosystem .footer-meta {
   font-weight: 800;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
+@media (max-width: 480px) {
+  .vtoss-seg {
+    width: 100%;
+    justify-content: space-between;
+    gap: 2px;
+    padding: 3px;
+  }
+  .vtoss-seg-btn {
+    flex: 1 1 auto;
+    padding: 6px 6px;
+    font-size: 0.71rem;
+    letter-spacing: -0.02em;
+    text-align: center;
+  }
+}
 
 /* 4열 플랫 핵심 지표 스트립 (카드 중첩 제거) */
 .vtoss-kpi4 {

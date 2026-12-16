@@ -204,6 +204,14 @@
   border-color: #1b64da;
   color: #1b64da;
 }
+@media (max-width: 480px) {
+  .vpub-toggle-btn {
+    font-size: 0.72rem;
+    padding: 8px 3px;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+}
 
 .vpub-kpi-banner {
   background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
