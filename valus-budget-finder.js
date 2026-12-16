@@ -53,10 +53,19 @@
   }
 
   var PRESETS = [
-    { label: "신혼 · 현금 1.5억 / 합산 연봉 9천", cash: 15000, income: 9000, debt: 2000, sido: "41" },
-    { label: "수도권 첫집 · 현금 2.5억 / 연봉 1.1억", cash: 25000, income: 11000, debt: 0, sido: "11" },
-    { label: "갈아타기 · 현금 5억 / 합산 연봉 1.5억", cash: 50000, income: 15000, debt: 3000, sido: "11" },
-    { label: "1인 직장인 · 현금 1억 / 연봉 6천", cash: 10000, income: 6000, debt: 1000, sido: "28" }
+    { label: "신혼 · 현금 1.5억 / 연봉 9천 (경기)", cash: 15000, income: 9000, debt: 2000, sido: "41" },
+    { label: "수도권 첫집 · 현금 2.5억 / 연봉 1.1억 (서울)", cash: 25000, income: 11000, debt: 0, sido: "11" },
+    { label: "갈아타기 · 현금 5억 / 연봉 1.5억 (서울)", cash: 50000, income: 15000, debt: 3000, sido: "11" },
+    { label: "부산 광역시 · 현금 2억 / 연봉 1억", cash: 20000, income: 10000, debt: 0, sido: "26" },
+    { label: "대구 광역시 · 현금 1.5억 / 연봉 8천", cash: 15000, income: 8000, debt: 1000, sido: "27" },
+    { label: "대전·충청 · 현금 1.5억 / 연봉 8.5천", cash: 15000, income: 8500, debt: 0, sido: "30" }
+  ];
+
+  var RATE_CHIPS = [
+    { rate: 2.4, lbl: "2.4% 정책(신생아·디딤돌)" },
+    { rate: 3.6, lbl: "3.6% 금리인하" },
+    { rate: 4.2, lbl: "4.2% 현재 시중" },
+    { rate: 5.2, lbl: "5.2% 금리상승" }
   ];
 
   function escHtml(v) {
@@ -210,8 +219,11 @@
       sidoCd: "11",
       lawdFilter: "ALL",
       activeTier: "fit",
+      query: "",
+      sortBy: "price_desc",
       pageSize: 30,
-      selectedApt: null
+      selectedApt: null,
+      copiedBrief: false
     };
 
     var sidos = (data.index && data.index.sidos) || [];
@@ -238,6 +250,14 @@
       }).join("") +
       "      </select></div>" +
       "    </div>" +
+      '    <div class="vbf-rate-bar">' +
+      '      <div class="vbf-rate-left">' +
+      '        <span class="vbf-rate-lbl">주담대 금리 시나리오</span>' +
+      '        <span class="vbf-rate-val" data-vbf="rate-echo">연 4.2%</span>' +
+      '        <input type="range" class="vbf-rate-slider" data-vbf="rate" min="2.0" max="6.5" step="0.1" value="4.2" aria-label="주담대 금리 시나리오 조절" />' +
+      '      </div>' +
+      '      <div class="vbf-rate-chips" data-vbf="rate-chips"></div>' +
+      '    </div>' +
       '    <div class="vbf-quick-presets" data-vbf="presets"></div>' +
       '    <div class="vbf-tiers" data-vbf="tiers"></div>' +
       "  </section>" +
@@ -246,6 +266,13 @@
       '      <h2 class="vbf-sec-title" data-vbf="match-title">내 예산 진입 가능 아파트</h2>' +
       '      <span style="font-size:0.78rem;font-weight:700;color:#6b7684;" data-vbf="match-sub"></span>' +
       "    </div>" +
+      '    <div class="vbf-filter-bar">' +
+      '      <input type="search" class="vbf-search-inp" data-vbf="query" placeholder="단지명·동네 빠른 검색 (예: 래미안, 잠실, 해운대, 수성...)" autocomplete="off" />' +
+      '      <div class="vbf-sort-grp">' +
+      '        <button type="button" class="vbf-sort-btn is-on" data-vbf-act="sort" data-val="price_desc">상급지순</button>' +
+      '        <button type="button" class="vbf-sort-btn" data-vbf-act="sort" data-val="price_asc">생활비 여유순</button>' +
+      '      </div>' +
+      '    </div>' +
       '    <div class="vbf-gu-chips" data-vbf="gu-chips"></div>' +
       '    <div class="vbf-split">' +
       '      <div>' +
@@ -259,6 +286,8 @@
       "</div>";
 
     var wrapEl = root.querySelector(".vbf-root");
+    var rateEchoEl = wrapEl.querySelector('[data-vbf="rate-echo"]');
+    var rateChipsEl = wrapEl.querySelector('[data-vbf="rate-chips"]');
     var presetsEl = wrapEl.querySelector('[data-vbf="presets"]');
     var tiersEl = wrapEl.querySelector('[data-vbf="tiers"]');
     var guChipsEl = wrapEl.querySelector('[data-vbf="gu-chips"]');
@@ -275,6 +304,7 @@
     function getMatchingComplexes(budgets) {
       var capPrice = budgets[state.activeTier].price;
       var floorPrice = Math.max(10000, Math.round(capPrice * 0.55));
+      var q = (state.query || "").trim().toLowerCase();
       var out = [];
       var items = data.items || [];
       for (var i = 0; i < items.length; i++) {
@@ -286,6 +316,10 @@
         var lawd = String(r[2] || "");
         if (state.sidoCd !== "ALL" && lawd.slice(0, 2) !== state.sidoCd) continue;
         if (state.lawdFilter !== "ALL" && lawd !== state.lawdFilter) continue;
+        if (q) {
+          var hay = (String(r[0] || "") + " " + String(r[1] || "") + " " + String(r[3] || "")).toLowerCase();
+          if (hay.indexOf(q) === -1) continue;
+        }
         out.push({
           apt: r[0],
           dong: r[1],
@@ -294,8 +328,11 @@
           price_man: price
         });
       }
-      // 예산 상단에 가까울수록(상급지 우선) 정렬
-      out.sort(function (a, b) { return b.price_man - a.price_man; });
+      if (state.sortBy === "price_asc") {
+        out.sort(function (a, b) { return a.price_man - b.price_man; });
+      } else {
+        out.sort(function (a, b) { return b.price_man - a.price_man; });
+      }
       return out;
     }
 
@@ -335,13 +372,29 @@
         "</div>" +
         '<div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;">' +
         '  <button type="button" data-vbf-act="toggle-watch" style="width:100%;border:1px solid rgba(49,130,246,0.3);background:' + (isWatched(item.lawd_cd, item.apt, item.dong) ? "#191f28;color:#ffffff" : "#ffffff;color:#1b64da") + ';font-size:0.8rem;font-weight:800;padding:9px;border-radius:9px;cursor:pointer;font-family:inherit;">' + (isWatched(item.lawd_cd, item.apt, item.dong) ? "★ 내 관심 단지에 저장됨 (클릭 시 해제)" : "☆ 내 관심 단지에 담기 (비교·추적)") + "</button>" +
+        '  <button type="button" class="vbf-copy-btn" data-vbf-act="copy-verdict">' + (state.copiedBrief ? "✓ 판정 3줄 요약 복사 완료!" : "📋 이 단지 내 지갑 판정 3줄 복사") + "</button>" +
         '  <a href="./nationwide-trades.html?lawd=' + encodeURIComponent(item.lawd_cd) + "&apt=" + encodeURIComponent(item.apt) + "&dong=" + encodeURIComponent(item.dong) + '" style="flex:1;text-align:center;text-decoration:none;font-size:0.78rem;font-weight:700;padding:8px;border-radius:9px;background:#ffffff;border:1px solid rgba(15,23,42,0.14);color:#191f28;">실거래 추이 보기</a>' +
         '  <a href="./compare-rankings.html?lawdA=' + encodeURIComponent(item.lawd_cd) + "&aptA=" + encodeURIComponent(item.apt) + "&dongA=" + encodeURIComponent(item.dong) + '" style="flex:1;text-align:center;text-decoration:none;font-size:0.78rem;font-weight:700;padding:8px;border-radius:9px;background:#eef4ff;color:#1b64da;">1:1 비교하기</a>' +
+        "</div>" +
+        '<div class="vbf-bridge-3">' +
+        '  <a class="vbf-bridge-tile" href="./policy-loan-fit.html">🏦 정책대출<span>신생아·디딤돌</span></a>' +
+        '  <a class="vbf-bridge-tile" href="./moving-cost-checklist.html">🚚 부대비용<span>취득·이사·수리</span></a>' +
+        '  <a class="vbf-bridge-tile" href="./debt-diet-planner.html">✂️ DSR 회복<span>마통·신용 정리</span></a>' +
         "</div>";
     }
 
     function renderAll() {
       var budgets = computeBudgets(state.cashMan, state.incomeMan, state.existingDebtMan, state.ratePct);
+      if (rateEchoEl) rateEchoEl.textContent = "연 " + state.ratePct.toFixed(1) + "%";
+      if (rateChipsEl) {
+        rateChipsEl.innerHTML = RATE_CHIPS.map(function (rc) {
+          var on = Math.abs(state.ratePct - rc.rate) < 0.05;
+          return '<button type="button" class="vbf-rchip' + (on ? " is-on" : "") + '" data-vbf-act="rate-chip" data-val="' + rc.rate + '">' + escHtml(rc.lbl) + "</button>";
+        }).join("");
+      }
+      wrapEl.querySelectorAll('[data-vbf-act="sort"]').forEach(function (sb) {
+        sb.classList.toggle("is-on", sb.getAttribute("data-val") === state.sortBy);
+      });
 
       tiersEl.innerHTML =
         '<button type="button" class="vbf-tier vbf-tier--safe' + (state.activeTier === "safe" ? " is-active" : "") + '" data-vbf-act="tier" data-val="safe">' +
@@ -432,6 +485,8 @@
       if (ev.target.matches('[data-vbf="cash"]')) { state.cashMan = Math.max(0, Number(ev.target.value) || 0); state.pageSize = 30; renderAll(); }
       else if (ev.target.matches('[data-vbf="income"]')) { state.incomeMan = Math.max(0, Number(ev.target.value) || 0); state.pageSize = 30; renderAll(); }
       else if (ev.target.matches('[data-vbf="debt"]')) { state.existingDebtMan = Math.max(0, Number(ev.target.value) || 0); state.pageSize = 30; renderAll(); }
+      else if (ev.target.matches('[data-vbf="rate"]')) { state.ratePct = Math.max(2.0, Math.min(6.5, Number(ev.target.value) || 4.2)); state.pageSize = 30; renderAll(); }
+      else if (ev.target.matches('[data-vbf="query"]')) { state.query = ev.target.value || ""; state.pageSize = 30; renderAll(); }
     });
 
     wrapEl.addEventListener("change", function (ev) {
@@ -458,6 +513,32 @@
         state.pageSize = 30;
         syncInputsFromState();
         renderAll();
+      } else if (act === "rate-chip") {
+        state.ratePct = Number(btn.getAttribute("data-val")) || 4.2;
+        var rs = wrapEl.querySelector('[data-vbf="rate"]');
+        if (rs) rs.value = String(state.ratePct);
+        state.pageSize = 30;
+        renderAll();
+      } else if (act === "sort") {
+        state.sortBy = btn.getAttribute("data-val") || "price_desc";
+        state.pageSize = 30;
+        renderAll();
+      } else if (act === "copy-verdict" && state.selectedApt) {
+        var bCopy = computeBudgets(state.cashMan, state.incomeMan, state.existingDebtMan, state.ratePct);
+        var clCopy = calcClosingCostMan(state.selectedApt.price_man);
+        var loanCopy = Math.max(0, state.selectedApt.price_man - Math.max(0, state.cashMan - clCopy.total));
+        var pmtCopy = Math.round(calcMonthlyPmt(loanCopy, state.ratePct, 30));
+        var leftCopy = bCopy.monthlyNet - (pmtCopy + bCopy.existingMonthlyPmt);
+        var txt = "[VALUS 내 지갑 1초 판정 · " + state.selectedApt.apt + "]\n" +
+          "• 실거래 " + formatMan(state.selectedApt.price_man) + " (" + state.selectedApt.sigungu_name + " " + state.selectedApt.dong + ") · 부대비용 " + formatMan(clCopy.total) + "\n" +
+          "• 필요 주담대 " + formatMan(loanCopy) + " (연 " + state.ratePct.toFixed(1) + "% · 월 원리금 " + formatMan(pmtCopy) + ")\n" +
+          "• 집 사고 매달 남는 생활비: 월 " + formatMan(leftCopy);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).catch(function () {});
+        }
+        state.copiedBrief = true;
+        renderVerdict(state.selectedApt, bCopy);
+        setTimeout(function () { state.copiedBrief = false; renderVerdict(state.selectedApt, bCopy); }, 1800);
       } else if (act === "tier") {
         state.activeTier = btn.getAttribute("data-val") || "fit";
         state.pageSize = 30;

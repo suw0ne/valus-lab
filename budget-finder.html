@@ -7,8 +7,8 @@
   <title>내 돈으로 살 수 있는 전국 아파트 역탐색기 | VALUS LAB</title>
   <meta name="description" content="내 현금·연봉·기존대출을 넣으면 2026 스트레스 DSR 3단계와 취득세·복비를 역산해 전국 43,973개 아파트 중 실제로 살 수 있는 단지와 매달 남는 생활비를 1초 만에 판정합니다." />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="./valus-budget-finder.css" />
-  <link rel="stylesheet" href="./valus-next-journey.css?v=1120" />
+  <link rel="stylesheet" href="./valus-budget-finder.css?v=1330" />
+  <link rel="stylesheet" href="./valus-next-journey.css?v=1330" />
   <style>
     body {
       margin: 0;
@@ -46,6 +46,8 @@
       color: #191f28;
       font-weight: 800;
       font-size: 0.94rem;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .vbf-brand-mark {
       display: inline-flex;
@@ -63,8 +65,12 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      min-width: 0;
     }
+    .vbf-nav-links::-webkit-scrollbar { display: none; }
     .vbf-nav-link {
       text-decoration: none;
       font-size: 0.79rem;
@@ -72,10 +78,15 @@
       color: #4e5968;
       padding: 6px 10px;
       border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .vbf-nav-link:hover {
       background: #eef4ff;
       color: #1b64da;
+    }
+    @media (max-width: 480px) {
+      .vbf-nav-link:nth-child(n+4) { display: none; }
     }
     .vbf-page-main {
       max-width: 1180px;
@@ -89,22 +100,21 @@
     <div class="vbf-page-bar-inner">
       <a class="vbf-brand" href="./">
         <span class="vbf-brand-mark">V</span>
-        <span>VALUS LAB · 내 돈으로 살 수 있는 집 역탐색</span>
+        <span>VALUS LAB</span>
       </a>
-      <nav class="vbf-nav-links">
-        <a class="vbf-nav-link" href="./decision-board.html">🚦 지표 신호등</a>
-        <a class="vbf-nav-link" href="./portfolio.html">내 순자산</a>
-        <a class="vbf-nav-link" href="./compare-rankings.html">1:1 비교·랭킹</a>
-        <a class="vbf-nav-link" href="./nationwide-trades.html">4.4만 실거래</a>
-        <a class="vbf-nav-link" href="./listings.html">매물 보드</a>
+      <nav class="vbf-nav-links" aria-label="주요 도구 이동">
         <a class="vbf-nav-link" href="./">홈</a>
+        <a class="vbf-nav-link" href="./decision-board.html">신호등</a>
+        <a class="vbf-nav-link" href="./portfolio.html">순자산</a>
+        <a class="vbf-nav-link" href="./compare-rankings.html">1:1 비교</a>
+        <a class="vbf-nav-link" href="./nationwide-trades.html">4.4만 실거래</a>
       </nav>
     </div>
   </header>
   <main class="vbf-page-main">
     <div id="valus-budget-finder-mount"></div>
   </main>
-  <script src="./valus-budget-finder.js" defer></script>
-  <script src="./valus-next-journey.js?v=1120" defer></script>
+  <script src="./valus-budget-finder.js?v=1330" defer></script>
+  <script src="./valus-next-journey.js?v=1330" defer></script>
 </body>
 </html>

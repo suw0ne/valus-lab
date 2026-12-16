@@ -426,6 +426,168 @@
   font-family: inherit;
 }
 
+/* v133.0: 금리 시나리오 바 · 단지명/정렬 필터 · 3종 직통 브리지 */
+.vbf-rate-bar {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  background: var(--vbf-canvas);
+  border: 1px solid var(--vbf-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.vbf-rate-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.vbf-rate-lbl {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--vbf-ink);
+  white-space: nowrap;
+}
+.vbf-rate-val {
+  font-size: 0.86rem;
+  font-weight: 900;
+  color: var(--vbf-blue-dark);
+  background: var(--vbf-blue-tint);
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.vbf-rate-slider {
+  width: 140px;
+  accent-color: var(--vbf-blue);
+  cursor: pointer;
+}
+.vbf-rate-chips {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.vbf-rchip {
+  appearance: none;
+  border: 1px solid var(--vbf-border-strong);
+  background: var(--vbf-surface);
+  color: var(--vbf-ink-2);
+  font-family: inherit;
+  font-size: 0.73rem;
+  font-weight: 800;
+  padding: 5px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.vbf-rchip.is-on {
+  background: var(--vbf-ink);
+  border-color: var(--vbf-ink);
+  color: #ffffff;
+}
+.vbf-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.vbf-search-inp {
+  flex: 1 1 220px;
+  min-width: 0;
+  border: 1.5px solid var(--vbf-border-strong);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--vbf-ink);
+  background: var(--vbf-canvas);
+  font-family: inherit;
+}
+.vbf-search-inp:focus {
+  outline: none;
+  border-color: var(--vbf-blue);
+  background: var(--vbf-surface);
+}
+.vbf-sort-grp {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.vbf-sort-btn {
+  appearance: none;
+  border: 1px solid var(--vbf-border-strong);
+  background: var(--vbf-surface);
+  color: var(--vbf-ink-2);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 7px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.vbf-sort-btn.is-on {
+  background: var(--vbf-blue-tint);
+  border-color: var(--vbf-blue);
+  color: var(--vbf-blue-dark);
+}
+.vbf-copy-btn {
+  width: 100%;
+  border: 1px solid var(--vbf-border-strong);
+  background: var(--vbf-surface);
+  color: var(--vbf-ink);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 8px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.vbf-copy-btn:hover {
+  border-color: var(--vbf-blue);
+  color: var(--vbf-blue-dark);
+  background: var(--vbf-blue-tint);
+}
+.vbf-bridge-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+.vbf-bridge-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+  padding: 8px 6px;
+  border-radius: 9px;
+  border: 1px solid var(--vbf-border);
+  background: var(--vbf-surface);
+  text-decoration: none;
+  color: var(--vbf-ink);
+  font-size: 0.71rem;
+  font-weight: 800;
+}
+.vbf-bridge-tile:hover {
+  border-color: var(--vbf-blue);
+  background: var(--vbf-blue-tint);
+  color: var(--vbf-blue-dark);
+}
+.vbf-bridge-tile span {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--vbf-ink-muted);
+}
+
 .vbf-disclaimer {
   margin: 12px 0 0;
   font-size: 0.73rem;
