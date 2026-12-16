@@ -1229,8 +1229,9 @@
           '</div>' +
         '</div>' +
         '<div class="vhn-calc-bridge" aria-label="연계 정밀 계산기 바로가기">' +
-          '<a class="vhn-bridge-chip" href="./property-gift-tax.html">🏛️ 공동명의·증여세 정밀</a>' +
-          '<a class="vhn-bridge-chip" href="./moving-cost-checklist.html">🚚 취득·복비·이사 총비용</a>' +
+          '<a class="vhn-bridge-chip" href="./policy-loan-fit.html">🏦 신생아·디딤돌 대출</a>' +
+          '<a class="vhn-bridge-chip" href="./property-gift-tax.html">🏛️ 공동명의·증여세</a>' +
+          '<a class="vhn-bridge-chip" href="./moving-cost-checklist.html">🚚 취득·이사 총비용</a>' +
           '<a class="vhn-bridge-chip" href="./jeonse-safety.html">🛡️ HUG 126% 전세안전</a>' +
         '</div>';
       bodyHtml =

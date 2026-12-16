@@ -1,0 +1,580 @@
+/* VALUS LAB 2026 정책대출 3종(신생아특례·디딤돌·버팀목) 자격·우대금리·이자 절감 판정기 (전용 프리픽스: .vplf-*) */
+.vplf-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  color: #191f28;
+}
+
+.vplf-shell *,
+.vplf-shell *::before,
+.vplf-shell *::after {
+  box-sizing: border-box;
+}
+
+/* 히어로 */
+.vplf-hero {
+  background: linear-gradient(135deg, #0d1629 0%, #142a4a 60%, #1d4273 100%);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 22px 22px 20px;
+  box-shadow: 0 10px 28px rgba(13, 22, 41, 0.14);
+  min-width: 0;
+}
+
+.vplf-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(223, 193, 115, 0.18);
+  border: 1px solid rgba(223, 193, 115, 0.42);
+  color: #f3dc98;
+  font-size: 0.74rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.vplf-hero-title {
+  margin: 0 0 6px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.32;
+}
+
+.vplf-hero-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* 탭 바 */
+.vplf-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 6px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.vplf-tab-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  border-radius: 12px;
+  padding: 11px 10px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #4e5968;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  text-align: center;
+  min-width: 0;
+}
+
+.vplf-tab-btn:hover {
+  background: #f2f5f9;
+  color: #191f28;
+}
+
+.vplf-tab-btn.is-active {
+  background: #1b64da;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(27, 100, 218, 0.24);
+}
+
+/* 2단 그리드 */
+.vplf-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
+  gap: 16px;
+  align-items: start;
+  min-width: 0;
+}
+
+.vplf-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 18px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+  min-width: 0;
+}
+
+.vplf-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  min-width: 0;
+}
+
+.vplf-card-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #191f28;
+}
+
+/* 칩 & 컨트롤 */
+.vplf-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.vplf-chip {
+  appearance: none;
+  border: 1px solid #dde4ee;
+  background: #f8fafc;
+  color: #333d4b;
+  border-radius: 10px;
+  padding: 7px 11px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vplf-chip:hover {
+  border-color: #93b8f7;
+  color: #1b64da;
+}
+
+.vplf-chip.is-active {
+  background: #edf4ff;
+  border-color: #1b64da;
+  color: #1b64da;
+}
+
+.vplf-field {
+  margin-bottom: 13px;
+  min-width: 0;
+}
+
+.vplf-field:last-child {
+  margin-bottom: 0;
+}
+
+.vplf-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.vplf-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #333d4b;
+}
+
+.vplf-val-strong {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #1b64da;
+  font-variant-numeric: tabular-nums;
+}
+
+.vplf-range {
+  width: 100%;
+  accent-color: #1b64da;
+  cursor: pointer;
+}
+
+.vplf-range-hints {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.71rem;
+  color: #8b95a1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 결론 배너 */
+.vplf-conclusion {
+  background: linear-gradient(135deg, #f0f6ff 0%, #f8fbff 100%);
+  border: 1px solid #cfe0ff;
+  border-radius: 16px;
+  padding: 15px 16px;
+  margin-bottom: 14px;
+}
+
+.vplf-conclusion-eyebrow {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #1b64da;
+  margin-bottom: 4px;
+}
+
+.vplf-conclusion-text {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.55;
+  color: #191f28;
+}
+
+.vplf-conclusion-text strong {
+  color: #1b64da;
+}
+
+/* 3종 판정 카드 */
+.vplf-loan-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.vplf-loan-card {
+  border: 1px solid #e2e9f3;
+  border-radius: 14px;
+  padding: 13px 14px;
+  background: #ffffff;
+  min-width: 0;
+}
+
+.vplf-loan-card.is-pass {
+  border-color: #9edcb9;
+  background: #f3fcf7;
+}
+
+.vplf-loan-card.is-best {
+  border: 2px solid #1b64da;
+  background: #f1f7ff;
+}
+
+.vplf-loan-card.is-fail {
+  border-color: #e5e9f0;
+  background: #f9fafb;
+  opacity: 0.88;
+}
+
+.vplf-loan-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.vplf-loan-name {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #191f28;
+}
+
+.vplf-status-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.vplf-status-pill.is-best {
+  background: #1b64da;
+  color: #ffffff;
+}
+
+.vplf-status-pill.is-pass {
+  background: #0b7a4b;
+  color: #ffffff;
+}
+
+.vplf-status-pill.is-fail {
+  background: #e5e7eb;
+  color: #4b5563;
+}
+
+.vplf-loan-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #191f28;
+  margin-bottom: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.vplf-loan-reason {
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: #4e5968;
+}
+
+.vplf-loan-reason.is-fail {
+  color: #b42318;
+  font-weight: 600;
+}
+
+/* KPI 3단 */
+.vplf-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+  min-width: 0;
+}
+
+.vplf-kpi {
+  background: #f8fafc;
+  border: 1px solid #e5ebf3;
+  border-radius: 14px;
+  padding: 12px;
+  min-width: 0;
+}
+
+.vplf-kpi-label {
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: #6b7684;
+  margin-bottom: 4px;
+}
+
+.vplf-kpi-num {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #191f28;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.vplf-kpi-sub {
+  font-size: 0.71rem;
+  color: #4e5968;
+  margin-top: 3px;
+}
+
+.vplf-kpi.is-accent {
+  background: #eef5ff;
+  border-color: #c8defe;
+}
+
+.vplf-kpi.is-accent .vplf-kpi-num {
+  color: #1b64da;
+}
+
+.vplf-kpi.is-safe {
+  background: #effcf6;
+  border-color: #b8ebd0;
+}
+
+.vplf-kpi.is-safe .vplf-kpi-num {
+  color: #0b7a4b;
+}
+
+/* 차트 & 표 */
+.vplf-chart-box {
+  background: #fbfcfe;
+  border: 1px solid #e5ebf3;
+  border-radius: 14px;
+  padding: 12px 10px 8px;
+  margin-bottom: 14px;
+  min-width: 0;
+}
+
+.vplf-chart-title {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #191f28;
+  margin-bottom: 8px;
+  padding: 0 4px;
+}
+
+.vplf-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.vplf-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e5ebf3;
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+.vplf-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.vplf-table th,
+.vplf-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid #eef2f7;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.vplf-table th:first-child,
+.vplf-table td:first-child {
+  text-align: left;
+}
+
+.vplf-table thead th {
+  background: #f8fafc;
+  color: #4e5968;
+  font-weight: 700;
+}
+
+.vplf-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.vplf-table .is-highlight td {
+  background: #f2f7ff;
+  font-weight: 800;
+  color: #1b64da;
+}
+
+/* 체크리스트 */
+.vplf-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #e5ebf3;
+  border-radius: 12px;
+  background: #ffffff;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.vplf-check-item.is-done {
+  background: #f3fbf6;
+  border-color: #bfead3;
+}
+
+.vplf-check-item input {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  accent-color: #0b7a4b;
+  flex-shrink: 0;
+}
+
+.vplf-check-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #191f28;
+}
+
+.vplf-check-item.is-done .vplf-check-title {
+  text-decoration: line-through;
+  color: #5d6a78;
+}
+
+.vplf-check-tip {
+  font-size: 0.74rem;
+  color: #6b7684;
+  margin-top: 2px;
+}
+
+/* 액션 & 푸터 */
+.vplf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.vplf-btn-primary {
+  appearance: none;
+  border: 0;
+  background: #1b64da;
+  color: #ffffff;
+  border-radius: 11px;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vplf-btn-primary:hover {
+  background: #1452b8;
+}
+
+.vplf-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border: 1px solid #d4deec;
+  background: #ffffff;
+  color: #333d4b;
+  border-radius: 11px;
+  padding: 9px 13px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vplf-btn-ghost:hover {
+  background: #f4f7fb;
+  color: #1b64da;
+}
+
+.vplf-toast {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0b7a4b;
+}
+
+.vplf-disclaimer {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+  padding: 13px 16px;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: #6b7684;
+}
+
+@media (max-width: 880px) {
+  .vplf-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .vplf-hero {
+    padding: 18px 16px 16px;
+  }
+  .vplf-hero-title {
+    font-size: 1.18rem;
+  }
+  .vplf-tabs {
+    gap: 5px;
+    padding: 5px;
+  }
+  .vplf-tab-btn {
+    padding: 9px 6px;
+    font-size: 0.77rem;
+  }
+  .vplf-card {
+    padding: 15px 14px;
+  }
+  .vplf-kpi-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

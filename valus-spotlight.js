@@ -35,6 +35,7 @@
   }
 
   var QUICK_TOOLS = [
+    { id: 'policy-loan-fit', title: '2026 정책대출 3종(신생아특례·디딤돌·버팀목) 자격·우대금리·이자 절감 판정기', sub: '소득·순자산·주택가 1초 통과 판정 · 시중 주담대 대비 30년 이자 절감 · 방공제', href: './policy-loan-fit.html', kw: '정책대출 신생아특례 디딤돌 버팀목 신혼부부 청년 기금e든든 우대금리 방공제 mci mcg 2.5억 5억' },
     { id: 'child-wealth-plan', title: '2026 자녀 증여·20년 복리 1억+ & 부모급여·교육비 통합 플래너', sub: '0·10·20세 비과세 증여 복리 · 부모급여·아동수당 역산 · 교육비 로드맵', href: './child-wealth-plan.html', kw: '자녀 증여 미성년 비과세 2천만 5천만 복리 1억 부모급여 아동수당 첫만남이용권 교육비 홈택스 유기정기금' },
     { id: 'debt-diet-planner', title: '2026 다중 부채 탈출 · 애벌랜치 vs 스노우볼 & DSR 회복 역산기', sub: '신용·마통·카드론 상환 순서 총이자 절감 · 마통 해지 시 주담대 한도 회복', href: './debt-diet-planner.html', kw: '부채 빚 갚기 상환 순서 애벌랜치 스노우볼 마통 마이너스통장 신용대출 카드론 dsr 한도 회복' },
     { id: 'moving-cost-checklist', title: '2026 집 살 때·이사 숨은 부대비용 1초 총계산기 & D-60 체크리스트', sub: '취득세·중개복비·등기·포장이사·구축 올수리 vs 신축 비교 · 16단계 체크', href: './moving-cost-checklist.html', kw: '이사 부대비용 취득세 복비 중개수수료 등기 법무사 올수리 인테리어 포장이사 입주청소 잔금 체크리스트' },
@@ -66,6 +67,7 @@
     { label: '삼성전자', q: '삼성전자' },
     { label: '엔비디아', q: 'NVDA' },
     { label: 'SCHD', q: 'SCHD' },
+    { label: '신생아·디딤돌 대출', href: './policy-loan-fit.html' },
     { label: '자녀 증여·1억+', href: './child-wealth-plan.html' },
     { label: '부채 탈출·DSR', href: './debt-diet-planner.html' },
     { label: '이사 부대비용', href: './moving-cost-checklist.html' },
