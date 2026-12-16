@@ -407,7 +407,7 @@
             '<input type="search" id="vtoss-home-search" class="vtoss-search-input" placeholder="아파트 단지 · 한·미 16,456종목 · 계산기 검색  ( / )" autocomplete="off" />' +
           '</div>' +
           '<button type="button" class="vtoss-cta-pill vtoss-all-tools-trigger" id="vtoss-open-all17">' +
-            '<span class="vtoss-cta-full">☰ 전체 34종 도구</span><span class="vtoss-cta-short">☰ 34종</span>' +
+            '<span class="vtoss-cta-full">☰ 전체 35종 도구</span><span class="vtoss-cta-short">☰ 35종</span>' +
           '</button>' +
         '</div>' +
         '<nav class="vtoss-quick-row" aria-label="자주 찾는 핵심 기능 4가지">' +
@@ -539,7 +539,7 @@
             '<button type="button" class="vtoss-seg-btn' + (state.moreTab === 'brief' ? ' is-on' : '') + '" role="tab" aria-selected="' + (state.moreTab === 'brief') + '" data-vt-btab="brief">오늘의 경제 브리핑</button>' +
             '<button type="button" class="vtoss-seg-btn' + (state.moreTab === 'dwell' ? ' is-on' : '') + '" role="tab" aria-selected="' + (state.moreTab === 'dwell') + '" data-vt-btab="dwell">10초 투표 · 목표 계산</button>' +
           '</div>' +
-          '<button type="button" class="vtoss-more-btn vtoss-all-tools-trigger">전체 34종 보기 ›</button>' +
+          '<button type="button" class="vtoss-more-btn vtoss-all-tools-trigger">전체 35종 보기 ›</button>' +
         '</div>' +
 
         '<div class="vtoss-tab-pane"' + (state.moreTab === 'tools' ? '' : ' hidden') + '>' +

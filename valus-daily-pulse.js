@@ -166,7 +166,7 @@
                 }).join('') +
               '</ul>' +
               '<div class="vdp-acts">' +
-                '<button type="button" class="vdp-btn is-primary" id="vdp-open-hub">☰ 전체 34종 도구 열기</button>' +
+                '<button type="button" class="vdp-btn is-primary" id="vdp-open-hub">☰ 전체 35종 도구 열기</button>' +
                 '<button type="button" class="vdp-btn" id="vdp-copy-lines">' + (copied ? '✓ 3줄 요약 복사됨!' : '📋 3줄 요약 복사') + '</button>' +
                 '<a class="vdp-btn" href="./easy-glossary.html">📖 쉬운 10초 용어사전 ›</a>' +
               '</div>' +

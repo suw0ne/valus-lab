@@ -1,0 +1,462 @@
+/* VALUS LAB 2026 아파트 경매·공매 입찰가 역산 · 안전마진 · 권리분석 판정기 (.vays-*) */
+.vays-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px 14px 48px;
+  box-sizing: border-box;
+}
+
+.vays-wrap *,
+.vays-wrap *::before,
+.vays-wrap *::after {
+  box-sizing: border-box;
+}
+
+.vays-hero {
+  background: linear-gradient(135deg, #0b1326 0%, #162447 100%);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 24px 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 12px 30px rgba(8, 14, 29, 0.14);
+}
+
+.vays-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #dfc173;
+  background: rgba(223, 193, 115, 0.15);
+  border: 1px solid rgba(223, 193, 115, 0.32);
+  padding: 5px 11px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+  white-space: nowrap;
+}
+
+.vays-hero-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.28rem, 3vw, 1.78rem);
+  font-weight: 900;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+}
+
+.vays-hero-sub {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  line-height: 1.55;
+}
+
+.vays-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.vays-tab {
+  border: 1px solid #d7e0eb;
+  background: #ffffff;
+  color: #333d4b;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+  padding: 12px 10px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  text-align: center;
+  min-width: 0;
+}
+
+.vays-tab:hover {
+  border-color: #1b64da;
+  color: #1b64da;
+}
+
+.vays-tab.is-active {
+  background: #1b64da;
+  border-color: #1b64da;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(27, 100, 218, 0.24);
+}
+
+.vays-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.vays-card {
+  background: #ffffff;
+  border: 1px solid #e5e8eb;
+  border-radius: 18px;
+  padding: 20px;
+  min-width: 0;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+}
+
+.vays-card-title {
+  margin: 0 0 14px;
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: #191f28;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vays-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.vays-preset-btn {
+  border: 1px solid #d7e0eb;
+  background: #f8fafc;
+  color: #333d4b;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.vays-preset-btn:hover {
+  border-color: #1b64da;
+  background: #eef4ff;
+  color: #1b64da;
+}
+
+.vays-field {
+  margin-bottom: 14px;
+}
+
+.vays-field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.vays-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #333d4b;
+}
+
+.vays-val-strong {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #1b64da;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.vays-range {
+  width: 100%;
+  accent-color: #1b64da;
+  cursor: pointer;
+  margin: 4px 0;
+}
+
+.vays-date-input {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid #d7e0eb;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #191f28;
+  background: #f8fafc;
+}
+
+.vays-hint {
+  font-size: 0.76rem;
+  color: #6b7684;
+  margin-top: 2px;
+}
+
+.vays-toggle-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.vays-toggle-row.is-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.vays-toggle-btn {
+  border: 1px solid #d7e0eb;
+  background: #f8fafc;
+  color: #4e5968;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 9px 6px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.vays-toggle-btn.is-on {
+  background: #eef4ff;
+  border-color: #1b64da;
+  color: #1b64da;
+}
+
+.vays-kpi-banner {
+  background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+  border: 1px solid #a7f3d0;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+.vays-kpi-banner.is-warn {
+  background: linear-gradient(135deg, #fffbeb 0%, #fefce8 100%);
+  border-color: #fde68a;
+}
+
+.vays-kpi-banner.is-danger {
+  background: linear-gradient(135deg, #fef2f2 0%, #fff1f2 100%);
+  border-color: #fecaca;
+}
+
+.vays-kpi-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #4e5968;
+  margin-bottom: 4px;
+}
+
+.vays-kpi-main {
+  font-size: clamp(1.46rem, 3.5vw, 2.0rem);
+  font-weight: 900;
+  color: #059669;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.vays-kpi-main.is-amber {
+  color: #b45309;
+}
+
+.vays-kpi-main.is-red {
+  color: #dc2626;
+}
+
+.vays-kpi-sub {
+  margin-top: 6px;
+  font-size: 0.82rem;
+  color: #333d4b;
+  line-height: 1.45;
+}
+
+.vays-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.vays-stat-box {
+  background: #f8fafc;
+  border: 1px solid #e5e8eb;
+  border-radius: 12px;
+  padding: 12px;
+  min-width: 0;
+}
+
+.vays-stat-k {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #6b7684;
+  margin-bottom: 4px;
+}
+
+.vays-stat-v {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #191f28;
+  white-space: nowrap;
+}
+
+.vays-stat-v.is-blue {
+  color: #1b64da;
+}
+
+.vays-stat-v.is-green {
+  color: #059669;
+}
+
+.vays-stat-v.is-red {
+  color: #dc2626;
+}
+
+.vays-svg-box {
+  background: #ffffff;
+  border: 1px solid #e5e8eb;
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.vays-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.vays-callout {
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  margin-bottom: 12px;
+}
+
+.vays-callout strong {
+  color: #dfc173;
+}
+
+.vays-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e5e8eb;
+  border-radius: 14px;
+  margin-top: 10px;
+}
+
+.vays-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.83rem;
+}
+
+.vays-table th,
+.vays-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #eef2f6;
+}
+
+.vays-table th {
+  background: #f8fafc;
+  font-weight: 800;
+  color: #4e5968;
+  white-space: nowrap;
+}
+
+.vays-table tr:last-child td {
+  border-bottom: none;
+}
+
+.vays-check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vays-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid #e5e8eb;
+  border-radius: 12px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.vays-check-item.is-checked {
+  background: #f0fdf4;
+  border-color: #86efac;
+}
+
+.vays-check-box {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: #1b64da;
+  flex-shrink: 0;
+}
+
+.vays-check-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.vays-check-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #191f28;
+  margin-bottom: 4px;
+}
+
+.vays-check-tip {
+  font-size: 0.78rem;
+  color: #4e5968;
+  line-height: 1.45;
+}
+
+.vays-copy-btn {
+  border: 1px solid #1b64da;
+  background: #1b64da;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.vays-copy-btn:hover {
+  background: #1450b8;
+}
+
+.vays-footer {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 14px 36px;
+  font-size: 0.77rem;
+  color: #6b7684;
+  line-height: 1.55;
+}
+
+@media (max-width: 860px) {
+  .vays-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .vays-wrap {
+    padding: 14px 12px 40px;
+  }
+  .vays-hero {
+    padding: 18px 16px;
+  }
+  .vays-tabs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vays-card {
+    padding: 16px;
+  }
+}

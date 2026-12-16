@@ -35,6 +35,7 @@
   }
 
   var QUICK_TOOLS = [
+    { id: 'auction-yield-sim', title: '2026 아파트 경매·공매 입찰가 역산 · 안전마진 · 경락잔금대출 & 권리분석 판정기', sub: '감정가·급매가·입찰가 총원가·실투자 ROE · 말소기준권리 vs 선순위 임차인 인수 보증금 판정', href: './auction-yield-sim.html', kw: '경매 공매 법원경매 낙찰가율 입찰가 안전마진 경락잔금대출 명도비 권리분석 말소기준권리 대항력 선순위 임차인 배당' },
     { id: 'national-pension-timing', title: '2026 국민연금 조기수령(-30%) vs 정상 vs 연기(+36%) 100세 손익분기 & 건보료 판정기', sub: '60~100세 물가연동 3선 누적 비교 · 피부양자 2,000만 탈락 경보 · 추납 회수기간 1초 계산', href: './national-pension-timing.html', kw: '국민연금 조기수령 조기노령연금 연기연금 30 36 손익분기 75세 81세 추납 임의계속가입 피부양자 2000만 건보료 은퇴 노후' },
     { id: 'etf-isa-compare', title: '2026 미국 지수·배당 ETF 국내상장(일반/ISA/연금) vs 미국 직구 10년 세후 승부 계산기', sub: 'S&P500·나스닥100·배당 ETF 4계좌 세후 실수령 비교 · 250만 비과세 vs ISA 9.9% vs 연금 5.5%', href: './etf-isa-compare.html', kw: '미국 etf sp500 나스닥100 schd 직구 국내상장 isa 중개형 연금저축 irp 250만 양도세 22 배당소득세 절세' },
     { id: 'housing-tax-deduct', title: '2026 연말정산 4대 주거공제(월세 17%·전세대출 400만·주담대 이자 2,000만·청약 300만) 통합 환급 계산기', sub: '무주택 월세 세액공제 최대 187만 · 전세+청약 400만 · 1주택 주담대 이자 최대 2,000만 1초 계산', href: './housing-tax-deduct.html', kw: '연말정산 월세 세액공제 17 15 전세대출 원리금 400만 주담대 이자 2000만 장기주택저당차입금 청약저축 300만 주거공제 환급' },
@@ -78,6 +79,7 @@
     { label: '삼성전자', q: '삼성전자' },
     { label: '엔비디아', q: 'NVDA' },
     { label: 'SCHD', q: 'SCHD' },
+    { label: '경매 입찰·권리분석', href: './auction-yield-sim.html' },
     { label: '국민연금 조기·연기', href: './national-pension-timing.html' },
     { label: '미국ETF 4계좌 승부', href: './etf-isa-compare.html' },
     { label: '월세·주담대 연말정산', href: './housing-tax-deduct.html' },
