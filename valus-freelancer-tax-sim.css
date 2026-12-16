@@ -1,0 +1,468 @@
+/* VALUS LAB 2026 3.3% 프리랜서·N잡러 5월 종합소득세 환급/추가납부 · 노란우산 절세 계산기 (.vfts-*) */
+.vfts-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px 14px 48px;
+  box-sizing: border-box;
+}
+
+.vfts-wrap *,
+.vfts-wrap *::before,
+.vfts-wrap *::after {
+  box-sizing: border-box;
+}
+
+.vfts-hero {
+  background: linear-gradient(135deg, #0b1326 0%, #162447 100%);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 24px 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 12px 30px rgba(8, 14, 29, 0.14);
+}
+
+.vfts-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #dfc173;
+  background: rgba(223, 193, 115, 0.15);
+  border: 1px solid rgba(223, 193, 115, 0.32);
+  padding: 5px 11px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+  white-space: nowrap;
+}
+
+.vfts-hero-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.28rem, 3vw, 1.78rem);
+  font-weight: 900;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+}
+
+.vfts-hero-sub {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  line-height: 1.55;
+}
+
+.vfts-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.vfts-tab {
+  border: 1px solid #d7e0eb;
+  background: #ffffff;
+  color: #333d4b;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+  padding: 12px 10px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  text-align: center;
+  min-width: 0;
+}
+
+.vfts-tab:hover {
+  border-color: #1b64da;
+  color: #1b64da;
+}
+
+.vfts-tab.is-active {
+  background: #1b64da;
+  border-color: #1b64da;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(27, 100, 218, 0.24);
+}
+
+.vfts-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.vfts-card {
+  background: #ffffff;
+  border: 1px solid #e5e8eb;
+  border-radius: 18px;
+  padding: 20px;
+  min-width: 0;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+}
+
+.vfts-card-title {
+  margin: 0 0 14px;
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: #191f28;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vfts-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.vfts-preset-btn {
+  border: 1px solid #d7e0eb;
+  background: #f8fafc;
+  color: #333d4b;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.vfts-preset-btn:hover {
+  border-color: #1b64da;
+  background: #eef4ff;
+  color: #1b64da;
+}
+
+.vfts-field {
+  margin-bottom: 14px;
+}
+
+.vfts-field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.vfts-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #333d4b;
+}
+
+.vfts-val-strong {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #1b64da;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.vfts-range {
+  width: 100%;
+  accent-color: #1b64da;
+  cursor: pointer;
+  margin: 4px 0;
+}
+
+.vfts-hint {
+  font-size: 0.76rem;
+  color: #6b7684;
+  margin-top: 2px;
+}
+
+.vfts-toggle-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.vfts-toggle-row.is-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.vfts-toggle-btn {
+  border: 1px solid #d7e0eb;
+  background: #f8fafc;
+  color: #4e5968;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 9px 6px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.vfts-toggle-btn.is-on {
+  background: #eef4ff;
+  border-color: #1b64da;
+  color: #1b64da;
+}
+
+.vfts-kpi-banner {
+  background: linear-gradient(135deg, #eef4ff 0%, #f8fafc 100%);
+  border: 1px solid #c9ddff;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+.vfts-kpi-banner.is-refund {
+  background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+  border-color: #a7f3d0;
+}
+
+.vfts-kpi-banner.is-pay {
+  background: linear-gradient(135deg, #fef2f2 0%, #fff7ed 100%);
+  border-color: #fecaca;
+}
+
+.vfts-kpi-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #4e5968;
+  margin-bottom: 4px;
+}
+
+.vfts-kpi-main {
+  font-size: clamp(1.48rem, 3.6vw, 2.02rem);
+  font-weight: 900;
+  color: #191f28;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.vfts-kpi-main.is-green {
+  color: #059669;
+}
+
+.vfts-kpi-main.is-red {
+  color: #dc2626;
+}
+
+.vfts-kpi-sub {
+  margin-top: 6px;
+  font-size: 0.82rem;
+  color: #333d4b;
+  line-height: 1.45;
+}
+
+.vfts-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.vfts-stat-box {
+  background: #f8fafc;
+  border: 1px solid #e5e8eb;
+  border-radius: 12px;
+  padding: 12px;
+  min-width: 0;
+}
+
+.vfts-stat-k {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #6b7684;
+  margin-bottom: 4px;
+}
+
+.vfts-stat-v {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #191f28;
+  white-space: nowrap;
+}
+
+.vfts-stat-v.is-blue {
+  color: #1b64da;
+}
+
+.vfts-stat-v.is-green {
+  color: #059669;
+}
+
+.vfts-stat-v.is-red {
+  color: #dc2626;
+}
+
+.vfts-svg-box {
+  background: #ffffff;
+  border: 1px solid #e5e8eb;
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.vfts-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.vfts-alert {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.vfts-alert.is-danger {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+.vfts-callout {
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  margin-bottom: 12px;
+}
+
+.vfts-callout strong {
+  color: #dfc173;
+}
+
+.vfts-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e5e8eb;
+  border-radius: 14px;
+  margin-top: 10px;
+}
+
+.vfts-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.83rem;
+}
+
+.vfts-table th,
+.vfts-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #eef2f6;
+}
+
+.vfts-table th {
+  background: #f8fafc;
+  font-weight: 800;
+  color: #4e5968;
+  white-space: nowrap;
+}
+
+.vfts-table tr:last-child td {
+  border-bottom: none;
+}
+
+.vfts-check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vfts-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid #e5e8eb;
+  border-radius: 12px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.vfts-check-item.is-checked {
+  background: #f0fdf4;
+  border-color: #86efac;
+}
+
+.vfts-check-box {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: #1b64da;
+  flex-shrink: 0;
+}
+
+.vfts-check-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.vfts-check-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #191f28;
+  margin-bottom: 4px;
+}
+
+.vfts-check-tip {
+  font-size: 0.78rem;
+  color: #4e5968;
+  line-height: 1.45;
+}
+
+.vfts-copy-btn {
+  border: 1px solid #1b64da;
+  background: #1b64da;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.vfts-copy-btn:hover {
+  background: #1450b8;
+}
+
+.vfts-footer {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 14px 36px;
+  font-size: 0.77rem;
+  color: #6b7684;
+  line-height: 1.55;
+}
+
+@media (max-width: 860px) {
+  .vfts-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .vfts-wrap {
+    padding: 14px 12px 40px;
+  }
+  .vfts-hero {
+    padding: 18px 16px;
+  }
+  .vfts-tabs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vfts-card {
+    padding: 16px;
+  }
+}
