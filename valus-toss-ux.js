@@ -407,7 +407,7 @@
             '<input type="search" id="vtoss-home-search" class="vtoss-search-input" placeholder="아파트 단지 · 한·미 16,456종목 · 계산기 검색  ( / )" autocomplete="off" />' +
           '</div>' +
           '<button type="button" class="vtoss-cta-pill vtoss-all-tools-trigger" id="vtoss-open-all17">' +
-            '<span class="vtoss-cta-full">☰ 전체 38종 도구</span><span class="vtoss-cta-short">☰ 38종</span>' +
+            '<span class="vtoss-cta-full">☰ 전체 39종 도구</span><span class="vtoss-cta-short">☰ 39종</span>' +
           '</button>' +
         '</div>' +
         '<nav class="vtoss-quick-row" aria-label="자주 찾는 핵심 기능 4가지">' +
