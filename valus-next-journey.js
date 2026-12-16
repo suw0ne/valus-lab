@@ -387,6 +387,7 @@
       '<div class="vnj-head">' +
         '<h3 class="vnj-title">👉 다음으로 많이 이어보는 VALUS 도구</h3>' +
         '<div class="vnj-head-r">' +
+          '<button type="button" class="vnj-share-btn" id="vnj-share-page-btn">📤 이 도구 공유</button>' +
           '<button type="button" class="vnj-all-btn" id="vnj-open-sheet-btn">☰ 전체 30종 보기</button>' +
           '<div class="vnj-prog">' +
             '<span>내 5단계 코스 ' + doneCnt + '/5 (' + pct + '%)</span>' +
@@ -411,6 +412,32 @@
       '</div>';
 
     host.appendChild(box);
+    var shareBtn = document.getElementById('vnj-share-page-btn');
+    if (shareBtn) {
+      shareBtn.addEventListener('click', function () {
+        var shareTitle = document.title || 'VALUS LAB 무료 금융·부동산 계산기';
+        var shareUrl = window.location.href;
+        var markDone = function (msg) {
+          shareBtn.textContent = msg;
+          shareBtn.classList.add('is-done');
+          setTimeout(function () {
+            shareBtn.textContent = '📤 이 도구 공유';
+            shareBtn.classList.remove('is-done');
+          }, 2000);
+        };
+        if (navigator.share) {
+          navigator.share({ title: shareTitle, text: shareTitle, url: shareUrl })
+            .then(function () { markDone('✓ 공유 완료!'); })
+            .catch(function () {});
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareTitle + '\n' + shareUrl)
+            .then(function () { markDone('✓ 링크 복사됨!'); })
+            .catch(function () { markDone('✓ 주소 복사됨'); });
+        } else {
+          markDone('✓ 공유 준비됨');
+        }
+      });
+    }
     mountDrawerOnly(pageKey, done);
     mountMobileNavOnly(pageKey);
   }
@@ -626,7 +653,21 @@
     bd.addEventListener('click', function (e) { if (e.target === bd) closeFn(); });
     var cBtn = document.getElementById('vnj-close-sheet-btn');
     if (cBtn) cBtn.addEventListener('click', closeFn);
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeFn(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeFn();
+        return;
+      }
+      if (pageKey && pageKey !== 'home' && e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        var tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+        e.preventDefault();
+        openFn();
+        if (searchEl && window.innerWidth > 780) {
+          setTimeout(function () { searchEl.focus(); }, 30);
+        }
+      }
+    });
 
     var oBtn = document.getElementById('vnj-open-sheet-btn');
     if (oBtn) oBtn.addEventListener('click', openFn);
