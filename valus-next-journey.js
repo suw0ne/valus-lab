@@ -10,7 +10,10 @@
   if (window.ValusNextJourney) return;
 
   var JOURNEY_KEY = 'valus_journey_progress_v1';
+  var PINS_KEY = 'valus_hub_pins_v1';
+  var RECENT_KEY = 'valus_hub_recent_v1';
   var CORE_IDS = ['signal', 'budget', 'compare', 'tradeup', 'portfolio'];
+  var CHO = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
 
   var PAGE_MAP = {
     'decision-board.html': {
@@ -233,6 +236,7 @@
 
   var ALL_TOOLS_GROUPS = [
     {
+      cat: 'estate',
       label: '🏠 부동산 · 내 집 마련 · 정책대출 · 4대 세금 · 전세·이사 (10종)',
       items: [
         { key: 'realty-capital-gains.html', stepId: 'tradeup', title: '📊 2026 부동산 양도세 · 장특 80%', sub: '12억 비과세 초과 · 공동명의 · 2주택 중과', href: './realty-capital-gains.html' },
@@ -248,6 +252,7 @@
       ]
     },
     {
+      cat: 'money',
       label: '💼 내 돈 · 월급 · 3.3% 종소세 · 퇴직·건보·상속 · 절세 · 자녀 · 자동차 · 은퇴 (15종)',
       items: [
         { key: 'freelancer-tax-sim.html', stepId: 'portfolio', title: '🧾 2026 3.3% 프리랜서·N잡러 5월 종소세', sub: '환급/추가납부 · 단순경비율 vs 장부 · 노란우산 절세', href: './freelancer-tax-sim.html' },
@@ -268,6 +273,7 @@
       ]
     },
     {
+      cat: 'market',
       label: '🚦 시장 · 주식 · 코인 · 용어 (4종)',
       items: [
         { key: 'decision-board.html', stepId: 'signal', title: '🚦 3초 쉬운 지표 신호등', sub: '지금 사도 될까? 4대 자산 요약', href: './decision-board.html' },
@@ -295,6 +301,43 @@
     try { localStorage.setItem(JOURNEY_KEY, JSON.stringify(map)); } catch (e) {}
   }
 
+  function toCho(str) {
+    var out = '';
+    var s = String(str || '');
+    for (var i = 0; i < s.length; i++) {
+      var code = s.charCodeAt(i) - 0xAC00;
+      if (code >= 0 && code <= 11171) out += CHO[Math.floor(code / 588)];
+      else out += s[i].toLowerCase();
+    }
+    return out;
+  }
+
+  function readList(key) {
+    try {
+      var arr = JSON.parse(localStorage.getItem(key) || '[]');
+      return Array.isArray(arr) ? arr.filter(function (x) { return typeof x === 'string'; }) : [];
+    } catch (e) { return []; }
+  }
+
+  function saveList(key, arr) {
+    try { localStorage.setItem(key, JSON.stringify(arr)); } catch (e) {}
+  }
+
+  function recordRecentTool(pageKey) {
+    if (!pageKey || pageKey === 'home') return;
+    var arr = readList(RECENT_KEY).filter(function (k) { return k !== pageKey; });
+    arr.unshift(pageKey);
+    saveList(RECENT_KEY, arr.slice(0, 4));
+  }
+
+  function getFlatItems() {
+    var out = [];
+    ALL_TOOLS_GROUPS.forEach(function (g) {
+      g.items.forEach(function (it) { out.push(it); });
+    });
+    return out;
+  }
+
   function detectPageKey() {
     var path = (window.location.pathname || '').toLowerCase();
     var keys = Object.keys(PAGE_MAP);
@@ -315,6 +358,7 @@
     }
 
     var cfg = PAGE_MAP[pageKey];
+    recordRecentTool(pageKey);
     if (cfg.stepId && CORE_IDS.indexOf(cfg.stepId) !== -1) {
       done[cfg.stepId] = true;
       saveDone(done);
@@ -371,22 +415,10 @@
     bd.setAttribute('aria-modal', 'true');
     bd.setAttribute('aria-label', 'VALUS LAB 전체 29종 도구 빠른 이동');
 
-    var groupsHtml = ALL_TOOLS_GROUPS.map(function (g) {
-      return '<div class="vnj-sheet-grp">' +
-        '<div class="vnj-sheet-glbl">' + esc(g.label) + '</div>' +
-        '<div class="vnj-sheet-grid">' +
-          g.items.map(function (it) {
-            var isCur = (it.key === pageKey);
-            var isDone = !isCur && it.stepId && !!done[it.stepId];
-            var pill = isCur ? '현재 화면' : (isDone ? '✓ 완료' : '열기 ›');
-            return '<a class="vnj-sheet-item' + (isCur ? ' is-cur' : (isDone ? ' is-done' : '')) + '" href="' + it.href + '">' +
-              '<span style="min-width:0;"><span class="vnj-sheet-it">' + esc(it.title) + '</span><span class="vnj-sheet-isub">' + esc(it.sub) + '</span></span>' +
-              '<span class="vnj-sheet-pill">' + pill + '</span>' +
-            '</a>';
-          }).join('') +
-        '</div>' +
-      '</div>';
-    }).join('');
+    var sheetState = { q: '', cat: 'all' };
+    var allFlat = getFlatItems();
+    var byKey = {};
+    allFlat.forEach(function (it) { byKey[it.key] = it; });
 
     bd.innerHTML =
       '<div class="vnj-sheet">' +
@@ -394,7 +426,15 @@
           '<h3 class="vnj-sheet-title">VALUS LAB 전체 29종 의사결정 허브</h3>' +
           '<button type="button" class="vnj-sheet-close" id="vnj-close-sheet-btn" aria-label="닫기">×</button>' +
         '</div>' +
-        groupsHtml +
+        '<div class="vnj-sheet-controls">' +
+          '<div class="vnj-search-wrap">' +
+            '<span class="vnj-search-ico" aria-hidden="true">🔍</span>' +
+            '<input type="search" id="vnj-sheet-search" class="vnj-search-input" placeholder="도구 빠른 검색 (예: 양도세, 종소세, 전세, ㅂㄷㅅ, ㅈㅅ)" autocomplete="off" />' +
+            '<button type="button" id="vnj-sheet-clear" class="vnj-search-clear" aria-label="검색어 지우기">×</button>' +
+          '</div>' +
+          '<div class="vnj-sheet-chips" id="vnj-sheet-chips" role="tablist" aria-label="도구 카테고리 필터"></div>' +
+        '</div>' +
+        '<div id="vnj-sheet-body"></div>' +
         '<div class="vnj-backup-bar">' +
           '<span class="vnj-backup-note" id="vnj-backup-msg">💾 내 순자산·찜한 단지·출석 기록을 PC↔폰으로 안전 이전 (서버 전송 0)</span>' +
           '<div class="vnj-backup-acts">' +
@@ -407,8 +447,172 @@
 
     document.body.appendChild(bd);
 
+    var searchEl = document.getElementById('vnj-sheet-search');
+    var clearEl = document.getElementById('vnj-sheet-clear');
+    var chipsEl = document.getElementById('vnj-sheet-chips');
+    var bodyEl = document.getElementById('vnj-sheet-body');
+
+    function renderItemCard(it, pins) {
+      var isCur = (it.key === pageKey);
+      var isDone = !isCur && it.stepId && !!done[it.stepId];
+      var isPinned = pins.indexOf(it.key) !== -1;
+      var pill = isCur ? '현재 화면' : (isDone ? '✓ 완료' : '열기 ›');
+      return '<div class="vnj-sheet-card' + (isCur ? ' is-cur' : (isDone ? ' is-done' : '')) + '">' +
+        '<a class="vnj-sheet-item' + (isCur ? ' is-cur' : (isDone ? ' is-done' : '')) + '" href="' + it.href + '">' +
+          '<span style="min-width:0;"><span class="vnj-sheet-it">' + esc(it.title) + '</span><span class="vnj-sheet-isub">' + esc(it.sub) + '</span></span>' +
+          '<span class="vnj-sheet-pill">' + pill + '</span>' +
+        '</a>' +
+        '<button type="button" class="vnj-pin-btn' + (isPinned ? ' is-pinned' : '') + '" data-vnj-pin="' + esc(it.key) + '" aria-label="' + (isPinned ? '즐겨찾기 해제' : '즐겨찾기 고정') + '" title="' + (isPinned ? '고정 해제' : '상단 고정') + '">' + (isPinned ? '★' : '☆') + '</button>' +
+      '</div>';
+    }
+
+    function matchesQuery(it, q) {
+      if (!q) return true;
+      var hay = (it.title + ' ' + it.sub + ' ' + it.key).toLowerCase();
+      if (hay.indexOf(q) !== -1) return true;
+      return toCho(it.title + ' ' + it.sub).indexOf(q) !== -1;
+    }
+
+    function renderSheetBody() {
+      var pins = readList(PINS_KEY).filter(function (k) { return !!byKey[k]; });
+      var recents = readList(RECENT_KEY).filter(function (k) { return !!byKey[k] && k !== pageKey; });
+      var q = (sheetState.q || '').trim().toLowerCase();
+
+      if (clearEl) clearEl.classList.toggle('is-show', q.length > 0);
+
+      if (chipsEl) {
+        var chipDefs = [
+          { id: 'all', lbl: '전체 ' + allFlat.length },
+          { id: 'fav', lbl: '⭐ 고정 ' + pins.length },
+          { id: 'estate', lbl: '🏠 부동산 10' },
+          { id: 'money', lbl: '💼 내 돈·세금 15' },
+          { id: 'market', lbl: '🚦 시장·주식 4' }
+        ];
+        chipsEl.innerHTML = chipDefs.map(function (c) {
+          var on = sheetState.cat === c.id;
+          return '<button type="button" class="vnj-chip' + (on ? ' is-on' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-vnj-cat="' + c.id + '">' + esc(c.lbl) + '</button>';
+        }).join('');
+        chipsEl.querySelectorAll('[data-vnj-cat]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            sheetState.cat = btn.getAttribute('data-vnj-cat') || 'all';
+            renderSheetBody();
+          });
+        });
+      }
+
+      var htmlParts = [];
+
+      if (!q && sheetState.cat === 'all' && recents.length) {
+        htmlParts.push(
+          '<div class="vnj-recent-bar" aria-label="최근 열어본 도구">' +
+            '<span class="vnj-recent-lbl">🕘 최근 본 도구</span>' +
+            recents.map(function (rk) {
+              var it = byKey[rk];
+              var shortTitle = it.title.replace(/^[^\s]+\s+/, '');
+              return '<a class="vnj-recent-pill" href="' + it.href + '">' + esc(shortTitle) + '</a>';
+            }).join('') +
+          '</div>'
+        );
+      }
+
+      if (sheetState.cat === 'fav') {
+        var favItems = pins.map(function (k) { return byKey[k]; }).filter(function (it) { return it && matchesQuery(it, q); });
+        if (favItems.length) {
+          htmlParts.push(
+            '<div class="vnj-sheet-grp">' +
+              '<div class="vnj-sheet-glbl">⭐ 내가 고정한 도구 (' + favItems.length + '종)</div>' +
+              '<div class="vnj-sheet-grid">' + favItems.map(function (it) { return renderItemCard(it, pins); }).join('') + '</div>' +
+            '</div>'
+          );
+        } else {
+          htmlParts.push(
+            '<div class="vnj-sheet-empty">' +
+              (pins.length ? '조건에 맞는 고정 도구가 없어요.' : '각 도구 오른쪽 ☆ 별표를 누르면 자주 쓰는 계산기를 맨 위에 고정할 수 있어요.') +
+              '<div><button type="button" class="vnj-sheet-empty-btn" id="vnj-reset-filter-btn">전체 29종 보기</button></div>' +
+            '</div>'
+          );
+        }
+      } else {
+        if (!q && sheetState.cat === 'all' && pins.length) {
+          var pinItems = pins.map(function (k) { return byKey[k]; }).filter(Boolean);
+          htmlParts.push(
+            '<div class="vnj-sheet-grp">' +
+              '<div class="vnj-sheet-glbl">⭐ 내가 고정한 도구 (' + pinItems.length + '종)</div>' +
+              '<div class="vnj-sheet-grid">' + pinItems.map(function (it) { return renderItemCard(it, pins); }).join('') + '</div>' +
+            '</div>'
+          );
+        }
+
+        var matchedTotal = 0;
+        ALL_TOOLS_GROUPS.forEach(function (g) {
+          if (sheetState.cat !== 'all' && g.cat !== sheetState.cat) return;
+          var list = g.items.filter(function (it) { return matchesQuery(it, q); });
+          if (!list.length) return;
+          matchedTotal += list.length;
+          htmlParts.push(
+            '<div class="vnj-sheet-grp">' +
+              '<div class="vnj-sheet-glbl">' + esc(g.label) + (q ? (' · 검색 ' + list.length + '건') : '') + '</div>' +
+              '<div class="vnj-sheet-grid">' + list.map(function (it) { return renderItemCard(it, pins); }).join('') + '</div>' +
+            '</div>'
+          );
+        });
+
+        if (matchedTotal === 0) {
+          htmlParts.push(
+            '<div class="vnj-sheet-empty">' +
+              '"' + esc(sheetState.q) + '"와 일치하는 도구가 없어요.' +
+              '<div><button type="button" class="vnj-sheet-empty-btn" id="vnj-reset-filter-btn">검색 초기화</button></div>' +
+            '</div>'
+          );
+        }
+      }
+
+      if (bodyEl) {
+        bodyEl.innerHTML = htmlParts.join('');
+        bodyEl.querySelectorAll('[data-vnj-pin]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var k = btn.getAttribute('data-vnj-pin');
+            var cur = readList(PINS_KEY);
+            var idx = cur.indexOf(k);
+            if (idx !== -1) cur.splice(idx, 1);
+            else cur.unshift(k);
+            saveList(PINS_KEY, cur.slice(0, 12));
+            renderSheetBody();
+          });
+        });
+        var rstBtn = document.getElementById('vnj-reset-filter-btn');
+        if (rstBtn) {
+          rstBtn.addEventListener('click', function () {
+            sheetState.q = '';
+            sheetState.cat = 'all';
+            if (searchEl) searchEl.value = '';
+            renderSheetBody();
+          });
+        }
+      }
+    }
+
+    if (searchEl) {
+      searchEl.addEventListener('input', function () {
+        sheetState.q = searchEl.value || '';
+        renderSheetBody();
+      });
+    }
+    if (clearEl) {
+      clearEl.addEventListener('click', function () {
+        sheetState.q = '';
+        if (searchEl) { searchEl.value = ''; searchEl.focus(); }
+        renderSheetBody();
+      });
+    }
+
+    renderSheetBody();
+
     var closeFn = function () { bd.classList.remove('is-open'); };
-    var openFn = function () { bd.classList.add('is-open'); };
+    var openFn = function () {
+      renderSheetBody();
+      bd.classList.add('is-open');
+    };
 
     bd.addEventListener('click', function (e) { if (e.target === bd) closeFn(); });
     var cBtn = document.getElementById('vnj-close-sheet-btn');

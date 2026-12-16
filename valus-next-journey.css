@@ -185,9 +185,213 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
   padding-bottom: 10px;
   border-bottom: 1px solid #f2f4f6;
+}
+/* ── v132.0 토스·구글식 29종 허브 1초 검색·카테고리 칩·즐겨찾기·최근 방문 ── */
+.vnj-sheet-controls {
+  position: sticky;
+  top: -18px;
+  z-index: 4;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  margin: 0 -18px 12px;
+  padding: 6px 18px 10px;
+  border-bottom: 1px solid #f2f4f6;
+}
+.vnj-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.vnj-search-ico {
+  position: absolute;
+  left: 12px;
+  font-size: 0.86rem;
+  color: #6b7684;
+  pointer-events: none;
+}
+.vnj-search-input {
+  width: 100%;
+  height: 38px;
+  border: 1.5px solid #e5e8eb;
+  border-radius: 12px;
+  background: #f8fafc;
+  color: #191f28;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0 34px 0 34px;
+  outline: none;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+.vnj-search-input:focus {
+  border-color: #3182f6;
+  background: #ffffff;
+}
+.vnj-search-clear {
+  position: absolute;
+  right: 8px;
+  border: none;
+  background: #e5e8eb;
+  color: #4e5968;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.vnj-search-clear.is-show {
+  display: inline-flex;
+}
+.vnj-sheet-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.vnj-sheet-chips::-webkit-scrollbar {
+  display: none;
+}
+.vnj-chip {
+  appearance: none;
+  border: 1px solid #e5e8eb;
+  background: #f8fafc;
+  color: #4e5968;
+  font-family: inherit;
+  font-size: 0.73rem;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+.vnj-chip.is-on {
+  background: #191f28;
+  border-color: #191f28;
+  color: #ffffff;
+}
+.vnj-recent-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-bottom: 12px;
+  padding: 7px 10px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #eef0f3;
+}
+.vnj-recent-bar::-webkit-scrollbar { display: none; }
+.vnj-recent-lbl {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #6b7684;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.vnj-recent-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #1d4ed8;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 4px 9px;
+  border-radius: 999px;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.vnj-recent-pill:hover {
+  background: #dbeafe;
+}
+.vnj-sheet-card {
+  display: flex;
+  align-items: stretch;
+  border-radius: 13px;
+  border: 1px solid #eef0f3;
+  background: #f9fafb;
+  overflow: hidden;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+.vnj-sheet-card:hover {
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+.vnj-sheet-card.is-cur {
+  background: #eff6ff;
+  border-color: #3182f6;
+}
+.vnj-sheet-card .vnj-sheet-item {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  border-radius: 0;
+  padding: 10px 8px 10px 12px;
+}
+.vnj-sheet-card .vnj-sheet-item:hover {
+  background: transparent;
+  border-color: transparent;
+}
+.vnj-pin-btn {
+  appearance: none;
+  border: none;
+  border-left: 1px solid rgba(15, 23, 42, 0.06);
+  background: transparent;
+  color: #9aa5b1;
+  width: 34px;
+  flex-shrink: 0;
+  font-size: 0.92rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.12s ease, background-color 0.12s ease;
+}
+.vnj-pin-btn:hover {
+  background: rgba(49, 130, 246, 0.08);
+  color: #f59e0b;
+}
+.vnj-pin-btn.is-pinned {
+  color: #f59e0b;
+}
+.vnj-sheet-empty {
+  text-align: center;
+  padding: 26px 14px;
+  background: #f8fafc;
+  border: 1px dashed #d1d6db;
+  border-radius: 14px;
+  color: #4e5968;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.vnj-sheet-empty-btn {
+  margin-top: 10px;
+  appearance: none;
+  border: 1px solid #3182f6;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
 }
 .vnj-sheet-title {
   margin: 0;
