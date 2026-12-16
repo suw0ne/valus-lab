@@ -409,6 +409,103 @@
   border: 1px solid var(--vcr-border-strong);
 }
 
+/* v138.0: 청약 판정 필터·정렬 바 · 3줄 복사 · 3종 직통 브리지 */
+.vcr-fit-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.vcr-fit-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.vcr-fchip {
+  appearance: none;
+  border: 1px solid var(--vcr-border-strong);
+  background: var(--vcr-surface);
+  color: var(--vcr-ink-2);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.vcr-fchip.is-on {
+  background: var(--vcr-ink);
+  border-color: var(--vcr-ink);
+  color: #ffffff;
+}
+.vcr-copy-btn {
+  margin-top: 10px;
+  width: 100%;
+  border: 1px solid var(--vcr-border-strong);
+  background: var(--vcr-surface);
+  color: var(--vcr-ink);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 8px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.vcr-copy-btn:hover {
+  border-color: var(--vcr-blue);
+  color: var(--vcr-blue-dark);
+  background: var(--vcr-blue-tint);
+}
+.vcr-bridge-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+.vcr-bridge-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+  padding: 8px 6px;
+  border-radius: 9px;
+  border: 1px solid var(--vcr-border);
+  background: var(--vcr-surface);
+  text-decoration: none;
+  color: var(--vcr-ink);
+  font-size: 0.71rem;
+  font-weight: 800;
+}
+.vcr-bridge-tile:hover {
+  border-color: var(--vcr-blue);
+  background: var(--vcr-blue-tint);
+  color: var(--vcr-blue-dark);
+}
+.vcr-bridge-tile span {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--vcr-ink-muted);
+}
+.vcr-supply-foot {
+  margin-top: 8px;
+  display: flex;
+  justify-content: flex-end;
+}
+.vcr-supply-link {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--vcr-blue-dark);
+  text-decoration: none;
+}
+.vcr-supply-link:hover {
+  text-decoration: underline;
+}
+
 /* 2026~2027 권역별 입주물량 캘린더 (아실식 막대 비교) */
 .vcr-supply-grid {
   display: grid;

@@ -38,7 +38,9 @@
     { region: "인천광역시", optimal: 15, y2026: 18, y2027: 14, status: "ok", badge: "🔵 적정 수급 진입", note: "검단·송도 대규모 입주 정점 통과 후 2027년 적정수요 근접" },
     { region: "부산광역시", optimal: 16, y2026: 14, y2027: 12, status: "ok", badge: "🔵 바닥 다지기", note: "입주물량 감소세 진입 — 학군·해운대 등 선호지 중심 소화 여부 점검" },
     { region: "대구광역시", optimal: 12, y2026: 11, y2027: 9, status: "ok", badge: "🔵 공급 과잉 해소 구간", note: "2023~2024년 대량 입주 여파 마무리 — 미분양 소화 속도 체크 필요" },
-    { region: "대전 · 세종", optimal: 10, y2026: 13, y2027: 9, status: "over", badge: "🟢 2026 일시 여유", note: "2026년 일시적 입주 증가 구간 — 실수요자 급매·전세 선택지 확대" }
+    { region: "대전 · 세종", sidoCd: "30", optimal: 10, y2026: 13, y2027: 9, status: "over", badge: "🟢 2026 일시 여유", note: "2026년 일시적 입주 증가 구간 — 실수요자 급매·전세 선택지 확대" },
+    { region: "광주광역시", sidoCd: "29", optimal: 7, y2026: 8, y2027: 6, status: "ok", badge: "🔵 수급 균형권", note: "첨단·상무 등 핵심 생활권 신축 선별 수요와 적정 입주량 유지" },
+    { region: "울산광역시", sidoCd: "31", optimal: 6, y2026: 5, y2027: 4, status: "short", badge: "🟡 공급 감소 진입", note: "남구·중구 선호지 중심 입주물량 축소 — 전세가 지지 여부 점검" }
   ];
 
   function escHtml(v) {
@@ -125,8 +127,11 @@
       score: 54,
       cashMan: 20000,
       regionGroup: "ALL",
+      fitFilter: "all",
+      sortBy: "margin_desc",
       helperOpen: false,
-      selectedSlug: items[0] ? items[0].slug : null
+      selectedSlug: items[0] ? items[0].slug : null,
+      copiedBrief: false
     };
 
     root.innerHTML =
@@ -166,6 +171,10 @@
       '      <h2 class="vcr-sec-title">1. 청약 안전마진 캘린더 — 내 조건 1초 판정</h2>' +
       '      <span class="vcr-sec-sub">갱신: ' + escHtml((src.catalog && src.catalog.updated_at) || "-") + "</span>" +
       "    </div>" +
+      '    <div class="vcr-fit-bar">' +
+      '      <div class="vcr-fit-chips" data-vcr="fit-chips"></div>' +
+      '      <div class="vcr-fit-chips" data-vcr="sort-chips"></div>' +
+      "    </div>" +
       '    <div class="vcr-split">' +
       '      <div class="vcr-list" data-vcr="list"></div>' +
       '      <aside class="vcr-detail" data-vcr="detail"></aside>' +
@@ -183,6 +192,8 @@
 
     var wrapEl = root.querySelector(".vcr-root");
     var kpisEl = wrapEl.querySelector('[data-vcr="kpis"]');
+    var fitChipsEl = wrapEl.querySelector('[data-vcr="fit-chips"]');
+    var sortChipsEl = wrapEl.querySelector('[data-vcr="sort-chips"]');
     var listEl = wrapEl.querySelector('[data-vcr="list"]');
     var detailEl = wrapEl.querySelector('[data-vcr="detail"]');
     var supplyEl = wrapEl.querySelector('[data-vcr="supply-grid"]');
@@ -203,6 +214,7 @@
           '  <div class="vcr-bar-row"><span>2026 입주</span><div class="vcr-bar-track"><div class="vcr-bar-fill ' + cls + '" style="width:' + p26 + '%"></div></div><span>' + s.y2026 + "천</span></div>" +
           '  <div class="vcr-bar-row"><span>2027 입주</span><div class="vcr-bar-track"><div class="vcr-bar-fill ' + cls + '" style="width:' + p27 + '%"></div></div><span>' + s.y2027 + "천</span></div>" +
           '  <div class="vcr-supply-note">' + escHtml(s.note) + "</div>" +
+          '  <div class="vcr-supply-foot"><a class="vcr-supply-link" href="./nationwide-trades.html">해당 권역 4.4만 실거래 보기 →</a></div>' +
           "</article>"
         );
       }).join("");
@@ -219,21 +231,51 @@
       var lottoCnt = evals.filter(function (e) { return e.fit.code === "lotto"; }).length;
       var maxMargin = filtered.reduce(function (m, it) { return Math.max(m, Number(it.margin_man || 0)); }, 0);
 
+      if (fitChipsEl) {
+        var fDefs = [
+          { id: "all", lbl: "전체 " + evals.length },
+          { id: "go", lbl: "🟢 도전 가능 " + goCnt },
+          { id: "lotto", lbl: "🟡 추첨·특공 " + lottoCnt }
+        ];
+        fitChipsEl.innerHTML = fDefs.map(function (c) {
+          return '<button type="button" class="vcr-fchip' + (state.fitFilter === c.id ? " is-on" : "") + '" data-vcr-act="fit-filter" data-val="' + c.id + '">' + escHtml(c.lbl) + "</button>";
+        }).join("");
+      }
+      if (sortChipsEl) {
+        var sDefs = [
+          { id: "margin_desc", lbl: "안전마진순" },
+          { id: "price_asc", lbl: "분양가 낮은순" }
+        ];
+        sortChipsEl.innerHTML = sDefs.map(function (c) {
+          return '<button type="button" class="vcr-fchip' + (state.sortBy === c.id ? " is-on" : "") + '" data-vcr-act="sort" data-val="' + c.id + '">' + escHtml(c.lbl) + "</button>";
+        }).join("");
+      }
+
+      var viewEvals = evals.filter(function (e) {
+        if (state.fitFilter === "all") return true;
+        return e.fit.code === state.fitFilter;
+      });
+      if (state.sortBy === "price_asc") {
+        viewEvals.sort(function (a, b) { return Number(a.item.sale_price_man || 0) - Number(b.item.sale_price_man || 0); });
+      } else {
+        viewEvals.sort(function (a, b) { return Number(b.item.margin_man || 0) - Number(a.item.margin_man || 0); });
+      }
+
       kpisEl.innerHTML =
         '<div class="vcr-kpi"><div class="vcr-kpi-k">내 가점 · 현금 기준 도전 가능</div><div class="vcr-kpi-v vcr-kpi-v--green">' + goCnt + "곳 (추첨·특공 +" + lottoCnt + "곳)</div></div>" +
         '<div class="vcr-kpi"><div class="vcr-kpi-k">트래킹 청약 단지</div><div class="vcr-kpi-v">' + filtered.length + "곳</div></div>" +
         '<div class="vcr-kpi"><div class="vcr-kpi-k">최대 추정 안전마진</div><div class="vcr-kpi-v vcr-kpi-v--blue">' + escHtml(formatMan(maxMargin)) + "</div></div>";
 
-      if (!filtered.length) {
-        listEl.innerHTML = '<div style="padding:28px;text-align:center;background:#f6f8fa;border-radius:12px;font-size:0.84rem;color:#6b7684;">선택한 권역에 등록된 청약 일정이 없습니다. [전국 전체]로 넓혀 보세요.</div>';
+      if (!viewEvals.length) {
+        listEl.innerHTML = '<div style="padding:28px;text-align:center;background:#f6f8fa;border-radius:12px;font-size:0.84rem;color:#6b7684;">선택한 조건에 맞는 청약 일정이 없습니다. 필터를 [전체] 또는 [전국 전체]로 넓혀 보세요.</div>';
         detailEl.innerHTML = "";
         return;
       }
 
-      var selected = evals.find(function (e) { return e.item.slug === state.selectedSlug; }) || evals[0];
+      var selected = viewEvals.find(function (e) { return e.item.slug === state.selectedSlug; }) || viewEvals[0];
       state.selectedSlug = selected.item.slug;
 
-      listEl.innerHTML = evals.map(function (e) {
+      listEl.innerHTML = viewEvals.map(function (e) {
         var it = e.item, f = e.fit;
         var isSel = it.slug === state.selectedSlug;
         var marginVal = Number(it.margin_man || 0);
@@ -264,6 +306,7 @@
       var mid60 = Math.round(Number(sit.sale_price_man || 0) * 0.60);
       var bal30 = Math.max(0, totalCost - down10 - mid60);
       var neededLoan = Math.max(0, totalCost - state.cashMan);
+      var midIntEst = Math.round(mid60 * 0.045 * 1.25); // 2.5년 분할 중도금 이자(연 4.5% 평균잔액 기준 추산)
 
       detailEl.innerHTML =
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">' +
@@ -277,6 +320,7 @@
         '  <div class="vcr-drow"><span>인근 비교 시세</span><strong>' + escHtml(formatMan(sit.comp_price_man)) + "</strong></div>" +
         (sit.sigungu_avg84_man > 0 ? '  <div class="vcr-drow"><span>국토부 ' + escHtml(sit.sigungu_full_name) + ' 84㎡ 평균</span><strong style="color:#1b64da;">' + escHtml(formatMan(sit.sigungu_avg84_man)) + "</strong></div>" : "") +
         '  <div class="vcr-drow"><span>추정 안전마진</span><strong style="color:' + (Number(sit.margin_man) >= 0 ? "#028a3f" : "#d92d3a") + ';">' + (Number(sit.margin_man) >= 0 ? "+" : "") + escHtml(formatMan(sit.margin_man)) + " (" + escHtml(sit.margin_pct) + "%)</strong></div>" +
+        '  <div class="vcr-drow"><span>예상 중도금 이자 (연 4.5% · 2.5년)</span><strong>약 ' + escHtml(formatMan(midIntEst)) + "</strong></div>" +
         '  <div class="vcr-drow vcr-drow--dark"><span>내 현금(' + escHtml(formatMan(state.cashMan)) + ') 기준 잔금 필요 대출</span><strong>' + escHtml(formatMan(neededLoan)) + "</strong></div>" +
         "</div>" +
         '<div class="vcr-schedule">' +
@@ -285,9 +329,15 @@
         '  <div class="vcr-step"><div class="vcr-step-k">잔금·세금</div><div class="vcr-step-v">' + escHtml(formatMan(bal30)) + "</div></div>" +
         "</div>" +
         '<p style="margin:10px 0 0;font-size:0.78rem;font-weight:600;color:#4e5968;line-height:1.5;">💡 ' + escHtml(sfit.reason) + "</p>" +
+        '<button type="button" class="vcr-copy-btn" data-vcr-act="copy-plan">' + (state.copiedBrief ? "✓ 청약 자금 판정 3줄 복사됨!" : "📋 이 단지 청약 판정 3줄 복사") + "</button>" +
         '<div class="vcr-links">' +
         '  <a class="vcr-link-btn" href="./nationwide-trades.html?lawd=' + encodeURIComponent(sit.lawd_cd) + '">주변 4.4만 실거래 보기</a>' +
         '  <a class="vcr-link-btn vcr-link-btn--ghost" href="./budget-finder.html">내 DSR 한도 점검</a>' +
+        "</div>" +
+        '<div class="vcr-bridge-3">' +
+        '  <a class="vcr-bridge-tile" href="./policy-loan-fit.html">🏦 정책대출<span>신생아·디딤돌</span></a>' +
+        '  <a class="vcr-bridge-tile" href="./moving-cost-checklist.html">🚚 입주비용<span>취득·옵션·이사</span></a>' +
+        '  <a class="vcr-bridge-tile" href="./tradeup-vs-rent.html">🔄 청약vs매수<span>5년 순자산 승부</span></a>' +
         "</div>";
     }
 
@@ -328,6 +378,29 @@
         helperEl.hidden = !state.helperOpen;
         btn.textContent = state.helperOpen ? "🧮 가점 계산기 닫기" : "🧮 5초 가점 계산기 열기";
         if (state.helperOpen) recalcHelperScore();
+      } else if (act === "fit-filter") {
+        state.fitFilter = btn.getAttribute("data-val") || "all";
+        renderAll();
+      } else if (act === "sort") {
+        state.sortBy = btn.getAttribute("data-val") || "margin_desc";
+        renderAll();
+      } else if (act === "copy-plan") {
+        var cur = items.find(function (x) { return x.slug === state.selectedSlug; });
+        if (cur) {
+          var cf = evaluateFit(cur, state.score, state.cashMan);
+          var tc = Math.round(Number(cur.total_cost_man || cur.sale_price_man || 0));
+          var nl = Math.max(0, tc - state.cashMan);
+          var txtPlan = "[VALUS 청약 1초 판정 · " + cur.complex_name + "]\n" +
+            "• 판정: " + cf.badge + " (내 가점 " + state.score + "점 · 가용현금 " + formatMan(state.cashMan) + ")\n" +
+            "• 총원가 " + formatMan(tc) + " vs 주변시세 " + formatMan(cur.comp_price_man) + " (안전마진 " + (Number(cur.margin_man) >= 0 ? "+" : "") + formatMan(cur.margin_man) + ")\n" +
+            "• 잔금 시 예상 필요대출: " + formatMan(nl);
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txtPlan).catch(function () {});
+          }
+          state.copiedBrief = true;
+          renderAll();
+          setTimeout(function () { state.copiedBrief = false; renderAll(); }, 1800);
+        }
       } else if (act === "pick") {
         state.selectedSlug = btn.getAttribute("data-slug");
         renderAll();
