@@ -399,6 +399,7 @@
         '    <h1 class="vnp-networth">' + escHtml(formatMan(s.netWorth)) + "</h1>" +
         "  </div>" +
         '  <div class="vnp-hero-actions">' +
+        '    <button type="button" class="vnp-btn-ghost" data-vnp-act="copy-summary">📋 순자산 3줄 복사</button>' +
         '    <button type="button" class="vnp-btn-ghost" data-vnp-act="export-json">JSON 백업</button>' +
         '    <button type="button" class="vnp-btn-ghost" data-vnp-act="import-json-trigger">백업 복원</button>' +
         '    <input type="file" accept=".json" data-vnp="json-file" hidden />' +
@@ -431,6 +432,12 @@
           var cls = a.tone === "warn" ? " is-warn" : (a.tone === "good" ? " is-good" : "");
           return '<div class="vnp-advice-item' + cls + '"><div class="vnp-advice-head">' + escHtml(a.head) + '</div><div class="vnp-advice-body">' + escHtml(a.body) + "</div></div>";
         }).join("") +
+        "</div>" +
+        '<div class="vnp-bridge-grid" aria-label="내 자산 기반 생애 세금·부채 맞춤 점검">' +
+          '<a class="vnp-bridge-card" href="./property-gift-tax.html"><strong>🏛️ 보유세·가족 증여세</strong><span>공동명의·배우자 6억·자녀 5천</span></a>' +
+          '<a class="vnp-bridge-card" href="./inheritance-tax-sim.html"><strong>📜 상속세 4대 공제</strong><span>일괄 5억·배우자 30억·사전증여</span></a>' +
+          '<a class="vnp-bridge-card" href="./debt-diet-planner.html"><strong>✂️ 다중 부채 DSR 회복</strong><span>마통·신용 정리 주담대 한도</span></a>' +
+          '<a class="vnp-bridge-card" href="./health-ins-regional.html"><strong>🏥 퇴사·은퇴 지역건보료</strong><span>임의계속 36개월·피부양자 판정</span></a>' +
         "</div>";
     }
 
@@ -673,6 +680,18 @@
         var id = btn.getAttribute("data-id");
         state.items = state.items.filter(function (x) { return x.id !== id; });
         saveAndRefresh();
+      } else if (act === "copy-summary") {
+        var cs = computeSummary();
+        var sumTxt =
+          "[VALUS 내 통합 순자산 3줄 요약]\n" +
+          "• 순자산: " + formatMan(cs.netWorth) + " (총자산 " + formatMan(cs.grossAsset) + " − 부채 " + formatMan(cs.totalDebt) + ")\n" +
+          "• 비중: 부동산 " + cs.reShare.toFixed(0) + "% · 주식 " + cs.stockShare.toFixed(0) + "% · 코인 " + cs.cryptoShare.toFixed(0) + "% · 현금 " + cs.cashShare.toFixed(0) + "%\n" +
+          "• 부채비율(LTV): " + cs.ltvPct.toFixed(1) + "% · 추정 월 이자 " + formatMan(cs.monthlyInterestMan);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(sumTxt).catch(function () {});
+        }
+        btn.textContent = "✓ 요약 복사됨";
+        setTimeout(function () { btn.textContent = "📋 순자산 3줄 복사"; }, 1800);
       } else if (act === "export-json") {
         var blob = new Blob([JSON.stringify({ exported_at: new Date().toISOString(), items: state.items }, null, 2)], { type: "application/json" });
         var url = URL.createObjectURL(blob);

@@ -567,3 +567,40 @@
 @media (prefers-reduced-motion: reduce) {
   .vnp-root * { transition: none !important; transform: none !important; }
 }
+
+/* VALUS LAB v127.0 — 포트폴리오 생애 세금·부채 4종 맞춤 점검 브리지 */
+.vnp-bridge-grid {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.vnp-bridge-card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--vnp-border);
+  background: var(--vnp-surface);
+  text-decoration: none;
+  color: var(--vnp-ink);
+  transition: border-color 140ms ease, background 140ms ease;
+}
+.vnp-bridge-card:hover {
+  border-color: var(--vnp-blue);
+  background: var(--vnp-blue-tint);
+}
+.vnp-bridge-card strong {
+  font-size: 0.79rem;
+  font-weight: 800;
+  color: var(--vnp-ink);
+}
+.vnp-bridge-card span {
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: var(--vnp-ink-2);
+}
+@media (max-width: 720px) {
+  .vnp-bridge-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
