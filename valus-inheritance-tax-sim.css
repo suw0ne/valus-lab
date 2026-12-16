@@ -1,0 +1,520 @@
+/* VALUS LAB 2026 상속세 4대 공제 & 사전증여 10년 합산 비교기 (전용 프리픽스: .vits-*) */
+.vits-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  color: #191f28;
+}
+
+.vits-shell *,
+.vits-shell *::before,
+.vits-shell *::after {
+  box-sizing: border-box;
+}
+
+/* 히어로 */
+.vits-hero {
+  background: linear-gradient(135deg, #0d1629 0%, #1a233b 60%, #2b3556 100%);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 22px 22px 20px;
+  box-shadow: 0 10px 28px rgba(13, 22, 41, 0.14);
+  min-width: 0;
+}
+
+.vits-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(223, 193, 115, 0.18);
+  border: 1px solid rgba(223, 193, 115, 0.42);
+  color: #f3dc98;
+  font-size: 0.74rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  white-space: nowrap;
+}
+
+.vits-hero-title {
+  margin: 0 0 6px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.32;
+}
+
+.vits-hero-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* 탭 바 */
+.vits-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 6px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.vits-tab-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  border-radius: 12px;
+  padding: 11px 10px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #4e5968;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  text-align: center;
+  min-width: 0;
+}
+
+.vits-tab-btn:hover {
+  background: #f2f5f9;
+  color: #191f28;
+}
+
+.vits-tab-btn.is-active {
+  background: #1b64da;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(27, 100, 218, 0.24);
+}
+
+/* 2단 그리드 */
+.vits-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
+  gap: 16px;
+  align-items: start;
+  min-width: 0;
+}
+
+.vits-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 18px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+  min-width: 0;
+}
+
+.vits-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  min-width: 0;
+}
+
+.vits-card-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #191f28;
+}
+
+/* 칩 & 컨트롤 */
+.vits-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.vits-chip {
+  appearance: none;
+  border: 1px solid #dde4ee;
+  background: #f8fafc;
+  color: #333d4b;
+  border-radius: 10px;
+  padding: 7px 11px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vits-chip:hover {
+  border-color: #93b8f7;
+  color: #1b64da;
+}
+
+.vits-chip.is-active {
+  background: #edf4ff;
+  border-color: #1b64da;
+  color: #1b64da;
+}
+
+.vits-field {
+  margin-bottom: 13px;
+  min-width: 0;
+}
+
+.vits-field:last-child {
+  margin-bottom: 0;
+}
+
+.vits-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.vits-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #333d4b;
+}
+
+.vits-val-strong {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #1b64da;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.vits-range {
+  width: 100%;
+  accent-color: #1b64da;
+  cursor: pointer;
+}
+
+.vits-range-hints {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.71rem;
+  color: #8b95a1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 결론 배너 */
+.vits-conclusion {
+  background: linear-gradient(135deg, #f0f6ff 0%, #f8fbff 100%);
+  border: 1px solid #cfe0ff;
+  border-radius: 16px;
+  padding: 15px 16px;
+  margin-bottom: 14px;
+}
+
+.vits-conclusion-eyebrow {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #1b64da;
+  margin-bottom: 4px;
+}
+
+.vits-conclusion-text {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.55;
+  color: #191f28;
+}
+
+.vits-conclusion-text strong {
+  color: #1b64da;
+}
+
+/* KPI 3단 */
+.vits-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+  min-width: 0;
+}
+
+.vits-kpi {
+  background: #f8fafc;
+  border: 1px solid #e5ebf3;
+  border-radius: 14px;
+  padding: 12px;
+  min-width: 0;
+}
+
+.vits-kpi-label {
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: #6b7684;
+  margin-bottom: 4px;
+}
+
+.vits-kpi-num {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #191f28;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.vits-kpi-sub {
+  font-size: 0.71rem;
+  color: #4e5968;
+  margin-top: 3px;
+}
+
+.vits-kpi.is-accent {
+  background: #eef5ff;
+  border-color: #c8defe;
+}
+
+.vits-kpi.is-accent .vits-kpi-num {
+  color: #1b64da;
+}
+
+.vits-kpi.is-safe {
+  background: #effcf6;
+  border-color: #b8ebd0;
+}
+
+.vits-kpi.is-safe .vits-kpi-num {
+  color: #0b7a4b;
+}
+
+.vits-kpi.is-warn {
+  background: #fff5f5;
+  border-color: #fecaca;
+}
+
+.vits-kpi.is-warn .vits-kpi-num {
+  color: #d92d20;
+}
+
+/* 차트 & 표 */
+.vits-chart-box {
+  background: #fbfcfe;
+  border: 1px solid #e5ebf3;
+  border-radius: 14px;
+  padding: 12px 10px 8px;
+  margin-bottom: 14px;
+  min-width: 0;
+}
+
+.vits-chart-title {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #191f28;
+  margin-bottom: 8px;
+  padding: 0 4px;
+}
+
+.vits-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.vits-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e5ebf3;
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+.vits-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.vits-table th,
+.vits-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid #eef2f7;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.vits-table th:first-child,
+.vits-table td:first-child {
+  text-align: left;
+}
+
+.vits-table thead th {
+  background: #f8fafc;
+  color: #4e5968;
+  font-weight: 700;
+}
+
+.vits-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.vits-table .is-highlight td {
+  background: #f2f7ff;
+  font-weight: 800;
+  color: #1b64da;
+}
+
+/* 알럿 & 체크리스트 */
+.vits-alert {
+  border-radius: 13px;
+  padding: 12px 14px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.vits-alert.is-safe {
+  background: #effcf6;
+  border: 1px solid #bfead3;
+  color: #0f5132;
+}
+
+.vits-alert.is-warn {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #9a3412;
+}
+
+.vits-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #e5ebf3;
+  border-radius: 12px;
+  background: #ffffff;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.vits-check-item.is-done {
+  background: #f3fbf6;
+  border-color: #bfead3;
+}
+
+.vits-check-item input {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  accent-color: #0b7a4b;
+  flex-shrink: 0;
+}
+
+.vits-check-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #191f28;
+}
+
+.vits-check-item.is-done .vits-check-title {
+  text-decoration: line-through;
+  color: #5d6a78;
+}
+
+.vits-check-tip {
+  font-size: 0.74rem;
+  color: #6b7684;
+  margin-top: 2px;
+}
+
+/* 액션 & 푸터 */
+.vits-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.vits-btn-primary {
+  appearance: none;
+  border: 0;
+  background: #1b64da;
+  color: #ffffff;
+  border-radius: 11px;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vits-btn-primary:hover {
+  background: #1452b8;
+}
+
+.vits-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border: 1px solid #d4deec;
+  background: #ffffff;
+  color: #333d4b;
+  border-radius: 11px;
+  padding: 9px 13px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vits-btn-ghost:hover {
+  background: #f4f7fb;
+  color: #1b64da;
+}
+
+.vits-toast {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0b7a4b;
+}
+
+.vits-disclaimer {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+  padding: 13px 16px;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: #6b7684;
+}
+
+@media (max-width: 880px) {
+  .vits-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .vits-hero {
+    padding: 18px 16px 16px;
+  }
+  .vits-hero-title {
+    font-size: 1.18rem;
+  }
+  .vits-tabs {
+    gap: 5px;
+    padding: 5px;
+  }
+  .vits-tab-btn {
+    padding: 9px 6px;
+    font-size: 0.77rem;
+  }
+  .vits-card {
+    padding: 15px 14px;
+  }
+  .vits-kpi-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

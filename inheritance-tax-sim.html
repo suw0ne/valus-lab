@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; script-src 'self'; connect-src 'self';" />
+  <title>2026 상속세 4대 공제(일괄5억·배우자30억·금융2억·동거주택6억) &amp; 사전증여 10년 비교기 | VALUS LAB</title>
+  <meta name="description" content="부동산·금융재산·배우자 유무만 입력하면 2026 현행 상속세 4대 공제(일괄 5억·배우자 5~30억·금융재산 2억·동거주택 6억), 자진신고 3% 공제 후 최종 세액과 사전증여 10년 분산 절세 효과를 1초 만에 비교합니다." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="./valus-inheritance-tax-sim.css?v=1250" />
+  <link rel="stylesheet" href="./valus-next-journey.css?v=1250" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f6f8fa;
+      color: #191f28;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .vits-page-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 52px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+    }
+    .vits-page-bar-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+    .vits-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #191f28;
+      font-weight: 800;
+      font-size: 0.94rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .vits-brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: #080e1d;
+      color: #dfc173;
+      font-weight: 900;
+      font-size: 0.82rem;
+    }
+    .vits-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      min-width: 0;
+    }
+    .vits-nav-links::-webkit-scrollbar {
+      display: none;
+    }
+    .vits-nav-link {
+      text-decoration: none;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: #4e5968;
+      padding: 6px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .vits-nav-link:hover {
+      background: #eef4ff;
+      color: #1b64da;
+    }
+    @media (max-width: 480px) {
+      .vits-nav-link:nth-child(n+4) {
+        display: none;
+      }
+    }
+    .vits-page-main {
+      max-width: 1180px;
+      margin: 16px auto 44px;
+      padding: 0 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="vits-page-bar">
+    <div class="vits-page-bar-inner">
+      <a class="vits-brand" href="./">
+        <span class="vits-brand-mark">V</span>
+        <span>VALUS LAB</span>
+      </a>
+      <nav class="vits-nav-links" aria-label="핵심 이동">
+        <a class="vits-nav-link" href="./">홈</a>
+        <a class="vits-nav-link" href="./property-gift-tax.html">보유세·증여세</a>
+        <a class="vits-nav-link" href="./child-wealth-plan.html">자녀 증여플랜</a>
+        <a class="vits-nav-link" href="./health-ins-regional.html">지역건보료</a>
+        <a class="vits-nav-link" href="./severance-irp-tax.html">퇴직금·IRP</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="vits-page-main">
+    <div id="valusInheritanceTaxApp"></div>
+  </main>
+
+  <script src="./valus-inheritance-tax-sim.js?v=1250" defer></script>
+  <script src="./valus-next-journey.js?v=1250" defer></script>
+</body>
+</html>

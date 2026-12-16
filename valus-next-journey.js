@@ -202,7 +202,15 @@
       next: [
         { stepId: 'portfolio', title: '💼 퇴직금 실수령 · IRP 30~40% 감면', sub: '퇴사·은퇴 직전 퇴직금 일시금 vs IRP 연금 절세 및 DB/DC 수익률 격차 확인', href: './severance-irp-tax.html', cta: '퇴직금·IRP 계산 →' },
         { stepId: 'portfolio', title: '🏛️ 2026 보유세 · 가족 증여세', sub: '피부양자 재산과표(5.4억) 초과 시 부부 공동명의 지분 분산 절세 효과 계산', href: './property-gift-tax.html', cta: '공동명의 비교 →' },
-        { stepId: 'portfolio', title: '💵 배당 월세 · 12개월 캘린더', sub: '금융소득 2천만 원(피부양자 탈락 기준)을 넘기지 않는 ISA·연금 배당 분산 설계', href: './dividend-planner.html', cta: '배당 캘린더 →' }
+        { stepId: 'portfolio', title: '📜 2026 상속세 4대 공제 · 사전증여', sub: '일괄 5억·배우자 30억·금융 2억·동거주택 6억 공제 및 10년 사전증여 절세 비교', href: './inheritance-tax-sim.html', cta: '상속세 비교 →' }
+      ]
+    },
+    'inheritance-tax-sim.html': {
+      stepId: 'portfolio',
+      next: [
+        { stepId: 'portfolio', title: '🏛️ 2026 보유세 · 가족 증여세', sub: '배우자 6억·성인 자녀 5천·혼인공제 1.5억 및 부부 공동명의 절세 정밀 계산', href: './property-gift-tax.html', cta: '가족 증여 정밀 →' },
+        { stepId: 'portfolio', title: '👶 자녀 증여 1억+ · 부모급여·교육비', sub: '0세·10세·20세 비과세 증여 10년 주기로 상속재산을 미리 합법 분산하는 복리 플랜', href: './child-wealth-plan.html', cta: '자녀 증여 플랜 →' },
+        { stepId: 'portfolio', title: '🏥 퇴사·은퇴 지역건보료 · 피부양자', sub: '상속·증여 후 재산과표(5.4억) 변동에 따른 피부양자 자격과 지역건보료 영향 확인', href: './health-ins-regional.html', cta: '건보료 점검 →' }
       ]
     }
   };
@@ -223,8 +231,9 @@
       ]
     },
     {
-      label: '💼 내 돈 · 월급 · 퇴직·건보료 · 절세 · 배당 · 자녀 · 자동차 · 은퇴 (13종)',
+      label: '💼 내 돈 · 월급 · 퇴직·건보·상속 · 절세 · 자녀 · 자동차 · 은퇴 (14종)',
       items: [
+        { key: 'inheritance-tax-sim.html', stepId: 'portfolio', title: '📜 2026 상속세 4대 공제 · 사전증여', sub: '일괄5억·배우자30억·동거주택6억 · 10년 분산', href: './inheritance-tax-sim.html' },
         { key: 'health-ins-regional.html', stepId: 'portfolio', title: '🏥 퇴사·은퇴 지역건보료 · 피부양자', sub: '임의계속가입 36개월 절감 · 탈락 1초 판정', href: './health-ins-regional.html' },
         { key: 'severance-irp-tax.html', stepId: 'portfolio', title: '💼 퇴직금 실수령 · IRP 30~40% 감면', sub: '일시금 vs 연금 절세 · DB vs DC 수익률', href: './severance-irp-tax.html' },
         { key: 'auto-lease-vs-buy.html', stepId: 'budget', title: '🚗 자동차 현금·할부·렌트·리스 TCO', sub: '5년 총비용 승부 · 사업자 절세 · DSR', href: './auto-lease-vs-buy.html' },
@@ -307,7 +316,7 @@
       '<div class="vnj-head">' +
         '<h3 class="vnj-title">👉 다음으로 많이 이어보는 VALUS 도구</h3>' +
         '<div class="vnj-head-r">' +
-          '<button type="button" class="vnj-all-btn" id="vnj-open-sheet-btn">☰ 전체 26종 보기</button>' +
+          '<button type="button" class="vnj-all-btn" id="vnj-open-sheet-btn">☰ 전체 27종 보기</button>' +
           '<div class="vnj-prog">' +
             '<span>내 5단계 코스 ' + doneCnt + '/5 (' + pct + '%)</span>' +
             '<span class="vnj-bar" aria-hidden="true"><span class="vnj-bar-fill" style="width:' + pct + '%;"></span></span>' +
@@ -342,7 +351,7 @@
     bd.className = 'vnj-backdrop';
     bd.setAttribute('role', 'dialog');
     bd.setAttribute('aria-modal', 'true');
-    bd.setAttribute('aria-label', 'VALUS LAB 전체 26종 도구 빠른 이동');
+    bd.setAttribute('aria-label', 'VALUS LAB 전체 27종 도구 빠른 이동');
 
     var groupsHtml = ALL_TOOLS_GROUPS.map(function (g) {
       return '<div class="vnj-sheet-grp">' +
@@ -364,7 +373,7 @@
     bd.innerHTML =
       '<div class="vnj-sheet">' +
         '<div class="vnj-sheet-hd">' +
-          '<h3 class="vnj-sheet-title">VALUS LAB 전체 26종 의사결정 허브</h3>' +
+          '<h3 class="vnj-sheet-title">VALUS LAB 전체 27종 의사결정 허브</h3>' +
           '<button type="button" class="vnj-sheet-close" id="vnj-close-sheet-btn" aria-label="닫기">×</button>' +
         '</div>' +
         groupsHtml +
@@ -470,7 +479,7 @@
         var act = (t.key === pageKey) ? ' is-active' : '';
         return '<a class="vnj-mtab' + act + '" href="' + t.href + '"><span class="vnj-mtab-ico">' + t.ico + '</span><span>' + t.lbl + '</span></a>';
       }).join('') +
-      '<button type="button" class="vnj-mtab" id="vnj-mnav-all-btn"><span class="vnj-mtab-ico">☰</span><span>전체 26종</span></button>';
+      '<button type="button" class="vnj-mtab" id="vnj-mnav-all-btn"><span class="vnj-mtab-ico">☰</span><span>전체 27종</span></button>';
     document.body.appendChild(nav);
     var mAll = document.getElementById('vnj-mnav-all-btn');
     if (mAll) {
