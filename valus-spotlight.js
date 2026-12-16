@@ -35,6 +35,7 @@
   }
 
   var QUICK_TOOLS = [
+    { id: 'etf-isa-compare', title: '2026 미국 지수·배당 ETF 국내상장(일반/ISA/연금) vs 미국 직구 10년 세후 승부 계산기', sub: 'S&P500·나스닥100·배당 ETF 4계좌 세후 실수령 비교 · 250만 비과세 vs ISA 9.9% vs 연금 5.5%', href: './etf-isa-compare.html', kw: '미국 etf sp500 나스닥100 schd 직구 국내상장 isa 중개형 연금저축 irp 250만 양도세 22 배당소득세 절세' },
     { id: 'housing-tax-deduct', title: '2026 연말정산 4대 주거공제(월세 17%·전세대출 400만·주담대 이자 2,000만·청약 300만) 통합 환급 계산기', sub: '무주택 월세 세액공제 최대 187만 · 전세+청약 400만 · 1주택 주담대 이자 최대 2,000만 1초 계산', href: './housing-tax-deduct.html', kw: '연말정산 월세 세액공제 17 15 전세대출 원리금 400만 주담대 이자 2000만 장기주택저당차입금 청약저축 300만 주거공제 환급' },
     { id: 'credit-card-tax-refund', title: '2026 연말정산 신용카드·체크카드 25% 황금비율 소득공제 & 맞벌이 몰아주기 계산기', sub: '총급여 25% 문턱 황금비율 환급액 · 신용 100% 대비 추가환급 · 맞벌이 부부 몰아주기 승자', href: './credit-card-tax-refund.html', kw: '연말정산 신용카드 체크카드 현금영수증 25 25% 황금비율 소득공제 전통시장 대중교통 맞벌이 몰아주기 환급' },
     { id: 'parental-unemp-benefit', title: '2026 육아휴직급여(6+6 부모제 월 최대 450만) & 실업급여·조기재취업수당 계산기', sub: '사후지급금 폐지 100% 지급 · 6+6 부부 최대 4,000만 · 구직급여 120~270일 + 조기재취업 50%', href: './parental-unemp-benefit.html', kw: '육아휴직 육아휴직급여 6+6 부모육아휴직 사후지급금 250만 450만 한부모 실업급여 구직급여 조기재취업수당 고용보험 고용24' },
@@ -76,6 +77,7 @@
     { label: '삼성전자', q: '삼성전자' },
     { label: '엔비디아', q: 'NVDA' },
     { label: 'SCHD', q: 'SCHD' },
+    { label: '미국ETF 4계좌 승부', href: './etf-isa-compare.html' },
     { label: '월세·주담대 연말정산', href: './housing-tax-deduct.html' },
     { label: '카드 25% 연말정산', href: './credit-card-tax-refund.html' },
     { label: '육아휴직 6+6·실업급여', href: './parental-unemp-benefit.html' },
