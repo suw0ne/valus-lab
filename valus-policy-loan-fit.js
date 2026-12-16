@@ -394,7 +394,7 @@
       var shell = el('div', 'vplf-shell');
 
       var hero = el('section', 'vplf-hero');
-      hero.appendChild(el('span', 'vplf-badge', '2026 신생아특례 · 디딤돌 · 버팀목 3종 통합 판정 (100% 로컬 0원)'));
+      hero.appendChild(el('span', 'vplf-badge', '2026 신생아특례·디딤돌·버팀목 (로컬 0원)'));
       hero.appendChild(el('h1', 'vplf-hero-title', '2026 정책대출 3종 자격·우대금리·시중 주담대 이자 절감 1초 판정기'));
       hero.appendChild(el('p', 'vplf-hero-desc', '연소득·순자산·주택가만 입력하면 내가 통과하는 최저금리 정책대출, 탈락 시 정확한 초과 항목, 시중은행 대비 30년 이자 절감액과 기금e든든 방공제 체크표까지 한 번에 확인합니다.'));
       shell.appendChild(hero);

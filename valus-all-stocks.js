@@ -346,6 +346,43 @@
       ? ('https://www.google.com/finance/quote/' + encodeURIComponent(it.code) + ':' + encodeURIComponent(it.exch === 'NASDAQ' ? 'NASDAQ' : 'NYSE'))
       : ('https://finance.yahoo.com/quote/' + encodeURIComponent(it.code + (it.mkt === 'KOSDAQ' ? '.KQ' : '.KS')));
 
+    var naverUrl = !it.isUs
+      ? ('https://finance.naver.com/item/main.naver?code=' + encodeURIComponent(it.code))
+      : '';
+
+    // v119.0: 초보자 10초 쉬운 기업·종목 해석 + 100만 원이면 몇 주 자동 환산
+    var fxRate = 1340.7;
+    try {
+      if (window.ValusLiveFeed && typeof window.ValusLiveFeed.getSnapshot === 'function') {
+        var snap = window.ValusLiveFeed.getSnapshot();
+        if (snap && snap.fx && Number(snap.fx.usdKrw) > 500) fxRate = Number(snap.fx.usdKrw);
+      }
+    } catch (e) {}
+    var unitKrw = it.isUs ? Math.round(Number(it.price || 0) * fxRate) : Math.round(Number(it.price || 0));
+    var shares100Txt = '';
+    if (unitKrw > 0) {
+      var rawSh = 1000000 / unitKrw;
+      var shStr = rawSh >= 10 ? (Math.floor(rawSh).toLocaleString('ko-KR') + '주') : (rawSh.toFixed(1) + '주');
+      shares100Txt = '💵 100만 원이면 약 ' + shStr + ' (1주 약 ' + unitKrw.toLocaleString('ko-KR') + '원)';
+    }
+    var easySummary = '';
+    if (it.isUs) {
+      easySummary = '미국 ' + esc(it.exch) + ' 상장 ' + (it.isEtf ? 'ETF 상품' : '개별 종목') + '으로, 원화 환산 1주 약 ' + unitKrw.toLocaleString('ko-KR') + '원 수준이에요. 환율 변동도 함께 체크하세요.';
+    } else if (it.mkt === 'ETF' || it.mkt === 'REIT' || it.mkt === 'ETN') {
+      easySummary = '국내 상장 ' + esc(it.mkt) + ' 종목(시총 ' + esc(fmtCapEok(it.capEok)) + ')이에요. 개별 기업보다 분산 성격이 있어 총보수·배당 주기를 함께 비교해 보세요.';
+    } else {
+      var tierTxt = it.capEok >= 100000 ? '시총 10조 이상 초대형' : (it.capEok >= 10000 ? '시총 1조 이상 대형' : (it.capEok >= 2000 ? '중견·중형' : '소형'));
+      if (it.salesEok > 0) {
+        var opm = (it.opEok / it.salesEok) * 100;
+        var opmTxt = opm >= 12 ? ('영업이익률 ' + opm.toFixed(1) + '%로 수익성이 탄탄한 편이에요.')
+          : (opm > 0 ? ('영업이익률 ' + opm.toFixed(1) + '%의 흑자 흐름이에요.')
+            : ('최근 영업이익이 적자(' + opm.toFixed(1) + '%) 구간이라 실적 전환 여부를 꼭 확인하세요.'));
+        easySummary = esc(it.mkt) + ' 상장 ' + tierTxt + ' 기업으로, ' + opmTxt;
+      } else {
+        easySummary = esc(it.mkt) + ' 상장 ' + tierTxt + ' 종목(시총 ' + esc(fmtCapEok(it.capEok)) + ')이에요. 공시와 시뮬레이터로 5~10년 시나리오를 비교해 보세요.';
+      }
+    }
+
     return '<div class="vas-detail-box" id="vas-detail-box">' +
       '<div class="vas-detail-top">' +
         '<div>' +
@@ -359,6 +396,10 @@
           '<button type="button" class="vas-btn-info" id="vas-detail-close">닫기</button>' +
         '</div>' +
       '</div>' +
+      '<div class="vas-easy-banner">' +
+        '<span class="vas-easy-txt">✨ <strong>10초 쉬운 해석:</strong> ' + easySummary + '</span>' +
+        (shares100Txt ? '<span class="vas-shares-pill">' + esc(shares100Txt) + '</span>' : '') +
+      '</div>' +
       '<div class="vas-detail-grid">' +
         '<div class="vas-detail-kpi"><span>기준가 / 현재가</span><strong>' + esc(priceTxt) + '</strong></div>' +
         '<div class="vas-detail-kpi"><span>' + (it.isUs ? '상장 거래소' : '시가총액') + '</span><strong>' + esc(it.isUs ? it.exch : fmtCapEok(it.capEok)) + '</strong></div>' +
@@ -366,6 +407,7 @@
         '<div class="vas-detail-kpi"><span>' + (it.isUs ? '통화' : '연간 매출 / 영업이익') + '</span><strong>' + esc(it.isUs ? 'USD ($)' : (it.salesEok > 0 ? (fmtCapEok(it.salesEok) + ' / ' + fmtCapEok(it.opEok)) : 'ETF·금융')) + '</strong></div>' +
       '</div>' +
       '<div class="vas-detail-links">' +
+        (naverUrl ? '<a class="vas-ext-link is-naver" href="' + naverUrl + '" target="_blank" rel="noopener noreferrer">🟢 네이버 증권 시세 ↗</a>' : '') +
         '<a class="vas-ext-link" href="' + dartUrl + '" target="_blank" rel="noopener noreferrer">' + (it.isUs ? 'Yahoo Finance 시세 ↗' : '금융감독원 DART 전자공시 ↗') + '</a>' +
         '<a class="vas-ext-link" href="' + krxUrl + '" target="_blank" rel="noopener noreferrer">' + (it.isUs ? 'Google Finance 차트 ↗' : 'Yahoo Finance 글로벌 차트 ↗') + '</a>' +
       '</div>' +

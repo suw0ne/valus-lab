@@ -185,6 +185,8 @@
   font-weight: 800;
   color: #1b64da;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .vcwp-range {
