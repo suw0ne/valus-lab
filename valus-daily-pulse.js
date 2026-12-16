@@ -181,7 +181,7 @@
                 '<div class="vdp-days" aria-label="최근 7일 출석 스탬프">' + daysHtml + '</div>' +
                 '<div class="vdp-stats-row">' +
                   '<a class="vdp-stat" href="./decision-board.html"><span class="vdp-stat-v">' + cnt.journeyCnt + '/5</span><span class="vdp-stat-l">5단계 코스</span></a>' +
-                  '<a class="vdp-stat" href="./easy-glossary.html"><span class="vdp-stat-v">' + cnt.glossaryCnt + '/24</span><span class="vdp-stat-l">용어 마스터</span></a>' +
+                  '<a class="vdp-stat" href="./easy-glossary.html"><span class="vdp-stat-v">' + cnt.glossaryCnt + '/30</span><span class="vdp-stat-l">용어 마스터</span></a>' +
                   '<a class="vdp-stat" href="./watchlist-briefing.html"><span class="vdp-stat-v">' + cnt.savedCnt + '건</span><span class="vdp-stat-l">내 관심목록</span></a>' +
                 '</div>' +
               '</div>' +

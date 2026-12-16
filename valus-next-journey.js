@@ -244,7 +244,7 @@
       label: '🚦 시장 · 주식 · 코인 · 용어 (4종)',
       items: [
         { key: 'decision-board.html', stepId: 'signal', title: '🚦 3초 쉬운 지표 신호등', sub: '지금 사도 될까? 4대 자산 요약', href: './decision-board.html' },
-        { key: 'easy-glossary.html', stepId: 'signal', title: '📖 쉬운 10초 용어사전 & OX 퀴즈', sub: 'DSR·ISA·금리 24선 초보자 번역', href: './easy-glossary.html' },
+        { key: 'easy-glossary.html', stepId: 'signal', title: '📖 쉬운 10초 용어사전 30선 & OX', sub: 'DSR·HUG·IRP·건보료 30선 초보자 번역', href: './easy-glossary.html' },
         { key: 'index-kr', stepId: '', title: '📈 한·미 16,456종목 예상수익', sub: '전종목 검색 · 10년 복리 계산', href: './?cat=kr' },
         { key: 'index-btc', stepId: '', title: '🪙 비트코인 김프 · 적립식', sub: '실시간 김프 · 매달 모으기', href: './?cat=btc' }
       ]

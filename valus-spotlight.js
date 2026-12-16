@@ -48,7 +48,7 @@
     { id: 'salary-tax', title: '2026 연봉 실수령액 · 연말정산 환급 & 금융소득 2천만 진단', sub: '4대보험·세후 월급 · 연봉 1천 인상 체감액 · 배당 2천만 건보료 경보', href: './salary-tax.html', kw: '연봉 실수령액 월급 4대보험 연말정산 환급 금융소득 종합과세 2천만 건보료 배당' },
     { id: 'retire-cashflow', title: '은퇴·파이어(FIRE)·국민연금·주택연금 100세 현금흐름', sub: '물가 2.2% 반영 100세 생애 곡선 · 3층 연금 월 현금흐름', href: './retire-cashflow.html', kw: '은퇴 파이어 fire 국민연금 주택연금 노후 100세 현금흐름 퇴직 배당 생활비' },
     { id: 'loan-refinance', title: '대출 갈아타기(대환) 손익분기 & 중도상환 시뮬레이터', sub: '주담대·전세·신용 대환 본전 개월 · 상환방식 3종 총이자 비교', href: './loan-refinance.html', kw: '대환 대출 갈아타기 중도상환 수수료 원리금균등 원금균등 주담대 이자 절감' },
-    { id: 'easy-glossary', title: '쉬운 금융·부동산 10초 용어사전 24선 & OX 퀴즈', sub: '스트레스 DSR·전세가율·ISA·미10년금리 초보자 1줄 번역', href: './easy-glossary.html', kw: '용어 사전 초보 쉬운 퀴즈 ox dsr ltv 전세가율 m2 김프 72법칙 공부' },
+    { id: 'easy-glossary', title: '쉬운 금융·부동산 10초 용어사전 30선 & OX 퀴즈 12선', sub: '스트레스 DSR·HUG 126%·MCG·유기정기금·IRP·임의계속가입 1줄 번역', href: './easy-glossary.html', kw: '용어 사전 초보 쉬운 퀴즈 ox dsr ltv 전세가율 m2 김프 72법칙 hug mcg 유기정기금 임의계속가입 공부' },
     { id: 'tax-shield-sim', title: '절세 계좌 ISA·연금저축·IRP 10년 복리 시뮬레이터', sub: '연말정산 환급 최대화 순서 · 일반 계좌 대비 10년 격차', href: './tax-shield-sim.html', kw: 'isa 연금저축 irp 절세 세액공제 연말정산 환급 비과세 서민형 복리 15.4' },
     { id: 'watchlist-briefing', title: '내 관심 단지·종목 10초 데일리 브리핑 & 알림', sub: '찜한 아파트 목표가 도달 · 환율/금리 알림 · 10초 요약 복사', href: './watchlist-briefing.html', kw: '관심 알림 브리핑 목표가 찜한 단지 종목 52주 모닝브리핑 변동 급락' },
     { id: 'money-checkup', title: '내 월급·자산 30초 종합 건강검진', sub: '100점 점수 · 또래 상위 % · 1억~10억 로드맵', href: './money-checkup.html', kw: '월급 자산 재무 검진 건강검진 또래 백분위 저축 비상금 1억 3억 10억' },
