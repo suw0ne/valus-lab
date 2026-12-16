@@ -279,14 +279,23 @@
         { stepId: 'budget', title: '🧭 내 돈으로 살 수 있는 집', sub: '경락잔금대출과 일반 주담대 DSR 한도·월 원리금 여유생활비 기준 동시 점검', href: './budget-finder.html', cta: '내 예산 대입 →' },
         { stepId: 'tradeup', title: '📊 2026 부동산 양도세 · 장특 80%', sub: '낙찰 후 단기 매도(66~77%) vs 2년 보유 일반과세·1주택 비과세 세후 수익 비교', href: './realty-capital-gains.html', cta: '양도세 비교 →' }
       ]
+    },
+    'rebuild-feasibility.html': {
+      stepId: 'tradeup',
+      next: [
+        { stepId: 'compare', title: '🗺️ 전국 43,973 실거래 조회', sub: '재건축·리모델링 추진 단지와 인근 신축 대장 단지의 실제 실거래 시세 비교', href: './nationwide-trades.html', cta: '인근 신축 시세 →' },
+        { stepId: 'tradeup', title: '📊 2026 부동산 양도세 · 장특 80%', sub: '조합원 입주권·재건축 주택 매도 시 1주택 12억 비과세 초과분과 장특공제 계산', href: './realty-capital-gains.html', cta: '양도세 계산 →' },
+        { stepId: 'budget', title: '🧭 내 돈으로 살 수 있는 집', sub: '추정 분담금+매수가 총투입 원가로 바로 입주 가능한 기축·신축 대안 비교', href: './budget-finder.html', cta: '대안 단지 찾기 →' }
+      ]
     }
   };
 
   var ALL_TOOLS_GROUPS = [
     {
       cat: 'estate',
-      label: '🏠 부동산 · 내 집 마련 · 경매 · 주거공제 · 정책대출 · 4대 세금 · 전세·이사 (12종)',
+      label: '🏠 부동산 · 내 집 마련 · 재건축·경매 · 주거공제 · 정책대출 · 4대 세금 (13종)',
       items: [
+        { key: 'rebuild-feasibility.html', stepId: 'tradeup', title: '🏗️ 2026 재건축·리모델링 분담금·재초환', sub: '대지지분·공사비 민감도 · 비례율 · 인근 신축 비교', href: './rebuild-feasibility.html' },
         { key: 'auction-yield-sim.html', stepId: 'budget', title: '🔨 2026 경매·공매 입찰가 · 권리분석', sub: '안전마진·경락대출 ROE · 말소기준권리 1초 판정', href: './auction-yield-sim.html' },
         { key: 'housing-tax-deduct.html', stepId: 'budget', title: '🏡 2026 연말정산 4대 주거공제 환급', sub: '월세 17%·전세대출 400만·주담대 2천만·청약', href: './housing-tax-deduct.html' },
         { key: 'realty-capital-gains.html', stepId: 'tradeup', title: '📊 2026 부동산 양도세 · 장특 80%', sub: '12억 비과세 초과 · 공동명의 · 2주택 중과', href: './realty-capital-gains.html' },
@@ -433,7 +442,7 @@
         '<h3 class="vnj-title">👉 다음으로 많이 이어보는 VALUS 도구</h3>' +
         '<div class="vnj-head-r">' +
           '<button type="button" class="vnj-share-btn" id="vnj-share-page-btn">📤 이 도구 공유</button>' +
-          '<button type="button" class="vnj-all-btn" id="vnj-open-sheet-btn">☰ 전체 35종 보기</button>' +
+          '<button type="button" class="vnj-all-btn" id="vnj-open-sheet-btn">☰ 전체 36종 보기</button>' +
           '<div class="vnj-prog">' +
             '<span>내 5단계 코스 ' + doneCnt + '/5 (' + pct + '%)</span>' +
             '<span class="vnj-bar" aria-hidden="true"><span class="vnj-bar-fill" style="width:' + pct + '%;"></span></span>' +
@@ -494,7 +503,7 @@
     bd.className = 'vnj-backdrop';
     bd.setAttribute('role', 'dialog');
     bd.setAttribute('aria-modal', 'true');
-    bd.setAttribute('aria-label', 'VALUS LAB 전체 35종 도구 빠른 이동');
+    bd.setAttribute('aria-label', 'VALUS LAB 전체 36종 도구 빠른 이동');
 
     var sheetState = { q: '', cat: 'all' };
     var allFlat = getFlatItems();
@@ -504,7 +513,7 @@
     bd.innerHTML =
       '<div class="vnj-sheet">' +
         '<div class="vnj-sheet-hd">' +
-          '<h3 class="vnj-sheet-title">VALUS LAB 전체 35종 의사결정 허브</h3>' +
+          '<h3 class="vnj-sheet-title">VALUS LAB 전체 36종 의사결정 허브</h3>' +
           '<button type="button" class="vnj-sheet-close" id="vnj-close-sheet-btn" aria-label="닫기">×</button>' +
         '</div>' +
         '<div class="vnj-sheet-controls">' +
@@ -565,7 +574,7 @@
         var chipDefs = [
           { id: 'all', lbl: '전체 ' + allFlat.length },
           { id: 'fav', lbl: '⭐ 고정 ' + pins.length },
-          { id: 'estate', lbl: '🏠 부동산 12' },
+          { id: 'estate', lbl: '🏠 부동산 13' },
           { id: 'money', lbl: '💼 내 돈·세금 18' },
           { id: 'market', lbl: '🚦 시장·주식 5' }
         ];
@@ -609,7 +618,7 @@
           htmlParts.push(
             '<div class="vnj-sheet-empty">' +
               (pins.length ? '조건에 맞는 고정 도구가 없어요.' : '각 도구 오른쪽 ☆ 별표를 누르면 자주 쓰는 계산기를 맨 위에 고정할 수 있어요.') +
-              '<div><button type="button" class="vnj-sheet-empty-btn" id="vnj-reset-filter-btn">전체 35종 보기</button></div>' +
+              '<div><button type="button" class="vnj-sheet-empty-btn" id="vnj-reset-filter-btn">전체 36종 보기</button></div>' +
             '</div>'
           );
         }
@@ -796,7 +805,7 @@
         var act = (t.key === pageKey) ? ' is-active' : '';
         return '<a class="vnj-mtab' + act + '" href="' + t.href + '"><span class="vnj-mtab-ico">' + t.ico + '</span><span>' + t.lbl + '</span></a>';
       }).join('') +
-      '<button type="button" class="vnj-mtab" id="vnj-mnav-all-btn"><span class="vnj-mtab-ico">☰</span><span>전체 35종</span></button>';
+      '<button type="button" class="vnj-mtab" id="vnj-mnav-all-btn"><span class="vnj-mtab-ico">☰</span><span>전체 36종</span></button>';
     document.body.appendChild(nav);
     var mAll = document.getElementById('vnj-mnav-all-btn');
     if (mAll) {
