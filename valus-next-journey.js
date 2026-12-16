@@ -434,7 +434,7 @@
         var act = (t.key === pageKey) ? ' is-active' : '';
         return '<a class="vnj-mtab' + act + '" href="' + t.href + '"><span class="vnj-mtab-ico">' + t.ico + '</span><span>' + t.lbl + '</span></a>';
       }).join('') +
-      '<button type="button" class="vnj-mtab" id="vnj-mnav-all-btn"><span class="vnj-mtab-ico">☰</span><span>전체 21종</span></button>';
+      '<button type="button" class="vnj-mtab" id="vnj-mnav-all-btn"><span class="vnj-mtab-ico">☰</span><span>전체 22종</span></button>';
     document.body.appendChild(nav);
     var mAll = document.getElementById('vnj-mnav-all-btn');
     if (mAll) {

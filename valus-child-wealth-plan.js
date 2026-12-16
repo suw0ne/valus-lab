@@ -440,7 +440,7 @@
       var shell = el('div', 'vcwp-shell');
 
       var hero = el('section', 'vcwp-hero');
-      hero.appendChild(el('span', 'vcwp-badge', '2026 자녀 자산·증여·부모급여 통합 플래너 (100% 로컬 0원)'));
+      hero.appendChild(el('span', 'vcwp-badge', '2026 자녀 증여·부모급여·교육비 (로컬 0원)'));
       hero.appendChild(el('h1', 'vcwp-hero-title', '자녀 0세·10세·20세 비과세 증여 1억+ & 부모급여·교육비 플래너'));
       hero.appendChild(el('p', 'vcwp-hero-desc', '세금 0원 비과세 증여 10년 주기(2천+2천+5천)와 2026 부모급여·아동수당·첫만남이용권이 20년 복리로 얼마의 성인 종잣돈이 되는지, 출생~대학 양육비와 홈택스 신고까지 한 번에 설계하세요.'));
       shell.appendChild(hero);

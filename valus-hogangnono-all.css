@@ -2632,3 +2632,12 @@ body.vhn-hide-region-bubbles .valus-region-bubble {
   .vhn-tax5-tbl th, .vhn-tax5-tbl td { padding: 5px 4px; }
   .vhn-calc-bridge { grid-template-columns: 1fr; }
 }
+
+/* VALUS LAB v116.0 — QA 수정: 단지 상세 패널 열림 시 하단 플로팅 캡슐 겹침 방지 */
+body.vhn-detail-open .vhn-fl-pill,
+body.vhn-detail-open .vhn-fl-sheet {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translate(-50%, 10px) !important;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}

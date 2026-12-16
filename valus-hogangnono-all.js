@@ -223,7 +223,19 @@
     }
     var tier = ap.price_uk >= 28 ? 'tier-high' : (ap.price_uk >= 14 ? 'tier-mid' : 'tier-low');
     var pCls = ap.ptype === 'bunyang' ? ' ptype-bunyang' : (ap.ptype === 'offi' ? ' ptype-offi' : '');
-    var fire = (ap.tags && ap.tags.indexOf('신고가') !== -1) ? '🔥' : (ap.ptype === 'bunyang' ? '🏗️' : (ap.ptype === 'offi' ? '🏢' : ''));
+    var isRecordMode = state.filter === '신고가';
+    var fire = (isRecordMode || (ap.tags && ap.tags.indexOf('신고가') !== -1)) ? '🔥' : (ap.ptype === 'bunyang' ? '🏗️' : (ap.ptype === 'offi' ? '🏢' : ''));
+    if (isRecordMode) {
+      var chgNum = Number(ap.chg_pct || 0);
+      var chgSign = chgNum >= 0 ? '+' : '';
+      return {
+        top: '🔥' + pyTxtLbl + ap.short,
+        main: fmtUk(pScaled) + ' (' + chgSign + chgNum.toFixed(1) + '%)',
+        sub: '신고가 · 전 ' + fmtUk(jScaled),
+        lcnt: lcnt,
+        cls: 'mode-sale mode-chg-up ' + tier + pCls
+      };
+    }
     return {
       top: fire + pyTxtLbl + ap.short,
       main: fmtUk(pScaled),
@@ -854,6 +866,7 @@
   function closeAptDetail() {
     var bd = document.getElementById('vhn-sheet-backdrop');
     if (bd) bd.classList.remove('open');
+    document.body.classList.remove('vhn-detail-open');
     state.selectedId = '';
     scheduleRender();
   }
@@ -1919,6 +1932,9 @@
     state.areaScale = state.mapAreaScale || 1.0;
     state.pickedListingIdx = -1;
     state.detailTab = 'price';
+    document.body.classList.add('vhn-detail-open');
+    var flSheet = document.getElementById('vhn-fl-sheet');
+    if (flSheet) flSheet.hidden = true;
     if (shouldFly && state.map) {
       state.map.flyTo({
         center: [ap.lng, ap.lat],

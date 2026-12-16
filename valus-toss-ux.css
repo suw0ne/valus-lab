@@ -1185,6 +1185,7 @@ footer#slide-ecosystem .footer-meta {
 @media (max-width: 520px) {
   .vtoss-tool-grid-6 { grid-template-columns: minmax(0, 1fr); }
   .vtoss-calm-btn { font-size: 0.74rem; padding: 0 6px; }
+  .vtoss-kpi-chg { font-size: 0.71rem; white-space: nowrap; letter-spacing: -0.02em; }
 }
 
 
