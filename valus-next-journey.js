@@ -283,9 +283,25 @@
     'rebuild-feasibility.html': {
       stepId: 'tradeup',
       next: [
+        { stepId: 'tradeup', title: '🏙️ 재개발 입주권(P)·권리가액 vs 일반분양', sub: '프리미엄(P)·권리가액·이주비 이자까지 반영해 조합원 입주권과 일반분양 손익 비교', href: './reconstruction-contrib-sim.html', cta: '입주권 손익 →' },
         { stepId: 'compare', title: '🗺️ 전국 43,973 실거래 조회', sub: '재건축·리모델링 추진 단지와 인근 신축 대장 단지의 실제 실거래 시세 비교', href: './nationwide-trades.html', cta: '인근 신축 시세 →' },
-        { stepId: 'tradeup', title: '📊 2026 부동산 양도세 · 장특 80%', sub: '조합원 입주권·재건축 주택 매도 시 1주택 12억 비과세 초과분과 장특공제 계산', href: './realty-capital-gains.html', cta: '양도세 계산 →' },
-        { stepId: 'budget', title: '🧭 내 돈으로 살 수 있는 집', sub: '추정 분담금+매수가 총투입 원가로 바로 입주 가능한 기축·신축 대안 비교', href: './budget-finder.html', cta: '대안 단지 찾기 →' }
+        { stepId: 'tradeup', title: '📊 2026 부동산 양도세 · 장특 80%', sub: '조합원 입주권·재건축 주택 매도 시 1주택 12억 비과세 초과분과 장특공제 계산', href: './realty-capital-gains.html', cta: '양도세 계산 →' }
+      ]
+    },
+    'reconstruction-contrib-sim.html': {
+      stepId: 'tradeup',
+      next: [
+        { stepId: 'tradeup', title: '🏗️ 재건축 vs 리모델링 공사비 민감도', sub: '대지지분·용적률·평당 공사비(650~1,150만) 변화에 따른 분담금·재초환 비교', href: './rebuild-feasibility.html', cta: '공사비 민감도 →' },
+        { stepId: 'budget', title: '🔨 2026 경매·공매 입찰가 · 권리분석', sub: '정비사업 입주권 대신 법원경매 안전마진·경락잔금대출·말소기준권리 대안 비교', href: './auction-yield-sim.html', cta: '경매 대안 비교 →' },
+        { stepId: 'tradeup', title: '📊 2026 부동산 양도세 · 장특 80%', sub: '입주권·분양권·1주택 12억 비과세 초과분 및 장기보유특별공제 세금 시뮬레이션', href: './realty-capital-gains.html', cta: '양도세 계산 →' }
+      ]
+    },
+    'jeonse-loan-limit.html': {
+      stepId: 'budget',
+      next: [
+        { stepId: 'budget', title: '🛡️ 전세 안전진단 · HUG 126%', sub: '전세대출 3대 보증 비교와 함께 깡통전세·반환보증·반전세 전환율 1초 안전 판정', href: './jeonse-safety.html', cta: '전세 안전 진단 →' },
+        { stepId: 'budget', title: '🏦 2026 신생아특례·디딤돌·버팀목', sub: '청년·신혼·신생아 정책 버팀목 전세대출 우대금리와 시중 대비 이자 절감액 확인', href: './policy-loan-fit.html', cta: '정책대출 판정 →' },
+        { stepId: 'budget', title: '🏡 2026 연말정산 4대 주거공제 환급', sub: '전세대출 원리금 상환액 40%(연 400만) 소득공제와 월세 세액공제 환급액 계산', href: './housing-tax-deduct.html', cta: '주거공제 환급 →' }
       ]
     }
   };
@@ -293,8 +309,10 @@
   var ALL_TOOLS_GROUPS = [
     {
       cat: 'estate',
-      label: '🏠 부동산 · 내 집 마련 · 재건축·경매 · 주거공제 · 정책대출 · 4대 세금 (13종)',
+      label: '🏠 부동산 · 내 집 마련 · 전세대출·재개발·경매 · 주거공제 · 4대 세금 (15종)',
       items: [
+        { key: 'jeonse-loan-limit.html', stepId: 'budget', title: '🔑 2026 전세대출 3대보증(HUG·HF·SGI)', sub: '보증기관별 한도·월이자·2년 보증료·버팀목 비교', href: './jeonse-loan-limit.html' },
+        { key: 'reconstruction-contrib-sim.html', stepId: 'tradeup', title: '🏙️ 2026 재개발 입주권(P)·권리가액 손익', sub: '프리미엄·이주비 이자 · 조합원 vs 일반분양 승부', href: './reconstruction-contrib-sim.html' },
         { key: 'rebuild-feasibility.html', stepId: 'tradeup', title: '🏗️ 2026 재건축·리모델링 분담금·재초환', sub: '대지지분·공사비 민감도 · 비례율 · 인근 신축 비교', href: './rebuild-feasibility.html' },
         { key: 'auction-yield-sim.html', stepId: 'budget', title: '🔨 2026 경매·공매 입찰가 · 권리분석', sub: '안전마진·경락대출 ROE · 말소기준권리 1초 판정', href: './auction-yield-sim.html' },
         { key: 'housing-tax-deduct.html', stepId: 'budget', title: '🏡 2026 연말정산 4대 주거공제 환급', sub: '월세 17%·전세대출 400만·주담대 2천만·청약', href: './housing-tax-deduct.html' },
@@ -442,7 +460,7 @@
         '<h3 class="vnj-title">👉 다음으로 많이 이어보는 VALUS 도구</h3>' +
         '<div class="vnj-head-r">' +
           '<button type="button" class="vnj-share-btn" id="vnj-share-page-btn">📤 이 도구 공유</button>' +
-          '<button type="button" class="vnj-all-btn" id="vnj-open-sheet-btn">☰ 전체 36종 보기</button>' +
+          '<button type="button" class="vnj-all-btn" id="vnj-open-sheet-btn">☰ 전체 38종 보기</button>' +
           '<div class="vnj-prog">' +
             '<span>내 5단계 코스 ' + doneCnt + '/5 (' + pct + '%)</span>' +
             '<span class="vnj-bar" aria-hidden="true"><span class="vnj-bar-fill" style="width:' + pct + '%;"></span></span>' +
@@ -503,7 +521,7 @@
     bd.className = 'vnj-backdrop';
     bd.setAttribute('role', 'dialog');
     bd.setAttribute('aria-modal', 'true');
-    bd.setAttribute('aria-label', 'VALUS LAB 전체 36종 도구 빠른 이동');
+    bd.setAttribute('aria-label', 'VALUS LAB 전체 38종 도구 빠른 이동');
 
     var sheetState = { q: '', cat: 'all' };
     var allFlat = getFlatItems();
@@ -513,7 +531,7 @@
     bd.innerHTML =
       '<div class="vnj-sheet">' +
         '<div class="vnj-sheet-hd">' +
-          '<h3 class="vnj-sheet-title">VALUS LAB 전체 36종 의사결정 허브</h3>' +
+          '<h3 class="vnj-sheet-title">VALUS LAB 전체 38종 의사결정 허브</h3>' +
           '<button type="button" class="vnj-sheet-close" id="vnj-close-sheet-btn" aria-label="닫기">×</button>' +
         '</div>' +
         '<div class="vnj-sheet-controls">' +
@@ -574,7 +592,7 @@
         var chipDefs = [
           { id: 'all', lbl: '전체 ' + allFlat.length },
           { id: 'fav', lbl: '⭐ 고정 ' + pins.length },
-          { id: 'estate', lbl: '🏠 부동산 13' },
+          { id: 'estate', lbl: '🏠 부동산 15' },
           { id: 'money', lbl: '💼 내 돈·세금 18' },
           { id: 'market', lbl: '🚦 시장·주식 5' }
         ];
@@ -618,7 +636,7 @@
           htmlParts.push(
             '<div class="vnj-sheet-empty">' +
               (pins.length ? '조건에 맞는 고정 도구가 없어요.' : '각 도구 오른쪽 ☆ 별표를 누르면 자주 쓰는 계산기를 맨 위에 고정할 수 있어요.') +
-              '<div><button type="button" class="vnj-sheet-empty-btn" id="vnj-reset-filter-btn">전체 36종 보기</button></div>' +
+              '<div><button type="button" class="vnj-sheet-empty-btn" id="vnj-reset-filter-btn">전체 38종 보기</button></div>' +
             '</div>'
           );
         }
@@ -805,7 +823,7 @@
         var act = (t.key === pageKey) ? ' is-active' : '';
         return '<a class="vnj-mtab' + act + '" href="' + t.href + '"><span class="vnj-mtab-ico">' + t.ico + '</span><span>' + t.lbl + '</span></a>';
       }).join('') +
-      '<button type="button" class="vnj-mtab" id="vnj-mnav-all-btn"><span class="vnj-mtab-ico">☰</span><span>전체 36종</span></button>';
+      '<button type="button" class="vnj-mtab" id="vnj-mnav-all-btn"><span class="vnj-mtab-ico">☰</span><span>전체 38종</span></button>';
     document.body.appendChild(nav);
     var mAll = document.getElementById('vnj-mnav-all-btn');
     if (mAll) {

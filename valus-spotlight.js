@@ -35,6 +35,8 @@
   }
 
   var QUICK_TOOLS = [
+    { id: 'jeonse-loan-limit', title: '2026 전세대출 3대 보증(HUG·HF·SGI) 한도·금리·보증료·연장 조건 1초 비교기', sub: '전세 보증금·소득·임대인 협조 기준 HUG·HF·SGI 한도·월이자·2년 보증료 & 버팀목 자격', href: './jeonse-loan-limit.html', kw: '전세대출 전세자금대출 hug hf sgi 서울보증 한국주택금융공사 주택도시보증공사 한도 금리 보증료 연장 질권설정 버팀목' },
+    { id: 'reconstruction-contrib-sim', title: '2026 재개발·재건축 조합원 입주권(P) · 권리가액 · 추가분담금 vs 일반분양 계산기', sub: '종전자산 감정가·프리미엄(P)·비례율·이주비 이자 · 조합원 입주권 vs 일반분양 1초 손익', href: './reconstruction-contrib-sim.html', kw: '재개발 입주권 프리미엄 p 권리가액 종전자산 감정가 비례율 추가분담금 이주비 이자 조합원 일반분양 정비사업' },
     { id: 'rebuild-feasibility', title: '2026 재건축·리모델링 분담금 · 비례율 · 재초환 10초 시뮬레이터', sub: '대지지분·용적률·평당 공사비(650~1,150만) 민감도 · 2024 개정 재초환 70% 감면 · 인근 신축 비교', href: './rebuild-feasibility.html', kw: '재건축 리모델링 분담금 비례율 대지지분 용적률 공사비 재초환 재건축초과이익환수제 1기신도시 목동 강남 조합원' },
     { id: 'auction-yield-sim', title: '2026 아파트 경매·공매 입찰가 역산 · 안전마진 · 경락잔금대출 & 권리분석 판정기', sub: '감정가·급매가·입찰가 총원가·실투자 ROE · 말소기준권리 vs 선순위 임차인 인수 보증금 판정', href: './auction-yield-sim.html', kw: '경매 공매 법원경매 낙찰가율 입찰가 안전마진 경락잔금대출 명도비 권리분석 말소기준권리 대항력 선순위 임차인 배당' },
     { id: 'national-pension-timing', title: '2026 국민연금 조기수령(-30%) vs 정상 vs 연기(+36%) 100세 손익분기 & 건보료 판정기', sub: '60~100세 물가연동 3선 누적 비교 · 피부양자 2,000만 탈락 경보 · 추납 회수기간 1초 계산', href: './national-pension-timing.html', kw: '국민연금 조기수령 조기노령연금 연기연금 30 36 손익분기 75세 81세 추납 임의계속가입 피부양자 2000만 건보료 은퇴 노후' },
@@ -80,6 +82,8 @@
     { label: '삼성전자', q: '삼성전자' },
     { label: '엔비디아', q: 'NVDA' },
     { label: 'SCHD', q: 'SCHD' },
+    { label: '전세대출 HUG·HF·SGI', href: './jeonse-loan-limit.html' },
+    { label: '입주권(P)·권리가액', href: './reconstruction-contrib-sim.html' },
     { label: '재건축 분담금·재초환', href: './rebuild-feasibility.html' },
     { label: '경매 입찰·권리분석', href: './auction-yield-sim.html' },
     { label: '국민연금 조기·연기', href: './national-pension-timing.html' },
