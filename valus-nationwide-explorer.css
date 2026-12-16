@@ -913,6 +913,127 @@
   }
 }
 
+/* 전국 주요 거점 1탭 숏컷 & 드로어 브릿지 (v147.0) */
+.vne-quick-hubs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.vne-quick-hubs-lbl {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--vne-ink-muted);
+  margin-right: 2px;
+}
+
+.vne-quick-hub-chip {
+  border: 1px solid var(--vne-border);
+  background: var(--vne-canvas);
+  color: var(--vne-ink-2);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 150ms var(--vne-ease), border-color 150ms var(--vne-ease), color 150ms var(--vne-ease);
+}
+
+.vne-quick-hub-chip:hover {
+  border-color: var(--vne-blue);
+  background: var(--vne-blue-tint);
+  color: var(--vne-blue-dark);
+}
+
+.vne-drawer-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.vne-drawer-act-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+  text-decoration: none;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: #ffffff;
+  color: #191f28;
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 9px 8px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.vne-drawer-act-btn.is-primary {
+  border-color: rgba(49, 130, 246, 0.35);
+  background: #eef4ff;
+  color: #1b64da;
+}
+
+.vne-drawer-act-btn.is-watched,
+.vne-drawer-act-btn.is-copied {
+  border-color: #191f28;
+  background: #191f28;
+  color: #ffffff;
+}
+
+.vne-drawer-bridge {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f5f8fc;
+  border: 1px solid var(--vne-border);
+}
+
+.vne-drawer-bridge-title {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--vne-ink-muted);
+  margin-bottom: 7px;
+}
+
+.vne-drawer-bridge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.vne-drawer-bridge-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+  background: #ffffff;
+  border: 1px solid rgba(49, 130, 246, 0.2);
+  color: #1b64da;
+  font-size: 0.73rem;
+  font-weight: 800;
+  padding: 7px 6px;
+  border-radius: 9px;
+  white-space: nowrap;
+}
+
+.vne-drawer-bridge-link:hover {
+  background: #eef4ff;
+}
+
+@media (max-width: 480px) {
+  .vne-drawer-bridge-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .vne-root * {
     transition: none !important;

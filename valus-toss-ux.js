@@ -539,7 +539,7 @@
             '<button type="button" class="vtoss-seg-btn' + (state.moreTab === 'brief' ? ' is-on' : '') + '" role="tab" aria-selected="' + (state.moreTab === 'brief') + '" data-vt-btab="brief">오늘의 경제 브리핑</button>' +
             '<button type="button" class="vtoss-seg-btn' + (state.moreTab === 'dwell' ? ' is-on' : '') + '" role="tab" aria-selected="' + (state.moreTab === 'dwell') + '" data-vt-btab="dwell">10초 투표 · 목표 계산</button>' +
           '</div>' +
-          '<button type="button" class="vtoss-more-btn vtoss-all-tools-trigger">전체 38종 보기 ›</button>' +
+          '<button type="button" class="vtoss-more-btn vtoss-all-tools-trigger">전체 39종 보기 ›</button>' +
         '</div>' +
 
         '<div class="vtoss-tab-pane"' + (state.moreTab === 'tools' ? '' : ' hidden') + '>' +

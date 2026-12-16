@@ -303,14 +303,23 @@
         { stepId: 'budget', title: '🏦 2026 신생아특례·디딤돌·버팀목', sub: '청년·신혼·신생아 정책 버팀목 전세대출 우대금리와 시중 대비 이자 절감액 확인', href: './policy-loan-fit.html', cta: '정책대출 판정 →' },
         { stepId: 'budget', title: '🏡 2026 연말정산 4대 주거공제 환급', sub: '전세대출 원리금 상환액 40%(연 400만) 소득공제와 월세 세액공제 환급액 계산', href: './housing-tax-deduct.html', cta: '주거공제 환급 →' }
       ]
+    },
+    'officetel-rent-yield.html': {
+      stepId: 'portfolio',
+      next: [
+        { stepId: 'budget', title: '🔨 2026 경매·공매 입찰가 · 권리분석', sub: '상가·오피스텔 낙찰가 역산과 경락잔금대출·안전마진·권리분석을 1초에 비교', href: './auction-yield-sim.html', cta: '경매 입찰가 →' },
+        { stepId: 'tradeup', title: '📊 2026 부동산 양도세 · 장특 80%', sub: '수익형 부동산 매도 시 취득세 4.6% 반영 세후 수익과 양도소득세·장특공제 계산', href: './realty-capital-gains.html', cta: '양도세 계산 →' },
+        { stepId: 'portfolio', title: '💵 배당 월세 · 12개월 캘린더', sub: '상가·오피스텔 공실 리스크와 ETF 배당 월세 현금흐름을 세후 기준으로 나란히 비교', href: './dividend-planner.html', cta: '배당 월세 비교 →' }
+      ]
     }
   };
 
   var ALL_TOOLS_GROUPS = [
     {
       cat: 'estate',
-      label: '🏠 부동산 · 내 집 마련 · 전세대출·재개발·경매 · 주거공제 · 4대 세금 (15종)',
+      label: '🏠 부동산 · 내 집 마련 · 수익형·전세대출·재개발·경매 · 주거공제 · 4대 세금 (16종)',
       items: [
+        { key: 'officetel-rent-yield.html', stepId: 'portfolio', title: '🏢 2026 상가·오피스텔 수익률·RTI·공실', sub: '실질 Cap Rate·정/역레버리지·부가세 환급·공실 스트레스', href: './officetel-rent-yield.html' },
         { key: 'jeonse-loan-limit.html', stepId: 'budget', title: '🔑 2026 전세대출 3대보증(HUG·HF·SGI)', sub: '보증기관별 한도·월이자·2년 보증료·버팀목 비교', href: './jeonse-loan-limit.html' },
         { key: 'reconstruction-contrib-sim.html', stepId: 'tradeup', title: '🏙️ 2026 재개발 입주권(P)·권리가액 손익', sub: '프리미엄·이주비 이자 · 조합원 vs 일반분양 승부', href: './reconstruction-contrib-sim.html' },
         { key: 'rebuild-feasibility.html', stepId: 'tradeup', title: '🏗️ 2026 재건축·리모델링 분담금·재초환', sub: '대지지분·공사비 민감도 · 비례율 · 인근 신축 비교', href: './rebuild-feasibility.html' },
@@ -460,7 +469,7 @@
         '<h3 class="vnj-title">👉 다음으로 많이 이어보는 VALUS 도구</h3>' +
         '<div class="vnj-head-r">' +
           '<button type="button" class="vnj-share-btn" id="vnj-share-page-btn">📤 이 도구 공유</button>' +
-          '<button type="button" class="vnj-all-btn" id="vnj-open-sheet-btn">☰ 전체 38종 보기</button>' +
+          '<button type="button" class="vnj-all-btn" id="vnj-open-sheet-btn">☰ 전체 39종 보기</button>' +
           '<div class="vnj-prog">' +
             '<span>내 5단계 코스 ' + doneCnt + '/5 (' + pct + '%)</span>' +
             '<span class="vnj-bar" aria-hidden="true"><span class="vnj-bar-fill" style="width:' + pct + '%;"></span></span>' +
@@ -531,7 +540,7 @@
     bd.innerHTML =
       '<div class="vnj-sheet">' +
         '<div class="vnj-sheet-hd">' +
-          '<h3 class="vnj-sheet-title">VALUS LAB 전체 38종 의사결정 허브</h3>' +
+          '<h3 class="vnj-sheet-title">VALUS LAB 전체 39종 의사결정 허브</h3>' +
           '<button type="button" class="vnj-sheet-close" id="vnj-close-sheet-btn" aria-label="닫기">×</button>' +
         '</div>' +
         '<div class="vnj-sheet-controls">' +
@@ -592,7 +601,7 @@
         var chipDefs = [
           { id: 'all', lbl: '전체 ' + allFlat.length },
           { id: 'fav', lbl: '⭐ 고정 ' + pins.length },
-          { id: 'estate', lbl: '🏠 부동산 15' },
+          { id: 'estate', lbl: '🏠 부동산 16' },
           { id: 'money', lbl: '💼 내 돈·세금 18' },
           { id: 'market', lbl: '🚦 시장·주식 5' }
         ];
@@ -823,7 +832,7 @@
         var act = (t.key === pageKey) ? ' is-active' : '';
         return '<a class="vnj-mtab' + act + '" href="' + t.href + '"><span class="vnj-mtab-ico">' + t.ico + '</span><span>' + t.lbl + '</span></a>';
       }).join('') +
-      '<button type="button" class="vnj-mtab" id="vnj-mnav-all-btn"><span class="vnj-mtab-ico">☰</span><span>전체 38종</span></button>';
+      '<button type="button" class="vnj-mtab" id="vnj-mnav-all-btn"><span class="vnj-mtab-ico">☰</span><span>전체 39종</span></button>';
     document.body.appendChild(nav);
     var mAll = document.getElementById('vnj-mnav-all-btn');
     if (mAll) {

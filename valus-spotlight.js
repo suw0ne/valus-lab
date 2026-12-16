@@ -35,6 +35,7 @@
   }
 
   var QUICK_TOOLS = [
+    { id: 'officetel-rent-yield', title: '2026 상가·오피스텔·꼬마빌딩 수익률 · 레버리지 · RTI · 공실 손익 계산기', sub: '표면→실질 Cap Rate·정/역레버리지 ROE · 은행 RTI 심사 · 부가세 10% 환급 · 공실 4단계 스트레스', href: './officetel-rent-yield.html', kw: '상가 오피스텔 꼬마빌딩 수익형 부동산 수익률 캡레이트 cap rate 레버리지 역레버리지 roe rti 1.5 1.25 부가세 환급 일반임대사업자 공실 월세 취득세 4.6' },
     { id: 'jeonse-loan-limit', title: '2026 전세대출 3대 보증(HUG·HF·SGI) 한도·금리·보증료·연장 조건 1초 비교기', sub: '전세 보증금·소득·임대인 협조 기준 HUG·HF·SGI 한도·월이자·2년 보증료 & 버팀목 자격', href: './jeonse-loan-limit.html', kw: '전세대출 전세자금대출 hug hf sgi 서울보증 한국주택금융공사 주택도시보증공사 한도 금리 보증료 연장 질권설정 버팀목' },
     { id: 'reconstruction-contrib-sim', title: '2026 재개발·재건축 조합원 입주권(P) · 권리가액 · 추가분담금 vs 일반분양 계산기', sub: '종전자산 감정가·프리미엄(P)·비례율·이주비 이자 · 조합원 입주권 vs 일반분양 1초 손익', href: './reconstruction-contrib-sim.html', kw: '재개발 입주권 프리미엄 p 권리가액 종전자산 감정가 비례율 추가분담금 이주비 이자 조합원 일반분양 정비사업' },
     { id: 'rebuild-feasibility', title: '2026 재건축·리모델링 분담금 · 비례율 · 재초환 10초 시뮬레이터', sub: '대지지분·용적률·평당 공사비(650~1,150만) 민감도 · 2024 개정 재초환 70% 감면 · 인근 신축 비교', href: './rebuild-feasibility.html', kw: '재건축 리모델링 분담금 비례율 대지지분 용적률 공사비 재초환 재건축초과이익환수제 1기신도시 목동 강남 조합원' },
@@ -82,6 +83,7 @@
     { label: '삼성전자', q: '삼성전자' },
     { label: '엔비디아', q: 'NVDA' },
     { label: 'SCHD', q: 'SCHD' },
+    { label: '상가·오피스텔 수익률·RTI', href: './officetel-rent-yield.html' },
     { label: '전세대출 HUG·HF·SGI', href: './jeonse-loan-limit.html' },
     { label: '입주권(P)·권리가액', href: './reconstruction-contrib-sim.html' },
     { label: '재건축 분담금·재초환', href: './rebuild-feasibility.html' },

@@ -7,8 +7,8 @@
   <title>전국 모든 아파트 실거래가 탐색기 | VALUS LAB</title>
   <meta name="description" content="국토교통부 실거래가 공개시스템 공식 데이터 기반 대한민국 전국 253개 시군구 모든 아파트·분양입주권·오피스텔 실거래가·전월세·신고가·전세가율 통합 검색기" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css" />
-  <link rel="stylesheet" href="./valus-nationwide-explorer.css" />
-  <link rel="stylesheet" href="./valus-next-journey.css?v=1430" />
+  <link rel="stylesheet" href="./valus-nationwide-explorer.css?v=1470" />
+  <link rel="stylesheet" href="./valus-next-journey.css?v=1470" />
   <style>
     body {
       margin: 0;
@@ -73,6 +73,12 @@
       margin: 18px auto 40px;
       padding: 0 14px;
     }
+    @media (max-width: 480px) {
+      .vne-page-bar { padding: 10px 12px; }
+      .vne-brand { font-size: 0.84rem; gap: 6px; min-width: 0; }
+      .vne-brand span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .vne-back-link { font-size: 0.76rem; padding: 6px 10px; white-space: nowrap; flex-shrink: 0; }
+    }
   </style>
 </head>
 <body>
@@ -80,16 +86,16 @@
     <div class="vne-page-bar-inner">
       <a class="vne-brand" href="./">
         <span class="vne-brand-mark">V</span>
-        <span>VALUS LAB · 전국 모든 아파트 실거래가</span>
+        <span>VALUS LAB · 전국 실거래가</span>
       </a>
-      <a class="vne-back-link" href="./">메인으로 돌아가기</a>
+      <a class="vne-back-link" href="./">← 홈</a>
     </div>
   </header>
   <main class="vne-page-main">
     <div id="valus-nationwide-explorer-mount"></div>
   </main>
   <script src="./valus-nationwide-trades.js" defer></script>
-  <script src="./valus-nationwide-explorer.js" defer></script>
-  <script src="./valus-next-journey.js?v=1430" defer></script>
+  <script src="./valus-nationwide-explorer.js?v=1470" defer></script>
+  <script src="./valus-next-journey.js?v=1470" defer></script>
 </body>
 </html>

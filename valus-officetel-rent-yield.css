@@ -1,0 +1,458 @@
+/* VALUS LAB — 2026 상가·오피스텔·꼬마빌딩 수익률 계산기 전용 스타일 (.vory-*) */
+
+.vory-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px 16px 48px;
+  box-sizing: border-box;
+}
+
+.vory-wrap *,
+.vory-wrap *::before,
+.vory-wrap *::after {
+  box-sizing: border-box;
+}
+
+.vory-val-strong {
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.vory-hero {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 20px;
+  padding: 22px 20px;
+  margin-bottom: 16px;
+}
+
+.vory-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.vory-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #eef4ff;
+  color: #1b64da;
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.vory-grade {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.vory-grade.is-good { background: #e8f8f0; color: #0b7a4b; }
+.vory-grade.is-warn { background: #fff5e6; color: #b85d00; }
+.vory-grade.is-danger { background: #ffecee; color: #c81e32; }
+
+.vory-title {
+  margin: 0 0 8px;
+  font-size: 1.48rem;
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+  color: #191f28;
+  font-weight: 800;
+}
+
+.vory-subtitle {
+  margin: 0 0 16px;
+  font-size: 0.91rem;
+  line-height: 1.55;
+  color: #4e5968;
+}
+
+.vory-presets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.vory-preset-btn {
+  text-align: left;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  background: #f9fafb;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  font-family: inherit;
+}
+
+.vory-preset-btn:hover {
+  border-color: #3182f6;
+  background: #f4f8ff;
+}
+
+.vory-preset-btn.is-active {
+  border-color: #1b64da;
+  background: #eef4ff;
+}
+
+.vory-preset-title {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #191f28;
+}
+
+.vory-preset-sub {
+  font-size: 0.74rem;
+  color: #6b7684;
+}
+
+.vory-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.vory-kpi-card {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 16px;
+  padding: 16px;
+  min-width: 0;
+}
+
+.vory-kpi-card.is-primary {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+.vory-kpi-label {
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: #6b7684;
+  margin-bottom: 6px;
+}
+
+.vory-kpi-card.is-primary .vory-kpi-label {
+  color: #cbd5e1;
+}
+
+.vory-kpi-val {
+  font-size: 1.28rem;
+  font-weight: 900;
+  color: #191f28;
+  margin-bottom: 4px;
+}
+
+.vory-kpi-card.is-primary .vory-kpi-val {
+  color: #ffffff;
+}
+
+.vory-kpi-sub {
+  font-size: 0.74rem;
+  color: #6b7684;
+  line-height: 1.4;
+}
+
+.vory-kpi-card.is-primary .vory-kpi-sub {
+  color: #94a3b8;
+}
+
+.vory-pos { color: #0b7a4b !important; }
+.vory-neg { color: #c81e32 !important; }
+
+.vory-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.vory-panel {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 18px;
+  padding: 20px;
+  min-width: 0;
+}
+
+.vory-panel-title {
+  margin: 0 0 14px;
+  font-size: 1.03rem;
+  font-weight: 800;
+  color: #191f28;
+}
+
+.vory-seg-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.vory-field-label {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #4e5968;
+  margin-bottom: 5px;
+}
+
+.vory-seg {
+  display: flex;
+  background: #f2f4f6;
+  padding: 3px;
+  border-radius: 10px;
+  gap: 3px;
+}
+
+.vory-seg-btn {
+  flex: 1 1 0;
+  border: 0;
+  background: transparent;
+  padding: 7px 4px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #4e5968;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.vory-seg-btn.is-active {
+  background: #ffffff;
+  color: #1b64da;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.vory-slider-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.vory-slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: #333d4b;
+  margin-bottom: 4px;
+}
+
+.vory-slider-head .vory-val-strong {
+  color: #1b64da;
+  font-weight: 800;
+}
+
+.vory-range {
+  width: 100%;
+  accent-color: #1b64da;
+  cursor: pointer;
+}
+
+.vory-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.vory-bd-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: #4e5968;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.vory-bd-row.is-strong {
+  color: #191f28;
+  font-weight: 800;
+}
+
+.vory-callout {
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  margin-bottom: 12px;
+}
+
+.vory-callout.is-good {
+  background: #eefaf4;
+  border-left: 3px solid #0b7a4b;
+  color: #064e3b;
+}
+
+.vory-callout.is-warn {
+  background: #fff5f6;
+  border-left: 3px solid #dc2626;
+  color: #881337;
+}
+
+.vory-vat-note {
+  font-size: 0.77rem;
+  color: #6b7684;
+  background: #f8fafc;
+  padding: 10px 12px;
+  border-radius: 10px;
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+
+.vory-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vory-btn-primary {
+  flex: 1 1 180px;
+  border: 0;
+  border-radius: 11px;
+  background: #1b64da;
+  color: #ffffff;
+  padding: 11px 14px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.vory-btn-ghost {
+  flex: 1 1 140px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border-radius: 11px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: #ffffff;
+  color: #191f28;
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.vory-toast {
+  margin-top: 8px;
+  min-height: 18px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0b7a4b;
+}
+
+.vory-table-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.vory-table-head .vory-panel-title {
+  margin: 0;
+}
+
+.vory-hint {
+  font-size: 0.78rem;
+  color: #6b7684;
+  font-weight: 600;
+}
+
+.vory-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.vory-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+  font-size: 0.84rem;
+}
+
+.vory-table th,
+.vory-table td {
+  text-align: left;
+  padding: 11px 10px;
+  border-bottom: 1px solid #eef2f6;
+  white-space: nowrap;
+}
+
+.vory-table th {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #6b7684;
+  background: #f8fafc;
+}
+
+.vory-mini-pill {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.vory-mini-pill.is-good { background: #e8f8f0; color: #0b7a4b; }
+.vory-mini-pill.is-bad { background: #ffecee; color: #c81e32; }
+
+.vory-footer {
+  max-width: 1180px;
+  margin: 0 auto 36px;
+  padding: 0 16px;
+  font-size: 0.77rem;
+  line-height: 1.55;
+  color: #6b7684;
+}
+
+@media (max-width: 900px) {
+  .vory-presets,
+  .vory-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .vory-main-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .vory-wrap {
+    padding: 14px 12px 36px;
+  }
+  .vory-hero,
+  .vory-panel {
+    padding: 16px 14px;
+  }
+  .vory-title {
+    font-size: 1.24rem;
+  }
+  .vory-presets,
+  .vory-kpi-grid,
+  .vory-seg-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

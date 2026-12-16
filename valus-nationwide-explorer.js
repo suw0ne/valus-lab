@@ -259,6 +259,8 @@
       } else if (act === "drawer-watch" && drawerState.complex && drawerState.lawdCd) {
         toggleWatchlist(drawerState.lawdCd, drawerState.complex, drawerState.districtName);
         renderDrawerBody();
+      } else if (act === "drawer-copy" && drawerState.complex) {
+        copyComplexSummary(btn);
       }
     });
 
@@ -271,6 +273,73 @@
     document.body.appendChild(wrap);
     drawerEl = wrap;
     return drawerEl;
+  }
+
+  function copyComplexSummary(btnEl) {
+    var c = drawerState.complex;
+    if (!c) return;
+    var allTrades = Array.isArray(c.trades) ? c.trades : [];
+    var allRents = Array.isArray(c.rents) ? c.rents : [];
+    var filteredTrades = drawerState.areaFilter === "ALL"
+      ? allTrades
+      : allTrades.filter(function (t) { return areaBucket(t.area) === drawerState.areaFilter; });
+    var filteredRents = drawerState.areaFilter === "ALL"
+      ? allRents
+      : allRents.filter(function (r) { return areaBucket(r.area) === drawerState.areaFilter; });
+    var lt = filteredTrades[0] || c.latest_trade;
+    var maxP = filteredTrades.length
+      ? Math.max.apply(null, filteredTrades.map(function (t) { return Number(t.price_man) || 0; }))
+      : (c.max_price_man || 0);
+    var jeonseList = filteredRents.filter(function (r) { return Number(r.monthly_man || 0) === 0; });
+    var lj = jeonseList[0] || c.latest_jeonse;
+    var jRatio = (lt && lj && Number(lt.price_man) > 0)
+      ? ((Number(lj.deposit_man) / Number(lt.price_man)) * 100).toFixed(1)
+      : (c.jeonse_ratio_pct != null ? String(c.jeonse_ratio_pct) : null);
+    var gapMan = (lt && lj && Number(lt.price_man) > Number(lj.deposit_man))
+      ? (Number(lt.price_man) - Number(lj.deposit_man))
+      : 0;
+    var areaTag = drawerState.areaFilter === "ALL" ? "전체면적" : drawerState.areaFilter;
+    var loc = [drawerState.districtName, c.dong].filter(Boolean).join(" ");
+    var line1 = "[" + c.apt + (loc ? " · " + loc : "") + " / " + areaTag + "]";
+    var line2 = "· 최근 매매: " + (lt ? (formatMan(lt.price_man) + " (" + lt.area + "㎡, " + lt.date + ")") : "내역 없음") +
+      (maxP > 0 ? " / 최고가 " + formatMan(maxP) : "");
+    var line3 = "· 최근 전세: " + (lj ? formatMan(lj.deposit_man) : "내역 없음") +
+      (jRatio ? " (전세가율 " + jRatio + "%" + (gapMan > 0 ? ", 갭 " + formatMan(gapMan) : "") + ")" : "");
+    var txt = line1 + "\n" + line2 + "\n" + line3 + "\n(국토부 실거래가 기준 · 일반 참고용)";
+
+    var onDone = function () {
+      if (!btnEl) return;
+      var prev = btnEl.textContent;
+      btnEl.textContent = "✓ 3줄 복사 완료";
+      btnEl.classList.add("is-copied");
+      setTimeout(function () {
+        btnEl.textContent = prev;
+        btnEl.classList.remove("is-copied");
+      }, 1800);
+    };
+
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(txt).then(onDone).catch(function () {
+        fallbackCopyText(txt);
+        onDone();
+      });
+    } else {
+      fallbackCopyText(txt);
+      onDone();
+    }
+  }
+
+  function fallbackCopyText(txt) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    } catch (e) {}
   }
 
   function closeDrawer() {
@@ -389,12 +458,24 @@
     }
 
     var watched = drawerState.lawdCd ? isWatched(drawerState.lawdCd, c.apt, c.dong) : false;
-    var actionStripHtml = drawerState.lawdCd
-      ? '<div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;">' +
-        '  <button type="button" data-vne-action="drawer-watch" style="flex:1;border:1px solid rgba(49,130,246,0.3);background:' + (watched ? "#191f28;color:#ffffff" : "#eef4ff;color:#1b64da") + ';font-size:0.79rem;font-weight:800;padding:8px 10px;border-radius:9px;cursor:pointer;font-family:inherit;">' + (watched ? "★ 관심 단지 저장됨" : "☆ 관심 단지 담기") + "</button>" +
-        '  <a href="./compare-rankings.html?lawdA=' + encodeURIComponent(drawerState.lawdCd) + "&aptA=" + encodeURIComponent(c.apt) + "&dongA=" + encodeURIComponent(c.dong || "") + '" style="flex:1;text-align:center;text-decoration:none;border:1px solid rgba(15,23,42,0.14);background:#ffffff;color:#191f28;font-size:0.79rem;font-weight:700;padding:8px 10px;border-radius:9px;">⚖️ 1:1 비교에 담기</a>' +
-        "</div>"
-      : "";
+    var actionStripHtml =
+      '<div class="vne-drawer-actions">' +
+      (drawerState.lawdCd
+        ? '  <button type="button" class="vne-drawer-act-btn' + (watched ? " is-watched" : " is-primary") + '" data-vne-action="drawer-watch">' + (watched ? "★ 관심 저장됨" : "☆ 관심 담기") + "</button>" +
+          '  <a class="vne-drawer-act-btn" href="./compare-rankings.html?lawdA=' + encodeURIComponent(drawerState.lawdCd) + "&aptA=" + encodeURIComponent(c.apt) + "&dongA=" + encodeURIComponent(c.dong || "") + '">⚖️ 1:1 비교</a>'
+        : "") +
+      '  <button type="button" class="vne-drawer-act-btn" data-vne-action="drawer-copy">📋 3줄 복사</button>' +
+      "</div>";
+
+    var bridgeStripHtml =
+      '<div class="vne-drawer-bridge" aria-label="이어서 계산하기">' +
+      '  <div class="vne-drawer-bridge-title">이 단지 기준으로 이어서 계산하기</div>' +
+      '  <div class="vne-drawer-bridge-grid">' +
+      '    <a class="vne-drawer-bridge-link" href="./budget-finder.html">🎯 내 예산 매수 가능</a>' +
+      '    <a class="vne-drawer-bridge-link" href="./jeonse-loan-limit.html">🏦 전세대출 3대 한도</a>' +
+      '    <a class="vne-drawer-bridge-link" href="./realty-capital-gains.html">🧾 취득·양도세 시뮬</a>' +
+      "  </div>" +
+      "</div>";
 
     bodyEl.innerHTML =
       actionStripHtml +
@@ -415,6 +496,7 @@
       '    <div class="vne-drawer-kpi-sub">' + escHtml(jRatio ? ("전세가율 " + jRatio + "%") : ("전월세 " + filteredRents.length + "건")) + "</div>" +
       "  </div>" +
       "</div>" +
+      bridgeStripHtml +
       areaChipsHtml +
       '<div class="vne-chart-box">' +
       '  <div class="vne-chart-head"><span>실거래가 추이</span><span>매매 ' + filteredTrades.length + "건</span></div>" +
@@ -516,6 +598,15 @@
       '      <button type="button" class="vne-search-clear" data-vne="clear-search" hidden>지우기</button>' +
       "    </div>" +
       '    <div class="vne-search-dropdown" data-vne="search-dropdown" hidden></div>' +
+      '    <div class="vne-quick-hubs" role="group" aria-label="전국 주요 거점 빠른 이동">' +
+      '      <span class="vne-quick-hubs-lbl">전국 주요 거점</span>' +
+      '      <button type="button" class="vne-quick-hub-chip" data-vne-action="jump-hub" data-sido="11" data-lawd="11680">강남구</button>' +
+      '      <button type="button" class="vne-quick-hub-chip" data-vne-action="jump-hub" data-sido="11" data-lawd="11440">마포구</button>' +
+      '      <button type="button" class="vne-quick-hub-chip" data-vne-action="jump-hub" data-sido="41" data-lawd="41135">성남 분당</button>' +
+      '      <button type="button" class="vne-quick-hub-chip" data-vne-action="jump-hub" data-sido="26" data-lawd="26350">부산 해운대</button>' +
+      '      <button type="button" class="vne-quick-hub-chip" data-vne-action="jump-hub" data-sido="27" data-lawd="27260">대구 수성</button>' +
+      '      <button type="button" class="vne-quick-hub-chip" data-vne-action="jump-hub" data-sido="36" data-lawd="36110">세종시</button>' +
+      "    </div>" +
       "  </div>" +
       '  <div class="vne-section-title"><span>1. 전국 시도 · 시군구 선택</span><span class="vne-section-hint">시군구 클릭 시 해당 지역 전 단지 로드</span></div>' +
       '  <div class="vne-sido-bar" data-vne="sido-bar"></div>' +
@@ -774,7 +865,16 @@
       var btn = ev.target.closest("[data-vne-action]");
       if (!btn) return;
       var act = btn.getAttribute("data-vne-action");
-      if (act === "pick-sido") {
+      if (act === "jump-hub") {
+        var jSido = btn.getAttribute("data-sido") || "11";
+        var jLawd = btn.getAttribute("data-lawd") || "11680";
+        state.sidoCd = jSido;
+        state.lawdCd = jLawd;
+        state.localQuery = "";
+        renderSidos();
+        renderSigungus();
+        loadSelectedDistrict();
+      } else if (act === "pick-sido") {
         state.sidoCd = btn.getAttribute("data-val") || "11";
         state.localQuery = "";
         renderSidos();
