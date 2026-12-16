@@ -35,6 +35,7 @@
   }
 
   var QUICK_TOOLS = [
+    { id: 'parental-unemp-benefit', title: '2026 육아휴직급여(6+6 부모제 월 최대 450만) & 실업급여·조기재취업수당 계산기', sub: '사후지급금 폐지 100% 지급 · 6+6 부부 최대 4,000만 · 구직급여 120~270일 + 조기재취업 50%', href: './parental-unemp-benefit.html', kw: '육아휴직 육아휴직급여 6+6 부모육아휴직 사후지급금 250만 450만 한부모 실업급여 구직급여 조기재취업수당 고용보험 고용24' },
     { id: 'freelancer-tax-sim', title: '2026 3.3% 프리랜서·N잡러 5월 종합소득세 환급/추가납부 · 노란우산 절세', sub: '단순경비율 vs 장부 격차 · 직장인 N잡 합산세율 · 월급 외 2천만 건보료 경보 1초 판정', href: './freelancer-tax-sim.html', kw: '프리랜서 3.3 종합소득세 종소세 5월 환급 추가납부 n잡러 부업 개인사업자 단순경비율 기준경비율 장부 노란우산 노란우산공제 irp 건보료 2천만' },
     { id: 'realty-capital-gains', title: '2026 부동산 양도소득세 · 1주택 12억 비과세 초과분 · 장특공제 80% & 2주택 중과', sub: '보유40%+거주40% 장특공제 · 부부 공동명의 절세 · 2주택 일반/중과 비교 · 인테리어 필요경비', href: './realty-capital-gains.html', kw: '양도세 양도소득세 12억 비과세 장기보유특별공제 장특공제 80 공동명의 다주택 2주택 중과 필요경비 샷시 보일러' },
     { id: 'inheritance-tax-sim', title: '2026 상속세 4대 공제(일괄5억·배우자30억·금융2억·동거주택6억) & 사전증여 10년 비교기', sub: '자진신고 3% 공제 최종 세액 · 사전증여 10년 합산 절세 효과 1초 비교', href: './inheritance-tax-sim.html', kw: '상속세 일괄공제 5억 배우자공제 30억 금융재산공제 2억 동거주택 6억 사전증여 10년 유류분 세금 절세' },
@@ -73,6 +74,7 @@
     { label: '삼성전자', q: '삼성전자' },
     { label: '엔비디아', q: 'NVDA' },
     { label: 'SCHD', q: 'SCHD' },
+    { label: '육아휴직 6+6·실업급여', href: './parental-unemp-benefit.html' },
     { label: '프리랜서 3.3% 종소세', href: './freelancer-tax-sim.html' },
     { label: '양도세·장특 80%', href: './realty-capital-gains.html' },
     { label: '상속세 4대공제', href: './inheritance-tax-sim.html' },
