@@ -35,6 +35,7 @@
   }
 
   var QUICK_TOOLS = [
+    { id: 'child-wealth-plan', title: '2026 자녀 증여·20년 복리 1억+ & 부모급여·교육비 통합 플래너', sub: '0·10·20세 비과세 증여 복리 · 부모급여·아동수당 역산 · 교육비 로드맵', href: './child-wealth-plan.html', kw: '자녀 증여 미성년 비과세 2천만 5천만 복리 1억 부모급여 아동수당 첫만남이용권 교육비 홈택스 유기정기금' },
     { id: 'debt-diet-planner', title: '2026 다중 부채 탈출 · 애벌랜치 vs 스노우볼 & DSR 회복 역산기', sub: '신용·마통·카드론 상환 순서 총이자 절감 · 마통 해지 시 주담대 한도 회복', href: './debt-diet-planner.html', kw: '부채 빚 갚기 상환 순서 애벌랜치 스노우볼 마통 마이너스통장 신용대출 카드론 dsr 한도 회복' },
     { id: 'moving-cost-checklist', title: '2026 집 살 때·이사 숨은 부대비용 1초 총계산기 & D-60 체크리스트', sub: '취득세·중개복비·등기·포장이사·구축 올수리 vs 신축 비교 · 16단계 체크', href: './moving-cost-checklist.html', kw: '이사 부대비용 취득세 복비 중개수수료 등기 법무사 올수리 인테리어 포장이사 입주청소 잔금 체크리스트' },
     { id: 'dividend-planner', title: '2026 배당 월세 계산기 · 12개월 캘린더 & DRIP 눈덩이', sub: '목표 월배당 50~300만 원금 역산 · 2천만 종합과세 경보 · 12개월 배당 달력', href: './dividend-planner.html', kw: '배당 월배당 배당금 캘린더 달력 drip 재투자 눈덩이 2천만 종합과세 월세 현금흐름' },
@@ -65,6 +66,8 @@
     { label: '삼성전자', q: '삼성전자' },
     { label: '엔비디아', q: 'NVDA' },
     { label: 'SCHD', q: 'SCHD' },
+    { label: '자녀 증여·1억+', href: './child-wealth-plan.html' },
+    { label: '부채 탈출·DSR', href: './debt-diet-planner.html' },
     { label: '이사 부대비용', href: './moving-cost-checklist.html' },
     { label: '배당 월세 계산', href: './dividend-planner.html' },
     { label: '전세 안전진단(HUG)', href: './jeonse-safety.html' },

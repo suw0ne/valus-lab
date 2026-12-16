@@ -1,0 +1,544 @@
+/* VALUS LAB 자녀 증여·20년 복리 1억+ & 부모급여·교육비 통합 플래너 (전용 프리픽스: .vcwp-*) */
+.vcwp-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  color: #191f28;
+}
+
+.vcwp-shell *,
+.vcwp-shell *::before,
+.vcwp-shell *::after {
+  box-sizing: border-box;
+}
+
+/* 히어로 */
+.vcwp-hero {
+  background: linear-gradient(135deg, #0d1629 0%, #152b47 60%, #1d4468 100%);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 22px 22px 20px;
+  box-shadow: 0 10px 28px rgba(13, 22, 41, 0.14);
+  min-width: 0;
+}
+
+.vcwp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(223, 193, 115, 0.18);
+  border: 1px solid rgba(223, 193, 115, 0.42);
+  color: #f3dc98;
+  font-size: 0.74rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.vcwp-hero-title {
+  margin: 0 0 6px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.32;
+}
+
+.vcwp-hero-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* 탭 바 */
+.vcwp-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 6px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.vcwp-tab-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  border-radius: 12px;
+  padding: 11px 10px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #4e5968;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  text-align: center;
+  min-width: 0;
+}
+
+.vcwp-tab-btn:hover {
+  background: #f2f5f9;
+  color: #191f28;
+}
+
+.vcwp-tab-btn.is-active {
+  background: #1b64da;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(27, 100, 218, 0.24);
+}
+
+/* 2단 그리드 */
+.vcwp-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
+  gap: 16px;
+  align-items: start;
+  min-width: 0;
+}
+
+.vcwp-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 18px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+  min-width: 0;
+}
+
+.vcwp-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  min-width: 0;
+}
+
+.vcwp-card-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #191f28;
+}
+
+/* 칩 & 컨트롤 */
+.vcwp-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.vcwp-chip {
+  appearance: none;
+  border: 1px solid #dde4ee;
+  background: #f8fafc;
+  color: #333d4b;
+  border-radius: 10px;
+  padding: 7px 11px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vcwp-chip:hover {
+  border-color: #93b8f7;
+  color: #1b64da;
+}
+
+.vcwp-chip.is-active {
+  background: #edf4ff;
+  border-color: #1b64da;
+  color: #1b64da;
+}
+
+.vcwp-field {
+  margin-bottom: 13px;
+  min-width: 0;
+}
+
+.vcwp-field:last-child {
+  margin-bottom: 0;
+}
+
+.vcwp-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.vcwp-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #333d4b;
+}
+
+.vcwp-val-strong {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #1b64da;
+  font-variant-numeric: tabular-nums;
+}
+
+.vcwp-range {
+  width: 100%;
+  accent-color: #1b64da;
+  cursor: pointer;
+}
+
+.vcwp-range-hints {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.71rem;
+  color: #8b95a1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 결론 배너 */
+.vcwp-conclusion {
+  background: linear-gradient(135deg, #f0f6ff 0%, #f8fbff 100%);
+  border: 1px solid #cfe0ff;
+  border-radius: 16px;
+  padding: 15px 16px;
+  margin-bottom: 14px;
+}
+
+.vcwp-conclusion-eyebrow {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #1b64da;
+  margin-bottom: 4px;
+}
+
+.vcwp-conclusion-text {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.55;
+  color: #191f28;
+}
+
+.vcwp-conclusion-text strong {
+  color: #1b64da;
+}
+
+/* 3단 KPI */
+.vcwp-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+  min-width: 0;
+}
+
+.vcwp-kpi {
+  background: #f8fafc;
+  border: 1px solid #e5ebf3;
+  border-radius: 14px;
+  padding: 12px;
+  min-width: 0;
+}
+
+.vcwp-kpi-label {
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: #6b7684;
+  margin-bottom: 4px;
+}
+
+.vcwp-kpi-num {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #191f28;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.vcwp-kpi-sub {
+  font-size: 0.71rem;
+  color: #4e5968;
+  margin-top: 3px;
+}
+
+.vcwp-kpi.is-accent {
+  background: #eef5ff;
+  border-color: #c8defe;
+}
+
+.vcwp-kpi.is-accent .vcwp-kpi-num {
+  color: #1b64da;
+}
+
+.vcwp-kpi.is-safe {
+  background: #effcf6;
+  border-color: #b8ebd0;
+}
+
+.vcwp-kpi.is-safe .vcwp-kpi-num {
+  color: #0b7a4b;
+}
+
+.vcwp-kpi.is-warn {
+  background: #fff7ed;
+  border-color: #fed7aa;
+}
+
+.vcwp-kpi.is-warn .vcwp-kpi-num {
+  color: #c2410c;
+}
+
+/* 차트 박스 */
+.vcwp-chart-box {
+  background: #fbfcfe;
+  border: 1px solid #e5ebf3;
+  border-radius: 14px;
+  padding: 12px 10px 8px;
+  margin-bottom: 14px;
+  min-width: 0;
+}
+
+.vcwp-chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 0 4px;
+}
+
+.vcwp-chart-title {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #191f28;
+}
+
+.vcwp-legend {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.73rem;
+  color: #4e5968;
+  font-weight: 600;
+}
+
+.vcwp-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+.vcwp-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 표 */
+.vcwp-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e5ebf3;
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+.vcwp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.vcwp-table th,
+.vcwp-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid #eef2f7;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.vcwp-table th:first-child,
+.vcwp-table td:first-child {
+  text-align: left;
+}
+
+.vcwp-table thead th {
+  background: #f8fafc;
+  color: #4e5968;
+  font-weight: 700;
+}
+
+.vcwp-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.vcwp-table .is-highlight td {
+  background: #f2f7ff;
+  font-weight: 800;
+  color: #1b64da;
+}
+
+/* 알럿 & 체크리스트 */
+.vcwp-alert {
+  border-radius: 13px;
+  padding: 12px 14px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.vcwp-alert.is-safe {
+  background: #effcf6;
+  border: 1px solid #bfead3;
+  color: #0f5132;
+}
+
+.vcwp-alert.is-warn {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #9a3412;
+}
+
+.vcwp-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #e5ebf3;
+  border-radius: 12px;
+  background: #ffffff;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.vcwp-check-item.is-done {
+  background: #f3fbf6;
+  border-color: #bfead3;
+}
+
+.vcwp-check-item input {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  accent-color: #0b7a4b;
+  flex-shrink: 0;
+}
+
+.vcwp-check-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #191f28;
+}
+
+.vcwp-check-item.is-done .vcwp-check-title {
+  text-decoration: line-through;
+  color: #5d6a78;
+}
+
+.vcwp-check-tip {
+  font-size: 0.74rem;
+  color: #6b7684;
+  margin-top: 2px;
+}
+
+/* 액션 & 푸터 */
+.vcwp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.vcwp-btn-primary {
+  appearance: none;
+  border: 0;
+  background: #1b64da;
+  color: #ffffff;
+  border-radius: 11px;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vcwp-btn-primary:hover {
+  background: #1452b8;
+}
+
+.vcwp-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border: 1px solid #d4deec;
+  background: #ffffff;
+  color: #333d4b;
+  border-radius: 11px;
+  padding: 9px 13px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vcwp-btn-ghost:hover {
+  background: #f4f7fb;
+  color: #1b64da;
+}
+
+.vcwp-toast {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0b7a4b;
+}
+
+.vcwp-disclaimer {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+  padding: 13px 16px;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: #6b7684;
+}
+
+@media (max-width: 880px) {
+  .vcwp-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .vcwp-hero {
+    padding: 18px 16px 16px;
+  }
+  .vcwp-hero-title {
+    font-size: 1.18rem;
+  }
+  .vcwp-tabs {
+    gap: 5px;
+    padding: 5px;
+  }
+  .vcwp-tab-btn {
+    padding: 9px 6px;
+    font-size: 0.77rem;
+  }
+  .vcwp-card {
+    padding: 15px 14px;
+  }
+  .vcwp-kpi-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

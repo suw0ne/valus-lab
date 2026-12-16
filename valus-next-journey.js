@@ -164,6 +164,14 @@
         { stepId: 'budget', title: '🏦 대출 갈아타기 · 중도상환', sub: '남은 대출의 금리를 낮추거나 중도상환할 때 총이자 절감과 본전 개월 계산', href: './loan-refinance.html', cta: '대환 계산 →' },
         { stepId: 'portfolio', title: '🩺 30초 월급·자산 건강검진', sub: '부채 정리 후 내 순자산 점수와 또래 상위 % 변화를 100점 점수로 진단', href: './money-checkup.html', cta: '30초 검진 →' }
       ]
+    },
+    'child-wealth-plan.html': {
+      stepId: 'portfolio',
+      next: [
+        { stepId: 'portfolio', title: '🏛️ 2026 보유세 · 가족 증여세', sub: '배우자 6억·성인 자녀 5천·혼인·출산 1.5억 공제 및 공동명의 절세 정밀 비교', href: './property-gift-tax.html', cta: '가족 증여 정밀 →' },
+        { stepId: 'portfolio', title: '💰 ISA·연금·IRP 절세 복리', sub: '자녀 증여와 함께 부모 본인 연말정산 환급·비과세 복리를 극대화하는 순서', href: './tax-shield-sim.html', cta: '절세 복리 보기 →' },
+        { stepId: 'portfolio', title: '🌅 은퇴·FIRE 100세 현금흐름', sub: '자녀 교육비 3억 지출 후 부모 노후 3층 연금과 100세 생애 자금 균형 점검', href: './retire-cashflow.html', cta: '노후 현금흐름 →' }
+      ]
     }
   };
 
@@ -182,8 +190,9 @@
       ]
     },
     {
-      label: '💼 내 돈 · 월급 · 절세 · 배당 · 부채 · 은퇴 (9종)',
+      label: '💼 내 돈 · 월급 · 절세 · 배당 · 자녀 · 부채 · 은퇴 (10종)',
       items: [
+        { key: 'child-wealth-plan.html', stepId: 'portfolio', title: '👶 자녀 증여 1억+ · 부모급여·교육비', sub: '0·10·20세 비과세 복리 · 부모급여 역산', href: './child-wealth-plan.html' },
         { key: 'debt-diet-planner.html', stepId: 'budget', title: '✂️ 다중 부채 탈출 · DSR 회복', sub: '애벌랜치 vs 스노우볼 · 마통 정리', href: './debt-diet-planner.html' },
         { key: 'dividend-planner.html', stepId: 'portfolio', title: '💵 배당 월세 · 12개월 캘린더', sub: '목표 월배당 역산 · DRIP 눈덩이', href: './dividend-planner.html' },
         { key: 'portfolio.html', stepId: 'portfolio', title: '💼 내 통합 순자산 포트폴리오', sub: '부동산·주식·코인·LTV 한눈에', href: './portfolio.html' },
@@ -262,7 +271,7 @@
       '<div class="vnj-head">' +
         '<h3 class="vnj-title">👉 다음으로 많이 이어보는 VALUS 도구</h3>' +
         '<div class="vnj-head-r">' +
-          '<button type="button" class="vnj-all-btn" id="vnj-open-sheet-btn">☰ 전체 21종 보기</button>' +
+          '<button type="button" class="vnj-all-btn" id="vnj-open-sheet-btn">☰ 전체 22종 보기</button>' +
           '<div class="vnj-prog">' +
             '<span>내 5단계 코스 ' + doneCnt + '/5 (' + pct + '%)</span>' +
             '<span class="vnj-bar" aria-hidden="true"><span class="vnj-bar-fill" style="width:' + pct + '%;"></span></span>' +
@@ -297,7 +306,7 @@
     bd.className = 'vnj-backdrop';
     bd.setAttribute('role', 'dialog');
     bd.setAttribute('aria-modal', 'true');
-    bd.setAttribute('aria-label', 'VALUS LAB 전체 21종 도구 빠른 이동');
+    bd.setAttribute('aria-label', 'VALUS LAB 전체 22종 도구 빠른 이동');
 
     var groupsHtml = ALL_TOOLS_GROUPS.map(function (g) {
       return '<div class="vnj-sheet-grp">' +
@@ -319,7 +328,7 @@
     bd.innerHTML =
       '<div class="vnj-sheet">' +
         '<div class="vnj-sheet-hd">' +
-          '<h3 class="vnj-sheet-title">VALUS LAB 전체 21종 의사결정 허브</h3>' +
+          '<h3 class="vnj-sheet-title">VALUS LAB 전체 22종 의사결정 허브</h3>' +
           '<button type="button" class="vnj-sheet-close" id="vnj-close-sheet-btn" aria-label="닫기">×</button>' +
         '</div>' +
         groupsHtml +
