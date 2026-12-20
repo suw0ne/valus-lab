@@ -401,6 +401,37 @@
   color: var(--vdb-ink);
 }
 
+.vdb-hero-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.vdb-copy-btn {
+  border: 1px solid rgba(49, 130, 246, 0.28);
+  background: #eef4ff;
+  color: #1b64da;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.vdb-copy-btn:hover {
+  background: #dfecff;
+}
+
+.vdb-copy-btn.is-copied {
+  background: #191f28;
+  border-color: #191f28;
+  color: #ffffff;
+}
+
 .vdb-detail-only[hidden] {
   display: none;
 }

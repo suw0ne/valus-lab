@@ -315,6 +315,34 @@
         { label: "🏥 지역건보료·피부양자 1초 판정", href: "./health-ins-regional.html", primary: false },
         { label: "📜 상속세 4대 공제 비교", href: "./inheritance-tax-sim.html", primary: false }
       ]
+    },
+    year_end_tax: {
+      label: "🗓️ 12월 연말정산·절세",
+      headline: "12월 31일 전 카드 25% 황금비율·주거 4대 공제·연금 900만 한도 3가지만 점검해도 13월의 월급이 달라져요",
+      checks: [
+        { num: "CHECK 01", title: "총급여 25% 넘긴 뒤 체크·현금영수증(30%) 전환", body: "신용카드(15%)로 25% 문턱을 채운 뒤 초과분을 체크카드·전통시장·대중교통으로 쓰면 같은 소비로 공제액이 최대 2배 늘어요." },
+        { num: "CHECK 02", title: "무주택 월세(17%)·전세대출(400만)·주담대(2,000만) 챙기기", body: "전입신고와 계좌이체 내역만 갖춰도 월세 최대 187만 세액공제, 1주택자는 장기 주담대 이자 최대 2,000만 소득공제가 가능해요." },
+        { num: "CHECK 03", title: "미국 ETF·배당은 일반 계좌 대신 ISA·연금저축 우선", body: "12월 말 전 연금저축·IRP 900만 세액공제 한도와 중개형 ISA 비과세·9.9% 분리과세 몫을 먼저 채워 10년 복리 격차를 키우세요." }
+      ],
+      ctas: [
+        { label: "💳 카드 25%·맞벌이 공제 계산", href: "./credit-card-tax-refund.html", primary: true },
+        { label: "🏡 4대 주거공제 환급 계산", href: "./housing-tax-deduct.html", primary: false },
+        { label: "📊 미국 ETF 4계좌 세후 승부", href: "./etf-isa-compare.html", primary: false }
+      ]
+    },
+    yield_jeonse: {
+      label: "🏢 수익형·전세·경매",
+      headline: "고금리 구간에서는 ‘표면 수익률·겉보기 시세’보다 실질 Cap Rate·RTI·전세 3대 보증 한도가 안전선이에요",
+      checks: [
+        { num: "CHECK 01", title: "상가·오피스텔 정(+) vs 역(-) 레버리지·RTI 1.5배 확인", body: "취득세 4.6%·유지비·공실 2개월을 반영한 실질 수익률이 대출금리보다 낮다면 빚을 낼수록 월 현금흐름이 마이너스가 돼요." },
+        { num: "CHECK 02", title: "전세대출 HUG·HF·SGI 3대 보증 한도와 126% 룰 비교", body: "보증금·연소득·임대인 협조 여부에 따라 HUG·HF·SGI 가능 한도와 2년 보증료가 크게 달라지니 계약 전 3기관을 한 번에 비교하세요." },
+        { num: "CHECK 03", title: "경매·정비사업은 안전마진과 말소기준권리 선판정", body: "경매 낙찰가 외 취득세·명도비·선순위 임차인 인수 보증금, 재개발·재건축은 추가분담금과 이주비 이자까지 총원가로 비교하세요." }
+      ],
+      ctas: [
+        { label: "🏢 상가·오피스텔 수익률·RTI 계산", href: "./officetel-rent-yield.html", primary: true },
+        { label: "🔑 전세대출 3대 보증 비교", href: "./jeonse-loan-limit.html", primary: false },
+        { label: "🔨 경매 입찰가·권리분석", href: "./auction-yield-sim.html", primary: false }
+      ]
     }
   };
 
@@ -342,9 +370,12 @@
       '        <h1 class="vdb-hero-title">복잡한 경제·부동산 지표, 3초 신호등으로 읽고 결정하세요</h1>' +
       '        <p class="vdb-hero-desc">' + escHtml(mf.regime_summary || "금리·환율·물가·증시·코인·전국 43,973개 아파트 실거래를 한눈에 비교해 내 의사결정에 필요한 핵심만 추려드립니다.") + "</p>" +
       "      </div>" +
-      '      <div class="vdb-mode-toggle" role="tablist" aria-label="보기 밀도">' +
-      '        <button type="button" class="vdb-mode-btn is-active" data-vdb-act="mode" data-val="simple">핵심 4지표만</button>' +
-      '        <button type="button" class="vdb-mode-btn" data-vdb-act="mode" data-val="detail">전체 8지표 보기</button>' +
+      '      <div class="vdb-hero-acts">' +
+      '        <button type="button" class="vdb-copy-btn" data-vdb-act="copy-brief">📋 오늘 신호등 3줄 복사</button>' +
+      '        <div class="vdb-mode-toggle" role="tablist" aria-label="보기 밀도">' +
+      '          <button type="button" class="vdb-mode-btn is-active" data-vdb-act="mode" data-val="simple">핵심 4지표만</button>' +
+      '          <button type="button" class="vdb-mode-btn" data-vdb-act="mode" data-val="detail">전체 8지표 보기</button>' +
+      '        </div>' +
       "      </div>" +
       "    </div>" +
       '    <div class="vdb-lights" data-vdb="lights"></div>' +
@@ -444,6 +475,39 @@
       } else if (act === "sit") {
         state.situation = btn.getAttribute("data-val") || "first_home";
         renderSituation();
+      } else if (act === "copy-brief") {
+        var curSit = SITUATIONS[state.situation] || SITUATIONS.first_home;
+        var summaryTxt =
+          "[VALUS 오늘의 시장 신호등 · " + (raw.macro.updated_at || "실시간") + "]\n" +
+          built.lights.map(function (l) { return "· " + l.name + ": " + l.status; }).join("\n") + "\n" +
+          "▶ " + curSit.label + " 핵심: " + curSit.headline + "\n" +
+          "(국토부·연준 공식 지표 참고용 · 매수/매도 권유 아님)";
+        var markCopied = function () {
+          var prev = btn.textContent;
+          btn.textContent = "✓ 3줄 요약 복사됨";
+          btn.classList.add("is-copied");
+          setTimeout(function () {
+            btn.textContent = prev;
+            btn.classList.remove("is-copied");
+          }, 1800);
+        };
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(summaryTxt).then(markCopied).catch(function () {
+            try {
+              var ta = document.createElement("textarea");
+              ta.value = summaryTxt;
+              ta.style.position = "fixed";
+              ta.style.opacity = "0";
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand("copy");
+              document.body.removeChild(ta);
+            } catch (e) {}
+            markCopied();
+          });
+        } else {
+          markCopied();
+        }
       }
     });
 

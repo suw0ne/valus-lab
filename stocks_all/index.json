@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-12-16 22:48 KST",
+  "updated_at": "2026-12-20 22:29 KST",
   "source": "공식 공개 거래소·Open-API 마스터(KOSPI·KOSDAQ·NASDAQ·NYSE·AMEX) + Yahoo Finance 공개 시세 보강",
   "counts": {
-    "kr_total": 3970,
+    "kr_total": 3971,
     "kospi": 912,
-    "kosdaq": 1837,
+    "kosdaq": 1838,
     "kr_etf": 1199,
     "kr_reit_etn": 22,
-    "us_total": 12522,
-    "us_stock": 6212,
-    "us_etf": 6310,
-    "nasdaq": 5281,
-    "nyse": 2380,
-    "amex": 4861,
-    "grand_total": 16492
+    "us_total": 12537,
+    "us_stock": 6214,
+    "us_etf": 6323,
+    "nasdaq": 5285,
+    "nyse": 2382,
+    "amex": 4870,
+    "grand_total": 16508
   }
 }
