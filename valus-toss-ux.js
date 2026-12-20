@@ -399,38 +399,47 @@
         : ('코인 심리는 ' + fngNum + '점(보통)으로 차분한 흐름입니다.'));
 
     host.innerHTML =
-      /* 1. 최상단: 군더더기 없는 통합 검색 1줄 + 전체 도구 버튼 */
-      '<section class="vtoss-hero-clean" aria-label="통합 검색 및 핵심 바로가기">' +
+      /* 1. 최상단: 군더더기 없는 통합 검색 1줄 + 단일 계산기 모음 서랍 버튼 (v150.0 본질 집중) */
+      '<section class="vtoss-hero-clean" aria-label="전국 실거래가·전종목 주식·전종목 코인 통합 검색">' +
         '<div class="vtoss-cmd-bar">' +
           '<div class="vtoss-search-box">' +
             '<span class="vtoss-search-ico" aria-hidden="true">🔍</span>' +
-            '<input type="search" id="vtoss-home-search" class="vtoss-search-input" placeholder="아파트 단지 · 한·미 16,456종목 · 계산기 검색  ( / )" autocomplete="off" />' +
+            '<input type="search" id="vtoss-home-search" class="vtoss-search-input" placeholder="전국 43,973 아파트 · 한·미 16,508 주식 · 업비트/바이낸스 전 코인 검색  ( / )" autocomplete="off" />' +
           '</div>' +
           '<button type="button" class="vtoss-cta-pill vtoss-all-tools-trigger" id="vtoss-open-all17">' +
-            '<span class="vtoss-cta-full">☰ 전체 40종 도구</span><span class="vtoss-cta-short">☰ 40종</span>' +
+            '<span class="vtoss-cta-full">🧮 계산기 모음</span><span class="vtoss-cta-short">🧮 계산기</span>' +
           '</button>' +
         '</div>' +
-        '<nav class="vtoss-quick-row" aria-label="자주 찾는 핵심 기능 4가지">' +
-          '<a class="vtoss-qpill is-primary" href="./budget-finder.html">🧭 내 돈으로 살 집</a>' +
-          '<a class="vtoss-qpill" href="./jeonse-safety.html">🛡️ 전세 안전진단</a>' +
-          '<a class="vtoss-qpill" href="./portfolio.html">💼 내 순자산' + (savedNetWorthTxt ? (' · ' + esc(savedNetWorthTxt)) : '') + '</a>' +
-          '<a class="vtoss-qpill" href="./decision-board.html">🚦 3초 시장 신호등</a>' +
-          '<button type="button" class="vtoss-qpill" id="vtoss-wizard-open">⚡ 30초 내 한도</button>' +
-        '</nav>' +
         '<div id="valus-memory-ribbon-mount"></div>' +
       '</section>' +
 
-      /* 2. 오늘의 시장 한눈에: 단일 클린 카드 (요약 · 온도계 · 출석/브리핑 3탭 통합) */
-      '<section class="vtoss-panel vtoss-market-card" aria-label="오늘의 시장 한눈에">' +
+      /* 2. 메인 주인공: 전국 43,973개 모든 아파트 실거래가 지도 (호갱노노·네이버부동산형) */
+      '<section class="vtoss-panel vtoss-hero-map-card" aria-label="전국 모든 아파트 실거래가 지도">' +
         '<div class="vtoss-panel-head vtoss-head-wrap">' +
           '<div class="vtoss-head-title-col">' +
-            '<h2 class="vtoss-panel-title">오늘의 시장</h2>' +
+            '<h2 class="vtoss-panel-title">전국 모든 아파트 실거래가 지도</h2>' +
+            '<span class="vtoss-head-meta">국토부 공식 공공데이터 · 전국 252개 시군구 43,973개 전 단지 실시간 조회</span>' +
+          '</div>' +
+          '<div class="vtoss-map-head-acts">' +
+            '<a class="vtoss-inline-link is-blue" href="./nationwide-trades.html">목록으로 검색 ›</a>' +
+            '<a class="vtoss-inline-link" href="./compare-rankings.html">1:1 비교 ›</a>' +
+          '</div>' +
+        '</div>' +
+        '<div id="valus-nationwide-map-mount" class="vtoss-hero-map-stage">' +
+          '<div class="vtoss-map-loading">전국 43,973개 아파트 실거래가 지도를 불러오는 중입니다...</div>' +
+        '</div>' +
+      '</section>' +
+
+      /* 3. 오늘의 4대 경제 한눈에 (부동산 · 주식 · 환율/금리 · 코인) */
+      '<section class="vtoss-panel vtoss-market-card" aria-label="오늘의 4대 경제 한눈에">' +
+        '<div class="vtoss-panel-head vtoss-head-wrap">' +
+          '<div class="vtoss-head-title-col">' +
+            '<h2 class="vtoss-panel-title">오늘의 4대 경제</h2>' +
             '<span class="vtoss-head-meta">어려운 지표 대신 핵심 숫자와 쉬운 해석만</span>' +
           '</div>' +
           '<div class="vtoss-seg" role="tablist" aria-label="시장 보기 전환">' +
             '<button type="button" class="vtoss-seg-btn' + (state.marketTab === 'summary' ? ' is-on' : '') + '" role="tab" aria-selected="' + (state.marketTab === 'summary') + '" data-vt-mtab="summary">한눈에 요약</button>' +
             '<button type="button" class="vtoss-seg-btn' + (state.marketTab === 'gauges' ? ' is-on' : '') + '" role="tab" aria-selected="' + (state.marketTab === 'gauges') + '" data-vt-mtab="gauges">과열·저평가 온도계</button>' +
-            '<button type="button" class="vtoss-seg-btn' + (state.marketTab === 'pulse' ? ' is-on' : '') + '" role="tab" aria-selected="' + (state.marketTab === 'pulse') + '" data-vt-mtab="pulse">3줄 브리핑·출석</button>' +
           '</div>' +
         '</div>' +
 
@@ -524,61 +533,26 @@
             }).join('') +
           '</div>' +
           '<div class="vtoss-calm-foot">' +
-            '<button type="button" class="vtoss-calm-btn is-accent" data-act="kr">주식·채권 보드</button>' +
+            '<button type="button" class="vtoss-calm-btn is-accent" id="vtoss-open-allstocks">주식 전종목 16,508</button>' +
+            '<button type="button" class="vtoss-calm-btn" id="vtoss-open-allcoins" data-act="btc">코인 전종목 · 김프</button>' +
             '<button type="button" class="vtoss-calm-btn" id="vtoss-open-stocksim">예상수익 계산</button>' +
-            '<button type="button" class="vtoss-calm-btn" data-act="btc">코인·김프</button>' +
           '</div>' +
         '</section>' +
       '</div>' +
 
-      /* 4. 더 살펴보기: 계산기 6선 · 브리핑 · 10초 투표/목표 3탭 통합 카드 */
-      '<section class="vtoss-panel vtoss-more-card" aria-label="바로 쓰는 무료 도구와 리서치">' +
-        '<div class="vtoss-panel-head vtoss-head-wrap">' +
-          '<div class="vtoss-seg" role="tablist" aria-label="하단 콘텐츠 전환">' +
-            '<button type="button" class="vtoss-seg-btn' + (state.moreTab === 'tools' ? ' is-on' : '') + '" role="tab" aria-selected="' + (state.moreTab === 'tools') + '" data-vt-btab="tools">자주 쓰는 계산기 6선</button>' +
-            '<button type="button" class="vtoss-seg-btn' + (state.moreTab === 'brief' ? ' is-on' : '') + '" role="tab" aria-selected="' + (state.moreTab === 'brief') + '" data-vt-btab="brief">오늘의 경제 브리핑</button>' +
-            '<button type="button" class="vtoss-seg-btn' + (state.moreTab === 'dwell' ? ' is-on' : '') + '" role="tab" aria-selected="' + (state.moreTab === 'dwell') + '" data-vt-btab="dwell">10초 투표 · 목표 계산</button>' +
-          '</div>' +
-          '<button type="button" class="vtoss-more-btn vtoss-all-tools-trigger">전체 40종 보기 ›</button>' +
-        '</div>' +
-
-        '<div class="vtoss-tab-pane"' + (state.moreTab === 'tools' ? '' : ' hidden') + '>' +
-          '<div class="vtoss-tgrp-bar" role="tablist" aria-label="계산기 테마 선택">' +
-            '<button type="button" class="vtoss-tgrp-chip' + (state.toolGroup === 'season' ? ' is-on' : '') + '" data-vt-tgrp="season">🗓️ 12월 연말정산·절세 6선</button>' +
-            '<button type="button" class="vtoss-tgrp-chip' + (state.toolGroup === 'estate' ? ' is-on' : '') + '" data-vt-tgrp="estate">🏠 부동산·대출 핵심 6선</button>' +
-            '<button type="button" class="vtoss-tgrp-chip' + (state.toolGroup === 'wealth' ? ' is-on' : '') + '" data-vt-tgrp="wealth">💼 노후·상속·생활 6선</button>' +
-          '</div>' +
-          '<div class="vtoss-tool-grid-6">' +
-            (state.toolGroup === 'season'
-              ? '<a class="vtoss-tool-tile" href="./credit-card-tax-refund.html"><strong>💳 신용·체크 25% 카드 소득공제</strong><span>황금비율 2배 환급 · 맞벌이 몰아주기 승자</span></a>' +
-                '<a class="vtoss-tool-tile" href="./housing-tax-deduct.html"><strong>🏡 2026 연말정산 4대 주거공제</strong><span>월세 17%·전세대출 400만·주담대 2천만·청약</span></a>' +
-                '<a class="vtoss-tool-tile" href="./etf-isa-compare.html"><strong>📊 미국 ETF 4계좌 10년 세후 승부</strong><span>국내일반·ISA·연금 vs 미국직구 실수령 비교</span></a>' +
-                '<a class="vtoss-tool-tile" href="./tax-shield-sim.html" id="vtoss-taxshield-link"><strong>💰 ISA · 연금 · IRP 절세 복리</strong><span>12월 31일 전 세액공제 900만 최적 납입</span></a>' +
-                '<a class="vtoss-tool-tile" href="./freelancer-tax-sim.html"><strong>🧾 3.3% 프리랜서·N잡러 5월 종소세</strong><span>환급/추가납부 · 단순경비율 vs 장부 · 노란우산</span></a>' +
-                '<a class="vtoss-tool-tile" href="./salary-tax.html"><strong>🧮 2026 연봉 실수령 · 연말정산</strong><span>4대보험 세후 월급 · 금융소득 2천만 경보</span></a>'
-              : (state.toolGroup === 'estate'
-                ? '<a class="vtoss-tool-tile" href="./budget-finder.html"><strong>🧭 내 돈으로 살 집</strong><span>연봉·현금·금리별 전국 4.4만 아파트 역탐색</span></a>' +
-                  '<a class="vtoss-tool-tile" href="./jeonse-safety.html"><strong>🛡️ 전세 안전진단 (HUG 126%)</strong><span>깡통전세·보증보험·반전세 협상안 1초 판정</span></a>' +
-                  '<a class="vtoss-tool-tile" href="./tradeup-vs-rent.html"><strong>🔄 매수 vs 전월세 5년 승부</strong><span>5년 뒤 순자산 격차 · 1·2·3 비과세 판정</span></a>' +
-                  '<a class="vtoss-tool-tile" href="./policy-loan-fit.html"><strong>🏦 신생아특례·디딤돌·버팀목</strong><span>정책대출 자격·우대금리·30년 이자 절감</span></a>' +
-                  '<a class="vtoss-tool-tile" href="./realty-capital-gains.html"><strong>📈 2026 양도소득세 · 장특 80%</strong><span>12억 비과세 초과 · 공동명의 · 2주택 중과</span></a>' +
-                  '<a class="vtoss-tool-tile" href="./moving-cost-checklist.html"><strong>🚚 집 살 때·이사 숨은 부대비용</strong><span>취득세·복비·등기·올수리 현금 총계산</span></a>'
-                : '<a class="vtoss-tool-tile" href="./national-pension-timing.html"><strong>🧓 국민연금 조기·정상·연기 승부</strong><span>100세 손익분기 · 피부양자 2천만 경보</span></a>' +
-                  '<a class="vtoss-tool-tile" href="./parental-unemp-benefit.html"><strong>🍼 육아휴직 6+6 · 실업급여 계산</strong><span>부부 최대 4,000만 · 조기재취업수당 50%</span></a>' +
-                  '<a class="vtoss-tool-tile" href="./severance-irp-tax.html"><strong>💼 퇴직금 실수령 · IRP 30~40%</strong><span>일시금 vs 연금 절세 · DB vs DC 비교</span></a>' +
-                  '<a class="vtoss-tool-tile" href="./health-ins-regional.html"><strong>🏥 퇴사·은퇴 지역건보료 판정</strong><span>임의계속가입 36개월 절감 · 피부양자 탈락</span></a>' +
-                  '<a class="vtoss-tool-tile" href="./inheritance-tax-sim.html"><strong>📜 2026 상속세 4대 공제 · 사전증여</strong><span>일괄 5억·배우자 30억·동거주택 6억 비교</span></a>' +
-                  '<a class="vtoss-tool-tile" href="./auto-lease-vs-buy.html"><strong>🚗 자동차 현금·할부·렌트·리스</strong><span>5년 총비용(TCO) · 주담대 DSR 타격 계산</span></a>')) +
-          '</div>' +
-        '</div>' +
-
-        '<div class="vtoss-tab-pane"' + (state.moreTab === 'brief' ? '' : ' hidden') + '>' +
-          '<div class="vtoss-rows">' + briefHtml + '</div>' +
-          '<div style="display:flex;justify-content:flex-end;margin-top:8px;"><a class="vtoss-more-btn" href="./briefings/" style="text-decoration:none;">브리핑 아카이브 전체 보기 ›</a></div>' +
-        '</div>' +
-
-        '<div class="vtoss-tab-pane vtoss-embed-clean"' + (state.moreTab === 'dwell' ? '' : ' hidden') + '>' +
-          '<div id="valus-dwell-mount" aria-label="10초 경제 밸런스 투표 및 5단계 내 자산 의사결정 여정"></div>' +
+      /* 5. 하단 미니멀 유틸리티 바: 계산기 40종 서랍 + 오늘의 경제 브리핑 (메인 다이어트) */
+      '<section class="vtoss-panel vtoss-minimal-foot" aria-label="계산기 모음 및 경제 브리핑">' +
+        '<div class="vtoss-minimal-row">' +
+          '<button type="button" class="vtoss-minimal-card vtoss-all-tools-trigger">' +
+            '<span class="vtoss-minimal-ico">🧮</span>' +
+            '<span class="vtoss-minimal-body"><strong>세금 · 대출 · 청약 · 은퇴 계산기 모음</strong><span>필요한 계산기 40종을 한 서랍에서 초성 검색으로 바로 열기</span></span>' +
+            '<span class="vtoss-minimal-arrow">열기 ›</span>' +
+          '</button>' +
+          '<a class="vtoss-minimal-card" href="./briefings/">' +
+            '<span class="vtoss-minimal-ico">📰</span>' +
+            '<span class="vtoss-minimal-body"><strong>오늘의 경제 · 부동산 리서치 브리핑</strong><span>금리·환율·실거래 핵심 분석 ' + (briefItems.length ? ('최신 ' + briefItems.length + '건 포함 전체') : '아카이브') + ' 보기</span></span>' +
+            '<span class="vtoss-minimal-arrow">읽기 ›</span>' +
+          '</a>' +
         '</div>' +
       '</section>';
 
@@ -596,8 +570,25 @@
 
     host.querySelectorAll('[data-vt-mtab]').forEach(function (btn) {
       btn.onclick = function () {
-        state.marketTab = btn.getAttribute('data-vt-mtab') || 'summary';
-        renderFeed(host);
+        var nextTab = btn.getAttribute('data-vt-mtab') || 'summary';
+        state.marketTab = nextTab;
+        host.querySelectorAll('[data-vt-mtab]').forEach(function (b) {
+          var on = b.getAttribute('data-vt-mtab') === nextTab;
+          b.classList.toggle('is-on', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        var mCard = host.querySelector('.vtoss-market-card');
+        if (mCard) {
+          var panes = mCard.querySelectorAll('.vtoss-tab-pane');
+          if (panes[0]) panes[0].hidden = (nextTab !== 'summary');
+          if (panes[1]) panes[1].hidden = (nextTab !== 'gauges');
+          if (nextTab === 'gauges') {
+            var tg = mCard.querySelector('#valus-temp-gauges-mount');
+            if (tg && window.ValusTempGauges && typeof window.ValusTempGauges.mount === 'function') {
+              window.ValusTempGauges.mount(tg);
+            }
+          }
+        }
       };
     });
     host.querySelectorAll('[data-vt-btab]').forEach(function (btn) {
@@ -621,6 +612,20 @@
         }
       };
     });
+
+    var nmMount = host.querySelector('#valus-nationwide-map-mount');
+    if (nmMount) {
+      if (window.ValusNationwideMap && typeof window.ValusNationwideMap.mount === 'function') {
+        window.ValusNationwideMap.mount(nmMount);
+      } else {
+        setTimeout(function () {
+          var retryEl = document.getElementById('valus-nationwide-map-mount');
+          if (retryEl && window.ValusNationwideMap && typeof window.ValusNationwideMap.mount === 'function') {
+            window.ValusNationwideMap.mount(retryEl);
+          }
+        }, 450);
+      }
+    }
 
     var tgMount = host.querySelector('#valus-temp-gauges-mount');
     if (state.marketTab === 'gauges' && tgMount && window.ValusTempGauges && typeof window.ValusTempGauges.mount === 'function') {

@@ -1272,3 +1272,96 @@ footer#slide-ecosystem .footer-meta {
   border-color: #bfdbfe;
   color: #1b64da;
 }
+
+/* VALUS LAB v150.0 — 메인 첫 화면 전국 43,973 실거래가 지도 히어로 & 미니멀 푸터 바 */
+.vtoss-hero-map-card {
+  padding: 18px 18px 16px;
+}
+.vtoss-map-head-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.vtoss-hero-map-stage {
+  margin-top: 12px;
+  min-height: 540px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #e5e8eb;
+  background: #f8fafc;
+}
+.vtoss-map-loading {
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #6b7684;
+  padding: 20px;
+  text-align: center;
+}
+.vtoss-minimal-foot {
+  padding: 14px 16px;
+}
+.vtoss-minimal-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.vtoss-minimal-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid #e5e8eb;
+  background: #f8fafc;
+  text-decoration: none;
+  color: #191f28;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+.vtoss-minimal-card:hover {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+.vtoss-minimal-ico {
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+.vtoss-minimal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.vtoss-minimal-body strong {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #191f28;
+}
+.vtoss-minimal-body span {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #6b7684;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vtoss-minimal-arrow {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #1b64da;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+@media (max-width: 720px) {
+  .vtoss-hero-map-card { padding: 14px 12px 12px; }
+  .vtoss-hero-map-stage, .vtoss-map-loading { min-height: 460px; }
+  .vtoss-minimal-row { grid-template-columns: 1fr; }
+}

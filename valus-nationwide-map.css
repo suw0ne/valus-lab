@@ -1,0 +1,483 @@
+/* VALUS LAB — 전국 43,973개 모든 아파트 실거래가 지도 전용 스타일 (.vnm-*) */
+
+.vnm-shell {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+  box-sizing: border-box;
+}
+
+.vnm-shell *,
+.vnm-shell *::before,
+.vnm-shell *::after {
+  box-sizing: border-box;
+}
+
+.vnm-topbar {
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid #eef2f6;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vnm-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.vnm-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.vnm-live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #1b64da;
+  box-shadow: 0 0 0 4px rgba(27, 100, 218, 0.16);
+  flex-shrink: 0;
+}
+
+.vnm-heading {
+  margin: 0;
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: #191f28;
+  letter-spacing: -0.02em;
+}
+
+.vnm-stat-badge {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #1b64da;
+  background: #eef4ff;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.vnm-quick-regions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.vnm-quick-regions::-webkit-scrollbar {
+  display: none;
+}
+
+.vnm-reg-chip {
+  border: 1px solid #e5e8eb;
+  background: #f9fafb;
+  color: #4e5968;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+.vnm-reg-chip.is-active,
+.vnm-reg-chip:hover {
+  background: #191f28;
+  color: #ffffff;
+  border-color: #191f28;
+}
+
+.vnm-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.vnm-search-box {
+  position: relative;
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.vnm-search-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 11px;
+  border: 1.5px solid #d5dbe2;
+  background: #f8fafc;
+  font-size: 0.86rem;
+  color: #191f28;
+  font-family: inherit;
+  outline: none;
+}
+
+.vnm-search-input:focus {
+  border-color: #1b64da;
+  background: #ffffff;
+}
+
+.vnm-search-results {
+  position: absolute;
+  top: 44px;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.vnm-sr-item {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid #f1f5f9;
+  background: #ffffff;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+}
+
+.vnm-sr-item:hover {
+  background: #f4f8ff;
+}
+
+.vnm-sr-main {
+  font-size: 0.84rem;
+  color: #191f28;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vnm-sr-main small {
+  color: #6b7684;
+  margin-left: 4px;
+  font-weight: 500;
+}
+
+.vnm-sr-price {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #1b64da;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.vnm-sr-empty {
+  padding: 14px;
+  font-size: 0.82rem;
+  color: #6b7684;
+  text-align: center;
+}
+
+.vnm-filters {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.vnm-seg {
+  display: inline-flex;
+  background: #f2f4f6;
+  padding: 3px;
+  border-radius: 10px;
+}
+
+.vnm-seg-btn {
+  border: 0;
+  background: transparent;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #4e5968;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.vnm-seg-btn.is-active {
+  background: #ffffff;
+  color: #1b64da;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+}
+
+.vnm-select {
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid #d5dbe2;
+  background: #ffffff;
+  color: #333d4b;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-family: inherit;
+}
+
+.vnm-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  min-height: 540px;
+  position: relative;
+}
+
+.vnm-map-wrap {
+  position: relative;
+  min-height: 540px;
+  background: #eef2f6;
+}
+
+.vnm-map-canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 540px;
+}
+
+.vnm-map-hud {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 10;
+  max-width: calc(100% - 24px);
+  background: rgba(15, 23, 42, 0.86);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+
+/* 호갱노노 스타일 지도 버블 & 개별 아파트 핀 */
+.vnm-bubble {
+  border: 2px solid #ffffff;
+  background: #1b64da;
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 5px 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(27, 100, 218, 0.34);
+  font-family: inherit;
+}
+
+.vnm-bubble.is-sido {
+  background: #0f172a;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.35);
+}
+
+.vnm-b-name { font-size: 0.7rem; font-weight: 700; opacity: 0.92; }
+.vnm-b-price { font-size: 0.82rem; font-weight: 900; white-space: nowrap; }
+.vnm-b-sub { font-size: 0.65rem; opacity: 0.85; }
+
+.vnm-pin {
+  border: 1.5px solid #1b64da;
+  background: #ffffff;
+  color: #191f28;
+  border-radius: 9px;
+  padding: 3px 7px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.15;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.16);
+  font-family: inherit;
+  transition: transform 0.12s ease;
+}
+
+.vnm-pin:hover {
+  transform: scale(1.08);
+  z-index: 25;
+}
+
+.vnm-pin.is-rent {
+  border-color: #0b7a4b;
+}
+
+.vnm-pin.is-high {
+  background: #fff1f2;
+  border-color: #e11d48;
+}
+
+.vnm-pin-price {
+  font-size: 0.76rem;
+  font-weight: 900;
+  color: #1b64da;
+  white-space: nowrap;
+}
+
+.vnm-pin.is-rent .vnm-pin-price { color: #0b7a4b; }
+.vnm-pin.is-high .vnm-pin-price { color: #e11d48; }
+
+.vnm-pin-name {
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: #4e5968;
+  max-width: 72px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 상세 드로어 */
+.vnm-drawer {
+  border-left: 1px solid #eef2f6;
+  background: #ffffff;
+  overflow-y: auto;
+  max-height: 540px;
+}
+
+.vnm-drawer-inner {
+  padding: 16px;
+}
+
+.vnm-drawer-placeholder {
+  padding: 36px 14px;
+  text-align: center;
+  color: #4e5968;
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+.vnm-d-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.vnm-d-addr { font-size: 0.74rem; color: #6b7684; font-weight: 600; }
+.vnm-d-title { margin: 2px 0 4px; font-size: 1.08rem; font-weight: 800; color: #191f28; }
+.vnm-d-meta { font-size: 0.72rem; color: #6b7684; }
+
+.vnm-d-close {
+  border: 0;
+  background: #f2f4f6;
+  color: #4e5968;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.vnm-d-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.vnm-d-kpi {
+  background: #f8fafc;
+  border-radius: 10px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vnm-d-kpi span { font-size: 0.7rem; color: #6b7684; font-weight: 600; }
+.vnm-d-kpi strong { font-size: 0.96rem; color: #191f28; font-weight: 800; white-space: nowrap; }
+
+.vnm-area-bar {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+}
+
+.vnm-area-chip {
+  border: 1px solid #e5e8eb;
+  background: #ffffff;
+  color: #4e5968;
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+.vnm-area-chip.is-active {
+  background: #1b64da;
+  color: #ffffff;
+  border-color: #1b64da;
+}
+
+.vnm-chart-box {
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 8px;
+  margin-bottom: 12px;
+}
+
+.vnm-svg { width: 100%; height: auto; display: block; }
+.vnm-chart-empty { padding: 14px; font-size: 0.76rem; color: #6b7684; text-align: center; }
+
+.vnm-hist-block { margin-bottom: 12px; }
+.vnm-hist-block h4 { margin: 0 0 6px; font-size: 0.82rem; font-weight: 800; color: #191f28; }
+
+.vnm-hist-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.76rem;
+}
+
+.vnm-hist-table th,
+.vnm-hist-table td {
+  padding: 6px 5px;
+  border-bottom: 1px solid #eef2f6;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.vnm-hist-table th { color: #6b7684; font-weight: 700; background: #f8fafc; }
+
+@media (max-width: 900px) {
+  .vnm-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vnm-map-wrap,
+  .vnm-map-canvas {
+    min-height: 420px;
+  }
+  .vnm-drawer {
+    border-left: 0;
+    border-top: 1px solid #eef2f6;
+    max-height: none;
+  }
+}

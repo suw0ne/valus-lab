@@ -113,8 +113,8 @@
       "sido_name": "서울특별시",
       "sigungu_name": "종로구",
       "full_name": "서울특별시 종로구",
-      "center_lat": 37.5665,
-      "center_lng": 126.978
+      "center_lat": 37.581526,
+      "center_lng": 126.990323
     },
     {
       "lawd_cd": "11140",
@@ -122,8 +122,8 @@
       "sido_name": "서울특별시",
       "sigungu_name": "중구",
       "full_name": "서울특별시 중구",
-      "center_lat": 37.5665,
-      "center_lng": 126.978
+      "center_lat": 37.560192,
+      "center_lng": 127.000592
     },
     {
       "lawd_cd": "11170",
@@ -131,8 +131,8 @@
       "sido_name": "서울특별시",
       "sigungu_name": "용산구",
       "full_name": "서울특별시 용산구",
-      "center_lat": 37.5665,
-      "center_lng": 126.978
+      "center_lat": 37.535693,
+      "center_lng": 126.97631
     },
     {
       "lawd_cd": "11200",
@@ -140,8 +140,8 @@
       "sido_name": "서울특별시",
       "sigungu_name": "성동구",
       "full_name": "서울특별시 성동구",
-      "center_lat": 37.5665,
-      "center_lng": 126.978
+      "center_lat": 37.55313,
+      "center_lng": 127.038268
     },
     {
       "lawd_cd": "11215",
@@ -149,8 +149,8 @@
       "sido_name": "서울특별시",
       "sigungu_name": "광진구",
       "full_name": "서울특별시 광진구",
-      "center_lat": 37.5665,
-      "center_lng": 126.978
+      "center_lat": 37.547675,
+      "center_lng": 127.083665
     },
     {
       "lawd_cd": "11230",
@@ -158,8 +158,8 @@
       "sido_name": "서울특별시",
       "sigungu_name": "동대문구",
       "full_name": "서울특별시 동대문구",
-      "center_lat": 37.5665,
-      "center_lng": 126.978
+      "center_lat": 37.583429,
+      "center_lng": 127.056277
     },
     {
       "lawd_cd": "11260",
@@ -167,8 +167,8 @@
       "sido_name": "서울특별시",
       "sigungu_name": "중랑구",
       "full_name": "서울특별시 중랑구",
-      "center_lat": 37.5665,
-      "center_lng": 126.978
+      "center_lat": 37.59564,
+      "center_lng": 127.089384
     },
     {
       "lawd_cd": "11290",
@@ -176,8 +176,8 @@
       "sido_name": "서울특별시",
       "sigungu_name": "성북구",
       "full_name": "서울특별시 성북구",
-      "center_lat": 37.5665,
-      "center_lng": 126.978
+      "center_lat": 37.603402,
+      "center_lng": 127.025108
     },
     {
       "lawd_cd": "11305",
@@ -185,8 +185,8 @@
       "sido_name": "서울특별시",
       "sigungu_name": "강북구",
       "full_name": "서울특별시 강북구",
-      "center_lat": 37.5665,
-      "center_lng": 126.978
+      "center_lat": 37.631675,
+      "center_lng": 127.022089
     },
     {
       "lawd_cd": "11320",
@@ -194,8 +194,8 @@
       "sido_name": "서울특별시",
       "sigungu_name": "도봉구",
       "full_name": "서울특별시 도봉구",
-      "center_lat": 37.5665,
-      "center_lng": 126.978
+      "center_lat": 37.657833,
+      "center_lng": 127.036531
     },
     {
       "lawd_cd": "11350",
@@ -203,8 +203,8 @@
       "sido_name": "서울특별시",
       "sigungu_name": "노원구",
       "full_name": "서울특별시 노원구",
-      "center_lat": 37.5665,
-      "center_lng": 126.978
+      "center_lat": 37.649338,
+      "center_lng": 127.068957
     },
     {
       "lawd_cd": "11380",
@@ -212,8 +212,8 @@
       "sido_name": "서울특별시",
       "sigungu_name": "은평구",
       "full_name": "서울특별시 은평구",
-      "center_lat": 37.5665,
-      "center_lng": 126.978
+      "center_lat": 37.606251,
+      "center_lng": 126.91841
     },
     {
       "lawd_cd": "11410",
@@ -221,8 +221,8 @@
       "sido_name": "서울특별시",
       "sigungu_name": "서대문구",
       "full_name": "서울특별시 서대문구",
-      "center_lat": 37.5665,
-      "center_lng": 126.978
+      "center_lat": 37.577976,
+      "center_lng": 126.938483
     },
     {
       "lawd_cd": "11440",
@@ -230,8 +230,8 @@
       "sido_name": "서울특별시",
       "sigungu_name": "마포구",
       "full_name": "서울특별시 마포구",
-      "center_lat": 37.5665,
-      "center_lng": 126.978
+      "center_lat": 37.553917,
+      "center_lng": 126.925912
     },
     {
       "lawd_cd": "11470",
@@ -239,8 +239,8 @@
       "sido_name": "서울특별시",
       "sigungu_name": "양천구",
       "full_name": "서울특별시 양천구",
-      "center_lat": 37.5665,
-      "center_lng": 126.978
+      "center_lat": 37.526169,
+      "center_lng": 126.854526
     },
     {
       "lawd_cd": "11500",
@@ -248,8 +248,8 @@
       "sido_name": "서울특별시",
       "sigungu_name": "강서구",
       "full_name": "서울특별시 강서구",
-      "center_lat": 37.5665,
-      "center_lng": 126.978
+      "center_lat": 37.553651,
+      "center_lng": 126.84096
     },
     {
       "lawd_cd": "11530",
@@ -257,8 +257,8 @@
       "sido_name": "서울특별시",
       "sigungu_name": "구로구",
       "full_name": "서울특별시 구로구",
-      "center_lat": 37.5665,
-      "center_lng": 126.978
+      "center_lat": 37.493762,
+      "center_lng": 126.863154
     },
     {
       "lawd_cd": "11545",
@@ -266,8 +266,8 @@
       "sido_name": "서울특별시",
       "sigungu_name": "금천구",
       "full_name": "서울특별시 금천구",
-      "center_lat": 37.5665,
-      "center_lng": 126.978
+      "center_lat": 37.460527,
+      "center_lng": 126.904164
     },
     {
       "lawd_cd": "11560",
@@ -275,8 +275,8 @@
       "sido_name": "서울특별시",
       "sigungu_name": "영등포구",
       "full_name": "서울특별시 영등포구",
-      "center_lat": 37.5665,
-      "center_lng": 126.978
+      "center_lat": 37.512439,
+      "center_lng": 126.905656
     },
     {
       "lawd_cd": "11590",
@@ -284,8 +284,8 @@
       "sido_name": "서울특별시",
       "sigungu_name": "동작구",
       "full_name": "서울특별시 동작구",
-      "center_lat": 37.5665,
-      "center_lng": 126.978
+      "center_lat": 37.496123,
+      "center_lng": 126.949241
     },
     {
       "lawd_cd": "11620",
@@ -293,8 +293,8 @@
       "sido_name": "서울특별시",
       "sigungu_name": "관악구",
       "full_name": "서울특별시 관악구",
-      "center_lat": 37.5665,
-      "center_lng": 126.978
+      "center_lat": 37.476963,
+      "center_lng": 126.940055
     },
     {
       "lawd_cd": "11650",
@@ -302,8 +302,8 @@
       "sido_name": "서울특별시",
       "sigungu_name": "서초구",
       "full_name": "서울특별시 서초구",
-      "center_lat": 37.5665,
-      "center_lng": 126.978
+      "center_lat": 37.48793,
+      "center_lng": 127.011056
     },
     {
       "lawd_cd": "11680",
@@ -311,8 +311,8 @@
       "sido_name": "서울특별시",
       "sigungu_name": "강남구",
       "full_name": "서울특별시 강남구",
-      "center_lat": 37.5665,
-      "center_lng": 126.978
+      "center_lat": 37.498755,
+      "center_lng": 127.058408
     },
     {
       "lawd_cd": "11710",
@@ -320,8 +320,8 @@
       "sido_name": "서울특별시",
       "sigungu_name": "송파구",
       "full_name": "서울특별시 송파구",
-      "center_lat": 37.5665,
-      "center_lng": 126.978
+      "center_lat": 37.504147,
+      "center_lng": 127.117663
     },
     {
       "lawd_cd": "11740",
@@ -329,8 +329,8 @@
       "sido_name": "서울특별시",
       "sigungu_name": "강동구",
       "full_name": "서울특별시 강동구",
-      "center_lat": 37.5665,
-      "center_lng": 126.978
+      "center_lat": 37.546342,
+      "center_lng": 127.144961
     },
     {
       "lawd_cd": "26110",
@@ -338,8 +338,8 @@
       "sido_name": "부산광역시",
       "sigungu_name": "중구",
       "full_name": "부산광역시 중구",
-      "center_lat": 35.1796,
-      "center_lng": 129.0756
+      "center_lat": 35.104504,
+      "center_lng": 129.031738
     },
     {
       "lawd_cd": "26140",
@@ -347,8 +347,8 @@
       "sido_name": "부산광역시",
       "sigungu_name": "서구",
       "full_name": "부산광역시 서구",
-      "center_lat": 35.1796,
-      "center_lng": 129.0756
+      "center_lat": 35.103128,
+      "center_lng": 129.0173
     },
     {
       "lawd_cd": "26170",
@@ -356,8 +356,8 @@
       "sido_name": "부산광역시",
       "sigungu_name": "동구",
       "full_name": "부산광역시 동구",
-      "center_lat": 35.1796,
-      "center_lng": 129.0756
+      "center_lat": 35.1281,
+      "center_lng": 129.043058
     },
     {
       "lawd_cd": "26200",
@@ -365,8 +365,8 @@
       "sido_name": "부산광역시",
       "sigungu_name": "영도구",
       "full_name": "부산광역시 영도구",
-      "center_lat": 35.1796,
-      "center_lng": 129.0756
+      "center_lat": 35.085439,
+      "center_lng": 129.055113
     },
     {
       "lawd_cd": "26230",
@@ -374,8 +374,8 @@
       "sido_name": "부산광역시",
       "sigungu_name": "부산진구",
       "full_name": "부산광역시 부산진구",
-      "center_lat": 35.1796,
-      "center_lng": 129.0756
+      "center_lat": 35.160867,
+      "center_lng": 129.045392
     },
     {
       "lawd_cd": "26260",
@@ -383,8 +383,8 @@
       "sido_name": "부산광역시",
       "sigungu_name": "동래구",
       "full_name": "부산광역시 동래구",
-      "center_lat": 35.1796,
-      "center_lng": 129.0756
+      "center_lat": 35.204753,
+      "center_lng": 129.082477
     },
     {
       "lawd_cd": "26290",
@@ -392,8 +392,8 @@
       "sido_name": "부산광역시",
       "sigungu_name": "남구",
       "full_name": "부산광역시 남구",
-      "center_lat": 35.1796,
-      "center_lng": 129.0756
+      "center_lat": 35.128557,
+      "center_lng": 129.08982
     },
     {
       "lawd_cd": "26320",
@@ -401,8 +401,8 @@
       "sido_name": "부산광역시",
       "sigungu_name": "북구",
       "full_name": "부산광역시 북구",
-      "center_lat": 35.1796,
-      "center_lng": 129.0756
+      "center_lat": 35.218428,
+      "center_lng": 129.019721
     },
     {
       "lawd_cd": "26350",
@@ -410,8 +410,8 @@
       "sido_name": "부산광역시",
       "sigungu_name": "해운대구",
       "full_name": "부산광역시 해운대구",
-      "center_lat": 35.1796,
-      "center_lng": 129.0756
+      "center_lat": 35.186387,
+      "center_lng": 129.153256
     },
     {
       "lawd_cd": "26380",
@@ -419,8 +419,8 @@
       "sido_name": "부산광역시",
       "sigungu_name": "사하구",
       "full_name": "부산광역시 사하구",
-      "center_lat": 35.1796,
-      "center_lng": 129.0756
+      "center_lat": 35.090526,
+      "center_lng": 128.982159
     },
     {
       "lawd_cd": "26410",
@@ -428,8 +428,8 @@
       "sido_name": "부산광역시",
       "sigungu_name": "금정구",
       "full_name": "부산광역시 금정구",
-      "center_lat": 35.1796,
-      "center_lng": 129.0756
+      "center_lat": 35.241934,
+      "center_lng": 129.092727
     },
     {
       "lawd_cd": "26440",
@@ -437,8 +437,8 @@
       "sido_name": "부산광역시",
       "sigungu_name": "강서구",
       "full_name": "부산광역시 강서구",
-      "center_lat": 35.1796,
-      "center_lng": 129.0756
+      "center_lat": 35.140073,
+      "center_lng": 128.901248
     },
     {
       "lawd_cd": "26470",
@@ -446,8 +446,8 @@
       "sido_name": "부산광역시",
       "sigungu_name": "연제구",
       "full_name": "부산광역시 연제구",
-      "center_lat": 35.1796,
-      "center_lng": 129.0756
+      "center_lat": 35.181656,
+      "center_lng": 129.082902
     },
     {
       "lawd_cd": "26500",
@@ -455,8 +455,8 @@
       "sido_name": "부산광역시",
       "sigungu_name": "수영구",
       "full_name": "부산광역시 수영구",
-      "center_lat": 35.1796,
-      "center_lng": 129.0756
+      "center_lat": 35.160415,
+      "center_lng": 129.112738
     },
     {
       "lawd_cd": "26530",
@@ -464,8 +464,8 @@
       "sido_name": "부산광역시",
       "sigungu_name": "사상구",
       "full_name": "부산광역시 사상구",
-      "center_lat": 35.1796,
-      "center_lng": 129.0756
+      "center_lat": 35.160747,
+      "center_lng": 128.991647
     },
     {
       "lawd_cd": "26710",
@@ -473,8 +473,8 @@
       "sido_name": "부산광역시",
       "sigungu_name": "기장군",
       "full_name": "부산광역시 기장군",
-      "center_lat": 35.1796,
-      "center_lng": 129.0756
+      "center_lat": 35.29713,
+      "center_lng": 129.199907
     },
     {
       "lawd_cd": "27110",
@@ -482,8 +482,8 @@
       "sido_name": "대구광역시",
       "sigungu_name": "중구",
       "full_name": "대구광역시 중구",
-      "center_lat": 35.8714,
-      "center_lng": 128.6014
+      "center_lat": 35.865129,
+      "center_lng": 128.59221
     },
     {
       "lawd_cd": "27140",
@@ -491,8 +491,8 @@
       "sido_name": "대구광역시",
       "sigungu_name": "동구",
       "full_name": "대구광역시 동구",
-      "center_lat": 35.8714,
-      "center_lng": 128.6014
+      "center_lat": 35.890072,
+      "center_lng": 128.659901
     },
     {
       "lawd_cd": "27170",
@@ -500,8 +500,8 @@
       "sido_name": "대구광역시",
       "sigungu_name": "서구",
       "full_name": "대구광역시 서구",
-      "center_lat": 35.8714,
-      "center_lng": 128.6014
+      "center_lat": 35.874496,
+      "center_lng": 128.561556
     },
     {
       "lawd_cd": "27200",
@@ -509,8 +509,8 @@
       "sido_name": "대구광역시",
       "sigungu_name": "남구",
       "full_name": "대구광역시 남구",
-      "center_lat": 35.8714,
-      "center_lng": 128.6014
+      "center_lat": 35.840069,
+      "center_lng": 128.582813
     },
     {
       "lawd_cd": "27230",
@@ -518,8 +518,8 @@
       "sido_name": "대구광역시",
       "sigungu_name": "북구",
       "full_name": "대구광역시 북구",
-      "center_lat": 35.8714,
-      "center_lng": 128.6014
+      "center_lat": 35.910577,
+      "center_lng": 128.584165
     },
     {
       "lawd_cd": "27260",
@@ -527,8 +527,8 @@
       "sido_name": "대구광역시",
       "sigungu_name": "수성구",
       "full_name": "대구광역시 수성구",
-      "center_lat": 35.8714,
-      "center_lng": 128.6014
+      "center_lat": 35.841936,
+      "center_lng": 128.638984
     },
     {
       "lawd_cd": "27290",
@@ -536,8 +536,8 @@
       "sido_name": "대구광역시",
       "sigungu_name": "달서구",
       "full_name": "대구광역시 달서구",
-      "center_lat": 35.8714,
-      "center_lng": 128.6014
+      "center_lat": 35.835979,
+      "center_lng": 128.534258
     },
     {
       "lawd_cd": "27710",
@@ -545,8 +545,8 @@
       "sido_name": "대구광역시",
       "sigungu_name": "달성군",
       "full_name": "대구광역시 달성군",
-      "center_lat": 35.8714,
-      "center_lng": 128.6014
+      "center_lat": 35.760876,
+      "center_lng": 128.476922
     },
     {
       "lawd_cd": "27720",
@@ -554,8 +554,8 @@
       "sido_name": "대구광역시",
       "sigungu_name": "군위군",
       "full_name": "대구광역시 군위군",
-      "center_lat": 35.8714,
-      "center_lng": 128.6014
+      "center_lat": 36.161135,
+      "center_lng": 128.653448
     },
     {
       "lawd_cd": "28125",
@@ -581,8 +581,8 @@
       "sido_name": "인천광역시",
       "sigungu_name": "미추홀구",
       "full_name": "인천광역시 미추홀구",
-      "center_lat": 37.4563,
-      "center_lng": 126.7052
+      "center_lat": 37.454483,
+      "center_lng": 126.668146
     },
     {
       "lawd_cd": "28185",
@@ -590,8 +590,8 @@
       "sido_name": "인천광역시",
       "sigungu_name": "연수구",
       "full_name": "인천광역시 연수구",
-      "center_lat": 37.4563,
-      "center_lng": 126.7052
+      "center_lat": 37.409536,
+      "center_lng": 126.661814
     },
     {
       "lawd_cd": "28200",
@@ -599,8 +599,8 @@
       "sido_name": "인천광역시",
       "sigungu_name": "남동구",
       "full_name": "인천광역시 남동구",
-      "center_lat": 37.4563,
-      "center_lng": 126.7052
+      "center_lat": 37.445663,
+      "center_lng": 126.722675
     },
     {
       "lawd_cd": "28237",
@@ -608,8 +608,8 @@
       "sido_name": "인천광역시",
       "sigungu_name": "부평구",
       "full_name": "인천광역시 부평구",
-      "center_lat": 37.4563,
-      "center_lng": 126.7052
+      "center_lat": 37.496943,
+      "center_lng": 126.720946
     },
     {
       "lawd_cd": "28245",
@@ -617,8 +617,8 @@
       "sido_name": "인천광역시",
       "sigungu_name": "계양구",
       "full_name": "인천광역시 계양구",
-      "center_lat": 37.4563,
-      "center_lng": 126.7052
+      "center_lat": 37.542832,
+      "center_lng": 126.728947
     },
     {
       "lawd_cd": "28275",
@@ -644,8 +644,8 @@
       "sido_name": "인천광역시",
       "sigungu_name": "강화군",
       "full_name": "인천광역시 강화군",
-      "center_lat": 37.4563,
-      "center_lng": 126.7052
+      "center_lat": 37.715234,
+      "center_lng": 126.403286
     },
     {
       "lawd_cd": "28720",
@@ -653,8 +653,8 @@
       "sido_name": "인천광역시",
       "sigungu_name": "옹진군",
       "full_name": "인천광역시 옹진군",
-      "center_lat": 37.4563,
-      "center_lng": 126.7052
+      "center_lat": 37.533493,
+      "center_lng": 125.760446
     },
     {
       "lawd_cd": "29110",
@@ -662,8 +662,8 @@
       "sido_name": "광주광역시",
       "sigungu_name": "동구",
       "full_name": "광주광역시 동구",
-      "center_lat": 35.1595,
-      "center_lng": 126.8526
+      "center_lat": 35.143792,
+      "center_lng": 126.932628
     },
     {
       "lawd_cd": "29140",
@@ -671,8 +671,8 @@
       "sido_name": "광주광역시",
       "sigungu_name": "서구",
       "full_name": "광주광역시 서구",
-      "center_lat": 35.1595,
-      "center_lng": 126.8526
+      "center_lat": 35.148275,
+      "center_lng": 126.869813
     },
     {
       "lawd_cd": "29155",
@@ -680,8 +680,8 @@
       "sido_name": "광주광역시",
       "sigungu_name": "남구",
       "full_name": "광주광역시 남구",
-      "center_lat": 35.1595,
-      "center_lng": 126.8526
+      "center_lat": 35.127355,
+      "center_lng": 126.898095
     },
     {
       "lawd_cd": "29170",
@@ -689,8 +689,8 @@
       "sido_name": "광주광역시",
       "sigungu_name": "북구",
       "full_name": "광주광역시 북구",
-      "center_lat": 35.1595,
-      "center_lng": 126.8526
+      "center_lat": 35.182791,
+      "center_lng": 126.905598
     },
     {
       "lawd_cd": "29200",
@@ -698,8 +698,8 @@
       "sido_name": "광주광역시",
       "sigungu_name": "광산구",
       "full_name": "광주광역시 광산구",
-      "center_lat": 35.1595,
-      "center_lng": 126.8526
+      "center_lat": 35.168035,
+      "center_lng": 126.795488
     },
     {
       "lawd_cd": "30110",
@@ -707,8 +707,8 @@
       "sido_name": "대전광역시",
       "sigungu_name": "동구",
       "full_name": "대전광역시 동구",
-      "center_lat": 36.3504,
-      "center_lng": 127.3845
+      "center_lat": 36.330916,
+      "center_lng": 127.448271
     },
     {
       "lawd_cd": "30140",
@@ -716,8 +716,8 @@
       "sido_name": "대전광역시",
       "sigungu_name": "중구",
       "full_name": "대전광역시 중구",
-      "center_lat": 36.3504,
-      "center_lng": 127.3845
+      "center_lat": 36.316847,
+      "center_lng": 127.412694
     },
     {
       "lawd_cd": "30170",
@@ -725,8 +725,8 @@
       "sido_name": "대전광역시",
       "sigungu_name": "서구",
       "full_name": "대전광역시 서구",
-      "center_lat": 36.3504,
-      "center_lng": 127.3845
+      "center_lat": 36.328519,
+      "center_lng": 127.369836
     },
     {
       "lawd_cd": "30200",
@@ -734,8 +734,8 @@
       "sido_name": "대전광역시",
       "sigungu_name": "유성구",
       "full_name": "대전광역시 유성구",
-      "center_lat": 36.3504,
-      "center_lng": 127.3845
+      "center_lat": 36.375908,
+      "center_lng": 127.335413
     },
     {
       "lawd_cd": "30230",
@@ -743,8 +743,8 @@
       "sido_name": "대전광역시",
       "sigungu_name": "대덕구",
       "full_name": "대전광역시 대덕구",
-      "center_lat": 36.3504,
-      "center_lng": 127.3845
+      "center_lat": 36.393304,
+      "center_lng": 127.430265
     },
     {
       "lawd_cd": "31110",
@@ -752,8 +752,8 @@
       "sido_name": "울산광역시",
       "sigungu_name": "중구",
       "full_name": "울산광역시 중구",
-      "center_lat": 35.5384,
-      "center_lng": 129.3114
+      "center_lat": 35.566941,
+      "center_lng": 129.322528
     },
     {
       "lawd_cd": "31140",
@@ -761,8 +761,8 @@
       "sido_name": "울산광역시",
       "sigungu_name": "남구",
       "full_name": "울산광역시 남구",
-      "center_lat": 35.5384,
-      "center_lng": 129.3114
+      "center_lat": 35.532705,
+      "center_lng": 129.312406
     },
     {
       "lawd_cd": "31170",
@@ -770,8 +770,8 @@
       "sido_name": "울산광역시",
       "sigungu_name": "동구",
       "full_name": "울산광역시 동구",
-      "center_lat": 35.5384,
-      "center_lng": 129.3114
+      "center_lat": 35.514914,
+      "center_lng": 129.422701
     },
     {
       "lawd_cd": "31200",
@@ -779,8 +779,8 @@
       "sido_name": "울산광역시",
       "sigungu_name": "북구",
       "full_name": "울산광역시 북구",
-      "center_lat": 35.5384,
-      "center_lng": 129.3114
+      "center_lat": 35.600928,
+      "center_lng": 129.37763
     },
     {
       "lawd_cd": "31710",
@@ -788,8 +788,8 @@
       "sido_name": "울산광역시",
       "sigungu_name": "울주군",
       "full_name": "울산광역시 울주군",
-      "center_lat": 35.5384,
-      "center_lng": 129.3114
+      "center_lat": 35.527413,
+      "center_lng": 129.204351
     },
     {
       "lawd_cd": "36110",
@@ -797,8 +797,8 @@
       "sido_name": "세종특별자치시",
       "sigungu_name": "세종특별자치시",
       "full_name": "세종특별자치시",
-      "center_lat": 36.4801,
-      "center_lng": 127.289
+      "center_lat": 36.533142,
+      "center_lng": 127.264289
     },
     {
       "lawd_cd": "41111",
@@ -806,8 +806,8 @@
       "sido_name": "경기도",
       "sigungu_name": "수원시 장안구",
       "full_name": "경기도 수원시 장안구",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.303326,
+      "center_lng": 127.000834
     },
     {
       "lawd_cd": "41113",
@@ -815,8 +815,8 @@
       "sido_name": "경기도",
       "sigungu_name": "수원시 권선구",
       "full_name": "경기도 수원시 권선구",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.26062,
+      "center_lng": 126.989439
     },
     {
       "lawd_cd": "41115",
@@ -824,8 +824,8 @@
       "sido_name": "경기도",
       "sigungu_name": "수원시 팔달구",
       "full_name": "경기도 수원시 팔달구",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.278424,
+      "center_lng": 127.016422
     },
     {
       "lawd_cd": "41117",
@@ -833,8 +833,8 @@
       "sido_name": "경기도",
       "sigungu_name": "수원시 영통구",
       "full_name": "경기도 수원시 영통구",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.263164,
+      "center_lng": 127.057448
     },
     {
       "lawd_cd": "41131",
@@ -842,8 +842,8 @@
       "sido_name": "경기도",
       "sigungu_name": "성남시 수정구",
       "full_name": "경기도 성남시 수정구",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.446756,
+      "center_lng": 127.132734
     },
     {
       "lawd_cd": "41133",
@@ -851,8 +851,8 @@
       "sido_name": "경기도",
       "sigungu_name": "성남시 중원구",
       "full_name": "경기도 성남시 중원구",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.439887,
+      "center_lng": 127.160687
     },
     {
       "lawd_cd": "41135",
@@ -860,8 +860,8 @@
       "sido_name": "경기도",
       "sigungu_name": "성남시 분당구",
       "full_name": "경기도 성남시 분당구",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.379018,
+      "center_lng": 127.118357
     },
     {
       "lawd_cd": "41150",
@@ -869,8 +869,8 @@
       "sido_name": "경기도",
       "sigungu_name": "의정부시",
       "full_name": "경기도 의정부시",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.735951,
+      "center_lng": 127.060221
     },
     {
       "lawd_cd": "41171",
@@ -878,8 +878,8 @@
       "sido_name": "경기도",
       "sigungu_name": "안양시 만안구",
       "full_name": "경기도 안양시 만안구",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.399073,
+      "center_lng": 126.915486
     },
     {
       "lawd_cd": "41173",
@@ -887,8 +887,8 @@
       "sido_name": "경기도",
       "sigungu_name": "안양시 동안구",
       "full_name": "경기도 안양시 동안구",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.391206,
+      "center_lng": 126.956508
     },
     {
       "lawd_cd": "41192",
@@ -896,8 +896,8 @@
       "sido_name": "경기도",
       "sigungu_name": "부천시 원미구",
       "full_name": "경기도 부천시 원미구",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.497484,
+      "center_lng": 126.777657
     },
     {
       "lawd_cd": "41194",
@@ -905,8 +905,8 @@
       "sido_name": "경기도",
       "sigungu_name": "부천시 소사구",
       "full_name": "경기도 부천시 소사구",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.475427,
+      "center_lng": 126.79308
     },
     {
       "lawd_cd": "41196",
@@ -914,8 +914,8 @@
       "sido_name": "경기도",
       "sigungu_name": "부천시 오정구",
       "full_name": "경기도 부천시 오정구",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.527768,
+      "center_lng": 126.799763
     },
     {
       "lawd_cd": "41210",
@@ -923,8 +923,8 @@
       "sido_name": "경기도",
       "sigungu_name": "광명시",
       "full_name": "경기도 광명시",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.465559,
+      "center_lng": 126.866134
     },
     {
       "lawd_cd": "41220",
@@ -932,8 +932,8 @@
       "sido_name": "경기도",
       "sigungu_name": "평택시",
       "full_name": "경기도 평택시",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.030483,
+      "center_lng": 127.045962
     },
     {
       "lawd_cd": "41250",
@@ -941,8 +941,8 @@
       "sido_name": "경기도",
       "sigungu_name": "동두천시",
       "full_name": "경기도 동두천시",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.909311,
+      "center_lng": 127.063201
     },
     {
       "lawd_cd": "41271",
@@ -950,8 +950,8 @@
       "sido_name": "경기도",
       "sigungu_name": "안산시 상록구",
       "full_name": "경기도 안산시 상록구",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.311206,
+      "center_lng": 126.862625
     },
     {
       "lawd_cd": "41273",
@@ -959,8 +959,8 @@
       "sido_name": "경기도",
       "sigungu_name": "안산시 단원구",
       "full_name": "경기도 안산시 단원구",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.32316,
+      "center_lng": 126.791222
     },
     {
       "lawd_cd": "41281",
@@ -968,8 +968,8 @@
       "sido_name": "경기도",
       "sigungu_name": "고양시 덕양구",
       "full_name": "경기도 고양시 덕양구",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.642266,
+      "center_lng": 126.858783
     },
     {
       "lawd_cd": "41285",
@@ -977,8 +977,8 @@
       "sido_name": "경기도",
       "sigungu_name": "고양시 일산동구",
       "full_name": "경기도 고양시 일산동구",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.665519,
+      "center_lng": 126.788347
     },
     {
       "lawd_cd": "41287",
@@ -986,8 +986,8 @@
       "sido_name": "경기도",
       "sigungu_name": "고양시 일산서구",
       "full_name": "경기도 고양시 일산서구",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.6839,
+      "center_lng": 126.754818
     },
     {
       "lawd_cd": "41290",
@@ -995,8 +995,8 @@
       "sido_name": "경기도",
       "sigungu_name": "과천시",
       "full_name": "경기도 과천시",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.429577,
+      "center_lng": 126.997668
     },
     {
       "lawd_cd": "41310",
@@ -1004,8 +1004,8 @@
       "sido_name": "경기도",
       "sigungu_name": "구리시",
       "full_name": "경기도 구리시",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.601426,
+      "center_lng": 127.136032
     },
     {
       "lawd_cd": "41360",
@@ -1013,8 +1013,8 @@
       "sido_name": "경기도",
       "sigungu_name": "남양주시",
       "full_name": "경기도 남양주시",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.651697,
+      "center_lng": 127.210841
     },
     {
       "lawd_cd": "41370",
@@ -1022,8 +1022,8 @@
       "sido_name": "경기도",
       "sigungu_name": "오산시",
       "full_name": "경기도 오산시",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.15623,
+      "center_lng": 127.061305
     },
     {
       "lawd_cd": "41390",
@@ -1031,8 +1031,8 @@
       "sido_name": "경기도",
       "sigungu_name": "시흥시",
       "full_name": "경기도 시흥시",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.381538,
+      "center_lng": 126.770674
     },
     {
       "lawd_cd": "41410",
@@ -1040,8 +1040,8 @@
       "sido_name": "경기도",
       "sigungu_name": "군포시",
       "full_name": "경기도 군포시",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.353652,
+      "center_lng": 126.930602
     },
     {
       "lawd_cd": "41430",
@@ -1049,8 +1049,8 @@
       "sido_name": "경기도",
       "sigungu_name": "의왕시",
       "full_name": "경기도 의왕시",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.364069,
+      "center_lng": 126.982352
     },
     {
       "lawd_cd": "41450",
@@ -1058,8 +1058,8 @@
       "sido_name": "경기도",
       "sigungu_name": "하남시",
       "full_name": "경기도 하남시",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.532277,
+      "center_lng": 127.193054
     },
     {
       "lawd_cd": "41461",
@@ -1067,8 +1067,8 @@
       "sido_name": "경기도",
       "sigungu_name": "용인시 처인구",
       "full_name": "경기도 용인시 처인구",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.220602,
+      "center_lng": 127.232406
     },
     {
       "lawd_cd": "41463",
@@ -1076,8 +1076,8 @@
       "sido_name": "경기도",
       "sigungu_name": "용인시 기흥구",
       "full_name": "경기도 용인시 기흥구",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.271315,
+      "center_lng": 127.121624
     },
     {
       "lawd_cd": "41465",
@@ -1085,8 +1085,8 @@
       "sido_name": "경기도",
       "sigungu_name": "용인시 수지구",
       "full_name": "경기도 용인시 수지구",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.323516,
+      "center_lng": 127.086609
     },
     {
       "lawd_cd": "41480",
@@ -1094,8 +1094,8 @@
       "sido_name": "경기도",
       "sigungu_name": "파주시",
       "full_name": "경기도 파주시",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.791132,
+      "center_lng": 126.784733
     },
     {
       "lawd_cd": "41500",
@@ -1103,8 +1103,8 @@
       "sido_name": "경기도",
       "sigungu_name": "이천시",
       "full_name": "경기도 이천시",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.231025,
+      "center_lng": 127.469707
     },
     {
       "lawd_cd": "41550",
@@ -1112,8 +1112,8 @@
       "sido_name": "경기도",
       "sigungu_name": "안성시",
       "full_name": "경기도 안성시",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.031068,
+      "center_lng": 127.283722
     },
     {
       "lawd_cd": "41570",
@@ -1121,8 +1121,8 @@
       "sido_name": "경기도",
       "sigungu_name": "김포시",
       "full_name": "경기도 김포시",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.651952,
+      "center_lng": 126.658569
     },
     {
       "lawd_cd": "41590",
@@ -1130,8 +1130,8 @@
       "sido_name": "경기도",
       "sigungu_name": "화성시",
       "full_name": "경기도 화성시",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.189134,
+      "center_lng": 126.965643
     },
     {
       "lawd_cd": "41610",
@@ -1139,8 +1139,8 @@
       "sido_name": "경기도",
       "sigungu_name": "광주시",
       "full_name": "경기도 광주시",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.39742,
+      "center_lng": 127.2607
     },
     {
       "lawd_cd": "41630",
@@ -1148,8 +1148,8 @@
       "sido_name": "경기도",
       "sigungu_name": "양주시",
       "full_name": "경기도 양주시",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.820142,
+      "center_lng": 127.034453
     },
     {
       "lawd_cd": "41650",
@@ -1157,8 +1157,8 @@
       "sido_name": "경기도",
       "sigungu_name": "포천시",
       "full_name": "경기도 포천시",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.939778,
+      "center_lng": 127.234208
     },
     {
       "lawd_cd": "41670",
@@ -1166,8 +1166,8 @@
       "sido_name": "경기도",
       "sigungu_name": "여주시",
       "full_name": "경기도 여주시",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.309483,
+      "center_lng": 127.605905
     },
     {
       "lawd_cd": "41800",
@@ -1175,8 +1175,8 @@
       "sido_name": "경기도",
       "sigungu_name": "연천군",
       "full_name": "경기도 연천군",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 38.071768,
+      "center_lng": 127.012656
     },
     {
       "lawd_cd": "41820",
@@ -1184,8 +1184,8 @@
       "sido_name": "경기도",
       "sigungu_name": "가평군",
       "full_name": "경기도 가평군",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.803138,
+      "center_lng": 127.441302
     },
     {
       "lawd_cd": "41830",
@@ -1193,8 +1193,8 @@
       "sido_name": "경기도",
       "sigungu_name": "양평군",
       "full_name": "경기도 양평군",
-      "center_lat": 37.2752,
-      "center_lng": 127.0095
+      "center_lat": 37.50578,
+      "center_lng": 127.549941
     },
     {
       "lawd_cd": "51110",
@@ -1202,8 +1202,8 @@
       "sido_name": "강원특별자치도",
       "sigungu_name": "춘천시",
       "full_name": "강원특별자치도 춘천시",
-      "center_lat": 37.8854,
-      "center_lng": 127.7298
+      "center_lat": 37.871363,
+      "center_lng": 127.731791
     },
     {
       "lawd_cd": "51130",
@@ -1211,8 +1211,8 @@
       "sido_name": "강원특별자치도",
       "sigungu_name": "원주시",
       "full_name": "강원특별자치도 원주시",
-      "center_lat": 37.8854,
-      "center_lng": 127.7298
+      "center_lat": 37.330952,
+      "center_lng": 127.940149
     },
     {
       "lawd_cd": "51150",
@@ -1220,8 +1220,8 @@
       "sido_name": "강원특별자치도",
       "sigungu_name": "강릉시",
       "full_name": "강원특별자치도 강릉시",
-      "center_lat": 37.8854,
-      "center_lng": 127.7298
+      "center_lat": 37.74959,
+      "center_lng": 128.877539
     },
     {
       "lawd_cd": "51170",
@@ -1229,8 +1229,8 @@
       "sido_name": "강원특별자치도",
       "sigungu_name": "동해시",
       "full_name": "강원특별자치도 동해시",
-      "center_lat": 37.8854,
-      "center_lng": 127.7298
+      "center_lat": 37.522282,
+      "center_lng": 129.089855
     },
     {
       "lawd_cd": "51190",
@@ -1238,8 +1238,8 @@
       "sido_name": "강원특별자치도",
       "sigungu_name": "태백시",
       "full_name": "강원특별자치도 태백시",
-      "center_lat": 37.8854,
-      "center_lng": 127.7298
+      "center_lat": 37.147484,
+      "center_lng": 128.998429
     },
     {
       "lawd_cd": "51210",
@@ -1247,8 +1247,8 @@
       "sido_name": "강원특별자치도",
       "sigungu_name": "속초시",
       "full_name": "강원특별자치도 속초시",
-      "center_lat": 37.8854,
-      "center_lng": 127.7298
+      "center_lat": 38.196425,
+      "center_lng": 128.57374
     },
     {
       "lawd_cd": "51230",
@@ -1256,8 +1256,8 @@
       "sido_name": "강원특별자치도",
       "sigungu_name": "삼척시",
       "full_name": "강원특별자치도 삼척시",
-      "center_lat": 37.8854,
-      "center_lng": 127.7298
+      "center_lat": 37.330212,
+      "center_lng": 129.132905
     },
     {
       "lawd_cd": "51720",
@@ -1265,8 +1265,8 @@
       "sido_name": "강원특별자치도",
       "sigungu_name": "홍천군",
       "full_name": "강원특별자치도 홍천군",
-      "center_lat": 37.8854,
-      "center_lng": 127.7298
+      "center_lat": 37.735331,
+      "center_lng": 127.984287
     },
     {
       "lawd_cd": "51730",
@@ -1274,8 +1274,8 @@
       "sido_name": "강원특별자치도",
       "sigungu_name": "횡성군",
       "full_name": "강원특별자치도 횡성군",
-      "center_lat": 37.8854,
-      "center_lng": 127.7298
+      "center_lat": 37.501057,
+      "center_lng": 128.079222
     },
     {
       "lawd_cd": "51750",
@@ -1283,8 +1283,8 @@
       "sido_name": "강원특별자치도",
       "sigungu_name": "영월군",
       "full_name": "강원특별자치도 영월군",
-      "center_lat": 37.8854,
-      "center_lng": 127.7298
+      "center_lat": 37.206954,
+      "center_lng": 128.47474
     },
     {
       "lawd_cd": "51760",
@@ -1292,8 +1292,8 @@
       "sido_name": "강원특별자치도",
       "sigungu_name": "평창군",
       "full_name": "강원특별자치도 평창군",
-      "center_lat": 37.8854,
-      "center_lng": 127.7298
+      "center_lat": 37.524972,
+      "center_lng": 128.4681
     },
     {
       "lawd_cd": "51770",
@@ -1301,8 +1301,8 @@
       "sido_name": "강원특별자치도",
       "sigungu_name": "정선군",
       "full_name": "강원특별자치도 정선군",
-      "center_lat": 37.8854,
-      "center_lng": 127.7298
+      "center_lat": 37.336607,
+      "center_lng": 128.753844
     },
     {
       "lawd_cd": "51780",
@@ -1310,8 +1310,8 @@
       "sido_name": "강원특별자치도",
       "sigungu_name": "철원군",
       "full_name": "강원특별자치도 철원군",
-      "center_lat": 37.8854,
-      "center_lng": 127.7298
+      "center_lat": 38.227172,
+      "center_lng": 127.351922
     },
     {
       "lawd_cd": "51790",
@@ -1319,8 +1319,8 @@
       "sido_name": "강원특별자치도",
       "sigungu_name": "화천군",
       "full_name": "강원특별자치도 화천군",
-      "center_lat": 37.8854,
-      "center_lng": 127.7298
+      "center_lat": 38.115182,
+      "center_lng": 127.666151
     },
     {
       "lawd_cd": "51800",
@@ -1328,8 +1328,8 @@
       "sido_name": "강원특별자치도",
       "sigungu_name": "양구군",
       "full_name": "강원특별자치도 양구군",
-      "center_lat": 37.8854,
-      "center_lng": 127.7298
+      "center_lat": 38.18307,
+      "center_lng": 128.025752
     },
     {
       "lawd_cd": "51810",
@@ -1337,8 +1337,8 @@
       "sido_name": "강원특별자치도",
       "sigungu_name": "인제군",
       "full_name": "강원특별자치도 인제군",
-      "center_lat": 37.8854,
-      "center_lng": 127.7298
+      "center_lat": 38.053587,
+      "center_lng": 128.259666
     },
     {
       "lawd_cd": "51820",
@@ -1346,8 +1346,8 @@
       "sido_name": "강원특별자치도",
       "sigungu_name": "고성군",
       "full_name": "강원특별자치도 고성군",
-      "center_lat": 37.8854,
-      "center_lng": 127.7298
+      "center_lat": 38.370697,
+      "center_lng": 128.436454
     },
     {
       "lawd_cd": "51830",
@@ -1355,8 +1355,8 @@
       "sido_name": "강원특별자치도",
       "sigungu_name": "양양군",
       "full_name": "강원특별자치도 양양군",
-      "center_lat": 37.8854,
-      "center_lng": 127.7298
+      "center_lat": 38.022682,
+      "center_lng": 128.618606
     },
     {
       "lawd_cd": "43111",
@@ -1364,8 +1364,8 @@
       "sido_name": "충청북도",
       "sigungu_name": "청주시 상당구",
       "full_name": "충청북도 청주시 상당구",
-      "center_lat": 36.6357,
-      "center_lng": 127.4917
+      "center_lat": 36.612724,
+      "center_lng": 127.532307
     },
     {
       "lawd_cd": "43112",
@@ -1373,8 +1373,8 @@
       "sido_name": "충청북도",
       "sigungu_name": "청주시 서원구",
       "full_name": "충청북도 청주시 서원구",
-      "center_lat": 36.6357,
-      "center_lng": 127.4917
+      "center_lat": 36.60484,
+      "center_lng": 127.466498
     },
     {
       "lawd_cd": "43113",
@@ -1382,8 +1382,8 @@
       "sido_name": "충청북도",
       "sigungu_name": "청주시 흥덕구",
       "full_name": "충청북도 청주시 흥덕구",
-      "center_lat": 36.6357,
-      "center_lng": 127.4917
+      "center_lat": 36.637504,
+      "center_lng": 127.414203
     },
     {
       "lawd_cd": "43114",
@@ -1391,8 +1391,8 @@
       "sido_name": "충청북도",
       "sigungu_name": "청주시 청원구",
       "full_name": "충청북도 청주시 청원구",
-      "center_lat": 36.6357,
-      "center_lng": 127.4917
+      "center_lat": 36.689781,
+      "center_lng": 127.493072
     },
     {
       "lawd_cd": "43130",
@@ -1400,8 +1400,8 @@
       "sido_name": "충청북도",
       "sigungu_name": "충주시",
       "full_name": "충청북도 충주시",
-      "center_lat": 36.6357,
-      "center_lng": 127.4917
+      "center_lat": 36.999921,
+      "center_lng": 127.904518
     },
     {
       "lawd_cd": "43150",
@@ -1409,8 +1409,8 @@
       "sido_name": "충청북도",
       "sigungu_name": "제천시",
       "full_name": "충청북도 제천시",
-      "center_lat": 36.6357,
-      "center_lng": 127.4917
+      "center_lat": 37.094036,
+      "center_lng": 128.181497
     },
     {
       "lawd_cd": "43720",
@@ -1418,8 +1418,8 @@
       "sido_name": "충청북도",
       "sigungu_name": "보은군",
       "full_name": "충청북도 보은군",
-      "center_lat": 36.6357,
-      "center_lng": 127.4917
+      "center_lat": 36.47999,
+      "center_lng": 127.724965
     },
     {
       "lawd_cd": "43730",
@@ -1427,8 +1427,8 @@
       "sido_name": "충청북도",
       "sigungu_name": "옥천군",
       "full_name": "충청북도 옥천군",
-      "center_lat": 36.6357,
-      "center_lng": 127.4917
+      "center_lat": 36.318182,
+      "center_lng": 127.646774
     },
     {
       "lawd_cd": "43740",
@@ -1436,8 +1436,8 @@
       "sido_name": "충청북도",
       "sigungu_name": "영동군",
       "full_name": "충청북도 영동군",
-      "center_lat": 36.6357,
-      "center_lng": 127.4917
+      "center_lat": 36.16338,
+      "center_lng": 127.80877
     },
     {
       "lawd_cd": "43745",
@@ -1445,8 +1445,8 @@
       "sido_name": "충청북도",
       "sigungu_name": "증평군",
       "full_name": "충청북도 증평군",
-      "center_lat": 36.6357,
-      "center_lng": 127.4917
+      "center_lat": 36.798279,
+      "center_lng": 127.604837
     },
     {
       "lawd_cd": "43750",
@@ -1454,8 +1454,8 @@
       "sido_name": "충청북도",
       "sigungu_name": "진천군",
       "full_name": "충청북도 진천군",
-      "center_lat": 36.6357,
-      "center_lng": 127.4917
+      "center_lat": 36.880609,
+      "center_lng": 127.44387
     },
     {
       "lawd_cd": "43760",
@@ -1463,8 +1463,8 @@
       "sido_name": "충청북도",
       "sigungu_name": "괴산군",
       "full_name": "충청북도 괴산군",
-      "center_lat": 36.6357,
-      "center_lng": 127.4917
+      "center_lat": 36.798235,
+      "center_lng": 127.82097
     },
     {
       "lawd_cd": "43770",
@@ -1472,8 +1472,8 @@
       "sido_name": "충청북도",
       "sigungu_name": "음성군",
       "full_name": "충청북도 음성군",
-      "center_lat": 36.6357,
-      "center_lng": 127.4917
+      "center_lat": 36.975405,
+      "center_lng": 127.603788
     },
     {
       "lawd_cd": "43800",
@@ -1481,8 +1481,8 @@
       "sido_name": "충청북도",
       "sigungu_name": "단양군",
       "full_name": "충청북도 단양군",
-      "center_lat": 36.6357,
-      "center_lng": 127.4917
+      "center_lat": 36.998487,
+      "center_lng": 128.358244
     },
     {
       "lawd_cd": "44131",
@@ -1490,8 +1490,8 @@
       "sido_name": "충청남도",
       "sigungu_name": "천안시 동남구",
       "full_name": "충청남도 천안시 동남구",
-      "center_lat": 36.6588,
-      "center_lng": 126.6728
+      "center_lat": 36.782078,
+      "center_lng": 127.195032
     },
     {
       "lawd_cd": "44133",
@@ -1499,8 +1499,8 @@
       "sido_name": "충청남도",
       "sigungu_name": "천안시 서북구",
       "full_name": "충청남도 천안시 서북구",
-      "center_lat": 36.6588,
-      "center_lng": 126.6728
+      "center_lat": 36.841472,
+      "center_lng": 127.13716
     },
     {
       "lawd_cd": "44150",
@@ -1508,8 +1508,8 @@
       "sido_name": "충청남도",
       "sigungu_name": "공주시",
       "full_name": "충청남도 공주시",
-      "center_lat": 36.6588,
-      "center_lng": 126.6728
+      "center_lat": 36.46419,
+      "center_lng": 127.097258
     },
     {
       "lawd_cd": "44180",
@@ -1517,8 +1517,8 @@
       "sido_name": "충청남도",
       "sigungu_name": "보령시",
       "full_name": "충청남도 보령시",
-      "center_lat": 36.6588,
-      "center_lng": 126.6728
+      "center_lat": 36.350648,
+      "center_lng": 126.599334
     },
     {
       "lawd_cd": "44200",
@@ -1526,8 +1526,8 @@
       "sido_name": "충청남도",
       "sigungu_name": "아산시",
       "full_name": "충청남도 아산시",
-      "center_lat": 36.6588,
-      "center_lng": 126.6728
+      "center_lat": 36.798295,
+      "center_lng": 126.985976
     },
     {
       "lawd_cd": "44210",
@@ -1535,8 +1535,8 @@
       "sido_name": "충청남도",
       "sigungu_name": "서산시",
       "full_name": "충청남도 서산시",
-      "center_lat": 36.6588,
-      "center_lng": 126.6728
+      "center_lat": 36.787101,
+      "center_lng": 126.462144
     },
     {
       "lawd_cd": "44230",
@@ -1544,8 +1544,8 @@
       "sido_name": "충청남도",
       "sigungu_name": "논산시",
       "full_name": "충청남도 논산시",
-      "center_lat": 36.6588,
-      "center_lng": 126.6728
+      "center_lat": 36.192431,
+      "center_lng": 127.126358
     },
     {
       "lawd_cd": "44250",
@@ -1553,8 +1553,8 @@
       "sido_name": "충청남도",
       "sigungu_name": "계룡시",
       "full_name": "충청남도 계룡시",
-      "center_lat": 36.6588,
-      "center_lng": 126.6728
+      "center_lat": 36.278859,
+      "center_lng": 127.241532
     },
     {
       "lawd_cd": "44270",
@@ -1562,8 +1562,8 @@
       "sido_name": "충청남도",
       "sigungu_name": "당진시",
       "full_name": "충청남도 당진시",
-      "center_lat": 36.6588,
-      "center_lng": 126.6728
+      "center_lat": 36.883464,
+      "center_lng": 126.663479
     },
     {
       "lawd_cd": "44710",
@@ -1571,8 +1571,8 @@
       "sido_name": "충청남도",
       "sigungu_name": "금산군",
       "full_name": "충청남도 금산군",
-      "center_lat": 36.6588,
-      "center_lng": 126.6728
+      "center_lat": 36.1219,
+      "center_lng": 127.484867
     },
     {
       "lawd_cd": "44760",
@@ -1580,8 +1580,8 @@
       "sido_name": "충청남도",
       "sigungu_name": "부여군",
       "full_name": "충청남도 부여군",
-      "center_lat": 36.6588,
-      "center_lng": 126.6728
+      "center_lat": 36.238315,
+      "center_lng": 126.854395
     },
     {
       "lawd_cd": "44770",
@@ -1589,8 +1589,8 @@
       "sido_name": "충청남도",
       "sigungu_name": "서천군",
       "full_name": "충청남도 서천군",
-      "center_lat": 36.6588,
-      "center_lng": 126.6728
+      "center_lat": 36.103843,
+      "center_lng": 126.709876
     },
     {
       "lawd_cd": "44790",
@@ -1598,8 +1598,8 @@
       "sido_name": "충청남도",
       "sigungu_name": "청양군",
       "full_name": "충청남도 청양군",
-      "center_lat": 36.6588,
-      "center_lng": 126.6728
+      "center_lat": 36.430295,
+      "center_lng": 126.851501
     },
     {
       "lawd_cd": "44800",
@@ -1607,8 +1607,8 @@
       "sido_name": "충청남도",
       "sigungu_name": "홍성군",
       "full_name": "충청남도 홍성군",
-      "center_lat": 36.6588,
-      "center_lng": 126.6728
+      "center_lat": 36.569381,
+      "center_lng": 126.633944
     },
     {
       "lawd_cd": "44810",
@@ -1616,8 +1616,8 @@
       "sido_name": "충청남도",
       "sigungu_name": "예산군",
       "full_name": "충청남도 예산군",
-      "center_lat": 36.6588,
-      "center_lng": 126.6728
+      "center_lat": 36.677434,
+      "center_lng": 126.779894
     },
     {
       "lawd_cd": "44825",
@@ -1625,8 +1625,8 @@
       "sido_name": "충청남도",
       "sigungu_name": "태안군",
       "full_name": "충청남도 태안군",
-      "center_lat": 36.6588,
-      "center_lng": 126.6728
+      "center_lat": 36.69742,
+      "center_lng": 126.283834
     },
     {
       "lawd_cd": "52111",
@@ -1634,8 +1634,8 @@
       "sido_name": "전북특별자치도",
       "sigungu_name": "전주시 완산구",
       "full_name": "전북특별자치도 전주시 완산구",
-      "center_lat": 35.8203,
-      "center_lng": 127.1088
+      "center_lat": 35.805718,
+      "center_lng": 127.12905
     },
     {
       "lawd_cd": "52113",
@@ -1643,8 +1643,8 @@
       "sido_name": "전북특별자치도",
       "sigungu_name": "전주시 덕진구",
       "full_name": "전북특별자치도 전주시 덕진구",
-      "center_lat": 35.8203,
-      "center_lng": 127.1088
+      "center_lat": 35.849163,
+      "center_lng": 127.126635
     },
     {
       "lawd_cd": "52130",
@@ -1652,8 +1652,8 @@
       "sido_name": "전북특별자치도",
       "sigungu_name": "군산시",
       "full_name": "전북특별자치도 군산시",
-      "center_lat": 35.8203,
-      "center_lng": 127.1088
+      "center_lat": 35.962514,
+      "center_lng": 126.724851
     },
     {
       "lawd_cd": "52140",
@@ -1661,8 +1661,8 @@
       "sido_name": "전북특별자치도",
       "sigungu_name": "익산시",
       "full_name": "전북특별자치도 익산시",
-      "center_lat": 35.8203,
-      "center_lng": 127.1088
+      "center_lat": 35.996393,
+      "center_lng": 126.974133
     },
     {
       "lawd_cd": "52180",
@@ -1670,8 +1670,8 @@
       "sido_name": "전북특별자치도",
       "sigungu_name": "정읍시",
       "full_name": "전북특별자치도 정읍시",
-      "center_lat": 35.8203,
-      "center_lng": 127.1088
+      "center_lat": 35.601013,
+      "center_lng": 126.879253
     },
     {
       "lawd_cd": "52190",
@@ -1679,8 +1679,8 @@
       "sido_name": "전북특별자치도",
       "sigungu_name": "남원시",
       "full_name": "전북특별자치도 남원시",
-      "center_lat": 35.8203,
-      "center_lng": 127.1088
+      "center_lat": 35.422713,
+      "center_lng": 127.407913
     },
     {
       "lawd_cd": "52210",
@@ -1688,8 +1688,8 @@
       "sido_name": "전북특별자치도",
       "sigungu_name": "김제시",
       "full_name": "전북특별자치도 김제시",
-      "center_lat": 35.8203,
-      "center_lng": 127.1088
+      "center_lat": 35.814913,
+      "center_lng": 126.891297
     },
     {
       "lawd_cd": "52710",
@@ -1697,8 +1697,8 @@
       "sido_name": "전북특별자치도",
       "sigungu_name": "완주군",
       "full_name": "전북특별자치도 완주군",
-      "center_lat": 35.8203,
-      "center_lng": 127.1088
+      "center_lat": 35.922009,
+      "center_lng": 127.193217
     },
     {
       "lawd_cd": "52720",
@@ -1706,8 +1706,8 @@
       "sido_name": "전북특별자치도",
       "sigungu_name": "진안군",
       "full_name": "전북특별자치도 진안군",
-      "center_lat": 35.8203,
-      "center_lng": 127.1088
+      "center_lat": 35.832175,
+      "center_lng": 127.442905
     },
     {
       "lawd_cd": "52730",
@@ -1715,8 +1715,8 @@
       "sido_name": "전북특별자치도",
       "sigungu_name": "무주군",
       "full_name": "전북특별자치도 무주군",
-      "center_lat": 35.8203,
-      "center_lng": 127.1088
+      "center_lat": 35.942841,
+      "center_lng": 127.696596
     },
     {
       "lawd_cd": "52740",
@@ -1724,8 +1724,8 @@
       "sido_name": "전북특별자치도",
       "sigungu_name": "장수군",
       "full_name": "전북특별자치도 장수군",
-      "center_lat": 35.8203,
-      "center_lng": 127.1088
+      "center_lat": 35.668351,
+      "center_lng": 127.544976
     },
     {
       "lawd_cd": "52750",
@@ -1733,8 +1733,8 @@
       "sido_name": "전북특별자치도",
       "sigungu_name": "임실군",
       "full_name": "전북특별자치도 임실군",
-      "center_lat": 35.8203,
-      "center_lng": 127.1088
+      "center_lat": 35.592607,
+      "center_lng": 127.246213
     },
     {
       "lawd_cd": "52770",
@@ -1742,8 +1742,8 @@
       "sido_name": "전북특별자치도",
       "sigungu_name": "순창군",
       "full_name": "전북특별자치도 순창군",
-      "center_lat": 35.8203,
-      "center_lng": 127.1088
+      "center_lat": 35.409309,
+      "center_lng": 127.114736
     },
     {
       "lawd_cd": "52790",
@@ -1751,8 +1751,8 @@
       "sido_name": "전북특별자치도",
       "sigungu_name": "고창군",
       "full_name": "전북특별자치도 고창군",
-      "center_lat": 35.8203,
-      "center_lng": 127.1088
+      "center_lat": 35.447598,
+      "center_lng": 126.620158
     },
     {
       "lawd_cd": "52800",
@@ -1760,8 +1760,8 @@
       "sido_name": "전북특별자치도",
       "sigungu_name": "부안군",
       "full_name": "전북특별자치도 부안군",
-      "center_lat": 35.8203,
-      "center_lng": 127.1088
+      "center_lat": 35.671963,
+      "center_lng": 126.644354
     },
     {
       "lawd_cd": "46110",
@@ -1769,8 +1769,8 @@
       "sido_name": "전라남도",
       "sigungu_name": "목포시",
       "full_name": "전라남도 목포시",
-      "center_lat": 34.8161,
-      "center_lng": 126.4629
+      "center_lat": 34.802827,
+      "center_lng": 126.399715
     },
     {
       "lawd_cd": "46130",
@@ -1778,8 +1778,8 @@
       "sido_name": "전라남도",
       "sigungu_name": "여수시",
       "full_name": "전라남도 여수시",
-      "center_lat": 34.8161,
-      "center_lng": 126.4629
+      "center_lat": 34.716884,
+      "center_lng": 127.684966
     },
     {
       "lawd_cd": "46150",
@@ -1787,8 +1787,8 @@
       "sido_name": "전라남도",
       "sigungu_name": "순천시",
       "full_name": "전라남도 순천시",
-      "center_lat": 34.8161,
-      "center_lng": 126.4629
+      "center_lat": 34.967616,
+      "center_lng": 127.441861
     },
     {
       "lawd_cd": "46170",
@@ -1796,8 +1796,8 @@
       "sido_name": "전라남도",
       "sigungu_name": "나주시",
       "full_name": "전라남도 나주시",
-      "center_lat": 34.8161,
-      "center_lng": 126.4629
+      "center_lat": 34.993837,
+      "center_lng": 126.717299
     },
     {
       "lawd_cd": "46230",
@@ -1805,8 +1805,8 @@
       "sido_name": "전라남도",
       "sigungu_name": "광양시",
       "full_name": "전라남도 광양시",
-      "center_lat": 34.8161,
-      "center_lng": 126.4629
+      "center_lat": 34.995419,
+      "center_lng": 127.67956
     },
     {
       "lawd_cd": "46710",
@@ -1814,8 +1814,8 @@
       "sido_name": "전라남도",
       "sigungu_name": "담양군",
       "full_name": "전라남도 담양군",
-      "center_lat": 34.8161,
-      "center_lng": 126.4629
+      "center_lat": 35.284641,
+      "center_lng": 126.986592
     },
     {
       "lawd_cd": "46720",
@@ -1823,8 +1823,8 @@
       "sido_name": "전라남도",
       "sigungu_name": "곡성군",
       "full_name": "전라남도 곡성군",
-      "center_lat": 34.8161,
-      "center_lng": 126.4629
+      "center_lat": 35.230071,
+      "center_lng": 127.245347
     },
     {
       "lawd_cd": "46730",
@@ -1832,8 +1832,8 @@
       "sido_name": "전라남도",
       "sigungu_name": "구례군",
       "full_name": "전라남도 구례군",
-      "center_lat": 34.8161,
-      "center_lng": 126.4629
+      "center_lat": 35.229844,
+      "center_lng": 127.486495
     },
     {
       "lawd_cd": "46770",
@@ -1841,8 +1841,8 @@
       "sido_name": "전라남도",
       "sigungu_name": "고흥군",
       "full_name": "전라남도 고흥군",
-      "center_lat": 34.8161,
-      "center_lng": 126.4629
+      "center_lat": 34.593329,
+      "center_lng": 127.333044
     },
     {
       "lawd_cd": "46780",
@@ -1850,8 +1850,8 @@
       "sido_name": "전라남도",
       "sigungu_name": "보성군",
       "full_name": "전라남도 보성군",
-      "center_lat": 34.8161,
-      "center_lng": 126.4629
+      "center_lat": 34.809643,
+      "center_lng": 127.146045
     },
     {
       "lawd_cd": "46790",
@@ -1859,8 +1859,8 @@
       "sido_name": "전라남도",
       "sigungu_name": "화순군",
       "full_name": "전라남도 화순군",
-      "center_lat": 34.8161,
-      "center_lng": 126.4629
+      "center_lat": 35.005924,
+      "center_lng": 127.013331
     },
     {
       "lawd_cd": "46800",
@@ -1868,8 +1868,8 @@
       "sido_name": "전라남도",
       "sigungu_name": "장흥군",
       "full_name": "전라남도 장흥군",
-      "center_lat": 34.8161,
-      "center_lng": 126.4629
+      "center_lat": 34.654817,
+      "center_lng": 126.929625
     },
     {
       "lawd_cd": "46810",
@@ -1877,8 +1877,8 @@
       "sido_name": "전라남도",
       "sigungu_name": "강진군",
       "full_name": "전라남도 강진군",
-      "center_lat": 34.8161,
-      "center_lng": 126.4629
+      "center_lat": 34.617002,
+      "center_lng": 126.779192
     },
     {
       "lawd_cd": "46820",
@@ -1886,8 +1886,8 @@
       "sido_name": "전라남도",
       "sigungu_name": "해남군",
       "full_name": "전라남도 해남군",
-      "center_lat": 34.8161,
-      "center_lng": 126.4629
+      "center_lat": 34.538916,
+      "center_lng": 126.524989
     },
     {
       "lawd_cd": "46830",
@@ -1895,8 +1895,8 @@
       "sido_name": "전라남도",
       "sigungu_name": "영암군",
       "full_name": "전라남도 영암군",
-      "center_lat": 34.8161,
-      "center_lng": 126.4629
+      "center_lat": 34.801243,
+      "center_lng": 126.634217
     },
     {
       "lawd_cd": "46840",
@@ -1904,8 +1904,8 @@
       "sido_name": "전라남도",
       "sigungu_name": "무안군",
       "full_name": "전라남도 무안군",
-      "center_lat": 34.8161,
-      "center_lng": 126.4629
+      "center_lat": 34.958358,
+      "center_lng": 126.419025
     },
     {
       "lawd_cd": "46860",
@@ -1913,8 +1913,8 @@
       "sido_name": "전라남도",
       "sigungu_name": "함평군",
       "full_name": "전라남도 함평군",
-      "center_lat": 34.8161,
-      "center_lng": 126.4629
+      "center_lat": 35.112129,
+      "center_lng": 126.533879
     },
     {
       "lawd_cd": "46870",
@@ -1922,8 +1922,8 @@
       "sido_name": "전라남도",
       "sigungu_name": "영광군",
       "full_name": "전라남도 영광군",
-      "center_lat": 34.8161,
-      "center_lng": 126.4629
+      "center_lat": 35.288414,
+      "center_lng": 126.435082
     },
     {
       "lawd_cd": "46880",
@@ -1931,8 +1931,8 @@
       "sido_name": "전라남도",
       "sigungu_name": "장성군",
       "full_name": "전라남도 장성군",
-      "center_lat": 34.8161,
-      "center_lng": 126.4629
+      "center_lat": 35.318914,
+      "center_lng": 126.765522
     },
     {
       "lawd_cd": "46890",
@@ -1940,8 +1940,8 @@
       "sido_name": "전라남도",
       "sigungu_name": "완도군",
       "full_name": "전라남도 완도군",
-      "center_lat": 34.8161,
-      "center_lng": 126.4629
+      "center_lat": 34.302066,
+      "center_lng": 126.808265
     },
     {
       "lawd_cd": "46900",
@@ -1949,8 +1949,8 @@
       "sido_name": "전라남도",
       "sigungu_name": "진도군",
       "full_name": "전라남도 진도군",
-      "center_lat": 34.8161,
-      "center_lng": 126.4629
+      "center_lat": 34.429024,
+      "center_lng": 126.221381
     },
     {
       "lawd_cd": "46910",
@@ -1958,8 +1958,8 @@
       "sido_name": "전라남도",
       "sigungu_name": "신안군",
       "full_name": "전라남도 신안군",
-      "center_lat": 34.8161,
-      "center_lng": 126.4629
+      "center_lat": 34.799771,
+      "center_lng": 126.049428
     },
     {
       "lawd_cd": "47111",
@@ -1967,8 +1967,8 @@
       "sido_name": "경상북도",
       "sigungu_name": "포항시 남구",
       "full_name": "경상북도 포항시 남구",
-      "center_lat": 36.576,
-      "center_lng": 128.5056
+      "center_lat": 35.992516,
+      "center_lng": 129.405998
     },
     {
       "lawd_cd": "47113",
@@ -1976,8 +1976,8 @@
       "sido_name": "경상북도",
       "sigungu_name": "포항시 북구",
       "full_name": "경상북도 포항시 북구",
-      "center_lat": 36.576,
-      "center_lng": 128.5056
+      "center_lat": 36.106298,
+      "center_lng": 129.313888
     },
     {
       "lawd_cd": "47130",
@@ -1985,8 +1985,8 @@
       "sido_name": "경상북도",
       "sigungu_name": "경주시",
       "full_name": "경상북도 경주시",
-      "center_lat": 36.576,
-      "center_lng": 128.5056
+      "center_lat": 35.837993,
+      "center_lng": 129.236416
     },
     {
       "lawd_cd": "47150",
@@ -1994,8 +1994,8 @@
       "sido_name": "경상북도",
       "sigungu_name": "김천시",
       "full_name": "경상북도 김천시",
-      "center_lat": 36.576,
-      "center_lng": 128.5056
+      "center_lat": 36.086684,
+      "center_lng": 128.105549
     },
     {
       "lawd_cd": "47170",
@@ -2003,8 +2003,8 @@
       "sido_name": "경상북도",
       "sigungu_name": "안동시",
       "full_name": "경상북도 안동시",
-      "center_lat": 36.576,
-      "center_lng": 128.5056
+      "center_lat": 36.580461,
+      "center_lng": 128.738691
     },
     {
       "lawd_cd": "47190",
@@ -2012,8 +2012,8 @@
       "sido_name": "경상북도",
       "sigungu_name": "구미시",
       "full_name": "경상북도 구미시",
-      "center_lat": 36.576,
-      "center_lng": 128.5056
+      "center_lat": 36.151741,
+      "center_lng": 128.358935
     },
     {
       "lawd_cd": "47210",
@@ -2021,8 +2021,8 @@
       "sido_name": "경상북도",
       "sigungu_name": "영주시",
       "full_name": "경상북도 영주시",
-      "center_lat": 36.576,
-      "center_lng": 128.5056
+      "center_lat": 36.837794,
+      "center_lng": 128.607706
     },
     {
       "lawd_cd": "47230",
@@ -2030,8 +2030,8 @@
       "sido_name": "경상북도",
       "sigungu_name": "영천시",
       "full_name": "경상북도 영천시",
-      "center_lat": 36.576,
-      "center_lng": 128.5056
+      "center_lat": 36.000748,
+      "center_lng": 128.934221
     },
     {
       "lawd_cd": "47250",
@@ -2039,8 +2039,8 @@
       "sido_name": "경상북도",
       "sigungu_name": "상주시",
       "full_name": "경상북도 상주시",
-      "center_lat": 36.576,
-      "center_lng": 128.5056
+      "center_lat": 36.430508,
+      "center_lng": 128.097067
     },
     {
       "lawd_cd": "47280",
@@ -2048,8 +2048,8 @@
       "sido_name": "경상북도",
       "sigungu_name": "문경시",
       "full_name": "경상북도 문경시",
-      "center_lat": 36.576,
-      "center_lng": 128.5056
+      "center_lat": 36.644385,
+      "center_lng": 128.177711
     },
     {
       "lawd_cd": "47290",
@@ -2057,8 +2057,8 @@
       "sido_name": "경상북도",
       "sigungu_name": "경산시",
       "full_name": "경상북도 경산시",
-      "center_lat": 36.576,
-      "center_lng": 128.5056
+      "center_lat": 35.83193,
+      "center_lng": 128.778659
     },
     {
       "lawd_cd": "47730",
@@ -2066,8 +2066,8 @@
       "sido_name": "경상북도",
       "sigungu_name": "의성군",
       "full_name": "경상북도 의성군",
-      "center_lat": 36.576,
-      "center_lng": 128.5056
+      "center_lat": 36.358461,
+      "center_lng": 128.597013
     },
     {
       "lawd_cd": "47750",
@@ -2075,8 +2075,8 @@
       "sido_name": "경상북도",
       "sigungu_name": "청송군",
       "full_name": "경상북도 청송군",
-      "center_lat": 36.576,
-      "center_lng": 128.5056
+      "center_lat": 36.357434,
+      "center_lng": 129.056462
     },
     {
       "lawd_cd": "47760",
@@ -2084,8 +2084,8 @@
       "sido_name": "경상북도",
       "sigungu_name": "영양군",
       "full_name": "경상북도 영양군",
-      "center_lat": 36.576,
-      "center_lng": 128.5056
+      "center_lat": 36.674062,
+      "center_lng": 129.133147
     },
     {
       "lawd_cd": "47770",
@@ -2093,8 +2093,8 @@
       "sido_name": "경상북도",
       "sigungu_name": "영덕군",
       "full_name": "경상북도 영덕군",
-      "center_lat": 36.576,
-      "center_lng": 128.5056
+      "center_lat": 36.467182,
+      "center_lng": 129.335865
     },
     {
       "lawd_cd": "47820",
@@ -2102,8 +2102,8 @@
       "sido_name": "경상북도",
       "sigungu_name": "청도군",
       "full_name": "경상북도 청도군",
-      "center_lat": 36.576,
-      "center_lng": 128.5056
+      "center_lat": 35.671971,
+      "center_lng": 128.739522
     },
     {
       "lawd_cd": "47830",
@@ -2111,8 +2111,8 @@
       "sido_name": "경상북도",
       "sigungu_name": "고령군",
       "full_name": "경상북도 고령군",
-      "center_lat": 36.576,
-      "center_lng": 128.5056
+      "center_lat": 35.738925,
+      "center_lng": 128.308313
     },
     {
       "lawd_cd": "47840",
@@ -2120,8 +2120,8 @@
       "sido_name": "경상북도",
       "sigungu_name": "성주군",
       "full_name": "경상북도 성주군",
-      "center_lat": 36.576,
-      "center_lng": 128.5056
+      "center_lat": 35.914387,
+      "center_lng": 128.237351
     },
     {
       "lawd_cd": "47850",
@@ -2129,8 +2129,8 @@
       "sido_name": "경상북도",
       "sigungu_name": "칠곡군",
       "full_name": "경상북도 칠곡군",
-      "center_lat": 36.576,
-      "center_lng": 128.5056
+      "center_lat": 36.015844,
+      "center_lng": 128.438538
     },
     {
       "lawd_cd": "47900",
@@ -2138,8 +2138,8 @@
       "sido_name": "경상북도",
       "sigungu_name": "예천군",
       "full_name": "경상북도 예천군",
-      "center_lat": 36.576,
-      "center_lng": 128.5056
+      "center_lat": 36.656792,
+      "center_lng": 128.414624
     },
     {
       "lawd_cd": "47920",
@@ -2147,8 +2147,8 @@
       "sido_name": "경상북도",
       "sigungu_name": "봉화군",
       "full_name": "경상북도 봉화군",
-      "center_lat": 36.576,
-      "center_lng": 128.5056
+      "center_lat": 36.915472,
+      "center_lng": 128.877414
     },
     {
       "lawd_cd": "47930",
@@ -2156,8 +2156,8 @@
       "sido_name": "경상북도",
       "sigungu_name": "울진군",
       "full_name": "경상북도 울진군",
-      "center_lat": 36.576,
-      "center_lng": 128.5056
+      "center_lat": 36.879423,
+      "center_lng": 129.358546
     },
     {
       "lawd_cd": "47940",
@@ -2165,8 +2165,8 @@
       "sido_name": "경상북도",
       "sigungu_name": "울릉군",
       "full_name": "경상북도 울릉군",
-      "center_lat": 36.576,
-      "center_lng": 128.5056
+      "center_lat": 37.50109,
+      "center_lng": 130.865756
     },
     {
       "lawd_cd": "48121",
@@ -2174,8 +2174,8 @@
       "sido_name": "경상남도",
       "sigungu_name": "창원시 의창구",
       "full_name": "경상남도 창원시 의창구",
-      "center_lat": 35.2383,
-      "center_lng": 128.6924
+      "center_lat": 35.284228,
+      "center_lng": 128.649481
     },
     {
       "lawd_cd": "48123",
@@ -2183,8 +2183,8 @@
       "sido_name": "경상남도",
       "sigungu_name": "창원시 성산구",
       "full_name": "경상남도 창원시 성산구",
-      "center_lat": 35.2383,
-      "center_lng": 128.6924
+      "center_lat": 35.212828,
+      "center_lng": 128.682951
     },
     {
       "lawd_cd": "48125",
@@ -2192,8 +2192,8 @@
       "sido_name": "경상남도",
       "sigungu_name": "창원시 마산합포구",
       "full_name": "경상남도 창원시 마산합포구",
-      "center_lat": 35.2383,
-      "center_lng": 128.6924
+      "center_lat": 35.175809,
+      "center_lng": 128.543035
     },
     {
       "lawd_cd": "48127",
@@ -2201,8 +2201,8 @@
       "sido_name": "경상남도",
       "sigungu_name": "창원시 마산회원구",
       "full_name": "경상남도 창원시 마산회원구",
-      "center_lat": 35.2383,
-      "center_lng": 128.6924
+      "center_lat": 35.235332,
+      "center_lng": 128.57493
     },
     {
       "lawd_cd": "48129",
@@ -2210,8 +2210,8 @@
       "sido_name": "경상남도",
       "sigungu_name": "창원시 진해구",
       "full_name": "경상남도 창원시 진해구",
-      "center_lat": 35.2383,
-      "center_lng": 128.6924
+      "center_lat": 35.142722,
+      "center_lng": 128.710083
     },
     {
       "lawd_cd": "48170",
@@ -2219,8 +2219,8 @@
       "sido_name": "경상남도",
       "sigungu_name": "진주시",
       "full_name": "경상남도 진주시",
-      "center_lat": 35.2383,
-      "center_lng": 128.6924
+      "center_lat": 35.192045,
+      "center_lng": 128.121625
     },
     {
       "lawd_cd": "48220",
@@ -2228,8 +2228,8 @@
       "sido_name": "경상남도",
       "sigungu_name": "통영시",
       "full_name": "경상남도 통영시",
-      "center_lat": 35.2383,
-      "center_lng": 128.6924
+      "center_lat": 34.833914,
+      "center_lng": 128.392331
     },
     {
       "lawd_cd": "48240",
@@ -2237,8 +2237,8 @@
       "sido_name": "경상남도",
       "sigungu_name": "사천시",
       "full_name": "경상남도 사천시",
-      "center_lat": 35.2383,
-      "center_lng": 128.6924
+      "center_lat": 35.013339,
+      "center_lng": 128.061192
     },
     {
       "lawd_cd": "48250",
@@ -2246,8 +2246,8 @@
       "sido_name": "경상남도",
       "sigungu_name": "김해시",
       "full_name": "경상남도 김해시",
-      "center_lat": 35.2383,
-      "center_lng": 128.6924
+      "center_lat": 35.246917,
+      "center_lng": 128.85558
     },
     {
       "lawd_cd": "48270",
@@ -2255,8 +2255,8 @@
       "sido_name": "경상남도",
       "sigungu_name": "밀양시",
       "full_name": "경상남도 밀양시",
-      "center_lat": 35.2383,
-      "center_lng": 128.6924
+      "center_lat": 35.489423,
+      "center_lng": 128.768725
     },
     {
       "lawd_cd": "48310",
@@ -2264,8 +2264,8 @@
       "sido_name": "경상남도",
       "sigungu_name": "거제시",
       "full_name": "경상남도 거제시",
-      "center_lat": 35.2383,
-      "center_lng": 128.6924
+      "center_lat": 34.875633,
+      "center_lng": 128.643291
     },
     {
       "lawd_cd": "48330",
@@ -2273,8 +2273,8 @@
       "sido_name": "경상남도",
       "sigungu_name": "양산시",
       "full_name": "경상남도 양산시",
-      "center_lat": 35.2383,
-      "center_lng": 128.6924
+      "center_lat": 35.381836,
+      "center_lng": 129.075151
     },
     {
       "lawd_cd": "48720",
@@ -2282,8 +2282,8 @@
       "sido_name": "경상남도",
       "sigungu_name": "의령군",
       "full_name": "경상남도 의령군",
-      "center_lat": 35.2383,
-      "center_lng": 128.6924
+      "center_lat": 35.390852,
+      "center_lng": 128.27416
     },
     {
       "lawd_cd": "48730",
@@ -2291,8 +2291,8 @@
       "sido_name": "경상남도",
       "sigungu_name": "함안군",
       "full_name": "경상남도 함안군",
-      "center_lat": 35.2383,
-      "center_lng": 128.6924
+      "center_lat": 35.29026,
+      "center_lng": 128.442699
     },
     {
       "lawd_cd": "48740",
@@ -2300,8 +2300,8 @@
       "sido_name": "경상남도",
       "sigungu_name": "창녕군",
       "full_name": "경상남도 창녕군",
-      "center_lat": 35.2383,
-      "center_lng": 128.6924
+      "center_lat": 35.499155,
+      "center_lng": 128.496272
     },
     {
       "lawd_cd": "48820",
@@ -2309,8 +2309,8 @@
       "sido_name": "경상남도",
       "sigungu_name": "고성군",
       "full_name": "경상남도 고성군",
-      "center_lat": 35.2383,
-      "center_lng": 128.6924
+      "center_lat": 35.022028,
+      "center_lng": 128.289523
     },
     {
       "lawd_cd": "48840",
@@ -2318,8 +2318,8 @@
       "sido_name": "경상남도",
       "sigungu_name": "남해군",
       "full_name": "경상남도 남해군",
-      "center_lat": 35.2383,
-      "center_lng": 128.6924
+      "center_lat": 34.814629,
+      "center_lng": 127.940043
     },
     {
       "lawd_cd": "48850",
@@ -2327,8 +2327,8 @@
       "sido_name": "경상남도",
       "sigungu_name": "하동군",
       "full_name": "경상남도 하동군",
-      "center_lat": 35.2383,
-      "center_lng": 128.6924
+      "center_lat": 35.100115,
+      "center_lng": 127.799608
     },
     {
       "lawd_cd": "48860",
@@ -2336,8 +2336,8 @@
       "sido_name": "경상남도",
       "sigungu_name": "산청군",
       "full_name": "경상남도 산청군",
-      "center_lat": 35.2383,
-      "center_lng": 128.6924
+      "center_lat": 35.393128,
+      "center_lng": 127.905537
     },
     {
       "lawd_cd": "48870",
@@ -2345,8 +2345,8 @@
       "sido_name": "경상남도",
       "sigungu_name": "함양군",
       "full_name": "경상남도 함양군",
-      "center_lat": 35.2383,
-      "center_lng": 128.6924
+      "center_lat": 35.550392,
+      "center_lng": 127.72864
     },
     {
       "lawd_cd": "48880",
@@ -2354,8 +2354,8 @@
       "sido_name": "경상남도",
       "sigungu_name": "거창군",
       "full_name": "경상남도 거창군",
-      "center_lat": 35.2383,
-      "center_lng": 128.6924
+      "center_lat": 35.7271,
+      "center_lng": 127.907146
     },
     {
       "lawd_cd": "48890",
@@ -2363,8 +2363,8 @@
       "sido_name": "경상남도",
       "sigungu_name": "합천군",
       "full_name": "경상남도 합천군",
-      "center_lat": 35.2383,
-      "center_lng": 128.6924
+      "center_lat": 35.571967,
+      "center_lng": 128.165958
     },
     {
       "lawd_cd": "50110",
@@ -2372,8 +2372,8 @@
       "sido_name": "제주특별자치도",
       "sigungu_name": "제주시",
       "full_name": "제주특별자치도 제주시",
-      "center_lat": 33.4996,
-      "center_lng": 126.5312
+      "center_lat": 33.493893,
+      "center_lng": 126.522271
     },
     {
       "lawd_cd": "50130",
@@ -2381,8 +2381,8 @@
       "sido_name": "제주특별자치도",
       "sigungu_name": "서귀포시",
       "full_name": "제주특별자치도 서귀포시",
-      "center_lat": 33.4996,
-      "center_lng": 126.5312
+      "center_lat": 33.292482,
+      "center_lng": 126.549624
     }
   ]
 }

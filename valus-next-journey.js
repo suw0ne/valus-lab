@@ -319,6 +319,14 @@
         { stepId: 'portfolio', title: '🏢 2026 상가·오피스텔 수익률·RTI·공실', sub: '법인·개인 명의로 수익형 부동산 투자 시 실질 Cap Rate·부가세 환급·공실 스트레스 계산', href: './officetel-rent-yield.html', cta: '수익률·RTI →' },
         { stepId: 'budget', title: '🚗 자동차 현금·할부·렌트·리스 TCO', sub: '법인·개인사업자 차량 연 1,500만 경비처리 절세와 5년 총비용(TCO) 1초 비교', href: './auto-lease-vs-buy.html', cta: '차량 절세 TCO →' }
       ]
+    },
+    'all-coins.html': {
+      stepId: 'signal',
+      next: [
+        { stepId: 'signal', title: '🚦 3초 쉬운 지표 신호등', sub: '비트코인 공포·탐욕 지수와 환율·금리·증시 시장 체온을 3초 만에 확인', href: './decision-board.html', cta: '3초 신호등 →' },
+        { stepId: 'portfolio', title: '💼 내 통합 순자산 포트폴리오', sub: '보유 코인·주식·부동산 비중과 리스크 상한선을 한 화면에서 로컬 관리', href: './portfolio.html', cta: '순자산 열기 →' },
+        { stepId: 'compare', title: '🗺️ 전국 43,973 아파트 실거래 지도', sub: '코인 외 실물자산 대표인 전국 모든 아파트 실거래가 흐름을 지도에서 바로 조회', href: './', cta: '전국 지도 보기 →' }
+      ]
     }
   };
 
@@ -372,8 +380,9 @@
     },
     {
       cat: 'market',
-      label: '🚦 시장 · 주식 · ETF · 코인 · 용어 (5종)',
+      label: '🚦 시장 · 주식 · ETF · 코인 전종목 · 용어 (6종)',
       items: [
+        { key: 'all-coins.html', stepId: 'signal', title: '🪙 업비트·바이낸스 코인 전 종목 697종', sub: '원화 307 + USDT 600 실시간 시세·김프·30일 차트', href: './all-coins.html' },
         { key: 'etf-isa-compare.html', stepId: 'portfolio', title: '📊 2026 미국 ETF 4계좌 세후 승부', sub: '국내일반·ISA·연금 vs 미국직구 10년 세후 격차', href: './etf-isa-compare.html' },
         { key: 'decision-board.html', stepId: 'signal', title: '🚦 3초 쉬운 지표 신호등', sub: '지금 사도 될까? 4대 자산 요약', href: './decision-board.html' },
         { key: 'easy-glossary.html', stepId: 'signal', title: '📖 쉬운 10초 용어사전 30선 & OX', sub: 'DSR·HUG·IRP·건보료 30선 초보자 번역', href: './easy-glossary.html' },
@@ -478,7 +487,7 @@
         '<h3 class="vnj-title">👉 다음으로 많이 이어보는 VALUS 도구</h3>' +
         '<div class="vnj-head-r">' +
           '<button type="button" class="vnj-share-btn" id="vnj-share-page-btn">📤 이 도구 공유</button>' +
-          '<button type="button" class="vnj-all-btn" id="vnj-open-sheet-btn">☰ 전체 40종 보기</button>' +
+          '<button type="button" class="vnj-all-btn" id="vnj-open-sheet-btn">☰ 전체 41종 보기</button>' +
           '<div class="vnj-prog">' +
             '<span>내 5단계 코스 ' + doneCnt + '/5 (' + pct + '%)</span>' +
             '<span class="vnj-bar" aria-hidden="true"><span class="vnj-bar-fill" style="width:' + pct + '%;"></span></span>' +
@@ -539,7 +548,7 @@
     bd.className = 'vnj-backdrop';
     bd.setAttribute('role', 'dialog');
     bd.setAttribute('aria-modal', 'true');
-    bd.setAttribute('aria-label', 'VALUS LAB 전체 40종 도구 빠른 이동');
+    bd.setAttribute('aria-label', 'VALUS LAB 전체 41종 도구 빠른 이동');
 
     var sheetState = { q: '', cat: 'all' };
     var allFlat = getFlatItems();
@@ -549,7 +558,7 @@
     bd.innerHTML =
       '<div class="vnj-sheet">' +
         '<div class="vnj-sheet-hd">' +
-          '<h3 class="vnj-sheet-title">VALUS LAB 전체 40종 의사결정 허브</h3>' +
+          '<h3 class="vnj-sheet-title">VALUS LAB 전체 41종 계산기·도구 모음</h3>' +
           '<button type="button" class="vnj-sheet-close" id="vnj-close-sheet-btn" aria-label="닫기">×</button>' +
         '</div>' +
         '<div class="vnj-sheet-controls">' +
@@ -612,7 +621,7 @@
           { id: 'fav', lbl: '⭐ 고정 ' + pins.length },
           { id: 'estate', lbl: '🏠 부동산 16' },
           { id: 'money', lbl: '💼 내 돈·세금 19' },
-          { id: 'market', lbl: '🚦 시장·주식 5' }
+          { id: 'market', lbl: '🚦 시장·주식·코인 6' }
         ];
         chipsEl.innerHTML = chipDefs.map(function (c) {
           var on = sheetState.cat === c.id;
@@ -654,7 +663,7 @@
           htmlParts.push(
             '<div class="vnj-sheet-empty">' +
               (pins.length ? '조건에 맞는 고정 도구가 없어요.' : '각 도구 오른쪽 ☆ 별표를 누르면 자주 쓰는 계산기를 맨 위에 고정할 수 있어요.') +
-              '<div><button type="button" class="vnj-sheet-empty-btn" id="vnj-reset-filter-btn">전체 40종 보기</button></div>' +
+              '<div><button type="button" class="vnj-sheet-empty-btn" id="vnj-reset-filter-btn">전체 41종 보기</button></div>' +
             '</div>'
           );
         }
@@ -841,7 +850,7 @@
         var act = (t.key === pageKey) ? ' is-active' : '';
         return '<a class="vnj-mtab' + act + '" href="' + t.href + '"><span class="vnj-mtab-ico">' + t.ico + '</span><span>' + t.lbl + '</span></a>';
       }).join('') +
-      '<button type="button" class="vnj-mtab" id="vnj-mnav-all-btn"><span class="vnj-mtab-ico">☰</span><span>전체 40종</span></button>';
+      '<button type="button" class="vnj-mtab" id="vnj-mnav-all-btn"><span class="vnj-mtab-ico">☰</span><span>전체 41종</span></button>';
     document.body.appendChild(nav);
     var mAll = document.getElementById('vnj-mnav-all-btn');
     if (mAll) {
