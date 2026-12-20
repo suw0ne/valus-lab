@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; script-src 'self'; connect-src 'self';" />
+  <title>2026 개인사업자 vs 법인전환 세금·건보료·급여배당 손익분기 1초 계산기 | VALUS LAB</title>
+  <meta name="description" content="연간 사업 순이익·대표이사 급여·배당금(2,000만 분리과세)만 입력하면 2026 종소세 vs 법인세·4대보험·기장비를 비교해 법인전환 손익분기와 5년 절세액을 1초 만에 계산합니다." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="./valus-corp-vs-sole-tax.css?v=1490" />
+  <link rel="stylesheet" href="./valus-next-journey.css?v=1490" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f6f8fa;
+      color: #191f28;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .vcst-page-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 52px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+    }
+    .vcst-page-bar-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+    .vcst-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #191f28;
+      font-weight: 800;
+      font-size: 0.94rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .vcst-brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: #080e1d;
+      color: #dfc173;
+      font-weight: 900;
+      font-size: 0.82rem;
+    }
+    .vcst-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      min-width: 0;
+    }
+    .vcst-nav-links::-webkit-scrollbar {
+      display: none;
+    }
+    .vcst-nav-link {
+      text-decoration: none;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: #4e5968;
+      padding: 6px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .vcst-nav-link:hover,
+    .vcst-nav-link.is-active {
+      background: #eef4ff;
+      color: #1b64da;
+    }
+    @media (max-width: 480px) {
+      .vcst-nav-link:nth-child(n+4) {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="vcst-page-bar">
+    <div class="vcst-page-bar-inner">
+      <a class="vcst-brand" href="./index.html">
+        <span class="vcst-brand-mark">V</span>
+        <span>VALUS LAB</span>
+      </a>
+      <nav class="vcst-nav-links" aria-label="주요 도구 이동">
+        <a class="vcst-nav-link" href="./index.html">홈</a>
+        <a class="vcst-nav-link" href="./freelancer-tax-sim.html">프리랜서 종소세</a>
+        <a class="vcst-nav-link" href="./officetel-rent-yield.html">상가·오피스텔</a>
+        <a class="vcst-nav-link" href="./health-ins-regional.html">지역건보료</a>
+        <a class="vcst-nav-link is-active" href="./corp-vs-sole-tax.html">법인전환</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="valusCorpSoleRoot" class="vcst-wrap"></main>
+
+  <footer class="vcst-footer">
+    <p>※ 본 시뮬레이터는 2026년 현행 소득세법(6~45% 8단계 누진세율)·법인세법(2억 이하 9.9%, 2억 초과 20.9% 지방세 포함)·국민건강보험법(지역·직장 보험료율) 및 금융소득 2,000만 원 분리과세를 반영한 100% 브라우저 로컬 연산 도구입니다. 실제 법인전환 방식(포괄양수도·현물출자·세감면 여부)은 담당 세무사와 최종 검토하세요.</p>
+  </footer>
+
+  <script src="./valus-corp-vs-sole-tax.js?v=1490" defer></script>
+  <script src="./valus-next-journey.js?v=1490" defer></script>
+</body>
+</html>

@@ -311,6 +311,14 @@
         { stepId: 'tradeup', title: '📊 2026 부동산 양도세 · 장특 80%', sub: '수익형 부동산 매도 시 취득세 4.6% 반영 세후 수익과 양도소득세·장특공제 계산', href: './realty-capital-gains.html', cta: '양도세 계산 →' },
         { stepId: 'portfolio', title: '💵 배당 월세 · 12개월 캘린더', sub: '상가·오피스텔 공실 리스크와 ETF 배당 월세 현금흐름을 세후 기준으로 나란히 비교', href: './dividend-planner.html', cta: '배당 월세 비교 →' }
       ]
+    },
+    'corp-vs-sole-tax.html': {
+      stepId: 'portfolio',
+      next: [
+        { stepId: 'portfolio', title: '🧾 2026 3.3% 프리랜서·N잡러 5월 종소세', sub: '법인전환 전 개인사업자·프리랜서 장부 신고와 노란우산·IRP 절세 한도부터 먼저 비교', href: './freelancer-tax-sim.html', cta: '5월 종소세 →' },
+        { stepId: 'portfolio', title: '🏢 2026 상가·오피스텔 수익률·RTI·공실', sub: '법인·개인 명의로 수익형 부동산 투자 시 실질 Cap Rate·부가세 환급·공실 스트레스 계산', href: './officetel-rent-yield.html', cta: '수익률·RTI →' },
+        { stepId: 'budget', title: '🚗 자동차 현금·할부·렌트·리스 TCO', sub: '법인·개인사업자 차량 연 1,500만 경비처리 절세와 5년 총비용(TCO) 1초 비교', href: './auto-lease-vs-buy.html', cta: '차량 절세 TCO →' }
+      ]
     }
   };
 
@@ -339,8 +347,9 @@
     },
     {
       cat: 'money',
-      label: '💼 내 돈 · 월급 · 국민연금 · 카드/연말정산 · 육아/실업 · 3.3% 종소세 · 은퇴 (18종)',
+      label: '💼 내 돈 · 월급 · 법인전환 · 국민연금 · 연말정산 · 육아/실업 · 3.3% 종소세 · 은퇴 (19종)',
       items: [
+        { key: 'corp-vs-sole-tax.html', stepId: 'portfolio', title: '🏛️ 2026 개인사업자 vs 법인전환 손익분기', sub: '종소세 vs 법인세·건보료·배당 2천만 분리과세 5년 절세', href: './corp-vs-sole-tax.html' },
         { key: 'national-pension-timing.html', stepId: 'portfolio', title: '🧓 2026 국민연금 조기·정상·연기 100세 승부', sub: '손익분기 나이 · 피부양자 2천만 경보 · 추납 회수', href: './national-pension-timing.html' },
         { key: 'credit-card-tax-refund.html', stepId: 'portfolio', title: '💳 2026 신용·체크 25% 카드 소득공제', sub: '황금비율 추가환급 · 맞벌이 몰아주기 승자', href: './credit-card-tax-refund.html' },
         { key: 'parental-unemp-benefit.html', stepId: 'portfolio', title: '🍼 2026 육아휴직 6+6 · 실업급여·조기재취업', sub: '사후지급 폐지 최대 450만 · 120~270일 수령액', href: './parental-unemp-benefit.html' },
@@ -469,7 +478,7 @@
         '<h3 class="vnj-title">👉 다음으로 많이 이어보는 VALUS 도구</h3>' +
         '<div class="vnj-head-r">' +
           '<button type="button" class="vnj-share-btn" id="vnj-share-page-btn">📤 이 도구 공유</button>' +
-          '<button type="button" class="vnj-all-btn" id="vnj-open-sheet-btn">☰ 전체 39종 보기</button>' +
+          '<button type="button" class="vnj-all-btn" id="vnj-open-sheet-btn">☰ 전체 40종 보기</button>' +
           '<div class="vnj-prog">' +
             '<span>내 5단계 코스 ' + doneCnt + '/5 (' + pct + '%)</span>' +
             '<span class="vnj-bar" aria-hidden="true"><span class="vnj-bar-fill" style="width:' + pct + '%;"></span></span>' +
@@ -530,7 +539,7 @@
     bd.className = 'vnj-backdrop';
     bd.setAttribute('role', 'dialog');
     bd.setAttribute('aria-modal', 'true');
-    bd.setAttribute('aria-label', 'VALUS LAB 전체 39종 도구 빠른 이동');
+    bd.setAttribute('aria-label', 'VALUS LAB 전체 40종 도구 빠른 이동');
 
     var sheetState = { q: '', cat: 'all' };
     var allFlat = getFlatItems();
@@ -540,7 +549,7 @@
     bd.innerHTML =
       '<div class="vnj-sheet">' +
         '<div class="vnj-sheet-hd">' +
-          '<h3 class="vnj-sheet-title">VALUS LAB 전체 39종 의사결정 허브</h3>' +
+          '<h3 class="vnj-sheet-title">VALUS LAB 전체 40종 의사결정 허브</h3>' +
           '<button type="button" class="vnj-sheet-close" id="vnj-close-sheet-btn" aria-label="닫기">×</button>' +
         '</div>' +
         '<div class="vnj-sheet-controls">' +
@@ -602,7 +611,7 @@
           { id: 'all', lbl: '전체 ' + allFlat.length },
           { id: 'fav', lbl: '⭐ 고정 ' + pins.length },
           { id: 'estate', lbl: '🏠 부동산 16' },
-          { id: 'money', lbl: '💼 내 돈·세금 18' },
+          { id: 'money', lbl: '💼 내 돈·세금 19' },
           { id: 'market', lbl: '🚦 시장·주식 5' }
         ];
         chipsEl.innerHTML = chipDefs.map(function (c) {
@@ -645,7 +654,7 @@
           htmlParts.push(
             '<div class="vnj-sheet-empty">' +
               (pins.length ? '조건에 맞는 고정 도구가 없어요.' : '각 도구 오른쪽 ☆ 별표를 누르면 자주 쓰는 계산기를 맨 위에 고정할 수 있어요.') +
-              '<div><button type="button" class="vnj-sheet-empty-btn" id="vnj-reset-filter-btn">전체 39종 보기</button></div>' +
+              '<div><button type="button" class="vnj-sheet-empty-btn" id="vnj-reset-filter-btn">전체 40종 보기</button></div>' +
             '</div>'
           );
         }
@@ -832,7 +841,7 @@
         var act = (t.key === pageKey) ? ' is-active' : '';
         return '<a class="vnj-mtab' + act + '" href="' + t.href + '"><span class="vnj-mtab-ico">' + t.ico + '</span><span>' + t.lbl + '</span></a>';
       }).join('') +
-      '<button type="button" class="vnj-mtab" id="vnj-mnav-all-btn"><span class="vnj-mtab-ico">☰</span><span>전체 39종</span></button>';
+      '<button type="button" class="vnj-mtab" id="vnj-mnav-all-btn"><span class="vnj-mtab-ico">☰</span><span>전체 40종</span></button>';
     document.body.appendChild(nav);
     var mAll = document.getElementById('vnj-mnav-all-btn');
     if (mAll) {

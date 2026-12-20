@@ -1,0 +1,373 @@
+/* VALUS LAB — 2026 개인사업자 vs 법인전환 손익분기 계산기 전용 스타일 (.vcst-*) */
+
+.vcst-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px 16px 48px;
+  box-sizing: border-box;
+}
+
+.vcst-wrap *,
+.vcst-wrap *::before,
+.vcst-wrap *::after {
+  box-sizing: border-box;
+}
+
+.vcst-val-strong {
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.vcst-hero {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 20px;
+  padding: 22px 20px;
+  margin-bottom: 16px;
+}
+
+.vcst-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.vcst-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #eef4ff;
+  color: #1b64da;
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.vcst-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.vcst-pill.is-good { background: #e8f8f0; color: #0b7a4b; }
+.vcst-pill.is-warn { background: #fff5e6; color: #b85d00; }
+.vcst-pill.is-neutral { background: #f1f5f9; color: #334155; }
+
+.vcst-title {
+  margin: 0 0 8px;
+  font-size: 1.48rem;
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+  color: #191f28;
+  font-weight: 800;
+}
+
+.vcst-subtitle {
+  margin: 0 0 16px;
+  font-size: 0.91rem;
+  line-height: 1.55;
+  color: #4e5968;
+}
+
+.vcst-presets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.vcst-preset-btn {
+  text-align: left;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  background: #f9fafb;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  font-family: inherit;
+}
+
+.vcst-preset-btn:hover { border-color: #3182f6; background: #f4f8ff; }
+.vcst-preset-btn.is-active { border-color: #1b64da; background: #eef4ff; }
+
+.vcst-preset-title { font-size: 0.84rem; font-weight: 800; color: #191f28; }
+.vcst-preset-sub { font-size: 0.74rem; color: #6b7684; }
+
+.vcst-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.vcst-kpi-card {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 16px;
+  padding: 16px;
+  min-width: 0;
+}
+
+.vcst-kpi-card.is-primary {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+.vcst-kpi-label { font-size: 0.77rem; font-weight: 700; color: #6b7684; margin-bottom: 6px; }
+.vcst-kpi-card.is-primary .vcst-kpi-label { color: #cbd5e1; }
+
+.vcst-kpi-val { font-size: 1.24rem; font-weight: 900; color: #191f28; margin-bottom: 4px; }
+.vcst-kpi-card.is-primary .vcst-kpi-val { color: #ffffff; }
+
+.vcst-kpi-sub { font-size: 0.74rem; color: #6b7684; line-height: 1.4; }
+.vcst-kpi-card.is-primary .vcst-kpi-sub { color: #94a3b8; }
+
+.vcst-pos { color: #0b7a4b !important; }
+.vcst-neg { color: #c81e32 !important; }
+
+.vcst-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.vcst-panel {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 18px;
+  padding: 20px;
+  min-width: 0;
+}
+
+.vcst-panel-title { margin: 0 0 14px; font-size: 1.03rem; font-weight: 800; color: #191f28; }
+
+.vcst-seg-wrap { margin-bottom: 16px; }
+.vcst-field-label { display: block; font-size: 0.76rem; font-weight: 700; color: #4e5968; margin-bottom: 6px; }
+
+.vcst-seg {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: #f2f4f6;
+  padding: 3px;
+  border-radius: 10px;
+  gap: 3px;
+}
+
+.vcst-seg-btn {
+  border: 0;
+  background: transparent;
+  padding: 7px 4px;
+  border-radius: 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #4e5968;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.vcst-seg-btn.is-active {
+  background: #ffffff;
+  color: #1b64da;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.vcst-slider-list { display: flex; flex-direction: column; gap: 13px; }
+
+.vcst-slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: #333d4b;
+  margin-bottom: 4px;
+}
+
+.vcst-slider-head .vcst-val-strong { color: #1b64da; font-weight: 800; }
+.vcst-range { width: 100%; accent-color: #1b64da; cursor: pointer; }
+
+.vcst-compare-box {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.vcst-col {
+  background: #f8fafc;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  border-radius: 14px;
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.vcst-col.is-highlight {
+  background: #f4f8ff;
+  border-color: rgba(27, 100, 218, 0.22);
+}
+
+.vcst-col-title {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #191f28;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.vcst-bd-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: #4e5968;
+}
+
+.vcst-bd-row.is-strong {
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(15, 23, 42, 0.14);
+  color: #191f28;
+  font-weight: 800;
+  font-size: 0.82rem;
+}
+
+.vcst-callout {
+  background: #fff8eb;
+  border-left: 3px solid #d97706;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #78350f;
+  margin-bottom: 14px;
+}
+
+.vcst-callout ul { margin: 6px 0 0; padding-left: 16px; }
+
+.vcst-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.vcst-btn-primary {
+  flex: 1 1 180px;
+  border: 0;
+  border-radius: 11px;
+  background: #1b64da;
+  color: #ffffff;
+  padding: 11px 14px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.vcst-btn-ghost {
+  flex: 1 1 140px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border-radius: 11px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: #ffffff;
+  color: #191f28;
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.vcst-toast { margin-top: 8px; min-height: 18px; font-size: 0.78rem; font-weight: 700; color: #0b7a4b; }
+
+.vcst-table-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.vcst-table-head .vcst-panel-title { margin: 0; }
+.vcst-hint { font-size: 0.78rem; color: #6b7684; font-weight: 600; }
+.vcst-table-scroll { width: 100%; overflow-x: auto; }
+
+.vcst-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+  font-size: 0.84rem;
+}
+
+.vcst-table th,
+.vcst-table td {
+  text-align: left;
+  padding: 11px 10px;
+  border-bottom: 1px solid #eef2f6;
+  white-space: nowrap;
+}
+
+.vcst-table th { font-size: 0.76rem; font-weight: 700; color: #6b7684; background: #f8fafc; }
+.vcst-row-current { background: #eef4ff; }
+
+.vcst-mini-tag {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #1b64da;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  margin-left: 4px;
+}
+
+.vcst-badge-sm {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.vcst-badge-sm.is-corp { background: #e8f8f0; color: #0b7a4b; }
+.vcst-badge-sm.is-sole { background: #f1f5f9; color: #475569; }
+
+.vcst-footer {
+  max-width: 1180px;
+  margin: 0 auto 36px;
+  padding: 0 16px;
+  font-size: 0.77rem;
+  line-height: 1.55;
+  color: #6b7684;
+}
+
+@media (max-width: 900px) {
+  .vcst-presets,
+  .vcst-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vcst-main-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .vcst-wrap { padding: 14px 12px 36px; }
+  .vcst-hero,
+  .vcst-panel { padding: 16px 14px; }
+  .vcst-title { font-size: 1.24rem; }
+  .vcst-presets,
+  .vcst-kpi-grid,
+  .vcst-compare-box { grid-template-columns: minmax(0, 1fr); }
+}
