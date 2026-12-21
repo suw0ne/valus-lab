@@ -502,12 +502,12 @@
         '<section class="vtoss-panel" aria-label="인기 아파트 실거래">' +
           '<div class="vtoss-panel-head">' +
             '<h2 class="vtoss-panel-title">인기 아파트 실거래</h2>' +
-            '<button type="button" class="vtoss-more-btn" data-act="map">지도 전체보기 ›</button>' +
+            '<button type="button" class="vtoss-more-btn" id="vtoss-scroll-heromap-top">전국 지도 보기 ↑</button>' +
           '</div>' +
           '<div class="vtoss-rows">' +
             state.topApts.map(function (ap, idx) {
               return (
-                '<button type="button" class="vtoss-row" data-apt-id="' + esc(ap.id) + '">' +
+                '<button type="button" class="vtoss-row" data-apt-id="' + esc(ap.id) + '" data-apt-name="' + esc(ap.name) + '" data-apt-dong="' + esc(ap.dong || '') + '">' +
                   '<span class="vtoss-row-left">' +
                     '<span class="vtoss-rank">' + (idx + 1) + '</span>' +
                     '<span style="min-width:0;"><span class="vtoss-name">' + esc(ap.name) + '</span><span class="vtoss-sub">' + esc(ap.loc) + '</span></span>' +
@@ -521,7 +521,7 @@
             }).join('') +
           '</div>' +
           '<div class="vtoss-calm-foot">' +
-            '<button type="button" class="vtoss-calm-btn is-accent" data-act="map">실거래 지도</button>' +
+            '<button type="button" class="vtoss-calm-btn is-accent" id="vtoss-scroll-heromap">전국 실거래 지도 ↑</button>' +
             '<a class="vtoss-calm-btn" href="./nationwide-trades.html">전국 4.4만 조회</a>' +
             '<a class="vtoss-calm-btn" href="./compare-rankings.html" id="vtoss-open-compare">1:1 비교</a>' +
           '</div>' +
@@ -530,7 +530,7 @@
         '<section class="vtoss-panel" aria-label="주요 주식 · ETF · 코인">' +
           '<div class="vtoss-panel-head">' +
             '<h2 class="vtoss-panel-title">주요 주식 · ETF · 코인</h2>' +
-            '<button type="button" class="vtoss-more-btn" id="vtoss-open-allstocks">전종목 16,456 ›</button>' +
+            '<button type="button" class="vtoss-more-btn" id="vtoss-open-allstocks">전종목 16,508 ›</button>' +
           '</div>' +
           '<div class="vtoss-rows">' +
             marketRows.map(function (mr) {
@@ -736,8 +736,29 @@
       };
     }
 
+    var scrollMapBtns = [host.querySelector('#vtoss-scroll-heromap'), host.querySelector('#vtoss-scroll-heromap-top')];
+    scrollMapBtns.forEach(function (b) {
+      if (b) {
+        b.onclick = function () {
+          var mEl = document.getElementById('valus-nationwide-map-mount');
+          if (mEl) mEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          else if (typeof window.jumpToCategory === 'function') window.jumpToCategory('map');
+        };
+      }
+    });
+
     host.querySelectorAll('[data-apt-id]').forEach(function (btn) {
-      btn.onclick = function () { jumpToAptOnMap(btn.dataset.aptId); };
+      btn.onclick = function () {
+        var nm = btn.dataset.aptName || '';
+        var dg = btn.dataset.aptDong || '';
+        if (nm && window.ValusNationwideMap && typeof window.ValusNationwideMap.focusByName === 'function') {
+          window.ValusNationwideMap.focusByName(nm, dg).then(function (ok) {
+            if (!ok) jumpToAptOnMap(btn.dataset.aptId);
+          });
+        } else {
+          jumpToAptOnMap(btn.dataset.aptId);
+        }
+      };
     });
 
     host.querySelectorAll('[data-act]').forEach(function (btn) {
@@ -819,6 +840,7 @@
           return {
             id: a.id,
             name: a.name,
+            dong: a.dong || '',
             loc: [a.gu, a.dong].filter(Boolean).join(' ') + (uCnt ? (' · ' + uCnt.toLocaleString('ko-KR') + '세대') : ''),
             price: p34 ? (p34.toFixed(1).replace(/\.0$/, '') + '억') : '-',
             chg: (chgNum >= 0 ? '+' : '') + chgNum.toFixed(1) + '%'

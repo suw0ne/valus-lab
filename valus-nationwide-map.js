@@ -486,8 +486,9 @@
         "</div>" +
 
         '<div class="vnm-d-actions">' +
-          '<button type="button" class="vnm-act-btn' + (isSaved ? " is-saved" : "") + '" id="vnmSaveAptBtn">' + (isSaved ? "★ 관심 단지 저장됨" : "☆ 관심 단지 저장") + "</button>" +
-          '<button type="button" class="vnm-act-btn is-port" id="vnmPortAptBtn">내 자산 담기</button>' +
+          '<button type="button" class="vnm-act-btn' + (isSaved ? " is-saved" : "") + '" id="vnmSaveAptBtn">' + (isSaved ? "★ 저장됨" : "☆ 관심") + "</button>" +
+          '<button type="button" class="vnm-act-btn is-port" id="vnmPortAptBtn">💼 자산 담기</button>' +
+          '<button type="button" class="vnm-act-btn" id="vnmCopy3Btn">📋 3줄 복사</button>' +
         "</div>" +
         '<div class="vnm-d-toast" id="vnmDetailToast"></div>' +
 
@@ -538,6 +539,22 @@
           var pVal = (lt && lt.price_man) || maxP || (lr && lr.deposit_man) || 0;
           var ok = addAptToPortfolio(apt, dName, pVal);
           if (dToast) dToast.textContent = ok ? "내 자산 포트폴리오에 저장했습니다." : "저장 실패";
+        });
+      }
+      var copyBtn = drawerBody.querySelector("#vnmCopy3Btn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          var gapM = lt && lr && Number(lt.price_man) > Number(lr.deposit_man) ? (Number(lt.price_man) - Number(lr.deposit_man)) : 0;
+          var txt = "[" + (apt.apt || "") + " · " + (dName ? dName + " " : "") + (apt.dong || "") + "]\n" +
+            "· 최근 매매: " + (lt ? (fmtManFull(lt.price_man) + " (" + Math.round(Number(lt.area_m2 || lt.area || 0)) + "㎡, " + (lt.date || "") + ")") : "없음") +
+            (maxP > 0 ? " / 최고가 " + fmtManFull(maxP) : "") + "\n" +
+            "· 최근 전세: " + (lr ? fmtManFull(lr.deposit_man) : "없음") +
+            " (전세가율 " + jeonseRatio + (gapM > 0 ? ", 갭 " + fmtManFull(gapM) : "") + ")\n" +
+            "(국토부 실거래가 공개시스템 참고용)";
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).catch(function () {});
+          }
+          if (dToast) dToast.textContent = "✓ 실거래 3줄 요약을 클립보드에 복사했습니다.";
         });
       }
       drawerBody.querySelectorAll("[data-area]").forEach(function (btn) {
@@ -840,6 +857,20 @@
         }
         openDetail(found, sd.full_name || "");
         return true;
+      },
+      focusByName: async function (aptName, dongName) {
+        var items = await loadSearchIndex();
+        var qn = String(aptName || "").replace(/\s+/g, "").toLowerCase();
+        var qd = String(dongName || "").trim();
+        var hit = items.find(function (it) {
+          var nm = String(it.a || "").replace(/\s+/g, "").toLowerCase();
+          return (nm === qn || nm.indexOf(qn) !== -1 || qn.indexOf(nm) !== -1) && (!qd || it.d === qd);
+        }) || items.find(function (it) {
+          var nm = String(it.a || "").replace(/\s+/g, "").toLowerCase();
+          return nm.indexOf(qn) !== -1;
+        });
+        if (!hit) return false;
+        return inst.focusComplex(hit.lc, hit.a, hit.d);
       }
     };
     api._activeInstance = inst;
@@ -851,6 +882,12 @@
     focusComplex: function (lawdCd, aptName, dongName) {
       if (api._activeInstance && typeof api._activeInstance.focusComplex === "function") {
         return api._activeInstance.focusComplex(lawdCd, aptName, dongName);
+      }
+      return Promise.resolve(false);
+    },
+    focusByName: function (aptName, dongName) {
+      if (api._activeInstance && typeof api._activeInstance.focusByName === "function") {
+        return api._activeInstance.focusByName(aptName, dongName);
       }
       return Promise.resolve(false);
     },
