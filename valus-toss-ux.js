@@ -398,38 +398,48 @@
         ? ('코인 심리가 ' + fngNum + '점(과열)이라 단기 변동성에 대비해 현금 비중을 챙겨두세요.')
         : ('코인 심리는 ' + fngNum + '점(보통)으로 차분한 흐름입니다.'));
 
-    host.innerHTML =
-      /* 1. 최상단: 군더더기 없는 통합 검색 1줄 + 단일 계산기 모음 서랍 버튼 (v150.0 본질 집중) */
-      '<section class="vtoss-hero-clean" aria-label="전국 실거래가·전종목 주식·전종목 코인 통합 검색">' +
-        '<div class="vtoss-cmd-bar">' +
-          '<div class="vtoss-search-box">' +
-            '<span class="vtoss-search-ico" aria-hidden="true">🔍</span>' +
-            '<input type="search" id="vtoss-home-search" class="vtoss-search-input" placeholder="전국 43,973 아파트 · 한·미 16,508 주식 · 업비트/바이낸스 전 코인 검색  ( / )" autocomplete="off" />' +
-          '</div>' +
-          '<button type="button" class="vtoss-cta-pill vtoss-all-tools-trigger" id="vtoss-open-all17">' +
-            '<span class="vtoss-cta-full">🧮 계산기 모음</span><span class="vtoss-cta-short">🧮 계산기</span>' +
-          '</button>' +
+    var staticTop = host.querySelector('#vtoss-static-top');
+    var dynBody = host.querySelector('#vtoss-dynamic-body');
+    var isFirstMount = !staticTop;
+    if (isFirstMount) {
+      host.innerHTML =
+        '<div id="vtoss-static-top" class="vtoss-feed">' +
+          /* 1. 최상단: 군더더기 없는 통합 검색 1줄 + 단일 계산기 모음 서랍 버튼 (1회 고정 마운트 · 리렌더 시 보존) */
+          '<section class="vtoss-hero-clean" aria-label="전국 실거래가·전종목 주식·전종목 코인 통합 검색">' +
+            '<div class="vtoss-cmd-bar">' +
+              '<div class="vtoss-search-box">' +
+                '<span class="vtoss-search-ico" aria-hidden="true">🔍</span>' +
+                '<input type="search" id="vtoss-home-search" class="vtoss-search-input" placeholder="전국 43,973 아파트 · 한·미 16,508 주식 · 업비트/바이낸스 전 코인 검색  ( / )" autocomplete="off" />' +
+              '</div>' +
+              '<button type="button" class="vtoss-cta-pill vtoss-all-tools-trigger" id="vtoss-open-all17">' +
+                '<span class="vtoss-cta-full">🧮 계산기 모음</span><span class="vtoss-cta-short">🧮 계산기</span>' +
+              '</button>' +
+            '</div>' +
+            '<div id="valus-memory-ribbon-mount"></div>' +
+          '</section>' +
+          /* 2. 메인 주인공: 전국 43,973개 모든 아파트 실거래가 지도 (1회 고정 마운트 · WebGL 4중 재생성 원천 차단) */
+          '<section class="vtoss-panel vtoss-hero-map-card" aria-label="전국 모든 아파트 실거래가 지도">' +
+            '<div class="vtoss-panel-head vtoss-head-wrap">' +
+              '<div class="vtoss-head-title-col">' +
+                '<h2 class="vtoss-panel-title">전국 모든 아파트 실거래가 지도</h2>' +
+                '<span class="vtoss-head-meta">국토부 공식 공공데이터 · 전국 252개 시군구 43,973개 전 단지 실시간 조회</span>' +
+              '</div>' +
+              '<div class="vtoss-map-head-acts">' +
+                '<a class="vtoss-inline-link is-blue" href="./nationwide-trades.html">목록으로 검색 ›</a>' +
+                '<a class="vtoss-inline-link" href="./compare-rankings.html">1:1 비교 ›</a>' +
+              '</div>' +
+            '</div>' +
+            '<div id="valus-nationwide-map-mount" class="vtoss-hero-map-stage">' +
+              '<div class="vtoss-map-loading">전국 43,973개 아파트 실거래가 지도를 불러오는 중입니다...</div>' +
+            '</div>' +
+          '</section>' +
         '</div>' +
-        '<div id="valus-memory-ribbon-mount"></div>' +
-      '</section>' +
+        '<div id="vtoss-dynamic-body" class="vtoss-feed"></div>';
+      staticTop = host.querySelector('#vtoss-static-top');
+      dynBody = host.querySelector('#vtoss-dynamic-body');
+    }
 
-      /* 2. 메인 주인공: 전국 43,973개 모든 아파트 실거래가 지도 (호갱노노·네이버부동산형) */
-      '<section class="vtoss-panel vtoss-hero-map-card" aria-label="전국 모든 아파트 실거래가 지도">' +
-        '<div class="vtoss-panel-head vtoss-head-wrap">' +
-          '<div class="vtoss-head-title-col">' +
-            '<h2 class="vtoss-panel-title">전국 모든 아파트 실거래가 지도</h2>' +
-            '<span class="vtoss-head-meta">국토부 공식 공공데이터 · 전국 252개 시군구 43,973개 전 단지 실시간 조회</span>' +
-          '</div>' +
-          '<div class="vtoss-map-head-acts">' +
-            '<a class="vtoss-inline-link is-blue" href="./nationwide-trades.html">목록으로 검색 ›</a>' +
-            '<a class="vtoss-inline-link" href="./compare-rankings.html">1:1 비교 ›</a>' +
-          '</div>' +
-        '</div>' +
-        '<div id="valus-nationwide-map-mount" class="vtoss-hero-map-stage">' +
-          '<div class="vtoss-map-loading">전국 43,973개 아파트 실거래가 지도를 불러오는 중입니다...</div>' +
-        '</div>' +
-      '</section>' +
-
+    dynBody.innerHTML =
       /* 3. 오늘의 4대 경제 한눈에 (부동산 · 주식 · 환율/금리 · 코인) */
       '<section class="vtoss-panel vtoss-market-card" aria-label="오늘의 4대 경제 한눈에">' +
         '<div class="vtoss-panel-head vtoss-head-wrap">' +
@@ -613,48 +623,50 @@
       };
     });
 
-    var nmMount = host.querySelector('#valus-nationwide-map-mount');
-    if (nmMount) {
-      if (window.ValusNationwideMap && typeof window.ValusNationwideMap.mount === 'function') {
-        window.ValusNationwideMap.mount(nmMount);
-      } else {
-        setTimeout(function () {
-          var retryEl = document.getElementById('valus-nationwide-map-mount');
-          if (retryEl && window.ValusNationwideMap && typeof window.ValusNationwideMap.mount === 'function') {
-            window.ValusNationwideMap.mount(retryEl);
-          }
-        }, 450);
+    if (isFirstMount) {
+      var nmMount = staticTop.querySelector('#valus-nationwide-map-mount');
+      if (nmMount) {
+        if (window.ValusNationwideMap && typeof window.ValusNationwideMap.mount === 'function') {
+          window.ValusNationwideMap.mount(nmMount);
+        } else {
+          setTimeout(function () {
+            var retryEl = document.getElementById('valus-nationwide-map-mount');
+            if (retryEl && window.ValusNationwideMap && typeof window.ValusNationwideMap.mount === 'function') {
+              window.ValusNationwideMap.mount(retryEl);
+            }
+          }, 450);
+        }
       }
     }
 
-    var tgMount = host.querySelector('#valus-temp-gauges-mount');
+    var tgMount = dynBody.querySelector('#valus-temp-gauges-mount');
     if (state.marketTab === 'gauges' && tgMount && window.ValusTempGauges && typeof window.ValusTempGauges.mount === 'function') {
       window.ValusTempGauges.mount(tgMount);
     }
-    var dpMount = host.querySelector('#valus-daily-pulse-mount');
+    var dpMount = dynBody.querySelector('#valus-daily-pulse-mount');
     if (state.marketTab === 'pulse' && dpMount && window.ValusDailyPulse && typeof window.ValusDailyPulse.mount === 'function') {
       window.ValusDailyPulse.mount(dpMount);
     }
-    var dwMount = host.querySelector('#valus-dwell-mount');
+    var dwMount = dynBody.querySelector('#valus-dwell-mount');
     if (state.moreTab === 'dwell' && dwMount && window.ValusDwellEngine && typeof window.ValusDwellEngine.mount === 'function') {
       window.ValusDwellEngine.mount(dwMount);
     }
 
-    var searchInp = host.querySelector('#vtoss-home-search');
-    var memMount = host.querySelector('#valus-memory-ribbon-mount');
-    if (window.ValusSpotlight) {
+    var searchInp = staticTop.querySelector('#vtoss-home-search');
+    var memMount = staticTop.querySelector('#valus-memory-ribbon-mount');
+    if (isFirstMount && window.ValusSpotlight) {
       if (typeof window.ValusSpotlight.renderMemoryRibbon === 'function' && memMount) {
         window.ValusSpotlight.renderMemoryRibbon(memMount, jumpToAptOnMap);
       }
       if (typeof window.ValusSpotlight.attach === 'function' && searchInp) {
         window.ValusSpotlight.attach({
           input: searchInp,
-          cmdBar: host.querySelector('.vtoss-cmd-bar'),
+          cmdBar: staticTop.querySelector('.vtoss-cmd-bar'),
           jumpAptFn: jumpToAptOnMap
         });
       }
     }
-    if (searchInp) {
+    if (isFirstMount && searchInp) {
       searchInp.addEventListener('keydown', function (e) {
         if (e.key !== 'Enter') return;
         var q = (searchInp.value || '').trim().toLowerCase();

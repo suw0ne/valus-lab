@@ -353,7 +353,7 @@
       type: 'coin',
       label: c.name + ' (' + c.sym + ')',
       sub: '코인 전종목',
-      href: './all-coins.html?q=' + encodeURIComponent(c.sym)
+      href: './all-coins.html?coin=' + encodeURIComponent(c.sym)
     });
     if (typeof window.jumpToCategory === 'function' && document.getElementById('valus-all-coins-mount')) {
       window.jumpToCategory('btc');
@@ -365,17 +365,21 @@
             el.setAttribute('data-vac-mounted', '1');
             window.ValusAllCoins.mount(el);
           }
-          var inp = el.querySelector('input[type="search"]');
-          if (inp) {
-            inp.value = c.sym;
-            inp.dispatchEvent(new Event('input', { bubbles: true }));
+          if (window.ValusAllCoins && typeof window.ValusAllCoins.focusCoin === 'function') {
+            window.ValusAllCoins.focusCoin(c.sym);
+          } else {
+            var inp = el.querySelector('input[type="search"]');
+            if (inp) {
+              inp.value = c.sym;
+              inp.dispatchEvent(new Event('input', { bubbles: true }));
+            }
           }
           el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
-      }, 220);
+      }, 240);
       return;
     }
-    window.location.href = './all-coins.html';
+    window.location.href = './all-coins.html?coin=' + encodeURIComponent(c.sym);
   }
 
   function runToolAction(tool) {

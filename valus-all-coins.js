@@ -183,6 +183,9 @@
       fxKrw: 1430,
       updatedAt: "",
       liveStatus: "마스터 로드 중…",
+      autoLive: true,
+      liveTimer: null,
+      refreshing: false,
       tab: "all", // all | krw | binance | kimp | watch
       theme: "all",
       query: "",
@@ -192,6 +195,64 @@
       selected: null,
       simMan: 100
     };
+
+    function computeMarketPulse(items) {
+      var btc = null;
+      var upCnt = 0;
+      var downCnt = 0;
+      var kimpSum = 0;
+      var kimpN = 0;
+      var topGainer = null;
+      for (var i = 0; i < items.length; i++) {
+        var x = items[i];
+        if (x.s === "BTC") btc = x;
+        if (x.ch > 0) upCnt++;
+        else if (x.ch < 0) downCnt++;
+        if (x.kp != null && x.vk >= 5) {
+          kimpSum += x.kp;
+          kimpN++;
+        }
+        if (x.vk >= 10 && (!topGainer || x.ch > topGainer.ch)) {
+          topGainer = x;
+        }
+      }
+      var avgKimp = kimpN > 0 ? Math.round((kimpSum / kimpN) * 100) / 100 : null;
+      var kimpZone = avgKimp == null ? "집계중" : avgKimp < 0 ? "역프" : avgKimp <= 2.5 ? "평온" : avgKimp <= 5.5 ? "과열 주의" : "극과열 경보";
+      return {
+        btc: btc,
+        upCnt: upCnt,
+        downCnt: downCnt,
+        avgKimp: avgKimp,
+        kimpZone: kimpZone,
+        topGainer: topGainer
+      };
+    }
+
+    function startAutoTimer() {
+      if (state.liveTimer) clearInterval(state.liveTimer);
+      state.liveTimer = setInterval(function () {
+        if (!state.autoLive || state.refreshing) return;
+        if (typeof document !== "undefined" && document.hidden) return;
+        refreshLivePrices();
+      }, 30000);
+    }
+
+    function focusCoinBySymbol(sym) {
+      var target = String(sym || "").trim().toUpperCase();
+      if (!target) return false;
+      var found = state.items.find(function (x) { return x.s === target; });
+      if (!found) return false;
+      state.selected = found;
+      state.query = "";
+      state.tab = "all";
+      state.theme = "all";
+      render();
+      var detailCol = root.querySelector(".vacn-detail-col");
+      if (detailCol && typeof detailCol.scrollIntoView === "function" && window.innerWidth <= 960) {
+        detailCol.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+      return true;
+    }
 
     function indexItems(rawItems) {
       return rawItems.map(function (it) {
@@ -210,10 +271,25 @@
       state.updatedAt = d.updated_at || "";
       state.items = indexItems(d.items || []);
       state.liveStatus = "총 " + state.items.length + "종 로드 완료 (" + state.updatedAt + ")";
+      // URL ?coin=BTC 지원
+      try {
+        var qs = new URLSearchParams(window.location.search || "");
+        var qCoin = qs.get("coin");
+        if (qCoin) {
+          var hit = state.items.find(function (x) { return x.s === qCoin.toUpperCase(); });
+          if (hit) state.selected = hit;
+        }
+      } catch (e) {}
       render();
+      startAutoTimer();
+      setTimeout(function () {
+        if (state.autoLive && !state.refreshing) refreshLivePrices();
+      }, 900);
     }
 
     async function refreshLivePrices() {
+      if (state.refreshing) return;
+      state.refreshing = true;
       state.liveStatus = "업비트·바이낸스 실시간 시세 동기화 중…";
       renderHeaderOnly();
       try {
@@ -285,9 +361,11 @@
       var now = new Date();
       var hh = String(now.getHours()).padStart(2, "0");
       var mm = String(now.getMinutes()).padStart(2, "0");
+      var ss = String(now.getSeconds()).padStart(2, "0");
       state.liveStatus = updated > 0
-        ? "실시간 갱신 완료 (" + hh + ":" + mm + " · 환율 " + Math.round(state.fxKrw).toLocaleString("ko-KR") + "원)"
+        ? "LIVE 실시간 (" + hh + ":" + mm + ":" + ss + " · 환율 " + Math.round(state.fxKrw).toLocaleString("ko-KR") + "원)"
         : "스냅샷 표시 중 (" + state.updatedAt + ")";
+      state.refreshing = false;
       render();
     }
 
@@ -371,13 +449,15 @@
         var rank = start + idx + 1;
         var isStar = watch.indexOf(it.s) >= 0;
         var chCls = it.ch > 0 ? "is-up" : it.ch < 0 ? "is-down" : "";
+        var chPill = Math.abs(it.ch) >= 5 ? (it.ch > 0 ? " vacn-pill-up" : " vacn-pill-down") : "";
         var kpTxt = it.kp == null ? "-" : (it.kp > 0 ? "+" : "") + it.kp.toFixed(2) + "%";
-        var kpCls = it.kp != null ? (it.kp >= 2 ? "is-up" : it.kp < 0 ? "is-down" : "") : "";
+        var kpCls = it.kp != null ? (it.kp >= 2.5 ? "is-up" : it.kp < 0 ? "is-down" : "") : "";
+        var kpBadge = it.kp != null && it.kp >= 3 ? " vacn-kp-hot" : it.kp != null && it.kp <= -0.5 ? " vacn-kp-cool" : "";
         var isSel = state.selected && state.selected.s === it.s;
         return (
           '<tr class="vacn-row' + (isSel ? " is-selected" : "") + '" data-sym="' + esc(it.s) + '">' +
             '<td><button type="button" class="vacn-star' + (isStar ? " is-on" : "") + '" data-star="' + esc(it.s) + '" aria-label="관심 등록">' + (isStar ? "★" : "☆") + "</button></td>" +
-            '<td class="vacn-rank">' + rank + "</td>" +
+            '<td class="vacn-rank vacn-hide-xs">' + rank + "</td>" +
             '<td class="vacn-name-cell">' +
               '<div class="vacn-coin-ko">' + esc(it.ko) + "</div>" +
               '<div class="vacn-coin-sym">' + esc(it.s) +
@@ -386,9 +466,9 @@
               "</div>" +
             "</td>" +
             '<td class="vacn-num"><strong>' + esc(fmtKrw(it.pk)) + '</strong><div class="vacn-sub-num">' + esc(fmtUsd(it.pu)) + "</div></td>" +
-            '<td class="vacn-num ' + chCls + '"><strong>' + (it.ch > 0 ? "+" : "") + it.ch.toFixed(2) + "%</strong></td>" +
-            '<td class="vacn-num ' + kpCls + '">' + esc(kpTxt) + "</td>" +
-            '<td class="vacn-num">' + esc(fmtVolEok(it.vk)) + "</td>" +
+            '<td class="vacn-num ' + chCls + '"><span class="vacn-chg-pill' + chPill + '">' + (it.ch > 0 ? "+" : "") + it.ch.toFixed(2) + "%</span></td>" +
+            '<td class="vacn-num ' + kpCls + '"><span class="vacn-kp-cell' + kpBadge + '">' + esc(kpTxt) + "</span></td>" +
+            '<td class="vacn-num vacn-hide-xs">' + esc(fmtVolEok(it.vk)) + "</td>" +
           "</tr>"
         );
       }).join("");
@@ -440,16 +520,50 @@
           "</div>";
       }
 
+      var pulse = computeMarketPulse(state.items);
+      var pulseHtml =
+        '<div class="vacn-pulse-grid" aria-label="실시간 코인 시장 요약">' +
+          '<button type="button" class="vacn-pulse-card" data-jump-coin="BTC">' +
+            '<span class="vacn-p-lbl">비트코인 (BTC)</span>' +
+            '<strong class="vacn-p-val vacn-val-strong">' + esc(pulse.btc ? fmtKrw(pulse.btc.pk) : "-") + "</strong>" +
+            '<span class="vacn-p-sub ' + (pulse.btc && pulse.btc.ch >= 0 ? "is-up" : "is-down") + '">' +
+              (pulse.btc ? (pulse.btc.ch > 0 ? "+" : "") + pulse.btc.ch.toFixed(2) + "% · 김프 " + (pulse.btc.kp != null ? (pulse.btc.kp > 0 ? "+" : "") + pulse.btc.kp.toFixed(2) + "%" : "-") : "-") +
+            "</span>" +
+          "</button>" +
+          '<div class="vacn-pulse-card">' +
+            '<span class="vacn-p-lbl">평균 김치프리미엄</span>' +
+            '<strong class="vacn-p-val vacn-val-strong ' + (pulse.avgKimp != null && pulse.avgKimp >= 3 ? "is-up" : pulse.avgKimp != null && pulse.avgKimp < 0 ? "is-down" : "") + '">' +
+              (pulse.avgKimp == null ? "-" : (pulse.avgKimp > 0 ? "+" : "") + pulse.avgKimp.toFixed(2) + "%") +
+            "</strong>" +
+            '<span class="vacn-p-sub">' + esc(pulse.kimpZone) + " · 환율 " + Math.round(state.fxKrw).toLocaleString("ko-KR") + "원</span>" +
+          "</div>" +
+          '<div class="vacn-pulse-card">' +
+            '<span class="vacn-p-lbl">전체 시장 등락</span>' +
+            '<strong class="vacn-p-val vacn-val-strong"><span class="is-up">▲' + pulse.upCnt + '</span> / <span class="is-down">▼' + pulse.downCnt + "</span></strong>" +
+            '<span class="vacn-p-sub">업비트 ' + krwCnt + " · 바이낸스 " + binCnt + "종</span>" +
+          "</div>" +
+          '<button type="button" class="vacn-pulse-card" data-jump-coin="' + esc(pulse.topGainer ? pulse.topGainer.s : "BTC") + '">' +
+            '<span class="vacn-p-lbl">거래대금 10억+ 급등 1위</span>' +
+            '<strong class="vacn-p-val vacn-val-strong">' + esc(pulse.topGainer ? pulse.topGainer.ko : "-") + "</strong>" +
+            '<span class="vacn-p-sub is-up">' + (pulse.topGainer ? pulse.topGainer.s + " +" + pulse.topGainer.ch.toFixed(2) + "%" : "-") + "</span>" +
+          "</button>" +
+        "</div>";
+
       root.innerHTML =
         '<div class="vacn-shell">' +
           '<div class="vacn-header">' +
             '<div class="vacn-h-left">' +
               '<span class="vacn-badge">2026 코인 전 종목 실시간 탐색기</span>' +
-              '<h2 class="vacn-title">업비트 · 바이낸스 전체 코인 697종 + 김치프리미엄</h2>' +
-              '<div class="vacn-status" id="vacnLiveStatus">' + esc(state.liveStatus) + "</div>" +
+              '<h2 class="vacn-title">업비트 · 바이낸스 전체 코인 ' + state.items.length + "종 + 김치프리미엄</h2>" +
+              '<div class="vacn-status" id="vacnLiveStatus"><span class="vacn-live-dot' + (state.autoLive ? " is-on" : "") + '"></span> ' + esc(state.liveStatus) + "</div>" +
             "</div>" +
-            '<button type="button" class="vacn-refresh-btn" id="vacnRefreshBtn">실시간 시세 갱신 ↻</button>' +
+            '<div class="vacn-h-actions">' +
+              '<button type="button" class="vacn-auto-btn' + (state.autoLive ? " is-on" : "") + '" id="vacnAutoBtn">' + (state.autoLive ? "LIVE 30초 ON" : "자동갱신 OFF") + "</button>" +
+              '<button type="button" class="vacn-refresh-btn" id="vacnRefreshBtn">지금 갱신 ↻</button>' +
+            "</div>" +
           "</div>" +
+
+          pulseHtml +
 
           '<div class="vacn-tabs">' + tabsHtml + "</div>" +
 
@@ -471,7 +585,7 @@
             '<div class="vacn-table-col">' +
               '<div class="vacn-table-scroll">' +
                 '<table class="vacn-table">' +
-                  "<thead><tr><th></th><th>#</th><th>종목</th><th>현재가 (KRW/USDT)</th><th>24h</th><th>김프</th><th>거래대금</th></tr></thead>" +
+                  "<thead><tr><th></th><th class=\"vacn-hide-xs\">#</th><th>종목</th><th class=\"vacn-num\">현재가</th><th class=\"vacn-num\">24h</th><th class=\"vacn-num\">김프</th><th class=\"vacn-num vacn-hide-xs\">거래대금</th></tr></thead>" +
                   "<tbody>" + (rowsHtml || '<tr><td colspan="7" class="vacn-empty-row">조건에 맞는 코인이 없습니다.</td></tr>') + "</tbody>" +
                 "</table>" +
               "</div>" +
@@ -494,6 +608,20 @@
     function bindEvents() {
       var refBtn = root.querySelector("#vacnRefreshBtn");
       if (refBtn) refBtn.addEventListener("click", refreshLivePrices);
+
+      var autoBtn = root.querySelector("#vacnAutoBtn");
+      if (autoBtn) {
+        autoBtn.addEventListener("click", function () {
+          state.autoLive = !state.autoLive;
+          render();
+        });
+      }
+
+      root.querySelectorAll("[data-jump-coin]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          focusCoinBySymbol(b.getAttribute("data-jump-coin"));
+        });
+      });
 
       root.querySelectorAll("[data-tab]").forEach(function (b) {
         b.addEventListener("click", function () {
@@ -541,12 +669,7 @@
 
       root.querySelectorAll("[data-sym]").forEach(function (tr) {
         tr.addEventListener("click", function () {
-          var sym = tr.getAttribute("data-sym");
-          var found = state.items.find(function (x) { return x.s === sym; });
-          if (found) {
-            state.selected = found;
-            render();
-          }
+          focusCoinBySymbol(tr.getAttribute("data-sym"));
         });
       });
 
@@ -581,11 +704,16 @@
       render();
     });
 
-    return { refresh: refreshLivePrices };
+    var inst = { refresh: refreshLivePrices, focusCoin: focusCoinBySymbol };
+    api._instance = inst;
+    return inst;
   }
 
   var api = {
     mount: mount,
+    focusCoin: function (sym) {
+      return api._instance ? api._instance.focusCoin(sym) : false;
+    },
     filterAndSortCoins: filterAndSortCoins,
     fmtKrw: fmtKrw,
     fmtUsd: fmtUsd,
