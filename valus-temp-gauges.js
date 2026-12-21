@@ -15,6 +15,7 @@
     apts: null,
     quotes: null,
     macro: null,
+    coins: null,
     live: null,
     showMethod: false,
     mixId: 'balanced',
@@ -80,7 +81,7 @@
         '집값 중 전세 ' + avgJr.toFixed(0) + '%'
       ],
       action: 'map',
-      cta: '전국 실거래 지도 보기 ›'
+      cta: '전국 43,973 실거래 지도 ↑'
     };
   }
 
@@ -114,7 +115,7 @@
         '미국 증시 ' + Math.round(usAvg) + '°'
       ],
       action: 'kr',
-      cta: '쉬운 종목 탐색 · 수익 계산 ›'
+      cta: '한·미 16,508 전종목 · 수익 계산 ›'
     };
   }
 
@@ -127,17 +128,29 @@
     var kimp = (lv && lv.crypto && lv.crypto.BTC && lv.crypto.BTC.kimpPct != null && isFinite(Number(lv.crypto.BTC.kimpPct)))
       ? Number(lv.crypto.BTC.kimpPct)
       : null;
+    var coinList = (cache.coins && Array.isArray(cache.coins.items)) ? cache.coins.items : [];
+    var coinTotal = coinList.length;
+    if (kimp == null && coinList.length) {
+      var kpArr = coinList.filter(function (c) { return c && c.kp != null && isFinite(Number(c.kp)) && Math.abs(Number(c.kp)) < 30; });
+      if (kpArr.length) {
+        kimp = kpArr.reduce(function (acc, c) { return acc + Number(c.kp); }, 0) / kpArr.length;
+      }
+    }
 
     // 김프 -4% -> 10점, 0% -> 45점, +5% -> 85점, +8% -> 100점
     var kimpScore = kimp != null ? clamp(45 + kimp * 8, 0, 100) : fng;
     var score = Math.round(clamp(fng * 0.80 + kimpScore * 0.20, 0, 100));
 
-    var chips = ['시장 심리 ' + Math.round(fng) + '점'];
+    var chips = ['심리 ' + Math.round(fng) + '점'];
     if (kimp != null) {
-      chips.push(kimp >= 0 ? ('국내 +' + kimp.toFixed(1) + '% 비쌈') : ('국내 ' + kimp.toFixed(1) + '% 쌈'));
+      chips.push(kimp >= 0 ? ('김프 +' + kimp.toFixed(1) + '%') : ('역프 ' + kimp.toFixed(1) + '%'));
     } else if (snap.btc_change_24h != null) {
       var c24 = Number(snap.btc_change_24h);
       chips.push('하루 ' + (c24 >= 0 ? '+' : '') + c24.toFixed(1) + '%');
+    }
+    if (coinTotal > 0) {
+      var upCnt = coinList.filter(function (c) { return Number(c.ch) > 0; }).length;
+      chips.push('상승 ' + Math.round((upCnt / coinTotal) * 100) + '%');
     }
     var easyBt = score <= 25
       ? '투자 심리가 꽁꽁 얼어 가격이 크게 식어 있어요.'
@@ -147,7 +160,7 @@
       easy: easyBt,
       chips: chips,
       action: 'btc',
-      cta: '시세 · 매달 모으기 계산 ›'
+      cta: '코인 ' + (coinTotal || 732) + ' 전종목 · 김프 ›'
     };
   }
 
@@ -282,6 +295,13 @@
     host.querySelectorAll('[data-vtg-act]').forEach(function (btn) {
       btn.onclick = function () {
         var act = btn.dataset.vtgAct;
+        if (act === 'map') {
+          var mEl = document.getElementById('valus-nationwide-map-mount');
+          if (mEl) {
+            mEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            return;
+          }
+        }
         if (typeof window.jumpToCategory === 'function') window.jumpToCategory(act);
       };
     });
@@ -335,6 +355,11 @@
     fetch('./macro_pulse.json?t=' + t)
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { if (d) { cache.macro = d; refreshAll(); } })
+      .catch(function () {});
+
+    fetch('./coins_all/coins_master.json?t=' + t)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d) { cache.coins = d; refreshAll(); } })
       .catch(function () {});
   }
 
