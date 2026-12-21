@@ -202,7 +202,10 @@
     var state = {
       dealMode: "trade", // trade | rent
       ptype: "all", // all | apt | silv | offi
+      areaBand: "all", // all | p20 | p30 | p40
       priceBand: "all", // all | u5 | b5_10 | b10_20 | o20
+      onlyNewHigh: false,
+      compareList: [], // 최대 2개 단지 1초 비교 [{ wid, apt, dName }]
       selectedLawd: (opts && opts.defaultLawd) || "11680",
       selectedApt: null,
       selectedArea: "all",
@@ -251,6 +254,12 @@
                 '<option value="silv">분양·입주권</option>' +
                 '<option value="offi">오피스텔</option>' +
               "</select>" +
+              '<select id="vnmAreaBandSelect" class="vnm-select" aria-label="평형대 필터">' +
+                '<option value="all">전체 평형</option>' +
+                '<option value="p20">~20평대 (≤65㎡)</option>' +
+                '<option value="p30">30평대 (66~95㎡)</option>' +
+                '<option value="p40">40평대+ (96㎡↑)</option>' +
+              "</select>" +
               '<select id="vnmPriceSelect" class="vnm-select" aria-label="가격대 필터">' +
                 '<option value="all">전체 가격대</option>' +
                 '<option value="u5">5억 이하</option>' +
@@ -258,6 +267,7 @@
                 '<option value="b10_20">10억 ~ 20억</option>' +
                 '<option value="o20">20억 초과</option>' +
               "</select>" +
+              '<button type="button" id="vnmHighOnlyBtn" class="vnm-toggle-pill" aria-pressed="false">🔥 신고가만</button>' +
             "</div>" +
           "</div>" +
         "</div>" +
@@ -268,6 +278,7 @@
             '<div class="vnm-map-hud" id="vnmMapHud">지도를 확대하면 해당 시군구의 모든 아파트 실거래가 핀이 표시됩니다</div>' +
           "</div>" +
           '<aside class="vnm-drawer" id="vnmDrawer" aria-label="단지 실거래 상세">' +
+            '<div id="vnmCompareDock" class="vnm-compare-dock" hidden></div>' +
             '<div class="vnm-drawer-inner" id="vnmDrawerBody">' +
               '<div class="vnm-drawer-placeholder">' +
                 '<strong>지도 위 아파트 가격 핀을 클릭하거나<br />상단에서 단지명을 검색해 보세요</strong>' +
@@ -281,11 +292,14 @@
     var statBadge = root.querySelector("#vnmStatBadge");
     var mapHud = root.querySelector("#vnmMapHud");
     var drawerEl = root.querySelector("#vnmDrawer");
+    var compareDock = root.querySelector("#vnmCompareDock");
     var drawerBody = root.querySelector("#vnmDrawerBody");
     var searchInput = root.querySelector("#vnmSearchInput");
     var searchResults = root.querySelector("#vnmSearchResults");
     var ptypeSel = root.querySelector("#vnmPtypeSelect");
+    var areaBandSel = root.querySelector("#vnmAreaBandSelect");
     var priceSel = root.querySelector("#vnmPriceSelect");
+    var highOnlyBtn = root.querySelector("#vnmHighOnlyBtn");
 
     function clearMarkers() {
       for (var i = 0; i < state.markers.length; i++) {
@@ -305,6 +319,35 @@
       return null;
     }
 
+    function isNewHighComplex(apt) {
+      return Boolean(
+        apt &&
+        apt.latest_trade &&
+        apt.max_price_man &&
+        Number(apt.latest_trade.price_man) >= Number(apt.max_price_man) &&
+        Number(apt.trade_count || 0) >= 2
+      );
+    }
+
+    function matchAreaBand(apt, band) {
+      if (band === "all") return true;
+      var inBand = function (sqm) {
+        var a = Number(sqm || 0);
+        if (a <= 0) return false;
+        if (band === "p20") return a <= 65;
+        if (band === "p30") return a > 65 && a <= 95;
+        if (band === "p40") return a > 95;
+        return true;
+      };
+      var ref = state.dealMode === "rent" ? getLatestRent(apt) : apt.latest_trade;
+      if (ref && inBand(ref.area_m2 || ref.area)) return true;
+      var arr = state.dealMode === "rent" ? (apt.rents || []) : (apt.trades || []);
+      for (var i = 0; i < arr.length; i++) {
+        if (inBand(arr[i].area_m2 || arr[i].area)) return true;
+      }
+      return false;
+    }
+
     function passFilters(apt) {
       if (state.ptype !== "all" && (apt.ptype || "apt") !== state.ptype) return false;
       var lr = state.dealMode === "rent" ? getLatestRent(apt) : null;
@@ -312,11 +355,81 @@
         ? Number((lr && lr.deposit_man) || 0)
         : Number((apt.latest_trade && apt.latest_trade.price_man) || 0);
       if (p <= 0) return false;
+      if (!matchAreaBand(apt, state.areaBand)) return false;
+      if (state.onlyNewHigh && !isNewHighComplex(apt)) return false;
       if (state.priceBand === "u5" && p > 50000) return false;
       if (state.priceBand === "b5_10" && (p <= 50000 || p > 100000)) return false;
       if (state.priceBand === "b10_20" && (p <= 100000 || p > 200000)) return false;
       if (state.priceBand === "o20" && p <= 200000) return false;
       return true;
+    }
+
+    function toggleCompareApt(apt, dName) {
+      var wid = aptWatchId(dName, apt);
+      var idx = state.compareList.findIndex(function (x) { return x.wid === wid; });
+      if (idx >= 0) {
+        state.compareList.splice(idx, 1);
+        renderCompareDock();
+        return false;
+      }
+      if (state.compareList.length >= 2) {
+        state.compareList.shift();
+      }
+      state.compareList.push({ wid: wid, apt: apt, dName: dName || "" });
+      renderCompareDock();
+      return true;
+    }
+
+    function renderCompareDock() {
+      if (!compareDock) return;
+      if (!state.compareList.length) {
+        compareDock.hidden = true;
+        compareDock.innerHTML = "";
+        return;
+      }
+      compareDock.hidden = false;
+      if (state.compareList.length === 1) {
+        var one = state.compareList[0];
+        compareDock.innerHTML =
+          '<div class="vnm-cmp-head">' +
+            '<span>⚖️ 1초 비교 (1/2 선택됨)</span>' +
+            '<button type="button" class="vnm-cmp-clr" id="vnmCmpClear">비우기</button>' +
+          "</div>" +
+          '<div class="vnm-cmp-hint"><strong>' + esc(one.apt.apt) + "</strong> 선택됨 · 다른 아파트에서 <b>⚖️ 비교</b>를 누르면 나란히 비교됩니다.</div>";
+      } else {
+        var c1 = state.compareList[0], c2 = state.compareList[1];
+        var p1 = Number((c1.apt.latest_trade && c1.apt.latest_trade.price_man) || 0);
+        var p2 = Number((c2.apt.latest_trade && c2.apt.latest_trade.price_man) || 0);
+        var r1 = getLatestRent(c1.apt), r2 = getLatestRent(c2.apt);
+        var j1 = Number((r1 && r1.deposit_man) || 0), j2 = Number((r2 && r2.deposit_man) || 0);
+        var jr1 = p1 > 0 && j1 > 0 ? Math.round((j1 / p1) * 100) + "%" : "-";
+        var jr2 = p2 > 0 && j2 > 0 ? Math.round((j2 / p2) * 100) + "%" : "-";
+        var diffMan = p1 - p2;
+        var diffTxt = diffMan === 0 ? "동일" : (diffMan > 0 ? c1.apt.apt + " +" + fmtUk(diffMan) : c2.apt.apt + " +" + fmtUk(Math.abs(diffMan)));
+        compareDock.innerHTML =
+          '<div class="vnm-cmp-head">' +
+            '<span>⚖️ 2단지 1초 비교</span>' +
+            '<button type="button" class="vnm-cmp-clr" id="vnmCmpClear">닫기</button>' +
+          "</div>" +
+          '<table class="vnm-cmp-table">' +
+            "<thead><tr><th>항목</th><th>" + esc(String(c1.apt.apt || "").slice(0, 9)) + "</th><th>" + esc(String(c2.apt.apt || "").slice(0, 9)) + "</th></tr></thead>" +
+            "<tbody>" +
+              "<tr><td>최근매매</td><td><strong>" + esc(fmtUk(p1)) + "</strong></td><td><strong>" + esc(fmtUk(p2)) + "</strong></td></tr>" +
+              "<tr><td>기간최고</td><td>" + esc(fmtUk(c1.apt.max_price_man || p1)) + "</td><td>" + esc(fmtUk(c2.apt.max_price_man || p2)) + "</td></tr>" +
+              "<tr><td>전세·비율</td><td>" + esc(fmtUk(j1)) + " (" + jr1 + ")</td><td>" + esc(fmtUk(j2)) + " (" + jr2 + ")</td></tr>" +
+              "<tr><td>연식·거래</td><td>" + esc(c1.apt.build_year || "-") + "·" + (c1.apt.trade_count || 0) + "건</td><td>" + esc(c2.apt.build_year || "-") + "·" + (c2.apt.trade_count || 0) + "건</td></tr>" +
+            "</tbody>" +
+          "</table>" +
+          '<div class="vnm-cmp-diff">매매가 차이: <strong>' + esc(diffTxt) + "</strong></div>";
+      }
+      var clr = compareDock.querySelector("#vnmCmpClear");
+      if (clr) {
+        clr.addEventListener("click", function () {
+          state.compareList = [];
+          renderCompareDock();
+          if (state.selectedApt) renderDetail();
+        });
+      }
     }
 
     function renderViewportList() {
@@ -359,10 +472,11 @@
         var p = priceOf(it);
         var wid = aptWatchId(it.dName, a);
         var isStar = saved.indexOf(wid) >= 0;
+        var isHigh = isNewHighComplex(a);
         return (
           '<button type="button" class="vnm-list-item" data-vidx="' + idx + '">' +
             '<div class="vnm-li-left">' +
-              '<div class="vnm-li-name">' + (isStar ? '<span class="vnm-li-star">★</span> ' : "") + esc(a.apt || "") + "</div>" +
+              '<div class="vnm-li-name">' + (isStar ? '<span class="vnm-li-star">★</span> ' : "") + (isHigh ? '<span class="vnm-li-high">신고가</span> ' : "") + esc(a.apt || "") + "</div>" +
               '<div class="vnm-li-sub">' + esc((a.dong || "") + (a.build_year ? " · " + a.build_year + "년" : "") + " · 거래 " + (a.trade_count || 0) + "건") + "</div>" +
             "</div>" +
             '<div class="vnm-li-price">' + esc(fmtUk(p)) + "</div>" +
@@ -471,6 +585,7 @@
       var coordLabel = apt.coord_quality === "exact" ? "정밀 단지 좌표" : "법정동 기준 위치";
       var wid = aptWatchId(dName, apt);
       var isSaved = readSavedApts().indexOf(wid) >= 0;
+      var isCompared = state.compareList.some(function (x) { return x.wid === wid; });
 
       drawerBody.innerHTML =
         '<div class="vnm-d-head">' +
@@ -487,8 +602,9 @@
 
         '<div class="vnm-d-actions">' +
           '<button type="button" class="vnm-act-btn' + (isSaved ? " is-saved" : "") + '" id="vnmSaveAptBtn">' + (isSaved ? "★ 저장됨" : "☆ 관심") + "</button>" +
-          '<button type="button" class="vnm-act-btn is-port" id="vnmPortAptBtn">💼 자산 담기</button>' +
-          '<button type="button" class="vnm-act-btn" id="vnmCopy3Btn">📋 3줄 복사</button>' +
+          '<button type="button" class="vnm-act-btn' + (isCompared ? " is-cmp" : "") + '" id="vnmCompareAptBtn">' + (isCompared ? "⚖️ 비교중" : "⚖️ 비교") + "</button>" +
+          '<button type="button" class="vnm-act-btn is-port" id="vnmPortAptBtn">💼 자산</button>' +
+          '<button type="button" class="vnm-act-btn" id="vnmCopy3Btn">📋 복사</button>' +
         "</div>" +
         '<div class="vnm-d-toast" id="vnmDetailToast"></div>' +
 
@@ -539,6 +655,15 @@
           var pVal = (lt && lt.price_man) || maxP || (lr && lr.deposit_man) || 0;
           var ok = addAptToPortfolio(apt, dName, pVal);
           if (dToast) dToast.textContent = ok ? "내 자산 포트폴리오에 저장했습니다." : "저장 실패";
+        });
+      }
+      var cmpBtn = drawerBody.querySelector("#vnmCompareAptBtn");
+      if (cmpBtn) {
+        cmpBtn.addEventListener("click", function () {
+          var added = toggleCompareApt(apt, dName);
+          renderDetail();
+          var t = drawerBody.querySelector("#vnmDetailToast");
+          if (t) t.textContent = added ? "1초 비교 목록에 담았습니다." : "비교 목록에서 제외했습니다.";
         });
       }
       var copyBtn = drawerBody.querySelector("#vnmCopy3Btn");
@@ -775,10 +900,26 @@
       renderViewportPins();
     });
 
+    if (areaBandSel) {
+      areaBandSel.addEventListener("change", function () {
+        state.areaBand = areaBandSel.value;
+        renderViewportPins();
+      });
+    }
+
     priceSel.addEventListener("change", function () {
       state.priceBand = priceSel.value;
       renderViewportPins();
     });
+
+    if (highOnlyBtn) {
+      highOnlyBtn.addEventListener("click", function () {
+        state.onlyNewHigh = !state.onlyNewHigh;
+        highOnlyBtn.classList.toggle("is-active", state.onlyNewHigh);
+        highOnlyBtn.setAttribute("aria-pressed", state.onlyNewHigh ? "true" : "false");
+        renderViewportPins();
+      });
+    }
 
     root.querySelectorAll("[data-fly]").forEach(function (btn) {
       btn.addEventListener("click", function () {

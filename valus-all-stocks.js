@@ -63,7 +63,7 @@
       var raw = localStorage.getItem(PORTFOLIO_KEY);
       var list = raw ? JSON.parse(raw) : [];
       if (!Array.isArray(list)) list = [];
-      var fx = 1325.5;
+      var fx = Number(state.usdKrw || 0) || 1342;
       var unitKrw = item.isUs ? Math.round(item.price * fx) : Math.round(item.price);
       var qty = unitKrw > 0 ? Math.max(1, Math.round(1000000 / unitKrw)) : 1;
       var valMan = Math.max(1, Math.round((qty * unitKrw) / 10000));
@@ -106,6 +106,7 @@
     page: 1,
     pageSize: 40,
     selectedItem: null,
+    usdKrw: 1342,
     mountEl: null
   };
 
@@ -391,8 +392,9 @@
           (it.enName ? '<div style="font-size:0.74rem;color:#6b7684;margin-top:2px;">' + esc(it.enName) + '</div>' : '') +
         '</div>' +
         '<div class="vas-acts">' +
-          '<button type="button" class="vas-btn-sim" id="vas-detail-sim">예상수익 시뮬레이터로 보내기 →</button>' +
-          '<button type="button" class="vas-btn-port" id="vas-detail-port">💼 내 순자산에 담기</button>' +
+          '<button type="button" class="vas-btn-sim" id="vas-detail-sim">예상수익 시뮬레이터 →</button>' +
+          '<button type="button" class="vas-btn-port" id="vas-detail-port">💼 순자산 담기</button>' +
+          '<button type="button" class="vas-btn-info" id="vas-detail-copy">📋 3줄 복사</button>' +
           '<button type="button" class="vas-btn-info" id="vas-detail-close">닫기</button>' +
         '</div>' +
       '</div>' +
@@ -513,6 +515,27 @@
             dPort.textContent = '✓ 순자산 저장됨 · 보러가기 →';
             dPort.onclick = function () { window.location.href = './portfolio.html'; };
           }
+        };
+      }
+      var dCopy = detailMount.querySelector('#vas-detail-copy');
+      if (dCopy) {
+        dCopy.onclick = function () {
+          var it = state.selectedItem;
+          if (!it) return;
+          var pStr = it.isUs
+            ? ('$' + Number(it.price).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' (약 ' + Math.round(Number(it.price) * (state.usdKrw || 1342)).toLocaleString('ko-KR') + '원)')
+            : (Math.round(it.price).toLocaleString('ko-KR') + '원');
+          var chStr = it.chgPct != null ? ((it.chgPct >= 0 ? '+' : '') + it.chgPct.toFixed(2) + '%') : '기준가';
+          var metaStr = it.isUs ? (it.exch + ' · ' + (it.isEtf ? 'US ETF' : 'US 주식')) : (it.mkt + ' · 시총 ' + fmtCapEok(it.capEok));
+          var txt = '[' + it.name + ' (' + it.code + ')]\n' +
+            '· 현재가/기준가: ' + pStr + ' (' + chStr + ')\n' +
+            '· 구분: ' + metaStr + '\n' +
+            '(공개 거래소 시세 참고용 · 특정 종목 매수/매도 권유 아님)';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).catch(function () {});
+          }
+          dCopy.textContent = '✓ 복사됨';
+          setTimeout(function () { if (dCopy) dCopy.textContent = '📋 3줄 복사'; }, 1800);
         };
       }
       var dClose = detailMount.querySelector('#vas-detail-close');
@@ -740,6 +763,10 @@
     var el = typeof target === 'string' ? document.getElementById(target) : target;
     if (!el) return;
     state.mountEl = el;
+    fetch('./macro_pulse.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (m) {
+      var fx = Number(m && m.snapshots && m.snapshots.usd_krw);
+      if (fx > 900 && fx < 2500) state.usdKrw = fx;
+    }).catch(function () {});
     ensureMeta().then(function () {
       renderShell();
       ensureKr().then(renderTableOnly);

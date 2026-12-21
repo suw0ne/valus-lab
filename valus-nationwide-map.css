@@ -614,3 +614,105 @@
   color: #0b7a4b;
   margin-bottom: 6px;
 }
+
+/* v3 평형대·신고가 토글 & 2단지 1초 비교 도크 */
+.vnm-toggle-pill {
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid #d5dbe2;
+  background: #ffffff;
+  color: #4e5968;
+  font-size: 0.77rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+.vnm-toggle-pill.is-active {
+  border-color: #e11d48;
+  background: #fff1f2;
+  color: #e11d48;
+}
+
+.vnm-li-high {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: #fff1f2;
+  color: #e11d48;
+  font-size: 0.66rem;
+  font-weight: 800;
+  vertical-align: middle;
+}
+
+.vnm-act-btn.is-cmp {
+  border-color: #7c3aed;
+  background: #f5f3ff;
+  color: #6d28d9;
+}
+
+.vnm-compare-dock {
+  background: #f5f3ff;
+  border-bottom: 1px solid #ddd6fe;
+  padding: 12px 14px;
+}
+
+.vnm-cmp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #5b21b6;
+  margin-bottom: 6px;
+}
+
+.vnm-cmp-clr {
+  border: 0;
+  background: #ede9fe;
+  color: #5b21b6;
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 0.71rem;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.vnm-cmp-hint {
+  font-size: 0.75rem;
+  color: #4c1d95;
+  line-height: 1.45;
+}
+
+.vnm-cmp-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 9px;
+  overflow: hidden;
+  font-size: 0.73rem;
+}
+
+.vnm-cmp-table th,
+.vnm-cmp-table td {
+  padding: 6px 6px;
+  border-bottom: 1px solid #f1f5f9;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.vnm-cmp-table th {
+  background: #f8fafc;
+  color: #334155;
+  font-weight: 800;
+}
+
+.vnm-cmp-diff {
+  margin-top: 6px;
+  font-size: 0.75rem;
+  color: #5b21b6;
+  text-align: right;
+}
