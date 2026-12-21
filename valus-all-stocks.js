@@ -106,6 +106,7 @@
     page: 1,
     pageSize: 40,
     selectedItem: null,
+    compareList: [],
     usdKrw: 1342,
     mountEl: null
   };
@@ -393,6 +394,7 @@
         '</div>' +
         '<div class="vas-acts">' +
           '<button type="button" class="vas-btn-sim" id="vas-detail-sim">예상수익 시뮬레이터 →</button>' +
+          '<button type="button" class="vas-btn-info' + (isInCompare(it.code) ? ' is-cmp-on' : '') + '" id="vas-detail-cmp">' + (isInCompare(it.code) ? '⚖️ 비교 담김' : '⚖️ 비교') + '</button>' +
           '<button type="button" class="vas-btn-port" id="vas-detail-port">💼 순자산 담기</button>' +
           '<button type="button" class="vas-btn-info" id="vas-detail-copy">📋 3줄 복사</button>' +
           '<button type="button" class="vas-btn-info" id="vas-detail-close">닫기</button>' +
@@ -412,6 +414,81 @@
         (naverUrl ? '<a class="vas-ext-link is-naver" href="' + naverUrl + '" target="_blank" rel="noopener noreferrer">🟢 네이버 증권 시세 ↗</a>' : '') +
         '<a class="vas-ext-link" href="' + dartUrl + '" target="_blank" rel="noopener noreferrer">' + (it.isUs ? 'Yahoo Finance 시세 ↗' : '금융감독원 DART 전자공시 ↗') + '</a>' +
         '<a class="vas-ext-link" href="' + krxUrl + '" target="_blank" rel="noopener noreferrer">' + (it.isUs ? 'Google Finance 차트 ↗' : 'Yahoo Finance 글로벌 차트 ↗') + '</a>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function isInCompare(code) {
+    return state.compareList.some(function (x) { return x && x.code === code; });
+  }
+
+  function toggleCompareStock(item) {
+    if (!item || !item.code) return;
+    var idx = state.compareList.findIndex(function (x) { return x && x.code === item.code; });
+    if (idx >= 0) {
+      state.compareList.splice(idx, 1);
+    } else {
+      if (state.compareList.length >= 2) state.compareList.shift();
+      state.compareList.push(item);
+    }
+  }
+
+  function fmtStockPriceKrw(it) {
+    var fx = Number(state.usdKrw || 1342);
+    return it.isUs ? Math.round(Number(it.price || 0) * fx) : Math.round(Number(it.price || 0));
+  }
+
+  function fmtStockPriceDisplay(it) {
+    if (it.isUs) {
+      return '$' + Number(it.price || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) +
+        ' (약 ' + fmtStockPriceKrw(it).toLocaleString('ko-KR') + '원)';
+    }
+    return Math.round(Number(it.price || 0)).toLocaleString('ko-KR') + '원';
+  }
+
+  function renderCompareHtml() {
+    var list = state.compareList || [];
+    if (!list.length) return '';
+    if (list.length === 1) {
+      var a0 = list[0];
+      return '<div class="vas-cmp-dock" id="vas-cmp-dock">' +
+        '<div class="vas-cmp-head">' +
+          '<strong>⚖️ 1:1 종목 비교 준비 중 — ' + esc(a0.name) + ' (' + esc(a0.code) + ') 선택됨</strong>' +
+          '<button type="button" class="vas-btn-info" id="vas-cmp-clear">초기화</button>' +
+        '</div>' +
+        '<div class="vas-cmp-hint">표에서 비교할 두 번째 종목의 <strong>⚖️ 비교</strong> 버튼을 눌러 주세요. (국내↔미국 교차 비교 가능)</div>' +
+      '</div>';
+    }
+    var a = list[0], b = list[1];
+    var pA = fmtStockPriceDisplay(a), pB = fmtStockPriceDisplay(b);
+    var uA = fmtStockPriceKrw(a), uB = fmtStockPriceKrw(b);
+    var shA = uA > 0 ? (1000000 / uA >= 10 ? Math.floor(1000000 / uA).toLocaleString('ko-KR') + '주' : (1000000 / uA).toFixed(1) + '주') : '-';
+    var shB = uB > 0 ? (1000000 / uB >= 10 ? Math.floor(1000000 / uB).toLocaleString('ko-KR') + '주' : (1000000 / uB).toFixed(1) + '주') : '-';
+    var chA = a.chgPct != null ? ((a.chgPct >= 0 ? '+' : '') + a.chgPct.toFixed(2) + '%') : '-';
+    var chB = b.chgPct != null ? ((b.chgPct >= 0 ? '+' : '') + b.chgPct.toFixed(2) + '%') : '-';
+    var chWinA = a.chgPct != null && b.chgPct != null && a.chgPct > b.chgPct;
+    var chWinB = a.chgPct != null && b.chgPct != null && b.chgPct > a.chgPct;
+    var capA = a.isUs ? (a.exch + ' · ' + (a.isEtf ? 'US ETF' : 'US 주식')) : (a.mkt + ' · ' + fmtCapEok(a.capEok));
+    var capB = b.isUs ? (b.exch + ' · ' + (b.isEtf ? 'US ETF' : 'US 주식')) : (b.mkt + ' · ' + fmtCapEok(b.capEok));
+    var opmA = (!a.isUs && a.salesEok > 0) ? ((a.opEok / a.salesEok) * 100).toFixed(1) + '%' : (a.isEtf || a.mkt === 'ETF' ? 'ETF 분산' : '-');
+    var opmB = (!b.isUs && b.salesEok > 0) ? ((b.opEok / b.salesEok) * 100).toFixed(1) + '%' : (b.isEtf || b.mkt === 'ETF' ? 'ETF 분산' : '-');
+
+    return '<div class="vas-cmp-dock" id="vas-cmp-dock">' +
+      '<div class="vas-cmp-head">' +
+        '<strong>⚖️ 1:1 종목 비교: ' + esc(a.name) + ' vs ' + esc(b.name) + '</strong>' +
+        '<div class="vas-acts">' +
+          '<button type="button" class="vas-btn-info" id="vas-cmp-swap">↔ 순서</button>' +
+          '<button type="button" class="vas-btn-sim" id="vas-cmp-copy">📋 비교 3줄 복사</button>' +
+          '<button type="button" class="vas-btn-info" id="vas-cmp-clear">닫기</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="vas-cmp-grid">' +
+        '<div class="vas-cmp-row is-hd"><span>항목</span><span>' + esc(a.name) + ' (' + esc(a.code) + ')</span><span>' + esc(b.name) + ' (' + esc(b.code) + ')</span></div>' +
+        '<div class="vas-cmp-row"><span>현재가(환산)</span><strong>' + esc(pA) + '</strong><strong>' + esc(pB) + '</strong></div>' +
+        '<div class="vas-cmp-row"><span>당일 등락</span><strong class="' + (chWinA ? 'is-win' : '') + '">' + esc(chA) + '</strong><strong class="' + (chWinB ? 'is-win' : '') + '">' + esc(chB) + '</strong></div>' +
+        '<div class="vas-cmp-row"><span>시장 · 시총</span><span>' + esc(capA) + '</span><span>' + esc(capB) + '</span></div>' +
+        '<div class="vas-cmp-row"><span>100만 원 매수</span><span>약 ' + esc(shA) + '</span><span>약 ' + esc(shB) + '</span></div>' +
+        '<div class="vas-cmp-row"><span>영업이익률/유형</span><span>' + esc(opmA) + '</span><span>' + esc(opmB) + '</span></div>' +
       '</div>' +
     '</div>';
   }
@@ -470,6 +547,7 @@
           '<td class="r">' +
             '<div class="vas-acts">' +
               '<button type="button" class="vas-star-btn' + (isStarred(it.code) ? ' is-on' : '') + '" data-vas-star="' + esc(it.code) + '" title="관심 종목 저장">' + (isStarred(it.code) ? '★' : '☆') + '</button>' +
+              '<button type="button" class="vas-btn-info' + (isInCompare(it.code) ? ' is-cmp-on' : '') + '" data-vas-cmp="' + idx + '" title="1:1 비교 담기">⚖️</button>' +
               '<button type="button" class="vas-btn-sim" data-vas-sim="' + idx + '">예상수익</button>' +
               '<button type="button" class="vas-btn-info" data-vas-info="' + idx + '">상세</button>' +
             '</div>' +
@@ -483,6 +561,17 @@
           var savedChip = root.querySelector('[data-vas-theme="saved"]');
           if (savedChip) savedChip.textContent = '★ 내 관심 종목 (' + readWatchSet().length + ')';
           renderTableOnly();
+        };
+      });
+      tbody.querySelectorAll('[data-vas-cmp]').forEach(function (btn) {
+        btn.onclick = function () {
+          var item = slice[Number(btn.dataset.vasCmp)];
+          if (item) {
+            toggleCompareStock(item);
+            renderTableOnly();
+            var cd = root.querySelector('#vas-cmp-dock');
+            if (cd && state.compareList.length === 2) cd.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
         };
       });
       tbody.querySelectorAll('[data-vas-sim]').forEach(function (btn) {
@@ -504,10 +593,42 @@
       });
     }
 
+    var cmpMount = root.querySelector('#vas-compare-mount');
+    if (cmpMount) {
+      cmpMount.innerHTML = renderCompareHtml();
+      var cSwap = cmpMount.querySelector('#vas-cmp-swap');
+      if (cSwap) cSwap.onclick = function () { if (state.compareList.length === 2) { state.compareList.reverse(); renderTableOnly(); } };
+      var cClear = cmpMount.querySelector('#vas-cmp-clear');
+      if (cClear) cClear.onclick = function () { state.compareList = []; renderTableOnly(); };
+      var cCopy = cmpMount.querySelector('#vas-cmp-copy');
+      if (cCopy) {
+        cCopy.onclick = function () {
+          if (state.compareList.length < 2) return;
+          var a = state.compareList[0], b = state.compareList[1];
+          var txt = '[VALUS 1:1 종목 비교: ' + a.name + '(' + a.code + ') vs ' + b.name + '(' + b.code + ')]\n' +
+            '· ' + a.name + ': ' + fmtStockPriceDisplay(a) + (a.chgPct != null ? (' (' + (a.chgPct >= 0 ? '+' : '') + a.chgPct.toFixed(2) + '%)') : '') + '\n' +
+            '· ' + b.name + ': ' + fmtStockPriceDisplay(b) + (b.chgPct != null ? (' (' + (b.chgPct >= 0 ? '+' : '') + b.chgPct.toFixed(2) + '%)') : '') + '\n' +
+            '(공개 거래소 시세 참고용 · 특정 종목 매수/매도 권유 아님)';
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(function () {});
+          cCopy.textContent = '✓ 복사됨';
+          setTimeout(function () { if (cCopy) cCopy.textContent = '📋 비교 3줄 복사'; }, 1800);
+        };
+      }
+    }
+
     if (detailMount) {
       detailMount.innerHTML = renderDetailHtml();
       var dSim = detailMount.querySelector('#vas-detail-sim');
       if (dSim) dSim.onclick = function () { if (state.selectedItem) sendToSimulator(state.selectedItem); };
+      var dCmp = detailMount.querySelector('#vas-detail-cmp');
+      if (dCmp) {
+        dCmp.onclick = function () {
+          if (state.selectedItem) {
+            toggleCompareStock(state.selectedItem);
+            renderTableOnly();
+          }
+        };
+      }
       var dPort = detailMount.querySelector('#vas-detail-port');
       if (dPort) {
         dPort.onclick = function () {
@@ -610,6 +731,7 @@
           '<div class="vas-match-pill" id="vas-match-pill">불러오는 중...</div>' +
         '</div>' +
 
+        '<div id="vas-compare-mount"></div>' +
         '<div id="vas-detail-mount"></div>' +
 
         '<div class="vas-table-wrap">' +

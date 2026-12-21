@@ -539,3 +539,61 @@
   color: #027a48;
 }
 .vas-ext-link.is-naver:hover { background: #dcfce7; }
+
+/* VALUS LAB v158.0 — 16,508 한·미 전종목 1:1 비교 도크 */
+.vas-btn-info.is-cmp-on {
+  background: #191f28;
+  color: #ffffff;
+  border-color: #191f28;
+}
+.vas-cmp-dock {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #f8fbff;
+  border: 1.5px solid #bfdbfe;
+}
+.vas-cmp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.84rem;
+  color: #191f28;
+}
+.vas-cmp-hint {
+  font-size: 0.77rem;
+  color: #4e5968;
+  font-weight: 600;
+}
+.vas-cmp-grid {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #dbeafe;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+}
+.vas-cmp-row {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  align-items: center;
+}
+.vas-cmp-row:last-child { border-bottom: 0; }
+.vas-cmp-row.is-hd {
+  background: #eff6ff;
+  font-weight: 800;
+  color: #1e3a8a;
+  font-size: 0.75rem;
+}
+.vas-cmp-row strong.is-win { color: #e11d48; }
+@media (max-width: 520px) {
+  .vas-cmp-row { grid-template-columns: 82px minmax(0, 1fr) minmax(0, 1fr); font-size: 0.72rem; padding: 7px 8px; }
+}
