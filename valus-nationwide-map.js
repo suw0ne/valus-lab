@@ -143,6 +143,50 @@
     return d;
   }
 
+  var APT_WATCH_KEY = "valus_saved_apts_v1";
+  var PORTFOLIO_KEY = "valus_networth_portfolio_v1";
+
+  function readSavedApts() {
+    try {
+      var arr = JSON.parse(localStorage.getItem(APT_WATCH_KEY) || "[]");
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+
+  function aptWatchId(dName, apt) {
+    return String(dName || "") + "|" + String(apt.dong || "") + "|" + String(apt.apt || "");
+  }
+
+  function toggleSavedApt(id) {
+    var arr = readSavedApts();
+    var idx = arr.indexOf(id);
+    if (idx >= 0) arr.splice(idx, 1);
+    else { arr.unshift(id); if (arr.length > 80) arr = arr.slice(0, 80); }
+    try { localStorage.setItem(APT_WATCH_KEY, JSON.stringify(arr)); } catch (e) {}
+    return idx < 0;
+  }
+
+  function addAptToPortfolio(apt, dName, priceMan) {
+    try {
+      var list = JSON.parse(localStorage.getItem(PORTFOLIO_KEY) || "[]");
+      if (!Array.isArray(list)) list = [];
+      var valMan = Math.max(100, Math.round(Number(priceMan) || 0));
+      list.unshift({
+        id: "vnp_apt_" + Date.now().toString(36),
+        cat: "real_estate",
+        name: String(apt.apt || "아파트") + " (" + String(apt.dong || "") + ")",
+        sub: String(dName || "") + " · 실거래가 1클릭 연결",
+        asset_key: "",
+        qty: 1,
+        value_man: valMan,
+        cost_man: valMan,
+        rate_pct: 0
+      });
+      localStorage.setItem(PORTFOLIO_KEY, JSON.stringify(list));
+      return true;
+    } catch (e) { return false; }
+  }
+
   function haversineSq(lat1, lng1, lat2, lng2) {
     var dlat = lat1 - lat2;
     var dlng = (lng1 - lng2) * 0.8;
@@ -162,6 +206,9 @@
       selectedLawd: (opts && opts.defaultLawd) || "11680",
       selectedApt: null,
       selectedArea: "all",
+      listSort: "vol", // vol | high | low | watch
+      viewportCandidates: [],
+      viewportRegionLabel: "",
       map: null,
       markers: [],
       indexData: null,
@@ -180,10 +227,12 @@
             "</div>" +
             '<div class="vnm-quick-regions" id="vnmQuickRegions">' +
               '<button type="button" class="vnm-reg-chip is-active" data-fly="37.5172,127.0473,12.8,11680">강남구</button>' +
-              '<button type="button" class="vnm-reg-chip" data-fly="37.5665,126.978,10.8,">서울 전체</button>' +
-              '<button type="button" class="vnm-reg-chip" data-fly="37.3827,127.1189,12.5,41135">분당구</button>' +
-              '<button type="button" class="vnm-reg-chip" data-fly="35.1631,129.1635,12.5,26350">해운대구</button>' +
-              '<button type="button" class="vnm-reg-chip" data-fly="36.4,127.8,6.6,">전국 보기</button>' +
+              '<button type="button" class="vnm-reg-chip" data-fly="37.5665,126.978,10.8,">서울</button>' +
+              '<button type="button" class="vnm-reg-chip" data-fly="37.3827,127.1189,12.5,41135">분당</button>' +
+              '<button type="button" class="vnm-reg-chip" data-fly="35.1631,129.1635,12.5,26350">부산 해운대</button>' +
+              '<button type="button" class="vnm-reg-chip" data-fly="35.8581,128.6306,12.5,27260">대구 수성</button>' +
+              '<button type="button" class="vnm-reg-chip" data-fly="36.4801,127.2890,12.3,36110">세종</button>' +
+              '<button type="button" class="vnm-reg-chip" data-fly="36.4,127.8,6.6,">전국</button>' +
             "</div>" +
           "</div>" +
           '<div class="vnm-controls">' +
@@ -245,10 +294,22 @@
       state.markers = [];
     }
 
+    function getLatestRent(apt) {
+      if (!apt) return null;
+      if (apt.latest_jeonse && Number(apt.latest_jeonse.deposit_man) > 0) return apt.latest_jeonse;
+      if (apt.latest_rent && Number(apt.latest_rent.deposit_man) > 0) return apt.latest_rent;
+      if (Array.isArray(apt.rents) && apt.rents.length) {
+        var j = apt.rents.find(function (r) { return Number(r.monthly_man || 0) === 0 && Number(r.deposit_man) > 0; });
+        return j || apt.rents[0];
+      }
+      return null;
+    }
+
     function passFilters(apt) {
       if (state.ptype !== "all" && (apt.ptype || "apt") !== state.ptype) return false;
+      var lr = state.dealMode === "rent" ? getLatestRent(apt) : null;
       var p = state.dealMode === "rent"
-        ? Number((apt.latest_rent && apt.latest_rent.deposit_man) || 0)
+        ? Number((lr && lr.deposit_man) || 0)
         : Number((apt.latest_trade && apt.latest_trade.price_man) || 0);
       if (p <= 0) return false;
       if (state.priceBand === "u5" && p > 50000) return false;
@@ -256,6 +317,84 @@
       if (state.priceBand === "b10_20" && (p <= 100000 || p > 200000)) return false;
       if (state.priceBand === "o20" && p <= 200000) return false;
       return true;
+    }
+
+    function renderViewportList() {
+      if (state.selectedApt) return;
+      var saved = readSavedApts();
+      var list = state.viewportCandidates.slice();
+      var priceOf = function (it) {
+        var lr = state.dealMode === "rent" ? getLatestRent(it.apt) : null;
+        return state.dealMode === "rent"
+          ? Number((lr && lr.deposit_man) || 0)
+          : Number((it.apt.latest_trade && it.apt.latest_trade.price_man) || 0);
+      };
+      if (state.listSort === "watch") {
+        list = list.filter(function (it) { return saved.indexOf(aptWatchId(it.dName, it.apt)) >= 0; });
+      }
+      if (state.listSort === "high") {
+        list.sort(function (a, b) { return priceOf(b) - priceOf(a); });
+      } else if (state.listSort === "low") {
+        list.sort(function (a, b) { return priceOf(a) - priceOf(b); });
+      } else {
+        list.sort(function (a, b) {
+          var tx = Number(a.apt.trade_count || 0) + Number(a.apt.rent_count || 0);
+          var ty = Number(b.apt.trade_count || 0) + Number(b.apt.rent_count || 0);
+          return ty - tx;
+        });
+      }
+
+      var top = list.slice(0, 30);
+      var sortBtns = [
+        ["vol", "거래량순"],
+        ["high", "최고가순"],
+        ["low", "최저가순"],
+        ["watch", "★ 관심"]
+      ].map(function (s) {
+        return '<button type="button" class="vnm-sort-chip' + (state.listSort === s[0] ? " is-active" : "") + '" data-lsort="' + s[0] + '">' + s[1] + "</button>";
+      }).join("");
+
+      var rows = top.map(function (it, idx) {
+        var a = it.apt;
+        var p = priceOf(it);
+        var wid = aptWatchId(it.dName, a);
+        var isStar = saved.indexOf(wid) >= 0;
+        return (
+          '<button type="button" class="vnm-list-item" data-vidx="' + idx + '">' +
+            '<div class="vnm-li-left">' +
+              '<div class="vnm-li-name">' + (isStar ? '<span class="vnm-li-star">★</span> ' : "") + esc(a.apt || "") + "</div>" +
+              '<div class="vnm-li-sub">' + esc((a.dong || "") + (a.build_year ? " · " + a.build_year + "년" : "") + " · 거래 " + (a.trade_count || 0) + "건") + "</div>" +
+            "</div>" +
+            '<div class="vnm-li-price">' + esc(fmtUk(p)) + "</div>" +
+          "</button>"
+        );
+      }).join("");
+
+      drawerBody.innerHTML =
+        '<div class="vnm-list-head">' +
+          '<strong>' + esc(state.viewportRegionLabel || "이 동네 실거래 단지") + " (" + list.length.toLocaleString("ko-KR") + "개)</strong>" +
+          '<div class="vnm-sort-row">' + sortBtns + "</div>" +
+        "</div>" +
+        (rows
+          ? '<div class="vnm-list-wrap">' + rows + "</div>"
+          : '<div class="vnm-drawer-placeholder"><strong>표시할 단지가 없습니다</strong><p>지도를 확대하거나 필터·관심 단지를 확인해 보세요.</p></div>');
+
+      drawerBody.querySelectorAll("[data-lsort]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.listSort = btn.getAttribute("data-lsort");
+          renderViewportList();
+        });
+      });
+      drawerBody.querySelectorAll("[data-vidx]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var item = top[Number(btn.getAttribute("data-vidx"))];
+          if (!item) return;
+          if (state.map && item.apt.lat && item.apt.lng) {
+            state.map.flyTo({ center: [item.apt.lng, item.apt.lat], zoom: Math.max(state.map.getZoom(), 14.5), duration: 500 });
+          }
+          openDetail(item.apt, item.dName);
+        });
+      });
     }
 
     function openDetail(apt, districtName) {
@@ -288,13 +427,14 @@
         : rents.filter(function (x) { return Math.round(Number(x.area_m2 || x.area || 0)) === Number(state.selectedArea); });
 
       var lt = filteredTrades[0] || apt.latest_trade;
-      var lr = filteredRents[0] || apt.latest_rent;
+      var jeonseFiltered = filteredRents.filter(function (r) { return Number(r.monthly_man || 0) === 0; });
+      var lr = jeonseFiltered[0] || filteredRents[0] || getLatestRent(apt);
       var maxP = filteredTrades.length
         ? Math.max.apply(null, filteredTrades.map(function (x) { return Number(x.price_man) || 0; }))
         : Number(apt.max_price_man || 0);
       var jeonseRatio = lt && lr && Number(lt.price_man) > 0 && Number(lr.deposit_man) > 0
         ? Math.round((Number(lr.deposit_man) / Number(lt.price_man)) * 100) + "%"
-        : "-";
+        : (apt.jeonse_ratio_pct != null ? Math.round(Number(apt.jeonse_ratio_pct)) + "%" : "-");
 
       var areaChips =
         '<button type="button" class="vnm-area-chip' + (state.selectedArea === "all" ? " is-active" : "") + '" data-area="all">전체 평형</button>' +
@@ -329,6 +469,8 @@
       }).join("");
 
       var coordLabel = apt.coord_quality === "exact" ? "정밀 단지 좌표" : "법정동 기준 위치";
+      var wid = aptWatchId(dName, apt);
+      var isSaved = readSavedApts().indexOf(wid) >= 0;
 
       drawerBody.innerHTML =
         '<div class="vnm-d-head">' +
@@ -340,8 +482,14 @@
               "매매 " + (apt.trade_count || trades.length) + "건 · 전월세 " + (apt.rent_count || rents.length) + "건 · " + coordLabel +
             "</div>" +
           "</div>" +
-          '<button type="button" class="vnm-d-close" id="vnmDrawerClose" aria-label="닫기">✕</button>' +
+          '<button type="button" class="vnm-d-close" id="vnmDrawerClose" aria-label="목록으로 돌아가기">✕</button>' +
         "</div>" +
+
+        '<div class="vnm-d-actions">' +
+          '<button type="button" class="vnm-act-btn' + (isSaved ? " is-saved" : "") + '" id="vnmSaveAptBtn">' + (isSaved ? "★ 관심 단지 저장됨" : "☆ 관심 단지 저장") + "</button>" +
+          '<button type="button" class="vnm-act-btn is-port" id="vnmPortAptBtn">내 자산 담기</button>' +
+        "</div>" +
+        '<div class="vnm-d-toast" id="vnmDetailToast"></div>' +
 
         '<div class="vnm-d-kpis">' +
           '<div class="vnm-d-kpi"><span>최근 매매</span><strong>' + esc(lt ? fmtUk(lt.price_man) : "-") + "</strong></div>" +
@@ -369,7 +517,27 @@
       var closeBtn = drawerBody.querySelector("#vnmDrawerClose");
       if (closeBtn) {
         closeBtn.addEventListener("click", function () {
+          state.selectedApt = null;
           drawerEl.classList.remove("is-open");
+          renderViewportList();
+        });
+      }
+      var saveBtn = drawerBody.querySelector("#vnmSaveAptBtn");
+      var dToast = drawerBody.querySelector("#vnmDetailToast");
+      if (saveBtn) {
+        saveBtn.addEventListener("click", function () {
+          var added = toggleSavedApt(wid);
+          renderDetail();
+          var t = drawerBody.querySelector("#vnmDetailToast");
+          if (t) t.textContent = added ? "관심 단지에 저장했습니다." : "관심 단지에서 해제했습니다.";
+        });
+      }
+      var portBtn = drawerBody.querySelector("#vnmPortAptBtn");
+      if (portBtn) {
+        portBtn.addEventListener("click", function () {
+          var pVal = (lt && lt.price_man) || maxP || (lr && lr.deposit_man) || 0;
+          var ok = addAptToPortfolio(apt, dName, pVal);
+          if (dToast) dToast.textContent = ok ? "내 자산 포트폴리오에 저장했습니다." : "저장 실패";
         });
       }
       drawerBody.querySelectorAll("[data-area]").forEach(function (btn) {
@@ -477,8 +645,9 @@
 
       toShow.forEach(function (item) {
         var a = item.apt;
+        var lrPin = state.dealMode === "rent" ? getLatestRent(a) : null;
         var p = state.dealMode === "rent"
-          ? Number((a.latest_rent && a.latest_rent.deposit_man) || 0)
+          ? Number((lrPin && lrPin.deposit_man) || 0)
           : Number((a.latest_trade && a.latest_trade.price_man) || 0);
         var isNewHigh = state.dealMode === "trade" && a.latest_trade && a.max_price_man && Number(a.latest_trade.price_man) >= Number(a.max_price_man) && Number(a.trade_count || 0) >= 3;
         var el = document.createElement("button");
@@ -498,6 +667,11 @@
       });
 
       var loadedNames = shards.filter(Boolean).map(function (s) { return s.full_name; }).join(" · ");
+      state.viewportCandidates = candidates;
+      state.viewportRegionLabel = loadedNames;
+      if (!state.selectedApt) {
+        renderViewportList();
+      }
       mapHud.textContent =
         loadedNames + " — 화면 내 " + candidates.length.toLocaleString("ko-KR") + "개 중 " + toShow.length + "개 아파트 실거래 핀 표시" +
         (candidates.length > toShow.length ? " (확대하면 숨겨진 단지까지 모두 표시)" : "");

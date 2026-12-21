@@ -481,3 +481,136 @@
     max-height: none;
   }
 }
+
+/* 호갱노노형 실시간 동네 목록 · 관심단지 · 포트폴리오 액션 */
+.vnm-list-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eef2f6;
+  margin-bottom: 8px;
+}
+
+.vnm-list-head strong {
+  font-size: 0.88rem;
+  color: #191f28;
+}
+
+.vnm-sort-row {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.vnm-sort-chip {
+  border: 1px solid #e5e8eb;
+  background: #f9fafb;
+  color: #4e5968;
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.vnm-sort-chip.is-active {
+  background: #191f28;
+  color: #ffffff;
+  border-color: #191f28;
+}
+
+.vnm-list-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.vnm-list-item {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid #f1f5f9;
+  background: #ffffff;
+  padding: 10px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+}
+
+.vnm-list-item:hover {
+  background: #f4f8ff;
+}
+
+.vnm-li-left {
+  min-width: 0;
+}
+
+.vnm-li-name {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #191f28;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vnm-li-star {
+  color: #f59e0b;
+}
+
+.vnm-li-sub {
+  font-size: 0.72rem;
+  color: #6b7684;
+  margin-top: 2px;
+}
+
+.vnm-li-price {
+  font-size: 0.86rem;
+  font-weight: 900;
+  color: #1b64da;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.vnm-d-actions {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.vnm-act-btn {
+  flex: 1 1 0;
+  border: 1px solid #d5dbe2;
+  background: #ffffff;
+  color: #333d4b;
+  border-radius: 9px;
+  padding: 7px 8px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.vnm-act-btn.is-saved {
+  border-color: #f59e0b;
+  background: #fffbeb;
+  color: #b45309;
+}
+
+.vnm-act-btn.is-port {
+  border-color: #1b64da;
+  background: #eef4ff;
+  color: #1b64da;
+}
+
+.vnm-d-toast {
+  min-height: 15px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: #0b7a4b;
+  margin-bottom: 6px;
+}
