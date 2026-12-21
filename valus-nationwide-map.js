@@ -820,15 +820,40 @@
       bootMap();
     })();
 
-    return {
+    var inst = {
       flyTo: function (lat, lng, zoom) {
         if (state.map) state.map.flyTo({ center: [lng, lat], zoom: zoom || 14.5, duration: 700 });
+      },
+      focusComplex: async function (lawdCd, aptName, dongName) {
+        var sd = await loadShard(lawdCd);
+        if (!sd || !sd.apartments) return false;
+        var found = sd.apartments.find(function (x) {
+          return x.apt === aptName && (!dongName || x.dong === dongName);
+        }) || sd.apartments.find(function (x) {
+          return x.apt === aptName;
+        });
+        if (!found) return false;
+        var hostEl = document.getElementById("valus-nationwide-map-mount");
+        if (hostEl) hostEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (state.map && found.lat && found.lng) {
+          state.map.flyTo({ center: [found.lng, found.lat], zoom: 15.0, duration: 750 });
+        }
+        openDetail(found, sd.full_name || "");
+        return true;
       }
     };
+    api._activeInstance = inst;
+    return inst;
   }
 
   var api = {
     mount: mount,
+    focusComplex: function (lawdCd, aptName, dongName) {
+      if (api._activeInstance && typeof api._activeInstance.focusComplex === "function") {
+        return api._activeInstance.focusComplex(lawdCd, aptName, dongName);
+      }
+      return Promise.resolve(false);
+    },
     fmtUk: fmtUk,
     fmtManFull: fmtManFull,
     toChoseong: toChoseong

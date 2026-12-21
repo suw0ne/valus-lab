@@ -209,6 +209,11 @@
   color: #b45309;
 }
 
+.vsp-badge.coin {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
 .vsp-item-txt {
   display: flex;
   flex-direction: column;

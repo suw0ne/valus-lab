@@ -121,8 +121,10 @@
     apts: null,
     krStocks: null,
     usStocks: null,
+    coins: null,
     loadingApts: false,
-    loadingStocks: false
+    loadingStocks: false,
+    loadingCoins: false
   };
 
   function readRecent() {
@@ -150,20 +152,31 @@
     if (cache.apts) return Promise.resolve(cache.apts);
     if (cache.loadingApts) return Promise.resolve([]);
     cache.loadingApts = true;
-    return fetch('./apartments_kr.json?v=690')
+    return fetch('./real_trades_kr/search_index.json')
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
         cache.loadingApts = false;
-        var list = (d && Array.isArray(d.apartments)) ? d.apartments : [];
-        cache.apts = list.map(function (a) {
-          var name = a.name || a.short || '';
-          var loc = [a.sido, a.gu, a.dong].filter(Boolean).join(' ');
+        var list = (d && Array.isArray(d.items)) ? d.items : [];
+        cache.apts = list.map(function (r) {
+          var isArr = Array.isArray(r);
+          var name = isArr ? (r[0] || '') : (r.a || r.apt || '');
+          var dong = isArr ? (r[1] || '') : (r.d || r.dong || '');
+          var lawd = String(isArr ? (r[2] || '') : (r.lc || r.lawd_cd || ''));
+          var sgg = isArr ? (r[3] || '') : (r.s || '');
+          var pMan = Number(isArr ? r[4] : (r.p || r.price_man)) || 0;
+          var loc = [sgg, dong].filter(Boolean).join(' ');
+          var pTxt = pMan >= 10000
+            ? (pMan / 10000).toFixed(2).replace(/\.00$/, '') + '억'
+            : (pMan > 0 ? Math.round(pMan).toLocaleString('ko-KR') + '만' : '전월세');
           return {
-            id: a.id,
+            id: lawd + ':' + name + ':' + dong,
+            lawd: lawd,
+            dong: dong,
             name: name,
             loc: loc,
-            price: a.price ? (Number(a.price) >= 10000 ? (Number(a.price) / 10000).toFixed(1) + '억' : Number(a.price).toLocaleString('ko-KR') + '만') : '',
-            _q: (name + ' ' + (a.short || '') + ' ' + loc).toLowerCase(),
+            priceMan: pMan,
+            price: pTxt,
+            _q: (name + ' ' + dong + ' ' + sgg).toLowerCase(),
             _cho: toChoseong(name)
           };
         });
@@ -172,6 +185,44 @@
       .catch(function () {
         cache.loadingApts = false;
         cache.apts = [];
+        return [];
+      });
+  }
+
+  function ensureCoins() {
+    if (cache.coins) return Promise.resolve(cache.coins);
+    if (cache.loadingCoins) return Promise.resolve([]);
+    cache.loadingCoins = true;
+    return fetch('./coins_all/coins_master.json')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        cache.loadingCoins = false;
+        var list = (d && Array.isArray(d.items)) ? d.items : [];
+        cache.coins = list.map(function (c) {
+          var sym = String(c.s || '');
+          var ko = String(c.ko || sym);
+          var en = String(c.en || '');
+          var pk = Number(c.pk || 0);
+          var pu = Number(c.pu || 0);
+          return {
+            sym: sym,
+            name: ko,
+            enName: en,
+            pk: pk,
+            pu: pu,
+            ch: c.ch != null ? Number(c.ch) : null,
+            kp: c.kp != null ? Number(c.kp) : null,
+            vk: Number(c.vk || 0),
+            hasKrw: pk > 0,
+            _q: (sym + ' ' + ko + ' ' + en).toLowerCase(),
+            _cho: toChoseong(ko)
+          };
+        });
+        return cache.coins;
+      })
+      .catch(function () {
+        cache.loadingCoins = false;
+        cache.coins = [];
         return [];
       });
   }
@@ -273,13 +324,58 @@
       type: 'apt',
       label: ap.name,
       sub: ap.loc || '실거래 지도',
-      aptId: ap.id
+      aptId: ap.id,
+      lawd: ap.lawd || '',
+      dong: ap.dong || ''
     });
+    if (ap.lawd && window.ValusNationwideMap && typeof window.ValusNationwideMap.focusComplex === 'function') {
+      window.ValusNationwideMap.focusComplex(ap.lawd, ap.name, ap.dong || '').then(function (ok) {
+        if (!ok) {
+          window.location.href = './nationwide-trades.html?lawd=' + encodeURIComponent(ap.lawd) + '&apt=' + encodeURIComponent(ap.name) + '&dong=' + encodeURIComponent(ap.dong || '');
+        }
+      });
+      return;
+    }
+    if (ap.lawd) {
+      window.location.href = './nationwide-trades.html?lawd=' + encodeURIComponent(ap.lawd) + '&apt=' + encodeURIComponent(ap.name) + '&dong=' + encodeURIComponent(ap.dong || '');
+      return;
+    }
     if (typeof jumpAptFn === 'function') {
       jumpAptFn(ap.id);
     } else if (typeof window.jumpToCategory === 'function') {
       window.jumpToCategory('map');
     }
+  }
+
+  function runCoinAction(c) {
+    recordRecent({
+      key: 'coin:' + c.sym,
+      type: 'coin',
+      label: c.name + ' (' + c.sym + ')',
+      sub: '코인 전종목',
+      href: './all-coins.html?q=' + encodeURIComponent(c.sym)
+    });
+    if (typeof window.jumpToCategory === 'function' && document.getElementById('valus-all-coins-mount')) {
+      window.jumpToCategory('btc');
+      setTimeout(function () {
+        var el = document.getElementById('valus-all-coins-mount');
+        if (el) {
+          el.hidden = false;
+          if (window.ValusAllCoins && typeof window.ValusAllCoins.mount === 'function' && !el.getAttribute('data-vac-mounted')) {
+            el.setAttribute('data-vac-mounted', '1');
+            window.ValusAllCoins.mount(el);
+          }
+          var inp = el.querySelector('input[type="search"]');
+          if (inp) {
+            inp.value = c.sym;
+            inp.dispatchEvent(new Event('input', { bubbles: true }));
+          }
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 220);
+      return;
+    }
+    window.location.href = './all-coins.html';
   }
 
   function runToolAction(tool) {
@@ -316,9 +412,26 @@
       return isCho ? toChoseong(t.title).indexOf(q) !== -1 : hay.indexOf(q) !== -1;
     }).slice(0, 4);
 
-    var apts = (cache.apts || []).filter(function (a) {
-      return isCho ? a._cho.indexOf(q) !== -1 : a._q.indexOf(q) !== -1;
-    }).slice(0, 4);
+    var apts = [];
+    var aptPool = cache.apts || [];
+    for (var ai = 0; ai < aptPool.length; ai++) {
+      var a = aptPool[ai];
+      if (isCho ? a._cho.indexOf(q) !== -1 : a._q.indexOf(q) !== -1) {
+        apts.push(a);
+        if (apts.length >= 6) break;
+      }
+    }
+
+    var coins = (cache.coins || []).filter(function (c) {
+      return isCho ? c._cho.indexOf(q) !== -1 : c._q.indexOf(q) !== -1;
+    });
+    coins.sort(function (a, b) {
+      var ae = (a.sym.toLowerCase() === q || a.name.toLowerCase() === q) ? 1 : 0;
+      var be = (b.sym.toLowerCase() === q || b.name.toLowerCase() === q) ? 1 : 0;
+      if (ae !== be) return be - ae;
+      return (b.vk || 0) - (a.vk || 0);
+    });
+    coins = coins.slice(0, 5);
 
     var kr = (cache.krStocks || []).filter(function (s) {
       return isCho ? s._cho.indexOf(q) !== -1 : s._q.indexOf(q) !== -1;
@@ -340,7 +453,7 @@
     });
 
     var stocks = kr.slice(0, 4).concat(us.slice(0, 3)).slice(0, 6);
-    return { tools: tools, apts: apts, stocks: stocks };
+    return { tools: tools, apts: apts, coins: coins, stocks: stocks };
   }
 
   function renderMemoryRibbon(mountEl, jumpAptFn) {
@@ -397,7 +510,7 @@
         var r = recList[Number(btn.getAttribute('data-vsp-rec-idx'))];
         if (!r) return;
         if (r.type === 'stock' && r.payload) runStockAction(r.payload);
-        else if (r.type === 'apt' && r.aptId) runAptAction({ id: r.aptId, name: r.label, loc: r.sub }, jumpAptFn);
+        else if (r.type === 'apt' && (r.lawd || r.aptId)) runAptAction({ id: r.aptId, lawd: r.lawd || '', dong: r.dong || '', name: r.label, loc: r.sub }, jumpAptFn);
         else if (r.href) window.location.href = r.href;
         else if (r.toolJump || r.catJump) runToolAction({ id: r.key, title: r.label, toolJump: r.toolJump, catJump: r.catJump });
       };
@@ -463,10 +576,11 @@
 
     function buildScopeBar(counts) {
       var scopes = [
-        { id: 'all', lbl: '모두', cnt: counts ? (counts.apts + counts.stocks + counts.tools) : null },
-        { id: 'apt', lbl: '🏢 아파트', cnt: counts ? counts.apts : null },
-        { id: 'stock', lbl: '📈 주식·ETF', cnt: counts ? counts.stocks : null },
-        { id: 'tool', lbl: '🧭 계산기 21종', cnt: counts ? counts.tools : null }
+        { id: 'all', lbl: '모두', cnt: counts ? (counts.apts + counts.stocks + counts.coins + counts.tools) : null },
+        { id: 'apt', lbl: '🏢 아파트 4.4만', cnt: counts ? counts.apts : null },
+        { id: 'stock', lbl: '📈 주식 1.6만', cnt: counts ? counts.stocks : null },
+        { id: 'coin', lbl: '🪙 코인 733', cnt: counts ? counts.coins : null },
+        { id: 'tool', lbl: '🧮 계산기', cnt: counts ? counts.tools : null }
       ];
       return '<div class="vsp-scope-bar" role="tablist" aria-label="검색 대상 필터">' +
         scopes.map(function (sc) {
@@ -487,6 +601,7 @@
       renderDrop();
       ensureApts().then(function () { if (drop.classList.contains('is-open')) renderDrop(); });
       ensureStocks().then(function () { if (drop.classList.contains('is-open')) renderDrop(); });
+      ensureCoins().then(function () { if (drop.classList.contains('is-open')) renderDrop(); });
     }
 
     function renderDrop() {
@@ -568,16 +683,31 @@
               }).join('') +
             '</div>' +
           '</div>';
+        } else if (activeScope === 'coin' && cache.coins && cache.coins.length) {
+          scopePreviewHtml = '<div class="vsp-section">' +
+            '<div class="vsp-sec-head"><span>🪙 업비트·바이낸스 전 종목 코인 (' + cache.coins.length + '종)</span><span class="vsp-sec-meta">코인명·티커·초성</span></div>' +
+            '<div class="vsp-list">' +
+              cache.coins.slice(0, 5).map(function (c) {
+                var idx = flatActions.length;
+                flatActions.push(function () { runCoinAction(c); });
+                var pTxt = c.pk > 0 ? (c.pk >= 1000 ? Math.round(c.pk).toLocaleString('ko-KR') + '원' : c.pk.toFixed(1) + '원') : ('$' + c.pu.toLocaleString('en-US', { maximumFractionDigits: 4 }));
+                return '<button type="button" class="vsp-item" data-vsp-act="' + idx + '">' +
+                  '<span class="vsp-item-left"><span class="vsp-badge coin">' + (c.hasKrw ? 'KRW' : 'USDT') + '</span><span class="vsp-item-txt"><span class="vsp-item-title">' + esc(c.name) + '</span><span class="vsp-item-sub">' + esc(c.sym + (c.kp != null ? (' · 김프 ' + (c.kp > 0 ? '+' : '') + c.kp.toFixed(1) + '%') : '')) + '</span></span></span>' +
+                  '<span class="vsp-item-right"><span class="vsp-price">' + esc(pTxt) + '</span></span>' +
+                '</button>';
+              }).join('') +
+            '</div>' +
+          '</div>';
         }
 
         drop.innerHTML = buildScopeBar(null) + recHtml + (activeScope === 'all' ? popHtml : '') + scopePreviewHtml + quickHtml +
-          '<div class="vsp-foot"><span>🏢 아파트 · 📈 한/미 16,456종목 · 🧭 계산기 통합 검색</span><span>↑↓ 이동 · Enter 선택 · Esc 닫기</span></div>';
+          '<div class="vsp-foot"><span>🏢 4.4만 아파트 · 📈 1.6만 주식 · 🪙 733 코인 통합 검색</span><span>↑↓ 이동 · Enter 선택 · Esc 닫기</span></div>';
         bindDropEvents(rec);
         return;
       }
 
       var res = searchAll(q);
-      var counts = { apts: res.apts.length, stocks: res.stocks.length, tools: res.tools.length };
+      var counts = { apts: res.apts.length, stocks: res.stocks.length, coins: res.coins.length, tools: res.tools.length };
       var sections = [];
 
       if ((activeScope === 'all' || activeScope === 'tool') && res.tools.length) {
@@ -612,6 +742,29 @@
                   '<button type="button" class="vsp-item" data-vsp-act="' + idx + '">' +
                     '<span class="vsp-item-left"><span class="vsp-badge apt">아파트</span><span class="vsp-item-txt"><span class="vsp-item-title">' + esc(a.name) + '</span><span class="vsp-item-sub">' + esc(a.loc || '실거래 지도 바로 이동') + '</span></span></span>' +
                     '<span class="vsp-item-right"><span class="vsp-price">' + esc(a.price || '지도 ›') + '</span></span>' +
+                  '</button>'
+                );
+              }).join('') +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      if ((activeScope === 'all' || activeScope === 'coin') && res.coins.length) {
+        sections.push(
+          '<div class="vsp-section">' +
+            '<div class="vsp-sec-head"><span>🪙 업비트·바이낸스 전 종목 코인 (733종)</span><span class="vsp-sec-meta">' + res.coins.length + '건</span></div>' +
+            '<div class="vsp-list">' +
+              res.coins.map(function (c) {
+                var idx = flatActions.length;
+                flatActions.push(function () { runCoinAction(c); });
+                var pTxt = c.pk > 0 ? (c.pk >= 1000 ? Math.round(c.pk).toLocaleString('ko-KR') + '원' : c.pk.toFixed(1) + '원') : (c.pu > 0 ? '$' + c.pu.toLocaleString('en-US', { maximumFractionDigits: 4 }) : '-');
+                var chTxt = c.ch != null ? ((c.ch > 0 ? '+' : '') + Number(c.ch).toFixed(2) + '%') : '';
+                var chCls = c.ch > 0 ? 'up' : (c.ch < 0 ? 'dn' : '');
+                return (
+                  '<button type="button" class="vsp-item" data-vsp-act="' + idx + '">' +
+                    '<span class="vsp-item-left"><span class="vsp-badge coin">' + (c.hasKrw ? 'KRW' : 'USDT') + '</span><span class="vsp-item-txt"><span class="vsp-item-title">' + esc(c.name) + '</span><span class="vsp-item-sub">' + esc(c.sym + (c.kp != null ? (' · 김프 ' + (c.kp > 0 ? '+' : '') + c.kp.toFixed(1) + '%') : '')) + '</span></span></span>' +
+                    '<span class="vsp-item-right"><span class="vsp-price">' + esc(pTxt) + '</span>' + (chTxt ? '<span class="vsp-chg ' + chCls + '">' + esc(chTxt) + '</span>' : '') + '</span>' +
                   '</button>'
                 );
               }).join('') +
