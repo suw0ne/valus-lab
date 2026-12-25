@@ -474,8 +474,9 @@
         '<p class="vac-prev-sub">' + escHtml(it.sido_name + " " + it.sigungu_name + " " + it.dong) + (it.build_year ? " · " + escHtml(it.build_year) + "년" : "") + "</p>" +
         buildMiniChartSvg(comp ? comp.trades : []) +
         '<div class="vac-prev-actions">' +
-        '  <button type="button" class="vac-mini-btn vac-mini-btn--a" data-vac-act="set-comp-a">단지 1(파랑)에 담기</button>' +
-        '  <button type="button" class="vac-mini-btn vac-mini-btn--b" data-vac-act="set-comp-b">단지 2(코랄)에 담기</button>' +
+        '  <button type="button" class="vac-mini-btn vac-mini-btn--a" data-vac-act="set-comp-a">단지 1(파랑)</button>' +
+        '  <button type="button" class="vac-mini-btn vac-mini-btn--b" data-vac-act="set-comp-b">단지 2(코랄)</button>' +
+        '  <a class="vac-mini-btn" style="text-decoration:none;text-align:center;" href="./index.html?mapLawd=' + encodeURIComponent(it.lawd_cd || "") + "&mapApt=" + encodeURIComponent(it.apt || "") + "&mapDong=" + encodeURIComponent(it.dong || "") + '">🗺️ 지도</a>' +
         "</div>" +
         '<div class="vac-prev-trades">' +
         (trades.length
@@ -555,16 +556,28 @@
         if (q.length < 2) { sug.setAttribute("hidden", ""); return; }
         timer = setTimeout(async function () {
           var rows = await fetchSearchIndex();
+          var qCompact = q.replace(/\s+/g, "");
           var terms = q.split(/\s+/).filter(Boolean);
-          var hits = [];
+          var scored = [];
           for (var i = 0; i < rows.length; i++) {
             var r = rows[i];
-            var hay = (String(r[0]) + " " + String(r[1]) + " " + String(r[3])).toLowerCase();
-            if (terms.every(function (t) { return hay.indexOf(t) !== -1; })) {
-              hits.push(r);
-              if (hits.length >= 20) break;
+            var nLow = String(r[0] || "").toLowerCase();
+            var nComp = nLow.replace(/\s+/g, "");
+            var hay = nLow + " " + nComp + " " + String(r[1] || "").toLowerCase() + " " + String(r[3] || "").toLowerCase();
+            var ok = (qCompact.length >= 2 && nComp.indexOf(qCompact) !== -1) || terms.every(function (t) { return hay.indexOf(t) !== -1; });
+            if (ok) {
+              var sc = 200;
+              if (nComp === qCompact) sc = 10000;
+              else if (nComp.indexOf(qCompact) === 0) sc = 3000;
+              else if (nComp.indexOf(qCompact) !== -1) sc = 1000;
+              scored.push({ row: r, score: sc, price: Number(r[4] || 0) });
             }
           }
+          scored.sort(function (a, b) {
+            if (b.score !== a.score) return b.score - a.score;
+            return b.price - a.price;
+          });
+          var hits = scored.slice(0, 20).map(function (x) { return x.row; });
           if (!hits.length) {
             sug.innerHTML = '<div style="padding:10px 12px;font-size:0.8rem;color:#6b7684;">일치하는 단지가 없습니다.</div>';
             sug.removeAttribute("hidden");

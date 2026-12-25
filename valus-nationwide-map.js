@@ -300,6 +300,41 @@
     return picked;
   }
 
+  function isNewBuildComplex(apt, refYear) {
+    if (!apt || !apt.build_year) return false;
+    var y = Number(apt.build_year) || 0;
+    var base = Number(refYear) || 2026;
+    return y >= (base - 5) && y <= (base + 2);
+  }
+
+  function getJeonseRatioPct(apt) {
+    if (!apt) return null;
+    var tradeP = Number((apt.latest_trade && apt.latest_trade.price_man) || 0);
+    var dep = 0;
+    if (apt.latest_jeonse && Number(apt.latest_jeonse.deposit_man) > 0) {
+      dep = Number(apt.latest_jeonse.deposit_man);
+    } else if (apt.latest_rent && Number(apt.latest_rent.deposit_man) > 0) {
+      dep = Number(apt.latest_rent.deposit_man);
+    } else if (Array.isArray(apt.rents) && apt.rents.length) {
+      var jr = apt.rents.find(function (r) { return Number(r.monthly_man || 0) === 0 && Number(r.deposit_man) > 0; });
+      dep = Number((jr && jr.deposit_man) || 0);
+    }
+    if (tradeP > 0 && dep > 0) {
+      var rPct = Math.round((dep / tradeP) * 100);
+      return rPct > 0 && rPct <= 130 ? rPct : null;
+    }
+    if (apt.jeonse_ratio_pct != null && Number(apt.jeonse_ratio_pct) > 0) {
+      return Math.round(Number(apt.jeonse_ratio_pct));
+    }
+    return null;
+  }
+
+  function isHighJeonseComplex(apt, thresholdPct) {
+    var th = Number(thresholdPct) || 70;
+    var r = getJeonseRatioPct(apt);
+    return r !== null && r >= th;
+  }
+
   function copyTextSafe(txt) {
     if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
       return navigator.clipboard.writeText(txt).then(function () { return true; }).catch(function () { return fallbackCopy(txt); });
@@ -335,6 +370,8 @@
       priceBand: "all", // all | u5 | b5_10 | b10_20 | o20
       onlyNewHigh: false,
       onlyDropDeal: false,
+      onlyNewBuild: false,
+      onlyHighJeonse: false,
       compareList: [], // 최대 2개 단지 1초 비교 [{ wid, apt, dName }]
       selectedLawd: (opts && opts.defaultLawd) || "11680",
       selectedApt: null,
@@ -401,6 +438,8 @@
               "</select>" +
               '<button type="button" id="vnmHighOnlyBtn" class="vnm-toggle-pill" aria-pressed="false">🔥 신고가만</button>' +
               '<button type="button" id="vnmDropOnlyBtn" class="vnm-toggle-pill vnm-toggle-drop" aria-pressed="false">📉 -15%↓ 하락</button>' +
+              '<button type="button" id="vnmNewBuildBtn" class="vnm-toggle-pill vnm-toggle-new" aria-pressed="false">✨ 신축(5년내)</button>' +
+              '<button type="button" id="vnmHighJeonseBtn" class="vnm-toggle-pill vnm-toggle-jr" aria-pressed="false">🔑 전세가율 70%↑</button>' +
             "</div>" +
           "</div>" +
         "</div>" +
@@ -434,6 +473,8 @@
     var priceSel = root.querySelector("#vnmPriceSelect");
     var highOnlyBtn = root.querySelector("#vnmHighOnlyBtn");
     var dropOnlyBtn = root.querySelector("#vnmDropOnlyBtn");
+    var newBuildBtn = root.querySelector("#vnmNewBuildBtn");
+    var highJeonseBtn = root.querySelector("#vnmHighJeonseBtn");
     var gpsBtn = root.querySelector("#vnmGpsBtn");
 
     function clearMarkers() {
@@ -493,6 +534,8 @@
       if (!matchAreaBand(apt, state.areaBand)) return false;
       if (state.onlyNewHigh && !isNewHighComplex(apt)) return false;
       if (state.onlyDropDeal && !isDropDealComplex(apt, 15)) return false;
+      if (state.onlyNewBuild && !isNewBuildComplex(apt, 2026)) return false;
+      if (state.onlyHighJeonse && !isHighJeonseComplex(apt, 70)) return false;
       if (state.priceBand === "u5" && p > 50000) return false;
       if (state.priceBand === "b5_10" && (p <= 50000 || p > 100000)) return false;
       if (state.priceBand === "b10_20" && (p <= 100000 || p > 200000)) return false;
@@ -609,6 +652,8 @@
         list.sort(function (a, b) { return priceOf(a) - priceOf(b); });
       } else if (state.listSort === "drop") {
         list.sort(function (a, b) { return getDropFromPeakPct(b.apt) - getDropFromPeakPct(a.apt); });
+      } else if (state.listSort === "jratio") {
+        list.sort(function (a, b) { return (getJeonseRatioPct(b.apt) || 0) - (getJeonseRatioPct(a.apt) || 0); });
       } else {
         list.sort(function (a, b) {
           var tx = Number(a.apt.trade_count || 0) + Number(a.apt.rent_count || 0);
@@ -624,6 +669,7 @@
         ["high", "최고가순"],
         ["low", "최저가순"],
         ["drop", "하락폭순"],
+        ["jratio", "전세가율순"],
         ["watch", "★ 관심"]
       ].map(function (s) {
         return '<button type="button" class="vnm-sort-chip' + (state.listSort === s[0] ? " is-active" : "") + '" data-lsort="' + s[0] + '">' + s[1] + "</button>";
@@ -636,6 +682,8 @@
         var isStar = saved.indexOf(wid) >= 0;
         var isHigh = isNewHighComplex(a);
         var dropPct = getDropFromPeakPct(a);
+        var isNewB = isNewBuildComplex(a, 2026);
+        var jrPct = getJeonseRatioPct(a);
         return (
           '<button type="button" class="vnm-list-item" data-vidx="' + idx + '">' +
             '<div class="vnm-li-left">' +
@@ -643,9 +691,13 @@
                 (isStar ? '<span class="vnm-li-star">★</span> ' : "") +
                 (isHigh ? '<span class="vnm-li-high">신고가</span> ' : "") +
                 (dropPct >= 15 ? '<span class="vnm-li-drop">-' + dropPct + "%</span> " : "") +
+                (isNewB ? '<span class="vnm-li-new">신축</span> ' : "") +
                 esc(a.apt || "") +
               "</div>" +
-              '<div class="vnm-li-sub">' + esc((a.dong || "") + (a.build_year ? " · " + a.build_year + "년" : "") + " · 거래 " + (a.trade_count || 0) + "건") + "</div>" +
+              '<div class="vnm-li-sub">' +
+                esc((a.dong || "") + (a.build_year ? " · " + a.build_year + "년" : "") + " · 거래 " + (a.trade_count || 0) + "건") +
+                (jrPct != null ? ' · <span class="vnm-li-jr' + (jrPct >= 70 ? " is-hot" : "") + '">전세 ' + jrPct + "%</span>" : "") +
+              "</div>" +
             "</div>" +
             '<div class="vnm-li-price">' + esc(fmtUk(p)) + "</div>" +
           "</button>"
@@ -859,6 +911,8 @@
         "</div>" +
 
         insightStripHtml +
+
+        '<a class="vnm-listing-link" href="./listings.html?apt=' + encodeURIComponent(apt.apt || "") + "&dong=" + encodeURIComponent(apt.dong || "") + "&region=" + encodeURIComponent(dName || "") + "&price=" + encodeURIComponent(String((lt && lt.price_man) || 0)) + '">🏠 이 단지 매물 올리기 · 실거래 대비 비교하기 →</a>' +
 
         '<div class="vnm-area-bar">' + areaChips + "</div>" +
 
@@ -1219,6 +1273,24 @@
       });
     }
 
+    if (newBuildBtn) {
+      newBuildBtn.addEventListener("click", function () {
+        state.onlyNewBuild = !state.onlyNewBuild;
+        newBuildBtn.classList.toggle("is-active", state.onlyNewBuild);
+        newBuildBtn.setAttribute("aria-pressed", state.onlyNewBuild ? "true" : "false");
+        renderViewportPins();
+      });
+    }
+
+    if (highJeonseBtn) {
+      highJeonseBtn.addEventListener("click", function () {
+        state.onlyHighJeonse = !state.onlyHighJeonse;
+        highJeonseBtn.classList.toggle("is-active", state.onlyHighJeonse);
+        highJeonseBtn.setAttribute("aria-pressed", state.onlyHighJeonse ? "true" : "false");
+        renderViewportPins();
+      });
+    }
+
     if (gpsBtn) {
       gpsBtn.addEventListener("click", function () {
         if (!navigator.geolocation) {
@@ -1372,7 +1444,10 @@
     isDropDealComplex: isDropDealComplex,
     summarizeViewport: summarizeViewport,
     computeComplexInsights: computeComplexInsights,
-    findSimilarComplexes: findSimilarComplexes
+    findSimilarComplexes: findSimilarComplexes,
+    isNewBuildComplex: isNewBuildComplex,
+    getJeonseRatioPct: getJeonseRatioPct,
+    isHighJeonseComplex: isHighJeonseComplex
   };
 
   if (typeof module !== "undefined" && module.exports) {

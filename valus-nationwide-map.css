@@ -993,3 +993,58 @@
   color: #ffffff;
   border-color: #5b21b6;
 }
+
+/* v6 신축(5년내)·전세가율 70%↑ 필터 & 목록 배지 & 매물 등록 직결 */
+.vnm-toggle-new.is-active {
+  border-color: #4f46e5;
+  background: #eef2ff;
+  color: #4338ca;
+}
+
+.vnm-toggle-jr.is-active {
+  border-color: #d97706;
+  background: #fffbeb;
+  color: #b45309;
+}
+
+.vnm-li-new {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: #eef2ff;
+  color: #4338ca;
+  font-size: 0.65rem;
+  font-weight: 800;
+  vertical-align: middle;
+}
+
+.vnm-li-jr {
+  font-weight: 700;
+  color: #4e5968;
+}
+
+.vnm-li-jr.is-hot {
+  color: #b45309;
+  font-weight: 800;
+}
+
+.vnm-listing-link {
+  display: block;
+  width: 100%;
+  text-align: center;
+  text-decoration: none;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  border: 1px solid #bfd4ff;
+  background: #f4f8ff;
+  color: #1b64da;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.vnm-listing-link:hover {
+  background: #1b64da;
+  color: #ffffff;
+  border-color: #1b64da;
+}
