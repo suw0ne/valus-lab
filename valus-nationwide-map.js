@@ -335,6 +335,51 @@
     return r !== null && r >= th;
   }
 
+  function parseSavedAptId(wid) {
+    var parts = String(wid || "").split("|");
+    if (parts.length < 3) return null;
+    return {
+      dName: parts[0] || "",
+      dong: parts[1] || "",
+      apt: parts.slice(2).join("|") || ""
+    };
+  }
+
+  function encodeComparePair(c1, c2) {
+    if (!c1 || !c2) return "";
+    var a1 = c1.apt || c1;
+    var a2 = c2.apt || c2;
+    var k1 = String(c1.dName || "") + "|" + String(a1.dong || "") + "|" + String(a1.apt || "");
+    var k2 = String(c2.dName || "") + "|" + String(a2.dong || "") + "|" + String(a2.apt || "");
+    return k1 + "~" + k2;
+  }
+
+  function parseCompareParam(searchStr) {
+    try {
+      var qs = new URLSearchParams(String(searchStr || ""));
+      var raw = qs.get("cmp");
+      if (!raw) return [];
+      var segs = raw.split("~");
+      if (segs.length < 2) return [];
+      var p1 = parseSavedAptId(segs[0]);
+      var p2 = parseSavedAptId(segs[1]);
+      if (!p1 || !p2 || !p1.apt || !p2.apt) return [];
+      return [p1, p2];
+    } catch (e) { return []; }
+  }
+
+  function buildCompareShareUrl(baseHref, c1, c2) {
+    var encoded = encodeComparePair(c1, c2);
+    if (!encoded) return String(baseHref || "");
+    try {
+      var u = new URL(String(baseHref || "https://suw0ne.github.io/valus-lab/"));
+      u.searchParams.set("cmp", encoded);
+      return u.toString();
+    } catch (e) {
+      return String(baseHref || "") + "?cmp=" + encodeURIComponent(encoded);
+    }
+  }
+
   function copyTextSafe(txt) {
     if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
       return navigator.clipboard.writeText(txt).then(function () { return true; }).catch(function () { return fallbackCopy(txt); });
@@ -589,7 +634,8 @@
           '<div class="vnm-cmp-head">' +
             '<span>⚖️ 2단지 1초 비교</span>' +
             '<div class="vnm-cmp-head-btns">' +
-              '<button type="button" class="vnm-cmp-copy" id="vnmCmpCopyBtn">📋 비교 복사</button>' +
+              '<button type="button" class="vnm-cmp-copy" id="vnmCmpCopyBtn">📋 복사</button>' +
+              '<button type="button" class="vnm-cmp-copy" id="vnmCmpShareBtn">🔗 공유</button>' +
               '<button type="button" class="vnm-cmp-clr" id="vnmCmpClear">닫기</button>' +
             "</div>" +
           "</div>" +
@@ -620,6 +666,21 @@
           copyTextSafe(txt).then(function () {
             var df = compareDock.querySelector("#vnmCmpDiffLine");
             if (df) df.innerHTML = '<strong>✓ 2단지 비교 3줄 요약을 복사했습니다.</strong>';
+          });
+        });
+      }
+      var cmpShare = compareDock.querySelector("#vnmCmpShareBtn");
+      if (cmpShare && state.compareList.length === 2) {
+        cmpShare.addEventListener("click", function () {
+          var shareUrl = buildCompareShareUrl(window.location.href, state.compareList[0], state.compareList[1]);
+          try {
+            if (window.history && window.history.replaceState) {
+              window.history.replaceState(null, "", shareUrl);
+            }
+          } catch (e) {}
+          copyTextSafe(shareUrl).then(function () {
+            var df = compareDock.querySelector("#vnmCmpDiffLine");
+            if (df) df.innerHTML = '<strong>✓ 2단지 비교 공유 링크를 복사했습니다.</strong>';
           });
         });
       }
@@ -670,10 +731,81 @@
         ["low", "최저가순"],
         ["drop", "하락폭순"],
         ["jratio", "전세가율순"],
-        ["watch", "★ 관심"]
+        ["watch", "★ 관심 (" + saved.length + ")"]
       ].map(function (s) {
         return '<button type="button" class="vnm-sort-chip' + (state.listSort === s[0] ? " is-active" : "") + '" data-lsort="' + s[0] + '">' + s[1] + "</button>";
       }).join("");
+
+      // ★ 전국 관심 단지 모아보기 모드 (다른 지역 저장 단지도 모두 표시·즉시 이동/비교)
+      if (state.listSort === "watch") {
+        var parsedSaved = saved.map(function (wid) {
+          var p = parseSavedAptId(wid);
+          return p ? Object.assign({ wid: wid }, p) : null;
+        }).filter(Boolean);
+
+        var watchRows = parsedSaved.map(function (item, wIdx) {
+          var vpHit = state.viewportCandidates.find(function (c) { return aptWatchId(c.dName, c.apt) === item.wid; });
+          var idxHit = !vpHit && Array.isArray(searchCache)
+            ? searchCache.find(function (it) { return it.a === item.apt && (!item.dong || it.d === item.dong); })
+            : null;
+          var priceMan = vpHit
+            ? Number((vpHit.apt.latest_trade && vpHit.apt.latest_trade.price_man) || 0)
+            : Number((idxHit && idxHit.p) || 0);
+          return (
+            '<div class="vnm-watch-row">' +
+              '<button type="button" class="vnm-watch-jump" data-wjump="' + wIdx + '">' +
+                '<div class="vnm-li-name"><span class="vnm-li-star">★</span> ' + esc(item.apt) + "</div>" +
+                '<div class="vnm-li-sub">' + esc((item.dName ? item.dName + " " : "") + item.dong) + "</div>" +
+              "</button>" +
+              (priceMan > 0 ? '<div class="vnm-li-price">' + esc(fmtUk(priceMan)) + "</div>" : "") +
+              '<button type="button" class="vnm-watch-act" data-wcmp="' + wIdx + '" title="1초 비교 담기">⚖️</button>' +
+              '<button type="button" class="vnm-watch-del" data-wdel="' + esc(item.wid) + '" title="관심 해제">✕</button>' +
+            "</div>"
+          );
+        }).join("");
+
+        drawerBody.innerHTML =
+          '<div class="vnm-list-head">' +
+            '<strong>★ 내 전국 관심 단지 모아보기 (' + parsedSaved.length + "개)</strong>" +
+            '<div class="vnm-sort-row">' + sortBtns + "</div>" +
+          "</div>" +
+          (watchRows
+            ? '<div class="vnm-list-wrap">' + watchRows + "</div>"
+            : '<div class="vnm-drawer-placeholder"><strong>저장된 관심 단지가 없습니다</strong><p>지도에서 아파트 핀을 클릭한 뒤 <b>☆ 관심</b>을 누르면 전국 어느 지역이든 여기에 모여 1클릭 이동·비교가 가능합니다.</p></div>');
+
+        drawerBody.querySelectorAll("[data-lsort]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            state.listSort = btn.getAttribute("data-lsort");
+            renderViewportList();
+          });
+        });
+        drawerBody.querySelectorAll("[data-wjump]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var item = parsedSaved[Number(btn.getAttribute("data-wjump"))];
+            if (item) inst.focusByName(item.apt, item.dong);
+          });
+        });
+        drawerBody.querySelectorAll("[data-wcmp]").forEach(function (btn) {
+          btn.addEventListener("click", async function () {
+            var item = parsedSaved[Number(btn.getAttribute("data-wcmp"))];
+            if (!item) return;
+            var resolved = await resolveComplexByName(item.apt, item.dong);
+            if (resolved) toggleCompareApt(resolved.apt, resolved.dName);
+          });
+        });
+        drawerBody.querySelectorAll("[data-wdel]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            toggleSavedApt(btn.getAttribute("data-wdel"));
+            renderViewportList();
+          });
+        });
+        if (!searchCache && parsedSaved.length > 0) {
+          loadSearchIndex().then(function () {
+            if (!state.selectedApt && state.listSort === "watch") renderViewportList();
+          }).catch(function () {});
+        }
+        return;
+      }
 
       var rows = top.map(function (it, idx) {
         var a = it.apt;
@@ -1338,6 +1470,47 @@
       });
     });
 
+    async function resolveComplexByName(aptName, dongName) {
+      var items = await loadSearchIndex();
+      var qn = String(aptName || "").replace(/\s+/g, "").toLowerCase();
+      var qd = String(dongName || "").trim();
+      var hit = items.find(function (it) {
+        var nm = String(it.a || "").replace(/\s+/g, "").toLowerCase();
+        return (nm === qn || nm.indexOf(qn) !== -1 || qn.indexOf(nm) !== -1) && (!qd || it.d === qd);
+      }) || items.find(function (it) {
+        var nm = String(it.a || "").replace(/\s+/g, "").toLowerCase();
+        return nm.indexOf(qn) !== -1;
+      });
+      if (!hit) return null;
+      var sd = await loadShard(hit.lc);
+      if (!sd || !sd.apartments) return null;
+      var found = sd.apartments.find(function (x) {
+        return x.apt === hit.a && (!hit.d || x.dong === hit.d);
+      }) || sd.apartments.find(function (x) { return x.apt === hit.a; });
+      if (!found) return null;
+      return { apt: found, dName: sd.full_name || hit.s || "" };
+    }
+
+    async function restoreCompareFromUrl() {
+      if (typeof window === "undefined" || !window.location) return;
+      var pair = parseCompareParam(window.location.search || "");
+      if (pair.length !== 2) return;
+      var res = await Promise.all([
+        resolveComplexByName(pair[0].apt, pair[0].dong),
+        resolveComplexByName(pair[1].apt, pair[1].dong)
+      ]);
+      if (res[0] && res[1]) {
+        state.compareList = [
+          { wid: aptWatchId(res[0].dName, res[0].apt), apt: res[0].apt, dName: res[0].dName },
+          { wid: aptWatchId(res[1].dName, res[1].apt), apt: res[1].apt, dName: res[1].dName }
+        ];
+        renderCompareDock();
+        if (state.map && res[0].apt.lat && res[0].apt.lng) {
+          state.map.flyTo({ center: [res[0].apt.lng, res[0].apt.lat], zoom: 14.5, duration: 700 });
+        }
+      }
+    }
+
     // 초기화: index.json 로드 + MapLibre GL 부트
     (async function init() {
       try {
@@ -1375,7 +1548,10 @@
           clearTimeout(moveTimer);
           moveTimer = setTimeout(renderViewportPins, 160);
         };
-        state.map.on("load", renderViewportPins);
+        state.map.on("load", function () {
+          renderViewportPins();
+          restoreCompareFromUrl().catch(function () {});
+        });
         state.map.on("moveend", scheduleRender);
         state.map.on("zoomend", scheduleRender);
       }
@@ -1447,7 +1623,11 @@
     findSimilarComplexes: findSimilarComplexes,
     isNewBuildComplex: isNewBuildComplex,
     getJeonseRatioPct: getJeonseRatioPct,
-    isHighJeonseComplex: isHighJeonseComplex
+    isHighJeonseComplex: isHighJeonseComplex,
+    parseSavedAptId: parseSavedAptId,
+    encodeComparePair: encodeComparePair,
+    parseCompareParam: parseCompareParam,
+    buildCompareShareUrl: buildCompareShareUrl
   };
 
   if (typeof module !== "undefined" && module.exports) {

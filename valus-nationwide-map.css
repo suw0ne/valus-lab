@@ -1048,3 +1048,56 @@
   color: #ffffff;
   border-color: #1b64da;
 }
+
+/* v7 전국 관심 단지 모아보기 행 & 액션 */
+.vnm-watch-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 4px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.vnm-watch-jump {
+  flex: 1 1 0;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.vnm-watch-jump:hover .vnm-li-name {
+  color: #1b64da;
+}
+
+.vnm-watch-act,
+.vnm-watch-del {
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #4e5968;
+  border-radius: 7px;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.vnm-watch-act:hover {
+  border-color: #7c3aed;
+  background: #f5f3ff;
+  color: #5b21b6;
+}
+
+.vnm-watch-del:hover {
+  border-color: #e11d48;
+  background: #fff1f2;
+  color: #e11d48;
+}

@@ -13,6 +13,7 @@
 
   var COMPLEX_KEY = "valus_saved_complexes_v1";
   var STOCK_KEY = "valus_saved_stocks_v1";
+  var COIN_KEY = "valus_saved_coins_v1";
   var ALERTS_KEY = "valus_vwb_alerts_v1";
 
   var DEFAULT_MACRO_ALERTS = {
@@ -203,12 +204,14 @@
     var quotes = null;
     var searchItems = [];
     var rankings = null;
+    var coinsMaster = null;
 
     await Promise.all([
       fetch("./macro_pulse.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { macro = d; }).catch(function () {}),
       fetch("./market_quotes.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { quotes = d; }).catch(function () {}),
       fetch("./real_trades_kr/search_index.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { searchItems = (d && Array.isArray(d.items)) ? d.items.map(normalizeSearchItem) : []; }).catch(function () {}),
-      fetch("./real_trades_kr/nationwide_rankings.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { rankings = d; }).catch(function () {})
+      fetch("./real_trades_kr/nationwide_rankings.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { rankings = d; }).catch(function () {}),
+      fetch("./coins_all/coins_master.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { coinsMaster = d; }).catch(function () {})
     ]);
 
     var searchLookup = {};
@@ -397,9 +400,9 @@
                               '<span style="color:#6b7684;">목표가(만):</span>' +
                               '<input type="number" step="500" class="vwb-mini-input" data-apt-target="' + escHtml(c.uid) + '" value="' + (c.target || "") + '" placeholder="예: 85000" />' +
                             '</div>' +
-                            '<div style="display:flex;align-items:center;gap:10px;">' +
-                              '<a class="vwb-link-sm" href="./tradeup-vs-rent.html?apt=' + encodeURIComponent(c.apt) + '&price=' + encodeURIComponent(c.livePrice) + '">매수·전월세 →</a>' +
-                              '<a class="vwb-link-sm" href="./compare-rankings.html">1:1 비교 →</a>' +
+                            '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
+                              (c.lawd_cd ? '<a class="vwb-link-sm" href="./index.html?mapLawd=' + encodeURIComponent(c.lawd_cd) + '&mapApt=' + encodeURIComponent(c.apt) + '&mapDong=' + encodeURIComponent(c.dong || "") + '">🗺️ 지도 →</a>' : "") +
+                              '<a class="vwb-link-sm" href="./compare-rankings.html' + (c.lawd_cd ? ('?lawdA=' + encodeURIComponent(c.lawd_cd) + '&aptA=' + encodeURIComponent(c.apt) + '&dongA=' + encodeURIComponent(c.dong || "")) : '') + '">1:1 비교 →</a>' +
                               '<button type="button" class="vwb-btn-del" data-del-apt="' + escHtml(c.uid) + '">삭제</button>' +
                             '</div>' +
                           '</div>' +
@@ -438,6 +441,47 @@
             '</section>' +
           '</div>' +
 
+          (function () {
+            var allCoins = (coinsMaster && Array.isArray(coinsMaster.items)) ? coinsMaster.items : [];
+            if (!allCoins.length) return "";
+            var savedSyms = readJsonLS(COIN_KEY, []);
+            if (!Array.isArray(savedSyms) || !savedSyms.length) savedSyms = ["BTC", "ETH", "SOL", "XRP"];
+            var coinMap = Object.create(null);
+            allCoins.forEach(function (ci) { if (ci && ci.s) coinMap[String(ci.s).toUpperCase()] = ci; });
+            var cRows = savedSyms.slice(0, 8).map(function (sym) { return coinMap[String(sym).toUpperCase()]; }).filter(Boolean);
+            if (!cRows.length) return "";
+            var isCustom = Array.isArray(readJsonLS(COIN_KEY, [])) && readJsonLS(COIN_KEY, []).length > 0;
+            return '<section class="vwb-card">' +
+              '<h2 class="vwb-card-title"><span>🪙 ' + (isCustom ? '내 관심 코인' : '주요 코인') + ' 실시간 브리핑 · 김치프리미엄</span><a class="vwb-link-sm" href="./all-coins.html">코인 ' + allCoins.length + '전종목 →</a></h2>' +
+              '<div class="vwb-highlights">' +
+                cRows.map(function (ci) {
+                  var pKrw = Number(ci.pk || 0);
+                  var pTxt = pKrw >= 1000 ? (Math.round(pKrw).toLocaleString("ko-KR") + "원") : (pKrw > 0 ? (pKrw.toFixed(1) + "원") : ("$" + Number(ci.pu || 0).toFixed(3)));
+                  var ch = Number(ci.ch || 0);
+                  var kp = ci.kp != null && isFinite(Number(ci.kp)) ? Number(ci.kp) : null;
+                  return (
+                    '<div class="vwb-item">' +
+                      '<div class="vwb-item-top">' +
+                        '<div>' +
+                          '<div class="vwb-item-name">' + escHtml(ci.n || ci.s) + ' <span class="vwb-badge vwb-badge-gray">' + escHtml(ci.s) + '</span></div>' +
+                          '<div class="vwb-item-sub">' + (kp != null ? ('김프 ' + (kp >= 0 ? '+' : '') + kp.toFixed(2) + '%') : '글로벌 USDT 시세') + '</div>' +
+                        '</div>' +
+                        '<div class="vwb-item-price">' +
+                          '<div class="vwb-price-main">' + escHtml(pTxt) + '</div>' +
+                          '<div class="' + (ch >= 0 ? 'vwb-chg-up' : 'vwb-chg-dn') + '">' + (ch >= 0 ? '+' : '') + ch.toFixed(2) + '%</div>' +
+                        '</div>' +
+                      '</div>' +
+                      '<div class="vwb-item-foot">' +
+                        '<span style="color:#6b7684;font-size:0.74rem;">24h 시세 · 90일 차트 연동</span>' +
+                        '<a class="vwb-link-sm" href="./all-coins.html?coin=' + encodeURIComponent(ci.s) + '">상세·김프 보기 →</a>' +
+                      '</div>' +
+                    '</div>'
+                  );
+                }).join("") +
+              '</div>' +
+            '</section>';
+          })() +
+
           (highlights.length
             ? '<section class="vwb-card">' +
                 '<h2 class="vwb-card-title"><span>오늘 전국 실거래 급락·신고가 하이라이트 (1클릭 관심 담기)</span><a class="vwb-link-sm" href="./compare-rankings.html">전체 TOP 80 보기 →</a></h2>' +
@@ -461,7 +505,10 @@
                         '</div>' +
                         '<div class="vwb-item-foot">' +
                           '<button type="button" class="vwb-chip" data-add-hi="' + i + '">+ 관심 단지 담기</button>' +
-                          '<a class="vwb-link-sm" href="./nationwide-trades.html">실거래 보기 →</a>' +
+                          '<span style="display:inline-flex;gap:10px;align-items:center;">' +
+                            (h.lawd_cd ? '<a class="vwb-link-sm" href="./index.html?mapLawd=' + encodeURIComponent(h.lawd_cd) + '&mapApt=' + encodeURIComponent(h.apt) + '&mapDong=' + encodeURIComponent(h.dong || "") + '">🗺️ 지도 →</a>' : '') +
+                            '<a class="vwb-link-sm" href="./nationwide-trades.html' + (h.lawd_cd ? ('?lawd=' + encodeURIComponent(h.lawd_cd) + '&apt=' + encodeURIComponent(h.apt) + '&dong=' + encodeURIComponent(h.dong || "")) : '') + '">실거래 →</a>' +
+                          '</span>' +
                         '</div>' +
                       '</div>'
                     );
@@ -564,12 +611,23 @@
             return;
           }
           timer = setTimeout(function () {
-            var hits = [];
-            for (var i = 0; i < searchItems.length && hits.length < 12; i++) {
+            var qComp = q.replace(/\s+/g, "");
+            var scored = [];
+            for (var i = 0; i < searchItems.length; i++) {
               var it = searchItems[i];
-              var hay = ((it.apt || "") + " " + (it.dong || "") + " " + (it.sigungu_name || "")).toLowerCase();
-              if (hay.indexOf(q) >= 0) hits.push(it);
+              var nLow = String(it.apt || "").toLowerCase();
+              var nComp = nLow.replace(/\s+/g, "");
+              var hay = nLow + " " + nComp + " " + String(it.dong || "").toLowerCase() + " " + String(it.sigungu_name || "").toLowerCase();
+              if (hay.indexOf(q) >= 0 || (qComp.length >= 2 && nComp.indexOf(qComp) >= 0)) {
+                var sc = 200;
+                if (nComp === qComp) sc = 10000;
+                else if (nComp.indexOf(qComp) === 0) sc = 3000;
+                else if (nComp.indexOf(qComp) !== -1) sc = 1000;
+                scored.push({ it: it, sc: sc, price: Number(it.last_price_man || it.price_man || 0) });
+              }
             }
+            scored.sort(function (a, b) { return (b.sc - a.sc) || (b.price - a.price); });
+            var hits = scored.slice(0, 12).map(function (x) { return x.it; });
             if (!hits.length) {
               suggestEl.innerHTML = '<div class="vwb-suggest-item"><span>일치하는 단지가 없습니다.</span></div>';
             } else {
