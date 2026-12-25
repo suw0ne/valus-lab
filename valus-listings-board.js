@@ -223,7 +223,8 @@
       q: "",
       sort: "latest",
       items: [],
-      selectedComplex: null
+      selectedComplex: null,
+      deeplinkComplex: null
     };
 
     var isLiveApi = Boolean(getApiBase());
@@ -238,6 +239,7 @@
       "    </div>" +
       '    <button type="button" class="vlb-cta-btn" data-vlb-action="open-create">+ 매물 올리기</button>' +
       "  </header>" +
+      '  <div class="vlb-mode-banner" data-vlb="deeplink-bar" hidden style="background:#eff6ff;border-color:#bfdbfe;color:#1e3a8a;margin-bottom:10px;"></div>' +
       '  <div class="vlb-mode-banner">' +
       '    <span>' + (isLiveApi ? "실시간 공용 매물 서버(Cloudflare D1) 연결됨" : "현재 브라우저 로컬 체험 모드 — 등록한 매물은 이 기기에 즉시 저장되며, Cloudflare D1 연결 시 전국 공용 게시판으로 전환됩니다.") + "</span>" +
       '    <span class="vlb-num" data-vlb="count-label">등록 매물 0건</span>' +
@@ -350,8 +352,8 @@
       }
     }
 
-    function openCreateModal() {
-      state.selectedComplex = null;
+    function openCreateModal(prefill) {
+      state.selectedComplex = prefill ? Object.assign({}, prefill) : null;
       modalBackdrop.innerHTML =
         '<div class="vlb-modal">' +
         '  <div class="vlb-modal-head">' +
@@ -482,6 +484,17 @@
         }
       }
 
+      if (state.selectedComplex) {
+        aptInput.value = state.selectedComplex.apt_name +
+          (state.selectedComplex.sigungu_name || state.selectedComplex.dong_name
+            ? " (" + [state.selectedComplex.sigungu_name, state.selectedComplex.dong_name].filter(Boolean).join(" ") + ")"
+            : "");
+        if (Number(state.selectedComplex.ref_trade_man) > 0 && !priceInput.value) {
+          priceInput.value = String(Math.round(Number(state.selectedComplex.ref_trade_man)));
+        }
+        updateGapPreview();
+      }
+
       aptInput.addEventListener("input", function () {
         var q = aptInput.value.trim().toLowerCase();
         clearTimeout(timer);
@@ -491,16 +504,28 @@
         }
         timer = setTimeout(async function () {
           var items = await loadSearchIndex();
+          var qCompact = q.replace(/\s+/g, "");
           var terms = q.split(/\s+/).filter(Boolean);
-          var hits = [];
+          var scored = [];
           for (var i = 0; i < items.length; i++) {
             var r = items[i];
-            var hay = (String(r[0]) + " " + String(r[1]) + " " + String(r[3])).toLowerCase();
-            if (terms.every(function (t) { return hay.indexOf(t) !== -1; })) {
-              hits.push(r);
-              if (hits.length >= 25) break;
+            var nLow = String(r[0] || "").toLowerCase();
+            var nComp = nLow.replace(/\s+/g, "");
+            var hay = nLow + " " + nComp + " " + String(r[1] || "").toLowerCase() + " " + String(r[3] || "").toLowerCase();
+            var ok = (qCompact.length >= 2 && nComp.indexOf(qCompact) !== -1) || terms.every(function (t) { return hay.indexOf(t) !== -1; });
+            if (ok) {
+              var sc = 200;
+              if (nComp === qCompact) sc = 10000;
+              else if (nComp.indexOf(qCompact) === 0) sc = 3000;
+              else if (nComp.indexOf(qCompact) !== -1) sc = 1000;
+              scored.push({ row: r, score: sc, price: Number(r[4] || 0) });
             }
           }
+          scored.sort(function (a, b) {
+            if (b.score !== a.score) return b.score - a.score;
+            return b.price - a.price;
+          });
+          var hits = scored.slice(0, 25).map(function (x) { return x.row; });
           if (!hits.length) {
             suggestBox.innerHTML = '<div style="padding:10px 12px;font-size:0.8rem;color:#6b7684;">일치하는 단지가 없습니다.</div>';
             suggestBox.removeAttribute("hidden");
@@ -622,9 +647,12 @@
           escHtml(item.broker_office_name) + " · 대표 " + escHtml(item.broker_rep_name) + " · 등록번호 " + escHtml(item.broker_reg_no) + "<br/>" + escHtml(item.broker_address) + "</div></div>"
         : '<div class="vlb-spec-cell" style="grid-column:1/-1;"><div class="vlb-spec-k">등록자 유형</div><div class="vlb-spec-v">집주인 직거래 매물 (플랫폼 중개 미관여 · 등기부등본 직접 확인 필수)</div></div>';
 
+      var mapBackBtn = item.lawd_cd
+        ? '<a class="vlb-btn-ghost" href="./index.html?mapLawd=' + encodeURIComponent(item.lawd_cd) + "&mapApt=" + encodeURIComponent(item.apt_name || "") + "&mapDong=" + encodeURIComponent(item.dong_name || "") + '" style="text-decoration:none;display:inline-flex;align-items:center;">🗺️ 지도에서 보기</a>'
+        : "";
       var realTradeBtn = (global.ValusNationwideExplorer && typeof global.ValusNationwideExplorer.openComplex === "function")
         ? '<button type="button" class="vlb-btn-ghost" data-vlb-d="open-trades">이 단지 실거래 추이 보기</button>'
-        : '<a class="vlb-btn-ghost" href="./nationwide-trades.html" style="text-decoration:none;display:inline-flex;align-items:center;">전국 실거래 추이 보기</a>';
+        : '<a class="vlb-btn-ghost" href="./nationwide-trades.html' + (item.lawd_cd ? ('?lawd=' + encodeURIComponent(item.lawd_cd) + '&apt=' + encodeURIComponent(item.apt_name || '') + '&dong=' + encodeURIComponent(item.dong_name || '')) : '') + '" style="text-decoration:none;display:inline-flex;align-items:center;">이 단지 실거래 보기</a>';
 
       modalBackdrop.innerHTML =
         '<div class="vlb-modal">' +
@@ -649,6 +677,7 @@
         brokerBlock +
         "    </div>" +
         '    <div class="vlb-actions-row">' +
+        mapBackBtn +
         realTradeBtn +
         '      <button type="button" class="vlb-btn-ghost" data-vlb-d="mark-sold">등록자 거래완료 처리</button>' +
         '      <button type="button" class="vlb-btn-danger" data-vlb-d="report">허위·거래완료 신고</button>' +
@@ -704,7 +733,15 @@
       if (!btn) return;
       var act = btn.getAttribute("data-vlb-action");
       if (act === "open-create") {
-        openCreateModal();
+        openCreateModal(state.deeplinkComplex || null);
+      } else if (act === "clear-deeplink") {
+        state.deeplinkComplex = null;
+        state.q = "";
+        var sq = sectionEl.querySelector('[data-vlb="search-q"]');
+        if (sq) sq.value = "";
+        var dlBar = sectionEl.querySelector('[data-vlb="deeplink-bar"]');
+        if (dlBar) dlBar.setAttribute("hidden", "");
+        reload();
       } else if (act === "filter-deal") {
         state.dealType = btn.getAttribute("data-val") || "ALL";
         sectionEl.querySelectorAll('[data-vlb-action="filter-deal"]').forEach(function (b) {
@@ -736,7 +773,65 @@
       }, 150);
     });
 
-    reload();
+    // URL 딥링크(?apt=&dong=&region=&price=) 지도 v6 -> 매물 보드 자동 프리필 연동
+    (async function applyQueryDeeplink() {
+      try {
+        var sp = new URLSearchParams(global.location.search || "");
+        var qApt = (sp.get("apt") || "").trim();
+        var qDong = (sp.get("dong") || "").trim();
+        var qReg = (sp.get("region") || "").trim();
+        var qPrice = Number(sp.get("price") || 0) || 0;
+        if (!qApt) {
+          reload();
+          return;
+        }
+        state.q = qApt;
+        var sqEl = sectionEl.querySelector('[data-vlb="search-q"]');
+        if (sqEl) sqEl.value = qApt;
+        var resolved = {
+          apt_name: qApt,
+          dong_name: qDong,
+          sigungu_name: qReg,
+          lawd_cd: "",
+          ref_trade_man: qPrice,
+          ptype: "apt"
+        };
+        var items = await loadSearchIndex();
+        var targetNorm = qApt.toLowerCase().replace(/\s+/g, "");
+        var hit = items.find(function (r) {
+          return String(r[0] || "").toLowerCase().replace(/\s+/g, "") === targetNorm && (!qDong || String(r[1] || "").indexOf(qDong) !== -1);
+        }) || items.find(function (r) {
+          return String(r[0] || "").toLowerCase().replace(/\s+/g, "") === targetNorm;
+        });
+        if (hit) {
+          resolved.apt_name = hit[0] || qApt;
+          resolved.dong_name = hit[1] || qDong;
+          resolved.lawd_cd = String(hit[2] || "");
+          resolved.sigungu_name = hit[3] || qReg;
+          resolved.ref_trade_man = Number(hit[4] || qPrice || 0);
+          resolved.ptype = hit[5] || "apt";
+        }
+        state.deeplinkComplex = resolved;
+        var dlBar = sectionEl.querySelector('[data-vlb="deeplink-bar"]');
+        if (dlBar) {
+          var mapHref = resolved.lawd_cd
+            ? "./index.html?mapLawd=" + encodeURIComponent(resolved.lawd_cd) + "&mapApt=" + encodeURIComponent(resolved.apt_name) + "&mapDong=" + encodeURIComponent(resolved.dong_name || "")
+            : "./index.html";
+          dlBar.innerHTML =
+            '<span>📍 <strong>' + escHtml(resolved.apt_name) + '</strong> (' + escHtml([resolved.sigungu_name, resolved.dong_name].filter(Boolean).join(" ")) +
+            (resolved.ref_trade_man > 0 ? (" · 최근 실거래 " + escHtml(formatMan(resolved.ref_trade_man))) : "") + ") 기준으로 연결되었습니다.</span>" +
+            '<span style="display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
+              '<button type="button" class="vlb-cta-btn" style="padding:6px 12px;font-size:0.78rem;" data-vlb-action="open-create">+ 이 단지 매물 바로 올리기</button>' +
+              '<a class="vlb-btn-ghost" style="text-decoration:none;padding:6px 10px;font-size:0.78rem;" href="' + mapHref + '">🗺️ 지도 보기</a>' +
+              '<button type="button" class="vlb-btn-ghost" style="padding:6px 10px;font-size:0.78rem;" data-vlb-action="clear-deeplink">전체 보기</button>' +
+            "</span>";
+          dlBar.removeAttribute("hidden");
+        }
+        reload();
+      } catch (e) {
+        reload();
+      }
+    })();
     return { reload: reload, openCreateModal: openCreateModal };
   }
 
