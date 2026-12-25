@@ -237,6 +237,69 @@
     };
   }
 
+  function computeComplexInsights(apt, lt, lr, maxP) {
+    var priceMan = Number((lt && lt.price_man) || 0);
+    var depMan = Number((lr && lr.deposit_man) || 0);
+    var areaM2 = Number((lt && (lt.area_m2 || lt.area)) || 0);
+    var gapMan = priceMan > 0 && depMan > 0 && priceMan > depMan ? (priceMan - depMan) : 0;
+    var pyeong = areaM2 > 0 ? (areaM2 / 3.3058) : 0;
+    var perPyeongMan = priceMan > 0 && pyeong > 0 ? Math.round(priceMan / pyeong) : 0;
+    var jrPct = priceMan > 0 && depMan > 0 ? Math.round((depMan / priceMan) * 100) : null;
+    var peak = Math.max(Number(maxP) || 0, Number((apt && apt.max_price_man) || 0));
+    var dropPct = peak > 0 && priceMan > 0 && priceMan < peak ? Math.round(((peak - priceMan) / peak) * 100) : 0;
+    var isPeak = peak > 0 && priceMan >= peak && Number((apt && apt.trade_count) || 0) >= 2;
+    return {
+      gapMan: gapMan,
+      perPyeongMan: perPyeongMan,
+      jeonseRatioPct: jrPct,
+      dropPct: dropPct,
+      isPeak: isPeak
+    };
+  }
+
+  function findSimilarComplexes(targetApt, pool, limit) {
+    var maxItems = Number(limit) || 3;
+    if (!targetApt || !Array.isArray(pool) || !pool.length) return [];
+    var basePrice = Number((targetApt.latest_trade && targetApt.latest_trade.price_man) || 0);
+    if (basePrice <= 0) return [];
+    var tLat = Number(targetApt.lat || 0);
+    var tLng = Number(targetApt.lng || 0);
+    var seen = Object.create(null);
+    var selfKey = String(targetApt.dong || "") + "|" + String(targetApt.apt || "");
+    seen[selfKey] = true;
+
+    function collect(tolRatio) {
+      var list = [];
+      for (var i = 0; i < pool.length; i++) {
+        var entry = pool[i];
+        var a = entry.apt || entry;
+        var dName = entry.dName || "";
+        if (!a || !a.apt) continue;
+        var k = String(a.dong || "") + "|" + String(a.apt || "");
+        if (seen[k]) continue;
+        var p = Number((a.latest_trade && a.latest_trade.price_man) || 0);
+        if (p <= 0) continue;
+        var ratio = Math.abs(p - basePrice) / basePrice;
+        if (ratio > tolRatio) continue;
+        var dist = tLat && tLng && a.lat && a.lng ? haversineSq(tLat, tLng, Number(a.lat), Number(a.lng)) : 0.01;
+        var txBonus = Math.min(Number(a.trade_count || 0), 30) * 0.0005;
+        list.push({
+          apt: a,
+          dName: dName,
+          priceMan: p,
+          diffMan: p - basePrice,
+          score: ratio * 2.2 + Math.sqrt(dist) * 8 - txBonus
+        });
+      }
+      list.sort(function (x, y) { return x.score - y.score; });
+      return list;
+    }
+
+    var primary = collect(0.15);
+    var picked = primary.length >= maxItems ? primary.slice(0, maxItems) : collect(0.28).slice(0, maxItems);
+    return picked;
+  }
+
   function copyTextSafe(txt) {
     if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
       return navigator.clipboard.writeText(txt).then(function () { return true; }).catch(function () { return fallbackCopy(txt); });
@@ -709,6 +772,63 @@
       var wid = aptWatchId(dName, apt);
       var isSaved = readSavedApts().indexOf(wid) >= 0;
       var isCompared = state.compareList.some(function (x) { return x.wid === wid; });
+      var insights = computeComplexInsights(apt, lt, lr, maxP);
+      var insightPills = [];
+      if (insights.gapMan > 0) {
+        insightPills.push(
+          '<span class="vnm-ins-pill' + (insights.jeonseRatioPct >= 65 ? " is-emerald" : " is-blue") + '">갭 ' +
+          esc(fmtUk(insights.gapMan)) + "</span>"
+        );
+      }
+      if (insights.perPyeongMan > 0) {
+        insightPills.push('<span class="vnm-ins-pill">평당 ' + insights.perPyeongMan.toLocaleString("ko-KR") + "만</span>");
+      }
+      if (insights.isPeak) {
+        insightPills.push('<span class="vnm-ins-pill is-red">🔥 기간 신고가</span>');
+      } else if (insights.dropPct >= 10) {
+        insightPills.push('<span class="vnm-ins-pill is-emerald">📉 고점 대비 -' + insights.dropPct + "%</span>");
+      } else if (insights.dropPct > 0) {
+        insightPills.push('<span class="vnm-ins-pill">고점 대비 -' + insights.dropPct + "%</span>");
+      }
+      var insightStripHtml = insightPills.length
+        ? '<div class="vnm-insight-strip" id="vnmInsightStrip">' + insightPills.join("") + "</div>"
+        : "";
+
+      // 주변 유사 가격대(±15%) 비교 단지 3곳 탐색 (뷰포트 + 로드된 샤드 통합 풀)
+      var simPool = state.viewportCandidates.slice();
+      Object.keys(shardCache).forEach(function (k) {
+        var sd = shardCache[k];
+        if (!sd || !sd.apartments) return;
+        if (dName && sd.full_name && sd.full_name !== dName && simPool.length >= 60) return;
+        for (var si = 0; si < sd.apartments.length; si++) {
+          simPool.push({ apt: sd.apartments[si], dName: sd.full_name || dName || "" });
+        }
+      });
+      var similarList = findSimilarComplexes(apt, simPool, 3);
+      var similarHtml = similarList.length
+        ? '<div class="vnm-sim-wrap" id="vnmSimilarWrap">' +
+            '<div class="vnm-sim-head"><strong>🏘️ 주변 유사 가격대 단지 3곳</strong><span>±15% 실거래 비교</span></div>' +
+            '<div class="vnm-sim-list">' +
+              similarList.map(function (item, sIdx) {
+                var diffStr = item.diffMan === 0 ? "동일" : (item.diffMan > 0 ? "+" + fmtUk(item.diffMan) : "-" + fmtUk(Math.abs(item.diffMan)));
+                var diffCls = item.diffMan > 0 ? "is-up" : item.diffMan < 0 ? "is-down" : "";
+                return (
+                  '<div class="vnm-sim-row">' +
+                    '<button type="button" class="vnm-sim-jump" data-sim-jump="' + sIdx + '">' +
+                      '<div class="vnm-sim-name">' + esc(item.apt.apt) + "</div>" +
+                      '<div class="vnm-sim-meta">' + esc((item.apt.dong || "") + (item.apt.build_year ? " · " + item.apt.build_year + "년" : "")) + "</div>" +
+                    "</button>" +
+                    '<div class="vnm-sim-right">' +
+                      '<strong class="vnm-sim-price">' + esc(fmtUk(item.priceMan)) + "</strong>" +
+                      '<span class="vnm-sim-diff ' + diffCls + '">' + esc(diffStr) + "</span>" +
+                    "</div>" +
+                    '<button type="button" class="vnm-sim-cmp" data-sim-cmp="' + sIdx + '" title="현재 단지와 1초 비교">⚖️</button>' +
+                  "</div>"
+                );
+              }).join("") +
+            "</div>" +
+          "</div>"
+        : "";
 
       drawerBody.innerHTML =
         '<div class="vnm-d-head">' +
@@ -738,9 +858,13 @@
           '<div class="vnm-d-kpi"><span>전세가율</span><strong>' + esc(jeonseRatio) + "</strong></div>" +
         "</div>" +
 
+        insightStripHtml +
+
         '<div class="vnm-area-bar">' + areaChips + "</div>" +
 
         '<div class="vnm-chart-box">' + buildPriceSvg(filteredTrades) + "</div>" +
+
+        similarHtml +
 
         '<div class="vnm-hist-block">' +
           "<h4>최근 매매 실거래 (" + filteredTrades.length + "건)</h4>" +
@@ -809,6 +933,33 @@
         btn.addEventListener("click", function () {
           state.selectedArea = btn.getAttribute("data-area");
           renderDetail();
+        });
+      });
+      drawerBody.querySelectorAll("[data-sim-jump]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var sItem = similarList[Number(btn.getAttribute("data-sim-jump"))];
+          if (!sItem) return;
+          if (state.map && sItem.apt.lat && sItem.apt.lng) {
+            state.map.flyTo({ center: [sItem.apt.lng, sItem.apt.lat], zoom: Math.max(state.map.getZoom(), 14.8), duration: 600 });
+          }
+          openDetail(sItem.apt, sItem.dName || dName);
+        });
+      });
+      drawerBody.querySelectorAll("[data-sim-cmp]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var sItem = similarList[Number(btn.getAttribute("data-sim-cmp"))];
+          if (!sItem) return;
+          state.compareList = [
+            { wid: wid, apt: apt, dName: dName || "" },
+            { wid: aptWatchId(sItem.dName || dName, sItem.apt), apt: sItem.apt, dName: sItem.dName || dName || "" }
+          ];
+          renderCompareDock();
+          renderDetail();
+          var t = drawerBody.querySelector("#vnmDetailToast");
+          if (t) t.textContent = "⚖️ " + sItem.apt.apt + "와(과) 1초 비교를 열었습니다.";
+          if (compareDock && typeof compareDock.scrollIntoView === "function") {
+            compareDock.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
         });
       });
     }
@@ -1219,7 +1370,9 @@
     toChoseong: toChoseong,
     getDropFromPeakPct: getDropFromPeakPct,
     isDropDealComplex: isDropDealComplex,
-    summarizeViewport: summarizeViewport
+    summarizeViewport: summarizeViewport,
+    computeComplexInsights: computeComplexInsights,
+    findSimilarComplexes: findSimilarComplexes
   };
 
   if (typeof module !== "undefined" && module.exports) {

@@ -410,7 +410,7 @@
             '<div class="vtoss-cmd-bar">' +
               '<div class="vtoss-search-box">' +
                 '<span class="vtoss-search-ico" aria-hidden="true">🔍</span>' +
-                '<input type="search" id="vtoss-home-search" class="vtoss-search-input" placeholder="전국 43,973 아파트 · 한·미 16,515 주식 · 업비트/바이낸스 745 코인 검색  ( / )" autocomplete="off" />' +
+                '<input type="search" id="vtoss-home-search" class="vtoss-search-input" placeholder="전국 43,973 아파트 · 한·미 16,537 주식 · 업비트/바이낸스 744 코인 검색  ( / )" autocomplete="off" />' +
               '</div>' +
               '<button type="button" class="vtoss-cta-pill vtoss-all-tools-trigger" id="vtoss-open-all17">' +
                 '<span class="vtoss-cta-full">🧮 계산기 모음</span><span class="vtoss-cta-short">🧮 계산기</span>' +
@@ -547,7 +547,7 @@
         '<section class="vtoss-panel" aria-label="주요 주식 · ETF · 코인">' +
           '<div class="vtoss-panel-head">' +
             '<h2 class="vtoss-panel-title">주요 주식 · ETF · 코인</h2>' +
-            '<button type="button" class="vtoss-more-btn vtoss-open-allstocks-btn" id="vtoss-open-allstocks-top">전종목 16,515 ›</button>' +
+            '<button type="button" class="vtoss-more-btn vtoss-open-allstocks-btn" id="vtoss-open-allstocks-top">전종목 16,537 ›</button>' +
           '</div>' +
           '<div class="vtoss-rows">' +
             marketRows.map(function (mr) {
@@ -560,8 +560,8 @@
             }).join('') +
           '</div>' +
           '<div class="vtoss-calm-foot">' +
-            '<button type="button" class="vtoss-calm-btn is-accent vtoss-open-allstocks-btn" id="vtoss-open-allstocks">주식 전종목 16,515</button>' +
-            '<button type="button" class="vtoss-calm-btn" id="vtoss-open-allcoins" data-act="btc">코인 745 · 김프</button>' +
+            '<button type="button" class="vtoss-calm-btn is-accent vtoss-open-allstocks-btn" id="vtoss-open-allstocks">주식 전종목 16,537</button>' +
+            '<button type="button" class="vtoss-calm-btn" id="vtoss-open-allcoins" data-act="btc">코인 744 · 김프</button>' +
             '<button type="button" class="vtoss-calm-btn" id="vtoss-open-stocksim">예상수익 계산</button>' +
           '</div>' +
         '</section>' +
@@ -642,14 +642,31 @@
 
     if (isFirstMount) {
       var nmMount = staticTop.querySelector('#valus-nationwide-map-mount');
+      var triggerDeepLinkMap = function () {
+        try {
+          var sp = new URLSearchParams(window.location.search || '');
+          var ml = sp.get('mapLawd') || '';
+          var ma = sp.get('mapApt') || '';
+          var md = sp.get('mapDong') || '';
+          if (ml && ma && window.ValusNationwideMap && typeof window.ValusNationwideMap.focusComplex === 'function') {
+            setTimeout(function () {
+              window.ValusNationwideMap.focusComplex(ml, ma, md);
+              var mEl = document.getElementById('valus-nationwide-map-mount');
+              if (mEl) mEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 650);
+          }
+        } catch (e) {}
+      };
       if (nmMount) {
         if (window.ValusNationwideMap && typeof window.ValusNationwideMap.mount === 'function') {
           window.ValusNationwideMap.mount(nmMount);
+          triggerDeepLinkMap();
         } else {
           setTimeout(function () {
             var retryEl = document.getElementById('valus-nationwide-map-mount');
             if (retryEl && window.ValusNationwideMap && typeof window.ValusNationwideMap.mount === 'function') {
               window.ValusNationwideMap.mount(retryEl);
+              triggerDeepLinkMap();
             }
           }, 450);
         }

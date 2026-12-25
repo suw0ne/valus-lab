@@ -839,3 +839,157 @@
   color: #ffffff;
   border-color: #5b21b6;
 }
+
+/* v5 갭·평당가·고점대비 인사이트 배지 & 주변 유사 가격대 3단지 추천 */
+.vnm-insight-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.vnm-ins-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.vnm-ins-pill.is-blue {
+  background: #eef4ff;
+  color: #1b64da;
+}
+
+.vnm-ins-pill.is-emerald {
+  background: #e8f8f0;
+  color: #0b7a4b;
+}
+
+.vnm-ins-pill.is-red {
+  background: #fff1f2;
+  color: #e11d48;
+}
+
+.vnm-sim-wrap {
+  background: #f8fafc;
+  border: 1px solid #eef2f6;
+  border-radius: 12px;
+  padding: 10px 11px;
+  margin-bottom: 12px;
+}
+
+.vnm-sim-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 7px;
+}
+
+.vnm-sim-head strong {
+  font-size: 0.79rem;
+  font-weight: 800;
+  color: #191f28;
+}
+
+.vnm-sim-head span {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #6b7684;
+}
+
+.vnm-sim-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vnm-sim-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  border: 1px solid #eef2f6;
+  border-radius: 9px;
+  padding: 7px 8px;
+}
+
+.vnm-sim-jump {
+  flex: 1 1 0;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.vnm-sim-jump:hover .vnm-sim-name {
+  color: #1b64da;
+}
+
+.vnm-sim-name {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #191f28;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vnm-sim-meta {
+  font-size: 0.68rem;
+  color: #6b7684;
+  margin-top: 1px;
+}
+
+.vnm-sim-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.vnm-sim-price {
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: #191f28;
+  white-space: nowrap;
+}
+
+.vnm-sim-diff {
+  font-size: 0.67rem;
+  font-weight: 800;
+  color: #6b7684;
+  white-space: nowrap;
+}
+
+.vnm-sim-diff.is-up { color: #e11d48; }
+.vnm-sim-diff.is-down { color: #0b7a4b; }
+
+.vnm-sim-cmp {
+  border: 1px solid #ddd6fe;
+  background: #f5f3ff;
+  color: #5b21b6;
+  border-radius: 7px;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-size: 0.78rem;
+}
+
+.vnm-sim-cmp:hover {
+  background: #5b21b6;
+  color: #ffffff;
+  border-color: #5b21b6;
+}

@@ -461,7 +461,8 @@
     var actionStripHtml =
       '<div class="vne-drawer-actions">' +
       (drawerState.lawdCd
-        ? '  <button type="button" class="vne-drawer-act-btn' + (watched ? " is-watched" : " is-primary") + '" data-vne-action="drawer-watch">' + (watched ? "★ 관심 저장됨" : "☆ 관심 담기") + "</button>" +
+        ? '  <a class="vne-drawer-act-btn is-primary" href="./index.html?mapLawd=' + encodeURIComponent(drawerState.lawdCd) + "&mapApt=" + encodeURIComponent(c.apt) + "&mapDong=" + encodeURIComponent(c.dong || "") + '">🗺️ 지도 보기</a>' +
+          '  <button type="button" class="vne-drawer-act-btn' + (watched ? " is-watched" : "") + '" data-vne-action="drawer-watch">' + (watched ? "★ 관심 저장됨" : "☆ 관심 담기") + "</button>" +
           '  <a class="vne-drawer-act-btn" href="./compare-rankings.html?lawdA=' + encodeURIComponent(drawerState.lawdCd) + "&aptA=" + encodeURIComponent(c.apt) + "&dongA=" + encodeURIComponent(c.dong || "") + '">⚖️ 1:1 비교</a>'
         : "") +
       '  <button type="button" class="vne-drawer-act-btn" data-vne-action="drawer-copy">📋 3줄 복사</button>' +
@@ -696,6 +697,13 @@
           if (Boolean(b.is_new_high) !== Boolean(a.is_new_high)) return b.is_new_high ? 1 : -1;
           return (Number(b.trade_count || 0) + Number(b.rent_count || 0)) - (Number(a.trade_count || 0) + Number(a.rent_count || 0));
         });
+      } else if (state.sort === "drop") {
+        arr.sort(function (a, b) {
+          var da = (a.drawdown_from_high_pct != null && a.latest_trade) ? Number(a.drawdown_from_high_pct) : 999;
+          var db = (b.drawdown_from_high_pct != null && b.latest_trade) ? Number(b.drawdown_from_high_pct) : 999;
+          if (da !== db) return da - db;
+          return Number((b.latest_trade && b.latest_trade.price_man) || 0) - Number((a.latest_trade && a.latest_trade.price_man) || 0);
+        });
       } else if (state.sort === "jratio") {
         arr.sort(function (a, b) {
           return Number(b.jeonse_ratio_pct || 0) - Number(a.jeonse_ratio_pct || 0);
@@ -783,6 +791,7 @@
         '      <option value="latest"' + (state.sort === "latest" ? " selected" : "") + ">최근 거래순</option>" +
         '      <option value="price"' + (state.sort === "price" ? " selected" : "") + ">최고가순</option>" +
         '      <option value="newhigh"' + (state.sort === "newhigh" ? " selected" : "") + ">신고가 우선</option>" +
+        '      <option value="drop"' + (state.sort === "drop" ? " selected" : "") + ">하락폭순 (급매)</option>" +
         '      <option value="jratio"' + (state.sort === "jratio" ? " selected" : "") + ">전세가율순</option>" +
         "    </select>" +
         "  </div>" +
@@ -811,20 +820,34 @@
       dropdownEl.innerHTML = '<div class="vne-search-meta">전국 ' + totalComplexes.toLocaleString("ko-KR") + "개 단지에서 검색 중...</div>";
       var sIdx = await fetchSearchIndex();
       var items = Array.isArray(sIdx.items) ? sIdx.items : [];
+      var qCompact = q.replace(/\s+/g, "");
       var terms = q.split(/\s+/).filter(Boolean);
-      var hits = [];
+      var scored = [];
       for (var i = 0; i < items.length; i++) {
         var row = items[i];
-        var hay = (String(row[0] || "") + " " + String(row[1] || "") + " " + String(row[3] || "")).toLowerCase();
-        var ok = true;
-        for (var t = 0; t < terms.length; t++) {
-          if (hay.indexOf(terms[t]) === -1) { ok = false; break; }
+        var nameLow = String(row[0] || "").toLowerCase();
+        var nameComp = nameLow.replace(/\s+/g, "");
+        var hay = nameLow + " " + nameComp + " " + String(row[1] || "").toLowerCase() + " " + String(row[3] || "").toLowerCase();
+        var ok = qCompact.length >= 2 && nameComp.indexOf(qCompact) !== -1;
+        if (!ok) {
+          ok = true;
+          for (var t = 0; t < terms.length; t++) {
+            if (hay.indexOf(terms[t]) === -1) { ok = false; break; }
+          }
         }
         if (ok) {
-          hits.push(row);
-          if (hits.length >= 40) break;
+          var sc = 200;
+          if (nameComp === qCompact) sc = 10000;
+          else if (nameComp.indexOf(qCompact) === 0) sc = 3000;
+          else if (nameComp.indexOf(qCompact) !== -1) sc = 1000;
+          scored.push({ row: row, score: sc, price: Number(row[4] || 0) });
         }
       }
+      scored.sort(function (a, b) {
+        if (b.score !== a.score) return b.score - a.score;
+        return b.price - a.price;
+      });
+      var hits = scored.slice(0, 40).map(function (x) { return x.row; });
       if (!hits.length) {
         dropdownEl.innerHTML = '<div class="vne-search-meta">"' + escHtml(rawQuery) + '"에 해당하는 단지가 없습니다.</div>';
         return;
