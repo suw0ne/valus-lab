@@ -26,7 +26,10 @@
     { key: "us_nvda", label: "NVDA (엔비디아)", cat: "stock", cur: "USD" },
     { key: "us_aapl", label: "AAPL (애플)", cat: "stock", cur: "USD" },
     { key: "us_tsla", label: "TSLA (테슬라)", cat: "stock", cur: "USD" },
-    { key: "btc_krw", label: "비트코인 (BTC)", cat: "crypto", cur: "KRW" }
+    { key: "btc_krw", label: "비트코인 (BTC)", cat: "crypto", cur: "KRW" },
+    { key: "coin:ETH", label: "이더리움 (ETH)", cat: "crypto", cur: "KRW" },
+    { key: "coin:SOL", label: "솔라나 (SOL)", cat: "crypto", cur: "KRW" },
+    { key: "coin:XRP", label: "리플 (XRP)", cat: "crypto", cur: "KRW" }
   ];
 
   var CAT_LABEL = {
@@ -38,7 +41,7 @@
   };
 
   var searchIndexCache = null;
-  var livePrices = { usdKrw: 1330, btcKrw: 62800000, assets: {} };
+  var livePrices = { usdKrw: 1335, btcKrw: 65800000, assets: {}, coins: Object.create(null), coinByName: Object.create(null) };
 
   function escHtml(v) {
     return String(v == null ? "" : v)
@@ -81,21 +84,37 @@
 
   async function loadMarketData() {
     try {
-      var [qResp, mResp] = await Promise.all([
+      var [qResp, mResp, cResp] = await Promise.all([
         fetch("./market_quotes.json"),
-        fetch("./macro_pulse.json")
+        fetch("./macro_pulse.json"),
+        fetch("./coins_all/coins_master.json").catch(function () { return null; })
       ]);
-      if (qResp.ok) {
+      if (qResp && qResp.ok) {
         var q = await qResp.json();
         livePrices.assets = q.assets || {};
       }
-      if (mResp.ok) {
+      if (mResp && mResp.ok) {
         var m = await mResp.json();
         var sn = m.snapshots || {};
         var fx = Number(sn.usd_krw || m.usd_krw || (m.fx && m.fx.usd_krw) || 0);
         var btc = Number(sn.btc_krw || m.btc_krw || (m.crypto && m.crypto.btc_krw) || 0);
         if (fx > 900) livePrices.usdKrw = fx;
         if (btc > 1000000) livePrices.btcKrw = btc;
+      }
+      if (cResp && cResp.ok) {
+        var cd = await cResp.json();
+        var items = Array.isArray(cd && cd.items) ? cd.items : [];
+        items.forEach(function (ci) {
+          if (!ci || !ci.s) return;
+          var sym = String(ci.s).toUpperCase();
+          var pk = Number(ci.pk || 0);
+          var pu = Number(ci.pu || 0);
+          var krw = pk > 0 ? pk : (pu > 0 ? pu * livePrices.usdKrw : 0);
+          if (krw > 0) {
+            livePrices.coins[sym] = krw;
+            if (ci.n) livePrices.coinByName[String(ci.n).toUpperCase().replace(/\s+/g, "")] = sym;
+          }
+        });
       }
     } catch (e) {
       /* offline fallback */
@@ -117,7 +136,11 @@
 
   function getUnitPriceKrw(assetKey) {
     if (!assetKey) return 0;
-    if (assetKey === "btc_krw") return livePrices.btcKrw;
+    if (assetKey === "btc_krw") return livePrices.coins.BTC || livePrices.btcKrw;
+    if (assetKey.indexOf("coin:") === 0) {
+      var sym = assetKey.slice(5).toUpperCase();
+      return livePrices.coins[sym] || 0;
+    }
     var a = livePrices.assets[assetKey];
     if (!a || !Number(a.price)) return 0;
     return a.currency === "USD" ? Number(a.price) * livePrices.usdKrw : Number(a.price);
@@ -146,6 +169,8 @@
     if (n === "TLT") return "bd_tlt";
     if (n === "SGOV") return "bd_sgov";
     if (n === "BTC" || n.indexOf("비트코인") !== -1) return "btc_krw";
+    if (livePrices.coins[n]) return "coin:" + n;
+    if (livePrices.coinByName[n]) return "coin:" + livePrices.coinByName[n];
     return "";
   }
 
@@ -607,16 +632,28 @@
         }
         aptTimer = setTimeout(async function () {
           var rows = await loadSearchIndex();
+          var qComp = q.replace(/\s+/g, "");
           var terms = q.split(/\s+/).filter(Boolean);
-          var hits = [];
+          var scored = [];
           for (var i = 0; i < rows.length; i++) {
             var r = rows[i];
-            var hay = (String(r[0]) + " " + String(r[1]) + " " + String(r[3])).toLowerCase();
-            if (terms.every(function (t) { return hay.indexOf(t) !== -1; })) {
-              hits.push(r);
-              if (hits.length >= 20) break;
+            var nLow = String(r[0] || "").toLowerCase();
+            var nComp = nLow.replace(/\s+/g, "");
+            var hay = nLow + " " + nComp + " " + String(r[1] || "").toLowerCase() + " " + String(r[3] || "").toLowerCase();
+            var ok = (qComp.length >= 2 && nComp.indexOf(qComp) !== -1) || terms.every(function (t) { return hay.indexOf(t) !== -1; });
+            if (ok) {
+              var sc = 200;
+              if (nComp === qComp) sc = 10000;
+              else if (nComp.indexOf(qComp) === 0) sc = 3000;
+              else if (nComp.indexOf(qComp) !== -1) sc = 1000;
+              scored.push({ row: r, score: sc, price: Number(r[4] || 0) });
             }
           }
+          scored.sort(function (a, b) {
+            if (b.score !== a.score) return b.score - a.score;
+            return b.price - a.price;
+          });
+          var hits = scored.slice(0, 20).map(function (x) { return x.row; });
           if (!hits.length) {
             sug.innerHTML = '<div style="padding:10px 12px;font-size:0.8rem;color:#6b7684;">일치하는 단지가 없습니다.</div>';
             sug.removeAttribute("hidden");
