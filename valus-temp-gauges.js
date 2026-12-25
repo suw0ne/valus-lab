@@ -1,9 +1,10 @@
 /**
- * VALUS LAB v85.0 — 3대 자산(부동산 · 주식 · 비트코인) 실시간 과열/저평가 온도계 (valus-temp-gauges.js)
+ * VALUS LAB v162.0 — 4대 경제(부동산 · 주식 · 환율/금리 · 코인) 실시간 과열/저평가 온도계 (valus-temp-gauges.js)
  * - 0원 · 100% 공개 실데이터 연동:
  *   ① 부동산: apartments_kr.json(전국 501개 핵심 단지 전고점 회복률·전세가율·변동률)
  *   ② 주식: market_quotes.json(코스피·코스닥·S&P500·나스닥 52주 레인지 위치)
- *   ③ 비트코인: macro_pulse.json + ValusLiveFeed(실시간 공포·탐욕 지수 + 업비트 김치프리미엄)
+ *   ③ 환율·금리: macro_pulse.json + ValusLiveFeed(실시간 원/달러 환율 + 미 10년 국채금리)
+ *   ④ 코인: macro_pulse.json + coins_master.json(744종 상승비율) + ValusLiveFeed(공포·탐욕 + 김치프리미엄)
  * - 법무 준수: 단순 공개 지표 온도계이며 매수·매도 권유나 저점/고점 보장이 아님을 명시
  */
 (function () {
@@ -115,7 +116,35 @@
         '미국 증시 ' + Math.round(usAvg) + '°'
       ],
       action: 'kr',
-      cta: '한·미 16,508 전종목 · 수익 계산 ›'
+      cta: '한·미 16,537 전종목 · 수익 계산 ›'
+    };
+  }
+
+  function calcFxRateTemp() {
+    var lv = cache.live || (window.ValusLiveFeed && window.ValusLiveFeed.getSnapshot ? window.ValusLiveFeed.getSnapshot() : null);
+    var snap = (cache.macro && cache.macro.snapshots) ? cache.macro.snapshots : {};
+    var fx = (lv && lv.fx && lv.fx.usdKrw > 500) ? Number(lv.fx.usdKrw) : (snap.usd_krw ? Number(snap.usd_krw) : 1335);
+    var us10 = snap.us_10y != null ? Number(snap.us_10y) : 4.8;
+    // 원/달러 1,220원(0°) ~ 1,480원(100°) · 미10년 3.0%(0°) ~ 5.5%(100°)
+    var fxScore = clamp(((fx - 1220) / 260) * 100, 0, 100);
+    var rateScore = clamp(((us10 - 3.0) / 2.5) * 100, 0, 100);
+    var score = Math.round(clamp(fxScore * 0.60 + rateScore * 0.40, 0, 100));
+
+    var easyFx = (fx < 1350 && us10 >= 4.7)
+      ? '환율은 부담이 덜하지만 금리가 아직 높아 대출은 보수적으로 보세요.'
+      : (score >= 70
+        ? '고환율·고금리 부담이 큰 구간이에요. 환전·대출 모두 분할 접근이 안전해요.'
+        : (score <= 35 ? '환율과 금리 부담이 비교적 완화돼 자금 조달이 수월한 편이에요.' : '환율과 금리가 평균 구간에서 숨 고르는 흐름이에요.'));
+
+    return {
+      score: score,
+      easy: easyFx,
+      chips: [
+        '달러 ' + Math.round(fx).toLocaleString('ko-KR') + '원',
+        '미 10년 ' + us10.toFixed(2) + '%'
+      ],
+      action: 'fx',
+      cta: '환율 · 금리 · 거시 분석 ›'
     };
   }
 
@@ -160,7 +189,7 @@
       easy: easyBt,
       chips: chips,
       action: 'btc',
-      cta: '코인 ' + (coinTotal || 732) + ' 전종목 · 김프 ›'
+      cta: '코인 ' + (coinTotal || 744) + ' 전종목 · 김프 ›'
     };
   }
 
@@ -206,20 +235,22 @@
     if (!host) return;
     var re = calcRealEstateTemp();
     var st = calcStockTemp();
+    var fx = calcFxRateTemp();
     var bt = calcBitcoinTemp();
 
     var cards = [
-      { id: 're', title: '🏠 부동산 온도', data: re },
-      { id: 'st', title: '📈 주식 온도', data: st },
-      { id: 'bt', title: '₿ 비트코인 온도', data: bt }
+      { id: 're', title: '🏠 부동산', data: re },
+      { id: 'st', title: '📈 주식', data: st },
+      { id: 'fx', title: '💱 환율·금리', data: fx },
+      { id: 'bt', title: '₿ 코인', data: bt }
     ];
 
     host.innerHTML =
-      '<section class="vtg-wrap" aria-label="3대 자산 실시간 과열 및 저평가 온도계">' +
+      '<section class="vtg-wrap" aria-label="4대 경제 실시간 과열 및 저평가 온도계">' +
         '<div class="vtg-head">' +
           '<div class="vtg-head-l">' +
-            '<h2 class="vtg-title">🌡️ 지금 비쌀까, 쌀까? 3대 시장 온도계</h2>' +
-            '<span class="vtg-sub">어려운 숫자 대신 온도로 3초 만에 확인하세요 (파랑=싼 편 ↔ 빨강=비싼 편)</span>' +
+            '<h2 class="vtg-title">🌡️ 지금 비쌀까, 쌀까? 4대 경제 온도계</h2>' +
+            '<span class="vtg-sub">부동산·주식·환율/금리·코인 과열/저평가를 3초 만에 확인하세요 (파랑=싼 편 ↔ 빨강=비싼 편)</span>' +
           '</div>' +
           '<div class="vtg-head-r">' +
             '<span class="vtg-legend"><span>싼 편</span><span class="vtg-lg-bar" aria-hidden="true"></span><span>비싼 편</span></span>' +
@@ -285,7 +316,8 @@
           ? ('<div class="vtg-method">' +
               '<div><strong>• 부동산 온도</strong>: 전국 핵심 501개 단지 실거래 전고점 회복률(50%) + 평균 전세가율 밸류(30%) + 최근 변동 추세(20%) 합산</div>' +
               '<div><strong>• 주식 온도</strong>: 코스피·코스닥(50%) + S&amp;P500·나스닥(50%) 4대 대표 지수의 52주 최고·최저 대비 현재 위치(%)</div>' +
-              '<div><strong>• 비트코인 온도</strong>: 글로벌 공포·탐욕 지수(80%) + 실시간 업비트 김치프리미엄 과열도(20%) 합산</div>' +
+              '<div><strong>• 환율·금리 온도</strong>: 실시간 원/달러 환율 위치(60%, 1,220~1,480원) + 미 10년 국채금리 부담도(40%, 3.0~5.5%) 합산</div>' +
+              '<div><strong>• 코인 온도</strong>: 글로벌 공포·탐욕 지수(80%) + 업비트·바이낸스 744종 실시간 김치프리미엄 과열도(20%) 합산</div>' +
             '</div>')
           : '') +
 
@@ -315,10 +347,11 @@
     var cpBtn = host.querySelector('#vtg-copy-btn');
     if (cpBtn) {
       cpBtn.onclick = function () {
-        var txt = '[VALUS 오늘 3대 시장 온도계]\n' +
+        var txt = '[VALUS 오늘 4대 경제 온도계]\n' +
           '• 🏠 부동산: ' + re.score + '°C (' + thermalTier(re.score).label + ') — ' + (re.easy || '') + '\n' +
           '• 📈 주식: ' + st.score + '°C (' + thermalTier(st.score).label + ') — ' + (st.easy || '') + '\n' +
-          '• ₿ 비트코인: ' + bt.score + '°C (' + thermalTier(bt.score).label + ') — ' + (bt.easy || '');
+          '• 💱 환율·금리: ' + fx.score + '°C (' + thermalTier(fx.score).label + ') — ' + (fx.easy || '') + '\n' +
+          '• ₿ 코인: ' + bt.score + '°C (' + thermalTier(bt.score).label + ') — ' + (bt.easy || '');
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(txt).catch(function () {});
         }
