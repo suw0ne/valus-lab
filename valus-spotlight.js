@@ -674,7 +674,7 @@
           '</div>';
         } else if (activeScope === 'stock' && cache.krStocks && cache.krStocks.length) {
           scopePreviewHtml = '<div class="vsp-section">' +
-            '<div class="vsp-sec-head"><span>📈 시가총액 상위 종목 (16,456 통합)</span><span class="vsp-sec-meta">종목명·티커·초성</span></div>' +
+            '<div class="vsp-sec-head"><span>📈 시가총액 상위 종목 (16,537 통합)</span><span class="vsp-sec-meta">종목명·티커·초성</span></div>' +
             '<div class="vsp-list">' +
               cache.krStocks.slice(0, 5).map(function (s) {
                 var idx = flatActions.length;
@@ -756,7 +756,7 @@
       if ((activeScope === 'all' || activeScope === 'coin') && res.coins.length) {
         sections.push(
           '<div class="vsp-section">' +
-            '<div class="vsp-sec-head"><span>🪙 업비트·바이낸스 전 종목 코인 (733종)</span><span class="vsp-sec-meta">' + res.coins.length + '건</span></div>' +
+            '<div class="vsp-sec-head"><span>🪙 업비트·바이낸스 전 종목 코인 (744종)</span><span class="vsp-sec-meta">' + res.coins.length + '건</span></div>' +
             '<div class="vsp-list">' +
               res.coins.map(function (c) {
                 var idx = flatActions.length;
@@ -779,7 +779,7 @@
       if ((activeScope === 'all' || activeScope === 'stock') && res.stocks.length) {
         sections.push(
           '<div class="vsp-section">' +
-            '<div class="vsp-sec-head"><span>📈 한·미 16,456종목 · ETF 예상수익 연동</span><span class="vsp-sec-meta">' + res.stocks.length + '건</span></div>' +
+            '<div class="vsp-sec-head"><span>📈 한·미 16,537종목 · ETF 예상수익 연동</span><span class="vsp-sec-meta">' + res.stocks.length + '건</span></div>' +
             '<div class="vsp-list">' +
               res.stocks.map(function (s) {
                 var idx = flatActions.length;
@@ -802,7 +802,7 @@
       }
 
       if (!sections.length) {
-        var loadingHint = (cache.loadingStocks || cache.loadingApts) ? '한·미 16,456종목 데이터 불러오는 중…' : ('"' + esc(q) + '"에 대한 전국 43,973 실거래 검색으로 바로 이동할 수 있어요.');
+        var loadingHint = (cache.loadingStocks || cache.loadingApts) ? '한·미 16,537종목 데이터 불러오는 중…' : ('"' + esc(q) + '"에 대한 전국 43,973 실거래 검색으로 바로 이동할 수 있어요.');
         var idxFallback = flatActions.length;
         flatActions.push(function () {
           window.location.href = './nationwide-trades.html?q=' + encodeURIComponent(q);

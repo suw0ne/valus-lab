@@ -382,11 +382,11 @@
       cat: 'market',
       label: '🚦 시장 · 주식 · ETF · 코인 전종목 · 용어 (6종)',
       items: [
-        { key: 'all-coins.html', stepId: 'signal', title: '🪙 업비트·바이낸스 코인 전 종목 697종', sub: '원화 307 + USDT 600 실시간 시세·김프·30일 차트', href: './all-coins.html' },
+        { key: 'all-coins.html', stepId: 'signal', title: '🪙 업비트·바이낸스 코인 전 종목 744종', sub: '원화 308 + USDT 647 실시간 시세·김프·90일 차트', href: './all-coins.html' },
         { key: 'etf-isa-compare.html', stepId: 'portfolio', title: '📊 2026 미국 ETF 4계좌 세후 승부', sub: '국내일반·ISA·연금 vs 미국직구 10년 세후 격차', href: './etf-isa-compare.html' },
         { key: 'decision-board.html', stepId: 'signal', title: '🚦 3초 쉬운 지표 신호등', sub: '지금 사도 될까? 4대 자산 요약', href: './decision-board.html' },
         { key: 'easy-glossary.html', stepId: 'signal', title: '📖 쉬운 10초 용어사전 30선 & OX', sub: 'DSR·HUG·IRP·건보료 30선 초보자 번역', href: './easy-glossary.html' },
-        { key: 'index-kr', stepId: '', title: '📈 한·미 16,456종목 예상수익', sub: '전종목 검색 · 10년 복리 계산', href: './?cat=kr' },
+        { key: 'index-kr', stepId: '', title: '📈 한·미 16,537종목 예상수익', sub: '전종목 검색 · 10년 복리 계산', href: './?cat=kr' },
         { key: 'index-btc', stepId: '', title: '🪙 비트코인 김프 · 적립식', sub: '실시간 김프 · 매달 모으기', href: './?cat=btc' }
       ]
     }

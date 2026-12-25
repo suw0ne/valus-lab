@@ -1,5 +1,5 @@
 /**
- * VALUS LAB v84.0 — 국내·미국 16,456 전종목 초고속 탐색기 (valus-all-stocks.js)
+ * VALUS LAB v164.0 — 국내·미국 16,537 전종목 초고속 탐색기 (valus-all-stocks.js)
  * - 100% 공식 공개 거래소·Open-API 마스터(stocks_all/*.json) 기반 · 0원 · 클라이언트 즉시 필터링
  * - 어느 종목이든 클릭 즉시 ValusStockSimulator에 세팅해 예상 수익·평가금액 시뮬레이션 연동
  * - 법무 준수: 특정 종목 매수·매도 권유 및 수익 보장 표현 0%

@@ -39,9 +39,10 @@
     var results = await Promise.all([
       fetch("./macro_pulse.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
       fetch("./market_quotes.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
-      fetch("./real_trades_kr/nationwide_rankings.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      fetch("./real_trades_kr/nationwide_rankings.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+      fetch("./coins_all/coins_master.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     ]);
-    return { macro: results[0] || {}, quotes: results[1] || {}, realty: results[2] || {} };
+    return { macro: results[0] || {}, quotes: results[1] || {}, realty: results[2] || {}, coins: results[3] || {} };
   }
 
   function buildIndicators(d) {
@@ -83,6 +84,12 @@
 
     var kospiPct = clampPct(Number(kospi.price || 0), Number(kospi.low52 || 1), Number(kospi.high52 || 2));
     var sp500Pct = clampPct(Number(sp500.price || 0), Number(sp500.low52 || 1), Number(sp500.high52 || 2));
+    var coinItems = Array.isArray(d.coins && d.coins.items) ? d.coins.items : [];
+    var coinTotal = coinItems.length;
+    var coinUpPct = coinTotal ? Math.round((coinItems.filter(function (c) { return Number(c.ch) > 0; }).length / coinTotal) * 100) : null;
+    var kimpList = coinItems.filter(function (c) { return c && c.kp != null && isFinite(Number(c.kp)) && Math.abs(Number(c.kp)) < 30; });
+    var avgKimp = kimpList.length ? (kimpList.reduce(function (acc, c) { return acc + Number(c.kp); }, 0) / kimpList.length) : null;
+    var coinMetaTxt = (coinTotal ? (coinTotal + "종 상승 " + coinUpPct + "%") : "") + (avgKimp != null ? (" · 평균 김프 " + (avgKimp >= 0 ? "+" : "") + avgKimp.toFixed(1) + "%") : "");
 
     return {
       lights: [
@@ -107,8 +114,8 @@
         {
           name: "🪙 코인 시장 심리",
           tone: fngTone,
-          status: "공포·탐욕 " + fng + "점 (" + (fng <= 25 ? "극단 공포" : "중립") + ")",
-          tip: "심리가 극도로 얼어붙은 구간이에요. 빚투·레버리지는 피하고 여유 현금 비중부터 지키세요."
+          status: "공포·탐욕 " + fng + "점" + (avgKimp != null ? (" · 김프 " + (avgKimp >= 0 ? "+" : "") + avgKimp.toFixed(1) + "%") : (" (" + (fng <= 25 ? "극단 공포" : "중립") + ")")),
+          tip: (coinMetaTxt ? (coinMetaTxt + " — ") : "") + "심리가 극도로 얼어붙은 구간이에요. 빚투·레버리지는 피하고 여유 현금 비중부터 지키세요."
         }
       ],
       cards: [
@@ -143,10 +150,10 @@
           core: true
         },
         {
-          name: "비트코인 공포·탐욕 지수 (위험자산 투심 온도계)",
+          name: "비트코인 공포·탐욕 & " + (coinTotal || 744) + "종 코인 체온",
           date: btcv.fng_date || "실시간",
           val: fng + "점 / 100",
-          delta: "BTC " + formatMan(Math.round(Number(s.btc_krw || 0) / 10000)),
+          delta: "BTC " + formatMan(Math.round(Number(s.btc_krw || 0) / 10000)) + (coinMetaTxt ? (" · " + coinMetaTxt) : ""),
           deltaDir: Number(s.btc_change_24h || 0) >= 0 ? "up" : "down",
           tone: fngTone,
           badge: fngBadge,
@@ -246,8 +253,9 @@
         { num: "CHECK 03", title: "실거래 1년 추이 & 급매 괴리율 확인", body: "전국 43,973개 아파트 실거래와 매물 호가를 직접 비교해 최근 실거래 대비 과열 호가 추격을 피하세요." }
       ],
       ctas: [
-        { label: "🧭 내 돈으로 살 수 있는 집 역탐색", href: "./budget-finder.html", primary: true },
-        { label: "🏛️ 전국 4.4만 실거래 조회", href: "./nationwide-trades.html", primary: false }
+        { label: "🗺️ 전국 43,973 실거래 지도", href: "./index.html", primary: true },
+        { label: "🧭 내 돈으로 살 수 있는 집 역탐색", href: "./budget-finder.html", primary: false },
+        { label: "🏛️ 전국 4.4만 실거래 목록", href: "./nationwide-trades.html", primary: false }
       ]
     },
     tradeup: {
@@ -272,8 +280,8 @@
         { num: "CHECK 03", title: "전체 자산 내 부동산·주식 비중 점검", body: "증권사 CSV를 브라우저 로컬 포트폴리오에 올려 내 총자산 대비 주식·현금 비중이 적정한지 한눈에 점검하세요." }
       ],
       ctas: [
-        { label: "💼 내 통합 순자산 포트폴리오", href: "./portfolio.html", primary: true },
-        { label: "🧭 부동산 포함 자산 여력 보기", href: "./budget-finder.html", primary: false }
+        { label: "📈 한·미 16,537 전종목 탐색", href: "./index.html?cat=kr", primary: true },
+        { label: "💼 내 통합 순자산 포트폴리오", href: "./portfolio.html", primary: false }
       ]
     },
     crypto_cash: {
@@ -285,8 +293,8 @@
         { num: "CHECK 03", title: "코인 비중 상한선(5~15%) 규칙 고정", body: "포트폴리오에서 코인 비중이 스스로 정한 상한을 넘지 않도록 정기적으로 리밸런싱 여부를 확인하세요." }
       ],
       ctas: [
-        { label: "💼 내 LTV·비상금 진단하기", href: "./portfolio.html", primary: true },
-        { label: "🏠 전국 매물·실거래 비교", href: "./listings.html", primary: false }
+        { label: "🪙 코인 744종 · 김프 실시간", href: "./all-coins.html", primary: true },
+        { label: "💼 내 LTV·비상금 진단하기", href: "./portfolio.html", primary: false }
       ]
     },
     newlywed_family: {
