@@ -1,6 +1,6 @@
 /**
- * VALUS LAB v95.0 — 토스증권식 `/` 통합 실시간 스포트라이트 & 개인화 복귀 바 (valus-spotlight.js)
- * - 아파트 핵심 단지 + 한·미 16,456종목·ETF + VALUS 핵심 도구·계산기 11종을 1초 자동완성 통합 검색
+ * VALUS LAB v160.0 — 토스증권식 `/` 통합 실시간 스포트라이트 & 개인화 복귀 바 (valus-spotlight.js)
+ * - 전국 43,973 아파트 + 한·미 16,537 주식·ETF + 업비트·바이낸스 744 코인 + 계산기 모음 1초 통합 검색
  * - 초성 검색(ㅅㅅㅈㅈ, ㄹㅁㅇ) · 키보드(`/`, ↑/↓/Enter/Esc) · 최근 본 항목 로컬 기억(서버 전송 0바이트)
  * - 법무 준수: 특정 종목·매물 매수/매도 권유 및 수익 보장 표현 0%
  */
@@ -35,7 +35,7 @@
   }
 
   var QUICK_TOOLS = [
-    { id: 'all-coins', title: '업비트·바이낸스 코인 전 종목 697종 실시간 시세 · 김치프리미엄 탐색기', sub: '업비트 원화 307종 + 바이낸스 글로벌 USDT 600종 실시간 시세·김프·거래대금·30일 일봉 차트', href: './all-coins.html', kw: '코인 가상자산 암호화폐 비트코인 이더리움 솔라나 리플 도지 업비트 바이낸스 전종목 김프 김치프리미엄 시세 차트' },
+    { id: 'all-coins', title: '업비트·바이낸스 코인 전 종목 744종 실시간 시세 · 김치프리미엄 탐색기', sub: '업비트 원화 308종 + 바이낸스 글로벌 USDT 647종 실시간 시세·김프·거래대금·30일 일봉 차트', href: './all-coins.html', kw: '코인 가상자산 암호화폐 비트코인 이더리움 솔라나 리플 도지 업비트 바이낸스 전종목 김프 김치프리미엄 시세 차트' },
     { id: 'corp-vs-sole-tax', title: '2026 개인사업자 vs 법인전환 소득세·법인세·건보료·급여배당 손익분기 1초 계산기', sub: '순이익·대표 급여·배당 2,000만 분리과세 · 종소세 vs 법인세 5년 절세·성실신고·가지급금 방어', href: './corp-vs-sole-tax.html', kw: '법인전환 개인사업자 법인세 종소세 종합소득세 건보료 대표이사 급여 배당 2000만 분리과세 가지급금 성실신고 가족법인 세금 절세' },
     { id: 'officetel-rent-yield', title: '2026 상가·오피스텔·꼬마빌딩 수익률 · 레버리지 · RTI · 공실 손익 계산기', sub: '표면→실질 Cap Rate·정/역레버리지 ROE · 은행 RTI 심사 · 부가세 10% 환급 · 공실 4단계 스트레스', href: './officetel-rent-yield.html', kw: '상가 오피스텔 꼬마빌딩 수익형 부동산 수익률 캡레이트 cap rate 레버리지 역레버리지 roe rti 1.5 1.25 부가세 환급 일반임대사업자 공실 월세 취득세 4.6' },
     { id: 'jeonse-loan-limit', title: '2026 전세대출 3대 보증(HUG·HF·SGI) 한도·금리·보증료·연장 조건 1초 비교기', sub: '전세 보증금·소득·임대인 협조 기준 HUG·HF·SGI 한도·월이자·2년 보증료 & 버팀목 자격', href: './jeonse-loan-limit.html', kw: '전세대출 전세자금대출 hug hf sgi 서울보증 한국주택금융공사 주택도시보증공사 한도 금리 보증료 연장 질권설정 버팀목' },
@@ -82,39 +82,16 @@
   var POPULAR_CHIPS = [
     { label: '래미안 원베일리', q: '래미안 원베일리' },
     { label: '헬리오시티', q: '헬리오시티' },
+    { label: '은마', q: '은마' },
+    { label: '마포래미안푸르지오', q: '마포래미안푸르지오' },
     { label: '삼성전자', q: '삼성전자' },
-    { label: '엔비디아', q: 'NVDA' },
-    { label: 'SCHD', q: 'SCHD' },
-    { label: '코인 전종목 697종', href: './all-coins.html' },
-    { label: '개인 vs 법인전환 절세', href: './corp-vs-sole-tax.html' },
-    { label: '상가·오피스텔 수익률·RTI', href: './officetel-rent-yield.html' },
-    { label: '전세대출 HUG·HF·SGI', href: './jeonse-loan-limit.html' },
-    { label: '입주권(P)·권리가액', href: './reconstruction-contrib-sim.html' },
-    { label: '재건축 분담금·재초환', href: './rebuild-feasibility.html' },
-    { label: '경매 입찰·권리분석', href: './auction-yield-sim.html' },
-    { label: '국민연금 조기·연기', href: './national-pension-timing.html' },
-    { label: '미국ETF 4계좌 승부', href: './etf-isa-compare.html' },
-    { label: '월세·주담대 연말정산', href: './housing-tax-deduct.html' },
-    { label: '카드 25% 연말정산', href: './credit-card-tax-refund.html' },
-    { label: '육아휴직 6+6·실업급여', href: './parental-unemp-benefit.html' },
-    { label: '프리랜서 3.3% 종소세', href: './freelancer-tax-sim.html' },
-    { label: '양도세·장특 80%', href: './realty-capital-gains.html' },
-    { label: '상속세 4대공제', href: './inheritance-tax-sim.html' },
-    { label: '지역건보료·피부양자', href: './health-ins-regional.html' },
-    { label: '퇴직금·IRP 30~40%절세', href: './severance-irp-tax.html' },
-    { label: '자동차 TCO·렌트vs할부', href: './auto-lease-vs-buy.html' },
-    { label: '신생아·디딤돌 대출', href: './policy-loan-fit.html' },
-    { label: '자녀 증여·1억+', href: './child-wealth-plan.html' },
-    { label: '부채 탈출·DSR', href: './debt-diet-planner.html' },
-    { label: '이사 부대비용', href: './moving-cost-checklist.html' },
-    { label: '배당 월세 계산', href: './dividend-planner.html' },
-    { label: '전세 안전진단(HUG)', href: './jeonse-safety.html' },
-    { label: '30초 재무검진', href: './money-checkup.html' },
-    { label: 'ISA·연금·IRP 절세', href: './tax-shield-sim.html' },
-    { label: '10초 용어·OX 퀴즈', href: './easy-glossary.html' },
-    { label: '관심 브리핑·알림', href: './watchlist-briefing.html' },
-    { label: '내 돈으로 살 집', href: './budget-finder.html' },
-    { label: '매수 vs 전월세', href: './tradeup-vs-rent.html' }
+    { label: '엔비디아 (NVDA)', q: 'NVDA' },
+    { label: 'S&P500 (VOO)', q: 'VOO' },
+    { label: '비트코인 (BTC)', q: 'BTC' },
+    { label: '이더리움 (ETH)', q: 'ETH' },
+    { label: '전국 43,973 실거래 목록', href: './nationwide-trades.html' },
+    { label: '코인 전종목 744종 · 김프', href: './all-coins.html' },
+    { label: '오늘의 4대 경제 신호등', href: './decision-board.html' }
   ];
 
   var cache = {
@@ -168,6 +145,8 @@
           var pTxt = pMan >= 10000
             ? (pMan / 10000).toFixed(2).replace(/\.00$/, '') + '억'
             : (pMan > 0 ? Math.round(pMan).toLocaleString('ko-KR') + '만' : '전월세');
+          var nLow = name.toLowerCase();
+          var nCompact = nLow.replace(/\s+/g, '');
           return {
             id: lawd + ':' + name + ':' + dong,
             lawd: lawd,
@@ -176,7 +155,8 @@
             loc: loc,
             priceMan: pMan,
             price: pTxt,
-            _q: (name + ' ' + dong + ' ' + sgg).toLowerCase(),
+            _n: nCompact,
+            _q: (nLow + ' ' + nCompact + ' ' + dong + ' ' + sgg).toLowerCase(),
             _cho: toChoseong(name)
           };
         });
@@ -416,15 +396,34 @@
       return isCho ? toChoseong(t.title).indexOf(q) !== -1 : hay.indexOf(q) !== -1;
     }).slice(0, 4);
 
-    var apts = [];
+    var qCompact = q.replace(/\s+/g, '');
+    var aptHits = [];
     var aptPool = cache.apts || [];
     for (var ai = 0; ai < aptPool.length; ai++) {
       var a = aptPool[ai];
-      if (isCho ? a._cho.indexOf(q) !== -1 : a._q.indexOf(q) !== -1) {
-        apts.push(a);
-        if (apts.length >= 6) break;
+      var matched = isCho
+        ? (a._cho.indexOf(qCompact) !== -1)
+        : (a._q.indexOf(q) !== -1 || (qCompact.length >= 2 && a._n.indexOf(qCompact) !== -1));
+      if (matched) {
+        var score = 0;
+        if (!isCho) {
+          if (a._n === qCompact) score = 10000;
+          else if (a._n.indexOf(qCompact) === 0) score = 3000;
+          else if (a._n.indexOf(qCompact) !== -1) score = 1000;
+          else score = 200;
+        } else {
+          if (a._cho === qCompact) score = 8000;
+          else if (a._cho.indexOf(qCompact) === 0) score = 2500;
+          else score = 500;
+        }
+        aptHits.push({ item: a, score: score, price: a.priceMan || 0 });
       }
     }
+    aptHits.sort(function (x, y) {
+      if (y.score !== x.score) return y.score - x.score;
+      return y.price - x.price;
+    });
+    var apts = aptHits.slice(0, 6).map(function (h) { return h.item; });
 
     var coins = (cache.coins || []).filter(function (c) {
       return isCho ? c._cho.indexOf(q) !== -1 : c._q.indexOf(q) !== -1;
