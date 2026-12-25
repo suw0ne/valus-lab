@@ -144,14 +144,34 @@
     } catch (e) { return false; }
   }
 
-  function buildCandleSvg(prices, labels) {
+  function evaluateKimpGauge(kp) {
+    if (kp == null || isNaN(Number(kp))) return null;
+    var v = Number(kp);
+    // -3% ~ +8% 범위를 0~100% 게이지 위치로 정규화
+    var pct = Math.max(2, Math.min(98, Math.round(((v + 3) / 11) * 100)));
+    var zone = v < -0.5 ? "역프 구간" : v <= 2.5 ? "평온 구간" : v <= 5.5 ? "과열 주의" : "극과열 경보";
+    var tone = v < -0.5 ? "cool" : v <= 2.5 ? "calm" : v <= 5.5 ? "warm" : "hot";
+    return { value: v, pct: pct, zone: zone, tone: tone };
+  }
+
+  function calcPeriodReturnPct(prices) {
+    if (!Array.isArray(prices) || prices.length < 2) return null;
+    var first = Number(prices[0]) || 0;
+    var last = Number(prices[prices.length - 1]) || 0;
+    if (first <= 0 || last <= 0) return null;
+    return Math.round(((last - first) / first) * 10000) / 100;
+  }
+
+  function buildCandleSvg(prices, labels, days) {
+    var dLbl = Number(days) || 30;
     if (!prices || prices.length < 2) {
-      return '<div class="vacn-chart-empty">최근 30일 시세 데이터를 불러올 수 없습니다.</div>';
+      return '<div class="vacn-chart-empty">최근 ' + dLbl + '일 시세 데이터를 불러올 수 없습니다.</div>';
     }
     var w = 420, h = 136, padL = 54, padR = 12, padT = 14, padB = 22;
     var minV = Math.min.apply(null, prices);
     var maxV = Math.max.apply(null, prices);
     var span = Math.max(maxV - minV, maxV * 0.001 || 1);
+    var retPct = calcPeriodReturnPct(prices);
     var isUp = prices[prices.length - 1] >= prices[0];
     var stroke = isUp ? "#e11d48" : "#1b64da";
     var pts = prices.map(function (v, i) {
@@ -162,8 +182,15 @@
     var poly = pts.map(function (p) { return p[0] + "," + p[1]; }).join(" ");
     var area = poly + " " + pts[pts.length - 1][0] + "," + (h - padB) + " " + pts[0][0] + "," + (h - padB);
     var last = pts[pts.length - 1];
+    var retHtml = retPct == null
+      ? ""
+      : '<div class="vacn-chart-meta">' +
+          '<span>' + dLbl + '일 등락 <strong class="' + (retPct >= 0 ? "is-up" : "is-down") + '">' + (retPct > 0 ? "+" : "") + retPct.toFixed(2) + "%</strong></span>" +
+          '<span>저 ' + esc(fmtKrw(minV)) + " · 고 " + esc(fmtKrw(maxV)) + "</span>" +
+        "</div>";
     return (
-      '<svg class="vacn-svg" viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="30일 코인 추이">' +
+      retHtml +
+      '<svg class="vacn-svg" viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="' + dLbl + '일 코인 추이">' +
         '<line x1="' + padL + '" y1="' + padT + '" x2="' + (w - padR) + '" y2="' + padT + '" stroke="#e5e8eb" stroke-dasharray="3 3" />' +
         '<line x1="' + padL + '" y1="' + (h - padB) + '" x2="' + (w - padR) + '" y2="' + (h - padB) + '" stroke="#e5e8eb" />' +
         '<text x="4" y="' + (padT + 4) + '" font-size="9.5" fill="#6b7684">' + esc(fmtKrw(maxV)) + "</text>" +
@@ -171,7 +198,7 @@
         '<polygon points="' + area + '" fill="' + stroke + '" fill-opacity="0.11" />' +
         '<polyline points="' + poly + '" fill="none" stroke="' + stroke + '" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />' +
         '<circle cx="' + last[0] + '" cy="' + last[1] + '" r="3.8" fill="' + stroke + '" stroke="#ffffff" stroke-width="2" />' +
-        '<text x="' + padL + '" y="' + (h - 5) + '" font-size="9.5" fill="#8b95a1">' + esc(labels[0] || "30일 전") + "</text>" +
+        '<text x="' + padL + '" y="' + (h - 5) + '" font-size="9.5" fill="#8b95a1">' + esc(labels[0] || (dLbl + "일 전")) + "</text>" +
         '<text x="' + (w - padR - 36) + '" y="' + (h - 5) + '" font-size="9.5" fill="#8b95a1">' + esc(labels[labels.length - 1] || "오늘") + "</text>" +
       "</svg>"
     );
@@ -192,6 +219,7 @@
     var theme = opts.theme || "all";
     var onlySwing = !!opts.onlySwing;
     var onlyKimpAlert = !!opts.onlyKimpAlert;
+    var onlyHighVol = !!opts.onlyHighVol;
     var q = String(opts.query || "").trim();
     var ql = q.toLowerCase();
     var isCho = q.length > 0 && /^[ㄱ-ㅎ]+$/.test(q);
@@ -205,6 +233,7 @@
       if (theme !== "all" && it.th !== theme) return false;
       if (onlySwing && Math.abs(Number(it.ch || 0)) < 5) return false;
       if (onlyKimpAlert && (it.kp == null || (it.kp < 3 && it.kp > -0.5))) return false;
+      if (onlyHighVol && Number(it.vk || 0) < 100) return false;
       if (q) {
         if (isCho) {
           if (it._cho.indexOf(q) < 0) return false;
@@ -244,6 +273,9 @@
       theme: "all",
       onlySwing: false,
       onlyKimpAlert: false,
+      onlyHighVol: false,
+      chartDays: 30,
+      chartCache: Object.create(null),
       query: "",
       sort: "vol",
       page: 1,
@@ -453,26 +485,34 @@
       render();
     }
 
-    async function loadDetailChart(item) {
+    async function loadDetailChart(item, daysOpt) {
       var box = root.querySelector("#vacnChartMount");
       if (!box) return;
-      box.innerHTML = '<div class="vacn-chart-empty">30일 일봉 차트 불러오는 중…</div>';
+      var days = Number(daysOpt || state.chartDays) || 30;
+      var cacheKey = item.s + "_" + days;
+      if (state.chartCache[cacheKey]) {
+        var cached = state.chartCache[cacheKey];
+        box.innerHTML = buildCandleSvg(cached.prices, cached.labels, days);
+        return;
+      }
+      box.innerHTML = '<div class="vacn-chart-empty">' + days + "일 일봉 차트 불러오는 중…</div>";
       try {
         if (item.mk.indexOf("KRW") >= 0) {
-          var r = await fetch("https://api.upbit.com/v1/candles/days?market=KRW-" + encodeURIComponent(item.s) + "&count=30");
+          var r = await fetch("https://api.upbit.com/v1/candles/days?market=KRW-" + encodeURIComponent(item.s) + "&count=" + days);
           if (r.ok) {
             var arr = await r.json();
             if (Array.isArray(arr) && arr.length >= 2) {
               arr.reverse();
               var prices = arr.map(function (c) { return Number(c.trade_price); });
               var labels = arr.map(function (c) { return String(c.candle_date_time_kst || "").slice(5, 10); });
-              box.innerHTML = buildCandleSvg(prices, labels);
+              state.chartCache[cacheKey] = { prices: prices, labels: labels };
+              box.innerHTML = buildCandleSvg(prices, labels, days);
               return;
             }
           }
         }
         if (item.mk.indexOf("BINANCE") >= 0) {
-          var br = await fetch("https://api.binance.com/api/v3/klines?symbol=" + encodeURIComponent(item.s) + "USDT&interval=1d&limit=30");
+          var br = await fetch("https://api.binance.com/api/v3/klines?symbol=" + encodeURIComponent(item.s) + "USDT&interval=1d&limit=" + days);
           if (br.ok) {
             var barr = await br.json();
             if (Array.isArray(barr) && barr.length >= 2) {
@@ -481,7 +521,8 @@
                 var d = new Date(Number(c[0]));
                 return String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
               });
-              box.innerHTML = buildCandleSvg(bprices, blabels);
+              state.chartCache[cacheKey] = { prices: bprices, labels: blabels };
+              box.innerHTML = buildCandleSvg(bprices, blabels, days);
               return;
             }
           }
@@ -505,6 +546,7 @@
         theme: state.theme,
         onlySwing: state.onlySwing,
         onlyKimpAlert: state.onlyKimpAlert,
+        onlyHighVol: state.onlyHighVol,
         query: state.query,
         sort: state.sort
       });
@@ -530,6 +572,7 @@
       var themesHtml = THEMES.map(function (th) {
         return '<button type="button" class="vacn-chip' + (state.theme === th.key ? " is-active" : "") + '" data-theme="' + th.key + '">' + th.label + "</button>";
       }).join("") +
+        '<button type="button" class="vacn-chip vacn-chip-vol' + (state.onlyHighVol ? " is-active" : "") + '" id="vacnOnlyHighVol">💧 거래대금 100억+</button>' +
         '<button type="button" class="vacn-chip vacn-chip-alert' + (state.onlySwing ? " is-active" : "") + '" id="vacnOnlySwing">⚡ ±5% 급변동</button>' +
         '<button type="button" class="vacn-chip vacn-chip-alert' + (state.onlyKimpAlert ? " is-active" : "") + '" id="vacnOnlyKimpAlert">🔥 김프 +3%↑/역프</button>';
 
@@ -558,7 +601,10 @@
             '<td class="vacn-num"><strong>' + esc(fmtKrw(it.pk)) + '</strong><div class="vacn-sub-num">' + esc(fmtUsd(it.pu)) + "</div></td>" +
             '<td class="vacn-num ' + chCls + '"><span class="vacn-chg-pill' + chPill + '">' + (it.ch > 0 ? "+" : "") + it.ch.toFixed(2) + "%</span></td>" +
             '<td class="vacn-num ' + kpCls + '"><span class="vacn-kp-cell' + kpBadge + '">' + esc(kpTxt) + "</span></td>" +
-            '<td class="vacn-num vacn-hide-xs">' + esc(fmtVolEok(it.vk)) + "</td>" +
+            '<td class="vacn-num vacn-hide-xs">' +
+              (Number(it.vk || 0) >= 500 ? '<span class="vacn-vol-hot">🔥</span>' : "") +
+              esc(fmtVolEok(it.vk)) +
+            "</td>" +
           "</tr>"
         );
       }).join("");
@@ -571,6 +617,24 @@
         var pos52 = c.h52 > c.l52 && c.pk > 0
           ? Math.max(0, Math.min(100, Math.round(((c.pk - c.l52) / (c.h52 - c.l52)) * 100)))
           : null;
+
+        var kGauge = evaluateKimpGauge(c.kp);
+        var kimpGaugeHtml = kGauge
+          ? '<div class="vacn-kgauge" id="vacnKimpGauge">' +
+              '<div class="vacn-kgauge-head">' +
+                '<span>🌡️ 김프 온도계</span>' +
+                '<strong class="vacn-kgauge-tag is-' + kGauge.tone + '">' + esc(kGauge.zone) + " (" + (kGauge.value > 0 ? "+" : "") + kGauge.value.toFixed(2) + "%)</strong>" +
+              "</div>" +
+              '<div class="vacn-kgauge-track"><span class="vacn-kgauge-pin" style="left:' + kGauge.pct + '%"></span></div>' +
+              '<div class="vacn-kgauge-scale"><span>역프 -3%</span><span>0%</span><span>+3%</span><span>과열 +8%</span></div>' +
+            "</div>"
+          : "";
+        var periodTabsHtml =
+          '<div class="vacn-period-row" role="group" aria-label="차트 기간 선택">' +
+            [7, 30, 90].map(function (d) {
+              return '<button type="button" class="vacn-p-btn' + (state.chartDays === d ? " is-active" : "") + '" data-cdays="' + d + '">' + d + "일</button>";
+            }).join("") +
+          "</div>";
 
         var isSelCmp = state.compareSyms.indexOf(c.s) >= 0;
         detailHtml =
@@ -595,9 +659,11 @@
               '<div><span>김치프리미엄</span><strong>' + (c.kp == null ? "-" : (c.kp > 0 ? "+" : "") + c.kp.toFixed(2) + "%") + "</strong></div>" +
               '<div><span>24h 거래대금</span><strong>' + esc(fmtVolEok(c.vk)) + "</strong></div>" +
             "</div>" +
+            kimpGaugeHtml +
             (pos52 !== null
               ? '<div class="vacn-52w"><div class="vacn-52w-head"><span>52주 최저 ' + esc(fmtKrw(c.l52)) + '</span><span>현재 ' + pos52 + '%</span><span>최고 ' + esc(fmtKrw(c.h52)) + '</span></div><div class="vacn-52w-bar"><div style="width:' + pos52 + '%"></div></div></div>'
               : "") +
+            periodTabsHtml +
             '<div id="vacnChartMount" class="vacn-chart-box"></div>' +
             '<div class="vacn-sim-box">' +
               '<div class="vacn-sim-head"><label for="vacnSimInput">단순 시뮬레이션 투자금</label><strong class="vacn-val-strong">' + state.simMan.toLocaleString("ko-KR") + "만 원</strong></div>" +
@@ -799,6 +865,26 @@
         });
       });
 
+      var highVolBtn = root.querySelector("#vacnOnlyHighVol");
+      if (highVolBtn) {
+        highVolBtn.addEventListener("click", function () {
+          state.onlyHighVol = !state.onlyHighVol;
+          state.page = 1;
+          render();
+        });
+      }
+
+      root.querySelectorAll("[data-cdays]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var d = Number(b.getAttribute("data-cdays")) || 30;
+          state.chartDays = d;
+          root.querySelectorAll("[data-cdays]").forEach(function (x) {
+            x.classList.toggle("is-active", Number(x.getAttribute("data-cdays")) === d);
+          });
+          if (state.selected) loadDetailChart(state.selected, d);
+        });
+      });
+
       var swingBtn = root.querySelector("#vacnOnlySwing");
       if (swingBtn) {
         swingBtn.addEventListener("click", function () {
@@ -949,6 +1035,8 @@
     },
     buildCoin3LineSummary: buildCoin3LineSummary,
     buildCompare3LineSummary: buildCompare3LineSummary,
+    evaluateKimpGauge: evaluateKimpGauge,
+    calcPeriodReturnPct: calcPeriodReturnPct,
     filterAndSortCoins: filterAndSortCoins,
     fmtKrw: fmtKrw,
     fmtUsd: fmtUsd,

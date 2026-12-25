@@ -295,10 +295,18 @@
       list.sort(function (a, b) { return (b.vol - a.vol) || (b.capEok - a.capEok); });
     } else if (state.preset === 'cashcow') {
       list.sort(function (a, b) { return ((b.opEok / Math.max(1, b.salesEok)) - (a.opEok / Math.max(1, a.salesEok))); });
-    } else if (state.preset === 'up') {
-      list.sort(function (a, b) { return (b.chgPct || 0) - (a.chgPct || 0); });
-    } else if (state.preset === 'dip') {
-      list.sort(function (a, b) { return (a.chgPct || 0) - (b.chgPct || 0); });
+    } else if (state.preset === 'up' || state.sort === 'chg_desc') {
+      list.sort(function (a, b) {
+        var av = a.chgPct != null ? a.chgPct : -9999;
+        var bv = b.chgPct != null ? b.chgPct : -9999;
+        return bv - av;
+      });
+    } else if (state.preset === 'dip' || state.sort === 'chg_asc') {
+      list.sort(function (a, b) {
+        var av = a.chgPct != null ? a.chgPct : 9999;
+        var bv = b.chgPct != null ? b.chgPct : 9999;
+        return av - bv;
+      });
     } else if (state.sort === 'price') {
       list.sort(function (a, b) { return b.price - a.price; });
     } else if (state.sort === 'name') {
@@ -593,6 +601,44 @@
       });
     }
 
+    var pulseEl = root.querySelector('#vas-pulse-bar');
+    if (pulseEl) {
+      var pool = (state.tab.indexOf('us_') === 0) ? (state.usRows || []) : (state.krRows || []);
+      var upCnt = 0, dnCnt = 0, withChg = 0, topGain = null;
+      for (var pi = 0; pi < pool.length; pi++) {
+        var px = pool[pi];
+        if (px && px.chgPct != null && isFinite(px.chgPct)) {
+          withChg++;
+          if (px.chgPct > 0) upCnt++;
+          else if (px.chgPct < 0) dnCnt++;
+          if (!topGain || px.chgPct > topGain.chgPct) topGain = px;
+        }
+      }
+      var upPct = withChg ? Math.round((upCnt / withChg) * 100) : 0;
+      var cntAll = (state.meta && state.meta.counts && state.meta.counts.grand_total)
+        ? Number(state.meta.counts.grand_total).toLocaleString('ko-KR')
+        : '16,537';
+      var mktLbl = state.tab.indexOf('us_') === 0 ? '미국장' : '국내장';
+      pulseEl.innerHTML =
+        '<div class="vas-kpi"><span class="vas-kpi-l">전종목 수록</span><strong>' + esc(cntAll) + '종</strong><small>한·미 공식 마스터</small></div>' +
+        '<div class="vas-kpi"><span class="vas-kpi-l">' + mktLbl + ' 상승 비율</span><strong class="' + (upPct >= 50 ? 'is-up' : 'is-dn') + '">' + (withChg ? (upPct + '%') : '-') + '</strong><small>상승 ' + upCnt.toLocaleString('ko-KR') + ' · 하락 ' + dnCnt.toLocaleString('ko-KR') + '</small></div>' +
+        '<button type="button" class="vas-kpi vas-kpi-btn" id="vas-pulse-top">' +
+          '<span class="vas-kpi-l">' + mktLbl + ' 상승 TOP</span>' +
+          '<strong class="is-up">' + esc(topGain ? (topGain.name.slice(0, 11) + ' +' + topGain.chgPct.toFixed(1) + '%') : '-') + '</strong>' +
+          '<small>' + (topGain ? '클릭 시 상세·비교 바로 열기' : '시세 불러오는 중') + '</small>' +
+        '</button>' +
+        '<div class="vas-kpi"><span class="vas-kpi-l">적용 환율 (USD/KRW)</span><strong>' + Math.round(state.usdKrw || 1335).toLocaleString('ko-KR') + '원</strong><small>미국주 원화 환산 기준</small></div>';
+      var topBtn = pulseEl.querySelector('#vas-pulse-top');
+      if (topBtn && topGain) {
+        topBtn.onclick = function () {
+          state.selectedItem = topGain;
+          renderTableOnly();
+          var db = root.querySelector('#vas-detail-box');
+          if (db) db.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        };
+      }
+    }
+
     var cmpMount = root.querySelector('#vas-compare-mount');
     if (cmpMount) {
       cmpMount.innerHTML = renderCompareHtml();
@@ -693,6 +739,8 @@
           '<div class="vas-updated">기준: ' + esc(upd) + '</div>' +
         '</div>' +
 
+        '<div class="vas-pulse-grid" id="vas-pulse-bar" aria-label="전종목 시장 요약"></div>' +
+
         '<div class="vas-toolbar">' +
           '<div class="vas-tabs" role="tablist">' +
             tabs.map(function (t) {
@@ -724,6 +772,8 @@
           '</div>' +
           '<select id="vas-sort-sel" class="vas-sort" aria-label="정렬 기준">' +
             '<option value="cap"' + (state.sort === 'cap' ? ' selected' : '') + '>시가총액 · 대표순</option>' +
+            '<option value="chg_desc"' + (state.sort === 'chg_desc' ? ' selected' : '') + '>오늘 급등순 (↑)</option>' +
+            '<option value="chg_asc"' + (state.sort === 'chg_asc' ? ' selected' : '') + '>오늘 하락순 (↓)</option>' +
             '<option value="vol"' + (state.sort === 'vol' ? ' selected' : '') + '>거래량 많은순</option>' +
             '<option value="price"' + (state.sort === 'price' ? ' selected' : '') + '>주가 높은순</option>' +
             '<option value="name"' + (state.sort === 'name' ? ' selected' : '') + '>종목명 가나다순</option>' +
@@ -881,23 +931,58 @@
     }
   }
 
+  function focusStock(symOrName) {
+    var q = String(symOrName || '').trim().toLowerCase();
+    if (!q) return Promise.resolve(false);
+    return Promise.all([ensureKr(), ensureUs()]).then(function () {
+      var all = (state.krRows || []).concat(state.usRows || []);
+      var hit = all.find(function (x) { return x.code.toLowerCase() === q; })
+        || all.find(function (x) { return x.name.toLowerCase() === q; })
+        || all.find(function (x) { return x._q.indexOf(q) !== -1; });
+      if (!hit) return false;
+      state.tab = hit.isUs ? 'us_all' : 'all_kr';
+      state.query = hit.code;
+      state.page = 1;
+      state.selectedItem = hit;
+      if (state.mountEl) {
+        var inp = state.mountEl.querySelector('#vas-search-inp');
+        if (inp) inp.value = hit.code;
+        state.mountEl.querySelectorAll('[data-vas-tab]').forEach(function (x) {
+          x.classList.toggle('is-on', x.dataset.vasTab === state.tab);
+        });
+      }
+      renderTableOnly();
+      return true;
+    });
+  }
+
   function mount(target) {
     var el = typeof target === 'string' ? document.getElementById(target) : target;
     if (!el) return;
     state.mountEl = el;
     fetch('./macro_pulse.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (m) {
       var fx = Number(m && m.snapshots && m.snapshots.usd_krw);
-      if (fx > 900 && fx < 2500) state.usdKrw = fx;
+      if (fx > 900 && fx < 2500) {
+        state.usdKrw = fx;
+        renderTableOnly();
+      }
     }).catch(function () {});
     ensureMeta().then(function () {
       renderShell();
-      ensureKr().then(renderTableOnly);
+      ensureKr().then(function () {
+        renderTableOnly();
+        try {
+          var qStock = new URLSearchParams(window.location.search || '').get('stock');
+          if (qStock) focusStock(qStock);
+        } catch (e) {}
+      });
     });
   }
 
   window.ValusAllStocks = {
     mount: mount,
     setMarketTab: setMarketTab,
+    focusStock: focusStock,
     search: function (q) {
       state.query = String(q || '');
       state.page = 1;

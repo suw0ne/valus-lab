@@ -597,3 +597,59 @@
 @media (max-width: 520px) {
   .vas-cmp-row { grid-template-columns: 82px minmax(0, 1fr) minmax(0, 1fr); font-size: 0.72rem; padding: 7px 8px; }
 }
+
+/* VALUS LAB v163.0 — 전종목 4-KPI 실시간 시장 펄스 바 */
+.vas-pulse-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.vas-kpi {
+  background: #f8fafc;
+  border: 1px solid #e5e8eb;
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+  font-family: inherit;
+}
+.vas-kpi-btn {
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+.vas-kpi-btn:hover {
+  border-color: #93c5fd;
+  background: #eff6ff;
+}
+.vas-kpi-l {
+  font-size: 0.71rem;
+  font-weight: 700;
+  color: #6b7684;
+}
+.vas-kpi strong {
+  font-size: 0.96rem;
+  font-weight: 900;
+  color: #191f28;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vas-kpi strong.is-up { color: #e11d48; }
+.vas-kpi strong.is-dn { color: #2563eb; }
+.vas-kpi small {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #8b95a1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 760px) {
+  .vas-pulse-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .vas-kpi { padding: 8px 10px; }
+  .vas-kpi strong { font-size: 0.86rem; }
+}

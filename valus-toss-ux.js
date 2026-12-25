@@ -835,7 +835,9 @@
           window.__valusStockTab = 'allstocks';
           if (typeof window.setStockWorkspaceTab === 'function') window.setStockWorkspaceTab('allstocks');
           setTimeout(function () {
-            if (window.ValusAllStocks && typeof window.ValusAllStocks.search === 'function') {
+            if (window.ValusAllStocks && typeof window.ValusAllStocks.focusStock === 'function') {
+              window.ValusAllStocks.focusStock(sym);
+            } else if (window.ValusAllStocks && typeof window.ValusAllStocks.search === 'function') {
               if (act === 'us' && typeof window.ValusAllStocks.setMarketTab === 'function') {
                 window.ValusAllStocks.setMarketTab('us_all');
               }
