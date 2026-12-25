@@ -310,7 +310,7 @@
     var nqChgTxt = nasdaq ? ((nqChgNum >= 0 ? '+' : '') + nqChgNum.toFixed(2) + '%') : '';
 
     var assetsMap = (q && q.assets) ? q.assets : {};
-    function pickAsset(id, fallbackName, fallbackSub, act, isUsd) {
+    function pickAsset(id, fallbackName, fallbackSub, act, isUsd, sym) {
       var a = assetsMap[id];
       var priceStr = '-';
       var chgNum = 0;
@@ -322,20 +322,21 @@
         chgNum = Number(a.chg_pct || 0);
         chgStr = (chgNum >= 0 ? '+' : '') + chgNum.toFixed(2) + '%';
       }
-      return { name: (a && a.name) || fallbackName, sub: fallbackSub, price: priceStr, chgNum: chgNum, chgStr: chgStr, act: act };
+      return { name: (a && a.name) || fallbackName, sub: fallbackSub, price: priceStr, chgNum: chgNum, chgStr: chgStr, act: act, sym: sym || '' };
     }
     var marketRows = [
-      pickAsset('kr_005930', '삼성전자', '한국주식 · 반도체 대장', 'kr', false),
-      pickAsset('kr_000660', 'SK하이닉스', '한국주식 · HBM · AI', 'kr', false),
-      pickAsset('us_nvda', '엔비디아 (NVDA)', '미국주식 · AI 반도체', 'us', true),
-      pickAsset('us_voo', 'S&P 500 ETF (VOO)', '미국지수 · 장기 적립', 'us', true),
+      pickAsset('kr_005930', '삼성전자', '한국주식 · 반도체 대장', 'kr', false, '005930'),
+      pickAsset('kr_000660', 'SK하이닉스', '한국주식 · HBM · AI', 'kr', false, '000660'),
+      pickAsset('us_nvda', '엔비디아 (NVDA)', '미국주식 · AI 반도체', 'us', true, 'NVDA'),
+      pickAsset('us_voo', 'S&P 500 ETF (VOO)', '미국지수 · 장기 적립', 'us', true, 'VOO'),
       {
         name: '비트코인 (BTC)',
         sub: (kimpTxt ? (kimpTxt + ' · ') : '시세 갱신중 · ') + fngTxt,
         price: btcTxt,
         chgNum: btcChgNum,
         chgStr: btcChg,
-        act: 'btc'
+        act: 'btc',
+        sym: 'BTC'
       }
     ];
 
@@ -409,7 +410,7 @@
             '<div class="vtoss-cmd-bar">' +
               '<div class="vtoss-search-box">' +
                 '<span class="vtoss-search-ico" aria-hidden="true">🔍</span>' +
-                '<input type="search" id="vtoss-home-search" class="vtoss-search-input" placeholder="전국 43,973 아파트 · 한·미 16,508 주식 · 업비트/바이낸스 전 코인 검색  ( / )" autocomplete="off" />' +
+                '<input type="search" id="vtoss-home-search" class="vtoss-search-input" placeholder="전국 43,973 아파트 · 한·미 16,515 주식 · 업비트/바이낸스 745 코인 검색  ( / )" autocomplete="off" />' +
               '</div>' +
               '<button type="button" class="vtoss-cta-pill vtoss-all-tools-trigger" id="vtoss-open-all17">' +
                 '<span class="vtoss-cta-full">🧮 계산기 모음</span><span class="vtoss-cta-short">🧮 계산기</span>' +
@@ -438,6 +439,16 @@
       staticTop = host.querySelector('#vtoss-static-top');
       dynBody = host.querySelector('#vtoss-dynamic-body');
     }
+
+    var eqAvgChg = (krChgNum + spChgNum) / 2;
+    var stockTempCls = eqAvgChg >= 0.8 ? 'hot' : (eqAvgChg <= -0.8 ? 'cool' : 'mid');
+    var stockTempLbl = eqAvgChg >= 0.8 ? '상승 온기' : (eqAvgChg <= -0.8 ? '조정 · 분할' : '중립 흐름');
+    var fxTempCls = fxVal > 1420 ? 'hot' : (fxVal < 1350 ? 'cool' : 'mid');
+    var fxTempLbl = fxVal > 1420 ? '고환율 주의' : (fxVal < 1350 ? '환전 유리' : '보통 구간');
+    var coinTempCls = fngNum >= 70 ? 'hot' : (fngNum <= 25 ? 'cool' : 'mid');
+    var coinTempLbl = fngNum >= 70 ? ('과열 ' + fngNum) : (fngNum <= 25 ? ('극단공포 ' + fngNum) : ('보통 ' + fngNum));
+    var reTempCls = Number(m && m.us_10y) >= 4.7 ? 'mid' : 'hot';
+    var reTempLbl = Number(m && m.us_10y) >= 4.7 ? '관망 · 선별' : '강보합 온기';
 
     dynBody.innerHTML =
       /* 3. 오늘의 4대 경제 한눈에 (부동산 · 주식 · 환율/금리 · 코인) */
@@ -476,6 +487,12 @@
               '<span class="vtoss-kpi-chg ' + (btcChgNum >= 0 ? 'up' : 'dn') + '"><span class="vtoss-dir-badge ' + (btcChgNum >= 0 ? 'up' : 'dn') + '" aria-hidden="true">' + (btcChgNum >= 0 ? '↑' : '↓') + '</span> ' + esc(kimpTxt ? (btcChg + ' · ' + kimpTxt) : btcChg) + '</span>' +
             '</button>' +
           '</div>' +
+          '<div class="vtoss-temp-strip" aria-label="4대 자산 과열·저평가 한줄 온도">' +
+            '<button type="button" class="vtoss-temp-pill is-' + reTempCls + '" data-vt-mtab="gauges"><span class="vtoss-temp-dot"></span><span>부동산</span><strong>' + esc(reTempLbl) + '</strong></button>' +
+            '<button type="button" class="vtoss-temp-pill is-' + stockTempCls + '" data-vt-mtab="gauges"><span class="vtoss-temp-dot"></span><span>주식</span><strong>' + esc(stockTempLbl) + '</strong></button>' +
+            '<button type="button" class="vtoss-temp-pill is-' + fxTempCls + '" data-vt-mtab="gauges"><span class="vtoss-temp-dot"></span><span>환율</span><strong>' + esc(fxTempLbl) + '</strong></button>' +
+            '<button type="button" class="vtoss-temp-pill is-' + coinTempCls + '" data-vt-mtab="gauges"><span class="vtoss-temp-dot"></span><span>코인</span><strong>' + esc(coinTempLbl) + '</strong></button>' +
+          '</div>' +
           '<div class="vtoss-easy-summary">' +
             '<div class="vtoss-easy-lines">' +
               '<p><strong>쉬운 해석</strong> ' + esc(fxEasyNote) + ' ' + esc(rateEasyNote) + '</p>' +
@@ -501,7 +518,7 @@
       '<div class="vtoss-live-grid">' +
         '<section class="vtoss-panel" aria-label="인기 아파트 실거래">' +
           '<div class="vtoss-panel-head">' +
-            '<h2 class="vtoss-panel-title">인기 아파트 실거래</h2>' +
+            '<h2 class="vtoss-panel-title">인기 아파트 실거래' + (savedComplexCnt > 0 ? (' <a class="vtoss-saved-badge" href="./watchlist-briefing.html">★ 관심 ' + savedComplexCnt + '</a>') : '') + '</h2>' +
             '<button type="button" class="vtoss-more-btn" id="vtoss-scroll-heromap-top">전국 지도 보기 ↑</button>' +
           '</div>' +
           '<div class="vtoss-rows">' +
@@ -530,12 +547,12 @@
         '<section class="vtoss-panel" aria-label="주요 주식 · ETF · 코인">' +
           '<div class="vtoss-panel-head">' +
             '<h2 class="vtoss-panel-title">주요 주식 · ETF · 코인</h2>' +
-            '<button type="button" class="vtoss-more-btn" id="vtoss-open-allstocks">전종목 16,508 ›</button>' +
+            '<button type="button" class="vtoss-more-btn vtoss-open-allstocks-btn" id="vtoss-open-allstocks-top">전종목 16,515 ›</button>' +
           '</div>' +
           '<div class="vtoss-rows">' +
             marketRows.map(function (mr) {
               return (
-                '<button type="button" class="vtoss-row" data-act="' + esc(mr.act) + '">' +
+                '<button type="button" class="vtoss-row" data-act="' + esc(mr.act) + '" data-sym="' + esc(mr.sym || '') + '">' +
                   '<span class="vtoss-row-left"><span style="min-width:0;"><span class="vtoss-name">' + esc(mr.name) + '</span><span class="vtoss-sub">' + esc(mr.sub) + '</span></span></span>' +
                   '<span class="vtoss-right"><span class="vtoss-price">' + esc(mr.price) + '</span><span class="vtoss-chg ' + (mr.chgNum >= 0 ? '' : 'blue') + '">' + esc(mr.chgStr) + '</span></span>' +
                 '</button>'
@@ -543,8 +560,8 @@
             }).join('') +
           '</div>' +
           '<div class="vtoss-calm-foot">' +
-            '<button type="button" class="vtoss-calm-btn is-accent" id="vtoss-open-allstocks">주식 전종목 16,508</button>' +
-            '<button type="button" class="vtoss-calm-btn" id="vtoss-open-allcoins" data-act="btc">코인 전종목 · 김프</button>' +
+            '<button type="button" class="vtoss-calm-btn is-accent vtoss-open-allstocks-btn" id="vtoss-open-allstocks">주식 전종목 16,515</button>' +
+            '<button type="button" class="vtoss-calm-btn" id="vtoss-open-allcoins" data-act="btc">코인 745 · 김프</button>' +
             '<button type="button" class="vtoss-calm-btn" id="vtoss-open-stocksim">예상수익 계산</button>' +
           '</div>' +
         '</section>' +
@@ -684,6 +701,34 @@
           if (typeof window.jumpToCategory === 'function') window.jumpToCategory('btc');
           return;
         }
+        var rawQ = (searchInp.value || '').trim();
+        if (window.ValusNationwideMap && typeof window.ValusNationwideMap.focusByName === 'function') {
+          window.ValusNationwideMap.focusByName(rawQ, '').then(function (ok) {
+            if (ok) {
+              var mEl = document.getElementById('valus-nationwide-map-mount');
+              if (mEl) mEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              return;
+            }
+            fetch('./apartments_kr.json?v=690')
+              .then(function (r) { return r.ok ? r.json() : null; })
+              .then(function (d) {
+                var hit = d && Array.isArray(d.apartments) && d.apartments.find(function (a) {
+                  return a.name.toLowerCase().indexOf(q) !== -1 || a.short.toLowerCase().indexOf(q) !== -1 || (a.gu + ' ' + a.dong).toLowerCase().indexOf(q) !== -1;
+                });
+                if (hit) jumpToAptOnMap(hit.id);
+                else {
+                  if (typeof window.jumpToCategory === 'function') window.jumpToCategory('map');
+                  setTimeout(function () {
+                    if (window.ValusHogangnonoAll && window.ValusHogangnonoAll.openNationwide) {
+                      window.ValusHogangnonoAll.openNationwide(rawQ);
+                    }
+                  }, 350);
+                }
+              })
+              .catch(function () { if (typeof window.jumpToCategory === 'function') window.jumpToCategory('map'); });
+          });
+          return;
+        }
         fetch('./apartments_kr.json?v=690')
           .then(function (r) { return r.ok ? r.json() : null; })
           .then(function (d) {
@@ -695,7 +740,7 @@
               if (typeof window.jumpToCategory === 'function') window.jumpToCategory('map');
               setTimeout(function () {
                 if (window.ValusHogangnonoAll && window.ValusHogangnonoAll.openNationwide) {
-                  window.ValusHogangnonoAll.openNationwide(searchInp.value.trim());
+                  window.ValusHogangnonoAll.openNationwide(rawQ);
                 }
               }, 350);
             }
@@ -706,15 +751,18 @@
 
     var wizBtn = host.querySelector('#vtoss-wizard-open');
     if (wizBtn) wizBtn.onclick = openWizard;
-    var allStocksBtn = host.querySelector('#vtoss-open-allstocks');
-    if (allStocksBtn) {
+    host.querySelectorAll('.vtoss-open-allstocks-btn').forEach(function (allStocksBtn) {
       allStocksBtn.onclick = function () {
         window.__valusStockTab = 'allstocks';
         if (typeof window.jumpToCategory === 'function') window.jumpToCategory('kr');
         if (typeof window.setStockWorkspaceTab === 'function') window.setStockWorkspaceTab('allstocks');
         if (typeof window.renderCategorySubnav === 'function') window.renderCategorySubnav('kr', 'allstocks');
+        setTimeout(function () {
+          var el = document.getElementById('valus-all-stocks-mount');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 180);
       };
-    }
+    });
     var stockSimBtn = host.querySelector('#vtoss-open-stocksim');
     if (stockSimBtn) {
       stockSimBtn.onclick = function () {
@@ -764,7 +812,30 @@
     host.querySelectorAll('[data-act]').forEach(function (btn) {
       btn.onclick = function () {
         var act = btn.dataset.act;
+        var sym = btn.dataset.sym || '';
         if (typeof window.jumpToCategory === 'function') window.jumpToCategory(act);
+        if (sym && (act === 'kr' || act === 'us')) {
+          window.__valusStockTab = 'allstocks';
+          if (typeof window.setStockWorkspaceTab === 'function') window.setStockWorkspaceTab('allstocks');
+          setTimeout(function () {
+            if (window.ValusAllStocks && typeof window.ValusAllStocks.search === 'function') {
+              if (act === 'us' && typeof window.ValusAllStocks.setMarketTab === 'function') {
+                window.ValusAllStocks.setMarketTab('us_all');
+              }
+              window.ValusAllStocks.search(sym);
+            }
+            var sEl = document.getElementById('valus-all-stocks-mount');
+            if (sEl) sEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 220);
+        } else if (act === 'btc') {
+          setTimeout(function () {
+            if (sym && window.ValusAllCoins && typeof window.ValusAllCoins.focusCoin === 'function') {
+              window.ValusAllCoins.focusCoin(sym);
+            }
+            var cEl = document.getElementById('valus-all-coins-mount');
+            if (cEl) cEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 220);
+        }
       };
     });
 

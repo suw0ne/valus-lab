@@ -193,6 +193,72 @@
     return dlat * dlat + dlng * dlng;
   }
 
+  function getDropFromPeakPct(apt) {
+    if (!apt || !apt.latest_trade || !apt.max_price_man) return 0;
+    var maxP = Number(apt.max_price_man) || 0;
+    var curP = Number(apt.latest_trade.price_man) || 0;
+    if (maxP <= 0 || curP <= 0 || curP >= maxP || Number(apt.trade_count || 0) < 2) return 0;
+    return Math.round(((maxP - curP) / maxP) * 100);
+  }
+
+  function isDropDealComplex(apt, thresholdPct) {
+    var th = Number(thresholdPct) || 15;
+    return getDropFromPeakPct(apt) >= th;
+  }
+
+  function summarizeViewport(candidates, dealMode) {
+    var arr = Array.isArray(candidates) ? candidates : [];
+    var sum = 0, cnt = 0, highCnt = 0, dropCnt = 0;
+    for (var i = 0; i < arr.length; i++) {
+      var a = arr[i].apt || arr[i];
+      if (!a) continue;
+      var p = 0;
+      if (dealMode === "rent") {
+        var r = (a.latest_jeonse && Number(a.latest_jeonse.deposit_man) > 0)
+          ? a.latest_jeonse
+          : (a.latest_rent && Number(a.latest_rent.deposit_man) > 0 ? a.latest_rent : null);
+        p = Number((r && r.deposit_man) || 0);
+      } else {
+        p = Number((a.latest_trade && a.latest_trade.price_man) || 0);
+      }
+      if (p > 0) { sum += p; cnt++; }
+      if (a.latest_trade && a.max_price_man && Number(a.latest_trade.price_man) >= Number(a.max_price_man) && Number(a.trade_count || 0) >= 2) {
+        highCnt++;
+      }
+      if (isDropDealComplex(a, 15)) {
+        dropCnt++;
+      }
+    }
+    return {
+      count: arr.length,
+      avgMan: cnt > 0 ? Math.round(sum / cnt) : 0,
+      highCount: highCnt,
+      dropCount: dropCnt
+    };
+  }
+
+  function copyTextSafe(txt) {
+    if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(txt).then(function () { return true; }).catch(function () { return fallbackCopy(txt); });
+    }
+    return Promise.resolve(fallbackCopy(txt));
+  }
+
+  function fallbackCopy(txt) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+
   function mount(targetEl, opts) {
     var root = typeof targetEl === "string" ? document.querySelector(targetEl) : targetEl;
     if (!root) return null;
@@ -205,15 +271,17 @@
       areaBand: "all", // all | p20 | p30 | p40
       priceBand: "all", // all | u5 | b5_10 | b10_20 | o20
       onlyNewHigh: false,
+      onlyDropDeal: false,
       compareList: [], // 최대 2개 단지 1초 비교 [{ wid, apt, dName }]
       selectedLawd: (opts && opts.defaultLawd) || "11680",
       selectedApt: null,
       selectedArea: "all",
-      listSort: "vol", // vol | high | low | watch
+      listSort: "vol", // vol | high | low | drop | watch
       viewportCandidates: [],
       viewportRegionLabel: "",
       map: null,
       markers: [],
+      gpsMarker: null,
       indexData: null,
       activeShards: [],
       renderSeq: 0
@@ -229,6 +297,7 @@
               '<span class="vnm-stat-badge" id="vnmStatBadge">전국 43,973개 단지 로딩 중…</span>' +
             "</div>" +
             '<div class="vnm-quick-regions" id="vnmQuickRegions">' +
+              '<button type="button" class="vnm-reg-chip vnm-gps-chip" id="vnmGpsBtn" title="내 현재 위치 주변 실거래 보기">📍 내 위치</button>' +
               '<button type="button" class="vnm-reg-chip is-active" data-fly="37.5172,127.0473,12.8,11680">강남구</button>' +
               '<button type="button" class="vnm-reg-chip" data-fly="37.5665,126.978,10.8,">서울</button>' +
               '<button type="button" class="vnm-reg-chip" data-fly="37.3827,127.1189,12.5,41135">분당</button>' +
@@ -268,6 +337,7 @@
                 '<option value="o20">20억 초과</option>' +
               "</select>" +
               '<button type="button" id="vnmHighOnlyBtn" class="vnm-toggle-pill" aria-pressed="false">🔥 신고가만</button>' +
+              '<button type="button" id="vnmDropOnlyBtn" class="vnm-toggle-pill vnm-toggle-drop" aria-pressed="false">📉 -15%↓ 하락</button>' +
             "</div>" +
           "</div>" +
         "</div>" +
@@ -300,6 +370,8 @@
     var areaBandSel = root.querySelector("#vnmAreaBandSelect");
     var priceSel = root.querySelector("#vnmPriceSelect");
     var highOnlyBtn = root.querySelector("#vnmHighOnlyBtn");
+    var dropOnlyBtn = root.querySelector("#vnmDropOnlyBtn");
+    var gpsBtn = root.querySelector("#vnmGpsBtn");
 
     function clearMarkers() {
       for (var i = 0; i < state.markers.length; i++) {
@@ -357,6 +429,7 @@
       if (p <= 0) return false;
       if (!matchAreaBand(apt, state.areaBand)) return false;
       if (state.onlyNewHigh && !isNewHighComplex(apt)) return false;
+      if (state.onlyDropDeal && !isDropDealComplex(apt, 15)) return false;
       if (state.priceBand === "u5" && p > 50000) return false;
       if (state.priceBand === "b5_10" && (p <= 50000 || p > 100000)) return false;
       if (state.priceBand === "b10_20" && (p <= 100000 || p > 200000)) return false;
@@ -409,7 +482,10 @@
         compareDock.innerHTML =
           '<div class="vnm-cmp-head">' +
             '<span>⚖️ 2단지 1초 비교</span>' +
-            '<button type="button" class="vnm-cmp-clr" id="vnmCmpClear">닫기</button>' +
+            '<div class="vnm-cmp-head-btns">' +
+              '<button type="button" class="vnm-cmp-copy" id="vnmCmpCopyBtn">📋 비교 복사</button>' +
+              '<button type="button" class="vnm-cmp-clr" id="vnmCmpClear">닫기</button>' +
+            "</div>" +
           "</div>" +
           '<table class="vnm-cmp-table">' +
             "<thead><tr><th>항목</th><th>" + esc(String(c1.apt.apt || "").slice(0, 9)) + "</th><th>" + esc(String(c2.apt.apt || "").slice(0, 9)) + "</th></tr></thead>" +
@@ -420,7 +496,26 @@
               "<tr><td>연식·거래</td><td>" + esc(c1.apt.build_year || "-") + "·" + (c1.apt.trade_count || 0) + "건</td><td>" + esc(c2.apt.build_year || "-") + "·" + (c2.apt.trade_count || 0) + "건</td></tr>" +
             "</tbody>" +
           "</table>" +
-          '<div class="vnm-cmp-diff">매매가 차이: <strong>' + esc(diffTxt) + "</strong></div>";
+          '<div class="vnm-cmp-diff" id="vnmCmpDiffLine">매매가 차이: <strong>' + esc(diffTxt) + "</strong></div>";
+      }
+      var cmpCopy = compareDock.querySelector("#vnmCmpCopyBtn");
+      if (cmpCopy && state.compareList.length === 2) {
+        cmpCopy.addEventListener("click", function () {
+          var a1 = state.compareList[0], a2 = state.compareList[1];
+          var mp1 = Number((a1.apt.latest_trade && a1.apt.latest_trade.price_man) || 0);
+          var mp2 = Number((a2.apt.latest_trade && a2.apt.latest_trade.price_man) || 0);
+          var mr1 = getLatestRent(a1.apt), mr2 = getLatestRent(a2.apt);
+          var mj1 = Number((mr1 && mr1.deposit_man) || 0), mj2 = Number((mr2 && mr2.deposit_man) || 0);
+          var mjr1 = mp1 > 0 && mj1 > 0 ? Math.round((mj1 / mp1) * 100) + "%" : "-";
+          var mjr2 = mp2 > 0 && mj2 > 0 ? Math.round((mj2 / mp2) * 100) + "%" : "-";
+          var txt = "[아파트 2단지 1초 비교] " + a1.apt.apt + " vs " + a2.apt.apt + "\n" +
+            "· 최근 매매: " + a1.apt.apt + " " + fmtUk(mp1) + " vs " + a2.apt.apt + " " + fmtUk(mp2) + " (차이 " + fmtUk(Math.abs(mp1 - mp2)) + ")\n" +
+            "· 전세·전세가율: " + fmtUk(mj1) + "(" + mjr1 + ") vs " + fmtUk(mj2) + "(" + mjr2 + ") · 국토부 실거래 참고용";
+          copyTextSafe(txt).then(function () {
+            var df = compareDock.querySelector("#vnmCmpDiffLine");
+            if (df) df.innerHTML = '<strong>✓ 2단지 비교 3줄 요약을 복사했습니다.</strong>';
+          });
+        });
       }
       var clr = compareDock.querySelector("#vnmCmpClear");
       if (clr) {
@@ -449,6 +544,8 @@
         list.sort(function (a, b) { return priceOf(b) - priceOf(a); });
       } else if (state.listSort === "low") {
         list.sort(function (a, b) { return priceOf(a) - priceOf(b); });
+      } else if (state.listSort === "drop") {
+        list.sort(function (a, b) { return getDropFromPeakPct(b.apt) - getDropFromPeakPct(a.apt); });
       } else {
         list.sort(function (a, b) {
           var tx = Number(a.apt.trade_count || 0) + Number(a.apt.rent_count || 0);
@@ -458,10 +555,12 @@
       }
 
       var top = list.slice(0, 30);
+      var sumStats = summarizeViewport(state.viewportCandidates, state.dealMode);
       var sortBtns = [
         ["vol", "거래량순"],
         ["high", "최고가순"],
         ["low", "최저가순"],
+        ["drop", "하락폭순"],
         ["watch", "★ 관심"]
       ].map(function (s) {
         return '<button type="button" class="vnm-sort-chip' + (state.listSort === s[0] ? " is-active" : "") + '" data-lsort="' + s[0] + '">' + s[1] + "</button>";
@@ -473,10 +572,16 @@
         var wid = aptWatchId(it.dName, a);
         var isStar = saved.indexOf(wid) >= 0;
         var isHigh = isNewHighComplex(a);
+        var dropPct = getDropFromPeakPct(a);
         return (
           '<button type="button" class="vnm-list-item" data-vidx="' + idx + '">' +
             '<div class="vnm-li-left">' +
-              '<div class="vnm-li-name">' + (isStar ? '<span class="vnm-li-star">★</span> ' : "") + (isHigh ? '<span class="vnm-li-high">신고가</span> ' : "") + esc(a.apt || "") + "</div>" +
+              '<div class="vnm-li-name">' +
+                (isStar ? '<span class="vnm-li-star">★</span> ' : "") +
+                (isHigh ? '<span class="vnm-li-high">신고가</span> ' : "") +
+                (dropPct >= 15 ? '<span class="vnm-li-drop">-' + dropPct + "%</span> " : "") +
+                esc(a.apt || "") +
+              "</div>" +
               '<div class="vnm-li-sub">' + esc((a.dong || "") + (a.build_year ? " · " + a.build_year + "년" : "") + " · 거래 " + (a.trade_count || 0) + "건") + "</div>" +
             "</div>" +
             '<div class="vnm-li-price">' + esc(fmtUk(p)) + "</div>" +
@@ -484,14 +589,32 @@
         );
       }).join("");
 
+      var summaryBarHtml = sumStats.count > 0
+        ? '<div class="vnm-summary-bar" id="vnmSummaryBar">' +
+            '<div class="vnm-sum-item"><span>화면 평균</span><strong>' + esc(fmtUk(sumStats.avgMan)) + "</strong></div>" +
+            '<button type="button" class="vnm-sum-item is-btn' + (state.onlyNewHigh ? " is-on-high" : "") + '" id="vnmSumHighBtn"><span>🔥 신고가</span><strong>' + sumStats.highCount + "곳</strong></button>" +
+            '<button type="button" class="vnm-sum-item is-btn' + (state.onlyDropDeal ? " is-on-drop" : "") + '" id="vnmSumDropBtn"><span>📉 -15%↓</span><strong>' + sumStats.dropCount + "곳</strong></button>" +
+          "</div>"
+        : "";
+
       drawerBody.innerHTML =
         '<div class="vnm-list-head">' +
           '<strong>' + esc(state.viewportRegionLabel || "이 동네 실거래 단지") + " (" + list.length.toLocaleString("ko-KR") + "개)</strong>" +
+          summaryBarHtml +
           '<div class="vnm-sort-row">' + sortBtns + "</div>" +
         "</div>" +
         (rows
           ? '<div class="vnm-list-wrap">' + rows + "</div>"
           : '<div class="vnm-drawer-placeholder"><strong>표시할 단지가 없습니다</strong><p>지도를 확대하거나 필터·관심 단지를 확인해 보세요.</p></div>');
+
+      var sumHighBtn = drawerBody.querySelector("#vnmSumHighBtn");
+      if (sumHighBtn && highOnlyBtn) {
+        sumHighBtn.addEventListener("click", function () { highOnlyBtn.click(); });
+      }
+      var sumDropBtn = drawerBody.querySelector("#vnmSumDropBtn");
+      if (sumDropBtn && dropOnlyBtn) {
+        sumDropBtn.addEventListener("click", function () { dropOnlyBtn.click(); });
+      }
 
       drawerBody.querySelectorAll("[data-lsort]").forEach(function (btn) {
         btn.addEventListener("click", function () {
@@ -792,9 +915,10 @@
           ? Number((lrPin && lrPin.deposit_man) || 0)
           : Number((a.latest_trade && a.latest_trade.price_man) || 0);
         var isNewHigh = state.dealMode === "trade" && a.latest_trade && a.max_price_man && Number(a.latest_trade.price_man) >= Number(a.max_price_man) && Number(a.trade_count || 0) >= 3;
+        var isDropDeal = state.dealMode === "trade" && !isNewHigh && isDropDealComplex(a, 15);
         var el = document.createElement("button");
         el.type = "button";
-        el.className = "vnm-pin" + (state.dealMode === "rent" ? " is-rent" : "") + (isNewHigh ? " is-high" : "");
+        el.className = "vnm-pin" + (state.dealMode === "rent" ? " is-rent" : "") + (isNewHigh ? " is-high" : "") + (isDropDeal ? " is-drop" : "");
         var shortName = String(a.apt || "").slice(0, 8);
         el.innerHTML =
           '<span class="vnm-pin-price">' + esc(fmtUk(p)) + "</span>" +
@@ -915,9 +1039,67 @@
     if (highOnlyBtn) {
       highOnlyBtn.addEventListener("click", function () {
         state.onlyNewHigh = !state.onlyNewHigh;
+        if (state.onlyNewHigh && state.onlyDropDeal) {
+          state.onlyDropDeal = false;
+          if (dropOnlyBtn) {
+            dropOnlyBtn.classList.remove("is-active");
+            dropOnlyBtn.setAttribute("aria-pressed", "false");
+          }
+        }
         highOnlyBtn.classList.toggle("is-active", state.onlyNewHigh);
         highOnlyBtn.setAttribute("aria-pressed", state.onlyNewHigh ? "true" : "false");
         renderViewportPins();
+      });
+    }
+
+    if (dropOnlyBtn) {
+      dropOnlyBtn.addEventListener("click", function () {
+        state.onlyDropDeal = !state.onlyDropDeal;
+        if (state.onlyDropDeal && state.onlyNewHigh) {
+          state.onlyNewHigh = false;
+          if (highOnlyBtn) {
+            highOnlyBtn.classList.remove("is-active");
+            highOnlyBtn.setAttribute("aria-pressed", "false");
+          }
+        }
+        dropOnlyBtn.classList.toggle("is-active", state.onlyDropDeal);
+        dropOnlyBtn.setAttribute("aria-pressed", state.onlyDropDeal ? "true" : "false");
+        renderViewportPins();
+      });
+    }
+
+    if (gpsBtn) {
+      gpsBtn.addEventListener("click", function () {
+        if (!navigator.geolocation) {
+          mapHud.textContent = "이 브라우저는 GPS 위치 기능을 지원하지 않습니다.";
+          return;
+        }
+        gpsBtn.classList.add("is-loading");
+        mapHud.textContent = "내 현재 위치(GPS) 확인 중… (서버 미전송 · 브라우저 로컬 전용)";
+        navigator.geolocation.getCurrentPosition(
+          function (pos) {
+            gpsBtn.classList.remove("is-loading");
+            var lat = pos.coords.latitude;
+            var lng = pos.coords.longitude;
+            root.querySelectorAll("[data-fly]").forEach(function (b) { b.classList.remove("is-active"); });
+            gpsBtn.classList.add("is-active");
+            if (state.map) {
+              if (state.gpsMarker) {
+                try { state.gpsMarker.remove(); } catch (e) {}
+              }
+              var dot = document.createElement("div");
+              dot.className = "vnm-gps-dot";
+              dot.title = "내 현재 위치";
+              state.gpsMarker = new global.maplibregl.Marker({ element: dot }).setLngLat([lng, lat]).addTo(state.map);
+              state.map.flyTo({ center: [lng, lat], zoom: 14.2, duration: 750 });
+            }
+          },
+          function () {
+            gpsBtn.classList.remove("is-loading");
+            mapHud.textContent = "위치 권한이 거부되었거나 GPS를 불러오지 못했습니다. 상단 지역 버튼이나 검색을 이용해 주세요.";
+          },
+          { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 }
+        );
       });
     }
 
@@ -1034,7 +1216,10 @@
     },
     fmtUk: fmtUk,
     fmtManFull: fmtManFull,
-    toChoseong: toChoseong
+    toChoseong: toChoseong,
+    getDropFromPeakPct: getDropFromPeakPct,
+    isDropDealComplex: isDropDealComplex,
+    summarizeViewport: summarizeViewport
   };
 
   if (typeof module !== "undefined" && module.exports) {

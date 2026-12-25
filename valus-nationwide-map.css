@@ -716,3 +716,126 @@
   color: #5b21b6;
   text-align: right;
 }
+
+/* v4 GPS 내 위치 · -15%↓ 하락/급매 필터 · 화면 요약 칩바 · 비교 복사 */
+.vnm-gps-chip {
+  border-color: #bfd4ff;
+  background: #eef4ff;
+  color: #1b64da;
+}
+
+.vnm-gps-chip.is-loading {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.vnm-gps-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #1b64da;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 0 0 6px rgba(27, 100, 218, 0.25);
+  pointer-events: none;
+}
+
+.vnm-toggle-drop.is-active {
+  border-color: #0b7a4b;
+  background: #e8f8f0;
+  color: #0b7a4b;
+}
+
+.vnm-pin.is-drop {
+  background: #f0fdf4;
+  border-color: #0b7a4b;
+}
+
+.vnm-pin.is-drop .vnm-pin-price {
+  color: #0b7a4b;
+}
+
+.vnm-li-drop {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: #e8f8f0;
+  color: #0b7a4b;
+  font-size: 0.66rem;
+  font-weight: 800;
+  vertical-align: middle;
+}
+
+.vnm-summary-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.vnm-sum-item {
+  background: #f8fafc;
+  border: 1px solid #eef2f6;
+  border-radius: 9px;
+  padding: 6px 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  font-family: inherit;
+  text-align: left;
+}
+
+.vnm-sum-item.is-btn {
+  cursor: pointer;
+}
+
+.vnm-sum-item.is-btn:hover {
+  border-color: #1b64da;
+  background: #f4f8ff;
+}
+
+.vnm-sum-item.is-on-high {
+  border-color: #e11d48;
+  background: #fff1f2;
+}
+
+.vnm-sum-item.is-on-drop {
+  border-color: #0b7a4b;
+  background: #e8f8f0;
+}
+
+.vnm-sum-item span {
+  font-size: 0.66rem;
+  color: #6b7684;
+  font-weight: 700;
+}
+
+.vnm-sum-item strong {
+  font-size: 0.8rem;
+  color: #191f28;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.vnm-cmp-head-btns {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.vnm-cmp-copy {
+  border: 1px solid #c4b5fd;
+  background: #ffffff;
+  color: #5b21b6;
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 0.71rem;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.vnm-cmp-copy:hover {
+  background: #5b21b6;
+  color: #ffffff;
+  border-color: #5b21b6;
+}
