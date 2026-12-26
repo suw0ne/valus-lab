@@ -1811,3 +1811,119 @@
   background: #eef4ff;
   color: #1b64da;
 }
+
+/* v18 이 단지 실거래가 기준 LTV 70%·60% 주담대·필요 현금 미니 카드 */
+.vnm-cash-card {
+  background: #f8fafc;
+  border: 1px solid #e6edf7;
+  border-radius: 11px;
+  padding: 9px 10px;
+  margin-bottom: 10px;
+}
+
+.vnm-cash-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 7px;
+}
+
+.vnm-cash-head > span {
+  font-size: 0.73rem;
+  font-weight: 800;
+  color: #191f28;
+}
+
+.vnm-cash-rates {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.vnm-cash-rate {
+  border: 1px solid #d5dbe2;
+  background: #ffffff;
+  color: #4e5968;
+  border-radius: 999px;
+  padding: 2px 7px;
+  font-size: 0.67rem;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.vnm-cash-rate.is-active {
+  border-color: #1b64da;
+  background: #1b64da;
+  color: #ffffff;
+}
+
+.vnm-cash-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.vnm-cash-col {
+  background: #ffffff;
+  border: 1px solid #eef2f6;
+  border-radius: 9px;
+  padding: 7px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.vnm-cash-col.is-l70 {
+  border-color: #dbeafe;
+}
+
+.vnm-cash-tag {
+  font-size: 0.66rem;
+  font-weight: 800;
+  color: #1b64da;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vnm-cash-col.is-l60 .vnm-cash-tag {
+  color: #333d4b;
+}
+
+.vnm-cash-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 0.7rem;
+  color: #6b7684;
+}
+
+.vnm-cash-row strong {
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: #191f28;
+  white-space: nowrap;
+}
+
+.vnm-cash-row b {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #333d4b;
+  white-space: nowrap;
+}
+
+.vnm-cash-row.is-mo b {
+  color: #0b7a4b;
+}
+
+.vnm-cash-foot {
+  margin-top: 6px;
+  font-size: 0.65rem;
+  color: #8b95a1;
+  font-weight: 600;
+}

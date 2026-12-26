@@ -772,6 +772,36 @@
     };
   }
 
+  function computeComplexCashNeed(priceMan, ltvPct, ratePct, years) {
+    var p = Number(priceMan || 0);
+    if (!(p > 0)) return null;
+    var ltv = Math.max(0, Math.min(80, Number(ltvPct == null ? 70 : ltvPct)));
+    var rate = Math.max(0, Math.min(20, Number(ratePct == null ? 4.0 : ratePct)));
+    var yrs = Math.max(1, Math.min(50, Math.round(Number(years == null ? 30 : years))));
+    var loanMan = Math.round(p * (ltv / 100));
+    var cashMan = Math.max(0, Math.round(p - loanMan));
+    var n = yrs * 12;
+    var monthlyMan = 0;
+    if (loanMan > 0) {
+      if (rate <= 0) {
+        monthlyMan = Math.round(loanMan / n);
+      } else {
+        var r = (rate / 100) / 12;
+        var pow = Math.pow(1 + r, n);
+        monthlyMan = Math.round(loanMan * (r * pow) / (pow - 1));
+      }
+    }
+    return {
+      priceMan: Math.round(p),
+      ltvPct: ltv,
+      ratePct: rate,
+      years: yrs,
+      cashMan: cashMan,
+      loanMan: loanMan,
+      monthlyMan: monthlyMan
+    };
+  }
+
   function buildComplexTradesCsv(apt, dName, trades, rents) {
     var aName = String((apt && apt.apt) || "");
     var dong = String((apt && apt.dong) || "");
@@ -1024,6 +1054,7 @@
       selectedLawd: (opts && opts.defaultLawd) || "11680",
       selectedApt: null,
       selectedArea: "all",
+      simRate: 4.0,
       showAllTrades: false,
       showAllRents: false,
       listSort: "vol", // vol | high | low | pyeong | drop | jratio | watch
@@ -1909,6 +1940,38 @@
           "</div>"
         : "";
 
+      var refPriceMan = Number((lt && lt.price_man) || 0);
+      var sim70 = computeComplexCashNeed(refPriceMan, 70, state.simRate, 30);
+      var sim60 = computeComplexCashNeed(refPriceMan, 60, state.simRate, 30);
+      var cashNeedHtml = (sim70 && sim60)
+        ? '<div class="vnm-cash-card" id="vnmCashNeedCard">' +
+            '<div class="vnm-cash-head">' +
+              '<span>🏦 이 단지 주담대·필요 현금 (' + esc(fmtUk(refPriceMan)) + ")</span>" +
+              '<div class="vnm-cash-rates" role="group" aria-label="참고 금리 선택">' +
+                [3.5, 4.0, 4.5].map(function (rv) {
+                  var act = Math.abs(state.simRate - rv) < 0.01 ? " is-active" : "";
+                  return '<button type="button" class="vnm-cash-rate' + act + '" data-sim-rate="' + rv + '">' + rv.toFixed(1) + "%</button>";
+                }).join("") +
+              "</div>" +
+            "</div>" +
+            '<div class="vnm-cash-grid">' +
+              '<div class="vnm-cash-col is-l70">' +
+                '<div class="vnm-cash-tag">LTV 70% (생애최초·비규제)</div>' +
+                '<div class="vnm-cash-row"><span>필요 현금</span><strong>' + esc(fmtUk(sim70.cashMan)) + "</strong></div>" +
+                '<div class="vnm-cash-row"><span>예상 대출</span><b>' + esc(fmtUk(sim70.loanMan)) + "</b></div>" +
+                '<div class="vnm-cash-row is-mo"><span>30년 월 원리금</span><b>월 ' + sim70.monthlyMan.toLocaleString("ko-KR") + "만</b></div>" +
+              "</div>" +
+              '<div class="vnm-cash-col is-l60">' +
+                '<div class="vnm-cash-tag">LTV 60% (일반 참고)</div>' +
+                '<div class="vnm-cash-row"><span>필요 현금</span><strong>' + esc(fmtUk(sim60.cashMan)) + "</strong></div>" +
+                '<div class="vnm-cash-row"><span>예상 대출</span><b>' + esc(fmtUk(sim60.loanMan)) + "</b></div>" +
+                '<div class="vnm-cash-row is-mo"><span>30년 월 원리금</span><b>월 ' + sim60.monthlyMan.toLocaleString("ko-KR") + "만</b></div>" +
+              "</div>" +
+            "</div>" +
+            '<div class="vnm-cash-foot">※ 최근 실거래가 기준 단순 참고용 · DSR·취득세·부대비용 별도</div>' +
+          "</div>"
+        : "";
+
       var similarList = findSimilarComplexes(apt, simPool, 3);
       var similarHtml = similarList.length
         ? '<div class="vnm-sim-wrap" id="vnmSimilarWrap">' +
@@ -1991,6 +2054,8 @@
         insightStripHtml +
 
         dongRelHtml +
+
+        cashNeedHtml +
 
         '<a class="vnm-listing-link" href="./listings.html?apt=' + encodeURIComponent(apt.apt || "") + "&dong=" + encodeURIComponent(apt.dong || "") + "&region=" + encodeURIComponent(dName || "") + "&price=" + encodeURIComponent(String((lt && lt.price_man) || 0)) + '">🏠 이 단지 매물 올리기 · 실거래 대비 비교하기 →</a>' +
 
@@ -2122,6 +2187,15 @@
           renderDetail();
         });
       }
+      drawerBody.querySelectorAll("[data-sim-rate]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var rv = Number(btn.getAttribute("data-sim-rate") || 4.0);
+          if (rv > 0) {
+            state.simRate = rv;
+            renderDetail();
+          }
+        });
+      });
       drawerBody.querySelectorAll("[data-area]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           state.selectedArea = btn.getAttribute("data-area");
@@ -2757,7 +2831,8 @@
     computeTradeRangeStats: computeTradeRangeStats,
     summarizePriceBands: summarizePriceBands,
     computeDongRelativeStats: computeDongRelativeStats,
-    buildComplexTradesCsv: buildComplexTradesCsv
+    buildComplexTradesCsv: buildComplexTradesCsv,
+    computeComplexCashNeed: computeComplexCashNeed
   };
 
   if (typeof module !== "undefined" && module.exports) {
