@@ -430,6 +430,38 @@
       }
     }
 
+    var rankPillTxt = '';
+    if (!it.isUs && it.capEok > 0 && Array.isArray(state.krRows) && state.krRows.length > 10) {
+      var sameMkt = state.krRows.filter(function (x) { return x && x.mkt === it.mkt && (x.capEok || 0) > 0; });
+      if (sameMkt.length >= 5) {
+        var higher = 0, sumCap = 0;
+        for (var ri = 0; ri < sameMkt.length; ri++) {
+          var cVal = sameMkt[ri].capEok || 0;
+          sumCap += cVal;
+          if (cVal > it.capEok) higher++;
+        }
+        var rankNum = higher + 1;
+        var topPct = Math.max(0.1, (rankNum / sameMkt.length) * 100);
+        var avgCap = sumCap / sameMkt.length;
+        var ratio = avgCap > 0 ? (it.capEok / avgCap) : 1;
+        var ratioTxt = ratio >= 2 ? ('평균의 ' + ratio.toFixed(1) + '배') : ('평균 대비 ' + (ratio >= 1 ? '+' : '') + Math.round((ratio - 1) * 100) + '%');
+        rankPillTxt = '🏆 ' + it.mkt + ' 시총 ' + rankNum.toLocaleString('ko-KR') + '위 (상위 ' + (topPct < 10 ? topPct.toFixed(1) : Math.round(topPct)) + '% · ' + ratioTxt + ')';
+      }
+    } else if (it.isUs && it.price > 0 && Array.isArray(state.usRows) && state.usRows.length > 10) {
+      var sameUs = state.usRows.filter(function (x) { return x && (!!x.isEtf === !!it.isEtf) && x.exch === it.exch && (x.price || 0) > 0; });
+      if (sameUs.length >= 5) {
+        var higherU = 0, sumP = 0;
+        for (var ui = 0; ui < sameUs.length; ui++) {
+          var pVal = sameUs[ui].price || 0;
+          sumP += pVal;
+          if (pVal > it.price) higherU++;
+        }
+        var uPct = Math.max(0.1, ((higherU + 1) / sameUs.length) * 100);
+        var avgP = sumP / sameUs.length;
+        rankPillTxt = '📊 ' + it.exch + ' ' + (it.isEtf ? 'ETF' : '주식') + ' 주가 상위 ' + (uPct < 10 ? uPct.toFixed(1) : Math.round(uPct)) + '% (동시장 평균 $' + avgP.toFixed(0) + ')';
+      }
+    }
+
     return '<div class="vas-detail-box" id="vas-detail-box">' +
       '<div class="vas-detail-top">' +
         '<div>' +
@@ -448,6 +480,7 @@
       '</div>' +
       '<div class="vas-easy-banner">' +
         '<span class="vas-easy-txt">✨ <strong>10초 쉬운 해석:</strong> ' + easySummary + '</span>' +
+        (rankPillTxt ? '<span class="vas-shares-pill" style="background:#eef4ff;border-color:#bfdbfe;color:#1d4ed8;">' + esc(rankPillTxt) + '</span>' : '') +
         (shares100Txt ? '<span class="vas-shares-pill">' + esc(shares100Txt) + '</span>' : '') +
       '</div>' +
       '<div class="vas-detail-grid">' +

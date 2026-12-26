@@ -1699,3 +1699,80 @@
 .vnm-pdist-btn.is-active .vnm-pdist-pct {
   color: #1b64da;
 }
+
+/* v16 같은 법정동 평균 대비 가격 위치 비교 카드 */
+.vnm-dong-rel {
+  background: #f8fafc;
+  border: 1px solid #eef2f6;
+  border-radius: 11px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+}
+
+.vnm-drel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 0.72rem;
+  color: #4e5968;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.vnm-drel-head b {
+  color: #191f28;
+  font-weight: 900;
+}
+
+.vnm-drel-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #eef4ff;
+  color: #1b64da;
+}
+
+.vnm-drel-badge.is-premium {
+  background: #fff1f2;
+  color: #e11d48;
+}
+
+.vnm-drel-badge.is-value {
+  background: #ecfdf5;
+  color: #0b7a4b;
+}
+
+.vnm-drel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.vnm-drel-grid > div {
+  background: #ffffff;
+  border: 1px solid #eef2f6;
+  border-radius: 8px;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.vnm-drel-grid span {
+  font-size: 0.66rem;
+  color: #6b7684;
+  font-weight: 700;
+}
+
+.vnm-drel-grid strong {
+  font-size: 0.76rem;
+  color: #191f28;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

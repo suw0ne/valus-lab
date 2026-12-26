@@ -711,6 +711,67 @@
     };
   }
 
+  function computeDongRelativeStats(targetApt, pool) {
+    if (!targetApt || !targetApt.dong) return null;
+    var dong = String(targetApt.dong).trim();
+    if (!dong) return null;
+    var targetPrice = Number((targetApt.latest_trade && targetApt.latest_trade.price_man) || 0);
+    if (targetPrice <= 0) return null;
+    var targetPerPy = getPerPyeongMan(targetApt);
+
+    var arr = Array.isArray(pool) ? pool : [];
+    var seen = Object.create(null);
+    var prices = [];
+    var ppSum = 0;
+    var ppCnt = 0;
+    var sumP = 0;
+
+    function addItem(raw) {
+      var a = (raw && typeof raw.apt === "object" && raw.apt) ? raw.apt : raw;
+      if (!a || !a.apt || String(a.dong || "").trim() !== dong) return;
+      var key = dong + "|" + String(a.apt).trim();
+      if (seen[key]) return;
+      var p = Number((a.latest_trade && a.latest_trade.price_man) || 0);
+      if (p <= 0) return;
+      seen[key] = true;
+      prices.push(p);
+      sumP += p;
+      var pp = getPerPyeongMan(a);
+      if (pp > 0) { ppSum += pp; ppCnt++; }
+    }
+
+    addItem(targetApt);
+    for (var i = 0; i < arr.length; i++) addItem(arr[i]);
+    if (prices.length < 2) return null;
+
+    var dongAvgMan = Math.round(sumP / prices.length);
+    var diffPct = dongAvgMan > 0 ? Math.round(((targetPrice - dongAvgMan) / dongAvgMan) * 1000) / 10 : 0;
+    var dongAvgPerPy = ppCnt > 0 ? Math.round(ppSum / ppCnt) : 0;
+    var perPyDiffPct = (dongAvgPerPy > 0 && targetPerPy > 0)
+      ? Math.round(((targetPerPy - dongAvgPerPy) / dongAvgPerPy) * 1000) / 10
+      : null;
+
+    var higherCnt = 0;
+    for (var j = 0; j < prices.length; j++) {
+      if (prices[j] > targetPrice) higherCnt++;
+    }
+    var rankInDong = higherCnt + 1;
+    var tone = diffPct >= 15 ? "premium" : diffPct <= -15 ? "value" : "mid";
+
+    return {
+      dong: dong,
+      dongCount: prices.length,
+      dongAvgMan: dongAvgMan,
+      priceMan: targetPrice,
+      diffPct: diffPct,
+      dongAvgPerPy: dongAvgPerPy,
+      perPyMan: targetPerPy,
+      perPyDiffPct: perPyDiffPct,
+      rankInDong: rankInDong,
+      tone: tone
+    };
+  }
+
   function summarizeByDong(list, dealMode, limit) {
     var cap = Math.max(1, Number(limit) || 5);
     var arr = Array.isArray(list) ? list : [];
@@ -1775,6 +1836,23 @@
           simPool.push({ apt: sd.apartments[si], dName: sd.full_name || dName || "" });
         }
       });
+      var dongRel = computeDongRelativeStats(apt, simPool);
+      var dongRelHtml = dongRel
+        ? '<div class="vnm-dong-rel" id="vnmDongRelCard">' +
+            '<div class="vnm-drel-head">' +
+              '<span>⚖️ ' + esc(dongRel.dong) + " " + dongRel.dongCount + "단지 중 <b>" + dongRel.rankInDong + "위</b></span>" +
+              '<strong class="vnm-drel-badge is-' + dongRel.tone + '">동네 평균 대비 ' + (dongRel.diffPct > 0 ? "+" : "") + dongRel.diffPct.toFixed(1) + "%</strong>" +
+            "</div>" +
+            '<div class="vnm-drel-grid">' +
+              '<div><span>' + esc(dongRel.dong) + " 평균 매매</span><strong>" + esc(fmtUk(dongRel.dongAvgMan)) + "</strong></div>" +
+              '<div><span>' + esc(dongRel.dong) + " 평균 평당가</span><strong>" +
+                (dongRel.dongAvgPerPy > 0 ? dongRel.dongAvgPerPy.toLocaleString("ko-KR") + "만" : "-") +
+                (dongRel.perPyDiffPct != null ? " (" + (dongRel.perPyDiffPct > 0 ? "+" : "") + dongRel.perPyDiffPct.toFixed(1) + "%)" : "") +
+              "</strong></div>" +
+            "</div>" +
+          "</div>"
+        : "";
+
       var similarList = findSimilarComplexes(apt, simPool, 3);
       var similarHtml = similarList.length
         ? '<div class="vnm-sim-wrap" id="vnmSimilarWrap">' +
@@ -1855,6 +1933,8 @@
         "</div>" +
 
         insightStripHtml +
+
+        dongRelHtml +
 
         '<a class="vnm-listing-link" href="./listings.html?apt=' + encodeURIComponent(apt.apt || "") + "&dong=" + encodeURIComponent(apt.dong || "") + "&region=" + encodeURIComponent(dName || "") + "&price=" + encodeURIComponent(String((lt && lt.price_man) || 0)) + '">🏠 이 단지 매물 올리기 · 실거래 대비 비교하기 →</a>' +
 
@@ -2576,7 +2656,8 @@
     buildComplexShareUrl: buildComplexShareUrl,
     parseComplexParam: parseComplexParam,
     computeTradeRangeStats: computeTradeRangeStats,
-    summarizePriceBands: summarizePriceBands
+    summarizePriceBands: summarizePriceBands,
+    computeDongRelativeStats: computeDongRelativeStats
   };
 
   if (typeof module !== "undefined" && module.exports) {
