@@ -1310,3 +1310,19 @@
   color: #1b64da;
   font-weight: 800;
 }
+
+/* v11 현재 화면 상위 20개 단지 CSV & 3줄 브리핑 헤더 바 */
+.vnm-vp-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.vnm-vp-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}

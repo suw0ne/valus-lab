@@ -985,7 +985,7 @@
       })
       .catch(function () {});
 
-    fetch('./stocks_all/meta.json')
+    fetch('./stocks_all/index.json')
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (sm) {
         var gt = Number(sm && sm.counts && sm.counts.grand_total);

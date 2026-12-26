@@ -964,6 +964,7 @@
             '<option value="name"' + (state.sort === 'name' ? ' selected' : '') + '>종목명 가나다순</option>' +
           '</select>' +
           '<div class="vas-match-pill" id="vas-match-pill">불러오는 중...</div>' +
+          '<button type="button" class="vas-btn-info" id="vas-top20-csv" title="현재 조건 상위 20종목 CSV 저장">📥 상위20 CSV</button>' +
           '<button type="button" class="vas-reset-btn" id="vas-reset-btn" hidden>↺ 초기화</button>' +
         '</div>' +
 
@@ -1085,6 +1086,37 @@
         state.sort = sortSel.value || 'cap';
         state.page = 1;
         renderTableOnly();
+      };
+    }
+    var top20CsvBtn = root.querySelector('#vas-top20-csv');
+    if (top20CsvBtn) {
+      top20CsvBtn.onclick = function () {
+        var rows = getFiltered().slice(0, 20);
+        if (!rows.length) return;
+        var lines = ['순위,코드,종목명,시장,현재가,등락률(%),시가총액(억),거래량'];
+        rows.forEach(function (r, idx) {
+          lines.push([
+            idx + 1,
+            r.code,
+            '"' + String(r.name || '').replace(/"/g, '""') + '"',
+            r.mkt,
+            r.price,
+            r.chgPct != null ? r.chgPct.toFixed(2) : '',
+            r.capEok || '',
+            r.vol || ''
+          ].join(','));
+        });
+        var dt = new Date();
+        var stamp = dt.getFullYear() + String(dt.getMonth() + 1).padStart(2, '0') + String(dt.getDate()).padStart(2, '0');
+        var blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'valus_filtered_stocks_' + stamp + '.csv';
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        top20CsvBtn.textContent = '✓ CSV 저장됨';
+        setTimeout(function () { if (top20CsvBtn) top20CsvBtn.textContent = '📥 상위20 CSV'; }, 1800);
       };
     }
     var rstBtn = root.querySelector('#vas-reset-btn');

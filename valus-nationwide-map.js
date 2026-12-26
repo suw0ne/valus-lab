@@ -559,6 +559,62 @@
     return out.join("\n");
   }
 
+  function buildViewportBriefText(list, regionLabel, dealMode) {
+    var arr = Array.isArray(list) ? list : [];
+    if (!arr.length) return "";
+    var stats = summarizeViewport(arr, dealMode);
+    var ppSum = 0, ppCnt = 0;
+    for (var i = 0; i < arr.length; i++) {
+      var pp = getPerPyeongMan(arr[i].apt || arr[i]);
+      if (pp > 0) { ppSum += pp; ppCnt++; }
+    }
+    var avgPp = ppCnt > 0 ? Math.round(ppSum / ppCnt) : 0;
+    var modeTxt = dealMode === "rent" ? "전세" : "매매";
+    var top3 = arr.slice(0, 3).map(function (it) {
+      var a = it.apt || it;
+      var p = dealMode === "rent"
+        ? Number((a.latest_jeonse && a.latest_jeonse.deposit_man) || (a.latest_rent && a.latest_rent.deposit_man) || 0)
+        : Number((a.latest_trade && a.latest_trade.price_man) || 0);
+      return (a.apt || "") + "(" + fmtUk(p) + ")";
+    }).join(", ");
+    return [
+      "[" + (regionLabel || "이 동네") + " 실거래 화면 요약 · " + arr.length.toLocaleString("ko-KR") + "개 단지 (" + modeTxt + ")]",
+      "· 화면 평균 " + fmtUk(stats.avgMan) + (avgPp > 0 ? " (평균 평당 " + avgPp.toLocaleString("ko-KR") + "만)" : "") +
+        " · 신고가 " + stats.highCount + "곳 / -15%↓ " + stats.dropCount + "곳",
+      "· 상위 3단지: " + top3 + " · 국토부 실거래 참고용"
+    ].join("\n");
+  }
+
+  function buildViewportCsv(list, limit, dealMode) {
+    var cap = Math.max(1, Number(limit) || 20);
+    var arr = (Array.isArray(list) ? list : []).slice(0, cap);
+    var out = ["\uFEFF순위,단지명,시군구,법정동,준공연도,최근실거래가(만원),표시가격,평당가(만원),전세가율(%),고점대비(%),매매거래건수"];
+    for (var i = 0; i < arr.length; i++) {
+      var it = arr[i];
+      var a = it.apt || it;
+      var p = dealMode === "rent"
+        ? Number((a.latest_jeonse && a.latest_jeonse.deposit_man) || (a.latest_rent && a.latest_rent.deposit_man) || 0)
+        : Number((a.latest_trade && a.latest_trade.price_man) || 0);
+      var pp = getPerPyeongMan(a);
+      var jr = getJeonseRatioPct(a);
+      var drop = getDropFromPeakPct(a);
+      out.push([
+        String(i + 1),
+        csvCell(a.apt || ""),
+        csvCell(it.dName || ""),
+        csvCell(a.dong || ""),
+        a.build_year ? String(a.build_year) : "",
+        p > 0 ? String(Math.round(p)) : "",
+        csvCell(p > 0 ? fmtUk(p) : "-"),
+        pp > 0 ? String(pp) : "",
+        jr != null ? String(jr) : "",
+        drop > 0 ? "-" + String(drop) : "0",
+        String(Number(a.trade_count || 0))
+      ].join(","));
+    }
+    return out.join("\n");
+  }
+
   function downloadCsvLocal(filename, csvText) {
     try {
       var blob = new Blob([csvText], { type: "text/csv;charset=utf-8;" });
@@ -1221,15 +1277,48 @@
           "</div>"
         : "";
 
+      var vpActionsHtml = list.length > 0
+        ? '<div class="vnm-vp-actions">' +
+            '<button type="button" class="vnm-watch-tb-btn" id="vnmVpBriefBtn">📋 3줄 요약</button>' +
+            '<button type="button" class="vnm-watch-tb-btn is-csv" id="vnmVpCsvBtn">📥 상위20 CSV</button>' +
+          "</div>"
+        : "";
+
       drawerBody.innerHTML =
         '<div class="vnm-list-head">' +
-          '<strong>' + esc(state.viewportRegionLabel || "이 동네 실거래 단지") + " (" + list.length.toLocaleString("ko-KR") + "개)</strong>" +
+          '<div class="vnm-vp-head-row">' +
+            '<strong>' + esc(state.viewportRegionLabel || "이 동네 실거래 단지") + " (" + list.length.toLocaleString("ko-KR") + "개)</strong>" +
+            vpActionsHtml +
+          "</div>" +
+          (list.length > 0 ? '<div class="vnm-watch-toast" id="vnmVpToast"></div>' : "") +
           summaryBarHtml +
           '<div class="vnm-sort-row">' + sortBtns + "</div>" +
         "</div>" +
         (rows
           ? '<div class="vnm-list-wrap">' + rows + "</div>"
           : '<div class="vnm-drawer-placeholder"><strong>표시할 단지가 없습니다</strong><p>지도를 확대하거나 필터·관심 단지를 확인해 보세요.</p></div>');
+
+      var vpToast = drawerBody.querySelector("#vnmVpToast");
+      var vpBriefBtn = drawerBody.querySelector("#vnmVpBriefBtn");
+      if (vpBriefBtn) {
+        vpBriefBtn.addEventListener("click", function () {
+          var txt = buildViewportBriefText(list, state.viewportRegionLabel, state.dealMode);
+          if (!txt) return;
+          copyTextSafe(txt).then(function () {
+            if (vpToast) vpToast.textContent = "✓ 현재 화면 3줄 브리핑을 복사했습니다.";
+          });
+        });
+      }
+      var vpCsvBtn = drawerBody.querySelector("#vnmVpCsvBtn");
+      if (vpCsvBtn) {
+        vpCsvBtn.addEventListener("click", function () {
+          var csv = buildViewportCsv(list, 20, state.dealMode);
+          var d = new Date();
+          var ymd = String(d.getFullYear()) + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+          var ok = downloadCsvLocal("valus_viewport_apts_" + ymd + ".csv", csv);
+          if (vpToast) vpToast.textContent = ok ? "✓ 현재 화면 상위 " + Math.min(20, list.length) + "개 단지 CSV를 저장했습니다." : "CSV 저장에 실패했습니다.";
+        });
+      }
 
       var sumHighBtn = drawerBody.querySelector("#vnmSumHighBtn");
       if (sumHighBtn && highOnlyBtn) {
@@ -2102,7 +2191,9 @@
     buildWatchlistCsv: buildWatchlistCsv,
     getPerPyeongMan: getPerPyeongMan,
     matchBuildAgeBand: matchBuildAgeBand,
-    countActiveFilters: countActiveFilters
+    countActiveFilters: countActiveFilters,
+    buildViewportBriefText: buildViewportBriefText,
+    buildViewportCsv: buildViewportCsv
   };
 
   if (typeof module !== "undefined" && module.exports) {
