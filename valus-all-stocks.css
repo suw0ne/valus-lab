@@ -787,3 +787,20 @@
   margin-left: auto;
 }
 .vas-recent-clr:hover { color: #333d4b; text-decoration: underline; }
+
+/* VALUS LAB v177.0 — ↺ 필터 1클릭 초기화 (부동산·주식·코인 3대 자산 100% 대칭) */
+.vas-reset-btn {
+  appearance: none;
+  border: 1px solid #fecdd3;
+  background: #fff1f2;
+  color: #be123c;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 7px 11px;
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.vas-reset-btn:hover { background: #ffe4e6; border-color: #fda4af; }

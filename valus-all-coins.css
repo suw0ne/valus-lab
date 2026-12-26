@@ -1126,3 +1126,105 @@ button.vacn-pulse-card:hover {
   color: #333d4b;
   text-decoration: underline;
 }
+
+/* v7 실시간 김프·역프 TOP 3 스캐너 · 시황 3줄 복사 · 필터 1클릭 초기화 */
+.vacn-brief-btn {
+  border: 1px solid #d5dbe2;
+  background: #ffffff;
+  color: #333d4b;
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+.vacn-brief-btn:hover {
+  border-color: #1b64da;
+  color: #1b64da;
+  background: #eef4ff;
+}
+
+.vacn-kscan-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e5e8eb;
+}
+
+.vacn-kscan-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.vacn-kscan-lbl {
+  font-size: 0.71rem;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.vacn-kscan-lbl.is-hi { color: #e11d48; }
+.vacn-kscan-lbl.is-lo { color: #0b7a4b; }
+
+.vacn-kscan-chips {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.vacn-kscan-chip {
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #191f28;
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-size: 0.71rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+.vacn-kscan-chip.is-hi strong { color: #e11d48; margin-left: 2px; }
+.vacn-kscan-chip.is-lo strong { color: #0b7a4b; margin-left: 2px; }
+
+.vacn-kscan-chip:hover {
+  border-color: #1b64da;
+  background: #eef4ff;
+}
+
+.vacn-reset-chip {
+  border: 1px solid #fecdd3;
+  background: #fff1f2;
+  color: #be123c;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+.vacn-reset-chip:hover {
+  background: #e11d48;
+  color: #ffffff;
+  border-color: #e11d48;
+}
+
+@media (max-width: 780px) {
+  .vacn-kscan-bar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

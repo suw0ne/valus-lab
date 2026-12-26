@@ -544,6 +544,16 @@
     var slice = filtered.slice(start, start + state.pageSize);
 
     if (matchEl) matchEl.textContent = '검색 결과 ' + total.toLocaleString('ko-KR') + '종목';
+    var resetBtn = root.querySelector('#vas-reset-btn');
+    if (resetBtn) {
+      var actCnt = (state.theme !== 'all' ? 1 : 0) + (state.preset !== 'none' ? 1 : 0) + (state.query.trim() ? 1 : 0) + (state.sort !== 'cap' ? 1 : 0);
+      if (actCnt > 0) {
+        resetBtn.hidden = false;
+        resetBtn.textContent = '↺ 초기화 (' + actCnt + ')';
+      } else {
+        resetBtn.hidden = true;
+      }
+    }
     if (pgInfo) pgInfo.textContent = state.page + ' / ' + totalPages.toLocaleString('ko-KR') + ' 페이지 (총 ' + total.toLocaleString('ko-KR') + '건)';
     if (prevBtn) prevBtn.disabled = state.page <= 1;
     if (nextBtn) nextBtn.disabled = state.page >= totalPages;
@@ -954,6 +964,7 @@
             '<option value="name"' + (state.sort === 'name' ? ' selected' : '') + '>종목명 가나다순</option>' +
           '</select>' +
           '<div class="vas-match-pill" id="vas-match-pill">불러오는 중...</div>' +
+          '<button type="button" class="vas-reset-btn" id="vas-reset-btn" hidden>↺ 초기화</button>' +
         '</div>' +
 
         '<div class="vas-recent-bar" id="vas-recent-bar" hidden></div>' +
@@ -1073,6 +1084,28 @@
       sortSel.onchange = function () {
         state.sort = sortSel.value || 'cap';
         state.page = 1;
+        renderTableOnly();
+      };
+    }
+    var rstBtn = root.querySelector('#vas-reset-btn');
+    if (rstBtn) {
+      rstBtn.onclick = function () {
+        state.theme = 'all';
+        state.preset = 'none';
+        state.query = '';
+        state.sort = 'cap';
+        state.page = 1;
+        if (inp) inp.value = '';
+        if (clr) clr.style.display = 'none';
+        if (sortSel) sortSel.value = 'cap';
+        root.querySelectorAll('[data-vas-theme]').forEach(function (x) {
+          x.classList.toggle('is-on', x.dataset.vasTheme === 'all');
+        });
+        root.querySelectorAll('[data-vas-preset]').forEach(function (x) {
+          var on = x.dataset.vasPreset === 'none';
+          x.classList.toggle('is-on', on);
+          x.setAttribute('aria-checked', on ? 'true' : 'false');
+        });
         renderTableOnly();
       };
     }

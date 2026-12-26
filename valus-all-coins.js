@@ -148,6 +148,57 @@
     }
   }
 
+  function computeKimpScanner(items, limit, minVolEok) {
+    var cap = Math.max(1, Number(limit) || 3);
+    var minV = minVolEok == null ? 5 : Number(minVolEok);
+    var pool = (items || []).filter(function (x) {
+      return x && x.kp != null && !isNaN(Number(x.kp)) && Number(x.vk || 0) >= minV;
+    });
+    if (!pool.length) {
+      pool = (items || []).filter(function (x) { return x && x.kp != null && !isNaN(Number(x.kp)); });
+    }
+    var byHi = pool.slice().sort(function (a, b) { return Number(b.kp) - Number(a.kp); }).slice(0, cap);
+    var byLo = pool.slice().sort(function (a, b) { return Number(a.kp) - Number(b.kp); }).slice(0, cap);
+    return { topHigh: byHi, topLow: byLo };
+  }
+
+  function countActiveCoinFilters(st) {
+    if (!st) return 0;
+    var n = 0;
+    if (st.tab && st.tab !== "all") n++;
+    if (st.theme && st.theme !== "all") n++;
+    if (st.onlySwing) n++;
+    if (st.onlyKimpAlert) n++;
+    if (st.onlyHighVol) n++;
+    if (String(st.query || "").trim().length > 0) n++;
+    if (st.sort && st.sort !== "vol") n++;
+    return n;
+  }
+
+  function buildMarketPulseBrief(items, fxKrw) {
+    var list = Array.isArray(items) ? items : [];
+    var btc = list.find(function (x) { return x && x.s === "BTC"; });
+    var up = 0, down = 0;
+    for (var i = 0; i < list.length; i++) {
+      if (Number(list[i].ch || 0) > 0) up++;
+      else if (Number(list[i].ch || 0) < 0) down++;
+    }
+    var scan = computeKimpScanner(list, 1, 5);
+    var hi = scan.topHigh[0];
+    var lo = scan.topLow[0];
+    var btcLine = btc
+      ? "· BTC " + fmtKrw(btc.pk) + " (" + (btc.ch > 0 ? "+" : "") + Number(btc.ch || 0).toFixed(2) + "%, 김프 " + (btc.kp == null ? "-" : (btc.kp > 0 ? "+" : "") + Number(btc.kp).toFixed(2) + "%") + ")"
+      : "· 전체 " + list.length + "종 실시간 집계";
+    var kimpLine = "· 김프 1위: " + (hi ? hi.s + " " + (hi.kp > 0 ? "+" : "") + Number(hi.kp).toFixed(2) + "%" : "-") +
+      " / 저김프: " + (lo ? lo.s + " " + (lo.kp > 0 ? "+" : "") + Number(lo.kp).toFixed(2) + "%" : "-") +
+      " (환율 " + Math.round(Number(fxKrw) || 1430).toLocaleString("ko-KR") + "원)";
+    return [
+      "[코인 전 종목 실시간 시황 · ▲" + up + " / ▼" + down + "]",
+      btcLine,
+      kimpLine + " · 단순 시세 참고용"
+    ].join("\n");
+  }
+
   function computeThemeHeatmap(items) {
     var keys = THEMES.filter(function (t) { return t.key !== "all"; });
     return keys.map(function (th) {
@@ -739,12 +790,14 @@
         return '<button type="button" class="vacn-tab' + (state.tab === t[0] ? " is-active" : "") + '" data-tab="' + t[0] + '">' + t[1] + "</button>";
       }).join("");
 
+      var activeFilterCnt = countActiveCoinFilters(state);
       var themesHtml = THEMES.map(function (th) {
         return '<button type="button" class="vacn-chip' + (state.theme === th.key ? " is-active" : "") + '" data-theme="' + th.key + '">' + th.label + "</button>";
       }).join("") +
         '<button type="button" class="vacn-chip vacn-chip-vol' + (state.onlyHighVol ? " is-active" : "") + '" id="vacnOnlyHighVol">💧 거래대금 100억+</button>' +
         '<button type="button" class="vacn-chip vacn-chip-alert' + (state.onlySwing ? " is-active" : "") + '" id="vacnOnlySwing">⚡ ±5% 급변동</button>' +
-        '<button type="button" class="vacn-chip vacn-chip-alert' + (state.onlyKimpAlert ? " is-active" : "") + '" id="vacnOnlyKimpAlert">🔥 김프 +3%↑/역프</button>';
+        '<button type="button" class="vacn-chip vacn-chip-alert' + (state.onlyKimpAlert ? " is-active" : "") + '" id="vacnOnlyKimpAlert">🔥 김프 +3%↑/역프</button>' +
+        (activeFilterCnt > 0 ? '<button type="button" class="vacn-reset-chip" id="vacnResetFiltersBtn">↺ 초기화 (' + activeFilterCnt + ")</button>" : "");
 
       var rowsHtml = pageRows.map(function (it, idx) {
         var rank = start + idx + 1;
@@ -960,6 +1013,28 @@
           "</div>"
         : "";
 
+      var kimpScan = computeKimpScanner(state.items, 3, 5);
+      var kimpScannerHtml = (kimpScan.topHigh.length || kimpScan.topLow.length)
+        ? '<div class="vacn-kscan-bar" id="vacnKimpScanner" aria-label="실시간 김프·역프 TOP 3 스캐너">' +
+            '<div class="vacn-kscan-group">' +
+              '<span class="vacn-kscan-lbl is-hi">🔥 김프 TOP 3</span>' +
+              '<div class="vacn-kscan-chips">' +
+                kimpScan.topHigh.map(function (x) {
+                  return '<button type="button" class="vacn-kscan-chip is-hi" data-jump-coin="' + esc(x.s) + '">' + esc(x.s) + ' <strong>' + (x.kp > 0 ? "+" : "") + Number(x.kp).toFixed(2) + "%</strong></button>";
+                }).join("") +
+              "</div>" +
+            "</div>" +
+            '<div class="vacn-kscan-group">' +
+              '<span class="vacn-kscan-lbl is-lo">❄️ 역프·저김프 TOP 3</span>' +
+              '<div class="vacn-kscan-chips">' +
+                kimpScan.topLow.map(function (x) {
+                  return '<button type="button" class="vacn-kscan-chip is-lo" data-jump-coin="' + esc(x.s) + '">' + esc(x.s) + ' <strong>' + (x.kp > 0 ? "+" : "") + Number(x.kp).toFixed(2) + "%</strong></button>";
+                }).join("") +
+              "</div>" +
+            "</div>" +
+          "</div>"
+        : "";
+
       var watchBarHtml = "";
       var watchSummary = state.tab === "watch" ? summarizeWatchlist(state.items, watch) : null;
       if (state.tab === "watch") {
@@ -1007,6 +1082,7 @@
               '<div class="vacn-status" id="vacnLiveStatus"><span class="vacn-live-dot' + (state.autoLive ? " is-on" : "") + '"></span> ' + esc(state.liveStatus) + "</div>" +
             "</div>" +
             '<div class="vacn-h-actions">' +
+              '<button type="button" class="vacn-brief-btn" id="vacnPulseCopyBtn">📋 시황 3줄</button>' +
               '<button type="button" class="vacn-auto-btn' + (state.autoLive ? " is-on" : "") + '" id="vacnAutoBtn">' + (state.autoLive ? "LIVE 30초 ON" : "자동갱신 OFF") + "</button>" +
               '<button type="button" class="vacn-refresh-btn" id="vacnRefreshBtn">지금 갱신 ↻</button>' +
             "</div>" +
@@ -1015,6 +1091,8 @@
           pulseHtml +
 
           heatmapHtml +
+
+          kimpScannerHtml +
 
           '<div class="vacn-tabs">' + tabsHtml + "</div>" +
 
@@ -1065,6 +1143,34 @@
     function bindEvents() {
       var refBtn = root.querySelector("#vacnRefreshBtn");
       if (refBtn) refBtn.addEventListener("click", refreshLivePrices);
+
+      var pulseCopyBtn = root.querySelector("#vacnPulseCopyBtn");
+      if (pulseCopyBtn) {
+        pulseCopyBtn.addEventListener("click", function () {
+          copyTextSafe(buildMarketPulseBrief(state.items, state.fxKrw)).then(function (ok) {
+            pulseCopyBtn.textContent = ok ? "✓ 시황 복사됨" : "복사 실패";
+            setTimeout(function () {
+              var b = root.querySelector("#vacnPulseCopyBtn");
+              if (b) b.textContent = "📋 시황 3줄";
+            }, 1800);
+          });
+        });
+      }
+
+      var resetFiltersBtn = root.querySelector("#vacnResetFiltersBtn");
+      if (resetFiltersBtn) {
+        resetFiltersBtn.addEventListener("click", function () {
+          state.tab = "all";
+          state.theme = "all";
+          state.onlySwing = false;
+          state.onlyKimpAlert = false;
+          state.onlyHighVol = false;
+          state.query = "";
+          state.sort = "vol";
+          state.page = 1;
+          render();
+        });
+      }
 
       var autoBtn = root.querySelector("#vacnAutoBtn");
       if (autoBtn) {
@@ -1354,6 +1460,9 @@
     buildCompareShareUrl: buildCompareShareUrl,
     parseCompareParam: parseCompareParam,
     computeThemeHeatmap: computeThemeHeatmap,
+    computeKimpScanner: computeKimpScanner,
+    countActiveCoinFilters: countActiveCoinFilters,
+    buildMarketPulseBrief: buildMarketPulseBrief,
     evaluateKimpGauge: evaluateKimpGauge,
     calcPeriodReturnPct: calcPeriodReturnPct,
     calcPeriodPosition: calcPeriodPosition,
