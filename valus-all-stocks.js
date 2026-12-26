@@ -755,6 +755,40 @@
       }
     }
 
+    var moverEl = root.querySelector('#vas-mover-strip');
+    if (moverEl) {
+      var mvPool = ((state.tab.indexOf('us_') === 0) ? (state.usRows || []) : (state.krRows || [])).filter(function (x) {
+        return x && x.chgPct != null && isFinite(x.chgPct) && Math.abs(x.chgPct) > 0 && Math.abs(x.chgPct) <= 35;
+      });
+      if (mvPool.length >= 3) {
+        var gainers = mvPool.slice().sort(function (a, b) { return b.chgPct - a.chgPct; }).slice(0, 3);
+        var losers = mvPool.slice().sort(function (a, b) { return a.chgPct - b.chgPct; }).slice(0, 3);
+        moverEl.hidden = false;
+        moverEl.innerHTML =
+          '<div class="vas-mv-group">' +
+            '<span class="vas-mv-lbl is-up">🚀 급등 TOP 3</span>' +
+            gainers.map(function (it) {
+              return '<button type="button" class="vas-mv-chip is-up" data-vas-mv="' + esc(it.code) + '">' + esc(it.name.slice(0, 9)) + ' <strong>+' + it.chgPct.toFixed(1) + '%</strong></button>';
+            }).join('') +
+          '</div>' +
+          '<div class="vas-mv-group">' +
+            '<span class="vas-mv-lbl is-dn">🌊 급락 TOP 3</span>' +
+            losers.map(function (it) {
+              return '<button type="button" class="vas-mv-chip is-dn" data-vas-mv="' + esc(it.code) + '">' + esc(it.name.slice(0, 9)) + ' <strong>' + it.chgPct.toFixed(1) + '%</strong></button>';
+            }).join('') +
+          '</div>';
+        moverEl.querySelectorAll('[data-vas-mv]').forEach(function (mb) {
+          mb.onclick = function () {
+            focusStock(mb.getAttribute('data-vas-mv'));
+            var db = root.querySelector('#vas-detail-box');
+            if (db) db.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          };
+        });
+      } else {
+        moverEl.hidden = true;
+      }
+    }
+
     var recentEl = root.querySelector('#vas-recent-bar');
     if (recentEl) {
       var recList = readRecentStocks();
@@ -1008,6 +1042,7 @@
         '<div class="vas-pulse-grid" id="vas-pulse-bar" aria-label="전종목 시장 요약"></div>' +
         '<div class="vas-hm-strip" id="vas-theme-heatmap" aria-label="5대 주식 테마 실시간 등락 히트맵"></div>' +
         '<div class="vas-vl-bar" id="vas-vol-leader" hidden aria-label="실시간 거래량 TOP 5 리더보드"></div>' +
+        '<div class="vas-mv-strip" id="vas-mover-strip" hidden aria-label="오늘 급등·급락 TOP 3 스캐너"></div>' +
 
         '<div class="vas-toolbar">' +
           '<div class="vas-tabs" role="tablist">' +

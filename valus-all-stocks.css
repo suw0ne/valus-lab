@@ -884,3 +884,52 @@
 }
 .vas-vl-chip strong.is-up { color: #e11d48; font-weight: 900; }
 .vas-vl-chip strong.is-dn { color: #2563eb; font-weight: 900; }
+
+/* VALUS LAB v188.0 — 🚀 급등 TOP 3 · 🌊 급락 TOP 3 변동성 스캐너 스트립 (코인 v11 대칭) */
+.vas-mv-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 8px 11px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e5e8eb;
+}
+.vas-mv-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.vas-mv-lbl {
+  font-size: 0.71rem;
+  font-weight: 900;
+  white-space: nowrap;
+  margin-right: 2px;
+}
+.vas-mv-lbl.is-up { color: #be123c; }
+.vas-mv-lbl.is-dn { color: #1d4ed8; }
+.vas-mv-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid #e5e8eb;
+  background: #f8fafc;
+  color: #191f28;
+  font-family: inherit;
+  font-size: 0.71rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.vas-mv-chip.is-up { background: #fff1f2; border-color: #fecdd3; }
+.vas-mv-chip.is-up strong { color: #e11d48; font-weight: 900; }
+.vas-mv-chip.is-dn { background: #eff6ff; border-color: #bfdbfe; }
+.vas-mv-chip.is-dn strong { color: #2563eb; font-weight: 900; }
+.vas-mv-chip:hover { filter: brightness(0.96); }
