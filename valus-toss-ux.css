@@ -1434,3 +1434,32 @@ footer#slide-ecosystem .footer-meta {
     padding: 0 8px;
   }
 }
+
+/* VALUS LAB v173.0 — 홈 인기 아파트 수도권 / 지방광역시 / 전국 급락 3탭 전환 */
+.vtoss-apt-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: -4px 0 8px;
+  flex-wrap: wrap;
+}
+.vtoss-apt-tab {
+  appearance: none;
+  border: 1px solid #e5e8eb;
+  background: #f8fafc;
+  color: #4e5968;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+.vtoss-apt-tab:hover { border-color: #cbd5e1; color: #191f28; }
+.vtoss-apt-tab.is-on {
+  background: #191f28;
+  border-color: #191f28;
+  color: #ffffff;
+}

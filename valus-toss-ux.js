@@ -26,9 +26,12 @@
     live: null,
     quotes: null,
     topApts: TOP_APTS_PREVIEW.slice(),
+    regionalApts: [],
+    dropApts: [],
+    aptTab: 'capital',    // 'capital' | 'regional' | 'drop'
     aptCount: 501,
     stockCount: 16537,
-    coinCount: 701,
+    coinCount: 700,
     briefings: [],
     wizStep: 1,
     wizIncome: 9000,
@@ -523,21 +526,34 @@
             '<h2 class="vtoss-panel-title">인기 아파트 실거래' + (savedComplexCnt > 0 ? (' <a class="vtoss-saved-badge" href="./watchlist-briefing.html">★ 관심 ' + savedComplexCnt + '</a>') : '') + '</h2>' +
             '<button type="button" class="vtoss-more-btn" id="vtoss-scroll-heromap-top">전국 지도 보기 ↑</button>' +
           '</div>' +
+          '<div class="vtoss-apt-tabs" role="tablist" aria-label="지역 및 실거래 구분">' +
+            '<button type="button" class="vtoss-apt-tab' + (state.aptTab === 'capital' ? ' is-on' : '') + '" data-vt-atab="capital">수도권 대표</button>' +
+            '<button type="button" class="vtoss-apt-tab' + (state.aptTab === 'regional' ? ' is-on' : '') + '" data-vt-atab="regional">지방광역시 TOP 5</button>' +
+            '<button type="button" class="vtoss-apt-tab' + (state.aptTab === 'drop' ? ' is-on' : '') + '" data-vt-atab="drop">📉 전국 급락 TOP 5</button>' +
+          '</div>' +
           '<div class="vtoss-rows">' +
-            state.topApts.map(function (ap, idx) {
-              return (
-                '<button type="button" class="vtoss-row" data-apt-id="' + esc(ap.id) + '" data-apt-name="' + esc(ap.name) + '" data-apt-dong="' + esc(ap.dong || '') + '">' +
-                  '<span class="vtoss-row-left">' +
-                    '<span class="vtoss-rank">' + (idx + 1) + '</span>' +
-                    '<span style="min-width:0;"><span class="vtoss-name">' + esc(ap.name) + '</span><span class="vtoss-sub">' + esc(ap.loc) + '</span></span>' +
-                  '</span>' +
-                  '<span class="vtoss-right">' +
-                    '<span class="vtoss-price">' + esc(ap.price) + '</span>' +
-                    '<span class="vtoss-chg">' + esc(ap.chg) + '</span>' +
-                  '</span>' +
-                '</button>'
-              );
-            }).join('') +
+            (function () {
+              var activeApts = state.aptTab === 'regional'
+                ? (state.regionalApts.length ? state.regionalApts : state.topApts)
+                : (state.aptTab === 'drop'
+                  ? (state.dropApts.length ? state.dropApts : state.topApts)
+                  : state.topApts);
+              return activeApts.map(function (ap, idx) {
+                var isBlue = ap.chg && ap.chg.indexOf('-') === 0;
+                return (
+                  '<button type="button" class="vtoss-row" data-apt-id="' + esc(ap.id || '') + '" data-apt-lawd="' + esc(ap.lawd || '') + '" data-apt-name="' + esc(ap.name) + '" data-apt-dong="' + esc(ap.dong || '') + '">' +
+                    '<span class="vtoss-row-left">' +
+                      '<span class="vtoss-rank">' + (idx + 1) + '</span>' +
+                      '<span style="min-width:0;"><span class="vtoss-name">' + esc(ap.name) + '</span><span class="vtoss-sub">' + esc(ap.loc) + '</span></span>' +
+                    '</span>' +
+                    '<span class="vtoss-right">' +
+                      '<span class="vtoss-price">' + esc(ap.price) + '</span>' +
+                      '<span class="vtoss-chg' + (isBlue ? ' blue' : '') + '">' + esc(ap.chg) + '</span>' +
+                    '</span>' +
+                  '</button>'
+                );
+              }).join('');
+            })() +
           '</div>' +
           '<div class="vtoss-calm-foot">' +
             '<button type="button" class="vtoss-calm-btn is-accent" id="vtoss-scroll-heromap">전국 실거래 지도 ↑</button>' +
@@ -814,13 +830,30 @@
       }
     });
 
+    host.querySelectorAll('[data-vt-atab]').forEach(function (btn) {
+      btn.onclick = function () {
+        state.aptTab = btn.getAttribute('data-vt-atab') || 'capital';
+        renderFeed(host);
+      };
+    });
+
     host.querySelectorAll('[data-apt-id]').forEach(function (btn) {
       btn.onclick = function () {
+        var lw = btn.dataset.aptLawd || '';
         var nm = btn.dataset.aptName || '';
         var dg = btn.dataset.aptDong || '';
-        if (nm && window.ValusNationwideMap && typeof window.ValusNationwideMap.focusByName === 'function') {
+        if (lw && nm && window.ValusNationwideMap && typeof window.ValusNationwideMap.focusComplex === 'function') {
+          window.ValusNationwideMap.focusComplex(lw, nm, dg);
+          var mEl = document.getElementById('valus-nationwide-map-mount');
+          if (mEl) mEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (nm && window.ValusNationwideMap && typeof window.ValusNationwideMap.focusByName === 'function') {
           window.ValusNationwideMap.focusByName(nm, dg).then(function (ok) {
-            if (!ok) jumpToAptOnMap(btn.dataset.aptId);
+            if (ok) {
+              var mEl2 = document.getElementById('valus-nationwide-map-mount');
+              if (mEl2) mEl2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+              jumpToAptOnMap(btn.dataset.aptId);
+            }
           });
         } else {
           jumpToAptOnMap(btn.dataset.aptId);
@@ -971,6 +1004,66 @@
           state.coinCount = ct;
           renderFeed(host);
         }
+      })
+      .catch(function () {});
+
+    fetch('./real_trades_kr/nationwide_rankings.json')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (rk) {
+        if (!rk || !rk.rankings) return;
+        var fmtUk = function (man) {
+          var n = Number(man || 0);
+          return n >= 10000 ? ((n / 10000).toFixed(1).replace(/\.0$/, '') + '억') : (Math.round(n).toLocaleString('ko-KR') + '만');
+        };
+        var metroCodes = { '26': 1, '27': 1, '29': 1, '30': 1, '31': 1, '36': 1 };
+        var pool = (rk.rankings.newhigh || []).concat(rk.rankings.volume || []);
+        var seenSido = Object.create(null);
+        var regPick = [];
+        pool.forEach(function (x) {
+          var sc = String(x.lawd_cd || '').slice(0, 2);
+          if (!metroCodes[sc] || seenSido[sc] || !(Number(x.latest_price_man) > 0)) return;
+          seenSido[sc] = 1;
+          regPick.push({
+            id: '',
+            lawd: String(x.lawd_cd || ''),
+            name: x.apt || '',
+            dong: x.dong || '',
+            loc: [x.sido_name ? x.sido_name.replace(/(광역시|특별자치시)$/, '') : '', x.sigungu_name, x.dong].filter(Boolean).join(' '),
+            price: fmtUk(x.latest_price_man),
+            chg: x.trade_count ? ('1년 ' + x.trade_count + '건') : '실거래'
+          });
+        });
+        if (regPick.length < 5) {
+          pool.forEach(function (x) {
+            var sc = String(x.lawd_cd || '').slice(0, 2);
+            if (sc === '11' || sc === '41' || sc === '28' || seenSido[sc] || !(Number(x.latest_price_man) > 0)) return;
+            if (regPick.length >= 5) return;
+            seenSido[sc] = 1;
+            regPick.push({
+              id: '',
+              lawd: String(x.lawd_cd || ''),
+              name: x.apt || '',
+              dong: x.dong || '',
+              loc: [x.sigungu_name, x.dong].filter(Boolean).join(' '),
+              price: fmtUk(x.latest_price_man),
+              chg: x.trade_count ? ('1년 ' + x.trade_count + '건') : '실거래'
+            });
+          });
+        }
+        state.regionalApts = regPick.slice(0, 5);
+        state.dropApts = (rk.rankings.drop || []).slice(0, 5).map(function (x) {
+          var dp = Number(x.same_area_drop_pct || 0);
+          return {
+            id: '',
+            lawd: String(x.lawd_cd || ''),
+            name: x.apt || '',
+            dong: x.dong || '',
+            loc: [x.sigungu_name, x.dong].filter(Boolean).join(' ') + (x.same_area_peak_man ? (' · 최고 ' + fmtUk(x.same_area_peak_man)) : ''),
+            price: fmtUk(x.latest_price_man),
+            chg: dp ? (dp.toFixed(1) + '%') : '급락'
+          };
+        });
+        renderFeed(host);
       })
       .catch(function () {});
 
