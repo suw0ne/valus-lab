@@ -496,6 +496,32 @@
         '</div>';
     }
 
+    var peerHtml = '';
+    var peerPool = it.isUs
+      ? (state.usRows || []).filter(function (x) { return x && x.code !== it.code && (!!x.isEtf === !!it.isEtf) && x.exch === it.exch && (x.price || 0) > 0; })
+      : (state.krRows || []).filter(function (x) { return x && x.code !== it.code && x.mkt === it.mkt && (x.capEok || 0) > 0; });
+    if (peerPool.length >= 2) {
+      var targetMetric = it.isUs ? (it.price || 0) : (it.capEok || 0);
+      var peers = peerPool.slice().sort(function (a, b) {
+        var am = it.isUs ? (a.price || 0) : (a.capEok || 0);
+        var bm = it.isUs ? (b.price || 0) : (b.capEok || 0);
+        return Math.abs(am - targetMetric) - Math.abs(bm - targetMetric);
+      }).slice(0, 3);
+      peerHtml =
+        '<div class="vas-peer-strip" id="vas-peer-strip" aria-label="비슷한 규모 동시장 종목 바로 비교">' +
+          '<span class="vas-ex-lbl">⚡ 비슷한 규모 동시장 종목 바로 비교</span>' +
+          '<div class="vas-peer-chips">' +
+            peers.map(function (p) {
+              var pMeta = it.isUs ? ('$' + Number(p.price).toFixed(1)) : fmtCapEok(p.capEok);
+              return '<span class="vas-peer-item">' +
+                '<button type="button" class="vas-peer-go" data-vas-peer-go="' + esc(p.code) + '">' + esc(p.name.slice(0, 12)) + ' <small>' + esc(pMeta) + '</small></button>' +
+                '<button type="button" class="vas-peer-cmp" data-vas-peer-cmp="' + esc(p.code) + '" title="현재 종목과 1:1 바로 비교">⚖️ 비교</button>' +
+              '</span>';
+            }).join('') +
+          '</div>' +
+        '</div>';
+    }
+
     return '<div class="vas-detail-box" id="vas-detail-box">' +
       '<div class="vas-detail-top">' +
         '<div>' +
@@ -524,6 +550,7 @@
         '<div class="vas-detail-kpi"><span>' + (it.isUs ? '통화' : '연간 매출 / 영업이익') + '</span><strong>' + esc(it.isUs ? 'USD ($)' : (it.salesEok > 0 ? (fmtCapEok(it.salesEok) + ' / ' + fmtCapEok(it.opEok)) : 'ETF·금융')) + '</strong></div>' +
       '</div>' +
       extraInsightHtml +
+      peerHtml +
       '<div class="vas-detail-links">' +
         (naverUrl ? '<a class="vas-ext-link is-naver" href="' + naverUrl + '" target="_blank" rel="noopener noreferrer">🟢 네이버 증권 시세 ↗</a>' : '') +
         '<a class="vas-ext-link" href="' + dartUrl + '" target="_blank" rel="noopener noreferrer">' + (it.isUs ? 'Yahoo Finance 시세 ↗' : '금융감독원 DART 전자공시 ↗') + '</a>' +
@@ -1183,6 +1210,26 @@
       }
       var dClose = detailMount.querySelector('#vas-detail-close');
       if (dClose) dClose.onclick = function () { state.selectedItem = null; renderTableOnly(); };
+      detailMount.querySelectorAll('[data-vas-peer-go]').forEach(function (pb) {
+        pb.onclick = function () {
+          focusStock(pb.getAttribute('data-vas-peer-go'));
+          var db = root.querySelector('#vas-detail-box');
+          if (db) db.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        };
+      });
+      detailMount.querySelectorAll('[data-vas-peer-cmp]').forEach(function (cb) {
+        cb.onclick = function () {
+          var code = cb.getAttribute('data-vas-peer-cmp');
+          var allP = (state.krRows || []).concat(state.usRows || []);
+          var peer = allP.find(function (x) { return x && x.code === code; });
+          if (state.selectedItem && peer) {
+            state.compareList = [state.selectedItem, peer];
+            renderTableOnly();
+            var cd = root.querySelector('#vas-cmp-dock');
+            if (cd) cd.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        };
+      });
     }
   }
 

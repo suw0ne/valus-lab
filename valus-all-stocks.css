@@ -1081,3 +1081,49 @@
 @media (max-width: 640px) {
   .vas-ex-cells { grid-template-columns: 1fr; }
 }
+
+/* VALUS LAB v202.0 — 비슷한 규모 동시장 종목 1클릭 바로 비교 스트립 */
+.vas-peer-strip {
+  margin: 0 0 11px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e5e8eb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.vas-peer-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.vas-peer-item {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #dbe2ea;
+  border-radius: 999px;
+  background: #f8fafc;
+  overflow: hidden;
+}
+.vas-peer-go, .vas-peer-cmp {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 9px;
+  cursor: pointer;
+}
+.vas-peer-go { color: #191f28; }
+.vas-peer-go small { color: #6b7684; font-weight: 700; margin-left: 2px; }
+.vas-peer-go:hover { background: #eef4ff; color: #1d4ed8; }
+.vas-peer-cmp {
+  border-left: 1px solid #dbe2ea;
+  background: #eef4ff;
+  color: #1d4ed8;
+}
+.vas-peer-cmp:hover { background: #1d4ed8; color: #ffffff; }

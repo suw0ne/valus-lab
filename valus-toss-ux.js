@@ -596,7 +596,7 @@
             '<button type="button" class="vtoss-apt-tab' + (state.assetTab === 'core' ? ' is-on' : '') + '" data-vt-mtoptab="core">대표 5종</button>' +
             '<button type="button" class="vtoss-apt-tab' + (state.assetTab === 'kr' ? ' is-on' : '') + '" data-vt-mtoptab="kr">🇰🇷 국내 TOP 5</button>' +
             '<button type="button" class="vtoss-apt-tab' + (state.assetTab === 'us' ? ' is-on' : '') + '" data-vt-mtoptab="us">🇺🇸 미국 TOP 5</button>' +
-            '<button type="button" class="vtoss-apt-tab' + (state.assetTab === 'coin' ? ' is-on' : '') + '" data-vt-mtoptab="coin">🪙 코인 TOP 5</button>' +
+            '<button type="button" class="vtoss-apt-tab' + (state.assetTab === 'coin' ? ' is-on' : '') + '" data-vt-mtoptab="coin">₿ 코인 TOP 5</button>' +
           '</div>' +
           '<div class="vtoss-rows">' +
             activeMarketRows.map(function (mr) {
