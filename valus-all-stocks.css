@@ -733,3 +733,57 @@
 }
 .vas-watch-stats strong.is-up { color: #e11d48; }
 .vas-watch-stats strong.is-dn { color: #2563eb; }
+
+/* VALUS LAB v175.0 — 🕘 최근 본 종목 5개 히스토리 칩바 (토스증권 UX 대칭) */
+.vas-recent-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.vas-recent-lbl {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #6b7684;
+  margin-right: 2px;
+}
+.vas-recent-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid #d1d6db;
+  background: #ffffff;
+  color: #191f28;
+  font-family: inherit;
+  font-size: 0.73rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.vas-recent-chip small {
+  font-size: 0.67rem;
+  font-weight: 600;
+  color: #8b95a1;
+}
+.vas-recent-chip:hover {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+.vas-recent-clr {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: #8b95a1;
+  font-family: inherit;
+  font-size: 0.71rem;
+  font-weight: 700;
+  padding: 4px 6px;
+  cursor: pointer;
+  margin-left: auto;
+}
+.vas-recent-clr:hover { color: #333d4b; text-decoration: underline; }

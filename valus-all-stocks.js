@@ -28,6 +28,7 @@
   }
 
   var WATCH_KEY = 'valus_saved_stocks_v1';
+  var RECENT_KEY = 'valus_recent_stocks_v1';
   var PORTFOLIO_KEY = 'valus_networth_portfolio_v1';
 
   var THEMES = [
@@ -57,6 +58,22 @@
     else { arr.unshift(code); if (arr.length > 60) arr = arr.slice(0, 60); }
     try { localStorage.setItem(WATCH_KEY, JSON.stringify(arr)); } catch (e) {}
     return idx < 0;
+  }
+  function readRecentStocks() {
+    try {
+      var raw = localStorage.getItem(RECENT_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr.filter(function (x) { return x && x.code && x.name; }).slice(0, 5) : [];
+    } catch (e) { return []; }
+  }
+  function recordRecentStock(item) {
+    if (!item || !item.code || !item.name) return;
+    var arr = readRecentStocks().filter(function (x) { return x.code !== item.code; });
+    arr.unshift({ code: item.code, name: item.name, isUs: !!item.isUs });
+    try { localStorage.setItem(RECENT_KEY, JSON.stringify(arr.slice(0, 5))); } catch (e) {}
+  }
+  function clearRecentStocks() {
+    try { localStorage.removeItem(RECENT_KEY); } catch (e) {}
   }
   function addStockToPortfolio(item) {
     try {
@@ -586,13 +603,18 @@
       tbody.querySelectorAll('[data-vas-sim]').forEach(function (btn) {
         btn.onclick = function () {
           var item = slice[Number(btn.dataset.vasSim)];
-          if (item) sendToSimulator(item);
+          if (item) {
+            recordRecentStock(item);
+            sendToSimulator(item);
+            renderTableOnly();
+          }
         };
       });
       tbody.querySelectorAll('[data-vas-info]').forEach(function (btn) {
         btn.onclick = function () {
           var item = slice[Number(btn.dataset.vasInfo)];
           if (item) {
+            recordRecentStock(item);
             state.selectedItem = item;
             renderTableOnly();
             var db = root.querySelector('#vas-detail-box');
@@ -632,6 +654,7 @@
       var topBtn = pulseEl.querySelector('#vas-pulse-top');
       if (topBtn && topGain) {
         topBtn.onclick = function () {
+          recordRecentStock(topGain);
           state.selectedItem = topGain;
           renderTableOnly();
           var db = root.querySelector('#vas-detail-box');
@@ -684,6 +707,30 @@
             }
           };
         });
+      }
+    }
+
+    var recentEl = root.querySelector('#vas-recent-bar');
+    if (recentEl) {
+      var recList = readRecentStocks();
+      if (recList.length) {
+        recentEl.hidden = false;
+        recentEl.innerHTML =
+          '<span class="vas-recent-lbl">🕘 최근 본 종목</span>' +
+          recList.map(function (r) {
+            return '<button type="button" class="vas-recent-chip" data-vas-recent="' + esc(r.code) + '">' + esc(r.name.slice(0, 12)) + ' <small>' + esc(r.code) + '</small></button>';
+          }).join('') +
+          '<button type="button" class="vas-recent-clr" id="vas-recent-clear" title="최근 기록 지우기">지우기</button>';
+        recentEl.querySelectorAll('[data-vas-recent]').forEach(function (rb) {
+          rb.onclick = function () {
+            focusStock(rb.getAttribute('data-vas-recent'));
+          };
+        });
+        var rcBtn = recentEl.querySelector('#vas-recent-clear');
+        if (rcBtn) rcBtn.onclick = function () { clearRecentStocks(); renderTableOnly(); };
+      } else {
+        recentEl.hidden = true;
+        recentEl.innerHTML = '';
       }
     }
 
@@ -909,6 +956,7 @@
           '<div class="vas-match-pill" id="vas-match-pill">불러오는 중...</div>' +
         '</div>' +
 
+        '<div class="vas-recent-bar" id="vas-recent-bar" hidden></div>' +
         '<div id="vas-watch-bar" hidden></div>' +
         '<div id="vas-compare-mount"></div>' +
         '<div id="vas-detail-mount"></div>' +
@@ -1069,6 +1117,7 @@
         || all.find(function (x) { return x.name.toLowerCase() === q; })
         || all.find(function (x) { return x._q.indexOf(q) !== -1; });
       if (!hit) return false;
+      recordRecentStock(hit);
       state.tab = hit.isUs ? 'us_all' : 'all_kr';
       state.query = hit.code;
       state.page = 1;

@@ -1128,3 +1128,155 @@
   font-weight: 800;
   vertical-align: middle;
 }
+
+/* v9 최근 본 단지 5곳 히스토리 칩 & 관심 단지 브리핑/CSV 툴바 */
+.vnm-recent-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #e5e8eb;
+}
+
+.vnm-recent-bar[hidden] {
+  display: none;
+}
+
+.vnm-recent-lbl {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #6b7684;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.vnm-recent-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  flex: 1 1 0;
+  min-width: 0;
+  scrollbar-width: none;
+}
+
+.vnm-recent-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.vnm-recent-chip {
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #191f28;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  font-family: inherit;
+  flex-shrink: 0;
+}
+
+.vnm-recent-chip span {
+  color: #1b64da;
+  font-weight: 800;
+  margin-left: 3px;
+}
+
+.vnm-recent-chip:hover {
+  border-color: #1b64da;
+  background: #eef4ff;
+}
+
+.vnm-recent-clear {
+  border: 0;
+  background: transparent;
+  color: #8b95a1;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-family: inherit;
+}
+
+.vnm-recent-clear:hover {
+  color: #e11d48;
+}
+
+.vnm-watch-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e5e8eb;
+}
+
+.vnm-watch-avg {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #191f28;
+  white-space: nowrap;
+}
+
+.vnm-watch-tb-btns {
+  display: flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.vnm-watch-tb-btn {
+  border: 1px solid #d5dbe2;
+  background: #ffffff;
+  color: #333d4b;
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 0.71rem;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.vnm-watch-tb-btn:hover {
+  border-color: #1b64da;
+  color: #1b64da;
+  background: #eef4ff;
+}
+
+.vnm-watch-tb-btn.is-csv {
+  border-color: #bfd4ff;
+  background: #eef4ff;
+  color: #1b64da;
+}
+
+.vnm-watch-toast {
+  min-height: 14px;
+  font-size: 0.71rem;
+  font-weight: 700;
+  color: #0b7a4b;
+}
+
+.vnm-watch-seed-btn {
+  margin-top: 10px;
+  border: 1px solid #bfd4ff;
+  background: #eef4ff;
+  color: #1b64da;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.vnm-watch-seed-btn:hover {
+  background: #1b64da;
+  color: #ffffff;
+  border-color: #1b64da;
+}
