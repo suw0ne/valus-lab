@@ -27,8 +27,9 @@
     quotes: null,
     topApts: TOP_APTS_PREVIEW.slice(),
     regionalApts: [],
+    newhighApts: [],
     dropApts: [],
-    aptTab: 'capital',    // 'capital' | 'regional' | 'drop'
+    aptTab: 'capital',    // 'capital' | 'regional' | 'newhigh' | 'drop'
     aptCount: 501,
     stockCount: 16537,
     coinCount: 700,
@@ -529,15 +530,18 @@
           '<div class="vtoss-apt-tabs" role="tablist" aria-label="지역 및 실거래 구분">' +
             '<button type="button" class="vtoss-apt-tab' + (state.aptTab === 'capital' ? ' is-on' : '') + '" data-vt-atab="capital">수도권 대표</button>' +
             '<button type="button" class="vtoss-apt-tab' + (state.aptTab === 'regional' ? ' is-on' : '') + '" data-vt-atab="regional">지방광역시 TOP 5</button>' +
-            '<button type="button" class="vtoss-apt-tab' + (state.aptTab === 'drop' ? ' is-on' : '') + '" data-vt-atab="drop">📉 전국 급락 TOP 5</button>' +
+            '<button type="button" class="vtoss-apt-tab' + (state.aptTab === 'newhigh' ? ' is-on' : '') + '" data-vt-atab="newhigh">🔥 신고가 TOP 5</button>' +
+            '<button type="button" class="vtoss-apt-tab' + (state.aptTab === 'drop' ? ' is-on' : '') + '" data-vt-atab="drop">📉 급락 TOP 5</button>' +
           '</div>' +
           '<div class="vtoss-rows">' +
             (function () {
               var activeApts = state.aptTab === 'regional'
                 ? (state.regionalApts.length ? state.regionalApts : state.topApts)
-                : (state.aptTab === 'drop'
-                  ? (state.dropApts.length ? state.dropApts : state.topApts)
-                  : state.topApts);
+                : (state.aptTab === 'newhigh'
+                  ? (state.newhighApts.length ? state.newhighApts : state.topApts)
+                  : (state.aptTab === 'drop'
+                    ? (state.dropApts.length ? state.dropApts : state.topApts)
+                    : state.topApts));
               return activeApts.map(function (ap, idx) {
                 var isBlue = ap.chg && ap.chg.indexOf('-') === 0;
                 return (
@@ -1071,6 +1075,17 @@
           });
         }
         state.regionalApts = regPick.slice(0, 5);
+        state.newhighApts = (rk.rankings.newhigh || []).slice(0, 5).map(function (x) {
+          return {
+            id: '',
+            lawd: String(x.lawd_cd || ''),
+            name: x.apt || '',
+            dong: x.dong || '',
+            loc: [x.sigungu_name, x.dong].filter(Boolean).join(' ') + (x.trade_count ? (' · 1년 ' + x.trade_count + '건') : ''),
+            price: fmtUk(x.latest_price_man),
+            chg: '🔥 신고가'
+          };
+        });
         state.dropApts = (rk.rankings.drop || []).slice(0, 5).map(function (x) {
           var dp = Number(x.same_area_drop_pct || 0);
           return {
