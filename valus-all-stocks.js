@@ -462,6 +462,40 @@
       }
     }
 
+    var extraInsightHtml = '';
+    if (it.isUs && Number(it.price) > 0) {
+      var fxDn = Math.max(500, fxRate - 50);
+      var fxUp = fxRate + 50;
+      var pDn = Math.round(Number(it.price) * fxDn);
+      var pCur = Math.round(Number(it.price) * fxRate);
+      var pUp = Math.round(Number(it.price) * fxUp);
+      var fxPct = ((50 / fxRate) * 100).toFixed(1);
+      extraInsightHtml =
+        '<div class="vas-extra-bar" aria-label="미국주식 환율 ±50원 1주 원화 체감">' +
+          '<span class="vas-ex-lbl">💱 환율 ±50원 1주 원화 체감 (±' + fxPct + '%)</span>' +
+          '<div class="vas-ex-cells">' +
+            '<span class="vas-ex-cell is-cool">환율 ' + Math.round(fxDn).toLocaleString('ko-KR') + '원 <strong>' + pDn.toLocaleString('ko-KR') + '원</strong></span>' +
+            '<span class="vas-ex-cell is-mid">현재 ' + Math.round(fxRate).toLocaleString('ko-KR') + '원 <strong>' + pCur.toLocaleString('ko-KR') + '원</strong></span>' +
+            '<span class="vas-ex-cell is-warm">환율 ' + Math.round(fxUp).toLocaleString('ko-KR') + '원 <strong>' + pUp.toLocaleString('ko-KR') + '원</strong></span>' +
+          '</div>' +
+        '</div>';
+    } else if (!it.isUs && it.salesEok > 0) {
+      var opmVal = (it.opEok / it.salesEok) * 100;
+      var opmW = Math.max(4, Math.min(100, Math.round(Math.abs(opmVal) * 2)));
+      var opmCls = opmVal >= 15 ? 'is-strong' : (opmVal >= 5 ? 'is-ok' : (opmVal > 0 ? 'is-thin' : 'is-loss'));
+      var opmTag = opmVal >= 15 ? '고수익 우량 구간' : (opmVal >= 5 ? '안정 흑자 구간' : (opmVal > 0 ? '저마진 흑자' : '영업 적자 주의'));
+      extraInsightHtml =
+        '<div class="vas-extra-bar" aria-label="매출 대비 영업이익률 체감 게이지">' +
+          '<span class="vas-ex-lbl">📊 매출 100원당 영업이익 체감</span>' +
+          '<div class="vas-opm-row">' +
+            '<strong class="vas-opm-num ' + opmCls + '">' + (opmVal >= 0 ? '+' : '') + opmVal.toFixed(1) + '%</strong>' +
+            '<span class="vas-opm-tag ' + opmCls + '">' + opmTag + '</span>' +
+            '<span class="vas-opm-track"><i class="' + opmCls + '" style="width:' + opmW + '%"></i></span>' +
+            '<small>매출 ' + esc(fmtCapEok(it.salesEok)) + ' · 영업이익 ' + esc(fmtCapEok(it.opEok)) + '</small>' +
+          '</div>' +
+        '</div>';
+    }
+
     return '<div class="vas-detail-box" id="vas-detail-box">' +
       '<div class="vas-detail-top">' +
         '<div>' +
@@ -489,6 +523,7 @@
         '<div class="vas-detail-kpi"><span>' + (it.isUs ? '유형' : '전일 거래량') + '</span><strong>' + esc(it.isUs ? (it.isEtf ? '미국 ETF' : '미국 주식') : fmtVol(it.vol)) + '</strong></div>' +
         '<div class="vas-detail-kpi"><span>' + (it.isUs ? '통화' : '연간 매출 / 영업이익') + '</span><strong>' + esc(it.isUs ? 'USD ($)' : (it.salesEok > 0 ? (fmtCapEok(it.salesEok) + ' / ' + fmtCapEok(it.opEok)) : 'ETF·금융')) + '</strong></div>' +
       '</div>' +
+      extraInsightHtml +
       '<div class="vas-detail-links">' +
         (naverUrl ? '<a class="vas-ext-link is-naver" href="' + naverUrl + '" target="_blank" rel="noopener noreferrer">🟢 네이버 증권 시세 ↗</a>' : '') +
         '<a class="vas-ext-link" href="' + dartUrl + '" target="_blank" rel="noopener noreferrer">' + (it.isUs ? 'Yahoo Finance 시세 ↗' : '금융감독원 DART 전자공시 ↗') + '</a>' +

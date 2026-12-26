@@ -1001,3 +1001,83 @@
   .vas-dist-wrap { flex-direction: column; align-items: stretch; gap: 6px; }
   .vas-dist-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* VALUS LAB v200.0 — 미국주식 환율 ±50원 감도 미니 바 · 국내 영업이익률 체감 게이지 */
+.vas-extra-bar {
+  margin: 10px 0 11px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e5e8eb;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.vas-ex-lbl {
+  font-size: 0.74rem;
+  font-weight: 900;
+  color: #191f28;
+}
+.vas-ex-cells {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.vas-ex-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 9px;
+  border-radius: 9px;
+  background: #ffffff;
+  border: 1px solid #e5e8eb;
+  font-size: 0.72rem;
+  color: #4e5968;
+  font-variant-numeric: tabular-nums;
+}
+.vas-ex-cell strong { font-weight: 900; color: #111827; }
+.vas-ex-cell.is-cool strong { color: #1d4ed8; }
+.vas-ex-cell.is-warm strong { color: #dc2626; }
+.vas-opm-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.vas-opm-num {
+  font-size: 0.96rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.vas-opm-num.is-strong { color: #059669; }
+.vas-opm-num.is-ok { color: #2563eb; }
+.vas-opm-num.is-thin { color: #d97706; }
+.vas-opm-num.is-loss { color: #dc2626; }
+.vas-opm-tag {
+  font-size: 0.69rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.vas-opm-tag.is-strong { background: #d1fae5; color: #047857; }
+.vas-opm-tag.is-ok { background: #dbeafe; color: #1d4ed8; }
+.vas-opm-tag.is-thin { background: #fef3c7; color: #b45309; }
+.vas-opm-tag.is-loss { background: #fee2e2; color: #b91c1c; }
+.vas-opm-track {
+  flex: 1 1 120px;
+  min-width: 90px;
+  height: 7px;
+  border-radius: 999px;
+  background: #e5e8eb;
+  overflow: hidden;
+}
+.vas-opm-track i { display: block; height: 100%; border-radius: 999px; }
+.vas-opm-track i.is-strong { background: #10b981; }
+.vas-opm-track i.is-ok { background: #3b82f6; }
+.vas-opm-track i.is-thin { background: #f59e0b; }
+.vas-opm-track i.is-loss { background: #ef4444; }
+.vas-opm-row small { font-size: 0.71rem; font-weight: 700; color: #6b7684; }
+@media (max-width: 640px) {
+  .vas-ex-cells { grid-template-columns: 1fr; }
+}
