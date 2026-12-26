@@ -228,6 +228,27 @@
       });
   }
 
+  function computeMoverScanner(items, limit, minVolEok) {
+    var cap = Math.max(1, Number(limit) || 3);
+    var minV = minVolEok == null ? 5 : Number(minVolEok);
+    var pool = (Array.isArray(items) ? items : []).filter(function (x) {
+      return x && x.s && Number(x.vk || 0) >= minV && Number.isFinite(Number(x.ch));
+    });
+    var gainers = pool
+      .filter(function (x) { return Number(x.ch) > 0; })
+      .slice()
+      .sort(function (a, b) { return Number(b.ch) - Number(a.ch); })
+      .slice(0, cap)
+      .map(function (x) { return { s: x.s, ko: x.ko || x.s, ch: Number(x.ch), vk: Number(x.vk || 0) }; });
+    var losers = pool
+      .filter(function (x) { return Number(x.ch) < 0; })
+      .slice()
+      .sort(function (a, b) { return Number(a.ch) - Number(b.ch); })
+      .slice(0, cap)
+      .map(function (x) { return { s: x.s, ko: x.ko || x.s, ch: Number(x.ch), vk: Number(x.vk || 0) }; });
+    return { topGainers: gainers, topLosers: losers };
+  }
+
   function buildFilteredCoinsCsv(rows, limit) {
     var cap = Math.max(1, Number(limit) || 20);
     var arr = (Array.isArray(rows) ? rows : []).slice(0, cap);
@@ -1156,6 +1177,28 @@
           "</div>"
         : "";
 
+      var moverScan = computeMoverScanner(state.items, 3, 5);
+      var moverScannerHtml = (moverScan.topGainers.length || moverScan.topLosers.length)
+        ? '<div class="vacn-kscan-bar vacn-mscan-bar" id="vacnMoverScanner" aria-label="24시간 급등·급락 TOP 3 변동성 스캐너">' +
+            '<div class="vacn-kscan-group">' +
+              '<span class="vacn-kscan-lbl is-hi">🚀 급등 TOP 3</span>' +
+              '<div class="vacn-kscan-chips">' +
+                moverScan.topGainers.map(function (x) {
+                  return '<button type="button" class="vacn-kscan-chip is-hi" data-jump-coin="' + esc(x.s) + '">' + esc(x.s) + ' <strong>+' + Number(x.ch).toFixed(1) + "%</strong></button>";
+                }).join("") +
+              "</div>" +
+            "</div>" +
+            '<div class="vacn-kscan-group">' +
+              '<span class="vacn-kscan-lbl is-lo">📉 급락 TOP 3</span>' +
+              '<div class="vacn-kscan-chips">' +
+                moverScan.topLosers.map(function (x) {
+                  return '<button type="button" class="vacn-kscan-chip is-lo" data-jump-coin="' + esc(x.s) + '">' + esc(x.s) + ' <strong>' + Number(x.ch).toFixed(1) + "%</strong></button>";
+                }).join("") +
+              "</div>" +
+            "</div>" +
+          "</div>"
+        : "";
+
       var watchBarHtml = "";
       var watchSummary = state.tab === "watch" ? summarizeWatchlist(state.items, watch) : null;
       if (state.tab === "watch") {
@@ -1223,6 +1266,8 @@
           kimpScannerHtml +
 
           volLeaderHtml +
+
+          moverScannerHtml +
 
           '<div class="vacn-tabs">' + tabsHtml + "</div>" +
 
@@ -1670,6 +1715,7 @@
     buildCoinShareUrl: buildCoinShareUrl,
     parseCoinParam: parseCoinParam,
     computeTopVolumeCoins: computeTopVolumeCoins,
+    computeMoverScanner: computeMoverScanner,
     computeThemeHeatmap: computeThemeHeatmap,
     computeKimpScanner: computeKimpScanner,
     countActiveCoinFilters: countActiveCoinFilters,

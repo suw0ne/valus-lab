@@ -29,6 +29,35 @@
     { id: 'growth', label: '🚀 공격형 (주식60·코인30·현금10)', wRe: 0.0, wSt: 0.6, wBt: 0.3, wCash: 0.1 }
   ];
 
+  function readMyPortfolioMix() {
+    try {
+      var raw = localStorage.getItem('valus_networth_portfolio_v1');
+      var arr = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(arr) || !arr.length) return null;
+      var sRe = 0, sSt = 0, sBt = 0, sCash = 0;
+      arr.forEach(function (it) {
+        if (!it || it.isDebt) return;
+        var v = Math.max(0, Number(it.valueMan || it.amountMan || 0));
+        if (!v) return;
+        var cat = String(it.category || it.type || '').toLowerCase();
+        if (/real|apt|부동|아파|주택|전세/.test(cat)) sRe += v;
+        else if (/coin|crypto|btc|코인|가상/.test(cat)) sBt += v;
+        else if (/stock|etf|주식|채권|연금|isa/.test(cat)) sSt += v;
+        else sCash += v;
+      });
+      var tot = sRe + sSt + sBt + sCash;
+      if (tot <= 0) return null;
+      return {
+        id: 'mine',
+        label: '💼 내 실제 비중 (부' + Math.round((sRe / tot) * 100) + '·주' + Math.round((sSt / tot) * 100) + '·코' + Math.round((sBt / tot) * 100) + ')',
+        wRe: sRe / tot,
+        wSt: sSt / tot,
+        wBt: sBt / tot,
+        wCash: sCash / tot
+      };
+    } catch (e) { return null; }
+  }
+
   function clamp(v, lo, hi) {
     return Math.max(lo, Math.min(hi, v));
   }
@@ -280,8 +309,10 @@
         '</div>' +
 
         (function () {
-          // v121.0: 내 자산 비중별 오늘 체감 온도 1초 계산 바
-          var curMix = MIX_PRESETS.find(function (m) { return m.id === cache.mixId; }) || MIX_PRESETS[1];
+          // v189.0: 내 실제 순자산 비중(로컬) + 3대 프리셋 오늘 체감 온도 1초 계산 바
+          var myMix = readMyPortfolioMix();
+          var allMix = myMix ? [myMix].concat(MIX_PRESETS) : MIX_PRESETS;
+          var curMix = allMix.find(function (m) { return m.id === cache.mixId; }) || (myMix || MIX_PRESETS[1]);
           var mixScore = Math.round(
             re.score * curMix.wRe +
             st.score * curMix.wSt +
@@ -296,7 +327,7 @@
             '<div class="vtg-mix-top">' +
               '<span class="vtg-mix-lbl">🎯 내 자산 비중별 오늘 체감 온도</span>' +
               '<div class="vtg-mix-chips">' +
-                MIX_PRESETS.map(function (m) {
+                allMix.map(function (m) {
                   return '<button type="button" class="vtg-mix-chip' + (m.id === curMix.id ? ' is-on' : '') + '" data-vtg-mix="' + m.id + '">' + esc(m.label) + '</button>';
                 }).join('') +
               '</div>' +

@@ -1408,3 +1408,11 @@ button.vacn-pulse-card:hover {
 
 .vacn-vol-ch.is-up { color: #e11d48; }
 .vacn-vol-ch.is-down { color: #1b64da; }
+
+/* v11 급등 TOP 3 · 급락 TOP 3 변동성 스캐너 스트립 */
+.vacn-mscan-bar {
+  margin-top: -4px;
+  margin-bottom: 12px;
+  background: #ffffff;
+  border-color: #e5e8eb;
+}
