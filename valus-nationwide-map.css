@@ -1326,3 +1326,126 @@
   gap: 5px;
   flex-shrink: 0;
 }
+
+/* v12 최근 본 단지 인라인 비교 버튼 · 관심 상위2 비교 · 법정동별 평균가 미니 랭킹 */
+.vnm-recent-pill {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  border-radius: 999px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.vnm-recent-pill .vnm-recent-chip {
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+  padding: 4px 7px 4px 10px;
+}
+
+.vnm-recent-cmp {
+  border: 0;
+  border-left: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #5b21b6;
+  padding: 4px 7px;
+  font-size: 0.7rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.vnm-recent-cmp:hover {
+  background: #f5f3ff;
+}
+
+.vnm-watch-tb-btn.is-cmp {
+  border-color: #ddd6fe;
+  background: #f5f3ff;
+  color: #5b21b6;
+}
+
+.vnm-watch-tb-btn.is-cmp:hover {
+  background: #5b21b6;
+  color: #ffffff;
+  border-color: #5b21b6;
+}
+
+.vnm-dong-rank {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #eef2f6;
+}
+
+.vnm-dr-lbl {
+  font-size: 0.69rem;
+  font-weight: 800;
+  color: #4e5968;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.vnm-dr-chips {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow-x: auto;
+  min-width: 0;
+  scrollbar-width: none;
+}
+
+.vnm-dr-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.vnm-dr-chip {
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #333d4b;
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  font-family: inherit;
+  flex-shrink: 0;
+}
+
+.vnm-dr-chip strong {
+  color: #1b64da;
+  font-weight: 800;
+}
+
+.vnm-dr-chip small {
+  color: #8b95a1;
+  font-weight: 600;
+}
+
+.vnm-dr-chip.is-active {
+  background: #1b64da;
+  color: #ffffff;
+  border-color: #1b64da;
+}
+
+.vnm-dr-chip.is-active strong,
+.vnm-dr-chip.is-active small {
+  color: #ffffff;
+}
+
+.vnm-dr-clr {
+  border: 0;
+  background: transparent;
+  color: #e11d48;
+  font-size: 0.69rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-family: inherit;
+}

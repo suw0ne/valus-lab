@@ -559,6 +559,45 @@
     return out.join("\n");
   }
 
+  function summarizeByDong(list, dealMode, limit) {
+    var cap = Math.max(1, Number(limit) || 5);
+    var arr = Array.isArray(list) ? list : [];
+    var map = Object.create(null);
+    for (var i = 0; i < arr.length; i++) {
+      var a = arr[i].apt || arr[i];
+      if (!a || !a.dong) continue;
+      var dong = String(a.dong).trim();
+      if (!dong) continue;
+      var p = dealMode === "rent"
+        ? Number((a.latest_jeonse && a.latest_jeonse.deposit_man) || (a.latest_rent && a.latest_rent.deposit_man) || 0)
+        : Number((a.latest_trade && a.latest_trade.price_man) || 0);
+      if (p <= 0) continue;
+      if (!map[dong]) {
+        map[dong] = { dong: dong, count: 0, sumMan: 0, ppSum: 0, ppCnt: 0, topApt: a.apt || "", topMan: 0 };
+      }
+      var g = map[dong];
+      g.count++;
+      g.sumMan += p;
+      var pp = getPerPyeongMan(a);
+      if (pp > 0) { g.ppSum += pp; g.ppCnt++; }
+      if (p > g.topMan) { g.topMan = p; g.topApt = a.apt || ""; }
+    }
+    var out = Object.keys(map).map(function (k) {
+      var g = map[k];
+      return {
+        dong: g.dong,
+        count: g.count,
+        avgMan: Math.round(g.sumMan / g.count),
+        avgPerPyeongMan: g.ppCnt > 0 ? Math.round(g.ppSum / g.ppCnt) : 0,
+        topApt: g.topApt
+      };
+    });
+    out.sort(function (a, b) {
+      return (b.avgMan - a.avgMan) || (b.count - a.count);
+    });
+    return out.slice(0, cap);
+  }
+
   function buildViewportBriefText(list, regionLabel, dealMode) {
     var arr = Array.isArray(list) ? list : [];
     if (!arr.length) return "";
@@ -722,7 +761,8 @@
       selectedLawd: (opts && opts.defaultLawd) || "11680",
       selectedApt: null,
       selectedArea: "all",
-      listSort: "vol", // vol | high | low | drop | watch
+      listSort: "vol", // vol | high | low | pyeong | drop | jratio | watch
+      dongFilter: "",
       viewportCandidates: [],
       viewportRegionLabel: "",
       map: null,
@@ -864,10 +904,13 @@
         '<div class="vnm-recent-chips">' +
           recents.map(function (it, idx) {
             return (
-              '<button type="button" class="vnm-recent-chip" data-ridx="' + idx + '" title="' + esc((it.dName ? it.dName + " " : "") + it.dong) + '">' +
-                esc(it.apt) +
-                (it.priceMan > 0 ? ' <span>' + esc(fmtUk(it.priceMan)) + "</span>" : "") +
-              "</button>"
+              '<span class="vnm-recent-pill">' +
+                '<button type="button" class="vnm-recent-chip" data-ridx="' + idx + '" title="' + esc((it.dName ? it.dName + " " : "") + it.dong) + '">' +
+                  esc(it.apt) +
+                  (it.priceMan > 0 ? ' <span>' + esc(fmtUk(it.priceMan)) + "</span>" : "") +
+                "</button>" +
+                '<button type="button" class="vnm-recent-cmp" data-rcmp="' + idx + '" title="1초 비교 담기">⚖️</button>' +
+              "</span>"
             );
           }).join("") +
         "</div>" +
@@ -877,6 +920,19 @@
           var item = recents[Number(btn.getAttribute("data-ridx"))];
           if (item && inst && typeof inst.focusByName === "function") {
             inst.focusByName(item.apt, item.dong);
+          }
+        });
+      });
+      recentBar.querySelectorAll("[data-rcmp]").forEach(function (btn) {
+        btn.addEventListener("click", async function () {
+          var item = recents[Number(btn.getAttribute("data-rcmp"))];
+          if (!item) return;
+          var resolved = await resolveComplexByName(item.apt, item.dong);
+          if (resolved) {
+            toggleCompareApt(resolved.apt, resolved.dName);
+            if (compareDock && typeof compareDock.scrollIntoView === "function") {
+              compareDock.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
           }
         });
       });
@@ -1141,7 +1197,8 @@
           ? '<div class="vnm-watch-toolbar" id="vnmWatchActionBar">' +
               '<span class="vnm-watch-avg">' + (wAvgMan > 0 ? "평균 " + esc(fmtUk(wAvgMan)) : watchItems.length + "개 저장됨") + "</span>" +
               '<div class="vnm-watch-tb-btns">' +
-                '<button type="button" class="vnm-watch-tb-btn" id="vnmWatchCopyBtn">📋 브리핑 복사</button>' +
+                (watchItems.length >= 2 ? '<button type="button" class="vnm-watch-tb-btn is-cmp" id="vnmWatchCmpTop2Btn">⚖️ 상위2 비교</button>' : "") +
+                '<button type="button" class="vnm-watch-tb-btn" id="vnmWatchCopyBtn">📋 브리핑</button>' +
                 '<button type="button" class="vnm-watch-tb-btn is-csv" id="vnmWatchCsvBtn">📥 CSV</button>' +
               "</div>" +
             "</div>" +
@@ -1184,6 +1241,29 @@
         });
         var wCopyBtn = drawerBody.querySelector("#vnmWatchCopyBtn");
         var wToast = drawerBody.querySelector("#vnmWatchToast");
+        var wCmpTop2Btn = drawerBody.querySelector("#vnmWatchCmpTop2Btn");
+        if (wCmpTop2Btn && watchItems.length >= 2) {
+          wCmpTop2Btn.addEventListener("click", async function () {
+            if (wToast) wToast.textContent = "관심 상위 2개 단지 비교 불러오는 중…";
+            var res = await Promise.all([
+              resolveComplexByName(watchItems[0].apt, watchItems[0].dong),
+              resolveComplexByName(watchItems[1].apt, watchItems[1].dong)
+            ]);
+            if (res[0] && res[1]) {
+              state.compareList = [
+                { wid: aptWatchId(res[0].dName, res[0].apt), apt: res[0].apt, dName: res[0].dName },
+                { wid: aptWatchId(res[1].dName, res[1].apt), apt: res[1].apt, dName: res[1].dName }
+              ];
+              renderCompareDock();
+              if (wToast) wToast.textContent = "✓ " + res[0].apt.apt + " vs " + res[1].apt.apt + " 1초 비교를 열었습니다.";
+              if (compareDock && typeof compareDock.scrollIntoView === "function") {
+                compareDock.scrollIntoView({ behavior: "smooth", block: "nearest" });
+              }
+            } else if (wToast) {
+              wToast.textContent = "비교할 2개 단지 데이터를 찾지 못했습니다.";
+            }
+          });
+        }
         if (wCopyBtn) {
           wCopyBtn.addEventListener("click", function () {
             var txt = buildWatchlistText(watchItems);
@@ -1238,6 +1318,30 @@
         return;
       }
 
+      var dongRanks = summarizeByDong(state.viewportCandidates, state.dealMode, 5);
+      if (state.dongFilter && !dongRanks.some(function (d) { return d.dong === state.dongFilter; }) &&
+          !list.some(function (it) { return it.apt && it.apt.dong === state.dongFilter; })) {
+        state.dongFilter = "";
+      }
+      var displayList = state.dongFilter
+        ? list.filter(function (it) { return it.apt && it.apt.dong === state.dongFilter; })
+        : list;
+      var top = displayList.slice(0, 30);
+
+      var dongRankBarHtml = dongRanks.length >= 2
+        ? '<div class="vnm-dong-rank" id="vnmDongRankBar" aria-label="화면 법정동별 평균가 TOP 5">' +
+            '<span class="vnm-dr-lbl">🏘️ 동별 평균</span>' +
+            '<div class="vnm-dr-chips">' +
+              dongRanks.map(function (d) {
+                var act = state.dongFilter === d.dong ? " is-active" : "";
+                return '<button type="button" class="vnm-dr-chip' + act + '" data-dfilter="' + esc(d.dong) + '">' +
+                  esc(d.dong) + ' <strong>' + esc(fmtUk(d.avgMan)) + "</strong> <small>(" + d.count + ")</small></button>";
+              }).join("") +
+              (state.dongFilter ? '<button type="button" class="vnm-dr-clr" data-dfilter="">전체 동</button>' : "") +
+            "</div>" +
+          "</div>"
+        : "";
+
       var rows = top.map(function (it, idx) {
         var a = it.apt;
         var p = priceOf(it);
@@ -1287,16 +1391,25 @@
       drawerBody.innerHTML =
         '<div class="vnm-list-head">' +
           '<div class="vnm-vp-head-row">' +
-            '<strong>' + esc(state.viewportRegionLabel || "이 동네 실거래 단지") + " (" + list.length.toLocaleString("ko-KR") + "개)</strong>" +
+            '<strong>' + esc(state.viewportRegionLabel || "이 동네 실거래 단지") + (state.dongFilter ? " · " + esc(state.dongFilter) : "") + " (" + displayList.length.toLocaleString("ko-KR") + "개)</strong>" +
             vpActionsHtml +
           "</div>" +
-          (list.length > 0 ? '<div class="vnm-watch-toast" id="vnmVpToast"></div>' : "") +
+          (displayList.length > 0 ? '<div class="vnm-watch-toast" id="vnmVpToast"></div>' : "") +
           summaryBarHtml +
+          dongRankBarHtml +
           '<div class="vnm-sort-row">' + sortBtns + "</div>" +
         "</div>" +
         (rows
           ? '<div class="vnm-list-wrap">' + rows + "</div>"
           : '<div class="vnm-drawer-placeholder"><strong>표시할 단지가 없습니다</strong><p>지도를 확대하거나 필터·관심 단지를 확인해 보세요.</p></div>');
+
+      drawerBody.querySelectorAll("[data-dfilter]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var target = btn.getAttribute("data-dfilter") || "";
+          state.dongFilter = state.dongFilter === target ? "" : target;
+          renderViewportList();
+        });
+      });
 
       var vpToast = drawerBody.querySelector("#vnmVpToast");
       var vpBriefBtn = drawerBody.querySelector("#vnmVpBriefBtn");
@@ -1926,6 +2039,7 @@
         state.onlyDropDeal = false;
         state.onlyNewBuild = false;
         state.onlyHighJeonse = false;
+        state.dongFilter = "";
         root.querySelectorAll("[data-deal]").forEach(function (b) {
           b.classList.toggle("is-active", b.getAttribute("data-deal") === "trade");
         });
@@ -2193,7 +2307,8 @@
     matchBuildAgeBand: matchBuildAgeBand,
     countActiveFilters: countActiveFilters,
     buildViewportBriefText: buildViewportBriefText,
-    buildViewportCsv: buildViewportCsv
+    buildViewportCsv: buildViewportCsv,
+    summarizeByDong: summarizeByDong
   };
 
   if (typeof module !== "undefined" && module.exports) {
