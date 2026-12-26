@@ -721,6 +721,40 @@
       }
     }
 
+    var volLeaderEl = root.querySelector('#vas-vol-leader');
+    if (volLeaderEl) {
+      var vlPool = (state.tab.indexOf('us_') === 0) ? (state.usRows || []) : (state.krRows || []);
+      if (vlPool.length) {
+        var vlSorted = vlPool.slice();
+        if (state.tab.indexOf('us_') !== 0) {
+          vlSorted.sort(function (a, b) { return (b.vol - a.vol) || (b.capEok - a.capEok); });
+        }
+        var top5 = vlSorted.slice(0, 5);
+        var vlTitle = state.tab.indexOf('us_') === 0 ? '🔥 미국 대표 TOP 5' : '🔥 거래량 TOP 5';
+        volLeaderEl.hidden = false;
+        volLeaderEl.innerHTML =
+          '<span class="vas-vl-lbl">' + vlTitle + '</span>' +
+          top5.map(function (it, idx) {
+            var chTxt = it.chgPct != null ? ((it.chgPct >= 0 ? '+' : '') + it.chgPct.toFixed(1) + '%') : '';
+            var chCls = it.chgPct != null ? (it.chgPct >= 0 ? 'is-up' : 'is-dn') : '';
+            return '<button type="button" class="vas-vl-chip" data-vas-vl="' + esc(it.code) + '">' +
+              '<span class="vas-vl-rank">' + (idx + 1) + '</span>' +
+              '<span>' + esc(it.name.slice(0, 10)) + '</span>' +
+              (chTxt ? '<strong class="' + chCls + '">' + chTxt + '</strong>' : '') +
+            '</button>';
+          }).join('');
+        volLeaderEl.querySelectorAll('[data-vas-vl]').forEach(function (vb) {
+          vb.onclick = function () {
+            focusStock(vb.getAttribute('data-vas-vl'));
+            var db = root.querySelector('#vas-detail-box');
+            if (db) db.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          };
+        });
+      } else {
+        volLeaderEl.hidden = true;
+      }
+    }
+
     var recentEl = root.querySelector('#vas-recent-bar');
     if (recentEl) {
       var recList = readRecentStocks();
@@ -973,6 +1007,7 @@
 
         '<div class="vas-pulse-grid" id="vas-pulse-bar" aria-label="전종목 시장 요약"></div>' +
         '<div class="vas-hm-strip" id="vas-theme-heatmap" aria-label="5대 주식 테마 실시간 등락 히트맵"></div>' +
+        '<div class="vas-vl-bar" id="vas-vol-leader" hidden aria-label="실시간 거래량 TOP 5 리더보드"></div>' +
 
         '<div class="vas-toolbar">' +
           '<div class="vas-tabs" role="tablist">' +
