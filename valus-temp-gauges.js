@@ -20,6 +20,7 @@
     live: null,
     showMethod: false,
     mixId: 'balanced',
+    fxKrwAmt: 1000000,
     copied: false
   };
 
@@ -260,6 +261,123 @@
     '</svg>';
   }
 
+  function buildMacroEasyHtml() {
+    var lv = cache.live || (window.ValusLiveFeed && window.ValusLiveFeed.getSnapshot ? window.ValusLiveFeed.getSnapshot() : null);
+    var snap = (cache.macro && cache.macro.snapshots) ? cache.macro.snapshots : null;
+    if (!snap && !lv) return '';
+    snap = snap || {};
+
+    var usd = (lv && lv.fx && lv.fx.usdKrw > 500) ? Number(lv.fx.usdKrw) : Number(snap.usd_krw || 0);
+    var jpy100 = Number(snap.jpy100_krw || 0);
+    var eur = Number(snap.eur_krw || 0);
+    var btcKrw = (lv && lv.crypto && lv.crypto.BTC && lv.crypto.BTC.krw > 1000000) ? Number(lv.crypto.BTC.krw) : Number(snap.btc_krw || 0);
+    var us10 = snap.us_10y != null ? Number(snap.us_10y) : null;
+    var spread = snap.us_spread_10y2y != null ? Number(snap.us_spread_10y2y) : null;
+    var cpi = snap.us_cpi_yoy_pct != null ? Number(snap.us_cpi_yoy_pct) : null;
+    var m2 = snap.us_m2_yoy_pct != null ? Number(snap.us_m2_yoy_pct) : null;
+
+    var items = [];
+    if (usd > 0) {
+      items.push({
+        name: '원/달러 환율',
+        val: Math.round(usd).toLocaleString('ko-KR') + '원',
+        tone: usd >= 1420 ? 'hot' : (usd >= 1360 ? 'warm' : (usd <= 1300 ? 'cool' : 'mid')),
+        tag: usd >= 1420 ? '고환율 부담' : (usd >= 1360 ? '다소 높음' : (usd <= 1300 ? '환율 여유' : '안정 구간')),
+        desc: usd >= 1420 ? '해외주식·유학·여행 환전 비용이 비싼 편이에요.' : (usd <= 1350 ? '과거 고점보다 안정돼 해외주식·환전 부담이 덜해요.' : '평균 범위에서 등락하며 방향을 보는 구간이에요.')
+      });
+    }
+    if (jpy100 > 0) {
+      items.push({
+        name: '일본 100엔',
+        val: Math.round(jpy100).toLocaleString('ko-KR') + '원',
+        tone: jpy100 <= 880 ? 'cool' : (jpy100 >= 980 ? 'warm' : 'mid'),
+        tag: jpy100 <= 880 ? '엔저 구간' : (jpy100 >= 980 ? '엔화 강세' : '보통 구간'),
+        desc: jpy100 <= 880 ? '100엔 900원 아래라 일본 여행·엔화 환전이 유리해요.' : '예년 평균 수준으로 엔화 변동성을 지켜보는 구간이에요.'
+      });
+    }
+    if (us10 != null && isFinite(us10)) {
+      items.push({
+        name: '미국 10년 국채',
+        val: us10.toFixed(2) + '%',
+        tone: us10 >= 4.7 ? 'hot' : (us10 >= 4.2 ? 'warm' : (us10 <= 3.7 ? 'cool' : 'mid')),
+        tag: us10 >= 4.7 ? '고금리 압박' : (us10 >= 4.2 ? '금리 높음' : '금리 완화'),
+        desc: us10 >= 4.7 ? '전 세계 대출·성장주 금리 기준이 높아 보수적 접근이 좋아요.' : '시중 대출·채권 금리 부담이 점차 낮아지는 흐름이에요.'
+      });
+    }
+    if (spread != null && isFinite(spread)) {
+      items.push({
+        name: '장단기 금리차',
+        val: (spread >= 0 ? '+' : '') + spread.toFixed(2) + '%p',
+        tone: spread < 0 ? 'hot' : (spread < 0.25 ? 'mid' : 'cool'),
+        tag: spread < 0 ? '역전 경보' : '역전 해소',
+        desc: spread < 0 ? '단기 금리가 더 높아 경기 둔화 신호로 읽히는 구간이에요.' : '장기 금리가 더 높은 정상 구조로 침체 경보가 완화됐어요.'
+      });
+    }
+    if (cpi != null && isFinite(cpi)) {
+      items.push({
+        name: '미국 물가(CPI)',
+        val: cpi.toFixed(2) + '%',
+        tone: cpi >= 3.5 ? 'hot' : (cpi >= 2.7 ? 'warm' : 'mid'),
+        tag: cpi >= 3.5 ? '물가 높음' : (cpi >= 2.7 ? '목표 상회' : '물가 안정'),
+        desc: cpi >= 3.0 ? '연준 목표(2%)보다 높아 금리 인하 속도가 신중할 수 있어요.' : '물가 압력이 진정되며 금리 완화 여력이 커지는 흐름이에요.'
+      });
+    }
+    if (m2 != null && isFinite(m2)) {
+      items.push({
+        name: '글로벌 돈풀기(M2)',
+        val: (m2 >= 0 ? '+' : '') + m2.toFixed(2) + '%',
+        tone: m2 >= 4 ? 'mid' : (m2 < 0 ? 'cool' : 'warm'),
+        tag: m2 >= 4 ? '유동성 증가' : (m2 < 0 ? '유동성 축소' : '완만 증가'),
+        desc: m2 >= 4 ? '시중에 도는 돈이 늘어나 자산 가격 하단을 받쳐주는 편이에요.' : '시중 자금 증가가 둔화돼 현금 흐름 관리가 중요해요.'
+      });
+    }
+    if (!items.length) return '';
+
+    var amt = Number(cache.fxKrwAmt) || 1000000;
+    var presets = [
+      { v: 1000000, lbl: '100만원' },
+      { v: 10000000, lbl: '1천만원' },
+      { v: 100000000, lbl: '1억원' }
+    ];
+    var eqChips = [];
+    if (usd > 0) eqChips.push('<span class="vtg-fx-eq">🇺🇸 <strong>$' + Math.round(amt / usd).toLocaleString('ko-KR') + '</strong></span>');
+    if (jpy100 > 0) eqChips.push('<span class="vtg-fx-eq">🇯🇵 <strong>¥' + Math.round((amt / jpy100) * 100).toLocaleString('ko-KR') + '</strong></span>');
+    if (eur > 0) eqChips.push('<span class="vtg-fx-eq">🇪🇺 <strong>€' + Math.round(amt / eur).toLocaleString('ko-KR') + '</strong></span>');
+    if (btcKrw > 0) eqChips.push('<span class="vtg-fx-eq">₿ <strong>' + (amt / btcKrw).toFixed(4) + ' BTC</strong></span>');
+
+    return '<div class="vtg-macro-box" aria-label="어려운 거시·환율 지표 쉬운 1줄 번역">' +
+      '<div class="vtg-macro-top">' +
+        '<span class="vtg-macro-ttl">🚦 어려운 경제 지표, 쉬운 말 1줄 번역</span>' +
+        '<span class="vtg-macro-sub">미 연준(FRED)·공식 환율 실시간 반영</span>' +
+      '</div>' +
+      '<div class="vtg-macro-grid">' +
+        items.map(function (it) {
+          return '<div class="vtg-mc-card">' +
+            '<div class="vtg-mc-row">' +
+              '<span class="vtg-mc-name">' + esc(it.name) + '</span>' +
+              '<span class="vtg-badge ' + it.tone + '">' + esc(it.tag) + '</span>' +
+            '</div>' +
+            '<div class="vtg-mc-val">' + esc(it.val) + '</div>' +
+            '<div class="vtg-mc-desc">' + esc(it.desc) + '</div>' +
+          '</div>';
+        }).join('') +
+      '</div>' +
+      (eqChips.length
+        ? ('<div class="vtg-fx-strip">' +
+            '<div class="vtg-fx-l">' +
+              '<span class="vtg-fx-lbl">💱 지금 내 원화로 얼마?</span>' +
+              '<div class="vtg-fx-tabs">' +
+                presets.map(function (p) {
+                  return '<button type="button" class="vtg-fx-tab' + (amt === p.v ? ' is-on' : '') + '" data-vtg-fxamt="' + p.v + '">' + p.lbl + '</button>';
+                }).join('') +
+              '</div>' +
+            '</div>' +
+            '<div class="vtg-fx-eqs">' + eqChips.join('') + '</div>' +
+          '</div>')
+        : '') +
+    '</div>';
+  }
+
   function renderInto(host) {
     if (!host) return;
     var re = calcRealEstateTemp();
@@ -343,6 +461,8 @@
           '</div>';
         })() +
 
+        buildMacroEasyHtml() +
+
         (cache.showMethod
           ? ('<div class="vtg-method">' +
               '<div><strong>• 부동산 온도</strong>: 전국 핵심 501개 단지 실거래 전고점 회복률(50%) + 평균 전세가율 밸류(30%) + 최근 변동 추세(20%) 합산</div>' +
@@ -394,6 +514,12 @@
     host.querySelectorAll('[data-vtg-mix]').forEach(function (mb) {
       mb.onclick = function () {
         cache.mixId = mb.getAttribute('data-vtg-mix') || 'balanced';
+        renderInto(host);
+      };
+    });
+    host.querySelectorAll('[data-vtg-fxamt]').forEach(function (fb) {
+      fb.onclick = function () {
+        cache.fxKrwAmt = Number(fb.getAttribute('data-vtg-fxamt')) || 1000000;
         renderInto(host);
       };
     });

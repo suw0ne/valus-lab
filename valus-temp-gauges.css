@@ -313,3 +313,144 @@
   white-space: nowrap;
 }
 .vtg-mix-link:hover { text-decoration: underline; }
+
+/* VALUS LAB v195.0 — 어려운 거시·환율 지표 쉬운 1줄 번역 + 1클릭 환율 체감 바 */
+.vtg-macro-box {
+  margin-top: 12px;
+  padding: 13px 14px 12px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid #e5e8eb;
+}
+.vtg-macro-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.vtg-macro-ttl {
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: #191f28;
+  letter-spacing: -0.02em;
+}
+.vtg-macro-sub {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #6b7684;
+}
+.vtg-macro-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.vtg-mc-card {
+  background: #ffffff;
+  border: 1px solid #eef0f3;
+  border-radius: 12px;
+  padding: 10px 11px;
+  min-width: 0;
+}
+.vtg-mc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.vtg-mc-name {
+  font-size: 0.73rem;
+  font-weight: 800;
+  color: #4e5968;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vtg-mc-val {
+  font-size: 1.02rem;
+  font-weight: 900;
+  color: #111827;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  margin-bottom: 3px;
+}
+.vtg-mc-desc {
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: #4e5968;
+  line-height: 1.42;
+  word-break: keep-all;
+}
+.vtg-fx-strip {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #d9e0e7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.vtg-fx-l {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.vtg-fx-lbl {
+  font-size: 0.75rem;
+  font-weight: 900;
+  color: #191f28;
+}
+.vtg-fx-tabs {
+  display: inline-flex;
+  gap: 4px;
+}
+.vtg-fx-tab {
+  appearance: none;
+  border: 1px solid #d5dbe3;
+  background: #ffffff;
+  color: #4e5968;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-family: inherit;
+  font-size: 0.71rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.vtg-fx-tab.is-on {
+  background: #3182f6;
+  border-color: #3182f6;
+  color: #ffffff;
+}
+.vtg-fx-eqs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.vtg-fx-eq {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #ffffff;
+  border: 1px solid #e5e8eb;
+  border-radius: 9px;
+  padding: 4px 9px;
+  font-size: 0.74rem;
+  color: #333d4b;
+  font-variant-numeric: tabular-nums;
+}
+.vtg-fx-eq strong {
+  color: #111827;
+  font-weight: 900;
+}
+@media (max-width: 900px) {
+  .vtg-macro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .vtg-macro-grid { grid-template-columns: 1fr; gap: 7px; }
+  .vtg-fx-eq { font-size: 0.71rem; padding: 4px 7px; }
+}
