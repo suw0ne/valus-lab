@@ -758,7 +758,7 @@
     var moverEl = root.querySelector('#vas-mover-strip');
     if (moverEl) {
       var mvPool = ((state.tab.indexOf('us_') === 0) ? (state.usRows || []) : (state.krRows || [])).filter(function (x) {
-        return x && x.chgPct != null && isFinite(x.chgPct) && Math.abs(x.chgPct) > 0 && Math.abs(x.chgPct) <= 35;
+        return x && x.chgPct != null && isFinite(x.chgPct) && Math.abs(x.chgPct) >= 0.1 && Math.abs(x.chgPct) <= 35;
       });
       if (mvPool.length >= 3) {
         var gainers = mvPool.slice().sort(function (a, b) { return b.chgPct - a.chgPct; }).slice(0, 3);

@@ -676,6 +676,41 @@
     };
   }
 
+  function summarizePriceBands(list, dealMode) {
+    var arr = Array.isArray(list) ? list : [];
+    var defs = [
+      { key: "u5", label: "5억↓", count: 0 },
+      { key: "b5_10", label: "5~10억", count: 0 },
+      { key: "b10_20", label: "10~20억", count: 0 },
+      { key: "o20", label: "20억↑", count: 0 }
+    ];
+    var total = 0;
+    for (var i = 0; i < arr.length; i++) {
+      var a = (arr[i] && typeof arr[i].apt === "object" && arr[i].apt) ? arr[i].apt : arr[i];
+      if (!a) continue;
+      var p = dealMode === "rent"
+        ? Number((a.latest_jeonse && a.latest_jeonse.deposit_man) || (a.latest_rent && a.latest_rent.deposit_man) || 0)
+        : Number((a.latest_trade && a.latest_trade.price_man) || 0);
+      if (p <= 0) continue;
+      total++;
+      if (p <= 50000) defs[0].count++;
+      else if (p <= 100000) defs[1].count++;
+      else if (p <= 200000) defs[2].count++;
+      else defs[3].count++;
+    }
+    return {
+      total: total,
+      bands: defs.map(function (b) {
+        return {
+          key: b.key,
+          label: b.label,
+          count: b.count,
+          pct: total > 0 ? Math.round((b.count / total) * 100) : 0
+        };
+      })
+    };
+  }
+
   function summarizeByDong(list, dealMode, limit) {
     var cap = Math.max(1, Number(limit) || 5);
     var arr = Array.isArray(list) ? list : [];
@@ -1498,6 +1533,22 @@
           "</div>"
         : "";
 
+      var priceDist = summarizePriceBands(displayList, state.dealMode);
+      var priceDistHtml = priceDist.total >= 2
+        ? '<div class="vnm-pdist" id="vnmPriceDistBar" aria-label="현재 화면 가격대별 분포">' +
+            priceDist.bands.map(function (b) {
+              var isOn = state.priceBand === b.key;
+              return (
+                '<button type="button" class="vnm-pdist-btn' + (isOn ? " is-active" : "") + (b.count === 0 && !isOn ? " is-zero" : "") + '" data-pband="' + b.key + '" title="' + b.label + " " + b.count + '개 단지 필터">' +
+                  '<div class="vnm-pdist-top"><span>' + b.label + "</span><strong>" + b.count + "</strong></div>" +
+                  '<div class="vnm-pdist-bar"><div style="width:' + Math.max(b.count > 0 ? 6 : 0, b.pct) + '%"></div></div>' +
+                  '<span class="vnm-pdist-pct">' + b.pct + "%</span>" +
+                "</button>"
+              );
+            }).join("") +
+          "</div>"
+        : "";
+
       var vpActionsHtml = list.length > 0
         ? '<div class="vnm-vp-actions">' +
             '<button type="button" class="vnm-watch-tb-btn" id="vnmVpBriefBtn">📋 3줄 요약</button>' +
@@ -1514,6 +1565,7 @@
           (displayList.length > 0 ? '<div class="vnm-watch-toast" id="vnmVpToast"></div>' : "") +
           summaryBarHtml +
           dongRankBarHtml +
+          priceDistHtml +
           '<div class="vnm-sort-row">' + sortBtns + "</div>" +
         "</div>" +
         (rows
@@ -1525,6 +1577,20 @@
           var target = btn.getAttribute("data-dfilter") || "";
           state.dongFilter = state.dongFilter === target ? "" : target;
           renderViewportList();
+        });
+      });
+
+      drawerBody.querySelectorAll("[data-pband]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var target = btn.getAttribute("data-pband") || "all";
+          var next = state.priceBand === target ? "all" : target;
+          if (priceSel) {
+            priceSel.value = next;
+            priceSel.dispatchEvent(new Event("change"));
+          } else {
+            state.priceBand = next;
+            renderViewportPins();
+          }
         });
       });
 
@@ -2509,7 +2575,8 @@
     buildAreaBreakdown: buildAreaBreakdown,
     buildComplexShareUrl: buildComplexShareUrl,
     parseComplexParam: parseComplexParam,
-    computeTradeRangeStats: computeTradeRangeStats
+    computeTradeRangeStats: computeTradeRangeStats,
+    summarizePriceBands: summarizePriceBands
   };
 
   if (typeof module !== "undefined" && module.exports) {

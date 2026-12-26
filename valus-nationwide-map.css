@@ -1618,3 +1618,84 @@
 
 .vnm-rg-scale b.is-up { color: #e11d48; }
 .vnm-rg-scale b.is-down { color: #1b64da; }
+
+/* v15 현재 화면 가격대별 분포 미니 히스토그램 바 (1클릭 필터 연동) */
+.vnm-pdist {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.vnm-pdist-btn {
+  appearance: none;
+  border: 1px solid #e5e8eb;
+  background: #ffffff;
+  border-radius: 9px;
+  padding: 6px 7px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.vnm-pdist-btn:hover {
+  border-color: #1b64da;
+  background: #f4f8ff;
+}
+
+.vnm-pdist-btn.is-active {
+  border-color: #1b64da;
+  background: #eef4ff;
+  box-shadow: inset 0 0 0 1px rgba(27, 100, 218, 0.2);
+}
+
+.vnm-pdist-btn.is-zero {
+  opacity: 0.52;
+}
+
+.vnm-pdist-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 3px;
+  font-size: 0.68rem;
+  color: #4e5968;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.vnm-pdist-top strong {
+  font-size: 0.74rem;
+  font-weight: 900;
+  color: #191f28;
+}
+
+.vnm-pdist-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: #eef2f6;
+  overflow: hidden;
+}
+
+.vnm-pdist-bar > div {
+  height: 100%;
+  border-radius: 999px;
+  background: #1b64da;
+}
+
+.vnm-pdist-pct {
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: #6b7684;
+}
+
+.vnm-pdist-btn.is-active .vnm-pdist-top span,
+.vnm-pdist-btn.is-active .vnm-pdist-top strong,
+.vnm-pdist-btn.is-active .vnm-pdist-pct {
+  color: #1b64da;
+}
