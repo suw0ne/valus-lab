@@ -1,9 +1,13 @@
 # Valus Lab — Google Search / Gemini AI Overviews & AI Crawlers Allow Policy
 User-agent: *
 Allow: /
+Disallow: /valus-lab/pro/
+Disallow: /pro/
 
 User-agent: Googlebot
 Allow: /
+Disallow: /valus-lab/pro/
+Disallow: /pro/
 
 User-agent: Google-Extended
 Allow: /

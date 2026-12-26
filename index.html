@@ -7,6 +7,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://pagead2.googlesyndication.com https://t1.daumcdn.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: blob: https://tiles.openfreemap.org https://server.arcgisonline.com https://cdn.jsdelivr.net https://suw0ne.github.io; font-src 'self' data: https://cdn.jsdelivr.net https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org https://server.arcgisonline.com https://router.project-osrm.org https://cdn.jsdelivr.net https://abacus.jasoncameron.dev https://api.upbit.com https://api.binance.com https://open.er-api.com https://api.frankfurter.app https://api.alternative.me https://api.coingecko.com; media-src 'self' blob:; worker-src 'self' blob:; child-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';" />
   <script src="./valus-security-shield.js?v=460"></script>
+  <script src="./valus-free-only.js?v=1830"></script>
   <title>VALUS LAB | 부동산·청약 안전마진 · 글로벌 경제 리서치</title>
   <meta name="description" content="청약홈·LH 안전마진, 한국·미국 경제, 원/달러 환율, 비트코인 거시 방향성과 6대 무료 금융 시뮬레이터를 한곳에서 검증하는 밸루스 프라이빗 리서치 랩." />
   <meta property="og:site_name" content="VALUS RESEARCH · 밸루스 랩" />
@@ -8812,7 +8813,7 @@
           <span>검색</span>
         </button>
         <button type="button" class="font-toggle-btn" id="font-toggle-btn" aria-pressed="false" hidden title="본문 글자 크기 크게 보기 전환" onclick="toggleFontSize()">가+ 크게</button>
-        <a href="./pro/#pricing" class="header-action" style="background:#111827; color:#ffffff; border-color:#111827; font-weight:800;">
+        <a href="./pro/#pricing" class="header-action" hidden style="display:none;background:#111827; color:#ffffff; border-color:#111827; font-weight:800;">
           PRO
         </a>
       </div>
@@ -8842,8 +8843,8 @@
     <button type="button" class="mobile-cat-pill" data-cat="us" onclick="jumpToCategory('us')">미국경제</button>
     <button type="button" class="mobile-cat-pill" data-cat="fx" onclick="jumpToCategory('fx')">환율·BTC</button>
     <button type="button" class="mobile-cat-pill" data-cat="calc" onclick="jumpToCategory('calc')">계산기</button>
-    <button type="button" class="mobile-cat-pill" data-cat="guide" onclick="jumpToCategory('guide')">툴킷</button>
-    <a class="mobile-cat-pill" href="./pro/" style="text-decoration:none;background:#0b1324;color:#e7c888;border-color:#0b1324;">PRO</a>
+    <button type="button" class="mobile-cat-pill" data-cat="guide" hidden onclick="jumpToCategory('guide')">툴킷</button>
+    <a class="mobile-cat-pill" href="./pro/" hidden style="display:none;text-decoration:none;background:#0b1324;color:#e7c888;border-color:#0b1324;">PRO</a>
   </nav>
 
   <main>
@@ -10151,7 +10152,7 @@
             <div class="compare-tray-head">
               <div>
                 <h3>내 청약·분양 후보 단지 비교함 <span class="compare-tray-sub" id="compare-tray-count">(0 / 2 · 무료)</span></h3>
-                <p class="compare-tray-sub">무료 버전은 최대 2개 단지 비교를 지원합니다. 3~10개 단지 비교 및 내 연봉·현금 전 단지 자동 판정은 <a href="./pro/#screener" style="color:var(--accent);font-weight:700;text-decoration:underline;">VALUS PRO(월 ₩5,900)</a>에서 무제한 이용하세요.</p>
+                <p class="compare-tray-sub">후보 단지 최대 2곳을 나란히 비교할 수 있습니다.</p>
               </div>
               <button type="button" class="compare-mini-btn" onclick="clearCompareItems()">비교함 비우기</button>
             </div>

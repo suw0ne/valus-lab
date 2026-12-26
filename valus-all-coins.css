@@ -1325,3 +1325,86 @@ button.vacn-pulse-card:hover {
   color: #ffffff;
   border-color: #5b21b6;
 }
+
+/* v10 단일 코인 1초 공유 딥링크 & 24h 거래대금 TOP 5 리더보드 스트립 */
+.vacn-d-head-btns {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.vacn-volbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: #f8fafc;
+  border: 1px solid #e5e8eb;
+  border-radius: 12px;
+  padding: 8px 11px;
+  margin-bottom: 12px;
+}
+
+.vacn-volbar-lbl {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #191f28;
+  white-space: nowrap;
+}
+
+.vacn-volbar-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex: 1 1 260px;
+}
+
+.vacn-vol-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid #dbe3ee;
+  background: #ffffff;
+  color: #191f28;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.vacn-vol-chip:hover,
+.vacn-vol-chip.is-active {
+  border-color: #1b64da;
+  background: #eef4ff;
+}
+
+.vacn-vol-rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #191f28;
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 900;
+}
+
+.vacn-vol-amt {
+  color: #4e5968;
+  font-size: 0.71rem;
+  font-weight: 700;
+}
+
+.vacn-vol-ch {
+  font-size: 0.71rem;
+  font-weight: 800;
+}
+
+.vacn-vol-ch.is-up { color: #e11d48; }
+.vacn-vol-ch.is-down { color: #1b64da; }
