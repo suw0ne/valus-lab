@@ -181,6 +181,21 @@
     return pos !== null && pos <= (Number(thresholdPct) || 15);
   }
 
+  function pickTop2CompareSyms(rows) {
+    var out = [];
+    var seen = Object.create(null);
+    var arr = Array.isArray(rows) ? rows : [];
+    for (var i = 0; i < arr.length; i++) {
+      var raw = typeof arr[i] === "string" ? arr[i] : (arr[i] && arr[i].s);
+      var sym = String(raw || "").trim().toUpperCase();
+      if (!sym || seen[sym]) continue;
+      seen[sym] = true;
+      out.push(sym);
+      if (out.length === 2) break;
+    }
+    return out.length === 2 ? out : [];
+  }
+
   function buildFilteredCoinsCsv(rows, limit) {
     var cap = Math.max(1, Number(limit) || 20);
     var arr = (Array.isArray(rows) ? rows : []).slice(0, cap);
@@ -1101,6 +1116,7 @@
                 '<div><span>관심 1위</span><strong class="is-up">' + esc(watchSummary.topCoin ? watchSummary.topCoin.s + " " + (watchSummary.topCoin.ch > 0 ? "+" : "") + watchSummary.topCoin.ch.toFixed(2) + "%" : "-") + "</strong></div>" +
               "</div>" +
               '<div class="vacn-wb-actions">' +
+                (watchSummary.count >= 2 ? '<button type="button" class="vacn-cmp-act is-top2" id="vacnWatchCmpTop2Btn">⚖️ 상위2 비교</button>' : "") +
                 '<button type="button" class="vacn-cmp-act" id="vacnWatchCopyBtn">📋 관심 브리핑 복사</button>' +
                 '<button type="button" class="vacn-cmp-act" id="vacnWatchCsvBtn">📥 CSV 내보내기</button>' +
                 '<span class="vacn-wb-toast" id="vacnWatchToast"></span>' +
@@ -1120,7 +1136,13 @@
         ? '<div class="vacn-recent-bar" id="vacnRecentBar">' +
             '<span class="vacn-recent-lbl">🕘 최근 본 코인</span>' +
             recList.map(function (r) {
-              return '<button type="button" class="vacn-recent-chip" data-recent-coin="' + esc(r.s) + '">' + esc(r.ko) + " <small>" + esc(r.s) + "</small></button>";
+              var isRCmp = state.compareSyms.indexOf(r.s) >= 0;
+              return (
+                '<span class="vacn-recent-pill">' +
+                  '<button type="button" class="vacn-recent-chip" data-recent-coin="' + esc(r.s) + '">' + esc(r.ko) + " <small>" + esc(r.s) + "</small></button>" +
+                  '<button type="button" class="vacn-recent-cmp' + (isRCmp ? " is-on" : "") + '" data-cmp="' + esc(r.s) + '" title="1초 비교 담기">⚖️</button>' +
+                "</span>"
+              );
             }).join("") +
             '<button type="button" class="vacn-recent-clr" id="vacnRecentClear">지우기</button>' +
           "</div>"
@@ -1390,6 +1412,21 @@
         });
       }
 
+      var wCmpTop2Btn = root.querySelector("#vacnWatchCmpTop2Btn");
+      if (wCmpTop2Btn) {
+        wCmpTop2Btn.addEventListener("click", function () {
+          var sum = summarizeWatchlist(state.items, readWatch());
+          var pair = pickTop2CompareSyms(sum.rows);
+          if (pair.length === 2) {
+            comparePair(pair[0], pair[1]);
+            var dock = root.querySelector("#vacnCompareDock");
+            if (dock && typeof dock.scrollIntoView === "function") {
+              dock.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+          }
+        });
+      }
+
       var wCopyBtn = root.querySelector("#vacnWatchCopyBtn");
       if (wCopyBtn) {
         wCopyBtn.addEventListener("click", function () {
@@ -1567,6 +1604,7 @@
     is52wNearHigh: is52wNearHigh,
     is52wNearLow: is52wNearLow,
     buildFilteredCoinsCsv: buildFilteredCoinsCsv,
+    pickTop2CompareSyms: pickTop2CompareSyms,
     evaluateKimpGauge: evaluateKimpGauge,
     calcPeriodReturnPct: calcPeriodReturnPct,
     calcPeriodPosition: calcPeriodPosition,

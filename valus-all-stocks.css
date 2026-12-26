@@ -804,3 +804,31 @@
   transition: background-color 120ms ease, border-color 120ms ease;
 }
 .vas-reset-btn:hover { background: #ffe4e6; border-color: #fda4af; }
+
+/* VALUS LAB v181.0 — 최근 본 종목 인라인 ⚖️ 1초 비교 필 (3대 자산 100% 대칭) */
+.vas-recent-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid #d1d6db;
+  background: #ffffff;
+  overflow: hidden;
+}
+.vas-recent-pill .vas-recent-chip {
+  border: none;
+  border-radius: 0;
+  padding: 5px 8px 5px 10px;
+}
+.vas-recent-cmp {
+  appearance: none;
+  border: none;
+  border-left: 1px solid #e5e8eb;
+  background: #f8fafc;
+  color: #4e5968;
+  font-size: 0.72rem;
+  padding: 5px 7px;
+  cursor: pointer;
+  line-height: 1;
+}
+.vas-recent-cmp:hover { background: #eff6ff; color: #1d4ed8; }
+.vas-recent-cmp.is-on { background: #1b64da; color: #ffffff; }

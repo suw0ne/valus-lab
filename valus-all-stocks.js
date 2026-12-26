@@ -728,12 +728,31 @@
         recentEl.innerHTML =
           '<span class="vas-recent-lbl">🕘 최근 본 종목</span>' +
           recList.map(function (r) {
-            return '<button type="button" class="vas-recent-chip" data-vas-recent="' + esc(r.code) + '">' + esc(r.name.slice(0, 12)) + ' <small>' + esc(r.code) + '</small></button>';
+            var inCmp = isInCompare(r.code);
+            return '<span class="vas-recent-pill">' +
+              '<button type="button" class="vas-recent-chip" data-vas-recent="' + esc(r.code) + '">' + esc(r.name.slice(0, 12)) + ' <small>' + esc(r.code) + '</small></button>' +
+              '<button type="button" class="vas-recent-cmp' + (inCmp ? ' is-on' : '') + '" data-vas-rcmp="' + esc(r.code) + '" title="1:1 비교 담기">⚖️</button>' +
+            '</span>';
           }).join('') +
           '<button type="button" class="vas-recent-clr" id="vas-recent-clear" title="최근 기록 지우기">지우기</button>';
         recentEl.querySelectorAll('[data-vas-recent]').forEach(function (rb) {
           rb.onclick = function () {
             focusStock(rb.getAttribute('data-vas-recent'));
+          };
+        });
+        recentEl.querySelectorAll('[data-vas-rcmp]').forEach(function (cb) {
+          cb.onclick = function () {
+            var code = cb.getAttribute('data-vas-rcmp');
+            Promise.all([ensureKr(), ensureUs()]).then(function () {
+              var all = (state.krRows || []).concat(state.usRows || []);
+              var hit = all.find(function (x) { return x.code === code; });
+              if (hit) {
+                toggleCompareStock(hit);
+                renderTableOnly();
+                var cd = root.querySelector('#vas-cmp-dock');
+                if (cd && state.compareList.length === 2) cd.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+              }
+            });
           };
         });
         var rcBtn = recentEl.querySelector('#vas-recent-clear');
@@ -769,10 +788,20 @@
               '<span>상승 ' + wUp + ' / 전체 ' + wRows.length + '</span>' +
             '</div>' +
             '<div class="vas-acts">' +
+              (wRows.length >= 2 ? '<button type="button" class="vas-btn-info" id="vas-watch-cmp2">⚖️ 상위2 비교</button>' : '') +
               '<button type="button" class="vas-btn-info" id="vas-watch-copy">📋 관심 3줄 복사</button>' +
               '<button type="button" class="vas-btn-sim" id="vas-watch-csv">📥 CSV 내보내기</button>' +
             '</div>' +
           '</div>';
+        var wCmp2Btn = watchBarEl.querySelector('#vas-watch-cmp2');
+        if (wCmp2Btn && wRows.length >= 2) {
+          wCmp2Btn.onclick = function () {
+            state.compareList = [wRows[0], wRows[1]];
+            renderTableOnly();
+            var cd = root.querySelector('#vas-cmp-dock');
+            if (cd) cd.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          };
+        }
         var wCopyBtn = watchBarEl.querySelector('#vas-watch-copy');
         if (wCopyBtn) {
           wCopyBtn.onclick = function () {

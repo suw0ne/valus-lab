@@ -1279,3 +1279,49 @@ button.vacn-pulse-card:hover {
   color: #ffffff;
   border-color: #0b7a4b;
 }
+
+/* v9 최근 본 코인 인라인 ⚖️ 비교 & 관심 상위 2종 바로 비교 */
+.vacn-recent-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid #d1d6db;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.vacn-recent-pill .vacn-recent-chip {
+  border: 0;
+  border-radius: 0;
+  padding: 5px 7px 5px 10px;
+}
+
+.vacn-recent-cmp {
+  appearance: none;
+  border: 0;
+  border-left: 1px solid #e5e8eb;
+  background: #f8fafc;
+  color: #5b21b6;
+  padding: 5px 8px;
+  font-size: 0.72rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.vacn-recent-cmp:hover,
+.vacn-recent-cmp.is-on {
+  background: #f5f3ff;
+  color: #4c1d95;
+}
+
+.vacn-cmp-act.is-top2 {
+  border-color: #ddd6fe;
+  background: #f5f3ff;
+  color: #5b21b6;
+}
+
+.vacn-cmp-act.is-top2:hover {
+  background: #5b21b6;
+  color: #ffffff;
+  border-color: #5b21b6;
+}
