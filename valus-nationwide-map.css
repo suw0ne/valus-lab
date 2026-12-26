@@ -1101,3 +1101,30 @@
   background: #fff1f2;
   color: #e11d48;
 }
+
+/* v8 전국 시군구 랭킹 퀵 점프 & 핀 겹침 방지 +N 클러스터 배지 */
+.vnm-rank-select {
+  height: 29px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid #bfd4ff;
+  background: #eef4ff;
+  color: #1b64da;
+  font-size: 0.74rem;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.vnm-pin-more {
+  display: inline-block;
+  margin-left: 3px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #191f28;
+  color: #ffffff;
+  font-size: 0.62rem;
+  font-weight: 800;
+  vertical-align: middle;
+}

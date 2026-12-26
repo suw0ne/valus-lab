@@ -380,6 +380,64 @@
     }
   }
 
+  function buildDistrictRankOptions(districts) {
+    var list = (districts || []).filter(function (d) {
+      return d && d.lat && d.lng && Number(d.complex_count || 0) > 0;
+    });
+    var byPrice = list
+      .filter(function (d) { return Number(d.avg_84_man || 0) > 0 && Number(d.trade_count || 0) >= 50; })
+      .slice()
+      .sort(function (a, b) { return Number(b.avg_84_man || 0) - Number(a.avg_84_man || 0); })
+      .slice(0, 10);
+    var byVol = list
+      .slice()
+      .sort(function (a, b) { return Number(b.trade_count || 0) - Number(a.trade_count || 0); })
+      .slice(0, 10);
+    var byValue = list
+      .filter(function (d) {
+        var avg = Number(d.avg_84_man || 0);
+        return avg >= 25000 && avg <= 65000 && Number(d.trade_count || 0) >= 300;
+      })
+      .slice()
+      .sort(function (a, b) { return Number(b.trade_count || 0) - Number(a.trade_count || 0); })
+      .slice(0, 10);
+    return {
+      topPrice: byPrice,
+      topVol: byVol,
+      topValue: byValue
+    };
+  }
+
+  function declutterViewportPins(sortedCandidates, zoom, cap) {
+    var list = Array.isArray(sortedCandidates) ? sortedCandidates : [];
+    var z = Number(zoom) || 13;
+    var limit = Number(cap) || 180;
+    // 줌 레벨별 위경도 그리드 셀 크기 (호갱노노·네이버부동산식 핀 겹침 방지)
+    var cellLat = z >= 15.4 ? 0.00028 : z >= 14.3 ? 0.00085 : z >= 13.1 ? 0.0019 : 0.0038;
+    var cellLng = cellLat * 1.25;
+    var cells = Object.create(null);
+    var picked = [];
+    for (var i = 0; i < list.length; i++) {
+      var item = list[i];
+      var a = item.apt || item;
+      var lat = Number(a.lat || 0);
+      var lng = Number(a.lng || 0);
+      if (!lat || !lng) continue;
+      var gx = Math.floor(lng / cellLng);
+      var gy = Math.floor(lat / cellLat);
+      var key = gx + ":" + gy;
+      if (cells[key]) {
+        cells[key].clusterExtra++;
+        continue;
+      }
+      if (picked.length >= limit) continue;
+      var wrapped = { apt: a, dName: item.dName || "", clusterExtra: 0 };
+      cells[key] = wrapped;
+      picked.push(wrapped);
+    }
+    return picked;
+  }
+
   function copyTextSafe(txt) {
     if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
       return navigator.clipboard.writeText(txt).then(function () { return true; }).catch(function () { return fallbackCopy(txt); });
@@ -450,6 +508,9 @@
               '<button type="button" class="vnm-reg-chip" data-fly="35.8581,128.6306,12.5,27260">대구 수성</button>' +
               '<button type="button" class="vnm-reg-chip" data-fly="36.4801,127.2890,12.3,36110">세종</button>' +
               '<button type="button" class="vnm-reg-chip" data-fly="36.4,127.8,6.6,">전국</button>' +
+              '<select id="vnmRankJumpSelect" class="vnm-rank-select" aria-label="전국 시군구 랭킹 바로가기">' +
+                '<option value="">🏆 전국 시군구 TOP 점프</option>' +
+              "</select>" +
             "</div>" +
           "</div>" +
           '<div class="vnm-controls">' +
@@ -521,6 +582,7 @@
     var newBuildBtn = root.querySelector("#vnmNewBuildBtn");
     var highJeonseBtn = root.querySelector("#vnmHighJeonseBtn");
     var gpsBtn = root.querySelector("#vnmGpsBtn");
+    var rankJumpSel = root.querySelector("#vnmRankJumpSelect");
 
     function clearMarkers() {
       for (var i = 0; i < state.markers.length; i++) {
@@ -1236,14 +1298,14 @@
         }
       });
 
-      // 거래량 많은 단지 우선 + 줌 확대 시 더 많이 표시 (최대 320핀)
-      var cap = zoom >= 14.5 ? 320 : zoom >= 13.2 ? 220 : 140;
+      // 거래량·정밀좌표 우선 정렬 + 줌 적응형 그리드 디클러터링으로 핀 겹침 방지
+      var cap = zoom >= 14.5 ? 240 : zoom >= 13.2 ? 150 : 95;
       candidates.sort(function (x, y) {
-        var tx = Number(x.apt.trade_count || 0) + Number(x.apt.rent_count || 0);
-        var ty = Number(y.apt.trade_count || 0) + Number(y.apt.rent_count || 0);
+        var tx = Number(x.apt.trade_count || 0) + Number(x.apt.rent_count || 0) + (x.apt.coord_quality === "exact" ? 15 : 0);
+        var ty = Number(y.apt.trade_count || 0) + Number(y.apt.rent_count || 0) + (y.apt.coord_quality === "exact" ? 15 : 0);
         return ty - tx;
       });
-      var toShow = candidates.slice(0, cap);
+      var toShow = declutterViewportPins(candidates, zoom, cap);
 
       toShow.forEach(function (item) {
         var a = item.apt;
@@ -1257,10 +1319,11 @@
         el.type = "button";
         el.className = "vnm-pin" + (state.dealMode === "rent" ? " is-rent" : "") + (isNewHigh ? " is-high" : "") + (isDropDeal ? " is-drop" : "");
         var shortName = String(a.apt || "").slice(0, 8);
+        var extraBadge = item.clusterExtra > 0 ? '<span class="vnm-pin-more">+' + item.clusterExtra + "</span>" : "";
         el.innerHTML =
-          '<span class="vnm-pin-price">' + esc(fmtUk(p)) + "</span>" +
+          '<span class="vnm-pin-price">' + esc(fmtUk(p)) + extraBadge + "</span>" +
           '<span class="vnm-pin-name">' + esc(shortName) + "</span>";
-        el.title = (a.dong || "") + " " + (a.apt || "") + " · " + fmtManFull(p);
+        el.title = (a.dong || "") + " " + (a.apt || "") + " · " + fmtManFull(p) + (item.clusterExtra > 0 ? " (인근 +" + item.clusterExtra + "단지 · 확대 시 펼침)" : "");
         el.addEventListener("click", function (ev) {
           ev.stopPropagation();
           openDetail(a, item.dName);
@@ -1511,6 +1574,21 @@
       }
     }
 
+    if (rankJumpSel) {
+      rankJumpSel.addEventListener("change", function () {
+        var val = String(rankJumpSel.value || "");
+        if (!val) return;
+        var parts = val.split(",");
+        var lat = Number(parts[0]), lng = Number(parts[1]), lawd = parts[2] || "";
+        if (lawd) state.selectedLawd = lawd;
+        root.querySelectorAll("[data-fly]").forEach(function (b) { b.classList.remove("is-active"); });
+        if (state.map && lat && lng) {
+          state.map.flyTo({ center: [lng, lat], zoom: 13.1, duration: 750 });
+        }
+        rankJumpSel.value = "";
+      });
+    }
+
     // 초기화: index.json 로드 + MapLibre GL 부트
     (async function init() {
       try {
@@ -1521,6 +1599,25 @@
           "개 단지 · 실거래 " +
           Number(state.indexData.total_trades || 568685).toLocaleString("ko-KR") +
           "건";
+        if (rankJumpSel && state.indexData.districts) {
+          var ranks = buildDistrictRankOptions(state.indexData.districts);
+          var mkOpt = function (d, tail) {
+            return '<option value="' + d.lat + "," + d.lng + "," + esc(d.lawd_cd) + '">' +
+              esc((d.sido_name || "").replace(/특별자치도|특별자치시|특별시|광역시|도$/g, "") + " " + (d.sigungu_name || "")) +
+              " (" + esc(tail) + ")</option>";
+          };
+          rankJumpSel.innerHTML =
+            '<option value="">🏆 전국 시군구 TOP 점프</option>' +
+            '<optgroup label="🏆 국평(84㎡) 평균가 TOP 10">' +
+              ranks.topPrice.map(function (d, idx) { return mkOpt(d, (idx + 1) + "위 · " + fmtUk(d.avg_84_man)); }).join("") +
+            "</optgroup>" +
+            '<optgroup label="🔥 실거래 거래량 TOP 10">' +
+              ranks.topVol.map(function (d, idx) { return mkOpt(d, (idx + 1) + "위 · " + Number(d.trade_count || 0).toLocaleString("ko-KR") + "건"); }).join("") +
+            "</optgroup>" +
+            '<optgroup label="💎 3~6억대 실수요 거래 TOP 10">' +
+              ranks.topValue.map(function (d) { return mkOpt(d, "국평 " + fmtUk(d.avg_84_man)); }).join("") +
+            "</optgroup>";
+        }
       } catch (e) {
         statBadge.textContent = "전국 데이터 로드 오류";
         return;
@@ -1627,7 +1724,9 @@
     parseSavedAptId: parseSavedAptId,
     encodeComparePair: encodeComparePair,
     parseCompareParam: parseCompareParam,
-    buildCompareShareUrl: buildCompareShareUrl
+    buildCompareShareUrl: buildCompareShareUrl,
+    buildDistrictRankOptions: buildDistrictRankOptions,
+    declutterViewportPins: declutterViewportPins
   };
 
   if (typeof module !== "undefined" && module.exports) {

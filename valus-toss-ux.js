@@ -27,6 +27,8 @@
     quotes: null,
     topApts: TOP_APTS_PREVIEW.slice(),
     aptCount: 501,
+    stockCount: 16537,
+    coinCount: 701,
     briefings: [],
     wizStep: 1,
     wizIncome: 9000,
@@ -547,7 +549,7 @@
         '<section class="vtoss-panel" aria-label="주요 주식 · ETF · 코인">' +
           '<div class="vtoss-panel-head">' +
             '<h2 class="vtoss-panel-title">주요 주식 · ETF · 코인</h2>' +
-            '<button type="button" class="vtoss-more-btn vtoss-open-allstocks-btn" id="vtoss-open-allstocks-top">전종목 16,537 ›</button>' +
+            '<button type="button" class="vtoss-more-btn vtoss-open-allstocks-btn" id="vtoss-open-allstocks-top">전종목 ' + Number(state.stockCount || 16537).toLocaleString('ko-KR') + ' ›</button>' +
           '</div>' +
           '<div class="vtoss-rows">' +
             marketRows.map(function (mr) {
@@ -560,8 +562,8 @@
             }).join('') +
           '</div>' +
           '<div class="vtoss-calm-foot">' +
-            '<button type="button" class="vtoss-calm-btn is-accent vtoss-open-allstocks-btn" id="vtoss-open-allstocks">주식 전종목 16,537</button>' +
-            '<button type="button" class="vtoss-calm-btn" id="vtoss-open-allcoins" data-act="btc">코인 744 · 김프</button>' +
+            '<button type="button" class="vtoss-calm-btn is-accent vtoss-open-allstocks-btn" id="vtoss-open-allstocks">주식 전종목 ' + Number(state.stockCount || 16537).toLocaleString('ko-KR') + '</button>' +
+            '<button type="button" class="vtoss-calm-btn" id="vtoss-open-allcoins" data-act="btc">코인 ' + Number(state.coinCount || 701).toLocaleString('ko-KR') + ' · 김프</button>' +
             '<button type="button" class="vtoss-calm-btn" id="vtoss-open-stocksim">예상수익 계산</button>' +
           '</div>' +
         '</section>' +
@@ -945,6 +947,28 @@
       .then(function (q) {
         if (q) {
           state.quotes = q;
+          renderFeed(host);
+        }
+      })
+      .catch(function () {});
+
+    fetch('./stocks_all/meta.json')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (sm) {
+        var gt = Number(sm && sm.counts && sm.counts.grand_total);
+        if (gt > 1000) {
+          state.stockCount = gt;
+          renderFeed(host);
+        }
+      })
+      .catch(function () {});
+
+    fetch('./coins_all/coins_master.json')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (cm) {
+        var ct = Number((cm && cm.total) || (cm && Array.isArray(cm.items) && cm.items.length) || 0);
+        if (ct > 100) {
+          state.coinCount = ct;
           renderFeed(host);
         }
       })

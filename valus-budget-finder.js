@@ -317,8 +317,10 @@
         if (state.sidoCd !== "ALL" && lawd.slice(0, 2) !== state.sidoCd) continue;
         if (state.lawdFilter !== "ALL" && lawd !== state.lawdFilter) continue;
         if (q) {
+          var qComp = q.replace(/\s+/g, "");
           var hay = (String(r[0] || "") + " " + String(r[1] || "") + " " + String(r[3] || "")).toLowerCase();
-          if (hay.indexOf(q) === -1) continue;
+          var hayComp = hay.replace(/\s+/g, "");
+          if (hay.indexOf(q) === -1 && hayComp.indexOf(qComp) === -1) continue;
         }
         out.push({
           apt: r[0],
@@ -373,8 +375,9 @@
         '<div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;">' +
         '  <button type="button" data-vbf-act="toggle-watch" style="width:100%;border:1px solid rgba(49,130,246,0.3);background:' + (isWatched(item.lawd_cd, item.apt, item.dong) ? "#191f28;color:#ffffff" : "#ffffff;color:#1b64da") + ';font-size:0.8rem;font-weight:800;padding:9px;border-radius:9px;cursor:pointer;font-family:inherit;">' + (isWatched(item.lawd_cd, item.apt, item.dong) ? "★ 내 관심 단지에 저장됨 (클릭 시 해제)" : "☆ 내 관심 단지에 담기 (비교·추적)") + "</button>" +
         '  <button type="button" class="vbf-copy-btn" data-vbf-act="copy-verdict">' + (state.copiedBrief ? "✓ 판정 3줄 요약 복사 완료!" : "📋 이 단지 내 지갑 판정 3줄 복사") + "</button>" +
-        '  <a href="./nationwide-trades.html?lawd=' + encodeURIComponent(item.lawd_cd) + "&apt=" + encodeURIComponent(item.apt) + "&dong=" + encodeURIComponent(item.dong) + '" style="flex:1;text-align:center;text-decoration:none;font-size:0.78rem;font-weight:700;padding:8px;border-radius:9px;background:#ffffff;border:1px solid rgba(15,23,42,0.14);color:#191f28;">실거래 추이 보기</a>' +
-        '  <a href="./compare-rankings.html?lawdA=' + encodeURIComponent(item.lawd_cd) + "&aptA=" + encodeURIComponent(item.apt) + "&dongA=" + encodeURIComponent(item.dong) + '" style="flex:1;text-align:center;text-decoration:none;font-size:0.78rem;font-weight:700;padding:8px;border-radius:9px;background:#eef4ff;color:#1b64da;">1:1 비교하기</a>' +
+        '  <a href="./index.html?mapLawd=' + encodeURIComponent(item.lawd_cd) + "&mapApt=" + encodeURIComponent(item.apt) + "&mapDong=" + encodeURIComponent(item.dong) + '" style="flex:1;text-align:center;text-decoration:none;font-size:0.78rem;font-weight:800;padding:8px;border-radius:9px;background:#191f28;color:#ffffff;">🗺️ 지도 보기</a>' +
+        '  <a href="./nationwide-trades.html?lawd=' + encodeURIComponent(item.lawd_cd) + "&apt=" + encodeURIComponent(item.apt) + "&dong=" + encodeURIComponent(item.dong) + '" style="flex:1;text-align:center;text-decoration:none;font-size:0.78rem;font-weight:700;padding:8px;border-radius:9px;background:#ffffff;border:1px solid rgba(15,23,42,0.14);color:#191f28;">실거래 추이</a>' +
+        '  <a href="./compare-rankings.html?lawdA=' + encodeURIComponent(item.lawd_cd) + "&aptA=" + encodeURIComponent(item.apt) + "&dongA=" + encodeURIComponent(item.dong) + '" style="flex:1;text-align:center;text-decoration:none;font-size:0.78rem;font-weight:700;padding:8px;border-radius:9px;background:#eef4ff;color:#1b64da;">1:1 비교</a>' +
         "</div>" +
         '<div class="vbf-bridge-3">' +
         '  <a class="vbf-bridge-tile" href="./policy-loan-fit.html">🏦 정책대출<span>신생아·디딤돌</span></a>' +
