@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25 12:22 KST",
+  "updated_at": "2026-12-26 10:12 KST",
   "source": "Yahoo Finance 공개 시세(장중/직전 종가 기준)",
   "indices": {
     "idx_kospi": {
@@ -224,7 +224,7 @@
       "price": 183700.0,
       "prev_close": 180800.0,
       "chg_pct": 1.6,
-      "low52": 111100.0,
+      "low52": 112400.0,
       "high52": 374500.0,
       "series": {
         "1M": [
@@ -278,7 +278,7 @@
       "price": 1178000.0,
       "prev_close": 1177000.0,
       "chg_pct": 0.08,
-      "low52": 588000.0,
+      "low52": 590000.0,
       "high52": 2987000.0,
       "series": {
         "1M": [

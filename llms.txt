@@ -2,7 +2,7 @@
 
 > 전국 43,973개 아파트 실거래·한·미 16,492 전종목 탐색·3대 시장 온도계와 40종 무료 금융·부동산·세금·대출·퇴직금·자동차 계산기를 100% 브라우저 로컬(서버 미전송·무료 0원)로 제공하는 종합 의사결정 허브입니다.
 
-- 최종 업데이트: 2026-12-25
+- 최종 업데이트: 2026-12-26
 - 공식 URL: https://suw0ne.github.io/valus-lab/
 - VALUS PRO 구독 포털(청약 안전마진 볼트·위클리 브리핑·마스터 엑셀 DB): https://suw0ne.github.io/valus-lab/pro/
 - 리서치 브리핑 아카이브(61편): https://suw0ne.github.io/valus-lab/briefings/

@@ -106,6 +106,62 @@
     ].join("\n");
   }
 
+  function parseCompareParam(searchStr) {
+    try {
+      var qs = new URLSearchParams(String(searchStr || ""));
+      var raw = String(qs.get("ccmp") || "").trim();
+      if (!raw) return [];
+      var parts = raw.split(/[~,]/).map(function (s) { return s.trim().toUpperCase(); }).filter(Boolean);
+      if (parts.length < 2 || parts[0] === parts[1]) return [];
+      return [parts[0], parts[1]];
+    } catch (e) { return []; }
+  }
+
+  function buildCompareShareUrl(baseHref, symA, symB) {
+    var a = String(symA || "").trim().toUpperCase();
+    var b = String(symB || "").trim().toUpperCase();
+    if (!a || !b || a === b) return String(baseHref || "");
+    try {
+      var u = new URL(String(baseHref || "https://suw0ne.github.io/valus-lab/all-coins.html"));
+      u.searchParams.set("ccmp", a + "~" + b);
+      return u.toString();
+    } catch (e) {
+      return String(baseHref || "") + "?ccmp=" + encodeURIComponent(a + "~" + b);
+    }
+  }
+
+  function computeThemeHeatmap(items) {
+    var keys = THEMES.filter(function (t) { return t.key !== "all"; });
+    return keys.map(function (th) {
+      var arr = (items || []).filter(function (x) { return x.th === th.key; });
+      var chSum = 0, volSum = 0, up = 0, down = 0;
+      var leader = null;
+      for (var i = 0; i < arr.length; i++) {
+        var x = arr[i];
+        var ch = Number(x.ch || 0);
+        var vk = Number(x.vk || 0);
+        chSum += ch;
+        volSum += vk;
+        if (ch > 0) up++;
+        else if (ch < 0) down++;
+        if (!leader || vk > Number(leader.vk || 0)) leader = x;
+      }
+      var avgCh = arr.length > 0 ? Math.round((chSum / arr.length) * 100) / 100 : 0;
+      var tone = avgCh >= 1.5 ? "hot" : avgCh > 0 ? "up" : avgCh <= -1.5 ? "cold" : avgCh < 0 ? "down" : "flat";
+      return {
+        key: th.key,
+        label: th.label,
+        count: arr.length,
+        avgCh: avgCh,
+        volEok: Math.round(volSum),
+        up: up,
+        down: down,
+        leader: leader ? leader.s : "",
+        tone: tone
+      };
+    });
+  }
+
   function readWatch() {
     try {
       var arr = JSON.parse(localStorage.getItem(WATCH_KEY) || "[]");
@@ -387,13 +443,22 @@
       state.updatedAt = d.updated_at || "";
       state.items = indexItems(d.items || []);
       state.liveStatus = "총 " + state.items.length + "종 로드 완료 (" + state.updatedAt + ")";
-      // URL ?coin=BTC 지원
+      // URL ?coin=BTC 및 ?ccmp=BTC~ETH 지원
       try {
         var qs = new URLSearchParams(window.location.search || "");
         var qCoin = qs.get("coin");
         if (qCoin) {
           var hit = state.items.find(function (x) { return x.s === qCoin.toUpperCase(); });
           if (hit) state.selected = hit;
+        }
+        var cmpPair = parseCompareParam(window.location.search || "");
+        if (cmpPair.length === 2) {
+          var validPair = cmpPair.filter(function (sym) {
+            return state.items.some(function (x) { return x.s === sym; });
+          });
+          if (validPair.length === 2) {
+            state.compareSyms = validPair;
+          }
         }
       } catch (e) {}
       render();
@@ -746,6 +811,7 @@
               '<strong>⚖️ 코인 2종 1초 비교 · ' + esc(ca.s) + " vs " + esc(cb.s) + (volRatio ? " (" + esc(volRatio) + " · 24h " + chDiff + ")" : "") + "</strong>" +
               '<div class="vacn-cmp-actions">' +
                 '<button type="button" class="vacn-cmp-act" id="vacnCopyCmpBtn">📋 비교 3줄 복사</button>' +
+                '<button type="button" class="vacn-cmp-act" id="vacnShareCmpBtn">🔗 링크 공유</button>' +
                 '<button type="button" class="vacn-cmp-act" id="vacnCmpSwap">↔ 순서</button>' +
                 '<button type="button" class="vacn-cmp-clear" id="vacnCmpClear">닫기</button>' +
               "</div>" +
@@ -773,6 +839,22 @@
           "</div>";
       }
 
+      var heatmapList = computeThemeHeatmap(state.items);
+      var heatmapHtml = heatmapList.length
+        ? '<div class="vacn-heatmap-grid" id="vacnThemeHeatmap" aria-label="테마별 실시간 등락 히트맵">' +
+            heatmapList.map(function (h) {
+              var active = state.theme === h.key ? " is-selected" : "";
+              return (
+                '<button type="button" class="vacn-hm-tile is-' + h.tone + active + '" data-hm-theme="' + esc(h.key) + '">' +
+                  '<div class="vacn-hm-top"><span>' + esc(h.label) + '</span><small>' + h.count + "종</small></div>" +
+                  '<strong class="vacn-hm-chg vacn-val-strong">' + (h.avgCh > 0 ? "+" : "") + h.avgCh.toFixed(2) + "%</strong>" +
+                  '<div class="vacn-hm-sub">' + esc(h.leader ? h.leader + " · " : "") + esc(fmtVolEok(h.volEok)) + "</div>" +
+                "</button>"
+              );
+            }).join("") +
+          "</div>"
+        : "";
+
       root.innerHTML =
         '<div class="vacn-shell">' +
           '<div class="vacn-header">' +
@@ -788,6 +870,8 @@
           "</div>" +
 
           pulseHtml +
+
+          heatmapHtml +
 
           '<div class="vacn-tabs">' + tabsHtml + "</div>" +
 
@@ -930,6 +1014,33 @@
         });
       }
 
+      root.querySelectorAll("[data-hm-theme]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var k = b.getAttribute("data-hm-theme");
+          state.theme = state.theme === k ? "all" : k;
+          state.page = 1;
+          render();
+        });
+      });
+
+      var shareCmpBtn = root.querySelector("#vacnShareCmpBtn");
+      if (shareCmpBtn && state.compareSyms.length === 2) {
+        shareCmpBtn.addEventListener("click", function () {
+          var shareUrl = buildCompareShareUrl(window.location.href, state.compareSyms[0], state.compareSyms[1]);
+          try {
+            if (window.history && window.history.replaceState) {
+              window.history.replaceState(null, "", shareUrl);
+            }
+          } catch (e) {}
+          copyTextSafe(shareUrl).then(function (ok) {
+            var el = root.querySelector("#vacnCmpToast");
+            var msg = ok ? "✓ 코인 2종 비교 공유 링크를 복사했습니다." : "복사 실패 — 브라우저 권한을 확인해 주세요.";
+            state.cmpToast = msg;
+            if (el) el.textContent = msg;
+          });
+        });
+      }
+
       var copyCmpBtn = root.querySelector("#vacnCopyCmpBtn");
       if (copyCmpBtn && state.compareSyms.length === 2) {
         copyCmpBtn.addEventListener("click", function () {
@@ -1035,6 +1146,9 @@
     },
     buildCoin3LineSummary: buildCoin3LineSummary,
     buildCompare3LineSummary: buildCompare3LineSummary,
+    buildCompareShareUrl: buildCompareShareUrl,
+    parseCompareParam: parseCompareParam,
+    computeThemeHeatmap: computeThemeHeatmap,
     evaluateKimpGauge: evaluateKimpGauge,
     calcPeriodReturnPct: calcPeriodReturnPct,
     filterAndSortCoins: filterAndSortCoins,

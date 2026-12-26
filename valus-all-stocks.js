@@ -486,6 +486,7 @@
         '<strong>⚖️ 1:1 종목 비교: ' + esc(a.name) + ' vs ' + esc(b.name) + '</strong>' +
         '<div class="vas-acts">' +
           '<button type="button" class="vas-btn-info" id="vas-cmp-swap">↔ 순서</button>' +
+          '<button type="button" class="vas-btn-info" id="vas-cmp-share">🔗 공유</button>' +
           '<button type="button" class="vas-btn-sim" id="vas-cmp-copy">📋 비교 3줄 복사</button>' +
           '<button type="button" class="vas-btn-info" id="vas-cmp-clear">닫기</button>' +
         '</div>' +
@@ -644,6 +645,23 @@
       cmpMount.innerHTML = renderCompareHtml();
       var cSwap = cmpMount.querySelector('#vas-cmp-swap');
       if (cSwap) cSwap.onclick = function () { if (state.compareList.length === 2) { state.compareList.reverse(); renderTableOnly(); } };
+      var cShare = cmpMount.querySelector('#vas-cmp-share');
+      if (cShare) {
+        cShare.onclick = function () {
+          if (state.compareList.length < 2) return;
+          var a = state.compareList[0], b = state.compareList[1];
+          var url = new URL(window.location.href);
+          url.searchParams.set('cat', 'kr');
+          url.searchParams.set('scmp', a.code + '~' + b.code);
+          var shareUrl = url.toString();
+          try { window.history.replaceState(null, '', url.pathname + url.search); } catch (e) {}
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareUrl).catch(function () {});
+          }
+          cShare.textContent = '✓ 링크 복사됨';
+          setTimeout(function () { if (cShare) cShare.textContent = '🔗 공유'; }, 1800);
+        };
+      }
       var cClear = cmpMount.querySelector('#vas-cmp-clear');
       if (cClear) cClear.onclick = function () { state.compareList = []; renderTableOnly(); };
       var cCopy = cmpMount.querySelector('#vas-cmp-copy');
@@ -956,6 +974,30 @@
     });
   }
 
+  function compareStocks(codeA, codeB) {
+    var qa = String(codeA || '').trim().toLowerCase();
+    var qb = String(codeB || '').trim().toLowerCase();
+    if (!qa || !qb) return Promise.resolve(false);
+    return Promise.all([ensureKr(), ensureUs()]).then(function () {
+      var all = (state.krRows || []).concat(state.usRows || []);
+      var findOne = function (q) {
+        return all.find(function (x) { return x.code.toLowerCase() === q; })
+          || all.find(function (x) { return x.name.toLowerCase() === q; });
+      };
+      var itA = findOne(qa), itB = findOne(qb);
+      if (!itA || !itB) return false;
+      state.compareList = [itA, itB];
+      renderTableOnly();
+      if (typeof window.jumpToCategory === 'function') window.jumpToCategory('kr');
+      if (typeof window.setStockWorkspaceTab === 'function') window.setStockWorkspaceTab('allstocks');
+      setTimeout(function () {
+        var dk = state.mountEl && state.mountEl.querySelector('#vas-cmp-dock');
+        if (dk) dk.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 220);
+      return true;
+    });
+  }
+
   function mount(target) {
     var el = typeof target === 'string' ? document.getElementById(target) : target;
     if (!el) return;
@@ -972,8 +1014,15 @@
       ensureKr().then(function () {
         renderTableOnly();
         try {
-          var qStock = new URLSearchParams(window.location.search || '').get('stock');
-          if (qStock) focusStock(qStock);
+          var sp = new URLSearchParams(window.location.search || '');
+          var qScmp = sp.get('scmp');
+          if (qScmp && qScmp.indexOf('~') !== -1) {
+            var parts = qScmp.split('~');
+            if (parts.length >= 2) compareStocks(parts[0], parts[1]);
+          } else {
+            var qStock = sp.get('stock');
+            if (qStock) focusStock(qStock);
+          }
         } catch (e) {}
       });
     });
@@ -983,6 +1032,7 @@
     mount: mount,
     setMarketTab: setMarketTab,
     focusStock: focusStock,
+    compareStocks: compareStocks,
     search: function (q) {
       state.query = String(q || '');
       state.page = 1;
