@@ -559,6 +559,77 @@
     return out.join("\n");
   }
 
+  function buildAreaBreakdown(trades, rents) {
+    var tArr = Array.isArray(trades) ? trades : [];
+    var rArr = Array.isArray(rents) ? rents : [];
+    var map = Object.create(null);
+    for (var i = 0; i < tArr.length; i++) {
+      var t = tArr[i];
+      var a = Math.round(Number(t && (t.area_m2 || t.area) || 0));
+      var p = Number((t && t.price_man) || 0);
+      if (a <= 0 || p <= 0) continue;
+      var dt = String((t && t.date) || "");
+      if (!map[a]) {
+        map[a] = { areaM2: a, pyeong: Math.round(a / 3.3058), latestMan: p, latestDate: dt, maxMan: p, jeonseMan: 0, tradeCount: 1 };
+      } else {
+        var g = map[a];
+        g.tradeCount++;
+        if (p > g.maxMan) g.maxMan = p;
+        if (dt && (!g.latestDate || dt > g.latestDate)) {
+          g.latestDate = dt;
+          g.latestMan = p;
+        }
+      }
+    }
+    for (var j = 0; j < rArr.length; j++) {
+      var r = rArr[j];
+      if (!r || Number(r.monthly_man || 0) !== 0) continue;
+      var ra = Math.round(Number(r.area_m2 || r.area || 0));
+      var dep = Number(r.deposit_man || 0);
+      if (ra > 0 && dep > 0 && map[ra] && map[ra].jeonseMan === 0) {
+        map[ra].jeonseMan = dep;
+      }
+    }
+    return Object.keys(map).map(function (k) {
+      var g = map[k];
+      var perPy = g.latestMan > 0 && g.areaM2 > 0 ? Math.round(g.latestMan / (g.areaM2 / 3.3058)) : 0;
+      return {
+        areaM2: g.areaM2,
+        pyeong: g.pyeong,
+        latestMan: g.latestMan,
+        maxMan: g.maxMan,
+        perPyeongMan: perPy,
+        jeonseMan: g.jeonseMan,
+        tradeCount: g.tradeCount
+      };
+    }).sort(function (x, y) { return x.areaM2 - y.areaM2; });
+  }
+
+  function buildComplexShareUrl(baseHref, aptName, dongName) {
+    var apt = String(aptName || "").trim();
+    var dong = String(dongName || "").trim();
+    if (!apt) return String(baseHref || "");
+    try {
+      var u = new URL(String(baseHref || "https://suw0ne.github.io/valus-lab/"));
+      u.searchParams.delete("cmp");
+      u.searchParams.set("apt", apt);
+      if (dong) u.searchParams.set("dong", dong);
+      else u.searchParams.delete("dong");
+      return u.toString();
+    } catch (e) {
+      return String(baseHref || "") + "?apt=" + encodeURIComponent(apt) + (dong ? "&dong=" + encodeURIComponent(dong) : "");
+    }
+  }
+
+  function parseComplexParam(searchStr) {
+    try {
+      var qs = new URLSearchParams(String(searchStr || ""));
+      var apt = String(qs.get("apt") || "").trim();
+      if (!apt) return null;
+      return { apt: apt, dong: String(qs.get("dong") || "").trim() };
+    } catch (e) { return null; }
+  }
+
   function summarizeByDong(list, dealMode, limit) {
     var cap = Math.max(1, Number(limit) || 5);
     var arr = Array.isArray(list) ? list : [];
@@ -1501,6 +1572,29 @@
         ? Math.round((Number(lr.deposit_man) / Number(lt.price_man)) * 100) + "%"
         : (apt.jeonse_ratio_pct != null ? Math.round(Number(apt.jeonse_ratio_pct)) + "%" : "-");
 
+      var areaBreakdown = buildAreaBreakdown(trades, rents);
+      var areaTableHtml = areaBreakdown.length >= 2
+        ? '<div class="vnm-area-tbl-wrap" id="vnmAreaTableWrap">' +
+            '<div class="vnm-area-tbl-head"><strong>📐 평형별 실거래 한눈에 비교</strong><span>행 클릭 시 평형 필터</span></div>' +
+            '<table class="vnm-area-tbl">' +
+              "<thead><tr><th>전용(평)</th><th>최근 매매</th><th>최고가</th><th>평당가</th></tr></thead>" +
+              "<tbody>" +
+                areaBreakdown.slice(0, 8).map(function (r) {
+                  var act = String(state.selectedArea) === String(r.areaM2) ? " is-active" : "";
+                  return (
+                    '<tr class="vnm-area-row' + act + '" data-area="' + r.areaM2 + '">' +
+                      "<td><strong>" + r.areaM2 + "㎡</strong> <small>" + r.pyeong + "평</small></td>" +
+                      "<td><strong>" + esc(fmtUk(r.latestMan)) + "</strong></td>" +
+                      "<td>" + esc(fmtUk(r.maxMan)) + "</td>" +
+                      '<td class="is-py">' + (r.perPyeongMan > 0 ? r.perPyeongMan.toLocaleString("ko-KR") + "만" : "-") + "</td>" +
+                    "</tr>"
+                  );
+                }).join("") +
+              "</tbody>" +
+            "</table>" +
+          "</div>"
+        : "";
+
       var areaChips =
         '<button type="button" class="vnm-area-chip' + (state.selectedArea === "all" ? " is-active" : "") + '" data-area="all">전체 평형</button>' +
         areas.slice(0, 10).map(function (a) {
@@ -1609,10 +1703,11 @@
         "</div>" +
 
         '<div class="vnm-d-actions">' +
-          '<button type="button" class="vnm-act-btn' + (isSaved ? " is-saved" : "") + '" id="vnmSaveAptBtn">' + (isSaved ? "★ 저장됨" : "☆ 관심") + "</button>" +
+          '<button type="button" class="vnm-act-btn' + (isSaved ? " is-saved" : "") + '" id="vnmSaveAptBtn">' + (isSaved ? "★ 저장" : "☆ 관심") + "</button>" +
           '<button type="button" class="vnm-act-btn' + (isCompared ? " is-cmp" : "") + '" id="vnmCompareAptBtn">' + (isCompared ? "⚖️ 비교중" : "⚖️ 비교") + "</button>" +
           '<button type="button" class="vnm-act-btn is-port" id="vnmPortAptBtn">💼 자산</button>' +
           '<button type="button" class="vnm-act-btn" id="vnmCopy3Btn">📋 복사</button>' +
+          '<button type="button" class="vnm-act-btn" id="vnmShareAptBtn">🔗 링크</button>' +
         "</div>" +
         '<div class="vnm-d-toast" id="vnmDetailToast"></div>' +
 
@@ -1628,6 +1723,8 @@
         '<a class="vnm-listing-link" href="./listings.html?apt=' + encodeURIComponent(apt.apt || "") + "&dong=" + encodeURIComponent(apt.dong || "") + "&region=" + encodeURIComponent(dName || "") + "&price=" + encodeURIComponent(String((lt && lt.price_man) || 0)) + '">🏠 이 단지 매물 올리기 · 실거래 대비 비교하기 →</a>' +
 
         '<div class="vnm-area-bar">' + areaChips + "</div>" +
+
+        areaTableHtml +
 
         '<div class="vnm-chart-box">' + buildPriceSvg(filteredTrades) + "</div>" +
 
@@ -1694,6 +1791,20 @@
             navigator.clipboard.writeText(txt).catch(function () {});
           }
           if (dToast) dToast.textContent = "✓ 실거래 3줄 요약을 클립보드에 복사했습니다.";
+        });
+      }
+      var shareAptBtn = drawerBody.querySelector("#vnmShareAptBtn");
+      if (shareAptBtn) {
+        shareAptBtn.addEventListener("click", function () {
+          var shareUrl = buildComplexShareUrl(window.location.href, apt.apt, apt.dong);
+          try {
+            if (window.history && window.history.replaceState) {
+              window.history.replaceState(null, "", shareUrl);
+            }
+          } catch (e) {}
+          copyTextSafe(shareUrl).then(function () {
+            if (dToast) dToast.textContent = "✓ 이 단지 직결 공유 링크를 복사했습니다.";
+          });
         });
       }
       drawerBody.querySelectorAll("[data-area]").forEach(function (btn) {
@@ -2126,6 +2237,19 @@
       return { apt: found, dName: sd.full_name || hit.s || "" };
     }
 
+    async function restoreComplexFromUrl() {
+      if (typeof window === "undefined" || !window.location) return;
+      var target = parseComplexParam(window.location.search || "");
+      if (!target || !target.apt) return;
+      var resolved = await resolveComplexByName(target.apt, target.dong);
+      if (resolved && resolved.apt) {
+        if (state.map && resolved.apt.lat && resolved.apt.lng) {
+          state.map.flyTo({ center: [resolved.apt.lng, resolved.apt.lat], zoom: 15.0, duration: 700 });
+        }
+        openDetail(resolved.apt, resolved.dName || "");
+      }
+    }
+
     async function restoreCompareFromUrl() {
       if (typeof window === "undefined" || !window.location) return;
       var pair = parseCompareParam(window.location.search || "");
@@ -2220,6 +2344,7 @@
         state.map.on("load", function () {
           renderViewportPins();
           restoreCompareFromUrl().catch(function () {});
+          restoreComplexFromUrl().catch(function () {});
         });
         state.map.on("moveend", scheduleRender);
         state.map.on("zoomend", scheduleRender);
@@ -2308,7 +2433,10 @@
     countActiveFilters: countActiveFilters,
     buildViewportBriefText: buildViewportBriefText,
     buildViewportCsv: buildViewportCsv,
-    summarizeByDong: summarizeByDong
+    summarizeByDong: summarizeByDong,
+    buildAreaBreakdown: buildAreaBreakdown,
+    buildComplexShareUrl: buildComplexShareUrl,
+    parseComplexParam: parseComplexParam
   };
 
   if (typeof module !== "undefined" && module.exports) {

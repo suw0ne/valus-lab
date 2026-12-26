@@ -1449,3 +1449,85 @@
   flex-shrink: 0;
   font-family: inherit;
 }
+
+/* v13 평형별 실거래 1눈 비교 미니 표 & 5버튼 액션바 반응형 */
+.vnm-d-actions {
+  flex-wrap: wrap;
+}
+
+.vnm-d-actions .vnm-act-btn {
+  padding: 7px 4px;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.vnm-area-tbl-wrap {
+  background: #f8fafc;
+  border: 1px solid #eef2f6;
+  border-radius: 11px;
+  padding: 8px 9px;
+  margin-bottom: 10px;
+}
+
+.vnm-area-tbl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.vnm-area-tbl-head strong {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #191f28;
+}
+
+.vnm-area-tbl-head span {
+  font-size: 0.66rem;
+  color: #6b7684;
+  font-weight: 700;
+}
+
+.vnm-area-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.73rem;
+}
+
+.vnm-area-tbl th,
+.vnm-area-tbl td {
+  padding: 5px 4px;
+  text-align: left;
+  border-bottom: 1px solid #eef2f6;
+  white-space: nowrap;
+}
+
+.vnm-area-tbl th {
+  color: #6b7684;
+  font-weight: 700;
+  font-size: 0.68rem;
+}
+
+.vnm-area-row {
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.vnm-area-row:hover {
+  background: #eef4ff;
+}
+
+.vnm-area-row.is-active {
+  background: #dbeafe;
+}
+
+.vnm-area-row small {
+  color: #6b7684;
+  font-size: 0.66rem;
+}
+
+.vnm-area-row td.is-py {
+  color: #1b64da;
+  font-weight: 800;
+}

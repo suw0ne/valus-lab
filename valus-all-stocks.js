@@ -421,6 +421,7 @@
           '<button type="button" class="vas-btn-sim" id="vas-detail-sim">예상수익 시뮬레이터 →</button>' +
           '<button type="button" class="vas-btn-info' + (isInCompare(it.code) ? ' is-cmp-on' : '') + '" id="vas-detail-cmp">' + (isInCompare(it.code) ? '⚖️ 비교 담김' : '⚖️ 비교') + '</button>' +
           '<button type="button" class="vas-btn-port" id="vas-detail-port">💼 순자산 담기</button>' +
+          '<button type="button" class="vas-btn-info" id="vas-detail-share">🔗 링크</button>' +
           '<button type="button" class="vas-btn-info" id="vas-detail-copy">📋 3줄 복사</button>' +
           '<button type="button" class="vas-btn-info" id="vas-detail-close">닫기</button>' +
         '</div>' +
@@ -895,6 +896,24 @@
             dPort.textContent = '✓ 순자산 저장됨 · 보러가기 →';
             dPort.onclick = function () { window.location.href = './portfolio.html'; };
           }
+        };
+      }
+      var dShare = detailMount.querySelector('#vas-detail-share');
+      if (dShare) {
+        dShare.onclick = function () {
+          var it = state.selectedItem;
+          if (!it) return;
+          var url = new URL(window.location.href);
+          url.searchParams.set('cat', 'kr');
+          url.searchParams.delete('scmp');
+          url.searchParams.set('stock', it.code);
+          var shareUrl = url.toString();
+          try { window.history.replaceState(null, '', url.pathname + url.search); } catch (e) {}
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareUrl).catch(function () {});
+          }
+          dShare.textContent = '✓ 링크 복사됨';
+          setTimeout(function () { if (dShare) dShare.textContent = '🔗 링크'; }, 1800);
         };
       }
       var dCopy = detailMount.querySelector('#vas-detail-copy');
