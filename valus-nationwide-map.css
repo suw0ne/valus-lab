@@ -2028,9 +2028,9 @@
   font-size: 0.72rem;
   font-weight: 800;
   color: #191f28;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  line-height: 1.32;
+  word-break: keep-all;
 }
 
 .vnm-jrisk-foot {
@@ -2038,4 +2038,68 @@
   font-size: 0.64rem;
   color: #8b95a1;
   font-weight: 600;
+}
+
+/* v20 최근 N건 vs 직전 N건 실거래 추세 모멘텀 카드 */
+.vnm-trend-card {
+  background: #f8fafc;
+  border: 1px solid #eef2f6;
+  border-radius: 11px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+}
+
+.vnm-trend-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+  font-size: 0.71rem;
+  font-weight: 800;
+  color: #191f28;
+}
+
+.vnm-trend-badge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.vnm-trend-badge.is-up { background: #fff1f2; color: #e11d48; }
+.vnm-trend-badge.is-down { background: #eef4ff; color: #1b64da; }
+.vnm-trend-badge.is-flat { background: #f1f5f9; color: #4e5968; }
+
+.vnm-trend-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.vnm-trend-grid > div {
+  background: #ffffff;
+  border: 1px solid #eef2f6;
+  border-radius: 8px;
+  padding: 6px 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.vnm-trend-grid span {
+  font-size: 0.63rem;
+  font-weight: 700;
+  color: #6b7684;
+}
+
+.vnm-trend-grid strong {
+  font-size: 0.74rem;
+  font-weight: 900;
+  color: #191f28;
+  white-space: normal;
+  line-height: 1.25;
+  word-break: keep-all;
 }

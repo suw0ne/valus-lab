@@ -772,6 +772,58 @@
     };
   }
 
+  function computeComplexTrendMomentum(trades) {
+    var list = (Array.isArray(trades) ? trades : [])
+      .map(function (t) {
+        return {
+          priceMan: Number((t && t.price_man) || 0),
+          date: String((t && t.date) || "")
+        };
+      })
+      .filter(function (x) { return x.priceMan > 0; });
+    if (list.length < 4) return null;
+    list.sort(function (a, b) {
+      return a.date < b.date ? 1 : a.date > b.date ? -1 : 0;
+    });
+    var n = Math.min(3, Math.floor(list.length / 2));
+    var recentSum = 0;
+    var prevSum = 0;
+    for (var i = 0; i < n; i++) recentSum += list[i].priceMan;
+    for (var j = n; j < n * 2; j++) prevSum += list[j].priceMan;
+    var recentAvgMan = Math.round(recentSum / n);
+    var prevAvgMan = Math.round(prevSum / n);
+    if (!(prevAvgMan > 0)) return null;
+    var diffMan = recentAvgMan - prevAvgMan;
+    var momentumPct = Math.round((diffMan / prevAvgMan) * 1000) / 10;
+    var direction = "flat";
+    var label = "보합 구간";
+    if (momentumPct >= 2.0) {
+      direction = "up";
+      label = "상승 추세";
+    } else if (momentumPct <= -2.0) {
+      direction = "down";
+      label = "조정 흐름";
+    }
+    var monthlyPace = null;
+    var newestMs = Date.parse(list[0].date);
+    var oldestMs = Date.parse(list[list.length - 1].date);
+    if (Number.isFinite(newestMs) && Number.isFinite(oldestMs) && newestMs > oldestMs) {
+      var months = Math.max(1, (newestMs - oldestMs) / (1000 * 60 * 60 * 24 * 30.4));
+      monthlyPace = Math.round((list.length / months) * 10) / 10;
+    }
+    return {
+      totalCount: list.length,
+      windowSize: n,
+      recentAvgMan: recentAvgMan,
+      prevAvgMan: prevAvgMan,
+      diffMan: diffMan,
+      momentumPct: momentumPct,
+      direction: direction,
+      label: label,
+      monthlyPace: monthlyPace
+    };
+  }
+
   function computeJeonseRiskSignal(tradeMan, depositMan, monthlyMan, convRatePct) {
     var t = Number(tradeMan || 0);
     var dep = Number(depositMan || 0);
@@ -2093,6 +2145,23 @@
           "</div>"
         : "";
 
+      var trendStats = computeComplexTrendMomentum(filteredTrades);
+      var trendCardHtml = trendStats
+        ? '<div class="vnm-trend-card" id="vnmTrendCard">' +
+            '<div class="vnm-trend-head">' +
+              '<span>📈 최근 ' + trendStats.windowSize + "건 vs 직전 " + trendStats.windowSize + "건 추세</span>" +
+              '<strong class="vnm-trend-badge is-' + trendStats.direction + '">' +
+                esc(trendStats.label) + " " + (trendStats.momentumPct > 0 ? "+" : "") + trendStats.momentumPct.toFixed(1) + "%" +
+              "</strong>" +
+            "</div>" +
+            '<div class="vnm-trend-grid">' +
+              '<div><span>최근 ' + trendStats.windowSize + "건 평균</span><strong>" + esc(fmtUk(trendStats.recentAvgMan)) + "</strong></div>" +
+              '<div><span>직전 ' + trendStats.windowSize + "건 평균</span><strong>" + esc(fmtUk(trendStats.prevAvgMan)) + "</strong></div>" +
+              '<div><span>거래 빈도</span><strong>' + (trendStats.monthlyPace != null ? "월 " + trendStats.monthlyPace.toFixed(1) + "건" : "총 " + trendStats.totalCount + "건") + "</strong></div>" +
+            "</div>" +
+          "</div>"
+        : "";
+
       drawerBody.innerHTML =
         '<div class="vnm-d-head">' +
           "<div>" +
@@ -2137,6 +2206,8 @@
         areaTableHtml +
 
         rangeGaugeHtml +
+
+        trendCardHtml +
 
         '<div class="vnm-chart-box">' + buildPriceSvg(filteredTrades) + "</div>" +
 
@@ -2906,7 +2977,8 @@
     computeDongRelativeStats: computeDongRelativeStats,
     buildComplexTradesCsv: buildComplexTradesCsv,
     computeComplexCashNeed: computeComplexCashNeed,
-    computeJeonseRiskSignal: computeJeonseRiskSignal
+    computeJeonseRiskSignal: computeJeonseRiskSignal,
+    computeComplexTrendMomentum: computeComplexTrendMomentum
   };
 
   if (typeof module !== "undefined" && module.exports) {
