@@ -640,6 +640,53 @@
       }
     }
 
+    var hmEl = root.querySelector('#vas-theme-heatmap');
+    if (hmEl) {
+      var hmPool = (state.krRows || []).concat(state.usRows || []);
+      var hmThemes = THEMES.filter(function (th) { return th.rx; });
+      if (hmPool.length) {
+        hmEl.innerHTML = hmThemes.map(function (th) {
+          var matched = [];
+          var sumChg = 0, chgCnt = 0, upC = 0, leader = null;
+          for (var hi = 0; hi < hmPool.length; hi++) {
+            var r = hmPool[hi];
+            if (th.rx.test(r.name) || th.rx.test(r.code) || (r.enName && th.rx.test(r.enName))) {
+              matched.push(r);
+              if (r.chgPct != null && isFinite(r.chgPct)) {
+                sumChg += r.chgPct;
+                chgCnt++;
+                if (r.chgPct > 0) upC++;
+              }
+              if (!leader || (r.capEok || 0) > (leader.capEok || 0)) leader = r;
+            }
+          }
+          var avg = chgCnt ? (sumChg / chgCnt) : 0;
+          var cls = avg >= 1.2 ? 'is-hot' : (avg > 0 ? 'is-up' : (avg <= -1.2 ? 'is-cold' : (avg < 0 ? 'is-dn' : 'is-flat')));
+          var isOn = state.theme === th.key;
+          var avgTxt = chgCnt ? ((avg >= 0 ? '+' : '') + avg.toFixed(2) + '%') : '-';
+          return '<button type="button" class="vas-hm-tile ' + cls + (isOn ? ' is-on' : '') + '" data-vas-hm="' + esc(th.key) + '">' +
+            '<span class="vas-hm-top"><span>' + esc(th.label) + '</span><strong>' + esc(avgTxt) + '</strong></span>' +
+            '<span class="vas-hm-sub">' + esc(leader ? leader.name.slice(0, 10) : '-') + ' · ' + matched.length + '종</span>' +
+          '</button>';
+        }).join('');
+        hmEl.querySelectorAll('[data-vas-hm]').forEach(function (btn) {
+          btn.onclick = function () {
+            var nextT = btn.getAttribute('data-vas-hm');
+            state.theme = (state.theme === nextT) ? 'all' : nextT;
+            state.page = 1;
+            root.querySelectorAll('[data-vas-theme]').forEach(function (x) {
+              x.classList.toggle('is-on', x.dataset.vasTheme === state.theme);
+            });
+            if (state.theme !== 'all' && !state.usRows && !state.loadingUs) {
+              ensureUs().then(renderTableOnly);
+            } else {
+              renderTableOnly();
+            }
+          };
+        });
+      }
+    }
+
     var cmpMount = root.querySelector('#vas-compare-mount');
     if (cmpMount) {
       cmpMount.innerHTML = renderCompareHtml();
@@ -758,6 +805,7 @@
         '</div>' +
 
         '<div class="vas-pulse-grid" id="vas-pulse-bar" aria-label="전종목 시장 요약"></div>' +
+        '<div class="vas-hm-strip" id="vas-theme-heatmap" aria-label="5대 주식 테마 실시간 등락 히트맵"></div>' +
 
         '<div class="vas-toolbar">' +
           '<div class="vas-tabs" role="tablist">' +

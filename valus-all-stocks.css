@@ -653,3 +653,57 @@
   .vas-kpi { padding: 8px 10px; }
   .vas-kpi strong { font-size: 0.86rem; }
 }
+
+/* VALUS LAB v171.0 — 5대 주식 테마 실시간 등락 히트맵 스트립 */
+.vas-hm-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 12px;
+}
+.vas-hm-tile {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 10px;
+  border-radius: 11px;
+  border: 1.5px solid #e5e8eb;
+  background: #f8fafc;
+  color: #191f28;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+  transition: transform 120ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+.vas-hm-tile:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06); }
+.vas-hm-tile.is-hot { background: #fff1f2; border-color: #fda4af; }
+.vas-hm-tile.is-up { background: #fef2f2; border-color: #fecaca; }
+.vas-hm-tile.is-dn { background: #eff6ff; border-color: #bfdbfe; }
+.vas-hm-tile.is-cold { background: #dbeafe; border-color: #93c5fd; }
+.vas-hm-tile.is-on { border-color: #191f28; box-shadow: 0 0 0 2px rgba(25, 31, 40, 0.12); }
+.vas-hm-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.vas-hm-tile.is-hot .vas-hm-top strong,
+.vas-hm-tile.is-up .vas-hm-top strong { color: #e11d48; }
+.vas-hm-tile.is-dn .vas-hm-top strong,
+.vas-hm-tile.is-cold .vas-hm-top strong { color: #2563eb; }
+.vas-hm-sub {
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: #6b7684;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 900px) {
+  .vas-hm-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+}
