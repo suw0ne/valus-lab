@@ -30,6 +30,8 @@
     newhighApts: [],
     dropApts: [],
     aptTab: 'capital',    // 'capital' | 'regional' | 'newhigh' | 'drop'
+    assetTab: 'core',     // 'core' | 'kr' | 'us' | 'coin'
+    topCoins: [],
     aptCount: 501,
     stockCount: 16537,
     coinCount: 700,
@@ -345,6 +347,25 @@
         sym: 'BTC'
       }
     ];
+    var krTopRows = [
+      pickAsset('kr_005930', '삼성전자', 'KOSPI · 반도체 대장', 'kr', false, '005930'),
+      pickAsset('kr_000660', 'SK하이닉스', 'KOSPI · HBM · AI', 'kr', false, '000660'),
+      pickAsset('kr_005380', '현대차', 'KOSPI · 자동차·로보틱스', 'kr', false, '005380'),
+      pickAsset('kr_105560', 'KB금융', 'KOSPI · 밸류업 배당', 'kr', false, '105560'),
+      pickAsset('kr_035420', 'NAVER', 'KOSPI · AI·플랫폼', 'kr', false, '035420')
+    ];
+    var usTopRows = [
+      pickAsset('us_nvda', '엔비디아 (NVDA)', 'NASDAQ · AI 반도체', 'us', true, 'NVDA'),
+      pickAsset('us_aapl', '애플 (AAPL)', 'NASDAQ · 글로벌 빅테크', 'us', true, 'AAPL'),
+      pickAsset('us_msft', '마이크로소프트 (MSFT)', 'NASDAQ · 클라우드·AI', 'us', true, 'MSFT'),
+      pickAsset('us_tsla', '테슬라 (TSLA)', 'NASDAQ · 전기차·자율주행', 'us', true, 'TSLA'),
+      pickAsset('us_qqq', '나스닥 100 (QQQ)', '미국 ETF · 기술주 대표', 'us', true, 'QQQ')
+    ];
+    var activeMarketRows = state.assetTab === 'kr'
+      ? krTopRows
+      : (state.assetTab === 'us'
+        ? usTopRows
+        : (state.assetTab === 'coin' && state.topCoins.length ? state.topCoins : marketRows));
 
     var briefItems = Array.isArray(state.briefings) ? state.briefings.slice(0, 4) : [];
 
@@ -571,8 +592,14 @@
             '<h2 class="vtoss-panel-title">주요 주식 · ETF · 코인</h2>' +
             '<button type="button" class="vtoss-more-btn vtoss-open-allstocks-btn" id="vtoss-open-allstocks-top">전종목 ' + Number(state.stockCount || 16537).toLocaleString('ko-KR') + ' ›</button>' +
           '</div>' +
+          '<div class="vtoss-apt-tabs" role="tablist" aria-label="자산 분야별 TOP 5">' +
+            '<button type="button" class="vtoss-apt-tab' + (state.assetTab === 'core' ? ' is-on' : '') + '" data-vt-mtoptab="core">대표 5종</button>' +
+            '<button type="button" class="vtoss-apt-tab' + (state.assetTab === 'kr' ? ' is-on' : '') + '" data-vt-mtoptab="kr">🇰🇷 국내 TOP 5</button>' +
+            '<button type="button" class="vtoss-apt-tab' + (state.assetTab === 'us' ? ' is-on' : '') + '" data-vt-mtoptab="us">🇺🇸 미국 TOP 5</button>' +
+            '<button type="button" class="vtoss-apt-tab' + (state.assetTab === 'coin' ? ' is-on' : '') + '" data-vt-mtoptab="coin">🪙 코인 TOP 5</button>' +
+          '</div>' +
           '<div class="vtoss-rows">' +
-            marketRows.map(function (mr) {
+            activeMarketRows.map(function (mr) {
               return (
                 '<button type="button" class="vtoss-row" data-act="' + esc(mr.act) + '" data-sym="' + esc(mr.sym || '') + '">' +
                   '<span class="vtoss-row-left"><span style="min-width:0;"><span class="vtoss-name">' + esc(mr.name) + '</span><span class="vtoss-sub">' + esc(mr.sub) + '</span></span></span>' +
@@ -841,6 +868,13 @@
       };
     });
 
+    host.querySelectorAll('[data-vt-mtoptab]').forEach(function (btn) {
+      btn.onclick = function () {
+        state.assetTab = btn.getAttribute('data-vt-mtoptab') || 'core';
+        renderFeed(host);
+      };
+    });
+
     host.querySelectorAll('[data-apt-id]').forEach(function (btn) {
       btn.onclick = function () {
         var lw = btn.dataset.aptLawd || '';
@@ -1019,7 +1053,31 @@
     fetch('./coins_all/coins_master.json')
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (cm) {
-        var ct = Number((cm && cm.total) || (cm && Array.isArray(cm.items) && cm.items.length) || 0);
+        var cList = (cm && Array.isArray(cm.items)) ? cm.items : [];
+        var ct = Number((cm && cm.total) || cList.length || 0);
+        if (cList.length) {
+          var top5 = cList.filter(function (c) { return c && c.pk > 0 && c.s && c.s !== 'USDT' && c.s !== 'USDC'; })
+            .slice()
+            .sort(function (a, b) { return (Number(b.vk) || 0) - (Number(a.vk) || 0); })
+            .slice(0, 5);
+          state.topCoins = top5.map(function (c) {
+            var pk = Number(c.pk || 0);
+            var pStr = pk >= 1000000 ? (Math.round(pk / 10000).toLocaleString('ko-KR') + '만원')
+              : (pk >= 100 ? (Math.round(pk).toLocaleString('ko-KR') + '원') : (pk.toFixed(2) + '원'));
+            var ch = Number(c.ch || 0);
+            var kpTxt = (c.kp != null && isFinite(Number(c.kp))) ? ('김프 ' + (Number(c.kp) >= 0 ? '+' : '') + Number(c.kp).toFixed(1) + '%') : '글로벌 시세';
+            var volTxt = Number(c.vk) >= 1e8 ? ('거래 ' + Math.round(Number(c.vk) / 1e8).toLocaleString('ko-KR') + '억') : '업비트 KRW';
+            return {
+              name: (c.ko || c.s) + ' (' + c.s + ')',
+              sub: volTxt + ' · ' + kpTxt,
+              price: pStr,
+              chgNum: ch,
+              chgStr: (ch >= 0 ? '+' : '') + ch.toFixed(2) + '%',
+              act: 'btc',
+              sym: c.s
+            };
+          });
+        }
         if (ct > 100) {
           state.coinCount = ct;
           var searchInp = host.querySelector('#vtoss-home-search');
