@@ -390,6 +390,57 @@
     return "\uFEFF" + lines.join("\n");
   }
 
+  function computeCoin24hRange(coin) {
+    if (!coin || !(Number(coin.pk || 0) > 0)) return null;
+    var pk = Number(coin.pk);
+    var h24 = Number(coin.h24 || 0);
+    var l24 = Number(coin.l24 || 0);
+    var isExact = h24 > 0 && l24 > 0 && h24 > l24;
+    var highKrw = h24;
+    var lowKrw = l24;
+    if (!isExact) {
+      var ch = Number(coin.ch || 0);
+      if (!Number.isFinite(ch) || Math.abs(ch) < 0.01 || ch <= -99) return null;
+      var prev = pk / (1 + ch / 100);
+      highKrw = Math.max(pk, prev);
+      lowKrw = Math.min(pk, prev);
+      if (!(highKrw > lowKrw && lowKrw > 0)) return null;
+    }
+    var posPct = Math.max(0, Math.min(100, Math.round(((pk - lowKrw) / (highKrw - lowKrw)) * 100)));
+    var spanPct = Math.round(((highKrw - lowKrw) / lowKrw) * 1000) / 10;
+    var dropFromHighPct = Math.max(0, Math.round(((highKrw - pk) / highKrw) * 1000) / 10);
+    var tone = posPct >= 80 ? "high" : posPct <= 20 ? "low" : "mid";
+    return {
+      isExact: isExact,
+      curKrw: pk,
+      highKrw: highKrw,
+      lowKrw: lowKrw,
+      posPct: posPct,
+      spanPct: spanPct,
+      dropFromHighPct: dropFromHighPct,
+      tone: tone
+    };
+  }
+
+  function computeTargetPriceGap(coin, targetKrw) {
+    if (!coin || !(Number(coin.pk || 0) > 0)) return null;
+    var cur = Number(coin.pk);
+    var tgt = Number(targetKrw || 0);
+    if (!(tgt > 0)) return null;
+    var diffKrw = tgt - cur;
+    var diffPct = Math.round(((tgt - cur) / cur) * 1000) / 10;
+    var mult = Math.round((tgt / cur) * 100) / 100;
+    var tone = diffPct > 0 ? "up" : diffPct < 0 ? "down" : "flat";
+    return {
+      curKrw: cur,
+      targetKrw: tgt,
+      diffKrw: diffKrw,
+      diffPct: diffPct,
+      mult: mult,
+      tone: tone
+    };
+  }
+
   function computeFxSensitivity(coin, fxKrw, stepKrw) {
     if (!coin || !(Number(coin.pu || 0) > 0)) return null;
     var baseFx = Math.round(Number(fxKrw) || 1430);
@@ -783,7 +834,9 @@
       selected: null,
       compareSyms: [],
       cmpToast: "",
-      simMan: 100
+      simMan: 100,
+      targetSym: "",
+      targetKrw: 0
     };
 
     function toggleCompare(sym) {
@@ -964,6 +1017,8 @@
           it.pk = Number(u.trade_price) || it.pk;
           it.ch = Math.round(Number(u.signed_change_rate || 0) * 10000) / 100;
           it.vk = Math.round((Number(u.acc_trade_price_24h || 0) / 1e8) * 100) / 100;
+          if (Number(u.high_price) > 0) it.h24 = Number(u.high_price);
+          if (Number(u.low_price) > 0) it.l24 = Number(u.low_price);
           updated++;
         }
         if (b) {
@@ -973,6 +1028,8 @@
             it.pk = it.pu * state.fxKrw;
             it.ch = Math.round(Number(b.priceChangePercent || 0) * 100) / 100;
             it.vk = Math.round(((Number(b.quoteVolume || 0) * state.fxKrw) / 1e8) * 100) / 100;
+            if (Number(b.highPrice) > 0) it.h24 = Number(b.highPrice) * state.fxKrw;
+            if (Number(b.lowPrice) > 0) it.l24 = Number(b.lowPrice) * state.fxKrw;
             updated++;
           }
         }
@@ -1170,6 +1227,52 @@
             "</div>"
           : "";
 
+        var rng24 = computeCoin24hRange(c);
+        var range24Html = rng24
+          ? '<div class="vacn-24h" id="vacn24hRangeBar">' +
+              '<div class="vacn-24h-head">' +
+                '<span>📊 24h 변동폭 (' + (rng24.isExact ? "실시간" : "변동 추정") + " · 폭 " + rng24.spanPct.toFixed(1) + "%)</span>" +
+                '<strong class="vacn-24h-badge is-' + rng24.tone + '">' +
+                  (rng24.dropFromHighPct <= 0.3 ? "24h 고점권 " + rng24.posPct + "%" : "고점 대비 -" + rng24.dropFromHighPct.toFixed(1) + "% · 위치 " + rng24.posPct + "%") +
+                "</strong>" +
+              "</div>" +
+              '<div class="vacn-24h-track"><div class="vacn-24h-fill is-' + rng24.tone + '" style="width:' + rng24.posPct + '%"></div><span class="vacn-24h-pin" style="left:' + rng24.posPct + '%"></span></div>' +
+              '<div class="vacn-24h-scale"><span>24h 저가 ' + esc(fmtKrw(rng24.lowKrw)) + "</span><span>24h 고가 " + esc(fmtKrw(rng24.highKrw)) + "</span></div>" +
+            "</div>"
+          : "";
+
+        if (state.targetSym !== c.s || !(state.targetKrw > 0)) {
+          state.targetSym = c.s;
+          state.targetKrw = c.pk >= 100 ? Math.round(c.pk * 1.1) : Number((c.pk * 1.1).toFixed(4));
+        }
+        var tgtGap = computeTargetPriceGap(c, state.targetKrw);
+        var tgtPresets = [
+          { label: "-10%", val: c.pk >= 100 ? Math.round(c.pk * 0.9) : Number((c.pk * 0.9).toFixed(4)) },
+          { label: "+10%", val: c.pk >= 100 ? Math.round(c.pk * 1.1) : Number((c.pk * 1.1).toFixed(4)) },
+          { label: "+30%", val: c.pk >= 100 ? Math.round(c.pk * 1.3) : Number((c.pk * 1.3).toFixed(4)) }
+        ];
+        if (Number(c.h52 || 0) > 0) {
+          tgtPresets.push({ label: "52주 최고", val: Number(c.h52) });
+        }
+        var targetGapHtml = tgtGap
+          ? '<div class="vacn-tgt-card" id="vacnTargetGapCard">' +
+              '<div class="vacn-tgt-head"><span>🎯 목표가 괴리 참고</span><small>단순 수치 참고용</small></div>' +
+              '<div class="vacn-tgt-presets">' +
+                tgtPresets.map(function (pr) {
+                  var act = Math.abs(state.targetKrw - pr.val) / Math.max(pr.val, 1e-6) < 0.005 ? " is-active" : "";
+                  return '<button type="button" class="vacn-tgt-pill' + act + '" data-tgt-val="' + pr.val + '">' + pr.label + "</button>";
+                }).join("") +
+              "</div>" +
+              '<div class="vacn-tgt-row">' +
+                '<input id="vacnTargetInput" type="number" step="any" min="0" value="' + state.targetKrw + '" class="vacn-tgt-input" aria-label="참고 목표가(원)" />' +
+                '<div class="vacn-tgt-res is-' + tgtGap.tone + '">' +
+                  '<strong>' + (tgtGap.diffPct > 0 ? "+" : "") + tgtGap.diffPct.toFixed(1) + "% (" + tgtGap.mult.toFixed(2) + "배)</strong>" +
+                  '<small>' + (tgtGap.diffKrw >= 0 ? "+" : "-") + esc(fmtKrw(Math.abs(tgtGap.diffKrw))) + "</small>" +
+                "</div>" +
+              "</div>" +
+            "</div>"
+          : "";
+
         var themeRel = computeThemeRelativeStats(c, state.items);
         var themeRelHtml = themeRel
           ? '<div class="vacn-theme-rel" id="vacnThemeRelCard">' +
@@ -1212,12 +1315,14 @@
             "</div>" +
             themeRelHtml +
             kimpGaugeHtml +
+            range24Html +
             (pos52 !== null
               ? '<div class="vacn-52w"><div class="vacn-52w-head"><span>52주 최저 ' + esc(fmtKrw(c.l52)) + '</span><span>현재 ' + pos52 + '%</span><span>최고 ' + esc(fmtKrw(c.h52)) + '</span></div><div class="vacn-52w-bar"><div style="width:' + pos52 + '%"></div></div></div>'
               : "") +
             periodTabsHtml +
             '<div id="vacnChartMount" class="vacn-chart-box"></div>' +
             fxSensHtml +
+            targetGapHtml +
             '<div class="vacn-sim-box">' +
               '<div class="vacn-sim-head"><label for="vacnSimInput">단순 시뮬레이션 투자금</label><strong class="vacn-val-strong">' + state.simMan.toLocaleString("ko-KR") + "만 원</strong></div>" +
               '<input id="vacnSimInput" type="range" min="10" max="5000" step="10" value="' + state.simMan + '" class="vacn-range" />' +
@@ -1940,6 +2045,27 @@
         });
       }
 
+      root.querySelectorAll("[data-tgt-val]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var v = Number(btn.getAttribute("data-tgt-val") || 0);
+          if (v > 0) {
+            state.targetKrw = v;
+            render();
+          }
+        });
+      });
+
+      var tgtInp = root.querySelector("#vacnTargetInput");
+      if (tgtInp) {
+        tgtInp.addEventListener("change", function () {
+          var v = Number(tgtInp.value || 0);
+          if (v > 0) {
+            state.targetKrw = v;
+            render();
+          }
+        });
+      }
+
       var addBtn = root.querySelector("#vacnAddPortBtn");
       var toast = root.querySelector("#vacnToast");
       if (addBtn && state.selected) {
@@ -1981,6 +2107,8 @@
     computeThemeRelativeStats: computeThemeRelativeStats,
     buildCoinHistoryCsv: buildCoinHistoryCsv,
     computeFxSensitivity: computeFxSensitivity,
+    computeCoin24hRange: computeCoin24hRange,
+    computeTargetPriceGap: computeTargetPriceGap,
     computeThemeHeatmap: computeThemeHeatmap,
     computeKimpScanner: computeKimpScanner,
     countActiveCoinFilters: countActiveCoinFilters,

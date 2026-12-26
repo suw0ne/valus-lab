@@ -14,10 +14,10 @@
   var SESS_FEAT_PREFIX = 'valus_sess_feat_';
 
   var FEATURES = [
-    { key: 'feat-map', cat: 'map', label: '🗺️ 부동산 지도 · 아파트 5탭', color: '#5344f5' },
-    { key: 'feat-calc', cat: 'simulator', label: '🧮 한도 · 3대세금 · 3D역경매', color: '#3182f6' },
-    { key: 'feat-kr', cat: 'kr', label: '📈 한·미 주식 · 채권 보드', color: '#e11d48' },
-    { key: 'feat-btc', cat: 'btc', label: '₿ 업비트 김프 · 캔들 차트', color: '#f59e0b' }
+    { key: 'feat-map', cat: 'map', label: '🗺️ 전국 43,973 아파트 실거래 지도', color: '#5344f5' },
+    { key: 'feat-kr', cat: 'kr', label: '📈 한·미 16,537 전종목 주식 · 채권', color: '#e11d48' },
+    { key: 'feat-btc', cat: 'btc', label: '₿ 업비트·바이낸스 코인 전종목 · 김프', color: '#f59e0b' },
+    { key: 'feat-calc', cat: 'simulator', label: '🧮 세금 · 대출 · 청약 계산기 모음', color: '#3182f6' }
   ];
 
   var state = {
