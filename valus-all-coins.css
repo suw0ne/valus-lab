@@ -1918,3 +1918,30 @@ button.vacn-pulse-card:hover {
 
 .vacn-liq-scale i.is-krw { background: #1b64da; }
 .vacn-liq-scale i.is-bin { background: #f59e0b; }
+
+/* v17 코인 4단계 변동성 등급 필 & 테마 히트맵 김프·거래비중 배지 */
+.vacn-d-price-row {
+  flex-wrap: wrap;
+}
+
+.vacn-vtier {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.69rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.vacn-vtier.is-calm { background: #ecfdf5; color: #0b7a4b; }
+.vacn-vtier.is-normal { background: #eef4ff; color: #1b64da; }
+.vacn-vtier.is-active { background: #fffbeb; color: #b45309; }
+.vacn-vtier.is-extreme { background: #fff1f2; color: #e11d48; }
+
+.vacn-hm-kimp {
+  margin-top: 2px;
+  font-size: 0.64rem;
+  font-weight: 800;
+  color: #4e5968;
+}

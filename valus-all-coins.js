@@ -390,6 +390,36 @@
     return "\uFEFF" + lines.join("\n");
   }
 
+  function computeCoinVolatilityTier(coin) {
+    if (!coin || !(Number(coin.pk || 0) > 0)) return null;
+    var rng = computeCoin24hRange(coin);
+    var ampPct = rng ? Number(rng.spanPct || 0) : Math.abs(Number(coin.ch || 0));
+    if (!Number.isFinite(ampPct)) ampPct = 0;
+    ampPct = Math.round(ampPct * 10) / 10;
+    var tier = "calm";
+    var badge = "안정";
+    var label = "안정 · 저변동";
+    if (ampPct >= 10) {
+      tier = "extreme";
+      badge = "초변동";
+      label = "초변동 · 급등락";
+    } else if (ampPct >= 5) {
+      tier = "active";
+      badge = "활발";
+      label = "활발 · 주의";
+    } else if (ampPct >= 2) {
+      tier = "normal";
+      badge = "보통";
+      label = "보통 변동";
+    }
+    return {
+      tier: tier,
+      badge: badge,
+      label: label,
+      ampPct: ampPct
+    };
+  }
+
   function computeExchangeLiquidityShare(coin, fxKrw) {
     if (!coin || !coin.s) return null;
     var mk = Array.isArray(coin.mk) ? coin.mk : [];
@@ -575,10 +605,13 @@
   }
 
   function computeThemeHeatmap(items) {
-    var keys = THEMES.filter(function (t) { return t.key !== "all"; });
+    var allArr = Array.isArray(items) ? items : [];
+    var totalVolAll = 0;
+    for (var t = 0; t < allArr.length; t++) totalVolAll += Number(allArr[t].vk || 0);
+    var keys = THEMES.filter(function (th) { return th.key !== "all"; });
     return keys.map(function (th) {
-      var arr = (items || []).filter(function (x) { return x.th === th.key; });
-      var chSum = 0, volSum = 0, up = 0, down = 0;
+      var arr = allArr.filter(function (x) { return x.th === th.key; });
+      var chSum = 0, volSum = 0, up = 0, down = 0, kpSum = 0, kpCnt = 0;
       var leader = null;
       for (var i = 0; i < arr.length; i++) {
         var x = arr[i];
@@ -588,16 +621,24 @@
         volSum += vk;
         if (ch > 0) up++;
         else if (ch < 0) down++;
+        if (x.kp != null && Number.isFinite(Number(x.kp))) {
+          kpSum += Number(x.kp);
+          kpCnt++;
+        }
         if (!leader || vk > Number(leader.vk || 0)) leader = x;
       }
       var avgCh = arr.length > 0 ? Math.round((chSum / arr.length) * 100) / 100 : 0;
+      var avgKimp = kpCnt > 0 ? Math.round((kpSum / kpCnt) * 100) / 100 : null;
+      var volSharePct = totalVolAll > 0 ? Math.round((volSum / totalVolAll) * 1000) / 10 : 0;
       var tone = avgCh >= 1.5 ? "hot" : avgCh > 0 ? "up" : avgCh <= -1.5 ? "cold" : avgCh < 0 ? "down" : "flat";
       return {
         key: th.key,
         label: th.label,
         count: arr.length,
         avgCh: avgCh,
+        avgKimp: avgKimp,
         volEok: Math.round(volSum),
+        volSharePct: volSharePct,
         up: up,
         down: down,
         leader: leader ? leader.s : "",
@@ -1349,6 +1390,10 @@
             "</div>"
           : "";
 
+        var volTier = computeCoinVolatilityTier(c);
+        var volTierHtml = volTier
+          ? '<span class="vacn-vtier is-' + volTier.tier + '" id="vacnVolTierPill" title="24h 변동폭 ' + volTier.ampPct.toFixed(1) + '%">' + esc(volTier.label) + " (" + volTier.ampPct.toFixed(1) + "%)</span>"
+          : "";
         var isSelCmp = state.compareSyms.indexOf(c.s) >= 0;
         detailHtml =
           '<div class="vacn-detail-card">' +
@@ -1367,6 +1412,7 @@
             '<div class="vacn-d-price-row">' +
               '<strong class="vacn-d-price vacn-val-strong">' + esc(fmtKrw(c.pk)) + "</strong>" +
               '<span class="vacn-d-chg ' + (c.ch >= 0 ? "is-up" : "is-down") + '">' + (c.ch > 0 ? "+" : "") + c.ch.toFixed(2) + "%</span>" +
+              volTierHtml +
             "</div>" +
             '<div class="vacn-d-kpis">' +
               '<div><span>해외(USDT)</span><strong>' + esc(fmtUsd(c.pu)) + "</strong></div>" +
@@ -1502,7 +1548,8 @@
                 '<button type="button" class="vacn-hm-tile is-' + h.tone + active + '" data-hm-theme="' + esc(h.key) + '">' +
                   '<div class="vacn-hm-top"><span>' + esc(h.label) + '</span><small>' + h.count + "종</small></div>" +
                   '<strong class="vacn-hm-chg vacn-val-strong">' + (h.avgCh > 0 ? "+" : "") + h.avgCh.toFixed(2) + "%</strong>" +
-                  '<div class="vacn-hm-sub">' + esc(h.leader ? h.leader + " · " : "") + esc(fmtVolEok(h.volEok)) + "</div>" +
+                  '<div class="vacn-hm-sub">' + esc(h.leader ? h.leader + " · " : "") + esc(fmtVolEok(h.volEok)) + " (" + h.volSharePct.toFixed(0) + "%)</div>" +
+                  (h.avgKimp != null ? '<div class="vacn-hm-kimp">김프 ' + (h.avgKimp > 0 ? "+" : "") + h.avgKimp.toFixed(1) + "%</div>" : "") +
                 "</button>"
               );
             }).join("") +
@@ -2171,6 +2218,7 @@
     computeCoin24hRange: computeCoin24hRange,
     computeTargetPriceGap: computeTargetPriceGap,
     computeExchangeLiquidityShare: computeExchangeLiquidityShare,
+    computeCoinVolatilityTier: computeCoinVolatilityTier,
     computeThemeHeatmap: computeThemeHeatmap,
     computeKimpScanner: computeKimpScanner,
     countActiveCoinFilters: countActiveCoinFilters,
