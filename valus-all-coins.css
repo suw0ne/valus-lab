@@ -974,3 +974,92 @@ button.vacn-pulse-card:hover {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* v6 관심 코인 요약 KPI 바 · CSV 내보내기 · 차트 고저점 위치 배지 */
+.vacn-watch-bar {
+  background: #fffbeb;
+  border: 1.5px solid #fde68a;
+  border-radius: 13px;
+  padding: 10px 12px;
+  margin-bottom: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vacn-watch-bar.is-empty {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 0.79rem;
+  font-weight: 700;
+  color: #78350f;
+}
+
+.vacn-wb-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.vacn-wb-kpis > div {
+  background: #ffffff;
+  border-radius: 9px;
+  padding: 7px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vacn-wb-kpis span {
+  font-size: 0.67rem;
+  color: #6b7684;
+  font-weight: 700;
+}
+
+.vacn-wb-kpis strong {
+  font-size: 0.82rem;
+  color: #191f28;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.vacn-wb-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.vacn-wb-toast {
+  font-size: 0.73rem;
+  font-weight: 800;
+  color: #0b7a4b;
+}
+
+.vacn-pos-pill {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 0.67rem;
+  font-weight: 800;
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.vacn-pos-pill.is-high {
+  background: #fff1f2;
+  color: #e11d48;
+}
+
+.vacn-pos-pill.is-low {
+  background: #e8f8f0;
+  color: #0b7a4b;
+}
+
+@media (max-width: 720px) {
+  .vacn-wb-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

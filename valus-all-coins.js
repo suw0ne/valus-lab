@@ -218,6 +218,83 @@
     return Math.round(((last - first) / first) * 10000) / 100;
   }
 
+  function calcPeriodPosition(prices) {
+    if (!Array.isArray(prices) || prices.length < 2) return null;
+    var minV = Math.min.apply(null, prices);
+    var maxV = Math.max.apply(null, prices);
+    var last = Number(prices[prices.length - 1]) || 0;
+    if (maxV <= 0 || last <= 0) return null;
+    var span = maxV - minV;
+    var pct = span > 0 ? Math.max(0, Math.min(100, Math.round(((last - minV) / span) * 100))) : 50;
+    var fromHighPct = Math.round(((last - maxV) / maxV) * 1000) / 10;
+    var tone = pct >= 90 ? "high" : pct <= 15 ? "low" : "mid";
+    var zone = pct >= 90 ? "고점권" : pct <= 15 ? "저점권" : "중간 구간";
+    return { pct: pct, fromHighPct: fromHighPct, minV: minV, maxV: maxV, tone: tone, zone: zone };
+  }
+
+  function summarizeWatchlist(items, watchSyms) {
+    var set = Object.create(null);
+    (watchSyms || []).forEach(function (s) { set[String(s || "").toUpperCase()] = true; });
+    var rows = (items || []).filter(function (x) { return !!set[x.s]; });
+    var upCnt = 0, downCnt = 0, chSum = 0, kpSum = 0, kpN = 0;
+    var topCoin = null;
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      var ch = Number(r.ch || 0);
+      chSum += ch;
+      if (ch > 0) upCnt++;
+      else if (ch < 0) downCnt++;
+      if (r.kp != null) { kpSum += Number(r.kp); kpN++; }
+      if (!topCoin || ch > Number(topCoin.ch || -999)) topCoin = r;
+    }
+    return {
+      count: rows.length,
+      upCnt: upCnt,
+      downCnt: downCnt,
+      avgCh: rows.length ? Math.round((chSum / rows.length) * 100) / 100 : 0,
+      avgKimp: kpN ? Math.round((kpSum / kpN) * 100) / 100 : null,
+      topCoin: topCoin,
+      rows: rows
+    };
+  }
+
+  function buildWatchlistText(summary, fxKrw) {
+    if (!summary || !summary.count) return "[내 관심 코인] 저장된 종목이 없습니다.";
+    var lines = [
+      "[내 관심 코인 실시간 브리핑 · " + summary.count + "종]",
+      "평균 24h " + (summary.avgCh > 0 ? "+" : "") + summary.avgCh.toFixed(2) + "% (▲" + summary.upCnt + "/▼" + summary.downCnt + ")" +
+        (summary.avgKimp != null ? " · 평균 김프 " + (summary.avgKimp > 0 ? "+" : "") + summary.avgKimp.toFixed(2) + "%" : "") +
+        " · 환율 " + Math.round(Number(fxKrw) || 1430).toLocaleString("ko-KR") + "원"
+    ];
+    summary.rows.slice(0, 10).forEach(function (r) {
+      var kp = r.kp == null ? "-" : (r.kp > 0 ? "+" : "") + r.kp.toFixed(2) + "%";
+      lines.push("· " + r.ko + "(" + r.s + ") " + fmtKrw(r.pk) + " (" + (r.ch > 0 ? "+" : "") + r.ch.toFixed(2) + "%, 김프 " + kp + ")");
+    });
+    lines.push("(단순 시세 참고용)");
+    return lines.join("\n");
+  }
+
+  function buildWatchlistCsv(rows) {
+    var header = ["심볼", "종목명", "현재가(KRW)", "해외가(USDT)", "24h등락(%)", "김프(%)", "24h거래대금(억)"];
+    var csvEsc = function (v) {
+      var s = String(v == null ? "" : v);
+      return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    };
+    var lines = [header.join(",")];
+    (rows || []).forEach(function (r) {
+      lines.push([
+        r.s,
+        r.ko,
+        Math.round(Number(r.pk || 0)),
+        Number(r.pu || 0),
+        Number(r.ch || 0).toFixed(2),
+        r.kp == null ? "" : Number(r.kp).toFixed(2),
+        Number(r.vk || 0).toFixed(2)
+      ].map(csvEsc).join(","));
+    });
+    return "\uFEFF" + lines.join("\n");
+  }
+
   function buildCandleSvg(prices, labels, days) {
     var dLbl = Number(days) || 30;
     if (!prices || prices.length < 2) {
@@ -228,6 +305,7 @@
     var maxV = Math.max.apply(null, prices);
     var span = Math.max(maxV - minV, maxV * 0.001 || 1);
     var retPct = calcPeriodReturnPct(prices);
+    var posInfo = calcPeriodPosition(prices);
     var isUp = prices[prices.length - 1] >= prices[0];
     var stroke = isUp ? "#e11d48" : "#1b64da";
     var pts = prices.map(function (v, i) {
@@ -238,10 +316,18 @@
     var poly = pts.map(function (p) { return p[0] + "," + p[1]; }).join(" ");
     var area = poly + " " + pts[pts.length - 1][0] + "," + (h - padB) + " " + pts[0][0] + "," + (h - padB);
     var last = pts[pts.length - 1];
+    var posPill = posInfo
+      ? '<span class="vacn-pos-pill is-' + posInfo.tone + '">' +
+          (posInfo.tone === "high" ? "🔥 " + dLbl + "일 고점권 (" + posInfo.pct + "%)" :
+           posInfo.tone === "low" ? "💧 " + dLbl + "일 저점권 (" + posInfo.pct + "%)" :
+           "위치 " + posInfo.pct + "% (고점 " + posInfo.fromHighPct.toFixed(1) + "%)") +
+        "</span>"
+      : "";
     var retHtml = retPct == null
       ? ""
       : '<div class="vacn-chart-meta">' +
           '<span>' + dLbl + '일 등락 <strong class="' + (retPct >= 0 ? "is-up" : "is-down") + '">' + (retPct > 0 ? "+" : "") + retPct.toFixed(2) + "%</strong></span>" +
+          posPill +
           '<span>저 ' + esc(fmtKrw(minV)) + " · 고 " + esc(fmtKrw(maxV)) + "</span>" +
         "</div>";
     return (
@@ -855,6 +941,33 @@
           "</div>"
         : "";
 
+      var watchBarHtml = "";
+      var watchSummary = state.tab === "watch" ? summarizeWatchlist(state.items, watch) : null;
+      if (state.tab === "watch") {
+        if (watchSummary && watchSummary.count > 0) {
+          watchBarHtml =
+            '<div class="vacn-watch-bar" id="vacnWatchBar">' +
+              '<div class="vacn-wb-kpis">' +
+                '<div><span>★ 관심 종목</span><strong>' + watchSummary.count + '종 (▲' + watchSummary.upCnt + "/▼" + watchSummary.downCnt + ")</strong></div>" +
+                '<div><span>평균 24h 등락</span><strong class="' + (watchSummary.avgCh >= 0 ? "is-up" : "is-down") + '">' + (watchSummary.avgCh > 0 ? "+" : "") + watchSummary.avgCh.toFixed(2) + "%</strong></div>" +
+                '<div><span>평균 김프</span><strong>' + (watchSummary.avgKimp == null ? "-" : (watchSummary.avgKimp > 0 ? "+" : "") + watchSummary.avgKimp.toFixed(2) + "%") + "</strong></div>" +
+                '<div><span>관심 1위</span><strong class="is-up">' + esc(watchSummary.topCoin ? watchSummary.topCoin.s + " " + (watchSummary.topCoin.ch > 0 ? "+" : "") + watchSummary.topCoin.ch.toFixed(2) + "%" : "-") + "</strong></div>" +
+              "</div>" +
+              '<div class="vacn-wb-actions">' +
+                '<button type="button" class="vacn-cmp-act" id="vacnWatchCopyBtn">📋 관심 브리핑 복사</button>' +
+                '<button type="button" class="vacn-cmp-act" id="vacnWatchCsvBtn">📥 CSV 내보내기</button>' +
+                '<span class="vacn-wb-toast" id="vacnWatchToast"></span>' +
+              "</div>" +
+            "</div>";
+        } else {
+          watchBarHtml =
+            '<div class="vacn-watch-bar is-empty" id="vacnWatchBar">' +
+              '<span>아직 ★ 관심 코인이 비어 있습니다. 주요 코인 4종(BTC · ETH · SOL · XRP)을 바로 담아볼까요?</span>' +
+              '<button type="button" class="vacn-cmp-act" id="vacnWatchSeedBtn">⭐ 대표 4종 1클릭 담기</button>' +
+            "</div>";
+        }
+      }
+
       root.innerHTML =
         '<div class="vacn-shell">' +
           '<div class="vacn-header">' +
@@ -874,6 +987,8 @@
           heatmapHtml +
 
           '<div class="vacn-tabs">' + tabsHtml + "</div>" +
+
+          watchBarHtml +
 
           '<div class="vacn-toolbar">' +
             '<input type="search" id="vacnSearch" class="vacn-search" value="' + esc(state.query) + '" placeholder="코인 이름·심볼·초성 검색 (예: 비트코인, BTC, ㅂㅌㅋ, 솔라나, XRP)" />' +
@@ -1014,6 +1129,51 @@
         });
       }
 
+      var wSeedBtn = root.querySelector("#vacnWatchSeedBtn");
+      if (wSeedBtn) {
+        wSeedBtn.addEventListener("click", function () {
+          ["BTC", "ETH", "SOL", "XRP"].forEach(function (sym) {
+            if (readWatch().indexOf(sym) < 0) toggleWatch(sym);
+          });
+          render();
+        });
+      }
+
+      var wCopyBtn = root.querySelector("#vacnWatchCopyBtn");
+      if (wCopyBtn) {
+        wCopyBtn.addEventListener("click", function () {
+          var sum = summarizeWatchlist(state.items, readWatch());
+          copyTextSafe(buildWatchlistText(sum, state.fxKrw)).then(function (ok) {
+            var el = root.querySelector("#vacnWatchToast");
+            if (el) el.textContent = ok ? "✓ 관심 코인 브리핑을 복사했습니다." : "복사 실패";
+          });
+        });
+      }
+
+      var wCsvBtn = root.querySelector("#vacnWatchCsvBtn");
+      if (wCsvBtn) {
+        wCsvBtn.addEventListener("click", function () {
+          var sum = summarizeWatchlist(state.items, readWatch());
+          if (!sum.rows.length) return;
+          try {
+            var csv = buildWatchlistCsv(sum.rows);
+            var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement("a");
+            var dt = new Date();
+            var stamp = dt.getFullYear() + String(dt.getMonth() + 1).padStart(2, "0") + String(dt.getDate()).padStart(2, "0");
+            a.href = url;
+            a.download = "valus_watchlist_coins_" + stamp + ".csv";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+            var el = root.querySelector("#vacnWatchToast");
+            if (el) el.textContent = "✓ CSV 파일을 내려받았습니다.";
+          } catch (e) {}
+        });
+      }
+
       root.querySelectorAll("[data-hm-theme]").forEach(function (b) {
         b.addEventListener("click", function () {
           var k = b.getAttribute("data-hm-theme");
@@ -1151,6 +1311,10 @@
     computeThemeHeatmap: computeThemeHeatmap,
     evaluateKimpGauge: evaluateKimpGauge,
     calcPeriodReturnPct: calcPeriodReturnPct,
+    calcPeriodPosition: calcPeriodPosition,
+    summarizeWatchlist: summarizeWatchlist,
+    buildWatchlistText: buildWatchlistText,
+    buildWatchlistCsv: buildWatchlistCsv,
     filterAndSortCoins: filterAndSortCoins,
     fmtKrw: fmtKrw,
     fmtUsd: fmtUsd,

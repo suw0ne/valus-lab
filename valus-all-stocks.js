@@ -688,6 +688,68 @@
     }
 
     var cmpMount = root.querySelector('#vas-compare-mount');
+    var watchBarEl = root.querySelector('#vas-watch-bar');
+    if (watchBarEl) {
+      if (state.theme === 'saved') {
+        var wSaved = readWatchSet();
+        var wAll = (state.krRows || []).concat(state.usRows || []);
+        var wRows = wAll.filter(function (x) { return wSaved.indexOf(x.code) !== -1; });
+        var wChgSum = 0, wChgCnt = 0, wUp = 0;
+        wRows.forEach(function (r) {
+          if (r.chgPct != null && isFinite(r.chgPct)) {
+            wChgSum += r.chgPct;
+            wChgCnt++;
+            if (r.chgPct > 0) wUp++;
+          }
+        });
+        var wAvg = wChgCnt ? (wChgSum / wChgCnt) : 0;
+        watchBarEl.hidden = false;
+        watchBarEl.innerHTML =
+          '<div class="vas-watch-bar">' +
+            '<div class="vas-watch-stats">' +
+              '<strong>★ 내 관심 종목 ' + wRows.length + '종</strong>' +
+              '<span>평균 등락 <strong class="' + (wAvg >= 0 ? 'is-up' : 'is-dn') + '">' + (wChgCnt ? ((wAvg >= 0 ? '+' : '') + wAvg.toFixed(2) + '%') : '-') + '</strong></span>' +
+              '<span>상승 ' + wUp + ' / 전체 ' + wRows.length + '</span>' +
+            '</div>' +
+            '<div class="vas-acts">' +
+              '<button type="button" class="vas-btn-info" id="vas-watch-copy">📋 관심 3줄 복사</button>' +
+              '<button type="button" class="vas-btn-sim" id="vas-watch-csv">📥 CSV 내보내기</button>' +
+            '</div>' +
+          '</div>';
+        var wCopyBtn = watchBarEl.querySelector('#vas-watch-copy');
+        if (wCopyBtn) {
+          wCopyBtn.onclick = function () {
+            var topLines = wRows.slice(0, 6).map(function (r) {
+              var ch = r.chgPct != null ? (' (' + (r.chgPct >= 0 ? '+' : '') + r.chgPct.toFixed(2) + '%)') : '';
+              return '· ' + r.name + '(' + r.code + '): ' + fmtStockPriceDisplay(r) + ch;
+            }).join('\n');
+            var txt = '[VALUS 내 관심 종목 ' + wRows.length + '종 요약]\n' + (topLines || '· 저장된 관심 종목이 없습니다.');
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(function () {});
+            wCopyBtn.textContent = '✓ 복사됨';
+            setTimeout(function () { if (wCopyBtn) wCopyBtn.textContent = '📋 관심 3줄 복사'; }, 1800);
+          };
+        }
+        var wCsvBtn = watchBarEl.querySelector('#vas-watch-csv');
+        if (wCsvBtn) {
+          wCsvBtn.onclick = function () {
+            var lines = ['코드,종목명,시장,현재가,등락률(%)'];
+            wRows.forEach(function (r) {
+              lines.push([r.code, '"' + String(r.name || '').replace(/"/g, '""') + '"', r.mkt, r.price, r.chgPct != null ? r.chgPct.toFixed(2) : ''].join(','));
+            });
+            var blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'valus-watchlist-stocks.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+          };
+        }
+      } else {
+        watchBarEl.hidden = true;
+        watchBarEl.innerHTML = '';
+      }
+    }
     if (cmpMount) {
       cmpMount.innerHTML = renderCompareHtml();
       var cSwap = cmpMount.querySelector('#vas-cmp-swap');
@@ -847,6 +909,7 @@
           '<div class="vas-match-pill" id="vas-match-pill">불러오는 중...</div>' +
         '</div>' +
 
+        '<div id="vas-watch-bar" hidden></div>' +
         '<div id="vas-compare-mount"></div>' +
         '<div id="vas-detail-mount"></div>' +
 
