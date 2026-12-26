@@ -1582,3 +1582,89 @@ button.vacn-pulse-card:hover {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* v14 코인 일봉 CSV 버튼 & 원/달러 환율 ±50원 감도 미니 뷰 */
+.vacn-p-btn.is-csv {
+  flex: 0 0 auto;
+  padding: 5px 10px;
+  border-color: #bfd4ff;
+  background: #eef4ff;
+  color: #1b64da;
+}
+
+.vacn-p-btn.is-csv:hover {
+  background: #1b64da;
+  color: #ffffff;
+  border-color: #1b64da;
+}
+
+.vacn-fxsens {
+  background: #f8fafc;
+  border: 1px solid #eef2f6;
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+}
+
+.vacn-fxs-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.71rem;
+  font-weight: 800;
+  color: #4e5968;
+  margin-bottom: 6px;
+}
+
+.vacn-fxs-head small {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #6b7684;
+}
+
+.vacn-fxs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.vacn-fxs-cell {
+  background: #ffffff;
+  border: 1px solid #eef2f6;
+  border-radius: 8px;
+  padding: 6px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.vacn-fxs-cell.is-base {
+  background: #eef4ff;
+  border-color: #bfd4ff;
+}
+
+.vacn-fxs-cell span {
+  font-size: 0.63rem;
+  font-weight: 700;
+  color: #6b7684;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vacn-fxs-cell strong {
+  font-size: 0.74rem;
+  font-weight: 900;
+  color: #191f28;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vacn-fxs-cell small {
+  font-size: 0.63rem;
+  font-weight: 700;
+  color: #1b64da;
+}

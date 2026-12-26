@@ -351,6 +351,71 @@
     };
   }
 
+  function buildCoinHistoryCsv(coin, prices, labels, days) {
+    var sym = String((coin && coin.s) || "");
+    var ko = String((coin && coin.ko) || sym);
+    var dLbl = Number(days) || 30;
+    var csvEsc = function (v) {
+      var s = String(v == null ? "" : v);
+      return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    };
+    var lines = ["심볼,종목명,기간(일),날짜,종가(KRW),전일대비(%)"];
+    var pArr = Array.isArray(prices) ? prices : [];
+    var lArr = Array.isArray(labels) ? labels : [];
+    if (pArr.length > 0) {
+      for (var i = 0; i < pArr.length; i++) {
+        var cur = Number(pArr[i] || 0);
+        var prev = i > 0 ? Number(pArr[i - 1] || 0) : 0;
+        var diffPct = prev > 0 ? (((cur - prev) / prev) * 100).toFixed(2) : "";
+        lines.push([
+          sym,
+          ko,
+          String(dLbl),
+          String(lArr[i] || ("D-" + (pArr.length - 1 - i))),
+          String(cur >= 100 ? Math.round(cur) : Number(cur.toFixed(4))),
+          diffPct
+        ].map(csvEsc).join(","));
+      }
+    } else if (coin && Number(coin.pk || 0) > 0) {
+      var pk = Number(coin.pk);
+      lines.push([
+        sym,
+        ko,
+        "1",
+        "현재가",
+        String(pk >= 100 ? Math.round(pk) : Number(pk.toFixed(4))),
+        Number(coin.ch || 0).toFixed(2)
+      ].map(csvEsc).join(","));
+    }
+    return "\uFEFF" + lines.join("\n");
+  }
+
+  function computeFxSensitivity(coin, fxKrw, stepKrw) {
+    if (!coin || !(Number(coin.pu || 0) > 0)) return null;
+    var baseFx = Math.round(Number(fxKrw) || 1430);
+    var step = Math.max(10, Math.round(Number(stepKrw) || 50));
+    var pu = Number(coin.pu);
+    var pk = Number(coin.pk || 0);
+    var scenarios = [
+      { delta: -step, label: (baseFx - step).toLocaleString("ko-KR") + "원 (-" + step + ")", fx: baseFx - step },
+      { delta: 0, label: baseFx.toLocaleString("ko-KR") + "원 (현재)", fx: baseFx },
+      { delta: step, label: (baseFx + step).toLocaleString("ko-KR") + "원 (+" + step + ")", fx: baseFx + step }
+    ].map(function (sc) {
+      var fairKrw = pu * sc.fx;
+      var estKimp = (pk > 0 && fairKrw > 0)
+        ? Math.round(((pk - fairKrw) / fairKrw) * 10000) / 100
+        : null;
+      return {
+        delta: sc.delta,
+        label: sc.label,
+        fx: sc.fx,
+        fairKrw: fairKrw,
+        estKimp: estKimp
+      };
+    });
+    return { baseFx: baseFx, step: step, scenarios: scenarios };
+  }
+
   function buildFilteredCoinsCsv(rows, limit) {
     var cap = Math.max(1, Number(limit) || 20);
     var arr = (Array.isArray(rows) ? rows : []).slice(0, cap);
@@ -1084,7 +1149,26 @@
             [7, 30, 90].map(function (d) {
               return '<button type="button" class="vacn-p-btn' + (state.chartDays === d ? " is-active" : "") + '" data-cdays="' + d + '">' + d + "일</button>";
             }).join("") +
+            '<button type="button" class="vacn-p-btn is-csv" id="vacnCoinCsvBtn" title="선택 기간 일봉 시세 CSV 저장">📥 CSV</button>' +
           "</div>";
+
+        var fxSens = computeFxSensitivity(c, state.fxKrw, 50);
+        var fxSensHtml = fxSens
+          ? '<div class="vacn-fxsens" id="vacnFxSensBox" aria-label="환율 50원 변동 시 원화 환산가 감도">' +
+              '<div class="vacn-fxs-head"><span>💱 원/달러 환율 ±' + fxSens.step + '원 감도</span><small>해외 ' + esc(fmtUsd(c.pu)) + " 기준</small></div>" +
+              '<div class="vacn-fxs-grid">' +
+                fxSens.scenarios.map(function (sc) {
+                  return (
+                    '<div class="vacn-fxs-cell' + (sc.delta === 0 ? " is-base" : "") + '">' +
+                      '<span>' + esc(sc.label) + "</span>" +
+                      '<strong>' + esc(fmtKrw(sc.fairKrw)) + "</strong>" +
+                      (sc.estKimp != null ? '<small>김프 ' + (sc.estKimp > 0 ? "+" : "") + sc.estKimp.toFixed(1) + "%</small>" : "") +
+                    "</div>"
+                  );
+                }).join("") +
+              "</div>" +
+            "</div>"
+          : "";
 
         var themeRel = computeThemeRelativeStats(c, state.items);
         var themeRelHtml = themeRel
@@ -1133,6 +1217,7 @@
               : "") +
             periodTabsHtml +
             '<div id="vacnChartMount" class="vacn-chart-box"></div>' +
+            fxSensHtml +
             '<div class="vacn-sim-box">' +
               '<div class="vacn-sim-head"><label for="vacnSimInput">단순 시뮬레이션 투자금</label><strong class="vacn-val-strong">' + state.simMan.toLocaleString("ko-KR") + "만 원</strong></div>" +
               '<input id="vacnSimInput" type="range" min="10" max="5000" step="10" value="' + state.simMan + '" class="vacn-range" />' +
@@ -1609,6 +1694,29 @@
         });
       });
 
+      var coinCsvBtn = root.querySelector("#vacnCoinCsvBtn");
+      if (coinCsvBtn && state.selected) {
+        coinCsvBtn.addEventListener("click", function () {
+          var c = state.selected;
+          var key = c.s + "_" + state.chartDays;
+          var cached = state.chartCache[key];
+          var csv = buildCoinHistoryCsv(c, cached ? cached.prices : [], cached ? cached.labels : [], state.chartDays);
+          try {
+            var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement("a");
+            a.href = url;
+            a.download = "valus_" + c.s + "_" + state.chartDays + "d.csv";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+            var toastEl = root.querySelector("#vacnToast");
+            if (toastEl) toastEl.textContent = "✓ " + c.s + " " + state.chartDays + "일 시세 CSV를 저장했습니다.";
+          } catch (e) {}
+        });
+      }
+
       var swingBtn = root.querySelector("#vacnOnlySwing");
       if (swingBtn) {
         swingBtn.addEventListener("click", function () {
@@ -1871,6 +1979,8 @@
     matchKimpBand: matchKimpBand,
     summarizeKimpBands: summarizeKimpBands,
     computeThemeRelativeStats: computeThemeRelativeStats,
+    buildCoinHistoryCsv: buildCoinHistoryCsv,
+    computeFxSensitivity: computeFxSensitivity,
     computeThemeHeatmap: computeThemeHeatmap,
     computeKimpScanner: computeKimpScanner,
     countActiveCoinFilters: countActiveCoinFilters,
