@@ -933,3 +933,71 @@
 .vas-mv-chip.is-dn { background: #eff6ff; border-color: #bfdbfe; }
 .vas-mv-chip.is-dn strong { color: #2563eb; font-weight: 900; }
 .vas-mv-chip:hover { filter: brightness(0.96); }
+
+/* VALUS LAB v192.0 — 📊 등락률 4구간 미니 히스토그램 바 (지도 v15·코인 v12 대칭) */
+.vas-dist-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e5e8eb;
+}
+.vas-dist-lbl {
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: #333d4b;
+  white-space: nowrap;
+}
+.vas-dist-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.vas-dist-btn {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  border: 1.5px solid #e5e8eb;
+  background: #ffffff;
+  color: #191f28;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.vas-dist-btn.is-on { border-color: #191f28; box-shadow: 0 0 0 2px rgba(25,31,40,0.1); }
+.vas-dist-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.69rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.vas-dist-bar {
+  display: block;
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: #edf1f5;
+  overflow: hidden;
+}
+.vas-dist-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+.vas-dist-btn.is-dn2 .vas-dist-bar i { background: #1d4ed8; }
+.vas-dist-btn.is-dn0 .vas-dist-bar i { background: #60a5fa; }
+.vas-dist-btn.is-up0 .vas-dist-bar i { background: #fb7185; }
+.vas-dist-btn.is-up2 .vas-dist-bar i { background: #e11d48; }
+.vas-dist-btn small { font-size: 0.66rem; color: #6b7684; font-weight: 700; }
+@media (max-width: 760px) {
+  .vas-dist-wrap { flex-direction: column; align-items: stretch; gap: 6px; }
+  .vas-dist-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -118,6 +118,7 @@
     tab: 'all_kr', // all_kr | kospi | kosdaq | kr_etf | kr_reit | us_all | us_stock | us_etf
     theme: 'all',
     preset: 'none', // v110.0 토스증권 /screener 자연어 전략 프리셋
+    chgBand: 'all', // v192.0 등락률 4구간 히스토그램 필터 ('all'|'dn2'|'dn0'|'up0'|'up2')
     query: '',
     sort: 'cap', // cap | vol | price | name
     page: 1,
@@ -306,6 +307,17 @@
       } else if (state.preset === 'active') {
         list = list.filter(function (x) { return x.vol > 0; });
       }
+    }
+
+    if (state.chgBand && state.chgBand !== 'all') {
+      list = list.filter(function (x) {
+        if (x.chgPct == null || !isFinite(x.chgPct)) return false;
+        if (state.chgBand === 'dn2') return x.chgPct <= -2;
+        if (state.chgBand === 'dn0') return x.chgPct > -2 && x.chgPct < 0;
+        if (state.chgBand === 'up0') return x.chgPct >= 0 && x.chgPct < 2;
+        if (state.chgBand === 'up2') return x.chgPct >= 2;
+        return true;
+      });
     }
 
     if (state.preset === 'active' || state.sort === 'vol') {
@@ -547,7 +559,7 @@
     if (matchEl) matchEl.textContent = '검색 결과 ' + total.toLocaleString('ko-KR') + '종목';
     var resetBtn = root.querySelector('#vas-reset-btn');
     if (resetBtn) {
-      var actCnt = (state.theme !== 'all' ? 1 : 0) + (state.preset !== 'none' ? 1 : 0) + (state.query.trim() ? 1 : 0) + (state.sort !== 'cap' ? 1 : 0);
+      var actCnt = (state.theme !== 'all' ? 1 : 0) + (state.preset !== 'none' ? 1 : 0) + (state.chgBand !== 'all' ? 1 : 0) + (state.query.trim() ? 1 : 0) + (state.sort !== 'cap' ? 1 : 0);
       if (actCnt > 0) {
         resetBtn.hidden = false;
         resetBtn.textContent = '↺ 초기화 (' + actCnt + ')';
@@ -786,6 +798,53 @@
         });
       } else {
         moverEl.hidden = true;
+      }
+    }
+
+    var distEl = root.querySelector('#vas-chg-dist');
+    if (distEl) {
+      var dPool = ((state.tab.indexOf('us_') === 0) ? (state.usRows || []) : (state.krRows || [])).filter(function (x) {
+        return x && x.chgPct != null && isFinite(x.chgPct);
+      });
+      if (dPool.length >= 10) {
+        var bCnt = { dn2: 0, dn0: 0, up0: 0, up2: 0 };
+        dPool.forEach(function (x) {
+          if (x.chgPct <= -2) bCnt.dn2++;
+          else if (x.chgPct < 0) bCnt.dn0++;
+          else if (x.chgPct < 2) bCnt.up0++;
+          else bCnt.up2++;
+        });
+        var dTot = dPool.length;
+        var bands = [
+          { key: 'dn2', label: '급락 -2%↓', cls: 'is-dn2', cnt: bCnt.dn2 },
+          { key: 'dn0', label: '하락 -2~0%', cls: 'is-dn0', cnt: bCnt.dn0 },
+          { key: 'up0', label: '보합·상승 0~2%', cls: 'is-up0', cnt: bCnt.up0 },
+          { key: 'up2', label: '급등 +2%↑', cls: 'is-up2', cnt: bCnt.up2 }
+        ];
+        distEl.hidden = false;
+        distEl.innerHTML =
+          '<span class="vas-dist-lbl">📊 등락 분포</span>' +
+          '<div class="vas-dist-grid">' +
+            bands.map(function (b) {
+              var pct = Math.round((b.cnt / dTot) * 100);
+              var on = state.chgBand === b.key;
+              return '<button type="button" class="vas-dist-btn ' + b.cls + (on ? ' is-on' : '') + '" data-vas-band="' + b.key + '">' +
+                '<span class="vas-dist-top"><span>' + b.label + '</span><strong>' + pct + '%</strong></span>' +
+                '<span class="vas-dist-bar"><i style="width:' + Math.max(4, pct) + '%"></i></span>' +
+                '<small>' + b.cnt.toLocaleString('ko-KR') + '종</small>' +
+              '</button>';
+            }).join('') +
+          '</div>';
+        distEl.querySelectorAll('[data-vas-band]').forEach(function (bb) {
+          bb.onclick = function () {
+            var k = bb.getAttribute('data-vas-band');
+            state.chgBand = (state.chgBand === k) ? 'all' : k;
+            state.page = 1;
+            renderTableOnly();
+          };
+        });
+      } else {
+        distEl.hidden = true;
       }
     }
 
@@ -1043,6 +1102,7 @@
         '<div class="vas-hm-strip" id="vas-theme-heatmap" aria-label="5대 주식 테마 실시간 등락 히트맵"></div>' +
         '<div class="vas-vl-bar" id="vas-vol-leader" hidden aria-label="실시간 거래량 TOP 5 리더보드"></div>' +
         '<div class="vas-mv-strip" id="vas-mover-strip" hidden aria-label="오늘 급등·급락 TOP 3 스캐너"></div>' +
+        '<div class="vas-dist-wrap" id="vas-chg-dist" hidden aria-label="등락률 4구간 분포 히스토그램"></div>' +
 
         '<div class="vas-toolbar">' +
           '<div class="vas-tabs" role="tablist">' +
@@ -1242,6 +1302,7 @@
       rstBtn.onclick = function () {
         state.theme = 'all';
         state.preset = 'none';
+        state.chgBand = 'all';
         state.query = '';
         state.sort = 'cap';
         state.page = 1;
