@@ -1463,3 +1463,45 @@ footer#slide-ecosystem .footer-meta {
   border-color: #191f28;
   color: #ffffff;
 }
+
+/* VALUS LAB v207.0 — 4대 경제 1클릭 바로 탐색 스트립 */
+.vtoss-qjump-bar {
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #eef0f3;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.vtoss-qjump-lbl {
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: #4e5968;
+  white-space: nowrap;
+}
+.vtoss-qjump-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.vtoss-qjump-btn {
+  appearance: none;
+  border: 1px solid #dbe2ea;
+  background: #ffffff;
+  color: #191f28;
+  font-family: inherit;
+  font-size: 0.73rem;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.vtoss-qjump-btn:hover {
+  background: #eef4ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}

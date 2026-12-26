@@ -530,6 +530,15 @@
               '<button type="button" class="vtoss-inline-link is-blue" data-vt-mtab="gauges">온도계 보기 ›</button>' +
             '</div>' +
           '</div>' +
+          '<div class="vtoss-qjump-bar" aria-label="4대 경제 1클릭 바로 탐색">' +
+            '<span class="vtoss-qjump-lbl">🧭 바로 탐색</span>' +
+            '<div class="vtoss-qjump-chips">' +
+              '<button type="button" class="vtoss-qjump-btn" data-vt-qjump="map_drop">🏠 -15%↓ 급락 아파트</button>' +
+              '<button type="button" class="vtoss-qjump-btn" data-vt-qjump="stock_cashcow">📈 영업이익률 12%+ 우량주</button>' +
+              '<button type="button" class="vtoss-qjump-btn" data-vt-qjump="coin_kimp">₿ 김프 · 24h 변동 코인</button>' +
+              '<button type="button" class="vtoss-qjump-btn" data-vt-qjump="fx_macro">💱 어려운 지표 쉬운 번역</button>' +
+            '</div>' +
+          '</div>' +
         '</div>' +
 
         '<div class="vtoss-tab-pane vtoss-embed-clean"' + (state.marketTab === 'gauges' ? '' : ' hidden') + '>' +
@@ -643,6 +652,45 @@
         setTimeout(function () { if (copySumBtn) copySumBtn.textContent = '📋 요약 복사'; }, 1800);
       };
     }
+
+    host.querySelectorAll('[data-vt-qjump]').forEach(function (qbtn) {
+      qbtn.onclick = function () {
+        var qk = qbtn.getAttribute('data-vt-qjump');
+        if (qk === 'map_drop') {
+          var mEl = document.getElementById('valus-nationwide-map-mount');
+          if (mEl) {
+            mEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            var dropBtn = mEl.querySelector('[data-vnm-preset="drop15"], #vnmChipDrop15');
+            if (dropBtn && !dropBtn.classList.contains('is-on')) dropBtn.click();
+          }
+        } else if (qk === 'stock_cashcow') {
+          if (typeof window.jumpToCategory === 'function') window.jumpToCategory('kr');
+          window.__valusStockTab = 'allstocks';
+          if (typeof window.setStockWorkspaceTab === 'function') window.setStockWorkspaceTab('allstocks');
+          setTimeout(function () {
+            var sEl = document.getElementById('valus-all-stocks-mount');
+            if (sEl) {
+              var ccBtn = sEl.querySelector('[data-vas-preset="cashcow"]');
+              if (ccBtn && !ccBtn.classList.contains('is-on')) ccBtn.click();
+              sEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }, 220);
+        } else if (qk === 'coin_kimp') {
+          if (typeof window.jumpToCategory === 'function') window.jumpToCategory('btc');
+          setTimeout(function () {
+            var cEl = document.getElementById('valus-all-coins-mount');
+            if (cEl) cEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 220);
+        } else if (qk === 'fx_macro') {
+          var gTab = host.querySelector('[data-vt-mtab="gauges"]');
+          if (gTab) gTab.click();
+          setTimeout(function () {
+            var mb = document.querySelector('.vtg-macro-box');
+            if (mb) mb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 160);
+        }
+      };
+    });
 
     host.querySelectorAll('[data-vt-mtab]').forEach(function (btn) {
       btn.onclick = function () {
