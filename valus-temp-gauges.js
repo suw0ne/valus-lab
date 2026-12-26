@@ -353,12 +353,18 @@
     var presets = [
       { v: 1000000, lbl: '100만원' },
       { v: 10000000, lbl: '1천만원' },
+      { v: 50000000, lbl: '5천만원' },
       { v: 100000000, lbl: '1억원' }
     ];
+    var vooUsd = (cache.quotes && cache.quotes.assets && cache.quotes.assets.us_voo && Number(cache.quotes.assets.us_voo.price)) || 0;
     var eqChips = [];
     if (usd > 0) eqChips.push('<span class="vtg-fx-eq">🇺🇸 <strong>$' + Math.round(amt / usd).toLocaleString('ko-KR') + '</strong></span>');
     if (jpy100 > 0) eqChips.push('<span class="vtg-fx-eq">🇯🇵 <strong>¥' + Math.round((amt / jpy100) * 100).toLocaleString('ko-KR') + '</strong></span>');
     if (eur > 0) eqChips.push('<span class="vtg-fx-eq">🇪🇺 <strong>€' + Math.round(amt / eur).toLocaleString('ko-KR') + '</strong></span>');
+    if (usd > 0 && vooUsd > 0) {
+      var vooSh = amt / (vooUsd * usd);
+      eqChips.push('<span class="vtg-fx-eq">📈 S&amp;P500(VOO) <strong>' + (vooSh >= 10 ? Math.floor(vooSh).toLocaleString('ko-KR') : vooSh.toFixed(1)) + '주</strong></span>');
+    }
     if (btcKrw > 0) eqChips.push('<span class="vtg-fx-eq">₿ <strong>' + (amt / btcKrw).toFixed(4) + ' BTC</strong></span>');
 
     return '<div class="vtg-macro-box" aria-label="어려운 거시·환율 지표 쉬운 1줄 번역">' +
@@ -514,11 +520,15 @@
     var cpBtn = host.querySelector('#vtg-copy-btn');
     if (cpBtn) {
       cpBtn.onclick = function () {
+        var snap = (cache.macro && cache.macro.snapshots) ? cache.macro.snapshots : {};
+        var macroTail = (snap.usd_krw && snap.us_10y)
+          ? ('\n• 📊 핵심 지표: 원/달러 ' + Math.round(snap.usd_krw).toLocaleString('ko-KR') + '원 · 100엔 ' + Math.round(snap.jpy100_krw || 0) + '원 · 미10년 ' + Number(snap.us_10y).toFixed(2) + '% · BTC심리 ' + (snap.btc_fng || '-'))
+          : '';
         var txt = '[VALUS 오늘 4대 경제 온도계]\n' +
           '• 🏠 부동산: ' + re.score + '°C (' + thermalTier(re.score).label + ') — ' + (re.easy || '') + '\n' +
           '• 📈 주식: ' + st.score + '°C (' + thermalTier(st.score).label + ') — ' + (st.easy || '') + '\n' +
           '• 💱 환율·금리: ' + fx.score + '°C (' + thermalTier(fx.score).label + ') — ' + (fx.easy || '') + '\n' +
-          '• ₿ 코인: ' + bt.score + '°C (' + thermalTier(bt.score).label + ') — ' + (bt.easy || '');
+          '• ₿ 코인: ' + bt.score + '°C (' + thermalTier(bt.score).label + ') — ' + (bt.easy || '') + macroTail;
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(txt).catch(function () {});
         }
