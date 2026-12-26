@@ -390,6 +390,48 @@
     return "\uFEFF" + lines.join("\n");
   }
 
+  function computeExchangeLiquidityShare(coin, fxKrw) {
+    if (!coin || !coin.s) return null;
+    var mk = Array.isArray(coin.mk) ? coin.mk : [];
+    var fx = Number(fxKrw) || 1430;
+    var hasKrw = mk.indexOf("KRW") >= 0;
+    var hasBin = mk.indexOf("BINANCE") >= 0;
+    var upbitEok = hasKrw ? Math.max(0, Math.round(Number(coin.vk || 0) * 10) / 10) : 0;
+    var binanceEok = hasBin ? Math.max(0, Math.round((Number(coin.vu || 0) * fx / 100) * 10) / 10) : 0;
+    if (!hasKrw && hasBin && binanceEok <= 0 && Number(coin.vk || 0) > 0) {
+      binanceEok = Math.round(Number(coin.vk || 0) * 10) / 10;
+    }
+    var totalEok = Math.round((upbitEok + binanceEok) * 10) / 10;
+    if (!(totalEok > 0)) return null;
+    var upbitPct = Math.round((upbitEok / totalEok) * 1000) / 10;
+    var binancePct = Math.round((100 - upbitPct) * 10) / 10;
+    var leader = "국내·해외 균형";
+    var tone = "balanced";
+    if (hasKrw && !hasBin) {
+      leader = "업비트 단독";
+      tone = "krw";
+    } else if (!hasKrw && hasBin) {
+      leader = "바이낸스 단독";
+      tone = "global";
+    } else if (upbitPct >= 60) {
+      leader = "국내 유동성 주도";
+      tone = "krw";
+    } else if (binancePct >= 70) {
+      leader = "글로벌 유동성 주도";
+      tone = "global";
+    }
+    return {
+      upbitEok: upbitEok,
+      binanceEok: binanceEok,
+      totalEok: totalEok,
+      upbitPct: upbitPct,
+      binancePct: binancePct,
+      leader: leader,
+      tone: tone,
+      hasBoth: hasKrw && hasBin
+    };
+  }
+
   function computeCoin24hRange(coin) {
     if (!coin || !(Number(coin.pk || 0) > 0)) return null;
     var pk = Number(coin.pk);
@@ -1289,6 +1331,24 @@
             "</div>"
           : "";
 
+        var liqShare = computeExchangeLiquidityShare(c, state.fxKrw);
+        var liqShareHtml = liqShare
+          ? '<div class="vacn-liq-card" id="vacnLiqShareBar">' +
+              '<div class="vacn-liq-head">' +
+                '<span>💧 거래소 유동성 비중 (합 ' + esc(fmtVolEok(liqShare.totalEok)) + ")</span>" +
+                '<strong class="vacn-liq-badge is-' + liqShare.tone + '">' + esc(liqShare.leader) + "</strong>" +
+              "</div>" +
+              '<div class="vacn-liq-track">' +
+                (liqShare.upbitPct > 0 ? '<div class="vacn-liq-krw" style="width:' + liqShare.upbitPct + '%"></div>' : "") +
+                (liqShare.binancePct > 0 ? '<div class="vacn-liq-bin" style="width:' + liqShare.binancePct + '%"></div>' : "") +
+              "</div>" +
+              '<div class="vacn-liq-scale">' +
+                '<span><i class="is-krw"></i>업비트 ' + liqShare.upbitPct.toFixed(1) + "% (" + esc(fmtVolEok(liqShare.upbitEok)) + ")</span>" +
+                '<span><i class="is-bin"></i>바이낸스 ' + liqShare.binancePct.toFixed(1) + "% (" + esc(fmtVolEok(liqShare.binanceEok)) + ")</span>" +
+              "</div>" +
+            "</div>"
+          : "";
+
         var isSelCmp = state.compareSyms.indexOf(c.s) >= 0;
         detailHtml =
           '<div class="vacn-detail-card">' +
@@ -1314,6 +1374,7 @@
               '<div><span>24h 거래대금</span><strong>' + esc(fmtVolEok(c.vk)) + "</strong></div>" +
             "</div>" +
             themeRelHtml +
+            liqShareHtml +
             kimpGaugeHtml +
             range24Html +
             (pos52 !== null
@@ -2109,6 +2170,7 @@
     computeFxSensitivity: computeFxSensitivity,
     computeCoin24hRange: computeCoin24hRange,
     computeTargetPriceGap: computeTargetPriceGap,
+    computeExchangeLiquidityShare: computeExchangeLiquidityShare,
     computeThemeHeatmap: computeThemeHeatmap,
     computeKimpScanner: computeKimpScanner,
     countActiveCoinFilters: countActiveCoinFilters,

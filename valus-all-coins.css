@@ -1838,3 +1838,83 @@ button.vacn-pulse-card:hover {
   font-weight: 700;
   color: #6b7684;
 }
+
+/* v16 업비트 KRW vs 바이낸스 USDT 거래대금 유동성 비중 미니 바 */
+.vacn-liq-card {
+  background: #f8fafc;
+  border: 1px solid #eef2f6;
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+}
+
+.vacn-liq-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #4e5968;
+  margin-bottom: 6px;
+}
+
+.vacn-liq-badge {
+  font-size: 0.67rem;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #eef4ff;
+  color: #1b64da;
+}
+
+.vacn-liq-badge.is-krw { background: #eef4ff; color: #1b64da; }
+.vacn-liq-badge.is-global { background: #fffbeb; color: #b45309; }
+.vacn-liq-badge.is-balanced { background: #ecfdf5; color: #0b7a4b; }
+
+.vacn-liq-track {
+  display: flex;
+  height: 7px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #e5e8eb;
+  margin-bottom: 5px;
+}
+
+.vacn-liq-krw {
+  height: 100%;
+  background: #1b64da;
+}
+
+.vacn-liq-bin {
+  height: 100%;
+  background: #f59e0b;
+}
+
+.vacn-liq-scale {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #4e5968;
+}
+
+.vacn-liq-scale span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.vacn-liq-scale i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.vacn-liq-scale i.is-krw { background: #1b64da; }
+.vacn-liq-scale i.is-bin { background: #f59e0b; }
