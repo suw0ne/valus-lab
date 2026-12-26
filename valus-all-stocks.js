@@ -311,6 +311,14 @@
 
     if (state.chgBand && state.chgBand !== 'all') {
       list = list.filter(function (x) {
+        if (state.chgBand === 'cap10t') return !x.isUs && (x.capEok || 0) >= 100000;
+        if (state.chgBand === 'cap1t') return !x.isUs && (x.capEok || 0) >= 10000 && (x.capEok || 0) < 100000;
+        if (state.chgBand === 'cap100b') return !x.isUs && (x.capEok || 0) >= 1000 && (x.capEok || 0) < 10000;
+        if (state.chgBand === 'capSub') return !x.isUs && (x.capEok || 0) > 0 && (x.capEok || 0) < 1000;
+        if (state.chgBand === 'us_nas') return x.isUs && !x.isEtf && x.exch === 'NASDAQ';
+        if (state.chgBand === 'us_nyse') return x.isUs && !x.isEtf && x.exch === 'NYSE';
+        if (state.chgBand === 'us_etf') return x.isUs && !!x.isEtf;
+        if (state.chgBand === 'us_oth') return x.isUs && !x.isEtf && x.exch !== 'NASDAQ' && x.exch !== 'NYSE';
         if (x.chgPct == null || !isFinite(x.chgPct)) return false;
         if (state.chgBand === 'dn2') return x.chgPct <= -2;
         if (state.chgBand === 'dn0') return x.chgPct > -2 && x.chgPct < 0;
@@ -803,27 +811,68 @@
 
     var distEl = root.querySelector('#vas-chg-dist');
     if (distEl) {
-      var dPool = ((state.tab.indexOf('us_') === 0) ? (state.usRows || []) : (state.krRows || [])).filter(function (x) {
-        return x && x.chgPct != null && isFinite(x.chgPct);
-      });
-      if (dPool.length >= 10) {
+      var isUsDist = state.tab.indexOf('us_') === 0;
+      var rawPool = isUsDist ? (state.usRows || []) : (state.krRows || []);
+      var chgPool = rawPool.filter(function (x) { return x && x.chgPct != null && isFinite(x.chgPct); });
+      var distLbl = '';
+      var bands = null;
+      var dTot = 0;
+
+      if (chgPool.length >= 100) {
         var bCnt = { dn2: 0, dn0: 0, up0: 0, up2: 0 };
-        dPool.forEach(function (x) {
+        chgPool.forEach(function (x) {
           if (x.chgPct <= -2) bCnt.dn2++;
           else if (x.chgPct < 0) bCnt.dn0++;
           else if (x.chgPct < 2) bCnt.up0++;
           else bCnt.up2++;
         });
-        var dTot = dPool.length;
-        var bands = [
+        dTot = chgPool.length;
+        distLbl = '📊 등락 분포';
+        bands = [
           { key: 'dn2', label: '급락 -2%↓', cls: 'is-dn2', cnt: bCnt.dn2 },
           { key: 'dn0', label: '하락 -2~0%', cls: 'is-dn0', cnt: bCnt.dn0 },
           { key: 'up0', label: '보합·상승 0~2%', cls: 'is-up0', cnt: bCnt.up0 },
           { key: 'up2', label: '급등 +2%↑', cls: 'is-up2', cnt: bCnt.up2 }
         ];
+      } else if (!isUsDist && rawPool.length >= 10) {
+        var cCnt = { cap10t: 0, cap1t: 0, cap100b: 0, capSub: 0 };
+        rawPool.forEach(function (x) {
+          var cap = x.capEok || 0;
+          if (cap >= 100000) cCnt.cap10t++;
+          else if (cap >= 10000) cCnt.cap1t++;
+          else if (cap >= 1000) cCnt.cap100b++;
+          else if (cap > 0) cCnt.capSub++;
+        });
+        dTot = cCnt.cap10t + cCnt.cap1t + cCnt.cap100b + cCnt.capSub;
+        distLbl = '📊 시총 분포';
+        bands = [
+          { key: 'cap10t', label: '10조↑ 초대형', cls: 'is-up2', cnt: cCnt.cap10t },
+          { key: 'cap1t', label: '1~10조 대형', cls: 'is-up0', cnt: cCnt.cap1t },
+          { key: 'cap100b', label: '1천억~1조', cls: 'is-dn0', cnt: cCnt.cap100b },
+          { key: 'capSub', label: '1천억↓ 소형', cls: 'is-dn2', cnt: cCnt.capSub }
+        ];
+      } else if (isUsDist && rawPool.length >= 10) {
+        var uCnt = { us_nas: 0, us_nyse: 0, us_etf: 0, us_oth: 0 };
+        rawPool.forEach(function (x) {
+          if (x.isEtf) uCnt.us_etf++;
+          else if (x.exch === 'NASDAQ') uCnt.us_nas++;
+          else if (x.exch === 'NYSE') uCnt.us_nyse++;
+          else uCnt.us_oth++;
+        });
+        dTot = rawPool.length;
+        distLbl = '📊 미국 시장';
+        bands = [
+          { key: 'us_nas', label: 'NASDAQ 주식', cls: 'is-up2', cnt: uCnt.us_nas },
+          { key: 'us_nyse', label: 'NYSE 주식', cls: 'is-up0', cnt: uCnt.us_nyse },
+          { key: 'us_etf', label: '미국 ETF', cls: 'is-dn0', cnt: uCnt.us_etf },
+          { key: 'us_oth', label: 'AMEX·기타', cls: 'is-dn2', cnt: uCnt.us_oth }
+        ];
+      }
+
+      if (bands && dTot > 0) {
         distEl.hidden = false;
         distEl.innerHTML =
-          '<span class="vas-dist-lbl">📊 등락 분포</span>' +
+          '<span class="vas-dist-lbl">' + distLbl + '</span>' +
           '<div class="vas-dist-grid">' +
             bands.map(function (b) {
               var pct = Math.round((b.cnt / dTot) * 100);
@@ -1179,6 +1228,7 @@
       b.onclick = function () {
         state.tab = b.dataset.vasTab;
         state.theme = 'all';
+        state.chgBand = 'all';
         state.page = 1;
         root.querySelectorAll('[data-vas-tab]').forEach(function (x) {
           x.classList.toggle('is-on', x.dataset.vasTab === state.tab);
