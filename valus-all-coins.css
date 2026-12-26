@@ -1416,3 +1416,92 @@ button.vacn-pulse-card:hover {
   background: #ffffff;
   border-color: #e5e8eb;
 }
+
+/* v12 김프 분포 4구간 미니 히스토그램 바 (부동산 지도 v15 가격대 히스토그램 대칭) */
+.vacn-kdist {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.vacn-kdist-btn {
+  appearance: none;
+  border: 1px solid #e5e8eb;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 7px 9px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.vacn-kdist-btn:hover {
+  border-color: #1b64da;
+  background: #f8fafc;
+}
+
+.vacn-kdist-btn.is-active {
+  border-color: #1b64da;
+  background: #eef4ff;
+  box-shadow: inset 0 0 0 1px rgba(27, 100, 218, 0.22);
+}
+
+.vacn-kdist-btn.is-zero {
+  opacity: 0.5;
+}
+
+.vacn-kdist-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #4e5968;
+  white-space: nowrap;
+}
+
+.vacn-kdist-top strong {
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: #191f28;
+}
+
+.vacn-kdist-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: #eef2f6;
+  overflow: hidden;
+}
+
+.vacn-kdist-bar > div {
+  height: 100%;
+  border-radius: 999px;
+  background: #1b64da;
+}
+
+.vacn-kdist-btn.is-cool .vacn-kdist-bar > div { background: #0b7a4b; }
+.vacn-kdist-btn.is-calm .vacn-kdist-bar > div { background: #1b64da; }
+.vacn-kdist-btn.is-warm .vacn-kdist-bar > div { background: #d97706; }
+.vacn-kdist-btn.is-hot .vacn-kdist-bar > div { background: #e11d48; }
+
+.vacn-kdist-pct {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #6b7684;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 640px) {
+  .vacn-kdist {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

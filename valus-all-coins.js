@@ -249,6 +249,50 @@
     return { topGainers: gainers, topLosers: losers };
   }
 
+  function matchKimpBand(item, band) {
+    if (!band || band === "all") return true;
+    if (!item || item.kp == null || !Number.isFinite(Number(item.kp))) return false;
+    var kp = Number(item.kp);
+    if (band === "neg") return kp < 0;
+    if (band === "norm") return kp >= 0 && kp < 2;
+    if (band === "warn") return kp >= 2 && kp < 5;
+    if (band === "hot") return kp >= 5;
+    return true;
+  }
+
+  function summarizeKimpBands(items) {
+    var arr = Array.isArray(items) ? items : [];
+    var defs = [
+      { key: "neg", label: "역프 0%↓", tone: "cool", count: 0 },
+      { key: "norm", label: "정상 0~2%", tone: "calm", count: 0 },
+      { key: "warn", label: "주의 2~5%", tone: "warm", count: 0 },
+      { key: "hot", label: "과열 5%↑", tone: "hot", count: 0 }
+    ];
+    var total = 0;
+    for (var i = 0; i < arr.length; i++) {
+      var it = arr[i];
+      if (!it || it.kp == null || !Number.isFinite(Number(it.kp))) continue;
+      var kp = Number(it.kp);
+      total++;
+      if (kp < 0) defs[0].count++;
+      else if (kp < 2) defs[1].count++;
+      else if (kp < 5) defs[2].count++;
+      else defs[3].count++;
+    }
+    return {
+      total: total,
+      bands: defs.map(function (b) {
+        return {
+          key: b.key,
+          label: b.label,
+          tone: b.tone,
+          count: b.count,
+          pct: total > 0 ? Math.round((b.count / total) * 100) : 0
+        };
+      })
+    };
+  }
+
   function buildFilteredCoinsCsv(rows, limit) {
     var cap = Math.max(1, Number(limit) || 20);
     var arr = (Array.isArray(rows) ? rows : []).slice(0, cap);
@@ -284,6 +328,7 @@
     if (st.onlyKimpAlert) n++;
     if (st.onlyHighVol) n++;
     if (st.only52w && st.only52w !== "all") n++;
+    if (st.kimpBand && st.kimpBand !== "all") n++;
     if (String(st.query || "").trim().length > 0) n++;
     if (st.sort && st.sort !== "vol") n++;
     return n;
@@ -546,6 +591,7 @@
     var onlyKimpAlert = !!opts.onlyKimpAlert;
     var onlyHighVol = !!opts.onlyHighVol;
     var only52w = opts.only52w || "all";
+    var kimpBand = opts.kimpBand || "all";
     var q = String(opts.query || "").trim();
     var ql = q.toLowerCase();
     var isCho = q.length > 0 && /^[ㄱ-ㅎ]+$/.test(q);
@@ -562,6 +608,7 @@
       if (onlyHighVol && Number(it.vk || 0) < 100) return false;
       if (only52w === "high" && !is52wNearHigh(it, 85)) return false;
       if (only52w === "low" && !is52wNearLow(it, 15)) return false;
+      if (kimpBand !== "all" && !matchKimpBand(it, kimpBand)) return false;
       if (q) {
         if (isCho) {
           if (it._cho.indexOf(q) < 0) return false;
@@ -603,6 +650,7 @@
       onlyKimpAlert: false,
       onlyHighVol: false,
       only52w: "all", // all | high | low
+      kimpBand: "all", // all | neg | norm | warn | hot
       chartDays: 30,
       chartCache: Object.create(null),
       query: "",
@@ -886,6 +934,7 @@
         onlyKimpAlert: state.onlyKimpAlert,
         onlyHighVol: state.onlyHighVol,
         only52w: state.only52w,
+        kimpBand: state.kimpBand,
         query: state.query,
         sort: state.sort
       });
@@ -1199,6 +1248,22 @@
           "</div>"
         : "";
 
+      var kimpDist = summarizeKimpBands(state.items);
+      var kimpDistHtml = kimpDist.total >= 2
+        ? '<div class="vacn-kdist" id="vacnKimpDistBar" aria-label="실시간 김프 4구간 분포">' +
+            kimpDist.bands.map(function (b) {
+              var isOn = state.kimpBand === b.key;
+              return (
+                '<button type="button" class="vacn-kdist-btn is-' + b.tone + (isOn ? " is-active" : "") + (b.count === 0 && !isOn ? " is-zero" : "") + '" data-kband="' + b.key + '" title="' + b.label + " " + b.count + '종 필터">' +
+                  '<div class="vacn-kdist-top"><span>' + b.label + "</span><strong>" + b.count + "종</strong></div>" +
+                  '<div class="vacn-kdist-bar"><div style="width:' + Math.max(b.count > 0 ? 6 : 0, b.pct) + '%"></div></div>' +
+                  '<span class="vacn-kdist-pct">' + b.pct + "% (총 " + kimpDist.total + "페어)</span>" +
+                "</button>"
+              );
+            }).join("") +
+          "</div>"
+        : "";
+
       var watchBarHtml = "";
       var watchSummary = state.tab === "watch" ? summarizeWatchlist(state.items, watch) : null;
       if (state.tab === "watch") {
@@ -1268,6 +1333,8 @@
           volLeaderHtml +
 
           moverScannerHtml +
+
+          kimpDistHtml +
 
           '<div class="vacn-tabs">' + tabsHtml + "</div>" +
 
@@ -1342,6 +1409,7 @@
           state.onlyKimpAlert = false;
           state.onlyHighVol = false;
           state.only52w = "all";
+          state.kimpBand = "all";
           state.query = "";
           state.sort = "vol";
           state.page = 1;
@@ -1393,6 +1461,15 @@
           render();
         });
       }
+
+      root.querySelectorAll("[data-kband]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var target = b.getAttribute("data-kband") || "all";
+          state.kimpBand = state.kimpBand === target ? "all" : target;
+          state.page = 1;
+          render();
+        });
+      });
 
       var autoBtn = root.querySelector("#vacnAutoBtn");
       if (autoBtn) {
@@ -1716,6 +1793,8 @@
     parseCoinParam: parseCoinParam,
     computeTopVolumeCoins: computeTopVolumeCoins,
     computeMoverScanner: computeMoverScanner,
+    matchKimpBand: matchKimpBand,
+    summarizeKimpBands: summarizeKimpBands,
     computeThemeHeatmap: computeThemeHeatmap,
     computeKimpScanner: computeKimpScanner,
     countActiveCoinFilters: countActiveCoinFilters,
