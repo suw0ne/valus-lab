@@ -1505,3 +1505,80 @@ button.vacn-pulse-card:hover {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* v13 같은 테마 평균 대비 코인 상대 위치·순위 비교 카드 (지도 v16·주식 v196 3대 자산 대칭) */
+.vacn-theme-rel {
+  background: #f8fafc;
+  border: 1px solid #eef2f6;
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+}
+
+.vacn-trel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 0.72rem;
+  color: #4e5968;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.vacn-trel-head b {
+  color: #191f28;
+  font-weight: 900;
+}
+
+.vacn-trel-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #eef4ff;
+  color: #1b64da;
+}
+
+.vacn-trel-badge.is-outperform {
+  background: #fff1f2;
+  color: #e11d48;
+}
+
+.vacn-trel-badge.is-lag {
+  background: #ecfdf5;
+  color: #0b7a4b;
+}
+
+.vacn-trel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.vacn-trel-grid > div {
+  background: #ffffff;
+  border: 1px solid #eef2f6;
+  border-radius: 8px;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.vacn-trel-grid span {
+  font-size: 0.66rem;
+  color: #6b7684;
+  font-weight: 700;
+}
+
+.vacn-trel-grid strong {
+  font-size: 0.75rem;
+  color: #191f28;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

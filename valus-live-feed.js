@@ -82,9 +82,24 @@
       .finally(function () { if (tId) clearTimeout(tId); });
   }
 
+  var upbitCooldownUntil = 0;
+
   function fetchUpbitTickers() {
+    if (Date.now() < upbitCooldownUntil) return Promise.resolve(false);
     var url = 'https://api.upbit.com/v1/ticker?markets=KRW-BTC,KRW-ETH,KRW-SOL,KRW-XRP';
-    return safeFetchJson(url, 6500).then(function (rows) {
+    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var tId = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 6500) : null;
+    return fetch(url, ctrl ? { cache: 'no-store', signal: ctrl.signal } : { cache: 'no-store' })
+      .then(function (r) {
+        if (r.status === 429) {
+          upbitCooldownUntil = Date.now() + 90000;
+          return null;
+        }
+        return r.ok ? r.json() : null;
+      })
+      .catch(function () { return null; })
+      .finally(function () { if (tId) clearTimeout(tId); })
+      .then(function (rows) {
       if (!Array.isArray(rows) || !rows.length) return false;
       rows.forEach(function (r) {
         var sym = String(r.market || '').replace('KRW-', '');

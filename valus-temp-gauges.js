@@ -32,21 +32,37 @@
 
   function readMyPortfolioMix() {
     try {
+      var sRe = 0, sSt = 0, sBt = 0, sCash = 0;
       var raw = localStorage.getItem('valus_networth_portfolio_v1');
       var arr = raw ? JSON.parse(raw) : [];
-      if (!Array.isArray(arr) || !arr.length) return null;
-      var sRe = 0, sSt = 0, sBt = 0, sCash = 0;
-      arr.forEach(function (it) {
-        if (!it || it.isDebt) return;
-        var v = Math.max(0, Number(it.valueMan || it.amountMan || 0));
-        if (!v) return;
-        var cat = String(it.category || it.type || '').toLowerCase();
-        if (/real|apt|부동|아파|주택|전세/.test(cat)) sRe += v;
-        else if (/coin|crypto|btc|코인|가상/.test(cat)) sBt += v;
-        else if (/stock|etf|주식|채권|연금|isa/.test(cat)) sSt += v;
-        else sCash += v;
-      });
+      if (Array.isArray(arr) && arr.length) {
+        arr.forEach(function (it) {
+          if (!it || it.isDebt) return;
+          var v = Math.max(0, Number(it.valueMan || it.amountMan || 0));
+          if (!v) return;
+          var cat = String(it.category || it.type || '').toLowerCase();
+          if (/real|apt|estate|부동|아파|주택|전세/.test(cat)) sRe += v;
+          else if (/coin|crypto|btc|코인|가상/.test(cat)) sBt += v;
+          else if (/stock|etf|주식|채권|연금|isa/.test(cat)) sSt += v;
+          else sCash += v;
+        });
+      }
       var tot = sRe + sSt + sBt + sCash;
+      if (tot <= 0) {
+        var raw2 = localStorage.getItem('valus_vsl_networth_v1');
+        var obj2 = raw2 ? JSON.parse(raw2) : null;
+        var items2 = (obj2 && Array.isArray(obj2.items)) ? obj2.items : [];
+        items2.forEach(function (it) {
+          if (!it || it.cat === 'debt') return;
+          var v = Math.max(0, Number(it.amt || 0));
+          if (!v) return;
+          if (it.cat === 'estate') sRe += v;
+          else if (it.cat === 'crypto') sBt += v;
+          else if (it.cat === 'stock') sSt += v;
+          else sCash += v;
+        });
+        tot = sRe + sSt + sBt + sCash;
+      }
       if (tot <= 0) return null;
       return {
         id: 'mine',

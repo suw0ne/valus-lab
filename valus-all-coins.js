@@ -293,6 +293,64 @@
     };
   }
 
+  function computeThemeRelativeStats(targetCoin, items) {
+    if (!targetCoin || !targetCoin.s) return null;
+    var arr = Array.isArray(items) ? items : [];
+    var thMeta = THEMES.find(function (t) { return t.key !== "all" && t.key === targetCoin.th; });
+    var peers = thMeta
+      ? arr.filter(function (x) { return x && x.s && x.th === thMeta.key; })
+      : arr.filter(function (x) { return x && x.s; });
+    var scopeLabel = thMeta ? thMeta.label : "전체 코인";
+    if (peers.length < 2) {
+      peers = arr.filter(function (x) { return x && x.s; });
+      scopeLabel = "전체 코인";
+    }
+    if (peers.length < 2) return null;
+
+    var chSum = 0;
+    var kpSum = 0;
+    var kpCnt = 0;
+    var higherVol = 0;
+    var higherCh = 0;
+    var tVk = Number(targetCoin.vk || 0);
+    var tCh = Number(targetCoin.ch || 0);
+
+    for (var i = 0; i < peers.length; i++) {
+      var x = peers[i];
+      var xCh = Number(x.ch || 0);
+      var xVk = Number(x.vk || 0);
+      chSum += xCh;
+      if (x.kp != null && Number.isFinite(Number(x.kp))) {
+        kpSum += Number(x.kp);
+        kpCnt++;
+      }
+      if (x.s !== targetCoin.s) {
+        if (xVk > tVk) higherVol++;
+        if (xCh > tCh) higherCh++;
+      }
+    }
+
+    var avgCh = Math.round((chSum / peers.length) * 100) / 100;
+    var chDiffPp = Math.round((tCh - avgCh) * 100) / 100;
+    var avgKimp = kpCnt > 0 ? Math.round((kpSum / kpCnt) * 100) / 100 : null;
+    var kimpDiffPp = (avgKimp != null && targetCoin.kp != null && Number.isFinite(Number(targetCoin.kp)))
+      ? Math.round((Number(targetCoin.kp) - avgKimp) * 100) / 100
+      : null;
+    var tone = chDiffPp >= 2 ? "outperform" : chDiffPp <= -2 ? "lag" : "mid";
+
+    return {
+      scopeLabel: scopeLabel,
+      count: peers.length,
+      volRank: higherVol + 1,
+      chRank: higherCh + 1,
+      avgCh: avgCh,
+      chDiffPp: chDiffPp,
+      avgKimp: avgKimp,
+      kimpDiffPp: kimpDiffPp,
+      tone: tone
+    };
+  }
+
   function buildFilteredCoinsCsv(rows, limit) {
     var cap = Math.max(1, Number(limit) || 20);
     var arr = (Array.isArray(rows) ? rows : []).slice(0, cap);
@@ -1028,6 +1086,22 @@
             }).join("") +
           "</div>";
 
+        var themeRel = computeThemeRelativeStats(c, state.items);
+        var themeRelHtml = themeRel
+          ? '<div class="vacn-theme-rel" id="vacnThemeRelCard">' +
+              '<div class="vacn-trel-head">' +
+                '<span>⚖️ ' + esc(themeRel.scopeLabel) + " " + themeRel.count + "종 중 거래대금 <b>" + themeRel.volRank + "위</b></span>" +
+                '<strong class="vacn-trel-badge is-' + themeRel.tone + '">평균 대비 ' + (themeRel.chDiffPp > 0 ? "+" : "") + themeRel.chDiffPp.toFixed(2) + "%p</strong>" +
+              "</div>" +
+              '<div class="vacn-trel-grid">' +
+                '<div><span>' + esc(themeRel.scopeLabel) + " 평균 24h</span><strong>" + (themeRel.avgCh > 0 ? "+" : "") + themeRel.avgCh.toFixed(2) + "%</strong></div>" +
+                '<div><span>24h 등락 순위</span><strong>' + themeRel.chRank + "위 / " + themeRel.count + "종" +
+                  (themeRel.kimpDiffPp != null ? " · 김프 " + (themeRel.kimpDiffPp > 0 ? "+" : "") + themeRel.kimpDiffPp.toFixed(1) + "%p" : "") +
+                "</strong></div>" +
+              "</div>" +
+            "</div>"
+          : "";
+
         var isSelCmp = state.compareSyms.indexOf(c.s) >= 0;
         detailHtml =
           '<div class="vacn-detail-card">' +
@@ -1052,6 +1126,7 @@
               '<div><span>김치프리미엄</span><strong>' + (c.kp == null ? "-" : (c.kp > 0 ? "+" : "") + c.kp.toFixed(2) + "%") + "</strong></div>" +
               '<div><span>24h 거래대금</span><strong>' + esc(fmtVolEok(c.vk)) + "</strong></div>" +
             "</div>" +
+            themeRelHtml +
             kimpGaugeHtml +
             (pos52 !== null
               ? '<div class="vacn-52w"><div class="vacn-52w-head"><span>52주 최저 ' + esc(fmtKrw(c.l52)) + '</span><span>현재 ' + pos52 + '%</span><span>최고 ' + esc(fmtKrw(c.h52)) + '</span></div><div class="vacn-52w-bar"><div style="width:' + pos52 + '%"></div></div></div>'
@@ -1795,6 +1870,7 @@
     computeMoverScanner: computeMoverScanner,
     matchKimpBand: matchKimpBand,
     summarizeKimpBands: summarizeKimpBands,
+    computeThemeRelativeStats: computeThemeRelativeStats,
     computeThemeHeatmap: computeThemeHeatmap,
     computeKimpScanner: computeKimpScanner,
     countActiveCoinFilters: countActiveCoinFilters,
