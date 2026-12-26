@@ -124,6 +124,8 @@
     page: 1,
     pageSize: 40,
     selectedItem: null,
+    targetPct: 10, // v205.0 목표가 시나리오 (-10 | 10 | 30 | 50)
+    targetAmtMan: 1000, // v205.0 가정 투자금(만원: 100 | 500 | 1000)
     compareList: [],
     usdKrw: 1342,
     mountEl: null
@@ -496,6 +498,42 @@
         '</div>';
     }
 
+    var targetGapHtml = '';
+    if (Number(it.price) > 0) {
+      var tPct = Number(state.targetPct) || 10;
+      var tAmt = Number(state.targetAmtMan) || 1000;
+      var tMult = 1 + (tPct / 100);
+      var tUnit = Number(it.price) * tMult;
+      var tUnitStr = it.isUs
+        ? ('$' + tUnit.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' (약 ' + Math.round(tUnit * fxRate).toLocaleString('ko-KR') + '원)')
+        : (Math.round(tUnit).toLocaleString('ko-KR') + '원');
+      var estValMan = Math.round(tAmt * tMult);
+      var diffMan = estValMan - tAmt;
+      var diffCls = diffMan >= 0 ? 'is-up' : 'is-dn';
+      var pctChips = [-10, 10, 30, 50].map(function (p) {
+        return '<button type="button" class="vas-tg-btn' + (tPct === p ? ' is-on' : '') + '" data-vas-tpct="' + p + '">' + (p > 0 ? '+' : '') + p + '%</button>';
+      }).join('');
+      var amtChips = [100, 500, 1000].map(function (a) {
+        var lbl = a >= 1000 ? '1천만' : (a + '만');
+        return '<button type="button" class="vas-tg-btn' + (tAmt === a ? ' is-on' : '') + '" data-vas-tamt="' + a + '">' + lbl + '</button>';
+      }).join('');
+      targetGapHtml =
+        '<div class="vas-tg-bar" id="vas-target-gap" aria-label="목표가 시나리오 예상 금액 참고">' +
+          '<div class="vas-tg-head">' +
+            '<span class="vas-ex-lbl">🎯 목표가 시나리오 예상 금액 참고</span>' +
+            '<div class="vas-tg-ctrls">' +
+              '<span class="vas-tg-grp">' + pctChips + '</span>' +
+              '<span class="vas-tg-grp">' + amtChips + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="vas-tg-res">' +
+            '<span>목표 단가 <strong>' + esc(tUnitStr) + '</strong></span>' +
+            '<span>' + tAmt.toLocaleString('ko-KR') + '만 가정 시 <strong class="' + diffCls + '">' + estValMan.toLocaleString('ko-KR') + '만 원 (' + (diffMan >= 0 ? '+' : '') + diffMan.toLocaleString('ko-KR') + '만)</strong></span>' +
+            '<small>단순 시나리오 수치 참고용 · 수익 보장 아님</small>' +
+          '</div>' +
+        '</div>';
+    }
+
     var peerHtml = '';
     var peerPool = it.isUs
       ? (state.usRows || []).filter(function (x) { return x && x.code !== it.code && (!!x.isEtf === !!it.isEtf) && x.exch === it.exch && (x.price || 0) > 0; })
@@ -550,6 +588,7 @@
         '<div class="vas-detail-kpi"><span>' + (it.isUs ? '통화' : '연간 매출 / 영업이익') + '</span><strong>' + esc(it.isUs ? 'USD ($)' : (it.salesEok > 0 ? (fmtCapEok(it.salesEok) + ' / ' + fmtCapEok(it.opEok)) : 'ETF·금융')) + '</strong></div>' +
       '</div>' +
       extraInsightHtml +
+      targetGapHtml +
       peerHtml +
       '<div class="vas-detail-links">' +
         (naverUrl ? '<a class="vas-ext-link is-naver" href="' + naverUrl + '" target="_blank" rel="noopener noreferrer">🟢 네이버 증권 시세 ↗</a>' : '') +
@@ -1210,6 +1249,18 @@
       }
       var dClose = detailMount.querySelector('#vas-detail-close');
       if (dClose) dClose.onclick = function () { state.selectedItem = null; renderTableOnly(); };
+      detailMount.querySelectorAll('[data-vas-tpct]').forEach(function (tb) {
+        tb.onclick = function () {
+          state.targetPct = Number(tb.getAttribute('data-vas-tpct')) || 10;
+          renderTableOnly();
+        };
+      });
+      detailMount.querySelectorAll('[data-vas-tamt]').forEach(function (ab) {
+        ab.onclick = function () {
+          state.targetAmtMan = Number(ab.getAttribute('data-vas-tamt')) || 1000;
+          renderTableOnly();
+        };
+      });
       detailMount.querySelectorAll('[data-vas-peer-go]').forEach(function (pb) {
         pb.onclick = function () {
           focusStock(pb.getAttribute('data-vas-peer-go'));
