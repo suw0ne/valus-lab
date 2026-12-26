@@ -772,6 +772,56 @@
     };
   }
 
+  function buildComplexTradesCsv(apt, dName, trades, rents) {
+    var aName = String((apt && apt.apt) || "");
+    var dong = String((apt && apt.dong) || "");
+    var reg = String(dName || "");
+    var tArr = Array.isArray(trades) ? trades : [];
+    var rArr = Array.isArray(rents) ? rents : [];
+    var out = ["\uFEFF유형,계약일,단지명,시군구,법정동,전용면적(㎡),평형(평),층,매매가/보증금(만원),월세(만원),표시가격"];
+    for (var i = 0; i < tArr.length; i++) {
+      var t = tArr[i] || {};
+      var area = Math.round(Number(t.area_m2 || t.area || 0));
+      var py = area > 0 ? Math.round(area / 3.3058) : "";
+      var pm = Math.round(Number(t.price_man || 0));
+      out.push([
+        "매매",
+        csvCell(t.date || ""),
+        csvCell(aName),
+        csvCell(reg),
+        csvCell(dong),
+        area > 0 ? String(area) : "",
+        py !== "" ? String(py) : "",
+        csvCell(t.floor != null ? String(t.floor) : ""),
+        pm > 0 ? String(pm) : "",
+        "0",
+        csvCell(pm > 0 ? fmtManFull(pm) : "-")
+      ].join(","));
+    }
+    for (var j = 0; j < rArr.length; j++) {
+      var r = rArr[j] || {};
+      var rArea = Math.round(Number(r.area_m2 || r.area || 0));
+      var rPy = rArea > 0 ? Math.round(rArea / 3.3058) : "";
+      var dep = Math.round(Number(r.deposit_man || 0));
+      var mon = Math.round(Number(r.monthly_man || 0));
+      var disp = mon > 0 ? (fmtManFull(dep) + " / 월 " + mon + "만") : ("전세 " + fmtManFull(dep));
+      out.push([
+        mon > 0 ? "월세" : "전세",
+        csvCell(r.date || ""),
+        csvCell(aName),
+        csvCell(reg),
+        csvCell(dong),
+        rArea > 0 ? String(rArea) : "",
+        rPy !== "" ? String(rPy) : "",
+        csvCell(r.floor != null ? String(r.floor) : ""),
+        dep > 0 ? String(dep) : "",
+        String(mon),
+        csvCell(disp)
+      ].join(","));
+    }
+    return out.join("\n");
+  }
+
   function summarizeByDong(list, dealMode, limit) {
     var cap = Math.max(1, Number(limit) || 5);
     var arr = Array.isArray(list) ? list : [];
@@ -974,6 +1024,8 @@
       selectedLawd: (opts && opts.defaultLawd) || "11680",
       selectedApt: null,
       selectedArea: "all",
+      showAllTrades: false,
+      showAllRents: false,
       listSort: "vol", // vol | high | low | pyeong | drop | jratio | watch
       dongFilter: "",
       viewportCandidates: [],
@@ -1707,6 +1759,8 @@
     function openDetail(apt, districtName) {
       state.selectedApt = { apt: apt, districtName: districtName || "" };
       state.selectedArea = "all";
+      state.showAllTrades = false;
+      state.showAllRents = false;
       recordRecentApt(apt, districtName || "");
       renderRecentBar();
       drawerEl.classList.add("is-open");
@@ -1776,7 +1830,8 @@
           return '<button type="button" class="vnm-area-chip' + act + '" data-area="' + a + '">' + a + "㎡ (" + py + "평)</button>";
         }).join("");
 
-      var tradeRows = filteredTrades.slice(0, 15).map(function (t) {
+      var visibleTrades = state.showAllTrades ? filteredTrades : filteredTrades.slice(0, 10);
+      var tradeRows = visibleTrades.map(function (t) {
         return (
           "<tr>" +
             "<td>" + esc(String(t.date || "").slice(2, 10)) + "</td>" +
@@ -1787,7 +1842,8 @@
         );
       }).join("");
 
-      var rentRows = filteredRents.slice(0, 10).map(function (r) {
+      var visibleRents = state.showAllRents ? filteredRents : filteredRents.slice(0, 10);
+      var rentRows = visibleRents.map(function (r) {
         var monthly = Number(r.monthly_man || 0);
         var priceTxt = monthly > 0 ? fmtManFull(r.deposit_man) + " / 월 " + monthly + "만" : "전세 " + fmtManFull(r.deposit_man);
         return (
@@ -1949,15 +2005,31 @@
         similarHtml +
 
         '<div class="vnm-hist-block">' +
-          "<h4>최근 매매 실거래 (" + filteredTrades.length + "건)</h4>" +
+          '<div class="vnm-hist-head">' +
+            "<h4>최근 매매 실거래 (" + filteredTrades.length + "건)</h4>" +
+            ((filteredTrades.length + filteredRents.length) > 0
+              ? '<button type="button" class="vnm-watch-tb-btn is-csv" id="vnmAptCsvBtn">📥 전체 CSV</button>'
+              : "") +
+          "</div>" +
           (tradeRows
-            ? '<table class="vnm-hist-table"><thead><tr><th>계약일</th><th>실거래가</th><th>전용</th><th>층</th></tr></thead><tbody>' + tradeRows + "</tbody></table>"
+            ? '<table class="vnm-hist-table"><thead><tr><th>계약일</th><th>실거래가</th><th>전용</th><th>층</th></tr></thead><tbody>' + tradeRows + "</tbody></table>" +
+              (filteredTrades.length > 10
+                ? '<button type="button" class="vnm-hist-more" id="vnmToggleTradesBtn">' +
+                    (state.showAllTrades ? "10건만 접기 ▴" : "전체 " + filteredTrades.length + "건 펼치기 ▾") +
+                  "</button>"
+                : "")
             : '<div class="vnm-chart-empty">선택 평형 매매 이력이 없습니다.</div>') +
         "</div>" +
 
         (rentRows
           ? '<div class="vnm-hist-block"><h4>최근 전월세 실거래 (' + filteredRents.length + '건)</h4>' +
-            '<table class="vnm-hist-table"><thead><tr><th>계약일</th><th>보증금/월세</th><th>전용</th><th>층</th></tr></thead><tbody>' + rentRows + "</tbody></table></div>"
+            '<table class="vnm-hist-table"><thead><tr><th>계약일</th><th>보증금/월세</th><th>전용</th><th>층</th></tr></thead><tbody>' + rentRows + "</tbody></table>" +
+            (filteredRents.length > 10
+              ? '<button type="button" class="vnm-hist-more" id="vnmToggleRentsBtn">' +
+                  (state.showAllRents ? "10건만 접기 ▴" : "전체 " + filteredRents.length + "건 펼치기 ▾") +
+                "</button>"
+              : "") +
+            "</div>"
           : "");
 
       var closeBtn = drawerBody.querySelector("#vnmDrawerClose");
@@ -2025,9 +2097,36 @@
           });
         });
       }
+      var aptCsvBtn = drawerBody.querySelector("#vnmAptCsvBtn");
+      if (aptCsvBtn) {
+        aptCsvBtn.addEventListener("click", function () {
+          var csv = buildComplexTradesCsv(apt, dName, filteredTrades, filteredRents);
+          var safeNm = String(apt.apt || "complex").replace(/[\\/:*?"<>|\s]+/g, "_").slice(0, 30);
+          var ok = downloadCsvLocal("valus_" + safeNm + "_trades.csv", csv);
+          if (dToast) dToast.textContent = ok
+            ? "✓ " + (apt.apt || "이 단지") + " 실거래 " + (filteredTrades.length + filteredRents.length) + "건 CSV를 저장했습니다."
+            : "CSV 저장에 실패했습니다.";
+        });
+      }
+      var togTrBtn = drawerBody.querySelector("#vnmToggleTradesBtn");
+      if (togTrBtn) {
+        togTrBtn.addEventListener("click", function () {
+          state.showAllTrades = !state.showAllTrades;
+          renderDetail();
+        });
+      }
+      var togRnBtn = drawerBody.querySelector("#vnmToggleRentsBtn");
+      if (togRnBtn) {
+        togRnBtn.addEventListener("click", function () {
+          state.showAllRents = !state.showAllRents;
+          renderDetail();
+        });
+      }
       drawerBody.querySelectorAll("[data-area]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           state.selectedArea = btn.getAttribute("data-area");
+          state.showAllTrades = false;
+          state.showAllRents = false;
           renderDetail();
         });
       });
@@ -2657,7 +2756,8 @@
     parseComplexParam: parseComplexParam,
     computeTradeRangeStats: computeTradeRangeStats,
     summarizePriceBands: summarizePriceBands,
-    computeDongRelativeStats: computeDongRelativeStats
+    computeDongRelativeStats: computeDongRelativeStats,
+    buildComplexTradesCsv: buildComplexTradesCsv
   };
 
   if (typeof module !== "undefined" && module.exports) {

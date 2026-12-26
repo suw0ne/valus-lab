@@ -1776,3 +1776,38 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* v17 단지 실거래 이력 전체 CSV 버튼 & 10건/전체 펼치기 토글 */
+.vnm-hist-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.vnm-hist-head h4 {
+  margin: 0;
+}
+
+.vnm-hist-more {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 7px 10px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #333d4b;
+  border-radius: 9px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+}
+
+.vnm-hist-more:hover {
+  border-color: #1b64da;
+  background: #eef4ff;
+  color: #1b64da;
+}
