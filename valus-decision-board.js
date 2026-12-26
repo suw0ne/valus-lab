@@ -150,7 +150,7 @@
           core: true
         },
         {
-          name: "비트코인 공포·탐욕 & " + (coinTotal || 744) + "종 코인 체온",
+          name: "비트코인 공포·탐욕 & " + (coinTotal || 698) + "종 코인 체온",
           date: btcv.fng_date || "실시간",
           val: fng + "점 / 100",
           delta: "BTC " + formatMan(Math.round(Number(s.btc_krw || 0) / 10000)) + (coinMetaTxt ? (" · " + coinMetaTxt) : ""),
@@ -293,7 +293,7 @@
         { num: "CHECK 03", title: "코인 비중 상한선(5~15%) 규칙 고정", body: "포트폴리오에서 코인 비중이 스스로 정한 상한을 넘지 않도록 정기적으로 리밸런싱 여부를 확인하세요." }
       ],
       ctas: [
-        { label: "🪙 코인 744종 · 김프 실시간", href: "./all-coins.html", primary: true },
+        { label: "🪙 업비트·바이낸스 코인 전종목 · 김프 실시간", href: "./all-coins.html", primary: true },
         { label: "💼 내 LTV·비상금 진단하기", href: "./portfolio.html", primary: false }
       ]
     },

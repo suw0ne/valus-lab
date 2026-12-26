@@ -630,6 +630,52 @@
     } catch (e) { return null; }
   }
 
+  function computeTradeRangeStats(trades) {
+    var list = (Array.isArray(trades) ? trades : [])
+      .map(function (t) {
+        return {
+          priceMan: Number((t && t.price_man) || 0),
+          date: String((t && t.date) || "")
+        };
+      })
+      .filter(function (x) { return x.priceMan > 0; });
+    if (!list.length) return null;
+    list.sort(function (a, b) {
+      return a.date < b.date ? -1 : a.date > b.date ? 1 : 0;
+    });
+    var minMan = list[0].priceMan;
+    var maxMan = list[0].priceMan;
+    for (var i = 1; i < list.length; i++) {
+      if (list[i].priceMan < minMan) minMan = list[i].priceMan;
+      if (list[i].priceMan > maxMan) maxMan = list[i].priceMan;
+    }
+    var first = list[0];
+    var latest = list[list.length - 1];
+    var posPct = maxMan > minMan
+      ? Math.max(0, Math.min(100, Math.round(((latest.priceMan - minMan) / (maxMan - minMan)) * 100)))
+      : 100;
+    var dropFromMaxPct = maxMan > 0
+      ? Math.max(0, Math.round(((maxMan - latest.priceMan) / maxMan) * 1000) / 10)
+      : 0;
+    var periodChangePct = first.priceMan > 0
+      ? Math.round(((latest.priceMan - first.priceMan) / first.priceMan) * 1000) / 10
+      : 0;
+    var tone = posPct >= 85 ? "high" : posPct <= 20 ? "low" : "mid";
+    return {
+      count: list.length,
+      minMan: minMan,
+      maxMan: maxMan,
+      firstMan: first.priceMan,
+      firstDate: first.date,
+      latestMan: latest.priceMan,
+      latestDate: latest.date,
+      posPct: posPct,
+      dropFromMaxPct: dropFromMaxPct,
+      periodChangePct: periodChangePct,
+      tone: tone
+    };
+  }
+
   function summarizeByDong(list, dealMode, limit) {
     var cap = Math.max(1, Number(limit) || 5);
     var arr = Array.isArray(list) ? list : [];
@@ -1689,6 +1735,30 @@
           "</div>"
         : "";
 
+      var rangeStats = computeTradeRangeStats(filteredTrades);
+      var rangeGaugeHtml = (rangeStats && rangeStats.count >= 2 && rangeStats.maxMan > rangeStats.minMan)
+        ? '<div class="vnm-range-gauge" id="vnmRangeGauge">' +
+            '<div class="vnm-rg-head">' +
+              '<span>📊 실거래가 구간 위치 (' + (state.selectedArea === "all" ? "전체 평형" : state.selectedArea + "㎡") + " · " + rangeStats.count + "건)</span>" +
+              '<strong class="vnm-rg-badge is-' + rangeStats.tone + '">' +
+                (rangeStats.dropFromMaxPct <= 0.5
+                  ? "신고가권 " + rangeStats.posPct + "%"
+                  : "최고 대비 -" + rangeStats.dropFromMaxPct.toFixed(1) + "% · 위치 " + rangeStats.posPct + "%") +
+              "</strong>" +
+            "</div>" +
+            '<div class="vnm-rg-track">' +
+              '<div class="vnm-rg-fill is-' + rangeStats.tone + '" style="width:' + rangeStats.posPct + '%"></div>' +
+              '<span class="vnm-rg-pin" style="left:' + rangeStats.posPct + '%"></span>' +
+            "</div>" +
+            '<div class="vnm-rg-scale">' +
+              '<span>최저 ' + esc(fmtUk(rangeStats.minMan)) + "</span>" +
+              '<span>기간 변동 <b class="' + (rangeStats.periodChangePct > 0 ? "is-up" : rangeStats.periodChangePct < 0 ? "is-down" : "") + '">' +
+                (rangeStats.periodChangePct > 0 ? "+" : "") + rangeStats.periodChangePct.toFixed(1) + "%</b></span>" +
+              '<span>최고 ' + esc(fmtUk(rangeStats.maxMan)) + "</span>" +
+            "</div>" +
+          "</div>"
+        : "";
+
       drawerBody.innerHTML =
         '<div class="vnm-d-head">' +
           "<div>" +
@@ -1725,6 +1795,8 @@
         '<div class="vnm-area-bar">' + areaChips + "</div>" +
 
         areaTableHtml +
+
+        rangeGaugeHtml +
 
         '<div class="vnm-chart-box">' + buildPriceSvg(filteredTrades) + "</div>" +
 
@@ -2436,7 +2508,8 @@
     summarizeByDong: summarizeByDong,
     buildAreaBreakdown: buildAreaBreakdown,
     buildComplexShareUrl: buildComplexShareUrl,
-    parseComplexParam: parseComplexParam
+    parseComplexParam: parseComplexParam,
+    computeTradeRangeStats: computeTradeRangeStats
   };
 
   if (typeof module !== "undefined" && module.exports) {

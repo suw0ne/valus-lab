@@ -415,7 +415,7 @@
             '<div class="vtoss-cmd-bar">' +
               '<div class="vtoss-search-box">' +
                 '<span class="vtoss-search-ico" aria-hidden="true">🔍</span>' +
-                '<input type="search" id="vtoss-home-search" class="vtoss-search-input" placeholder="전국 43,973 아파트 · 한·미 16,537 주식 · 업비트/바이낸스 744 코인 검색  ( / )" autocomplete="off" />' +
+                '<input type="search" id="vtoss-home-search" class="vtoss-search-input" placeholder="전국 43,973 아파트 · 한·미 16,537 주식 · 업비트/바이낸스 코인 검색  ( / )" autocomplete="off" />' +
               '</div>' +
               '<button type="button" class="vtoss-cta-pill vtoss-all-tools-trigger" id="vtoss-open-all17">' +
                 '<span class="vtoss-cta-full">🧮 계산기 모음</span><span class="vtoss-cta-short">🧮 계산기</span>' +
@@ -932,6 +932,10 @@
       .then(function (d) {
         if (d) {
           state.macro = d;
+          var searchInp = host.querySelector('#vtoss-home-search');
+          if (searchInp && state.stockCount && state.coinCount) {
+            searchInp.placeholder = '전국 43,973 아파트 · 한·미 ' + state.stockCount.toLocaleString('ko-KR') + ' 주식 · 코인 ' + state.coinCount.toLocaleString('ko-KR') + '종 검색  ( / )';
+          }
           renderFeed(host);
         }
       })
@@ -943,6 +947,10 @@
         var arr = d && Array.isArray(d.items) ? d.items : (Array.isArray(d) ? d : []);
         if (arr.length) {
           state.briefings = arr;
+          var searchInp = host.querySelector('#vtoss-home-search');
+          if (searchInp && state.stockCount && state.coinCount) {
+            searchInp.placeholder = '전국 43,973 아파트 · 한·미 ' + state.stockCount.toLocaleString('ko-KR') + ' 주식 · 코인 ' + state.coinCount.toLocaleString('ko-KR') + '종 검색  ( / )';
+          }
           renderFeed(host);
         }
       })
@@ -980,6 +988,10 @@
       .then(function (q) {
         if (q) {
           state.quotes = q;
+          var searchInp = host.querySelector('#vtoss-home-search');
+          if (searchInp && state.stockCount && state.coinCount) {
+            searchInp.placeholder = '전국 43,973 아파트 · 한·미 ' + state.stockCount.toLocaleString('ko-KR') + ' 주식 · 코인 ' + state.coinCount.toLocaleString('ko-KR') + '종 검색  ( / )';
+          }
           renderFeed(host);
         }
       })
@@ -991,6 +1003,10 @@
         var gt = Number(sm && sm.counts && sm.counts.grand_total);
         if (gt > 1000) {
           state.stockCount = gt;
+          var searchInp = host.querySelector('#vtoss-home-search');
+          if (searchInp && state.stockCount && state.coinCount) {
+            searchInp.placeholder = '전국 43,973 아파트 · 한·미 ' + state.stockCount.toLocaleString('ko-KR') + ' 주식 · 코인 ' + state.coinCount.toLocaleString('ko-KR') + '종 검색  ( / )';
+          }
           renderFeed(host);
         }
       })
@@ -1002,6 +1018,10 @@
         var ct = Number((cm && cm.total) || (cm && Array.isArray(cm.items) && cm.items.length) || 0);
         if (ct > 100) {
           state.coinCount = ct;
+          var searchInp = host.querySelector('#vtoss-home-search');
+          if (searchInp && state.stockCount && state.coinCount) {
+            searchInp.placeholder = '전국 43,973 아파트 · 한·미 ' + state.stockCount.toLocaleString('ko-KR') + ' 주식 · 코인 ' + state.coinCount.toLocaleString('ko-KR') + '종 검색  ( / )';
+          }
           renderFeed(host);
         }
       })

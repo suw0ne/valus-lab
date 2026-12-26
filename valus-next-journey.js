@@ -382,7 +382,7 @@
       cat: 'market',
       label: '🚦 시장 · 주식 · ETF · 코인 전종목 · 용어 (6종)',
       items: [
-        { key: 'all-coins.html', stepId: 'signal', title: '🪙 업비트·바이낸스 코인 전 종목 744종', sub: '원화 308 + USDT 647 실시간 시세·김프·90일 차트', href: './all-coins.html' },
+        { key: 'all-coins.html', stepId: 'signal', title: '🪙 업비트·바이낸스 코인 전 종목 실시간', sub: '원화 KRW + 바이낸스 USDT 실시간 시세·김프·90일 차트', href: './all-coins.html' },
         { key: 'etf-isa-compare.html', stepId: 'portfolio', title: '📊 2026 미국 ETF 4계좌 세후 승부', sub: '국내일반·ISA·연금 vs 미국직구 10년 세후 격차', href: './etf-isa-compare.html' },
         { key: 'decision-board.html', stepId: 'signal', title: '🚦 3초 쉬운 지표 신호등', sub: '지금 사도 될까? 4대 자산 요약', href: './decision-board.html' },
         { key: 'easy-glossary.html', stepId: 'signal', title: '📖 쉬운 10초 용어사전 30선 & OX', sub: 'DSR·HUG·IRP·건보료 30선 초보자 번역', href: './easy-glossary.html' },

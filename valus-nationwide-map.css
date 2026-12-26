@@ -1531,3 +1531,90 @@
   color: #1b64da;
   font-weight: 800;
 }
+
+/* v14 실거래가 기간 최저~최고 위치 게이지 (주식·코인 52주 바 대칭) */
+.vnm-range-gauge {
+  background: #f8fafc;
+  border: 1px solid #eef2f6;
+  border-radius: 11px;
+  padding: 9px 10px;
+  margin-bottom: 10px;
+}
+
+.vnm-rg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 0.72rem;
+  color: #4e5968;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+
+.vnm-rg-badge {
+  font-size: 0.71rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #eef4ff;
+  color: #1b64da;
+}
+
+.vnm-rg-badge.is-high {
+  background: #fff1f2;
+  color: #e11d48;
+}
+
+.vnm-rg-badge.is-low {
+  background: #ecfdf5;
+  color: #0b7a4b;
+}
+
+.vnm-rg-track {
+  position: relative;
+  height: 7px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  margin-bottom: 6px;
+}
+
+.vnm-rg-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #3b82f6 0%, #1b64da 100%);
+}
+
+.vnm-rg-fill.is-high {
+  background: linear-gradient(90deg, #f59e0b 0%, #e11d48 100%);
+}
+
+.vnm-rg-fill.is-low {
+  background: linear-gradient(90deg, #10b981 0%, #0b7a4b 100%);
+}
+
+.vnm-rg-pin {
+  position: absolute;
+  top: 50%;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2.5px solid #191f28;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.28);
+}
+
+.vnm-rg-scale {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.67rem;
+  color: #6b7684;
+  font-weight: 700;
+}
+
+.vnm-rg-scale b.is-up { color: #e11d48; }
+.vnm-rg-scale b.is-down { color: #1b64da; }
