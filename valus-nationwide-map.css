@@ -1280,3 +1280,33 @@
   color: #ffffff;
   border-color: #1b64da;
 }
+
+/* v10 지도 필터 1클릭 초기화 & 목록 평당가 배지 */
+.vnm-reset-pill {
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid #fecdd3;
+  background: #fff1f2;
+  color: #be123c;
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+.vnm-reset-pill[hidden] {
+  display: none;
+}
+
+.vnm-reset-pill:hover {
+  background: #e11d48;
+  color: #ffffff;
+  border-color: #e11d48;
+}
+
+.vnm-li-py {
+  color: #1b64da;
+  font-weight: 800;
+}

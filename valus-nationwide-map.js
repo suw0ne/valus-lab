@@ -574,6 +574,56 @@
     } catch (e) { return false; }
   }
 
+  function getPerPyeongMan(apt) {
+    if (!apt) return 0;
+    var lt = apt.latest_trade;
+    var priceMan = Number((lt && lt.price_man) || 0);
+    var areaM2 = Number((lt && (lt.area_m2 || lt.area)) || 0);
+    if ((priceMan <= 0 || areaM2 <= 0) && Array.isArray(apt.trades)) {
+      for (var i = 0; i < apt.trades.length; i++) {
+        var t = apt.trades[i];
+        var tp = Number((t && t.price_man) || 0);
+        var ta = Number((t && (t.area_m2 || t.area)) || 0);
+        if (tp > 0 && ta > 0) {
+          priceMan = tp;
+          areaM2 = ta;
+          break;
+        }
+      }
+    }
+    if (priceMan <= 0 || areaM2 <= 0) return 0;
+    return Math.round(priceMan / (areaM2 / 3.3058));
+  }
+
+  function matchBuildAgeBand(apt, band, refYear) {
+    if (!band || band === "all") return true;
+    if (!apt || !apt.build_year) return false;
+    var y = Number(apt.build_year) || 0;
+    if (y <= 0) return false;
+    var base = Number(refYear) || 2026;
+    var age = base - y;
+    if (band === "new5") return age <= 5 && age >= -2;
+    if (band === "semi15") return age >= 6 && age <= 15;
+    if (band === "old16") return age >= 16 && age < 30;
+    if (band === "old30") return age >= 30;
+    return true;
+  }
+
+  function countActiveFilters(st) {
+    if (!st) return 0;
+    var n = 0;
+    if (st.dealMode && st.dealMode !== "trade") n++;
+    if (st.ptype && st.ptype !== "all") n++;
+    if (st.areaBand && st.areaBand !== "all") n++;
+    if (st.priceBand && st.priceBand !== "all") n++;
+    if (st.ageBand && st.ageBand !== "all") n++;
+    if (st.onlyNewHigh) n++;
+    if (st.onlyDropDeal) n++;
+    if (st.onlyNewBuild && st.ageBand !== "new5") n++;
+    if (st.onlyHighJeonse) n++;
+    return n;
+  }
+
   function copyTextSafe(txt) {
     if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
       return navigator.clipboard.writeText(txt).then(function () { return true; }).catch(function () { return fallbackCopy(txt); });
@@ -607,6 +657,7 @@
       ptype: "all", // all | apt | silv | offi
       areaBand: "all", // all | p20 | p30 | p40
       priceBand: "all", // all | u5 | b5_10 | b10_20 | o20
+      ageBand: "all", // all | new5 | semi15 | old16 | old30
       onlyNewHigh: false,
       onlyDropDeal: false,
       onlyNewBuild: false,
@@ -678,10 +729,18 @@
                 '<option value="b10_20">10억 ~ 20억</option>' +
                 '<option value="o20">20억 초과</option>' +
               "</select>" +
+              '<select id="vnmAgeBandSelect" class="vnm-select" aria-label="준공 연식 필터">' +
+                '<option value="all">전체 연식</option>' +
+                '<option value="new5">신축 (5년내)</option>' +
+                '<option value="semi15">준신축 (6~15년)</option>' +
+                '<option value="old16">구축 (16~29년)</option>' +
+                '<option value="old30">30년↑ (재건축연한)</option>' +
+              "</select>" +
               '<button type="button" id="vnmHighOnlyBtn" class="vnm-toggle-pill" aria-pressed="false">🔥 신고가만</button>' +
               '<button type="button" id="vnmDropOnlyBtn" class="vnm-toggle-pill vnm-toggle-drop" aria-pressed="false">📉 -15%↓ 하락</button>' +
               '<button type="button" id="vnmNewBuildBtn" class="vnm-toggle-pill vnm-toggle-new" aria-pressed="false">✨ 신축(5년내)</button>' +
               '<button type="button" id="vnmHighJeonseBtn" class="vnm-toggle-pill vnm-toggle-jr" aria-pressed="false">🔑 전세가율 70%↑</button>' +
+              '<button type="button" id="vnmResetFiltersBtn" class="vnm-reset-pill" hidden>↺ 초기화</button>' +
             "</div>" +
           "</div>" +
           '<div class="vnm-recent-bar" id="vnmRecentBar" hidden></div>' +
@@ -714,13 +773,26 @@
     var ptypeSel = root.querySelector("#vnmPtypeSelect");
     var areaBandSel = root.querySelector("#vnmAreaBandSelect");
     var priceSel = root.querySelector("#vnmPriceSelect");
+    var ageBandSel = root.querySelector("#vnmAgeBandSelect");
     var highOnlyBtn = root.querySelector("#vnmHighOnlyBtn");
     var dropOnlyBtn = root.querySelector("#vnmDropOnlyBtn");
     var newBuildBtn = root.querySelector("#vnmNewBuildBtn");
     var highJeonseBtn = root.querySelector("#vnmHighJeonseBtn");
+    var resetFiltersBtn = root.querySelector("#vnmResetFiltersBtn");
     var gpsBtn = root.querySelector("#vnmGpsBtn");
     var rankJumpSel = root.querySelector("#vnmRankJumpSelect");
     var recentBar = root.querySelector("#vnmRecentBar");
+
+    function updateFilterResetBtn() {
+      if (!resetFiltersBtn) return;
+      var cnt = countActiveFilters(state);
+      if (cnt <= 0) {
+        resetFiltersBtn.hidden = true;
+      } else {
+        resetFiltersBtn.hidden = false;
+        resetFiltersBtn.textContent = "↺ 초기화 (" + cnt + ")";
+      }
+    }
 
     function renderRecentBar() {
       if (!recentBar) return;
@@ -816,6 +888,7 @@
         : Number((apt.latest_trade && apt.latest_trade.price_man) || 0);
       if (p <= 0) return false;
       if (!matchAreaBand(apt, state.areaBand)) return false;
+      if (!matchBuildAgeBand(apt, state.ageBand, 2026)) return false;
       if (state.onlyNewHigh && !isNewHighComplex(apt)) return false;
       if (state.onlyDropDeal && !isDropDealComplex(apt, 15)) return false;
       if (state.onlyNewBuild && !isNewBuildComplex(apt, 2026)) return false;
@@ -950,6 +1023,8 @@
         list.sort(function (a, b) { return priceOf(b) - priceOf(a); });
       } else if (state.listSort === "low") {
         list.sort(function (a, b) { return priceOf(a) - priceOf(b); });
+      } else if (state.listSort === "pyeong") {
+        list.sort(function (a, b) { return getPerPyeongMan(b.apt) - getPerPyeongMan(a.apt); });
       } else if (state.listSort === "drop") {
         list.sort(function (a, b) { return getDropFromPeakPct(b.apt) - getDropFromPeakPct(a.apt); });
       } else if (state.listSort === "jratio") {
@@ -968,6 +1043,7 @@
         ["vol", "거래량순"],
         ["high", "최고가순"],
         ["low", "최저가순"],
+        ["pyeong", "평당가순"],
         ["drop", "하락폭순"],
         ["jratio", "전세가율순"],
         ["watch", "★ 관심 (" + saved.length + ")"]
@@ -1115,6 +1191,7 @@
         var dropPct = getDropFromPeakPct(a);
         var isNewB = isNewBuildComplex(a, 2026);
         var jrPct = getJeonseRatioPct(a);
+        var ppMan = getPerPyeongMan(a);
         return (
           '<button type="button" class="vnm-list-item" data-vidx="' + idx + '">' +
             '<div class="vnm-li-left">' +
@@ -1127,6 +1204,7 @@
               "</div>" +
               '<div class="vnm-li-sub">' +
                 esc((a.dong || "") + (a.build_year ? " · " + a.build_year + "년" : "") + " · 거래 " + (a.trade_count || 0) + "건") +
+                (ppMan > 0 ? ' · <span class="vnm-li-py">평당 ' + ppMan.toLocaleString("ko-KR") + "만</span>" : "") +
                 (jrPct != null ? ' · <span class="vnm-li-jr' + (jrPct >= 70 ? " is-hot" : "") + '">전세 ' + jrPct + "%</span>" : "") +
               "</div>" +
             "</div>" +
@@ -1654,26 +1732,43 @@
         root.querySelectorAll("[data-deal]").forEach(function (b) { b.classList.remove("is-active"); });
         btn.classList.add("is-active");
         state.dealMode = btn.getAttribute("data-deal");
+        updateFilterResetBtn();
         renderViewportPins();
       });
     });
 
     ptypeSel.addEventListener("change", function () {
       state.ptype = ptypeSel.value;
+      updateFilterResetBtn();
       renderViewportPins();
     });
 
     if (areaBandSel) {
       areaBandSel.addEventListener("change", function () {
         state.areaBand = areaBandSel.value;
+        updateFilterResetBtn();
         renderViewportPins();
       });
     }
 
     priceSel.addEventListener("change", function () {
       state.priceBand = priceSel.value;
+      updateFilterResetBtn();
       renderViewportPins();
     });
+
+    if (ageBandSel) {
+      ageBandSel.addEventListener("change", function () {
+        state.ageBand = ageBandSel.value;
+        state.onlyNewBuild = state.ageBand === "new5";
+        if (newBuildBtn) {
+          newBuildBtn.classList.toggle("is-active", state.onlyNewBuild);
+          newBuildBtn.setAttribute("aria-pressed", state.onlyNewBuild ? "true" : "false");
+        }
+        updateFilterResetBtn();
+        renderViewportPins();
+      });
+    }
 
     if (highOnlyBtn) {
       highOnlyBtn.addEventListener("click", function () {
@@ -1687,6 +1782,7 @@
         }
         highOnlyBtn.classList.toggle("is-active", state.onlyNewHigh);
         highOnlyBtn.setAttribute("aria-pressed", state.onlyNewHigh ? "true" : "false");
+        updateFilterResetBtn();
         renderViewportPins();
       });
     }
@@ -1703,6 +1799,7 @@
         }
         dropOnlyBtn.classList.toggle("is-active", state.onlyDropDeal);
         dropOnlyBtn.setAttribute("aria-pressed", state.onlyDropDeal ? "true" : "false");
+        updateFilterResetBtn();
         renderViewportPins();
       });
     }
@@ -1710,8 +1807,11 @@
     if (newBuildBtn) {
       newBuildBtn.addEventListener("click", function () {
         state.onlyNewBuild = !state.onlyNewBuild;
+        state.ageBand = state.onlyNewBuild ? "new5" : (state.ageBand === "new5" ? "all" : state.ageBand);
+        if (ageBandSel) ageBandSel.value = state.ageBand;
         newBuildBtn.classList.toggle("is-active", state.onlyNewBuild);
         newBuildBtn.setAttribute("aria-pressed", state.onlyNewBuild ? "true" : "false");
+        updateFilterResetBtn();
         renderViewportPins();
       });
     }
@@ -1721,6 +1821,36 @@
         state.onlyHighJeonse = !state.onlyHighJeonse;
         highJeonseBtn.classList.toggle("is-active", state.onlyHighJeonse);
         highJeonseBtn.setAttribute("aria-pressed", state.onlyHighJeonse ? "true" : "false");
+        updateFilterResetBtn();
+        renderViewportPins();
+      });
+    }
+
+    if (resetFiltersBtn) {
+      resetFiltersBtn.addEventListener("click", function () {
+        state.dealMode = "trade";
+        state.ptype = "all";
+        state.areaBand = "all";
+        state.priceBand = "all";
+        state.ageBand = "all";
+        state.onlyNewHigh = false;
+        state.onlyDropDeal = false;
+        state.onlyNewBuild = false;
+        state.onlyHighJeonse = false;
+        root.querySelectorAll("[data-deal]").forEach(function (b) {
+          b.classList.toggle("is-active", b.getAttribute("data-deal") === "trade");
+        });
+        if (ptypeSel) ptypeSel.value = "all";
+        if (areaBandSel) areaBandSel.value = "all";
+        if (priceSel) priceSel.value = "all";
+        if (ageBandSel) ageBandSel.value = "all";
+        [highOnlyBtn, dropOnlyBtn, newBuildBtn, highJeonseBtn].forEach(function (b) {
+          if (b) {
+            b.classList.remove("is-active");
+            b.setAttribute("aria-pressed", "false");
+          }
+        });
+        updateFilterResetBtn();
         renderViewportPins();
       });
     }
@@ -1969,7 +2099,10 @@
     declutterViewportPins: declutterViewportPins,
     normalizeRecentList: normalizeRecentList,
     buildWatchlistText: buildWatchlistText,
-    buildWatchlistCsv: buildWatchlistCsv
+    buildWatchlistCsv: buildWatchlistCsv,
+    getPerPyeongMan: getPerPyeongMan,
+    matchBuildAgeBand: matchBuildAgeBand,
+    countActiveFilters: countActiveFilters
   };
 
   if (typeof module !== "undefined" && module.exports) {

@@ -8,7 +8,25 @@
   "use strict";
 
   var WATCH_KEY = "valus_saved_coins_v1";
+  var RECENT_KEY = "valus_recent_coins_v1";
   var PORTFOLIO_KEY = "valus_networth_portfolio_v1";
+
+  function readRecentCoins() {
+    try {
+      var raw = localStorage.getItem(RECENT_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr.filter(function (x) { return x && x.s && x.ko; }).slice(0, 5) : [];
+    } catch (e) { return []; }
+  }
+  function recordRecentCoin(item) {
+    if (!item || !item.s || !item.ko) return;
+    var arr = readRecentCoins().filter(function (x) { return x.s !== item.s; });
+    arr.unshift({ s: item.s, ko: item.ko });
+    try { localStorage.setItem(RECENT_KEY, JSON.stringify(arr.slice(0, 5))); } catch (e) {}
+  }
+  function clearRecentCoins() {
+    try { localStorage.removeItem(RECENT_KEY); } catch (e) {}
+  }
   var CHO_LIST = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
 
   function toChoseong(str) {
@@ -500,6 +518,7 @@
       if (!target) return false;
       var found = state.items.find(function (x) { return x.s === target; });
       if (!found) return false;
+      recordRecentCoin(found);
       state.selected = found;
       state.query = "";
       state.tab = "all";
@@ -535,7 +554,7 @@
         var qCoin = qs.get("coin");
         if (qCoin) {
           var hit = state.items.find(function (x) { return x.s === qCoin.toUpperCase(); });
-          if (hit) state.selected = hit;
+          if (hit) { state.selected = hit; recordRecentCoin(hit); }
         }
         var cmpPair = parseCompareParam(window.location.search || "");
         if (cmpPair.length === 2) {
@@ -968,6 +987,17 @@
         }
       }
 
+      var recList = readRecentCoins();
+      var recentBarHtml = recList.length
+        ? '<div class="vacn-recent-bar" id="vacnRecentBar">' +
+            '<span class="vacn-recent-lbl">🕘 최근 본 코인</span>' +
+            recList.map(function (r) {
+              return '<button type="button" class="vacn-recent-chip" data-recent-coin="' + esc(r.s) + '">' + esc(r.ko) + " <small>" + esc(r.s) + "</small></button>";
+            }).join("") +
+            '<button type="button" class="vacn-recent-clr" id="vacnRecentClear">지우기</button>' +
+          "</div>"
+        : "";
+
       root.innerHTML =
         '<div class="vacn-shell">' +
           '<div class="vacn-header">' +
@@ -1003,6 +1033,8 @@
           "</div>" +
 
           '<div class="vacn-themes">' + themesHtml + "</div>" +
+
+          recentBarHtml +
 
           compareDockHtml +
 
@@ -1047,6 +1079,19 @@
           focusCoinBySymbol(b.getAttribute("data-jump-coin"));
         });
       });
+
+      root.querySelectorAll("[data-recent-coin]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          focusCoinBySymbol(b.getAttribute("data-recent-coin"));
+        });
+      });
+      var recClr = root.querySelector("#vacnRecentClear");
+      if (recClr) {
+        recClr.addEventListener("click", function () {
+          clearRecentCoins();
+          render();
+        });
+      }
 
       root.querySelectorAll("[data-tab]").forEach(function (b) {
         b.addEventListener("click", function () {
