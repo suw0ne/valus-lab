@@ -772,6 +772,52 @@
     };
   }
 
+  function computeJeonseRiskSignal(tradeMan, depositMan, monthlyMan, convRatePct) {
+    var t = Number(tradeMan || 0);
+    var dep = Number(depositMan || 0);
+    var mon = Math.max(0, Number(monthlyMan || 0));
+    var conv = Number(convRatePct == null ? 4.5 : convRatePct);
+    if (!(conv > 0)) conv = 4.5;
+    if (!(t > 0) || !(dep > 0 || mon > 0)) return null;
+    var isFromMonthly = mon > 0;
+    var equivJeonseMan = isFromMonthly
+      ? Math.round(dep + (mon * 12) / (conv / 100))
+      : Math.round(dep);
+    if (!(equivJeonseMan > 0)) return null;
+    var ratioPct = Math.round((equivJeonseMan / t) * 1000) / 10;
+    var gapMan = Math.max(0, Math.round(t - equivJeonseMan));
+    var equivMonthlyMan = Math.round(((equivJeonseMan * (conv / 100)) / 12) * 10) / 10;
+    var per1EokMonthlyMan = Math.round(((10000 * (conv / 100)) / 12) * 10) / 10;
+    var level = "safe";
+    var label = "안전 (갭 큼)";
+    if (ratioPct > 80) {
+      level = "danger";
+      label = "경보 (역전세 주의)";
+    } else if (ratioPct >= 70) {
+      level = "caution";
+      label = "주의 (보증보험 필수)";
+    } else if (ratioPct >= 55) {
+      level = "balanced";
+      label = "균형 (실수요 탄탄)";
+    }
+    var barPct = Math.max(0, Math.min(100, Math.round(ratioPct)));
+    return {
+      tradeMan: Math.round(t),
+      depositMan: Math.round(dep),
+      monthlyMan: Math.round(mon),
+      convRatePct: conv,
+      isFromMonthly: isFromMonthly,
+      equivJeonseMan: equivJeonseMan,
+      ratioPct: ratioPct,
+      gapMan: gapMan,
+      equivMonthlyMan: equivMonthlyMan,
+      per1EokMonthlyMan: per1EokMonthlyMan,
+      level: level,
+      label: label,
+      barPct: barPct
+    };
+  }
+
   function computeComplexCashNeed(priceMan, ltvPct, ratePct, years) {
     var p = Number(priceMan || 0);
     if (!(p > 0)) return null;
@@ -1972,6 +2018,31 @@
           "</div>"
         : "";
 
+      var jeonseRisk = lr
+        ? computeJeonseRiskSignal(refPriceMan, Number(lr.deposit_man || 0), Number(lr.monthly_man || 0), 4.5)
+        : null;
+      var jeonseRiskHtml = jeonseRisk
+        ? '<div class="vnm-jrisk-card" id="vnmJeonseRiskBar">' +
+            '<div class="vnm-jrisk-head">' +
+              '<span>🛡️ 전세가율 ' + jeonseRisk.ratioPct.toFixed(1) + "%" + (jeonseRisk.isFromMonthly ? " (월세 4.5% 환산)" : "") + "</span>" +
+              '<strong class="vnm-jrisk-badge is-' + jeonseRisk.level + '">' + esc(jeonseRisk.label) + "</strong>" +
+            "</div>" +
+            '<div class="vnm-jrisk-track">' +
+              '<span class="vnm-jrisk-z is-safe" style="width:55%"></span>' +
+              '<span class="vnm-jrisk-z is-balanced" style="width:15%"></span>' +
+              '<span class="vnm-jrisk-z is-caution" style="width:10%"></span>' +
+              '<span class="vnm-jrisk-z is-danger" style="width:20%"></span>' +
+              '<span class="vnm-jrisk-pin" style="left:' + jeonseRisk.barPct + '%"></span>' +
+            "</div>" +
+            '<div class="vnm-jrisk-scale"><span>0%</span><span>55%</span><span>70%</span><span>80%</span><span>100%</span></div>' +
+            '<div class="vnm-jrisk-grid">' +
+              '<div><span>매매-전세 갭' + (jeonseRisk.isFromMonthly ? " (환산)" : "") + '</span><strong>' + esc(fmtUk(jeonseRisk.gapMan)) + " (전세 " + esc(fmtUk(jeonseRisk.equivJeonseMan)) + ")</strong></div>" +
+              '<div><span>전환율 4.5% 월세 환산</span><strong>전액 월 ' + Math.round(jeonseRisk.equivMonthlyMan).toLocaleString("ko-KR") + "만 · 1억당 " + jeonseRisk.per1EokMonthlyMan + "만</strong></div>" +
+            "</div>" +
+            '<div class="vnm-jrisk-foot">※ 최근 매매·전월세 실거래 기준 단순 참고용 · HUG 126% 별도 확인</div>' +
+          "</div>"
+        : "";
+
       var similarList = findSimilarComplexes(apt, simPool, 3);
       var similarHtml = similarList.length
         ? '<div class="vnm-sim-wrap" id="vnmSimilarWrap">' +
@@ -2056,6 +2127,8 @@
         dongRelHtml +
 
         cashNeedHtml +
+
+        jeonseRiskHtml +
 
         '<a class="vnm-listing-link" href="./listings.html?apt=' + encodeURIComponent(apt.apt || "") + "&dong=" + encodeURIComponent(apt.dong || "") + "&region=" + encodeURIComponent(dName || "") + "&price=" + encodeURIComponent(String((lt && lt.price_man) || 0)) + '">🏠 이 단지 매물 올리기 · 실거래 대비 비교하기 →</a>' +
 
@@ -2832,7 +2905,8 @@
     summarizePriceBands: summarizePriceBands,
     computeDongRelativeStats: computeDongRelativeStats,
     buildComplexTradesCsv: buildComplexTradesCsv,
-    computeComplexCashNeed: computeComplexCashNeed
+    computeComplexCashNeed: computeComplexCashNeed,
+    computeJeonseRiskSignal: computeJeonseRiskSignal
   };
 
   if (typeof module !== "undefined" && module.exports) {

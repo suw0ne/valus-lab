@@ -1927,3 +1927,115 @@
   color: #8b95a1;
   font-weight: 600;
 }
+
+/* v19 전세가율 4단계 신호등 & 전월세 4.5% 환산 카드 */
+.vnm-jrisk-card {
+  background: #f8fafc;
+  border: 1px solid #eef2f6;
+  border-radius: 11px;
+  padding: 9px 10px;
+  margin-bottom: 10px;
+}
+
+.vnm-jrisk-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 7px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #191f28;
+}
+
+.vnm-jrisk-badge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.vnm-jrisk-badge.is-safe { background: #eef4ff; color: #1b64da; }
+.vnm-jrisk-badge.is-balanced { background: #ecfdf5; color: #0b7a4b; }
+.vnm-jrisk-badge.is-caution { background: #fffbeb; color: #b45309; }
+.vnm-jrisk-badge.is-danger { background: #fff1f2; color: #e11d48; }
+
+.vnm-jrisk-track {
+  position: relative;
+  display: flex;
+  height: 7px;
+  border-radius: 999px;
+  overflow: visible;
+  margin-bottom: 4px;
+}
+
+.vnm-jrisk-z {
+  height: 100%;
+  display: block;
+}
+
+.vnm-jrisk-z.is-safe { background: #93c5fd; border-radius: 999px 0 0 999px; }
+.vnm-jrisk-z.is-balanced { background: #6ee7b7; }
+.vnm-jrisk-z.is-caution { background: #fcd34d; }
+.vnm-jrisk-z.is-danger { background: #fda4af; border-radius: 0 999px 999px 0; }
+
+.vnm-jrisk-pin {
+  position: absolute;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #191f28;
+  border: 2px solid #ffffff;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+}
+
+.vnm-jrisk-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.63rem;
+  font-weight: 700;
+  color: #8b95a1;
+  margin-bottom: 7px;
+}
+
+.vnm-jrisk-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.vnm-jrisk-grid > div {
+  background: #ffffff;
+  border: 1px solid #eef2f6;
+  border-radius: 8px;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.vnm-jrisk-grid span {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #6b7684;
+}
+
+.vnm-jrisk-grid strong {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #191f28;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vnm-jrisk-foot {
+  margin-top: 6px;
+  font-size: 0.64rem;
+  color: #8b95a1;
+  font-weight: 600;
+}
